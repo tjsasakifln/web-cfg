@@ -288,6 +288,103 @@ async function blockExternal(page) {
 function routeUrl(route, probe) { const url = new URL(route, base); url.searchParams.set("__contact_journey", probe); return url.href; }
 async function focusableContextAction(page) { await page.evaluate(() => window.scrollTo(0, 0)); await page.keyboard.press("Tab"); for (let i = 0; i < 40; i += 1) { const found = await page.evaluate(() => { const e = document.activeElement; if (!e || !/^(A|BUTTON)$/.test(e.tagName)) return false; const href = e.getAttribute("href") || ""; return /^mailto:|^tel:|^https:\/\/wa\.me\/|^\/triagem-tecnica\//.test(href) || /proposta|conversar|contato/i.test(e.textContent || ""); }); if (found) return true; await page.keyboard.press("Tab"); } return false; }
 
+async function researchContextJourneys(browser) {
+  const project = "/projetos/estruturas/";
+  const research = "/inteligencia/pesquisa-sob-encomenda/";
+  const proof = "/inteligencia/relacoes-compradores-fornecedores/";
+  const market = '#captura-estudo form[data-intent="market_research_scope"]';
+  const projectCTA = '[data-cta-id="structures-hero"]';
+  const researchCTA = '[data-cta-id="im-institucional-v1-hero"]';
+  async function activate(page, selector, touch) {
+    await page.waitForSelector(selector, { visible: true, timeout: 5000 });
+    if (touch) return page.tap(selector);
+    for (let tabs = 0; tabs <= 64; tabs += 1) {
+      if (await page.$eval(selector, target => document.activeElement === target)) return page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+    }
+    throw new Error(`Keyboard did not reach ${selector}`);
+  }
+  async function inspect(page, selector) {
+    await page.waitForFunction(s => document.querySelector(s)?.dataset.formReady === "true", { timeout: 5000 }, selector);
+    return page.$eval(selector, form => {
+      const data = new FormData(form);
+      const action = new URL(form.action);
+      const names = ["asset_id", "route_family", "cta_id", "origem", "landing_page", "utm_source", "jornada", "estagio", "tema", "mensagem", "intent", "analysis_id", "analysis_cutoff", "evidence_pack_version", "source_origin_route_family", "consentimento"];
+      return {
+        fields: Object.fromEntries(names.map(key => [key, data.get(key)])),
+        scroll: Math.round(window.scrollY),
+        focused: document.activeElement?.id || document.activeElement?.tagName,
+        hash: location.hash,
+        action: action.origin === location.origin ? action.pathname : "",
+        method: form.method,
+        needsReceipt: form.dataset.receiptRequired === "true",
+        defaultDestination: form.dataset.successDestination || window.CONFENGE_JOURNEY_ACTIONS?.[data.get("jornada")],
+      };
+    });
+  }
+  for (const [width, height, touch] of [[1366, 768, false], [390, 844, true]]) {
+    const viewport = `${width}x${height}`;
+    for (const detour of [false, true]) {
+      const session = await browser.createBrowserContext();
+      const page = await session.newPage();
+      await page.setViewport({ width, height, isMobile: touch, hasTouch: touch });
+      await blockExternal(page);
+      const context = { route: research, viewport, journey: detour ? "project-to-research" : "fresh-research" };
+      let leadRequests = 0;
+      page.on("request", (request) => { if (/\/(?:api\/web\/lead|\.netlify\/functions\/lead)$/.test(new URL(request.url()).pathname)) leadRequests += 1; });
+      const inspectResearch = async (phase, path, asset, evidence, cutoff) => {
+        const result = await inspect(page, market);
+        const f = result.fields;
+        const wantFocus = phase === "arrival" || phase === "proof-arrival"
+          ? !result.hash && result.scroll === 0 && result.focused !== "mensagem"
+          : result.hash === "#captura-estudo" && result.focused === "captura-estudo";
+        const valid = wantFocus && f.asset_id === asset && f.cta_id === `${asset}-capture` && f.origem === path
+          && f.route_family === "inteligencia-mercado" && f.intent === "market_research_scope" && f.jornada === "outro"
+          && f.estagio === "pesquisa de mercado" && f.tema === null && f.mensagem === "" && f.consentimento === null
+          && f.analysis_id === null && f.evidence_pack_version === evidence && f.analysis_cutoff === cutoff
+          && f.landing_page === (detour ? project : research) && f.utm_source === (detour ? "contact_qa_fixture" : null)
+          && result.needsReceipt && result.action === "/.netlify/functions/lead" && result.method === "post" && result.defaultDestination === "/obrigado";
+        required(`research_context_${phase}`, valid, JSON.stringify(result), { ...context, route: path });
+      };
+      try {
+        if (detour) {
+          const projectEntry = new URL(project, base);
+          projectEntry.searchParams.set("utm_source", "contact_qa_fixture");
+          // Local detector for stale evidence, in addition to the real project CTA.
+          if (!productionMode) projectEntry.searchParams.set("analysis_id", "unrelated-proof-fixture");
+          await page.goto(projectEntry.href, { waitUntil: "domcontentloaded" });
+          await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), activate(page, projectCTA, touch)]);
+          const home = await inspect(page, "#formulario-contato");
+          required("research_context_project_handoff_control", home.hash === "#contato" && home.fields.jornada === "projeto"
+            && home.fields.tema === "estruturas" && home.fields.source_origin_route_family === "structures"
+            && home.fields.landing_page === project && home.fields.utm_source === "contact_qa_fixture", JSON.stringify(home), context);
+          if (touch) await activate(page, 'button[aria-controls="mobile-menu"]', touch);
+          await activate(page, `summary[aria-controls="nav-${touch ? "mobile" : "desktop"}-inteligencia"]`, touch);
+          const navCTA = `[data-cta-id="nav-${touch ? "mobile" : "header"}_nav-inteligencia-pesquisa"]`;
+          await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), activate(page, navCTA, touch)]);
+        } else {
+          await page.goto(new URL(research, base).href, { waitUntil: "domcontentloaded" });
+        }
+        await inspectResearch("arrival", research, "im-institucional-v1", null, null);
+        await activate(page, researchCTA, touch);
+        await inspectResearch("after_cta", research, "im-institucional-v1", null, null);
+        if (detour) {
+          await page.goto(new URL(proof, base).href, { waitUntil: "domcontentloaded" });
+          await inspectResearch("proof-arrival", proof, "im-relacoes-v1", "market-intelligence-sample.v1", "2026-10-14");
+          if (touch) await activate(page, 'button[aria-controls="mobile-menu"]', touch);
+          await activate(page, `[data-cta-id="${touch ? "im-sample-mobile" : "im-sample-header"}"]`, touch);
+          await inspectResearch("proof_after_cta", proof, "im-relacoes-v1", "market-intelligence-sample.v1", "2026-10-14");
+        }
+        required("research_context_no_lead_request", leadRequests === 0, String(leadRequests), context);
+      } catch (error) {
+        required("research_context_journey", false, error instanceof Error ? error.message : String(error), context);
+      } finally {
+        await session.close();
+      }
+    }
+  }
+}
+
 // Contraprovas estáticas das rotas privadas manuais (A-01, A-06, A-07, B-02,
 // B-06), lidas da fonte antes de abrir o navegador. Com
 // CONTACT_JOURNEY_STATIC_ONLY=1 o script termina aqui, sem artefato nem Chrome.
@@ -327,6 +424,7 @@ try {
   const adaptiveBefore = await verifyAdaptiveIntakeConfig("before");
   adaptiveWithheld = adaptiveBefore.withheld;
   browser = await puppeteer.launch({ executablePath: executable(), headless: true, args: ["--no-sandbox"] });
+  await researchContextJourneys(browser);
   const page = await browser.newPage();
   await blockExternal(page);
   page.on("request", request => {
