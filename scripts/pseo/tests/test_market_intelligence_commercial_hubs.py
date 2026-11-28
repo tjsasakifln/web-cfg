@@ -143,7 +143,7 @@ def test_followup_and_institutional_briefs_offer_distinct_jobs_and_channels(monk
         hero = page.split('<header class="content-hero article-hero">', 1)[1].split("</header>", 1)[0]
         assert job in hero and proof_limit in hero
         assert f'href="{proof}"' in hero
-        assert f'href="#captura-estudo">{cta}</a>' in hero
+        assert re.search(r'<a\b[^>]*data-cta-position="hero"[^>]*href="#captura-estudo">\s*' + re.escape(cta) + r'\s*<', hero)
         assert page.count('id="captura-estudo-exemplo"') == 1
         assert re.search(r'<textarea\b[^>]*id="mensagem"[^>]*aria-describedby="captura-estudo-exemplo"', page)
         assert whatsapp in unquote(page)
