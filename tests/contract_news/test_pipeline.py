@@ -254,6 +254,41 @@ class PipelineTests(unittest.TestCase):
         self.run_pipeline(client=retry, now=NOW + timedelta(hours=2))
         self.assertFalse(retry.calls)
 
+    def other_theme_fact(self, seq: int, value: str, obj: str, buyer: str, state: str) -> dict:
+        item = fact(seq=seq, value=value)
+        old = item["object"]
+        item.update(object=obj, buyer=buyer)
+        item["administrative_location"] = {"city": "Outra Cidade", "state": state}
+        doc = item["editorial_context"]["documents"][0]
+        doc["text"] = doc["text"].replace(old, obj)
+        doc["sha256"] = hashlib.sha256(doc["text"].encode()).hexdigest()
+        return item
+
+    def test_selection_spreads_themes_buyers_and_states_before_value(self):
+        self.run_pipeline()  # publishes one school construction (obras, same buyer, SC)
+        large_same = fact(seq=2, value="900000000")
+        small_other = self.other_theme_fact(
+            3, "100000", "Ampliação do sistema de abastecimento de água e reservatórios.",
+            "Autarquia de Saneamento de Teste", "PR")
+        client = FakeClient()
+        self.run_pipeline([large_same, small_other], client, NOW + timedelta(hours=1),
+                          replace(self.settings, max_per_run=1))
+        self.assertEqual(client.calls[0][1], small_other["id"])
+
+    def test_value_still_breaks_ties_within_the_same_mix(self):
+        client = FakeClient()
+        self.run_pipeline([fact(seq=2, value="100000"), fact(seq=3, value="900000000")], client,
+                          NOW, replace(self.settings, max_per_run=1))
+        self.assertEqual(client.calls[0][1], fact(seq=3)["id"])
+
+    def test_new_story_outranks_migration_until_the_day_has_one(self):
+        self.seed_legacy_publication()
+        client = FakeClient()
+        # Next civil day: the daily target is unmet, so the legacy rewrite waits.
+        self.run_pipeline([fact(seq=2, value="100000"), fact()], client,
+                          NOW + timedelta(days=1), replace(self.settings, max_per_run=1))
+        self.assertEqual(client.calls[0][1], fact(seq=2)["id"])
+
     def test_editorial_migration_is_prioritized_over_larger_new_contract(self):
         self.seed_legacy_publication()
         client = FakeClient()
