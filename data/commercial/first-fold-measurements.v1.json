@@ -1,15 +1,15 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-19T03:23:17.966Z",
-  "measured_on": "2026-11-19",
-  "commit_sha": "3d633e91ea86af6f2c0a89e0ce626cf2862527ad",
+  "measured_at": "2026-11-28T19:33:20.160Z",
+  "measured_on": "2026-11-28",
+  "commit_sha": "f3278db70c6e52850746f39f5bfecdd6b3bb55ae",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "dba5082501d6d59d7741427206d3d0a6de3ce50154c39eaefe9f6194261d4117",
     "@control/scripts/site/measure_first_fold.mjs": "640885fc9f7a7ddfde0fc691e6689c951625ee35cba7d46f2c0360ace9d4a696",
-    "acompanhamento-contratos-obras/index.html": "952e0371ae95edd03de0eaa2592d1adc06b1c5e491bb0146a3f2e92b5f5a2340",
+    "acompanhamento-contratos-obras/index.html": "7de989a235994d0cb4767674f0d19dbf7e235b58d80600fc2bbf9f0353d33a94",
     "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
@@ -27,40 +27,40 @@
     "assets/report-capture.css": "669b93f113f417ba6a8175d9d0ab0dd846a19e991245ad9f2f1ebea48d8c0552",
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
-    "atrasos-prorrogacao-obras-publicas/index.html": "d6b50d79ec39df5b7f6135b68205df017189be1c9ce1509b45ded98e5e27d347",
+    "atrasos-prorrogacao-obras-publicas/index.html": "337b3e307f3b4e30d2b1f570ee64dd39a0129e388fb604f986fb80834d187915",
     "auditoria-orcamento-licitacao/index.html": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
-    "bid-room-licitacoes-obras/index.html": "a1f06332e2f706de50ec3f9d557f83f3a9db7ec1764d2fea8843f4ad83b48410",
-    "casos/modelo-apresentacao-executiva-resultados/index.html": "e088423efbb0a72aad1a6af18751ea5ae9631a663c90ed5c65c04411ea905d54",
+    "bid-room-licitacoes-obras/index.html": "a638204bb4f77eca440698cc929aa2132d1b0a74a47c2005d1c18eda288f46a3",
+    "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
-    "casos/modelo-base-quantitativa-canonica/index.html": "ea4b2f31ea0290dfc077f649168e18136beef94297aa9b116ce5a17f33ef55ae",
+    "casos/modelo-base-quantitativa-canonica/index.html": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
     "casos/modelo-base-quantitativa-canonica/styles.css": "c8d0c0fcc67bb3ff7368e313a7eb7978728dd012668bbd57c6d4584fd3331d83",
-    "casos/modelo-contratos-vincendos-relicitacao/index.html": "928a64a170a415e924d6b5786bbdebfd9ed9feec91d209a3f2da155aff1b9453",
+    "casos/modelo-contratos-vincendos-relicitacao/index.html": "5c441a839f3daccc4ac02d6607a66ee1b12fc2f7c5e19bea2e370f3fbcaedd02",
     "casos/modelo-contratos-vincendos-relicitacao/styles.css": "5092ad1880bb2170a9de801c7a865ff2259dd0716210b13c5fe44569e603fe1e",
-    "casos/modelo-mapa-compradores-publicos/index.html": "c19447b4195c7da7407f44edd60ba90a3db8a349b2e1a8806d21fd03442c21c7",
+    "casos/modelo-mapa-compradores-publicos/index.html": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
     "casos/modelo-mapa-compradores-publicos/styles.css": "211910fc1bd872792301284632b6139e460777be5f8eb10f0880eccc13ec450d",
-    "casos/modelo-mapeamento-concorrentes-publicos/index.html": "f59d0d08c0abb5a3c36fafccc766b90d18f4f9bf596a64842b96daa06f484e0f",
+    "casos/modelo-mapeamento-concorrentes-publicos/index.html": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
     "casos/modelo-mapeamento-concorrentes-publicos/styles.css": "3739f8d4ed9a2b20308629bd19ea3a5a21a0e9f1574992009edd455ff44135ac",
-    "casos/modelo-painel-precos-obras-publicas/index.html": "bed5098433d136de79a6ecbce4bcc95a7cee114aebec0cabf7b36d5e978d6915",
+    "casos/modelo-painel-precos-obras-publicas/index.html": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
     "casos/modelo-painel-precos-obras-publicas/styles.css": "eddc3b734030a33898728fe41affb4c3bce7ccee5338d13ff05a8cbf7d669e6a",
-    "casos/modelo-relatorio-executivo-consolidado/index.html": "44a3fa04edf0aada253af6591cf2948eefe90437aa6d756ef142459b6c4e77dd",
+    "casos/modelo-relatorio-executivo-consolidado/index.html": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
-    "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "a121717ea695482a35427c437ede9f4e8c0125d818868aecb21bce7e8977573b",
+    "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
-    "defesa-margem-contratos-publicos/index.html": "509b1fcc009244fc18d65775fddb8978cea001d772e0abef3fdd952e6c74dd5a",
-    "defesa-tecnica-contratos-publicos/index.html": "69636bbe1fbdee07f1e433f895d2916bb654da5678b3c30f753af812875d6549",
+    "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
+    "defesa-tecnica-contratos-publicos/index.html": "a27ac976dbe27daa5043b26adb3410b23c72abaf436b6d78d4a0a546c4b5629c",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-    "diagnostico-b2g-expansao/index.html": "74c2c2d21e94d617ff585da0e4426ef06ae0700d8b41e984fe3cdcc20f072a6d",
+    "diagnostico-b2g-expansao/index.html": "2321fbbf394e04f72541be3d4c1b3fdc7a2311f2fee6112607719412d969e047",
     "diagnostico-pre-licitacao/index.html": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19",
-    "diretoria-b2g/index.html": "303debc8790a0c2069ab42edc7d66d11da0109c6dbd162838f0829e19caffd9e",
-    "entregas/index.html": "e61b95d68ece59f9afa0a2c0409358c0e9902954233552ef61735bd88063e7d9",
+    "diretoria-b2g/index.html": "8e400a5a7d134625a2cbf2a7a16e0966b47b6c4844f5fe03d80989b76e1c155c",
+    "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "c90877a9a1722a90c9f53e868ed8b6dc32034ae9928e1e1ee26b30c047600f6c",
-    "medicoes-glosas-obras-publicas/index.html": "e8705fb9ca2611b9cc3d796793150be1168f3b49e87f1fb6d7b63d45a171cce8",
-    "problemas-que-resolvemos/index.html": "35032bd9767ed739080b5bd13967e33242e968e375892718cb28dbbac73565e5",
-    "projetos-prontos/index.html": "90cff252e594865582cd1a7ccab30246e68d1686056eff5e5ef4286c6a012de5",
+    "index.html": "6b1a51ae2cd01a0d88da9b51bcabb34038b2abc8776dad68156b06ddbaac2b73",
+    "medicoes-glosas-obras-publicas/index.html": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
+    "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
+    "projetos-prontos/index.html": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
     "reequilibrio-obras-publicas/index.html": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
-    "script.js": "f483e32b659cc04969937800cd6802048e984a0bcfcc21fee29696f4e705ae1f",
-    "servicos-obras-publicas/index.html": "a0e5683cb101a930bdae0219ca6c6e6f4fa07c7ab2910840ab2753fa6acf1b5c",
+    "script.js": "b20ff37bad972a5788360e5fd190b5a1f71400e8331741733c186c11a326165c",
+    "servicos-obras-publicas/index.html": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
@@ -117,8 +117,8 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "c90877a9a1722a90c9f53e868ed8b6dc32034ae9928e1e1ee26b30c047600f6c",
-      "measured_on": "2026-11-19",
+      "html_sha256": "6b1a51ae2cd01a0d88da9b51bcabb34038b2abc8776dad68156b06ddbaac2b73",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -157,7 +157,7 @@
                 "width": 570,
                 "height": 160
               },
-              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Desenvolvemos projetos, planilhas e laudos com critérios técnicos, detalhamento e compatibilização para apoiar a contratação e a execução do empreendimento."
+              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Preparamos orçamentos, realizamos inspeções e produzimos laudos e pareceres para quem precisa construir, contratar ou fundamentar uma decisão técnica."
             },
             "substance": {
               "selector": ".home-opening__scope",
@@ -243,7 +243,7 @@
                 "width": 353,
                 "height": 144
               },
-              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Desenvolvemos projetos, planilhas e laudos com critérios técnicos, detalhamento e compatibilização para apoiar a contratação e a execução do empreendimento."
+              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Preparamos orçamentos, realizamos inspeções e produzimos laudos e pareceres para quem precisa construir, contratar ou fundamentar uma decisão técnica."
             },
             "substance": {
               "selector": ".home-opening__scope",
@@ -303,30 +303,33 @@
           "publicas"
         ],
         "lead_new": [
-          "apoiar",
-          "compatibilizacao",
           "confenge",
-          "contratacao",
+          "construir",
+          "contratar",
           "coordena",
-          "criterios",
-          "desenvolvemos",
-          "detalhamento",
+          "decisao",
           "elabora",
-          "empreendimento",
           "estruturas",
-          "execucao",
+          "fundamentar",
           "infraestrutura",
+          "inspecoes",
           "instalacoes",
           "laudos",
-          "planilhas",
-          "tecnicos"
+          "orcamentos",
+          "pareceres",
+          "precisa",
+          "preparamos",
+          "produzimos",
+          "quem",
+          "realizamos",
+          "tecnica"
         ]
       }
     },
     {
       "route": "/projetos-prontos/",
-      "html_sha256": "90cff252e594865582cd1a7ccab30246e68d1686056eff5e5ef4286c6a012de5",
-      "measured_on": "2026-11-19",
+      "html_sha256": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -385,8 +388,8 @@
                 "top": 665,
                 "bottom": 723,
                 "left": 73,
-                "right": 327,
-                "width": 254,
+                "right": 323,
+                "width": 250,
                 "height": 58
               },
               "text": "Calcular meu projeto ↗"
@@ -400,8 +403,8 @@
                 "top": 665,
                 "bottom": 723,
                 "left": 73,
-                "right": 327,
-                "width": 254,
+                "right": 323,
+                "width": 250,
                 "height": 58
               }
             }
@@ -466,8 +469,8 @@
                 "top": 598,
                 "bottom": 651,
                 "left": 14,
-                "right": 232,
-                "width": 218,
+                "right": 229,
+                "width": 215,
                 "height": 53
               },
               "text": "Calcular meu projeto ↗"
@@ -481,8 +484,8 @@
                 "top": 598,
                 "bottom": 651,
                 "left": 14,
-                "right": 232,
-                "width": 218,
+                "right": 229,
+                "width": 215,
                 "height": 53
               }
             }
@@ -514,8 +517,8 @@
     },
     {
       "route": "/entregas/",
-      "html_sha256": "e61b95d68ece59f9afa0a2c0409358c0e9902954233552ef61735bd88063e7d9",
-      "measured_on": "2026-11-19",
+      "html_sha256": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -712,8 +715,8 @@
     },
     {
       "route": "/servicos-obras-publicas/",
-      "html_sha256": "a0e5683cb101a930bdae0219ca6c6e6f4fa07c7ab2910840ab2753fa6acf1b5c",
-      "measured_on": "2026-11-19",
+      "html_sha256": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -728,7 +731,7 @@
                 "width": 605,
                 "height": 20
               },
-              "text": "Edital, glosa ou aditivo"
+              "text": "Do edital à execução"
             },
             "h1": {
               "selector": "h1",
@@ -752,7 +755,7 @@
                 "width": 572,
                 "height": 86
               },
-              "text": "Glosa, aditivo, atraso, reequilíbrio ou edital: apuramos em reais o que está em jogo e escrevemos a posição técnica que você apresenta ao fiscal."
+              "text": "Antes da disputa, analisamos edital e orçamento para a sua empresa decidir se participa. Na execução, organizamos medições, prazos e impactos para sustentar a posição técnica no contrato."
             },
             "substance": {
               "selector": ".section-proof",
@@ -764,7 +767,7 @@
                 "width": 449,
                 "height": 87
               },
-              "text": "Preço e prazo aparecem onde já estão publicados; nos demais casos, a conversa inicial define o escopo. ART e nota fiscal, responsabilidade assumida na proposta. Exemplos completos você consulta sem cadastro."
+              "text": "Preços e prazos publicados ficam nas ofertas. Nos demais casos, a proposta define o escopo. O trabalho tem responsabilidade técnica definida, ART quando aplicável e nota fiscal. Veja um dossiê demonstrativo sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -809,7 +812,7 @@
                 "width": 353,
                 "height": 20
               },
-              "text": "Edital, glosa ou aditivo"
+              "text": "Do edital à execução"
             },
             "h1": {
               "selector": "h1",
@@ -827,31 +830,31 @@
               "selector": ".section-lead",
               "box": {
                 "top": 373,
-                "bottom": 477,
+                "bottom": 503,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 104
+                "height": 130
               },
-              "text": "Glosa, aditivo, atraso, reequilíbrio ou edital: apuramos em reais o que está em jogo e escrevemos a posição técnica que você apresenta ao fiscal."
+              "text": "Antes da disputa, analisamos edital e orçamento para a sua empresa decidir se participa. Na execução, organizamos medições, prazos e impactos para sustentar a posição técnica no contrato."
             },
             "substance": {
               "selector": ".section-proof",
               "box": {
-                "top": 629,
-                "bottom": 713,
+                "top": 655,
+                "bottom": 760,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 84
+                "height": 105
               },
-              "text": "Preço e prazo aparecem onde já estão publicados; nos demais casos, a conversa inicial define o escopo. ART e nota fiscal, responsabilidade assumida na proposta. Exemplos completos você consulta sem cadastro."
+              "text": "Preços e prazos publicados ficam nas ofertas. Nos demais casos, a proposta define o escopo. O trabalho tem responsabilidade técnica definida, ART quando aplicável e nota fiscal. Veja um dossiê demonstrativo sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 497,
-                "bottom": 557,
+                "top": 523,
+                "bottom": 583,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -865,8 +868,8 @@
               "text": "Conhecer o apoio para medições e glosas",
               "href": "/medicoes-glosas-obras-publicas/",
               "box": {
-                "top": 497,
-                "bottom": 557,
+                "top": 523,
+                "bottom": 583,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -882,28 +885,31 @@
         "ok": true,
         "reason": "cada_campo_acrescenta_palavra_de_conteudo",
         "eyebrow_new": [
-          "aditivo",
           "edital",
-          "glosa"
+          "execucao"
         ],
         "lead_new": [
-          "apresenta",
-          "apuramos",
-          "atraso",
-          "escrevemos",
-          "fiscal",
-          "jogo",
+          "analisamos",
+          "contrato",
+          "decidir",
+          "disputa",
+          "empresa",
+          "impactos",
+          "medicoes",
+          "orcamento",
+          "organizamos",
+          "participa",
           "posicao",
-          "reais",
-          "reequilibrio",
+          "prazos",
+          "sustentar",
           "tecnica"
         ]
       }
     },
     {
       "route": "/problemas-que-resolvemos/",
-      "html_sha256": "35032bd9767ed739080b5bd13967e33242e968e375892718cb28dbbac73565e5",
-      "measured_on": "2026-11-19",
+      "html_sha256": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -948,13 +954,13 @@
               "selector": ".section-proof",
               "box": {
                 "top": 554,
-                "bottom": 597,
+                "bottom": 619,
                 "left": 83,
                 "right": 532,
                 "width": 449,
-                "height": 43
+                "height": 65
               },
-              "text": "Quatro ferramentas públicas calculam limite de aditivo, atraso, reequilíbrio e risco de margem sem cadastro."
+              "text": "As ferramentas para obras e contratos ajudam a conferir limites de aditivos, organizar atrasos e preparar análises de reequilíbrio ou margem sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -1029,13 +1035,13 @@
               "selector": ".section-proof",
               "box": {
                 "top": 588,
-                "bottom": 630,
+                "bottom": 651,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 42
+                "height": 63
               },
-              "text": "Quatro ferramentas públicas calculam limite de aditivo, atraso, reequilíbrio e risco de margem sem cadastro."
+              "text": "As ferramentas para obras e contratos ajudam a conferir limites de aditivos, organizar atrasos e preparar análises de reequilíbrio ou margem sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -1092,8 +1098,8 @@
     },
     {
       "route": "/diagnostico-b2g-expansao/",
-      "html_sha256": "74c2c2d21e94d617ff585da0e4426ef06ae0700d8b41e984fe3cdcc20f072a6d",
-      "measured_on": "2026-11-19",
+      "html_sha256": "2321fbbf394e04f72541be3d4c1b3fdc7a2311f2fee6112607719412d969e047",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1290,7 +1296,7 @@
     {
       "route": "/diagnostico-pre-licitacao/",
       "html_sha256": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19",
-      "measured_on": "2026-11-19",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1498,7 +1504,7 @@
     {
       "route": "/auditoria-orcamento-licitacao/",
       "html_sha256": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
-      "measured_on": "2026-11-19",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1706,8 +1712,8 @@
     },
     {
       "route": "/bid-room-licitacoes-obras/",
-      "html_sha256": "a1f06332e2f706de50ec3f9d557f83f3a9db7ec1764d2fea8843f4ad83b48410",
-      "measured_on": "2026-11-19",
+      "html_sha256": "a638204bb4f77eca440698cc929aa2132d1b0a74a47c2005d1c18eda288f46a3",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1906,8 +1912,8 @@
     },
     {
       "route": "/defesa-margem-contratos-publicos/",
-      "html_sha256": "509b1fcc009244fc18d65775fddb8978cea001d772e0abef3fdd952e6c74dd5a",
-      "measured_on": "2026-11-19",
+      "html_sha256": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1958,7 +1964,7 @@
                 "width": 550,
                 "height": 47
               },
-              "text": "Você testa o raciocínio antes de contratar: o diagnóstico público de risco de margem e o exemplo sintético de relatório executivo abrem sem cadastro."
+              "text": "Veja o quadro demonstrativo de eventos e impactos e teste o diagnóstico público de risco de margem, sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -2044,7 +2050,7 @@
                 "width": 353,
                 "height": 63
               },
-              "text": "Você testa o raciocínio antes de contratar: o diagnóstico público de risco de margem e o exemplo sintético de relatório executivo abrem sem cadastro."
+              "text": "Veja o quadro demonstrativo de eventos e impactos e teste o diagnóstico público de risco de margem, sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -2107,8 +2113,8 @@
     },
     {
       "route": "/medicoes-glosas-obras-publicas/",
-      "html_sha256": "e8705fb9ca2611b9cc3d796793150be1168f3b49e87f1fb6d7b63d45a171cce8",
-      "measured_on": "2026-11-19",
+      "html_sha256": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2147,25 +2153,25 @@
                 "width": 572,
                 "height": 86
               },
-              "text": "O boletim voltou glosado, a medição parou ou o fiscal lê o critério de um jeito e a obra de outro, e o caixa da empresa está financiando o contrato enquanto isso."
+              "text": "A fiscalização cortou um item do boletim, não atestou a medição ou o pagamento ficou retido? Identifique onde está a divergência e o que precisa comprovar."
             },
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
                 "top": 351,
-                "bottom": 486,
+                "bottom": 459,
                 "left": 83,
                 "right": 621,
                 "width": 538,
-                "height": 135
+                "height": 108
               },
-              "text": "A CONFENGE confronta a execução documentada com os critérios de medição do contrato, verifica quantitativos e organiza a memória financeira da divergência. Registros da obra, projeto e planilha são relacionados em uma análise técnica para r"
+              "text": "Conferimos o boletim com o contrato, a planilha e os registros de obra. O dossiê indica quais itens estão em discussão, a diferença em reais e as memórias e provas que sustentam a resposta técnica."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 510,
-                "bottom": 554,
+                "top": 483,
+                "bottom": 527,
                 "left": 83,
                 "right": 311,
                 "width": 228,
@@ -2179,8 +2185,8 @@
               "text": "Descrever a medição",
               "href": "#captura-pilar",
               "box": {
-                "top": 510,
-                "bottom": 554,
+                "top": 483,
+                "bottom": 527,
                 "left": 83,
                 "right": 311,
                 "width": 228,
@@ -2233,25 +2239,25 @@
                 "width": 353,
                 "height": 104
               },
-              "text": "O boletim voltou glosado, a medição parou ou o fiscal lê o critério de um jeito e a obra de outro, e o caixa da empresa está financiando o contrato enquanto isso."
+              "text": "A fiscalização cortou um item do boletim, não atestou a medição ou o pagamento ficou retido? Identifique onde está a divergência e o que precisa comprovar."
             },
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
                 "top": 437,
-                "bottom": 605,
+                "bottom": 557,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 168
+                "height": 120
               },
-              "text": "A CONFENGE confronta a execução documentada com os critérios de medição do contrato, verifica quantitativos e organiza a memória financeira da divergência. Registros da obra, projeto e planilha são relacionados em uma análise técnica para r"
+              "text": "Conferimos o boletim com o contrato, a planilha e os registros de obra. O dossiê indica quais itens estão em discussão, a diferença em reais e as memórias e provas que sustentam a resposta técnica."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 629,
-                "bottom": 673,
+                "top": 581,
+                "bottom": 625,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2265,8 +2271,8 @@
               "text": "Descrever a medição",
               "href": "#captura-pilar",
               "box": {
-                "top": 629,
-                "bottom": 673,
+                "top": 581,
+                "bottom": 625,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2293,27 +2299,26 @@
           "recebimento"
         ],
         "lead_new": [
+          "atestou",
           "boletim",
-          "contrato",
-          "criterio",
-          "empresa",
-          "enquanto",
-          "financiando",
-          "fiscal",
-          "glosado",
-          "jeito",
+          "comprovar",
+          "cortou",
+          "divergencia",
+          "ficou",
+          "fiscalizacao",
+          "identifique",
+          "item",
           "medicao",
-          "obra",
-          "outro",
-          "parou",
-          "voltou"
+          "pagamento",
+          "precisa",
+          "retido"
         ]
       }
     },
     {
       "route": "/aditivos-obras-publicas/",
       "html_sha256": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
-      "measured_on": "2026-11-19",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2513,8 +2518,8 @@
     },
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
-      "html_sha256": "d6b50d79ec39df5b7f6135b68205df017189be1c9ce1509b45ded98e5e27d347",
-      "measured_on": "2026-11-19",
+      "html_sha256": "337b3e307f3b4e30d2b1f570ee64dd39a0129e388fb604f986fb80834d187915",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2719,7 +2724,7 @@
     {
       "route": "/reequilibrio-obras-publicas/",
       "html_sha256": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
-      "measured_on": "2026-11-19",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2921,8 +2926,8 @@
     },
     {
       "route": "/defesa-tecnica-contratos-publicos/",
-      "html_sha256": "69636bbe1fbdee07f1e433f895d2916bb654da5678b3c30f753af812875d6549",
-      "measured_on": "2026-11-19",
+      "html_sha256": "a27ac976dbe27daa5043b26adb3410b23c72abaf436b6d78d4a0a546c4b5629c",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2973,7 +2978,7 @@
                 "width": 550,
                 "height": 47
               },
-              "text": "Confira o formato antes de contratar: o exemplo sintético de relatório executivo mostra como fato, prova e pedido chegam à direção, sem cadastro."
+              "text": "Veja no exemplo demonstrativo de uma notificação como a análise separa alegações, evidências e lacunas para orientar a resposta."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -3059,7 +3064,7 @@
                 "width": 353,
                 "height": 63
               },
-              "text": "Confira o formato antes de contratar: o exemplo sintético de relatório executivo mostra como fato, prova e pedido chegam à direção, sem cadastro."
+              "text": "Veja no exemplo demonstrativo de uma notificação como a análise separa alegações, evidências e lacunas para orientar a resposta."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -3123,7 +3128,7 @@
     {
       "route": "/diagnostico-b2g-360/",
       "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-11-19",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3335,8 +3340,8 @@
     },
     {
       "route": "/acompanhamento-contratos-obras/",
-      "html_sha256": "952e0371ae95edd03de0eaa2592d1adc06b1c5e491bb0146a3f2e92b5f5a2340",
-      "measured_on": "2026-11-19",
+      "html_sha256": "7de989a235994d0cb4767674f0d19dbf7e235b58d80600fc2bbf9f0353d33a94",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3381,13 +3386,13 @@
               "selector": ".offer-proof-line",
               "box": {
                 "top": 586,
-                "bottom": 632,
+                "bottom": 655,
                 "left": 83,
                 "right": 633,
                 "width": 550,
-                "height": 47
+                "height": 70
               },
-              "text": "Confira o formato antes de contratar: quatro ferramentas públicas e o exemplo sintético de carteira de contratos abrem sem cadastro."
+              "text": "Veja no painel demonstrativo de acompanhamento como a rotina organiza eventos e pendências da execução. As quatro ferramentas públicas abrem sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -3467,13 +3472,13 @@
               "selector": ".offer-proof-line",
               "box": {
                 "top": 679,
-                "bottom": 742,
+                "bottom": 763,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 63
+                "height": 84
               },
-              "text": "Confira o formato antes de contratar: quatro ferramentas públicas e o exemplo sintético de carteira de contratos abrem sem cadastro."
+              "text": "Veja no painel demonstrativo de acompanhamento como a rotina organiza eventos e pendências da execução. As quatro ferramentas públicas abrem sem cadastro."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -3538,8 +3543,8 @@
     },
     {
       "route": "/diretoria-b2g/",
-      "html_sha256": "303debc8790a0c2069ab42edc7d66d11da0109c6dbd162838f0829e19caffd9e",
-      "measured_on": "2026-11-19",
+      "html_sha256": "8e400a5a7d134625a2cbf2a7a16e0966b47b6c4844f5fe03d80989b76e1c155c",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3731,8 +3736,8 @@
     },
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
-      "html_sha256": "a121717ea695482a35427c437ede9f4e8c0125d818868aecb21bce7e8977573b",
-      "measured_on": "2026-11-19",
+      "html_sha256": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3933,8 +3938,8 @@
     },
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
-      "html_sha256": "ea4b2f31ea0290dfc077f649168e18136beef94297aa9b116ce5a17f33ef55ae",
-      "measured_on": "2026-11-19",
+      "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4135,8 +4140,8 @@
     },
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
-      "html_sha256": "e088423efbb0a72aad1a6af18751ea5ae9631a663c90ed5c65c04411ea905d54",
-      "measured_on": "2026-11-19",
+      "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4339,8 +4344,8 @@
     },
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
-      "html_sha256": "c19447b4195c7da7407f44edd60ba90a3db8a349b2e1a8806d21fd03442c21c7",
-      "measured_on": "2026-11-19",
+      "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4543,8 +4548,8 @@
     },
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
-      "html_sha256": "928a64a170a415e924d6b5786bbdebfd9ed9feec91d209a3f2da155aff1b9453",
-      "measured_on": "2026-11-19",
+      "html_sha256": "5c441a839f3daccc4ac02d6607a66ee1b12fc2f7c5e19bea2e370f3fbcaedd02",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4552,8 +4557,8 @@
             "eyebrow": {
               "selector": ".report-kicker",
               "box": {
-                "top": 245,
-                "bottom": 263,
+                "top": 277,
+                "bottom": 295,
                 "left": 83,
                 "right": 787,
                 "width": 704,
@@ -4564,32 +4569,32 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 277,
-                "bottom": 397,
+                "top": 309,
+                "bottom": 389,
                 "left": 83,
                 "right": 787,
                 "width": 704,
-                "height": 120
+                "height": 80
               },
-              "text": "Demonstrativo. Descubra quais contratos vencem antes que o edital apareça."
+              "text": "Quais contratos públicos a vencer merecem acompanhamento?"
             },
             "lead": {
               "selector": ".report-lead",
               "box": {
-                "top": 411,
-                "bottom": 531,
+                "top": 403,
+                "bottom": 499,
                 "left": 83,
                 "right": 706,
                 "width": 623,
-                "height": 120
+                "height": 96
               },
-              "text": "A CONFENGE varre os contratos em execução que terminam numa janela distante o bastante para você se preparar e próxima o bastante para importar, agrupa por compra-mãe e mede a propensão de cada conjunto virar nova contratação em vez de simp"
+              "text": "Saiba quais contratos vale conferir antes de mobilizar a equipe. O exemplo mostra como a CONFENGE usa o fim de vigência registrado para montar um calendário com fontes e cálculo aberto, classificar os sinais e indicar o que verificar em seg"
             },
             "substance": {
               "selector": ".report-proof-line",
               "box": {
-                "top": 626,
-                "bottom": 665,
+                "top": 594,
+                "bottom": 633,
                 "left": 83,
                 "right": 613,
                 "width": 530,
@@ -4600,8 +4605,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 681,
-                "bottom": 729,
+                "top": 649,
+                "bottom": 697,
                 "left": 83,
                 "right": 528,
                 "width": 445,
@@ -4615,8 +4620,8 @@
               "text": "Pedir a análise dos contratos a vencer por R$ 1.450",
               "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Vi%20o%20modelo%20de%20contratos%20vincendos%20e%20recontrata%C3%A7%C3%A3o%20e%20quero%20contratar%20uma%20vers%C3%A3o%20adaptada%20%C3%A0%20minha%20empresa%20por%20R%24%201.450.",
               "box": {
-                "top": 681,
-                "bottom": 729,
+                "top": 649,
+                "bottom": 697,
                 "left": 83,
                 "right": 528,
                 "width": 445,
@@ -4657,25 +4662,25 @@
                 "width": 353,
                 "height": 139
               },
-              "text": "Demonstrativo. Descubra quais contratos vencem antes que o edital apareça."
+              "text": "Quais contratos públicos a vencer merecem acompanhamento?"
             },
             "lead": {
               "selector": ".report-lead",
               "box": {
                 "top": 381,
-                "bottom": 563,
+                "bottom": 540,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 182
+                "height": 159
               },
-              "text": "A CONFENGE varre os contratos em execução que terminam numa janela distante o bastante para você se preparar e próxima o bastante para importar, agrupa por compra-mãe e mede a propensão de cada conjunto virar nova contratação em vez de simp"
+              "text": "Saiba quais contratos vale conferir antes de mobilizar a equipe. O exemplo mostra como a CONFENGE usa o fim de vigência registrado para montar um calendário com fontes e cálculo aberto, classificar os sinais e indicar o que verificar em seg"
             },
             "substance": {
               "selector": ".report-proof-line",
               "box": {
-                "top": 668,
-                "bottom": 725,
+                "top": 645,
+                "bottom": 703,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4686,8 +4691,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 741,
-                "bottom": 801,
+                "top": 719,
+                "bottom": 778,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4701,8 +4706,8 @@
               "text": "Pedir a análise dos contratos a vencer por R$ 1.450",
               "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Vi%20o%20modelo%20de%20contratos%20vincendos%20e%20recontrata%C3%A7%C3%A3o%20e%20quero%20contratar%20uma%20vers%C3%A3o%20adaptada%20%C3%A0%20minha%20empresa%20por%20R%24%201.450.",
               "box": {
-                "top": 741,
-                "bottom": 801,
+                "top": 719,
+                "bottom": 778,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4723,33 +4728,32 @@
           "renovacao"
         ],
         "lead_new": [
-          "agrupa",
-          "bastante",
-          "compra",
+          "aberto",
+          "calculo",
+          "calendario",
+          "classificar",
           "confenge",
-          "conjunto",
-          "contratacao",
-          "distante",
-          "execucao",
-          "importar",
-          "janela",
-          "mede",
-          "nova",
-          "numa",
-          "preparar",
-          "propensao",
-          "proxima",
-          "simp",
-          "terminam",
-          "varre",
-          "virar"
+          "conferir",
+          "equipe",
+          "exemplo",
+          "fontes",
+          "indicar",
+          "mobilizar",
+          "montar",
+          "mostra",
+          "registrado",
+          "saiba",
+          "sinais",
+          "vale",
+          "verificar",
+          "vigencia"
         ]
       }
     },
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
-      "html_sha256": "f59d0d08c0abb5a3c36fafccc766b90d18f4f9bf596a64842b96daa06f484e0f",
-      "measured_on": "2026-11-19",
+      "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4948,8 +4952,8 @@
     },
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
-      "html_sha256": "bed5098433d136de79a6ecbce4bcc95a7cee114aebec0cabf7b36d5e978d6915",
-      "measured_on": "2026-11-19",
+      "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5154,8 +5158,8 @@
     },
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
-      "html_sha256": "44a3fa04edf0aada253af6591cf2948eefe90437aa6d756ef142459b6c4e77dd",
-      "measured_on": "2026-11-19",
+      "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
+      "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
