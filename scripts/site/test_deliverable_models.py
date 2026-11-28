@@ -156,7 +156,7 @@ def test_contracts_due_demonstrator_promises_review_of_recorded_expirations() ->
     route = f"/casos/{slug}/"
     html = _html(slug)
     title = "Contratos públicos a vencer: demonstrativo de análise | CONFENGE"
-    headline = "Quais contratos públicos a vencer merecem acompanhamento?"
+    headline = "Demonstrativo de contratos públicos a vencer"
     assert f"<title>{title}</title>" in html
     assert f"<h1>{headline}</h1>" in html
     assert normalize_metadata_html(html, route) == html
