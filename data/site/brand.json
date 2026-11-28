@@ -27,7 +27,7 @@
     "eyebrow": "Empresa de engenharia para necessidades públicas e privadas",
     "h1": "Projetos e serviços de engenharia.",
     "h1_html": "Projetos e serviços de <span>engenharia.</span>",
-    "subheadline": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Desenvolvemos projetos, planilhas e laudos com critérios técnicos, detalhamento e compatibilização para apoiar a contratação e a execução do empreendimento.",
+    "subheadline": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Preparamos orçamentos, realizamos inspeções e produzimos laudos e pareceres para quem precisa construir, contratar ou fundamentar uma decisão técnica.",
     "cta_primary": "Solicitar proposta",
     "cta_secondary": "Ver serviços",
     "cta_secondary_wa": "Olá, CONFENGE. Quero conversar sobre um projeto ou serviço de engenharia e solicitar uma proposta.",
@@ -181,10 +181,10 @@
         "label": "Serviços",
         "url": "/servicos/",
         "title": "Serviços de engenharia, perícias e inteligência técnica",
-        "description": "Serviços de engenharia para obras públicas e privadas: projetos, revisão, compatibilização, orçamento, inspeção, perícia, avaliação e segurança do trabalho.",
-        "h1": "Encontre o caminho técnico para a sua situação",
-        "lead": "Comece pelo que a obra ou a decisão precisa. Cada serviço explica o trabalho realizado, o documento entregue, sua utilidade e as informações necessárias para preparar a proposta.",
-        "eyebrow": "Serviços organizados por situação",
+        "description": "Projetos, revisão, orçamentos, inspeções, perícias, avaliações, segurança do trabalho e estudos de mercado para necessidades públicas e privadas.",
+        "h1": "Serviços de engenharia, perícias e inteligência técnica",
+        "lead": "A CONFENGE elabora projetos e orçamentos, realiza inspeções e produz laudos, pareceres e estudos de mercado. Escolha a sua necessidade e confira o que entregamos e como contratar.",
+        "eyebrow": "Engenharia para necessidades públicas e privadas",
         "index_state": "index"
       },
       "services": {
@@ -193,12 +193,12 @@
         "title": "Serviços para licitações e contratos de obras públicas",
         "description": "Dossiês de medição e glosa, aditivo, atraso e reequilíbrio, leitura de edital e planejamento técnico da contratação para órgãos, em obras públicas.",
         "h1": "Serviços para licitações e contratos de obras públicas",
-        "lead": "Glosa, aditivo, atraso, reequilíbrio ou edital: apuramos em reais o que está em jogo e escrevemos a posição técnica que você apresenta ao fiscal.",
-        "proof": "Preço e prazo aparecem onde já estão publicados; nos demais casos, a conversa inicial define o escopo. ART e nota fiscal, responsabilidade assumida na proposta. Exemplos completos você consulta sem cadastro.",
-        "eyebrow": "Edital, glosa ou aditivo",
+        "lead": "Antes da disputa, analisamos edital e orçamento para a sua empresa decidir se participa. Na execução, organizamos medições, prazos e impactos para sustentar a posição técnica no contrato.",
+        "proof": "Preços e prazos publicados ficam nas ofertas. Nos demais casos, a proposta define o escopo. O trabalho tem responsabilidade técnica definida, ART quando aplicável e nota fiscal. Veja um dossiê demonstrativo sem cadastro.",
+        "eyebrow": "Do edital à execução",
         "proof_link": {
-          "text": "Exemplos completos",
-          "href": "/casos/"
+          "text": "Veja um dossiê demonstrativo",
+          "href": "/servicos-obras-publicas/#exemplo-demonstrativo"
         }
       },
       "problems": {
@@ -208,11 +208,11 @@
         "description": "Edital e orçamento, medição e glosa, aditivo, atraso, reequilíbrio e defesa técnica: escolha o problema do seu contrato e veja o caminho técnico.",
         "h1": "Problemas que resolvemos em licitações e contratos de obras",
         "lead": "Glosa, aditivo, atraso, reequilíbrio, notificação ou edital: cada evento leva à página que diz o que assumimos, o que você recebe e para que serve.",
-        "proof": "Quatro ferramentas públicas calculam limite de aditivo, atraso, reequilíbrio e risco de margem sem cadastro.",
+        "proof": "As ferramentas para obras e contratos ajudam a conferir limites de aditivos, organizar atrasos e preparar análises de reequilíbrio ou margem sem cadastro.",
         "eyebrow": "Reconheça o seu evento",
         "proof_link": {
-          "text": "Quatro ferramentas públicas",
-          "href": "/ferramentas/"
+          "text": "ferramentas para obras e contratos",
+          "href": "/ferramentas/#obras"
         }
       }
     }

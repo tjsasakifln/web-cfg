@@ -40,6 +40,16 @@ def test_home_has_accessible_institutional_paths_instead_of_market_selector():
     assert "autoplay" not in journeys.group(0).lower()
 
 
+def test_home_distinguishes_tool_use_from_contracting_and_names_research_value():
+    page = HOME.read_text(encoding="utf-8")
+    section = page.split('id="servicos-complementares"', 1)[1].split("</section>", 1)[0]
+    assert "Use uma ferramenta ou encontre o serviço que precisa" in section
+    assert "Para uma tarefa pontual" in section and "Para contratar uma entrega técnica" in section
+    assert re.search(r'href="/inteligencia/">pesquisa de mercado sob encomenda</a>', section)
+    assert "quais compradores priorizar" in section
+    assert 'href="/ferramentas/"' in section
+
+
 def test_home_omits_retired_market_provenance_without_client_claim():
     html = HOME.read_text(encoding="utf-8")
 

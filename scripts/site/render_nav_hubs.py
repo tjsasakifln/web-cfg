@@ -691,6 +691,7 @@ def _services_body(brand: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
 <a class="button button-secondary" data-asset-family="hub" data-asset-id="servicos-obras-publicas" data-cta-id="hub-servicos-registrar-evento" data-cta-position="hub_services" data-event-name="cta_click" data-journey="contrato" data-route-family="servicos-obras-publicas" href="#captura-contrato">Solicitar proposta</a>
 </div>
 <p class="section-proof svc-open__note">{_proof_html(meta)}</p>
+<p class="t-caption">Se a decisão ainda é disputar ou recusar, veja o <a class="text-link" href="#situacao-edital">apoio para analisar o edital</a>.</p>
 <p class="t-caption">Para órgãos públicos, apoiamos a preparação técnica da contratação. Veja <a href="#situacao-orgao">planejamento de obra pública</a>.</p>
 </div>
 <aside class="aside-note" aria-labelledby="hub-route-title">
@@ -887,25 +888,27 @@ def _problems_body(brand: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
     )
 
 
-def _corporate_services_body() -> tuple[str, list[dict[str, str]]]:
+def _corporate_services_body(meta: dict) -> tuple[str, list[dict[str, str]]]:
     """Institutional services hub: disciplines and technical fronts, not a
     numbered classifieds list of isolated buyer problems."""
     items = [
         {"name": "Projetos de engenharia", "url": "/projetos-complementares-engenharia/"},
-        {"name": "Revisão e compatibilização", "url": "/revisao-tecnica-projetos-engenharia/"},
+        {"name": "Revisão técnica de projetos", "url": "/revisao-tecnica-projetos-engenharia/"},
+        {"name": "Compatibilização de projetos", "url": "/compatibilizacao-projetos-engenharia/"},
         {"name": "Quantitativos e orçamento", "url": "/quantitativos-orcamento-obras/"},
         {"name": "Inspeção e diagnóstico", "url": "/inspecao-diagnostico-edificacoes/"},
         {"name": "Assistência técnica em disputas", "url": "/assistencia-tecnica-pericial-engenharia/"},
         {"name": "Avaliação de imóvel", "url": "/avaliacao-imoveis-urbanos/"},
         {"name": "Segurança do trabalho", "url": "/seguranca-trabalho-apoio-tecnico/"},
         {"name": "Obras públicas", "url": "/servicos-obras-publicas/"},
+        {"name": "Inteligência de mercado sob encomenda", "url": "/inteligencia/"},
     ]
     return (
-        """<section aria-labelledby="services-title" class="svc-open">
+        f"""<section aria-labelledby="services-title" class="svc-open">
 <div class="container"><div class="svc-open__grid"><div class="svc-open__copy">
-<p class="eyebrow t-kicker">Engenharia para empreendimentos públicos e privados</p>
-<h1 class="t-service" id="services-title">Projetos e serviços de engenharia para contratar, executar e conferir sua obra.</h1>
-<p class="section-lead svc-open__lead">A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Orçamentos, inspeções, perícias e avaliações completam a atuação nas decisões de investimento, contratação, execução e operação do empreendimento.</p>
+<p class="eyebrow t-kicker">{e(meta["eyebrow"])}</p>
+<h1 class="t-service" id="services-title">{e(meta["h1"])}</h1>
+<p class="section-lead svc-open__lead">{e(meta["lead"])}</p>
 <div class="svc-open__actions"><a class="button button-primary" data-asset-id="corporate_services_hub_v1" data-cta-id="services-proposal" data-hub-link="servicos-contato" data-route-family="servicos-corporativos" href="/triagem-tecnica/">Solicitar proposta <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="button button-secondary" href="#areas">Conhecer as áreas</a></div>
 </div><aside class="service-samples" aria-labelledby="services-brief-title">
 <p class="t-kicker">Entregas de engenharia</p><h2 id="services-brief-title">Conteúdo técnico para cada etapa</h2>
@@ -942,7 +945,7 @@ def render_pages() -> dict[str, str]:
     out: dict[str, str] = {}
 
     corporate_meta = hub(brand, "corporate_services")
-    body, items = _corporate_services_body()
+    body, items = _corporate_services_body(corporate_meta)
     out[corporate_meta["url"]] = _document(
         url=corporate_meta["url"],
         title=f"{corporate_meta['title']} | CONFENGE",
