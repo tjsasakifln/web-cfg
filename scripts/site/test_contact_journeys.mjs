@@ -372,7 +372,7 @@ async function researchContextJourneys(browser) {
           await page.goto(new URL(proof, base).href, { waitUntil: "domcontentloaded" });
           await inspectResearch("proof-arrival", proof, "im-relacoes-v1", "market-intelligence-sample.v1", "2026-10-14");
           if (touch) await activate(page, 'button[aria-controls="mobile-menu"]', touch);
-          await activate(page, `[data-cta-id="${touch ? "im-sample-mobile" : "im-sample-header"}"]`, touch);
+          await activate(page, touch ? '#mobile-menu a[href="#captura-estudo"]' : '.header-cta[href="#captura-estudo"]', touch);
           await inspectResearch("proof_after_cta", proof, "im-relacoes-v1", "market-intelligence-sample.v1", "2026-10-14");
         }
         required("research_context_no_lead_request", leadRequests === 0, String(leadRequests), context);
