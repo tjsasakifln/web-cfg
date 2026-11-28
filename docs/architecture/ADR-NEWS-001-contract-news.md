@@ -119,3 +119,13 @@ Conferir a versão editorial no artigo servido após reprocessar. Liberar a roti
 somente após verificar seus insumos reais e uma publicação controlada. O relatório
 de implantação deve distinguir código publicado, rotina habilitada e execução
 real comprovada.
+
+## Ajuste de 28/11/2026: diversidade de pauta e constância
+
+Decisão: EXECUTE_NOW (pedido do fundador). Frente: INBOUND ENGINE. Alavancas:
+distribuição e confiança. Evidência em 30 dias: distribuição de categorias, órgãos
+e UFs publicados e dias civis sem notícia inédita. A seleção deixa de ordenar só por
+valor: tema, órgão e UF menos publicados em 14 dias vêm primeiro, e uma contratação
+nova precede a migração editorial até a meta diária ser cumprida. Sem mudança de
+contrato, fonte ou categoria; ampliar além de contratos do PNCP exige nova família
+em `data/organic/public-family-registry.json` e ADR próprio. Reversão: reverter o PR.

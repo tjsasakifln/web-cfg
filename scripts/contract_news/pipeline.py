@@ -236,6 +236,23 @@ def _day_budget(ledger: dict, now: datetime) -> dict:
     return value
 
 
+DIVERSITY_WINDOW_DAYS = 14
+
+
+def _recent_mix(ledger: dict, now: datetime) -> dict:
+    """Counts of recently published categories, buyers and states (new stories only)."""
+    mix = {"category": {}, "buyer": {}, "state": {}}
+    since = now - timedelta(days=DIVERSITY_WINDOW_DAYS)
+    for row in ledger["articles"].values():
+        article = row["article"]
+        if timestamp(article["published_at"]) < since:
+            continue
+        for key, value in (("category", article["category"]), ("buyer", article["facts"]["buyer"]),
+                           ("state", article["facts"]["administrative_location"]["state"])):
+            mix[key][value] = mix[key].get(value, 0) + 1
+    return mix
+
+
 def _reserve_call(settings: Settings, ledger: dict, at: datetime) -> None:
     if _stopped(settings):
         raise NewsError("publication_disabled")
@@ -281,12 +298,23 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
         daily_target_met = any(editorial_day(timestamp(row["article"]["published_at"])) == today
                                for row in ledger["articles"].values())
 
+        recent = _recent_mix(ledger, now)
+
         def priority(fact: dict) -> tuple:
             existing = ledger["articles"].get(fact["id"])
             refresh = bool(existing and _needs_editorial_refresh(existing))
             complete = fact.get("editorial_context", {}).get("documents_status") == "complete"
-            return (refresh, bool(existing) if daily_target_met else existing is None, complete,
-                    Decimal(fact["value"]["amount"]), fact["source_published_at"])
+            # Until the civil day has a new story, an unpublished contract outranks
+            # editorial migrations so a rewrite backlog cannot starve daily cadence.
+            # Afterwards migrations resume first, as before.
+            lead = (refresh, bool(existing)) if daily_target_met else (existing is None, refresh)
+            # Among equals, prefer the theme, buyer and state published least in the
+            # recent window; value only breaks ties, so the feed is not one long run
+            # of the largest works.
+            spread = (-recent["category"].get(classify(fact) or "", 0),
+                      -recent["buyer"].get(fact["buyer"], 0),
+                      -recent["state"].get(fact["administrative_location"]["state"], 0))
+            return (*lead, complete, *spread, Decimal(fact["value"]["amount"]), fact["source_published_at"])
         candidates = sorted(facts, key=priority, reverse=True)
         # Rechecks advance an internal cursor even when public article bytes do not
         # change, so the same oldest identities cannot monopolize every batch.
