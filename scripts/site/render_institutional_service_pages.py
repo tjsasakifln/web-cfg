@@ -147,6 +147,9 @@ def render_hero(page: dict, document: str) -> str:
     value = f'<p class="measure">{esc(hero["value"])}</p>\n'
     hero_detail_before = value
     hero_detail_after = ""
+    if proof_link := hero.get("proof_link"):
+        proof_href = esc(local_bridge_href(proof_link["href"]))
+        hero_detail_after = f'<p class="svc-open__note"><a class="text-link" href="{proof_href}">{esc(proof_link["label"])}</a>.</p>\n'
     if proof := hero.get("proof"):
         proof_href = esc(local_bridge_href(proof["href"]))
         proof_image = esc(local_bridge_href(proof["image"]))

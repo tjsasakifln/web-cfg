@@ -54,7 +54,7 @@
   "pages": [
     {
       "id": "projects-hub",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-28",
       "route": "/projetos/",
       "breadcrumb": "Projetos",
       "title": "Projetos de engenharia e coordenação técnica",
@@ -211,7 +211,21 @@
         },
         {
           "question": "Preciso elaborar, revisar ou compatibilizar um projeto?",
-          "answer": "A elaboração desenvolve a disciplina. A revisão examina um projeto existente. A compatibilização trata os encontros entre disciplinas, como passagens de instalações pela estrutura. A proposta pode combinar esses trabalhos conforme o que já existe e a entrega necessária."
+          "answer": "A elaboração desenvolve a disciplina. A revisão examina um projeto existente. A compatibilização trata os encontros entre disciplinas, como passagens de instalações pela estrutura. A proposta pode combinar esses trabalhos conforme o que já existe e a entrega necessária.",
+          "links": [
+            {
+              "href": "/projetos-complementares-engenharia/",
+              "label": "Elaborar projetos complementares"
+            },
+            {
+              "href": "/revisao-tecnica-projetos-engenharia/",
+              "label": "Revisar um projeto existente"
+            },
+            {
+              "href": "/compatibilizacao-projetos-engenharia/",
+              "label": "Compatibilizar projetos de disciplinas diferentes"
+            }
+          ]
         }
       ],
       "related": [
@@ -754,16 +768,16 @@
           "body": "Confrontamos a resposta com os desenhos, modelos e memoriais atualizados e registramos o que foi incorporado ou segue pendente."
         }
       ],
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-28",
       "route": "/projetos/coordenacao-multidisciplinar/",
       "parent": "/projetos/",
       "breadcrumb": "Coordenação multidisciplinar",
       "title": "Coordenação multidisciplinar de projetos",
-      "description": "Coordenação multidisciplinar de projetos: premissas, interfaces, interferências e revisões organizadas entre arquitetura, estruturas e instalações.",
+      "description": "Coordenação multidisciplinar para equipes de projeto. Defina marcos, responsáveis e regras de troca e acompanhe decisões a cada revisão.",
       "eyebrow": "Integração de projetos",
-      "h1": "Coordenação de projetos para resolver conflitos entre disciplinas.",
-      "lead": "A CONFENGE coordena as decisões entre arquitetura, estruturas, instalações e infraestrutura. Uma matriz de interfaces, o registro de interferências e o controle de revisões mostram quem resolve cada ponto e qual versão orienta o conjunto.",
-      "summary": "A coordenação relaciona decisões de projeto a seus efeitos em execução, operação e custo. O acompanhamento organiza prioridades, responsabilidades e revisões para que as soluções sejam incorporadas ao conjunto.",
+      "h1": "Coordenação de projetos entre disciplinas e etapas",
+      "lead": "Para equipes que precisam alinhar arquitetura, engenharia e implantação a cada emissão. A CONFENGE acompanha as decisões ao longo das revisões. O plano de coordenação e o registro de revisões mostram responsáveis, marcos e versões.",
+      "summary": "A proposta define as regras de troca e em quais etapas os responsáveis conferem o que foi incorporado ou ainda depende de decisão.",
       "cta": "Solicitar proposta",
       "hero_note": "Conte quais disciplinas participam, a fase atual e o que precisa ser entregue. Podemos integrar projetos próprios e de terceiros no mesmo escopo de coordenação.",
       "section_order": [
@@ -892,8 +906,14 @@
           "answer": "A autoria de cada disciplina permanece identificada. A coordenação organiza referências, decisões e revisões entre os responsáveis. A proposta distingue quem projeta, quem coordena, quem revisa e quem responde tecnicamente por cada entrega."
         },
         {
-          "question": "O trabalho termina em uma lista de interferências?",
-          "answer": "A coordenação relaciona cada questão à localização, às disciplinas envolvidas e ao responsável pela resposta. A condução acompanha as decisões e a incorporação nas revisões previstas na contratação, para que o registro mostre o que foi resolvido e o que ainda depende de ação."
+          "question": "Coordenação de projetos e compatibilização são o mesmo serviço?",
+          "answer": "A coordenação organiza o trabalho entre as equipes ao longo das emissões. A compatibilização cruza as peças disponíveis para identificar interfaces, encaminhar ajustes e conferir o que foi resolvido. A proposta pode reunir os dois trabalhos conforme a fase do empreendimento.",
+          "links": [
+            {
+              "href": "/compatibilizacao-projetos-engenharia/",
+              "label": "Ver a compatibilização de projetos já desenvolvidos"
+            }
+          ]
         }
       ],
       "related": [

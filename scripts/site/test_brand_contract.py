@@ -204,6 +204,32 @@ def test_offer_pages_exist_with_canonical():
         assert "extra-cli" not in html.lower()
 
 
+def test_service_directory_names_distinct_jobs_in_rendered_copy_and_schema():
+    page = (ROOT / "servicos" / "index.html").read_text(encoding="utf-8")
+    assert 'id="services-title">Serviços de engenharia, perícias e inteligência técnica</h1>' in page
+    graph = []
+    for text in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', page):
+        graph.extend(json.loads(text).get("@graph", []))
+    directory = next(item for item in graph if item.get("@type") == "ItemList")
+    items = {x["url"]: x["name"] for x in directory["itemListElement"]}
+    assert items["https://confenge.com.br/revisao-tecnica-projetos-engenharia/"] == "Revisão técnica de projetos"
+    assert items["https://confenge.com.br/compatibilizacao-projetos-engenharia/"] == "Compatibilização de projetos"
+    assert items["https://confenge.com.br/inteligencia/"] == "Inteligência de mercado sob encomenda"
+
+
+def test_public_works_openings_distinguish_stage_and_use_relevant_proof_and_tools():
+    works = (ROOT / "servicos-obras-publicas" / "index.html").read_text(encoding="utf-8")
+    problems = (ROOT / "problemas-que-resolvemos" / "index.html").read_text(encoding="utf-8")
+    tools = (ROOT / "ferramentas" / "index.html").read_text(encoding="utf-8")
+    hero = works.split('class="svc-open"', 1)[1].split("</section>", 1)[0]
+    assert "Antes da disputa" in hero and "Na execução" in hero
+    assert 'href="#situacao-edital"' in hero and 'href="#situacao-orgao"' in hero
+    assert 'href="/servicos-obras-publicas/#exemplo-demonstrativo">Veja um dossiê demonstrativo' in hero
+    assert 'id="exemplo-demonstrativo"' in works
+    assert 'href="/ferramentas/#obras">ferramentas para obras e contratos' in problems
+    assert 'id="obras"' in tools
+
+
 def test_contract_defense_headline_matches_visible_h1():
     offer = next(o for o in load_brand()["offers"] if o["id"] == "contract-defense")
     html = (ROOT / offer["url"].strip("/") / "index.html").read_text(encoding="utf-8")

@@ -10,6 +10,19 @@ ROUTE = ROOT / "ferramentas" / "visualizador-nuvem-pontos"
 
 
 class PointCloudViewerTests(unittest.TestCase):
+    def test_demo_discloses_scope_and_hands_off_own_files_to_profile(self):
+        html = (ROUTE / "index.html").read_text(encoding="utf-8")
+        intro = html.split('<div class="aec-intro">', 1)[1].split("</div>", 1)[0]
+        self.assertIn("<title>Visualizador de nuvem de pontos 3D: demonstração | CONFENGE</title>", html)
+        self.assertIn("<h1>Explore uma nuvem de pontos 3D de exemplo</h1>", intro)
+        self.assertIn("amostra sintética", intro)
+        self.assertRegex(intro, r'href="/bim/web/oficina\.html#perfil"[^>]*>Extraia um perfil do seu arquivo XYZ ou COPC \(\.laz\)')
+        self.assertIn("Confira quantos pontos ficaram na faixa.", intro)
+        self.assertIn("As cotas estão no CSV, conforme as condições de exportação da ferramenta.", intro)
+        destination = (ROOT / "bim" / "web" / "oficina.html").read_text(encoding="utf-8")
+        self.assertIn('id="perfil" href="#perfil"', destination)
+        self.assertIn('name="robots" content="noindex, follow"', destination)
+
     def test_route_is_static_and_local_only(self):
         html = (ROUTE / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('type="file"', html)

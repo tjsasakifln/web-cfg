@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from scripts.site.search_metadata import normalize_metadata_html
 from scripts.site.test_report_model_599 import assert_only_navigation_disclosures
 
 
@@ -148,6 +149,29 @@ def test_every_model_is_direct_public_html_without_friction() -> None:
         assert lowered.index("<form") > lowered.index("<article"), slug
         # The em dash gate covers /casos/; keep the family clean at source.
         assert "\u2014" not in html, slug
+
+
+def test_contracts_due_demonstrator_promises_review_of_recorded_expirations() -> None:
+    slug = "modelo-contratos-vincendos-relicitacao"
+    route = f"/casos/{slug}/"
+    html = _html(slug)
+    title = "Contratos públicos a vencer: demonstrativo de análise | CONFENGE"
+    headline = "Demonstrativo de contratos públicos a vencer"
+    assert f"<title>{title}</title>" in html
+    assert f"<h1>{headline}</h1>" in html
+    assert normalize_metadata_html(html, route) == html
+
+    schema = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', html).group(1))["@graph"]
+    report = next(node for node in schema if node.get("@type") == "Report")
+    assert report["headline"] == headline
+    assert report["name"] == "Radar de Contratos Próximos da Renovação"
+
+    lead = re.search(r'<p class="report-lead">(.+?)</p>', html).group(1)
+    assert lead.startswith("Saiba quais contratos vale conferir antes de mobilizar a equipe.")
+    assert "calendário com fontes" in lead and "indicar o que verificar em seguida" in lead
+    assert lead.endswith("Vencimento não indica renovação nem novo edital.")
+    assert "antes que o edital apareça" not in html.casefold()
+    assert "uma janela vai abrir" not in html.casefold()
 
 
 def test_every_model_is_irreversibly_de_identified() -> None:

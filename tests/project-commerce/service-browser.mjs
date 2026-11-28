@@ -380,6 +380,19 @@ async function assertOversizeMobileProposal() {
     }
     assert(message.includes(notes), 'preparing the specific proposal preserves existing notes');
 
+    // Focus changes before the CSS scroll finishes. Return to the same
+    // control only after reaching the form so the second touch hits the CTA.
+    await page.waitForFunction(() => {
+      const field = document.getElementById('nome').getBoundingClientRect();
+      return field.top >= 0 && field.bottom <= innerHeight;
+    });
+    await page.$eval('#rp-review-button', node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForFunction(() => {
+      const button = document.getElementById('rp-review-button');
+      const { left, top, width, height } = button.getBoundingClientRect();
+      const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+      return hit && button.contains(hit);
+    });
     await page.tap('#rp-review-button');
     await page.waitForFunction(() => document.activeElement?.id === 'nome');
     await page.waitForNetworkIdle({ idleTime: 100 });

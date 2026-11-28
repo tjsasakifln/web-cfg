@@ -852,6 +852,11 @@
       || sanitizeAttr(searchParams.get('origem') || hashParams.get('origem'), 'origem');
     const mensagem = document.getElementById('mensagem');
     const form = document.querySelector('form[name="diagnostico-b2g"], form[name="diagnostico-confenge"]');
+    // A pesquisa sob encomenda declara o recorte e, quando há amostra, a
+    // evidência da própria página. A atribuição de primeiro toque ainda viaja,
+    // mas o assunto de um contato anterior não é uma necessidade deste pedido.
+    const ownsResearchContext = form?.getAttribute('data-intent') === 'market_research_scope'
+      && form.getAttribute('data-route-family') === 'inteligencia-mercado';
     // BOFU-FECHAMENTO-20260919 (PUBLICAS-02): um CTA de OUTRA rota com
     // data-contract-event guarda {rota-alvo, evento} em sessionStorage no
     // clique (o href interno fica canonico, sem query string, como manda
@@ -888,6 +893,9 @@
     if (preselect) applyDatasetToForm({ dataset: { contractEvent: preselect.contract_event } });
     const ensureHidden = (fname, fval, force = false) => {
       if (!form || fval == null || fval === '') return;
+      // Os dois preenchimentos pSEO (nav e form) passam por esta fronteira.
+      if (ownsResearchContext && PSEO_ATTR_KEYS.includes(fname)
+        && !FIRST_TOUCH_KEYS.includes(fname) && fname !== 'correlation_id') return;
       let input = form.querySelector(`input[name="${fname}"]`);
       if (!input) {
         input = document.createElement('input');
@@ -1045,7 +1053,7 @@
       // only query/storage here left the visible select blank when storage
       // was denied even though the hidden journey already held the service.
       const journeyParam = fromUrl.jornada || storedPseo.jornada || storedPseo.journey;
-      if (journeyParam) applyJourneyToForm(journeyParam);
+      if (!ownsResearchContext && journeyParam) applyJourneyToForm(journeyParam);
       const stage = form.querySelector('#estagio');
       if (stage) {
         let previousStage = stage.value || '';
@@ -1060,7 +1068,7 @@
         });
       }
     }
-    if (mensagem && (tema || storedPseo.tema) && !mensagem.value) {
+    if (!ownsResearchContext && mensagem && (tema || storedPseo.tema) && !mensagem.value) {
       const t = tema || storedPseo.tema;
       mensagem.value = automaticMessageForTheme(t);
       mensagem.focus();

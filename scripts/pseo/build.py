@@ -42,6 +42,8 @@ MARKET_INTELLIGENCE_MATERIAL_DATE = "2026-10-14"
 MARKET_INTELLIGENCE_EDITORIAL_DATES = {
     "/inteligencia/": "2026-11-28",
     "/inteligencia/mercados/": "2026-11-28",
+    "/inteligencia/acompanhamento/": "2026-11-28",
+    "/inteligencia/pesquisa-sob-encomenda/": "2026-11-28",
 }
 MARKET_INTELLIGENCE_COMMERCIAL_ROUTES = (
     "/inteligencia/",
@@ -195,6 +197,12 @@ def _market_intelligence_family_content(
     )
     limit_items = "".join(f"<li>{escape(item)}</li>" for item in limits)
     related_sample = ('<p><a class="text-link" href="/inteligencia/fornecedores-climatizacao-contratos-publicos/">Ver cinco contratos de climatização verificados</a></p>' if path == "/inteligencia/orgaos/" else "")
+    self_service = (
+        '<p>Quer consultar contratos por conta própria? '
+        '<a class="text-link" href="/ferramentas/radar-mercado-publico/">Abra o Radar de Mercado Público</a>. '
+        'O estudo contratado compara cortes para a sua decisão.</p>'
+        if path == "/inteligencia/acompanhamento/" else ""
+    )
     capture_options = {
         name: value for name, value in (
             ("message_example", message_example), ("whatsapp_message", whatsapp_message),
@@ -203,7 +211,7 @@ def _market_intelligence_family_content(
     return f'''<section aria-labelledby="entrega-title" class="sec"><div class="container">
 <header class="sec-head sec-head--split"><span class="t-kicker">Decisão e entrega</span><h2 class="t-editorial" id="entrega-title">{escape(decision)}</h2><p>{escape(decision_intro)}</p></header>
 <ol class="list-ruled">{deliverable_items}</ol></div></section>
-<section aria-labelledby="utilidade-title" class="sec sec--soft"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Exemplo e aceite</span><h2 class="t-editorial" id="utilidade-title">O que será possível conferir antes de aceitar a entrega</h2><p>{escape(example)}</p></header><div class="conditions"><p>{escape(acceptance)}</p><p><strong>Consulta ao PNCP não substitui esta entrega.</strong> {escape(pncp_difference)}</p></div></div></section>
+<section aria-labelledby="utilidade-title" class="sec sec--soft"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Exemplo e aceite</span><h2 class="t-editorial" id="utilidade-title">O que será possível conferir antes de aceitar a entrega</h2><p>{escape(example)}</p></header><div class="conditions"><p>{escape(acceptance)}</p><p><strong>Consulta ao PNCP não substitui esta entrega.</strong> {escape(pncp_difference)}</p>{self_service}</div></div></section>
 <section aria-labelledby="adaptacao-title" class="sec sec--soft"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Aplicação ao seu caso</span><h2 class="t-editorial" id="adaptacao-title">Insumos que definem este recorte</h2><p>{escape(adaptation_intro)}</p></header><div class="grid-2">{adaptation_cards}</div></div></section>
 <section aria-labelledby="limites-title" class="sec"><div class="container"><div class="conditions"><h2 class="t-editorial" id="limites-title">O que os dados não autorizam concluir sozinhos</h2><ul>{limit_items}</ul></div></div></section>
 {related_sample}
@@ -723,24 +731,24 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
 ),
         (
             "/inteligencia/acompanhamento/",
-            "Oportunidades e acompanhamento de mercado | CONFENGE",
-            "Pesquisa de oportunidades entre fornecedores do governo",
-            "Acompanhamento contratado de mudanças, contratos recentes, términos previstos e necessidades complementares.",
-            "A CONFENGE define com o contratante o tema, as fontes, a frequência possível e o formato de cada atualização. "
-            "O trabalho pode investigar compras planejadas quando disponíveis e desdobramentos de contratos recentes, sem "
-            "tratar vencimento como compra aberta nem prometer alerta automático.",
+            "Acompanhamento de contratações públicas sob encomenda | CONFENGE",
+            "Acompanhe mudanças em contratações públicas",
+            "Para quem fornece ao setor público. Receba uma linha de base e comparações com fontes e datas de corte para decidir o que acompanhar.",
+            "Para empresas que vendem ao setor público e precisam decidir o que acompanhar. A CONFENGE entrega uma linha "
+            "de base e compara o que mudou em compras planejadas quando publicadas, contratos recentes e términos "
+            "previstos. Cada atualização contratada identifica fontes, data de corte e o que vale verificar.",
             [],
             [("Início", "/"), ("Inteligência", "/inteligencia/"), ("Acompanhamento", None)],
             None,
 ),
         (
             "/inteligencia/pesquisa-sob-encomenda/",
-            "Pesquisa sob encomenda e uso institucional | CONFENGE",
-            "Pesquisa de mercado para consultorias e associações",
-            "Pesquisa de mercado para consultorias e associações.",
-            "O trabalho pode resultar em relatório reservado, base curada, exportação, atualização ou licença não exclusiva "
-            "de uma análise própria. A proposta define a finalidade, os participantes autorizados e os direitos de uso, sem "
-            "anunciar competência regulada que o estudo não exige nem comprova.",
+            "Pesquisa de mercado sob encomenda | CONFENGE",
+            "Pesquisa de mercado sob encomenda para uso institucional",
+            "Estudos de contratações públicas para consultorias, associações e fabricantes. Relatório ou base curada com método, fontes e condições de uso.",
+            "Para consultorias, associações, redes e fabricantes que precisam responder a uma pergunta sobre um setor. "
+            "A CONFENGE analisa registros de contratações públicas e entrega, conforme a proposta, um relatório ou uma "
+            "base curada com recorte, fontes e condições de uso.",
             [],
             [("Início", "/"), ("Inteligência", "/inteligencia/"), ("Pesquisa sob encomenda", None)],
             None,
@@ -895,6 +903,8 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
             pncp_difference="A consulta pontual não preserva uma linha de base nem compara cortes. O acompanhamento contratado registra o que mudou e por que isso altera, ou não, a prioridade definida pelo cliente.",
             decision_intro="O acompanhamento parte de uma linha de base e registra somente mudanças que alteram uma decisão recorrente. A proposta define tema, fontes, corte inicial, critério de mudança e formato de cada atualização.",
             adaptation_intro="Tema, gatilho, estabilidade das fontes e rotina de decisão determinam se a atualização é útil e qual frequência pode ser combinada.",
+            message_example="Ex.: fornecemos manutenção de equipamentos em Santa Catarina. Queremos comparar novos contratos e términos previstos para decidir quais órgãos investigar no próximo trimestre.",
+            whatsapp_message="Olá, CONFENGE. Quero uma proposta de acompanhamento de contratações públicas. Produto ou serviço: __. Região: __. O que muda minha decisão: __.",
         ),
         "/inteligencia/precos/": _market_intelligence_family_content(
             path="/inteligencia/precos/",
@@ -955,6 +965,8 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
             pncp_difference="A fonte pública pode ter método e condições de dados abertos próprios. A encomenda define o recorte, a interpretação, o formato e a licença da análise produzida pela CONFENGE; circulação além do uso previsto é tratada na proposta.",
             decision_intro="O estudo transforma uma pergunta institucional em relatório, base curada, atualização ou análise licenciada para o uso combinado. A proposta define participantes, fontes, formato, revisões e direitos sobre a análise própria.",
             adaptation_intro="Público, finalidade, formato e circulação prevista determinam a entrega e os direitos de uso da análise, sem alterar as condições da fonte pública.",
+            message_example="Ex.: queremos entender quais tipos de equipamento foram comprados no último ano em uma região. O relatório será usado em um planejamento ou apresentação interna.",
+            whatsapp_message="Olá, CONFENGE. Quero uma proposta de pesquisa de mercado sob encomenda. Pergunta a responder: __. Quem usará o estudo: __. Uso previsto: __.",
         ),
     }
     commercial_assets = {
@@ -962,9 +974,9 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
         "/inteligencia/orgaos/": ("im-clientes-v1", "Solicitar meu mapeamento", "/inteligencia/relacoes-compradores-fornecedores/", "Examinar uma análise de empresas"),
         "/inteligencia/mercados/": ("im-mercados-v1", "Solicitar estudo para meu mercado", MARKET_INTELLIGENCE_APPROVED_ANALYSES[0][0], "Ver a amostra de climatização"),
         "/inteligencia/concorrencia/": ("im-concorrencia-v1", "Analisar concorrentes e empresas", "/inteligencia/relacoes-compradores-fornecedores/", "Examinar empresas verificadas"),
-        "/inteligencia/acompanhamento/": ("im-acompanhamento-v1", "Definir acompanhamento", "/inteligencia/composicao-contratos-amostra/", "Examinar uma análise pública"),
+        "/inteligencia/acompanhamento/": ("im-acompanhamento-v1", "Solicitar proposta de acompanhamento", "/inteligencia/composicao-contratos-amostra/", "Conferir vigências na amostra pública"),
         "/inteligencia/precos/": ("im-precos-v1", "Contratar pesquisa de preços", "/inteligencia/composicao-contratos-amostra/", "Examinar valores e condições"),
-        "/inteligencia/pesquisa-sob-encomenda/": ("im-institucional-v1", "Contratar pesquisa", "/inteligencia/relacoes-compradores-fornecedores/", "Examinar uma análise pública"),
+        "/inteligencia/pesquisa-sob-encomenda/": ("im-institucional-v1", "Solicitar proposta de pesquisa", "/inteligencia/relacoes-compradores-fornecedores/", "Ver método e fontes em uma análise pública"),
     }
 
     for path, title, h1, desc, intro, items, crumbs, ptype in hubs:
@@ -1003,6 +1015,16 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
                 hero_cta["proof_note"] = (
                     "Amostra de cinco contratos públicos do PNCP, conferidos em 14/10/2026. "
                     "Veja como distinguimos fornecimento, instalação e manutenção quando o documento permite."
+                )
+            elif path == "/inteligencia/acompanhamento/":
+                hero_cta["proof_note"] = (
+                    "A amostra documenta assinatura e vigência de dez contratos. "
+                    "Ela mostra como conferir uma linha de base, sem representar uma série de atualizações."
+                )
+            elif path == "/inteligencia/pesquisa-sob-encomenda/":
+                hero_cta["proof_note"] = (
+                    "A análise pública mostra o recorte, as fontes e o que foi conferido contrato a contrato. "
+                    "Ela exemplifica o método de pesquisa."
                 )
             empty_cta = _market_intelligence_next_step(label)
             eyebrow = "Inteligência de mercado sob encomenda"

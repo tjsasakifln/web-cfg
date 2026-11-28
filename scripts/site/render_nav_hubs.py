@@ -691,6 +691,7 @@ def _services_body(brand: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
 <a class="button button-secondary" data-asset-family="hub" data-asset-id="servicos-obras-publicas" data-cta-id="hub-servicos-registrar-evento" data-cta-position="hub_services" data-event-name="cta_click" data-journey="contrato" data-route-family="servicos-obras-publicas" href="#captura-contrato">Solicitar proposta</a>
 </div>
 <p class="section-proof svc-open__note">{_proof_html(meta)}</p>
+<p class="t-caption">Se a decisão ainda é disputar ou recusar, veja o <a class="text-link" href="#situacao-edital">apoio para analisar o edital</a>.</p>
 <p class="t-caption">Para órgãos públicos, apoiamos a preparação técnica da contratação. Veja <a href="#situacao-orgao">planejamento de obra pública</a>.</p>
 </div>
 <aside class="aside-note" aria-labelledby="hub-route-title">
@@ -887,25 +888,27 @@ def _problems_body(brand: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
     )
 
 
-def _corporate_services_body() -> tuple[str, list[dict[str, str]]]:
+def _corporate_services_body(meta: dict) -> tuple[str, list[dict[str, str]]]:
     """Institutional services hub: disciplines and technical fronts, not a
     numbered classifieds list of isolated buyer problems."""
     items = [
         {"name": "Projetos de engenharia", "url": "/projetos-complementares-engenharia/"},
-        {"name": "Revisão e compatibilização", "url": "/revisao-tecnica-projetos-engenharia/"},
+        {"name": "Revisão técnica de projetos", "url": "/revisao-tecnica-projetos-engenharia/"},
+        {"name": "Compatibilização de projetos", "url": "/compatibilizacao-projetos-engenharia/"},
         {"name": "Quantitativos e orçamento", "url": "/quantitativos-orcamento-obras/"},
         {"name": "Inspeção e diagnóstico", "url": "/inspecao-diagnostico-edificacoes/"},
         {"name": "Assistência técnica em disputas", "url": "/assistencia-tecnica-pericial-engenharia/"},
         {"name": "Avaliação de imóvel", "url": "/avaliacao-imoveis-urbanos/"},
         {"name": "Segurança do trabalho", "url": "/seguranca-trabalho-apoio-tecnico/"},
         {"name": "Obras públicas", "url": "/servicos-obras-publicas/"},
+        {"name": "Inteligência de mercado sob encomenda", "url": "/inteligencia/"},
     ]
     return (
-        """<section aria-labelledby="services-title" class="svc-open">
+        f"""<section aria-labelledby="services-title" class="svc-open">
 <div class="container"><div class="svc-open__grid"><div class="svc-open__copy">
-<p class="eyebrow t-kicker">Engenharia para empreendimentos públicos e privados</p>
-<h1 class="t-service" id="services-title">Projetos e serviços de engenharia para contratar, executar e conferir sua obra.</h1>
-<p class="section-lead svc-open__lead">A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Orçamentos, inspeções, perícias e avaliações completam a atuação nas decisões de investimento, contratação, execução e operação do empreendimento.</p>
+<p class="eyebrow t-kicker">{e(meta["eyebrow"])}</p>
+<h1 class="t-service" id="services-title">{e(meta["h1"])}</h1>
+<p class="section-lead svc-open__lead">{e(meta["lead"])}</p>
 <div class="svc-open__actions"><a class="button button-primary" data-asset-id="corporate_services_hub_v1" data-cta-id="services-proposal" data-hub-link="servicos-contato" data-route-family="servicos-corporativos" href="/triagem-tecnica/">Solicitar proposta <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="button button-secondary" href="#areas">Conhecer as áreas</a></div>
 </div><aside class="service-samples" aria-labelledby="services-brief-title">
 <p class="t-kicker">Entregas de engenharia</p><h2 id="services-brief-title">Conteúdo técnico para cada etapa</h2>
@@ -925,7 +928,7 @@ def _corporate_services_body() -> tuple[str, list[dict[str, str]]]:
 </section>
 <section aria-labelledby="areas-title" class="sec" id="areas"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Áreas de atuação</span><div><h2 class="t-editorial" id="areas-title">Qual serviço você procura?</h2><p>Escolha a situação mais próxima da sua para conhecer as entregas e solicitar uma proposta.</p></div></header>
 <div class="grid-3">
-<article class="corporate-service-row" id="servico-projeto"><span class="t-kicker">Projetos</span><h3>Estruturas, instalações e infraestrutura</h3><p>Concepção, análise, dimensionamento, detalhamento e coordenação para edificações, infraestrutura e indústria. Estruturas em concreto, aço, pré-moldados e fundações; instalações elétricas, hidrossanitárias, mecânicas, incêndio, automação e sistemas especiais; implantação, drenagem, vias, saneamento e contenções.</p><p id="servico-revisao">A revisão técnica confere critérios e documentos de projeto já desenvolvidos.</p><p id="servico-compatibilizacao">A compatibilização coordena os encontros entre disciplinas para orientar os ajustes necessários.</p><div class="contact-actions"><a class="list-ruled__action" data-asset-id="corporate_services_hub_v1" data-cta-id="services-private-elaboration" data-hub-link="servicos-complementares-landing" data-route-family="servicos-corporativos" href="/projetos-complementares-engenharia/">Conhecer projetos de engenharia <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="text-link" href="/projetos/">Ver disciplinas de projeto</a><a class="text-link" href="/parcerias-engenharia/">Parcerias de engenharia</a></div></article>
+<article class="corporate-service-row" id="servico-projeto"><span class="t-kicker">Projetos</span><h3>Estruturas, instalações e infraestrutura</h3><p>Concepção, análise, dimensionamento, detalhamento e coordenação para edificações, infraestrutura e indústria. Estruturas em concreto, aço, pré-moldados e fundações; instalações elétricas, hidrossanitárias, mecânicas, incêndio, automação e sistemas especiais; implantação, drenagem, vias, saneamento e contenções.</p><p id="servico-revisao">A <a class="text-link" href="/revisao-tecnica-projetos-engenharia/">revisão técnica de projetos</a> confere critérios e documentos de projeto já desenvolvidos.</p><p id="servico-compatibilizacao">A <a class="text-link" href="/compatibilizacao-projetos-engenharia/">compatibilização de projetos</a> cruza peças de disciplinas diferentes para orientar os ajustes necessários.</p><div class="contact-actions"><a class="list-ruled__action" data-asset-id="corporate_services_hub_v1" data-cta-id="services-private-elaboration" data-hub-link="servicos-complementares-landing" data-route-family="servicos-corporativos" href="/projetos-complementares-engenharia/">Conhecer projetos de engenharia <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="text-link" href="/projetos/">Ver disciplinas de projeto</a><a class="text-link" href="/parcerias-engenharia/">Parcerias de engenharia</a></div></article>
 <article class="corporate-service-row" id="servico-orcamento" data-hub-link="servicos-orcamento"><span class="t-kicker">Coordenação e orçamento</span><h3>Revisão, compatibilização, quantitativos e orçamento</h3><p>Conferimos projetos recebidos, coordenamos interfaces entre disciplinas e transformamos definições técnicas em quantitativos, memória de cálculo e orçamento para comparar propostas, contratar e planejar a execução.</p><div class="contact-actions"><a class="list-ruled__action" data-hub-link="servicos-revisao-landing" href="/revisao-tecnica-projetos-engenharia/">Revisar um projeto <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="text-link" data-hub-link="servicos-compat-landing" href="/compatibilizacao-projetos-engenharia/">Compatibilizar disciplinas</a><a class="text-link" href="/quantitativos-orcamento-obras/">Quantitativos e orçamento</a></div></article>
 <article class="corporate-service-row" id="servico-diagnostico"><span class="t-kicker">Condição, prova e operação</span><h3>Inspeção, assistência técnica e segurança do trabalho</h3><p>Inspecionamos e diagnosticamos condições de edificações, organizamos análises técnicas para disputas e desenvolvemos documentação de segurança do trabalho. São frentes distintas, conduzidas conforme a decisão e a responsabilidade técnica necessárias.</p><p id="servico-pericia">A assistência técnica organiza evidências e análise de engenharia para a posição da parte.</p><p id="servico-sst">A documentação de segurança do trabalho é elaborada ou revisada para a atividade contratada. Em reclamação ou perícia trabalhista com componente de SST, a assistência técnica é distinta da documentação preventiva: antes de receber material sensível, verificamos conflito, sigilo, partes e etapa do caso.</p><div class="contact-actions"><a class="list-ruled__action" data-hub-link="servicos-inspecao-landing" href="/inspecao-diagnostico-edificacoes/">Inspeção e diagnóstico <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="text-link" data-hub-link="servicos-pericia-landing" href="/assistencia-tecnica-pericial-engenharia/">Assistência técnica de engenharia</a><a class="text-link" data-asset-id="corporate_services_hub_v1" data-hub-link="servicos-sst-labor-assistance" data-journey="pericia" data-route-family="assistencia-tecnica-pericia-trabalhista" data-tema="Assistência técnica trabalhista em SST" data-origem="/servicos/" data-origin-url="/servicos/" href="/assistencia-tecnica-pericia-trabalhista/">Assistência trabalhista em SST</a><a class="text-link" data-hub-link="servicos-sst-landing" data-cta-id="services-sst-hub" data-cta-position="service_directory" data-event-name="cta_click" data-journey="sst" data-route-family="seguranca-trabalho-apoio-tecnico" data-tema="Documentação técnica de SST" href="/seguranca-trabalho-apoio-tecnico/">Documentação de segurança do trabalho</a></div></article>
 <article class="corporate-service-row" id="servico-avaliacao"><span class="t-kicker">Avaliação de imóveis</span><h3>Valor relacionado ao imóvel, à finalidade e à data-base.</h3><p>A avaliação de imóvel urbano apoia negociação, compra e venda, partilha ou inventário, garantia e análise patrimonial ou de desapropriação. A finalidade e a data-base orientam o método, os dados de mercado e a estrutura do documento.</p><p>O documento reúne identificação do objeto, finalidade, data-base, método, dados e fontes, análise e conclusão com suas condições de uso. Uma opinião preliminar de valor tem finalidade e profundidade diferentes de uma avaliação formal.</p><p class="conditions">A proposta define o imóvel urbano e a finalidade, os documentos disponíveis, a vistoria e as limitações de acesso, o método e a responsabilidade técnica, com habilitação e ART quando aplicáveis ao ato e à atribuição, além da verificação de conflito. Avaliações rurais, em massa e fora do Brasil exigem métodos e condições específicos e não integram este recorte.</p><div class="contact-actions"><a class="list-ruled__action" data-asset-id="corporate_services_hub_v1" data-route-family="servicos-corporativos" data-cta-id="services-property-valuation" href="/triagem-tecnica/#avaliacao-imovel">Conversar sobre a avaliação <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="text-link" data-asset-id="corporate_services_hub_v1" data-hub-link="servicos-avaliacao" data-journey="avaliacao" data-route-family="avaliacao-imoveis-urbanos" data-tema="Avaliação de imóveis urbanos" data-origem="/servicos/" data-origin-url="/servicos/" href="/avaliacao-imoveis-urbanos/">Conhecer a avaliação de imóvel urbano</a></div></article>
@@ -942,7 +945,7 @@ def render_pages() -> dict[str, str]:
     out: dict[str, str] = {}
 
     corporate_meta = hub(brand, "corporate_services")
-    body, items = _corporate_services_body()
+    body, items = _corporate_services_body(corporate_meta)
     out[corporate_meta["url"]] = _document(
         url=corporate_meta["url"],
         title=f"{corporate_meta['title']} | CONFENGE",

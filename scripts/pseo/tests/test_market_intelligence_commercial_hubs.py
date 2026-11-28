@@ -20,9 +20,9 @@ EXPECTED_H1 = {
     "/inteligencia/orgaos/": "Mapeamento de distribuidores e clientes para sua empresa",
     "/inteligencia/mercados/": "Estudo de mercado para expansão comercial",
     "/inteligencia/concorrencia/": "Análise de concorrentes e carteira pública de empresas",
-    "/inteligencia/acompanhamento/": "Pesquisa de oportunidades entre fornecedores do governo",
+    "/inteligencia/acompanhamento/": "Acompanhe mudanças em contratações públicas",
     "/inteligencia/precos/": "Pesquisa de preços e condições de fornecimento",
-    "/inteligencia/pesquisa-sob-encomenda/": "Pesquisa de mercado para consultorias e associações",
+    "/inteligencia/pesquisa-sob-encomenda/": "Pesquisa de mercado sob encomenda para uso institucional",
 }
 
 
@@ -80,7 +80,10 @@ def test_commercial_sitemap_is_finite_and_uses_material_date(monkeypatch, tmp_pa
         route for route, _title, _summary in pseo_build.MARKET_INTELLIGENCE_APPROVED_ANALYSES
     )
     assert sitemap.count("<url>") == len(public_routes)
-    updated = {"/inteligencia/", "/inteligencia/mercados/"}
+    updated = {
+        "/inteligencia/", "/inteligencia/mercados/",
+        "/inteligencia/acompanhamento/", "/inteligencia/pesquisa-sob-encomenda/",
+    }
     for route in public_routes:
         material_date = "2026-11-28" if route in updated else "2026-10-14"
         assert f"<loc>https://confenge.com.br{route}</loc>\n <lastmod>{material_date}</lastmod>" in sitemap
@@ -118,3 +121,34 @@ def test_only_approved_analyses_render_in_the_public_proof_block():
         assert f'href="{route}"' in html
         assert title in html
     assert "/inteligencia/valor-tipico-contratos-pavimentacao/" not in html
+
+
+def test_followup_and_institutional_briefs_offer_distinct_jobs_and_channels(monkeypatch, tmp_path: Path):
+    monkeypatch.setattr(pseo_build, "ROOT", tmp_path)
+    pseo_build.render_hubs([])
+    cases = {
+        "/inteligencia/acompanhamento/": (
+            "compras planejadas quando publicadas", "sem representar uma série de atualizações",
+            "/inteligencia/composicao-contratos-amostra/", "Solicitar proposta de acompanhamento",
+            "Produto ou serviço: __. Região: __. O que muda minha decisão: __.",
+        ),
+        "/inteligencia/pesquisa-sob-encomenda/": (
+            "consultorias, associações, redes e fabricantes", "exemplifica o método de pesquisa",
+            "/inteligencia/relacoes-compradores-fornecedores/", "Solicitar proposta de pesquisa",
+            "Pergunta a responder: __. Quem usará o estudo: __. Uso previsto: __.",
+        ),
+    }
+    for route, (job, proof_limit, proof, cta, whatsapp) in cases.items():
+        page = _page(tmp_path, route)
+        hero = page.split('<header class="content-hero article-hero">', 1)[1].split("</header>", 1)[0]
+        assert job in hero and proof_limit in hero
+        assert f'href="{proof}"' in hero
+        assert re.search(r'<a\b[^>]*data-cta-position="hero"[^>]*href="#captura-estudo">\s*' + re.escape(cta) + r'\s*<', hero)
+        assert page.count('id="captura-estudo-exemplo"') == 1
+        assert re.search(r'<textarea\b[^>]*id="mensagem"[^>]*aria-describedby="captura-estudo-exemplo"', page)
+        assert whatsapp in unquote(page)
+        assert f'name="origem" value="{route}"' in page
+        assert '"dateModified":"2026-11-28"' in page
+    followup = _page(tmp_path, "/inteligencia/acompanhamento/")
+    assert 'href="/ferramentas/radar-mercado-publico/">Abra o Radar de Mercado Público' in followup
+    assert "Término previsto não significa compra aberta" in followup
