@@ -434,6 +434,43 @@ pass("shell_with_an_invalid_token_requests_nothing");
 // --- 5. Fail-closed markup: the guarantee must not depend on JS running -------
 const pageHtml = fs.readFileSync(path.join(root, "analise-cnpj/index.html"), "utf8");
 const shellHtml = fs.readFileSync(path.join(root, "analise-cnpj/r/index.html"), "utf8");
+const monitorCta = /<button\b(?=[^>]*\bdata-intel-cta="request")(?=[^>]*\bdata-intent-kind="MONITOR_COMPANY")(?=[^>]*\bdata-cta-id="intel_monitor_company")[^>]*>([^<]+)<\/button>/;
+const monitorLabel = "Solicitar acompanhamento de oportunidades";
+for (const [surface, html] of [["analise-cnpj", pageHtml], ["analise-cnpj/r", shellHtml]]) {
+  const label = html.match(monitorCta)?.[1];
+  if (label !== monitorLabel) fail("monitor_cta_must_offer_a_request", { surface, label });
+}
+
+// Pressing the button opens a request with an accessible heading and focus. It
+// cannot activate monitoring or persist a lead from this click alone.
+const monitorDom = makeDom({ withCnpjForm: false, analysisId: SHELL_TOKEN });
+let monitorClick;
+const monitorAttributes = {
+  "data-intent-kind": "MONITOR_COMPANY",
+  "data-cta-id": "intel_monitor_company",
+  "data-cta-position": "company_next_action",
+};
+monitorDom.document.querySelectorAll = (sel) => sel === '[data-intel-cta="request"]' ? [{
+  textContent: shellHtml.match(monitorCta)[1],
+  getAttribute: (key) => monitorAttributes[key] || null,
+  addEventListener: (name, fn) => { if (name === "click") monitorClick = fn; },
+}] : [];
+let focusedRequest = false;
+monitorDom.byId.get("intel-nome").focus = () => { focusedRequest = true; };
+const monitorRequest = await runProducer({ dom: monitorDom });
+if (!monitorClick) fail("monitor_cta_did_not_attach_to_request");
+monitorClick();
+if (monitorDom.byId.get("pedido").hidden || !focusedRequest) fail("monitor_cta_did_not_open_and_focus_request");
+if (monitorDom.byId.get("pedido-titulo").textContent !== monitorLabel) fail("monitor_request_heading_lost_cta_label");
+if (monitorDom.byId.get("intel-intent-kind").value !== "MONITOR_COMPANY") fail("monitor_request_lost_intent_kind");
+if (monitorDom.byId.get("intel-analysis-id").value !== SHELL_TOKEN) fail("monitor_request_lost_analysis_context");
+if (monitorRequest.fetches.length || monitorRequest.navigations.length ||
+    !monitorRequest.tracked.some(({ name }) => name === "monitor_cta_click") ||
+    monitorRequest.tracked.some(({ name }) => name === "monitor_request_persisted")) {
+  fail("monitor_cta_is_not_just_a_request_intent");
+}
+pass("monitor_cta_opens_request_with_context_without_submission");
+
 let formCount = 0;
 for (const [surface, html] of [["analise-cnpj", pageHtml], ["analise-cnpj/r", shellHtml]]) {
   const forms = [...html.matchAll(/<form\b[^>]*>/gi)].map((m) => m[0]);
