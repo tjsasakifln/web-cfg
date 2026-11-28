@@ -81,6 +81,8 @@ test("PGR review asks for context before asking for the document", () => {
 });
 
 test("published copy excludes field work from the remote offer without overpromising", () => {
+  const outsourcing = pages.get("/terceirizacao-documentacao-sst/");
+  assert.match(outsourcing, /class="svc-open__lead">A CONFENGE é o braço técnico externo que organiza, elabora e revisa remotamente/);
   for (const [route, html] of pages) {
     assert.deepEqual(commercialViolations(html), [], route);
     const text = visible(html);

@@ -1653,7 +1653,7 @@
       },
       "value_first_header_cta": {
         "mode": "local_fragment_before_contact",
-        "label": "Enviar meu PGR para revisão",
+        "label": "Solicitar revisão do PGR",
         "href": "#contato-revisao",
         "desktop_cta_id": "pgr-review-header",
         "mobile_cta_id": "pgr-review-mobile",

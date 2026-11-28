@@ -23,6 +23,8 @@ As páginas de contratação precisam nomear trabalho e entrega, explicar o que 
 
 Preservados o trabalho já aceito da #916/#918, exclusões e política de robôs, URLs, preços, consentimento, checkout, autoria, artigo e canário protegidos. Não se alterou termo ou aviso de privacidade dos diagnósticos, acoplados aos hashes de aceite. O alias histórico que redireciona a uma rota editorial rejeitada segue fora do catálogo. Não se adicionaram famílias, eventos, páginas ou mensagens. A desambiguação e os ajustes de valor usam capacidade e provas existentes.
 
+Não se carimba nova data no sitemap para o ajuste de linguagem e encaminhamento da home ou dos três hubs. As duas páginas com revisão identificada na fonte, a demonstração de contratos a vencer e a demonstração de nuvem de pontos, projetam essa data nos metadados e no mapa principal. As datas técnicas históricas de SST permanecem.
+
 A [linha de base](2026-11-28-medicao-busca-e-contato.md) mantém aquisição, uso de ferramenta e etapas de contato e negócio separadas. Os sinais de compreensão que ainda faltam são decisão correta na primeira visita, expectativas aderentes à entrega e oportunidades qualificadas observadas. A publicação não prova que esses resultados já mudaram.
 
 Referências de qualidade aplicadas. [Conteúdo útil, precisão e fonte](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) · [Títulos de busca](https://developers.google.com/search/docs/appearance/title-link) · [Propósito de links](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) · [Cabeçalhos e rótulos](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html) · [Contratações no PNCP](https://www.gov.br/pncp/pt-br).
