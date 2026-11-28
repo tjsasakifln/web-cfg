@@ -287,7 +287,7 @@
       "measurement": {
         "date": "2026-11-28",
         "viewport": "1366x768",
-        "finding": "H1 de y=309 a y=389; substância técnica de y=594 a y=633; ação primária inteira de y=649 a y=697 em 1366x768, e de y=719 a y=778 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=309 a y=389; substância técnica de y=594 a y=633; ação primária inteira de y=649 a y=697 em 1366x768, e de y=684 a y=744 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -579,10 +579,10 @@
             "publicas"
           ],
           "lead_adds": [
+            "apoiar",
+            "compatibilizacao",
             "confenge",
-            "construir",
-            "contratar",
-            "coordena"
+            "contratacao"
           ]
         },
         {

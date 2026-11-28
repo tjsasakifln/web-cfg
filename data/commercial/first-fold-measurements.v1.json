@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-28T19:33:20.160Z",
+  "measured_at": "2026-11-28T20:00:53.787Z",
   "measured_on": "2026-11-28",
-  "commit_sha": "f3278db70c6e52850746f39f5bfecdd6b3bb55ae",
+  "commit_sha": "15446c84f797cd1695fe7fcd178827157ae52316",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -34,7 +34,7 @@
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
     "casos/modelo-base-quantitativa-canonica/index.html": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
     "casos/modelo-base-quantitativa-canonica/styles.css": "c8d0c0fcc67bb3ff7368e313a7eb7978728dd012668bbd57c6d4584fd3331d83",
-    "casos/modelo-contratos-vincendos-relicitacao/index.html": "5c441a839f3daccc4ac02d6607a66ee1b12fc2f7c5e19bea2e370f3fbcaedd02",
+    "casos/modelo-contratos-vincendos-relicitacao/index.html": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
     "casos/modelo-contratos-vincendos-relicitacao/styles.css": "5092ad1880bb2170a9de801c7a865ff2259dd0716210b13c5fe44569e603fe1e",
     "casos/modelo-mapa-compradores-publicos/index.html": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
     "casos/modelo-mapa-compradores-publicos/styles.css": "211910fc1bd872792301284632b6139e460777be5f8eb10f0880eccc13ec450d",
@@ -54,7 +54,7 @@
     "diretoria-b2g/index.html": "8e400a5a7d134625a2cbf2a7a16e0966b47b6c4844f5fe03d80989b76e1c155c",
     "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "6b1a51ae2cd01a0d88da9b51bcabb34038b2abc8776dad68156b06ddbaac2b73",
+    "index.html": "33418ba6f6273be2119276fc2ec84db1d9a1ba2ab0fe86f18f303d116bb309a0",
     "medicoes-glosas-obras-publicas/index.html": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
     "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
     "projetos-prontos/index.html": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
@@ -117,7 +117,7 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "6b1a51ae2cd01a0d88da9b51bcabb34038b2abc8776dad68156b06ddbaac2b73",
+      "html_sha256": "33418ba6f6273be2119276fc2ec84db1d9a1ba2ab0fe86f18f303d116bb309a0",
       "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
@@ -157,7 +157,7 @@
                 "width": 570,
                 "height": 160
               },
-              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Preparamos orçamentos, realizamos inspeções e produzimos laudos e pareceres para quem precisa construir, contratar ou fundamentar uma decisão técnica."
+              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Desenvolvemos projetos, planilhas e laudos com critérios técnicos, detalhamento e compatibilização para apoiar a contratação e a execução do empreendimento."
             },
             "substance": {
               "selector": ".home-opening__scope",
@@ -243,7 +243,7 @@
                 "width": 353,
                 "height": 144
               },
-              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Preparamos orçamentos, realizamos inspeções e produzimos laudos e pareceres para quem precisa construir, contratar ou fundamentar uma decisão técnica."
+              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Desenvolvemos projetos, planilhas e laudos com critérios técnicos, detalhamento e compatibilização para apoiar a contratação e a execução do empreendimento."
             },
             "substance": {
               "selector": ".home-opening__scope",
@@ -303,26 +303,23 @@
           "publicas"
         ],
         "lead_new": [
+          "apoiar",
+          "compatibilizacao",
           "confenge",
-          "construir",
-          "contratar",
+          "contratacao",
           "coordena",
-          "decisao",
+          "criterios",
+          "desenvolvemos",
+          "detalhamento",
           "elabora",
+          "empreendimento",
           "estruturas",
-          "fundamentar",
+          "execucao",
           "infraestrutura",
-          "inspecoes",
           "instalacoes",
           "laudos",
-          "orcamentos",
-          "pareceres",
-          "precisa",
-          "preparamos",
-          "produzimos",
-          "quem",
-          "realizamos",
-          "tecnica"
+          "planilhas",
+          "tecnicos"
         ]
       }
     },
@@ -4548,7 +4545,7 @@
     },
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
-      "html_sha256": "5c441a839f3daccc4ac02d6607a66ee1b12fc2f7c5e19bea2e370f3fbcaedd02",
+      "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
       "measured_on": "2026-11-28",
       "viewports": {
         "1366x768": {
@@ -4576,7 +4573,7 @@
                 "width": 704,
                 "height": 80
               },
-              "text": "Quais contratos públicos a vencer merecem acompanhamento?"
+              "text": "Demonstrativo de contratos públicos a vencer"
             },
             "lead": {
               "selector": ".report-lead",
@@ -4656,19 +4653,19 @@
               "selector": "h1",
               "box": {
                 "top": 229,
-                "bottom": 367,
+                "bottom": 333,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 139
+                "height": 104
               },
-              "text": "Quais contratos públicos a vencer merecem acompanhamento?"
+              "text": "Demonstrativo de contratos públicos a vencer"
             },
             "lead": {
               "selector": ".report-lead",
               "box": {
-                "top": 381,
-                "bottom": 540,
+                "top": 347,
+                "bottom": 506,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4679,8 +4676,8 @@
             "substance": {
               "selector": ".report-proof-line",
               "box": {
-                "top": 645,
-                "bottom": 703,
+                "top": 611,
+                "bottom": 668,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4691,8 +4688,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 719,
-                "bottom": 778,
+                "top": 684,
+                "bottom": 744,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4706,8 +4703,8 @@
               "text": "Pedir a análise dos contratos a vencer por R$ 1.450",
               "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Vi%20o%20modelo%20de%20contratos%20vincendos%20e%20recontrata%C3%A7%C3%A3o%20e%20quero%20contratar%20uma%20vers%C3%A3o%20adaptada%20%C3%A0%20minha%20empresa%20por%20R%24%201.450.",
               "box": {
-                "top": 719,
-                "bottom": 778,
+                "top": 684,
+                "bottom": 744,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4741,6 +4738,7 @@
           "mobilizar",
           "montar",
           "mostra",
+          "quais",
           "registrado",
           "saiba",
           "sinais",
