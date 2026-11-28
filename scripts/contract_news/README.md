@@ -118,6 +118,13 @@ identificar a release corrente; uma troca suspende novas chamadas e a promoção
 
 ## Seleção, apuração e texto
 
+Entre candidatas equivalentes em documentação, a ordem privilegia tema, órgão
+comprador e UF menos publicados nos últimos 14 dias; o valor só desempata.
+Enquanto o dia civil de São Paulo não tem notícia inédita, uma contratação nova
+precede a migração editorial pendente; cumprida a meta, as migrações voltam à
+frente. O workflow emite aviso quando o dia segue sem notícia inédita.
+
+
 Notícias novas exigem publicação no PNCP nos últimos 14 dias; exportação e
 confirmação da fonte precisam ter até vinte e seis horas. Correções e revisões
 de notícias existentes podem tratar registros históricos. Exigem-se fornecedor

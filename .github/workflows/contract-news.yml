@@ -192,6 +192,9 @@ jobs:
           if value.get('status') not in {'disabled', 'locked'}:
               with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
                   print('verify=true', file=output)
+          if value.get('status') not in {'disabled', 'locked', 'waiting_for_release'} and value.get('daily_target_met') is False:
+              print('::warning title=Contract news cadence::No new story published yet for the current Sao Paulo day '
+                    f"(attempted={value.get('attempted')}, rejections={value.get('rejections')}).")
           PY
       - name: Verify public archive and article metadata
         if: steps.release.outputs.ready == 'true' && steps.publisher.outputs.verify == 'true'
