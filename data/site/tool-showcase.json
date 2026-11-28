@@ -428,22 +428,23 @@
       "id": "visualizador-nuvem-pontos",
       "group": "modelos",
       "title": "Inspecionar nuvem de pontos",
-      "summary": "Navegue pela nuvem sintética em 3D, ative a coloração por elevação e confira a referência de distância.",
+      "summary": "Gire uma nuvem de pontos sintética em 3D, alterne as cores por elevação e meça a distância entre dois pontos de referência.",
       "format": "NUVEM 3D · DEMONSTRAÇÃO",
       "file_formats": [],
       "action": "Abrir a nuvem de demonstração",
       "href": "/ferramentas/visualizador-nuvem-pontos/",
       "art": "grid",
       "mark": "3D",
-      "keywords": "nuvem de pontos potree octree visualizar 3d levantamento aerolevantamento topografia distância",
+      "keywords": "nuvem de pontos potree octree visualizar 3d demonstração exemplo medição distância elevação",
       "page": {
-        "title": "Visualizador 3D de nuvem de pontos com Potree",
-        "desc": "Explore uma nuvem sintética no navegador, exiba a caixa envolvente e confira a distância entre pontos de referência.",
+        "title": "Visualizador de nuvem de pontos 3D: demonstração",
+        "desc": "Explore uma nuvem de pontos 3D de exemplo, confira a caixa envolvente e meça distâncias. Use um arquivo XYZ ou COPC (.laz) para extrair um perfil na Oficina BIM.",
         "related": [
+          "perfil-nuvem",
           "visualizador-step-iges",
           "converter-shp-geojson"
         ],
-        "updated": "2026-11-23",
+        "updated": "2026-11-28",
         "share_fragment": "abrir-nuvem",
         "export_terms": false
       }
