@@ -874,6 +874,12 @@
         "title": "Radar de Contratos Próximos da Renovação | Demonstrativo CONFENGE",
         "description": "Exemplo de análise de contratos próximos do vencimento, com fontes e critérios de acompanhamento. Veja o escopo da pesquisa sob encomenda."
       },
+      "current_expectation": {
+        "revision_date": "2026-11-28",
+        "reason": "A redação separa o fim de vigência registrado de uma renovação ou novo edital. O título identifica o demonstrativo e a análise mantém a próxima conferência como decisão verificável.",
+        "title": "Contratos públicos a vencer: demonstrativo de análise | CONFENGE",
+        "description": "Exemplo de análise de contratos próximos do vencimento, com fontes e critérios de acompanhamento. Veja o escopo da pesquisa sob encomenda."
+      },
       "correction": "Atualizar apenas o título e/ou a descrição na fonte proprietária e projetá-los para as prévias.",
       "acceptance": "Título e descrição correspondem ao conteúdo e aos valores revisados; canonical, corpo, preços, condições e indexabilidade preservados.",
       "validation": "scripts/site/test_search_metadata.py e verificação do HTML publicado",
