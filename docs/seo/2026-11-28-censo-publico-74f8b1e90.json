@@ -1,0 +1,909 @@
+{
+  "sha_público": "74f8b1e909e0294b30ff56cbb6de1a642ef30db0",
+  "runtime_profile": "netcup-production",
+  "início_brt": "2026-11-28T15:58:22-03:00",
+  "fim_brt": "2026-11-28T15:59:31-03:00",
+  "rotas_no_inventário_ci": 373,
+  "membros_html_no_pacote": 389,
+  "rotas_sitemap_estáticas": 253,
+  "rotas_sitemap_distintas": 262,
+  "total_rotas_e_amostras": 480,
+  "estados": {
+    "tecnicamente-indexável": 262,
+    "noindex": 140,
+    "redirecionamento": 25,
+    "HTTP 404": 5,
+    "HTTP 410": 43,
+    "HTTP 403": 1,
+    "200-variante-canonizada": 3,
+    "bloqueado-robots": 1
+  },
+  "estados_nas_urls_sitemap": {
+    "tecnicamente-indexável": 262
+  },
+  "sitemaps_ativos": {
+    "/noticias/contratos-publicos/sitemap.xml": {
+      "http": 200,
+      "count": 9,
+      "unique": 9,
+      "canonical_file_sha256": "f3b0e64f29cb96b47aa96ec674fff078540c1fb406bee63a4b84ad529ec47161"
+    },
+    "/sitemap-analises-contratos.xml": {
+      "http": 200,
+      "count": 2,
+      "unique": 2,
+      "canonical_file_sha256": "2979401f045f80be415c267faefcd16ef2d0b44aa1216fe231b8d1e3a678a5d2"
+    },
+    "/sitemap-editorial.xml": {
+      "http": 200,
+      "count": 4,
+      "unique": 4,
+      "canonical_file_sha256": "37c7f9e56c8f4adcb81fc5f943e9e5ed7df4067ecc49eb021610f80c49586076"
+    },
+    "/sitemap-inteligencia.xml": {
+      "http": 200,
+      "count": 10,
+      "unique": 10,
+      "canonical_file_sha256": "02f4b1b4bd329fa7d127ea9998c53c9972fb2db79c5d014c5841ec4a9b6c719a"
+    },
+    "/sitemap-planilhas.xml": {
+      "http": 200,
+      "count": 46,
+      "unique": 46,
+      "canonical_file_sha256": "0f3d165457d587e036b9cf8da20e12a942032c75f72a2121cb4bb2ee6fbdc842"
+    },
+    "/sitemap.xml": {
+      "http": 200,
+      "count": 191,
+      "unique": 191,
+      "canonical_file_sha256": "98ce555610aa52e1bc39f8955a85e2791fe170d85c075343d3c75a4c27defdd1"
+    }
+  },
+  "sitemaps_controlados": {
+    "/noticias/contratos-publicos/sitemap.xml": true,
+    "/sitemap-analises-contratos.xml": true,
+    "/sitemap-editorial.xml": true,
+    "/sitemap-inteligencia.xml": true,
+    "/sitemap-planilhas.xml": true,
+    "/sitemap.xml": true
+  },
+  "reconciliação_do_fonte_do_xml": {
+    "/sitemap-analises-contratos.xml": {
+      "local_total": 2,
+      "faltando_na_borda": [],
+      "a_mais_na_borda": [],
+      "bytes_iguais": true
+    },
+    "/sitemap-editorial.xml": {
+      "local_total": 4,
+      "faltando_na_borda": [],
+      "a_mais_na_borda": [],
+      "bytes_iguais": true
+    },
+    "/sitemap-inteligencia.xml": {
+      "local_total": 10,
+      "faltando_na_borda": [],
+      "a_mais_na_borda": [],
+      "bytes_iguais": true
+    },
+    "/sitemap-planilhas.xml": {
+      "local_total": 46,
+      "faltando_na_borda": [],
+      "a_mais_na_borda": [],
+      "bytes_iguais": true
+    },
+    "/sitemap.xml": {
+      "local_total": 191,
+      "faltando_na_borda": [],
+      "a_mais_na_borda": [],
+      "bytes_iguais": true
+    }
+  },
+  "sitemap_txt_igual_estáticos_ativos": true,
+  "catálogos": {
+    "data/site/tool-showcase.json": {
+      "rotas_distintas": 61,
+      "fora_do_inventário_ci_e_sitemaps": [],
+      "estados": {
+        "tecnicamente-indexável": 50,
+        "noindex": 11
+      }
+    },
+    "data/services/institutional-service-pages.v1.json": {
+      "rotas_distintas": 8,
+      "fora_do_inventário_ci_e_sitemaps": [],
+      "estados": {
+        "tecnicamente-indexável": 8
+      }
+    },
+    "data/site/public-ia-map.json": {
+      "rotas_distintas": 20,
+      "fora_do_inventário_ci_e_sitemaps": [],
+      "estados": {
+        "noindex": 2,
+        "tecnicamente-indexável": 18
+      }
+    },
+    "data/site/canonical-destination-map.v1.json": {
+      "rotas_distintas": 32,
+      "fora_do_inventário_ci_e_sitemaps": [],
+      "estados": {
+        "tecnicamente-indexável": 32
+      }
+    },
+    "data/bofu-dominance/core/purchase-route-map.v1.json": {
+      "rotas_distintas": 33,
+      "fora_do_inventário_ci_e_sitemaps": [],
+      "estados": {
+        "tecnicamente-indexável": 33
+      }
+    },
+    "data/organic/bofu-intent-matrix.json": {
+      "rotas_distintas": 13,
+      "fora_do_inventário_ci_e_sitemaps": [],
+      "estados": {
+        "tecnicamente-indexável": 13
+      }
+    }
+  },
+  "por_família": {
+    "analises-contratos-publicos": {
+      "tecnicamente-indexável": 2,
+      "HTTP 410": 10
+    },
+    "analises-de-obra-workbench": {
+      "noindex": 1
+    },
+    "assistencia-tecnica-pericia-trabalhista": {
+      "tecnicamente-indexável": 1
+    },
+    "assistencia-tecnica-pericial-engenharia": {
+      "tecnicamente-indexável": 1
+    },
+    "auxiliar-tecnico-embarcado": {
+      "HTTP 403": 1,
+      "noindex": 1
+    },
+    "avaliacao-imoveis-urbanos": {
+      "tecnicamente-indexável": 1
+    },
+    "bim-aplicativos": {
+      "noindex": 11
+    },
+    "bim-laboratorio-fotos": {
+      "noindex": 1
+    },
+    "cad-freecad-aplicativo": {
+      "noindex": 1
+    },
+    "cad-freecad-fontes-licencas": {
+      "noindex": 1
+    },
+    "casos": {
+      "tecnicamente-indexável": 5
+    },
+    "casos-modelos-precificados": {
+      "tecnicamente-indexável": 8
+    },
+    "comercial-condicoes": {
+      "tecnicamente-indexável": 2,
+      "noindex": 1
+    },
+    "como-contratar-projetos-complementares": {
+      "tecnicamente-indexável": 1
+    },
+    "complementary-engineering-elaboration": {
+      "tecnicamente-indexável": 1
+    },
+    "data-desk-citation-kit": {
+      "noindex": 1
+    },
+    "diagnostico-b2g-expansao-estados": {
+      "noindex": 3
+    },
+    "editorial-library": {
+      "redirecionamento": 3,
+      "tecnicamente-indexável": 53,
+      "noindex": 74
+    },
+    "elaboracao-pgr": {
+      "tecnicamente-indexável": 1
+    },
+    "engenharia-condominios": {
+      "tecnicamente-indexável": 1
+    },
+    "engineering-projects-commercial-architecture": {
+      "tecnicamente-indexável": 13
+    },
+    "engineering-projects-coordination-clash": {
+      "tecnicamente-indexável": 1
+    },
+    "engineering-projects-coordination-contents": {
+      "tecnicamente-indexável": 2
+    },
+    "entregas": {
+      "tecnicamente-indexável": 1
+    },
+    "especialista": {
+      "redirecionamento": 3,
+      "tecnicamente-indexável": 1
+    },
+    "ferramentas": {
+      "tecnicamente-indexável": 77,
+      "redirecionamento": 1,
+      "200-variante-canonizada": 1
+    },
+    "ferramentas-aec-runtime": {
+      "noindex": 10
+    },
+    "ferramentas-e-guias-bim": {
+      "tecnicamente-indexável": 9
+    },
+    "ferramentas-hub": {
+      "tecnicamente-indexável": 1
+    },
+    "ferramentas-modelos-mapas-vistoria": {
+      "tecnicamente-indexável": 11,
+      "200-variante-canonizada": 1
+    },
+    "fora-registro": {
+      "HTTP 404": 1,
+      "redirecionamento": 1
+    },
+    "guias-contratos-obras": {
+      "tecnicamente-indexável": 2,
+      "noindex": 3
+    },
+    "home": {
+      "tecnicamente-indexável": 1,
+      "redirecionamento": 3
+    },
+    "inspecao-diagnostico-edificacoes": {
+      "tecnicamente-indexável": 1
+    },
+    "inteligencia-amostras-reais": {
+      "tecnicamente-indexável": 2
+    },
+    "inteligencia-climatizacao": {
+      "tecnicamente-indexável": 1
+    },
+    "inteligencia-mercado": {
+      "tecnicamente-indexável": 7
+    },
+    "inteligencia-pseo": {
+      "noindex": 6,
+      "redirecionamento": 3
+    },
+    "jurisprudencia-contratos-obras": {
+      "noindex": 2
+    },
+    "legal-and-trust": {
+      "tecnicamente-indexável": 5,
+      "redirecionamento": 4
+    },
+    "lei-14133-obras": {
+      "tecnicamente-indexável": 2,
+      "noindex": 5,
+      "redirecionamento": 1
+    },
+    "live-intelligence-cnpj-result": {
+      "noindex": 2
+    },
+    "live-intelligence-cnpj-tool": {
+      "noindex": 1
+    },
+    "live-intelligence-opportunity": {
+      "noindex": 1,
+      "HTTP 404": 1,
+      "HTTP 410": 8
+    },
+    "market-answer-canary": {
+      "noindex": 1
+    },
+    "marketplace-engenharia": {
+      "tecnicamente-indexável": 1
+    },
+    "measurement-delay-canary": {
+      "tecnicamente-indexável": 1
+    },
+    "metodologia-inteligencia": {
+      "tecnicamente-indexável": 1
+    },
+    "modela-pro": {
+      "tecnicamente-indexável": 1
+    },
+    "noticias-contratos-publicos": {
+      "redirecionamento": 3,
+      "tecnicamente-indexável": 9,
+      "HTTP 404": 3
+    },
+    "nurture": {
+      "tecnicamente-indexável": 1,
+      "noindex": 1
+    },
+    "obrigado-transacional": {
+      "noindex": 8
+    },
+    "pagina-nao-encontrada": {
+      "noindex": 1
+    },
+    "parcerias-engenharia": {
+      "tecnicamente-indexável": 1
+    },
+    "pgr-documentacao-sst-obras": {
+      "tecnicamente-indexável": 1
+    },
+    "politica-editorial": {
+      "tecnicamente-indexável": 2,
+      "HTTP 410": 2
+    },
+    "private-engineering-project-review": {
+      "tecnicamente-indexável": 1
+    },
+    "private-engineering-quantities-budget": {
+      "tecnicamente-indexável": 4
+    },
+    "problemas-que-resolvemos": {
+      "tecnicamente-indexável": 1
+    },
+    "prontidao-tecnica-obra-privada": {
+      "tecnicamente-indexável": 1
+    },
+    "radar": {
+      "noindex": 1,
+      "tecnicamente-indexável": 1,
+      "HTTP 410": 3
+    },
+    "radar-mercado-publico": {
+      "tecnicamente-indexável": 1,
+      "200-variante-canonizada": 1
+    },
+    "ready_projects": {
+      "tecnicamente-indexável": 1
+    },
+    "ready_projects_orders": {
+      "noindex": 1
+    },
+    "ready_projects_terms": {
+      "tecnicamente-indexável": 1
+    },
+    "retirada-explícita": {
+      "HTTP 410": 20
+    },
+    "revisao-atualizacao-pgr": {
+      "tecnicamente-indexável": 1
+    },
+    "seguranca-trabalho-apoio-tecnico": {
+      "tecnicamente-indexável": 1
+    },
+    "service-pillars": {
+      "tecnicamente-indexável": 13
+    },
+    "servicos-corporativos": {
+      "redirecionamento": 1,
+      "tecnicamente-indexável": 1
+    },
+    "servicos-obras-publicas": {
+      "redirecionamento": 1,
+      "tecnicamente-indexável": 1
+    },
+    "shell-conta-operacional": {
+      "noindex": 2,
+      "bloqueado-robots": 1
+    },
+    "terceirizacao-documentacao-sst": {
+      "tecnicamente-indexável": 1
+    },
+    "triagem-tecnica": {
+      "redirecionamento": 1,
+      "tecnicamente-indexável": 1
+    }
+  },
+  "achados": {},
+  "provas": {
+    "workflow": "https://github.com/tjsasakifln/web-cfg/actions/runs/46132795484",
+    "robots_header_meta": "simulação HTTP do agente Googlebot e classificador efetivo #920, não um crawl verificado do Google",
+    "indexação_efetiva": "não avaliada por este censo",
+    "dados": "somente metadados de rotas, sem corpo HTML ou dados de conversão"
+  },
+  "colunas_rotas": [
+    "rota",
+    "família",
+    "perfil_gate",
+    "estado",
+    "http",
+    "cadeia_http",
+    "canônica_head",
+    "robots_googlebot_bloqueia",
+    "meta_googlebot_noindex",
+    "header_googlebot_noindex",
+    "sitemaps_ativos",
+    "descoberta_por_links_desde_home",
+    "n_links_internos_de_páginas_indexáveis",
+    "amostras_links_de_páginas_indexáveis",
+    "política_noindex_razão_família",
+    "fontes_inventário"
+  ],
+  "rotas": [
+    ["/","home","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/",false,false,false,["/sitemap.xml"],true,261,["/acompanhamento-contratos-obras/","/aditivos-obras-publicas/","/analises-contratos-publicos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/404.html","pagina-nao-encontrada","trust_or_legal","noindex",200,[200],null,false,true,true,[],false,0,[],"http_status_page",["site-ci:html-zip","site-ci:raiz"]],
+    ["/about","especialista","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/especialista/tiago-jun-sasaki/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/acompanhamento-contratos-obras/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/acompanhamento-contratos-obras/",false,false,false,["/sitemap.xml"],true,259,["/","/aditivos-obras-publicas/","/analises-contratos-publicos/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/aditivos-obras-publicas/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/aditivos-obras-publicas/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/analises-contratos-publicos/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/amostra-auditoria-cfg-inexistente/","fora-registro","não-declarado","HTTP 404",404,[404],null,false,true,false,[],false,0,[],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/analise-cnpj/","live-intelligence-cnpj-tool","commercial_content","noindex",200,[200],null,false,true,false,[],true,2,["/ferramentas/","/ferramentas/radar-mercado-publico/"],"archetype_evidence_incomplete",["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário"]],
+    ["/analise-cnpj/r/","live-intelligence-cnpj-result","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"cnpj_individual_result",["site-ci:html-zip","site-ci:inventário"]],
+    ["/analise-cnpj/r/?t=amostra-sintetica-invalida","live-intelligence-cnpj-result","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"cnpj_individual_result",["amostra:regra-dinâmica-ou-alias"]],
+    ["/analises-contratos-publicos/","analises-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/analises-contratos-publicos/",false,false,false,["/sitemap-analises-contratos.xml"],true,2,["/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/","/servicos-obras-publicas/"],"pending_founder_hash_approval",["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/analises-contratos-publicos/aditivo-saldo-art125-item-novo","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/aditivo-saldo-art125-item-novo/index.html","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/atraso-eventos-sem-comunicacao-contemporanea","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/atraso-eventos-sem-comunicacao-contemporanea/index.html","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/bdi-composicao-vs-referencia-sc","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/bdi-composicao-vs-referencia-sc/index.html","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/comparaveis-rejeitados-regime-distinto","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/comparaveis-rejeitados-regime-distinto/index.html","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/reajuste-aniversario-serie-indice","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/reajuste-aniversario-serie-indice/index.html","analises-contratos-publicos","commercial_content","HTTP 410",410,[410],null,false,true,true,[],false,0,[],"pending_founder_hash_approval",["public-contract:_redirects"]],
+    ["/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/","analises-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/",false,false,false,["/sitemap-analises-contratos.xml"],true,1,["/analises-contratos-publicos/"],"pending_founder_hash_approval",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/area-do-cliente/","shell-conta-operacional","não-aquisição","noindex",200,[200],null,false,true,true,[],true,260,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/assets/data-desk/valor-tipico-contratos-pavimentacao-sc/v1/","data-desk-citation-kit","trust_or_legal","noindex",200,[200],"https://confenge.com.br/inteligencia/valor-tipico-contratos-pavimentacao/",false,true,true,[],false,0,[],"syndication_kit_permalink",["site-ci:html-zip","site-ci:inventário"]],
+    ["/assistencia-tecnica-pericia-trabalhista/","assistencia-tecnica-pericia-trabalhista","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/assistencia-tecnica-pericia-trabalhista/",false,false,false,["/sitemap.xml"],true,3,["/assistencia-tecnica-pericial-engenharia/","/seguranca-trabalho-apoio-tecnico/","/servicos/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/services/institutional-service-pages.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/assistencia-tecnica-pericial-engenharia/","assistencia-tecnica-pericial-engenharia","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/assistencia-tecnica-pericial-engenharia/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/services/institutional-service-pages.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/atrasos-prorrogacao-obras-publicas/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/atrasos-prorrogacao-obras-publicas/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/auditoria-orcamento-licitacao/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/auditoria-orcamento-licitacao/",false,false,false,["/sitemap.xml"],true,17,["/conteudos/","/conteudos/administracao-local-orcamento-obra-publica/","/conteudos/bdi-diferenciado-obra-publica/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/automacao","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/avaliacao-imoveis-urbanos/","avaliacao-imoveis-urbanos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/avaliacao-imoveis-urbanos/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/services/institutional-service-pages.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/avaliacao-imoveis-urbanos/inferencia/","modela-pro","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/avaliacao-imoveis-urbanos/inferencia/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/avaliacao-imoveis-urbanos/inferencia/modela-pro-completo.zip","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/avaliacao-imovel","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/avaliacoes","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/avaliacoes-imobiliarias","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/avcb","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/avcb-clcb","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/avcbclcb","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/bid-room-licitacoes-obras/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/bid-room-licitacoes-obras/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/bim/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/bim/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/bim/fotogrametria/","bim-laboratorio-fotos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/fotogrametria/",false,true,true,[],true,0,[],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/bim/guias/dwg-para-ifc-paredes/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/bim/guias/dwg-para-ifc-paredes/",false,false,false,["/sitemap.xml"],true,4,["/bim/","/cad/","/cad/guias/escala-e-unidade-do-dwg/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/bim/guias/medir-distancia-area-foto/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/bim/guias/medir-distancia-area-foto/",false,false,false,["/sitemap.xml"],true,2,["/bim/","/ferramentas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/bim/guias/pdf-escaneado-para-dwg/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/bim/guias/pdf-escaneado-para-dwg/",false,false,false,["/sitemap.xml"],true,4,["/bim/","/bim/guias/dwg-para-ifc-paredes/","/cad/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/bim/guias/quantitativos-ifc-para-excel/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/bim/guias/quantitativos-ifc-para-excel/",false,false,false,["/sitemap.xml"],true,4,["/bim/","/conteudos/documentos-para-levantamento-quantitativos/","/ferramentas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/bim/web/","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/",false,true,true,[],true,1,["/bim/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/bim/web/cad.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/cad.html",false,true,true,[],true,4,["/bim/","/bim/guias/pdf-escaneado-para-dwg/","/cad/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/chapas.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/chapas.html",false,true,true,[],true,1,["/ferramentas/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/comparar.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/comparar.html",false,true,true,[],true,5,["/bim/","/bim/guias/quantitativos-ifc-para-excel/","/ferramentas/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/digitalizar.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/digitalizar.html",false,true,true,[],true,3,["/bim/","/bim/guias/pdf-escaneado-para-dwg/","/ferramentas/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/fotogrametria.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/fotogrametria.html",false,true,true,[],true,2,["/bim/","/ferramentas/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/ifc-excel.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/ifc-excel.html",false,true,true,[],true,5,["/bim/","/bim/guias/quantitativos-ifc-para-excel/","/ferramentas/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/modelagem.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/modelagem.html",false,true,true,[],true,3,["/bim/","/bim/guias/dwg-para-ifc-paredes/","/ferramentas/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/oficina.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/oficina.html",false,true,true,[],true,4,["/bim/","/ferramentas/","/ferramentas/federacao-bcf/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/regua.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/regua.html",false,true,true,[],true,3,["/bim/","/bim/guias/medir-distancia-area-foto/","/ferramentas/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/bim/web/visualizador.html","bim-aplicativos","commercial_content","noindex",200,[200],"https://confenge.com.br/bim/web/visualizador.html",false,true,true,[],true,6,["/bim/","/bim/guias/dwg-para-ifc-paredes/","/bim/guias/quantitativos-ifc-para-excel/"],"interactive_workbench",["catálogo:data/site/tool-showcase.json","site-ci:html-zip"]],
+    ["/blog","editorial-library","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/conteudos/",false,false,false,[],false,0,[],"editorial_disposition_hold",["public-contract:_redirects"]],
+    ["/blog.html","editorial-library","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/conteudos/",false,false,false,[],false,0,[],"editorial_disposition_hold",["public-contract:_redirects"]],
+    ["/cad/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/cad/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/cad/aplicativos/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/cad/aplicativos/",false,false,false,["/sitemap.xml"],true,5,["/cad/","/ferramentas/","/ferramentas/converter-shp-geojson/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/cad/editor/","auxiliar-tecnico-embarcado","não-aquisição","HTTP 403",403,[403],null,false,false,true,[],false,0,[],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/cad/editor/frame.htm","auxiliar-tecnico-embarcado","não-aquisição","noindex",200,[200],null,false,true,true,[],false,0,[],null,["site-ci:html-zip"]],
+    ["/cad/freecad/","cad-freecad-aplicativo","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/modelador-parametrico-3d/",false,true,true,[],true,1,["/ferramentas/modelador-parametrico-3d/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/cad/freecad/creditos.html","cad-freecad-fontes-licencas","trust_or_legal","noindex",200,[200],"https://confenge.com.br/cad/freecad/creditos.html",false,true,true,[],true,1,["/ferramentas/modelador-parametrico-3d/"],"software_distribution_notice",["site-ci:html-zip","site-ci:inventário"]],
+    ["/cad/guias/escala-e-unidade-do-dwg/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/cad/guias/escala-e-unidade-do-dwg/",false,false,false,["/sitemap.xml"],true,2,["/cad/","/ferramentas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/","casos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/aditivo-art125-demonstrativo/","casos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/aditivo-art125-demonstrativo/",false,false,false,["/sitemap.xml"],true,2,["/aditivos-obras-publicas/","/casos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/demonstrativo-infraestrutura/","casos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/demonstrativo-infraestrutura/",false,false,false,["/sitemap.xml"],true,2,["/casos/","/quantitativos-orcamento-obras/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/demonstrativo-projeto-privado/","casos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/demonstrativo-projeto-privado/",false,false,false,["/sitemap.xml"],true,8,["/casos/","/compatibilizacao-projetos-engenharia/","/conteudos/como-contratar-projetos-complementares/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/medicao-glosa-demonstrativo/","casos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/medicao-glosa-demonstrativo/",false,false,false,["/sitemap.xml"],true,2,["/casos/","/medicoes-glosas-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-apresentacao-executiva-resultados/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-apresentacao-executiva-resultados/",false,false,false,["/sitemap.xml"],true,2,["/casos/","/entregas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-base-quantitativa-canonica/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-base-quantitativa-canonica/",false,false,false,["/sitemap.xml"],true,2,["/casos/","/entregas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-contratos-vincendos-relicitacao/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-contratos-vincendos-relicitacao/",false,false,false,["/sitemap.xml"],true,3,["/acompanhamento-contratos-obras/","/casos/","/entregas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-mapa-compradores-publicos/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-mapa-compradores-publicos/",false,false,false,["/sitemap.xml"],true,3,["/casos/","/diagnostico-b2g-expansao/","/entregas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-mapeamento-concorrentes-publicos/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-mapeamento-concorrentes-publicos/",false,false,false,["/sitemap.xml"],true,2,["/casos/","/entregas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-painel-precos-obras-publicas/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-painel-precos-obras-publicas/",false,false,false,["/sitemap.xml"],true,2,["/casos/","/entregas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-relatorio-executivo-consolidado/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-relatorio-executivo-consolidado/",false,false,false,["/sitemap.xml"],true,4,["/casos/","/defesa-margem-contratos-publicos/","/defesa-tecnica-contratos-publicos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/casos/modelo-relatorio-inteligencia-licitacoes/","casos-modelos-precificados","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/casos/modelo-relatorio-inteligencia-licitacoes/",false,false,false,["/sitemap.xml"],true,4,["/bid-room-licitacoes-obras/","/casos/","/diretoria-b2g/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/clcb","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/comercial/privacidade-leads/","comercial-condicoes","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/comercial/privacidade-leads/",false,false,false,["/sitemap.xml"],true,3,["/comercial/termos-diagnostico-b2g/","/diagnostico-b2g-expansao/","/privacidade/"],"commercial_transactional_form",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/comercial/radar-decisorio/","comercial-condicoes","commercial_content","noindex",200,[200],null,false,true,false,[],true,2,["/casos/modelo-relatorio-inteligencia-licitacoes/","/radar/nacional-obras-publicas/"],"commercial_transactional_form",["site-ci:html-zip","site-ci:inventário"]],
+    ["/comercial/termos-diagnostico-b2g/","comercial-condicoes","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/comercial/termos-diagnostico-b2g/",false,false,false,["/sitemap.xml"],true,2,["/comercial/privacidade-leads/","/diagnostico-b2g-expansao/"],"commercial_transactional_form",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/como-trabalhamos/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/como-trabalhamos/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/compatibilizacao-projetos-engenharia/","engineering-projects-coordination-clash","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/compatibilizacao-projetos-engenharia/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/services/institutional-service-pages.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/confianca/","legal-and-trust","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/confianca/",false,false,false,["/sitemap.xml"],true,6,["/casos/","/conteudos/","/nurture/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conflitos/","legal-and-trust","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/conflitos/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/contact","home","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/contato","home","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/contato.html","home","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/conteudos/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],"editorial_disposition_hold",["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/aceleracao-obra-publica-custo-adicional/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/aceleracao-obra-publica-custo-adicional/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/aditivo-empreitada-por-preco-global/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/aditivo-empreitada-por-preco-global/",false,false,false,["/sitemap.xml"],true,4,["/aditivos-obras-publicas/","/conteudos/","/conteudos/limite-aditivo-25-50-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/aditivo-qualitativo-quantitativo/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/aditivo-qualitativo-quantitativo/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/administracao-local-orcamento-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/administracao-local-orcamento-obra-publica/",false,false,false,["/sitemap.xml"],true,5,["/auditoria-orcamento-licitacao/","/conteudos/","/conteudos/mobilizacao-desmobilizacao-orcamento-obra/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/administracao-local-prolongada-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/administracao-local-prolongada-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/analise-edital-obra-publica-construtora/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/analise-edital-obra-publica-construtora/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/ata-reuniao-ordem-servico-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/ata-reuniao-ordem-servico-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/atraso-na-medicao-obra-publica/","measurement-delay-canary","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/",false,false,false,["/sitemap.xml"],true,5,["/conteudos/","/conteudos/diario-de-obra-pleito-contrato-publico/","/conteudos/gestao-contrato-obra-publica-indicadores/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/atraso-obra-culpa-administracao/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/atraso-obra-culpa-administracao/",false,false,false,["/sitemap.xml"],true,3,["/atrasos-prorrogacao-obras-publicas/","/conteudos/","/conteudos/chuva-prorrogacao-prazo-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/atraso-pagamento-contrato-publico-suspender/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/atraso-pagamento-contrato-publico-suspender/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/lei-14133-obras/","/medicoes-glosas-obras-publicas/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/atraso-projeto-executivo-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/atraso-projeto-executivo-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/auditoria-contrato-obra-publica-mensal/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/auditoria-contrato-obra-publica-mensal/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/aumento-material-reequilibrio-contrato-publico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/aumento-material-reequilibrio-contrato-publico/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/bdi-diferenciado-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/bdi-diferenciado-obra-publica/",false,false,false,["/sitemap.xml"],true,7,["/auditoria-orcamento-licitacao/","/conteudos/","/conteudos/administracao-local-orcamento-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/bdi-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/bdi-obra-publica/",false,false,false,["/sitemap.xml"],true,6,["/conteudos/","/conteudos/composicao-propria-preco-obra-publica/","/conteudos/matriz-de-riscos-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/cadastro-profissional-engenharia-confenge/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/como-contratar-engenheiro/","/profissionais/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/calculo-reequilibrio-economico-financeiro/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/calculo-reequilibrio-economico-financeiro/",false,false,false,["/sitemap.xml"],true,5,["/conteudos/","/conteudos/curva-abc-orcamento-obra/","/conteudos/reajuste-repactuacao-reequilibrio-diferenca/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/caminho-critico-cronograma-exemplo/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/caminho-critico-cronograma-exemplo/",false,false,false,["/sitemap.xml"],true,5,["/conteudos/","/conteudos/cronograma-fisico-financeiro-obra-publica/","/conteudos/ferramentas-gratis-creditos-indicacao/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/capacidade-tecnica-operacional-profissional-licitacao/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/capacidade-tecnica-operacional-profissional-licitacao/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/garantia-proposta-licitacao-obra/","/conteudos/recurso-inabilitacao-tecnica-licitacao/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/chuva-prorrogacao-prazo-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/chuva-prorrogacao-prazo-obra-publica/",false,false,false,["/sitemap.xml"],true,1,["/conteudos/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/clausula-matriz-risco-abusiva-edital/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/clausula-matriz-risco-abusiva-edital/",false,true,false,[],true,1,["/conteudos/matriz-de-riscos-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/como-contratar-compatibilizacao-projetos/","engineering-projects-coordination-contents","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/como-contratar-compatibilizacao-projetos/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/quando-compatibilizar-projetos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/como-contratar-engenheiro/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/como-contratar-engenheiro/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/cadastro-profissional-engenharia-confenge/","/conteudos/laudo-de-reforma/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/como-contratar-projetos-complementares/","como-contratar-projetos-complementares","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/como-contratar-projetos-complementares/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/como-contratar-engenheiro/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/como-contratar-revisao-tecnica-projeto/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/como-contratar-revisao-tecnica-projeto/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/projeto-basico-incompleto-obra-publica/","/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/como-provar-atraso-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/como-provar-atraso-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/comparar-propostas-execucao-obra/","private-engineering-quantities-budget","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/comparar-propostas-execucao-obra/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/como-contratar-engenheiro/","/conteudos/planilha-orcamento-reforma-passo-a-passo/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/compensacao-acrescimo-supressao-aditivo/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/compensacao-acrescimo-supressao-aditivo/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/composicao-propria-preco-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/composicao-propria-preco-obra-publica/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/cotacao-mercado-orcamento-obra-publica/","/conteudos/curva-abc-orcamento-obra/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/comprovacao-exequibilidade-proposta-obra/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/",false,false,false,["/sitemap.xml"],true,8,["/conteudos/","/conteudos/cotacao-mercado-orcamento-obra-publica/","/conteudos/empreitada-preco-global-preco-unitario/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/comunicacao-fiscal-contrato-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/comunicacao-fiscal-contrato-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/consorcio-subcontratacao-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/consorcio-subcontratacao-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/consultoria-b2g-engenharia-construtora/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/consultoria-b2g-engenharia-construtora/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/consultoria-contrato-obra-publica-construtora/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/consultoria-contrato-obra-publica-construtora/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/contratacao-integrada-semi-integrada-obra/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/contratacao-integrada-semi-integrada-obra/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/matriz-de-riscos-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/controle-mudancas-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/controle-mudancas-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/cotacao-mercado-orcamento-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/cotacao-mercado-orcamento-obra-publica/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/composicao-propria-preco-obra-publica/","/conteudos/orcamento-sigiloso-licitacao-obra/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/criterio-de-medicao-nao-previsto-contrato/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/criterio-de-medicao-nao-previsto-contrato/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/cronograma-fisico-financeiro-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-publica/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/gestao-contrato-obra-publica-indicadores/","/ferramentas/caminho-critico-obra/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/cronologia-contrato-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/cronologia-contrato-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/culpa-sancao-atraso-contrato-publico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/culpa-sancao-atraso-contrato-publico/",false,true,false,[],true,1,["/conteudos/impedimento-de-licitar-construtora/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/curva-abc-orcamento-obra/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/curva-abc-orcamento-obra/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/composicao-propria-preco-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/curva-abc-reequilibrio-contrato/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/curva-abc-reequilibrio-contrato/",false,true,false,[],true,1,["/conteudos/calculo-reequilibrio-economico-financeiro/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/custos-indiretos-atraso-administracao-obra/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/custos-indiretos-atraso-administracao-obra/",false,true,false,[],true,1,["/aditivos-obras-publicas/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/data-base-orcamento-reajuste-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/data-base-orcamento-reajuste-obra-publica/",false,false,false,["/sitemap.xml"],true,4,["/auditoria-orcamento-licitacao/","/conteudos/","/conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/defesa-processo-sancionador-contrato-publico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/defesa-processo-sancionador-contrato-publico/",false,true,false,[],true,1,["/conteudos/impedimento-de-licitar-construtora/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/demolicao-nao-prevista-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/demolicao-nao-prevista-obra-publica/",false,false,false,["/sitemap.xml"],true,2,["/aditivos-obras-publicas/","/conteudos/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/demora-decisao-administracao-contrato-obra/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/demora-decisao-administracao-contrato-obra/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/desagio-licitacao-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/desagio-licitacao-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/desconto-da-proposta-em-item-novo-aditivo/","editorial-library","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/lei-14133-obras/preco-item-novo-desconto-proposta/",false,false,false,[],false,0,[],"editorial_disposition_hold",["public-contract:_redirects","site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/diario-de-obra-pleito-contrato-publico/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/diario-de-obra-pleito-contrato-publico/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/prova-de-medicao-diario-de-obra-fotos/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/divergencia-diario-obra-fiscalizacao/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/divergencia-diario-obra-fiscalizacao/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/divergencia-quantitativo-medicao-as-built/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/divergencia-quantitativo-medicao-as-built/",false,false,false,["/sitemap.xml"],true,1,["/conteudos/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/documentos-para-levantamento-quantitativos/","private-engineering-quantities-budget","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/documentos-para-levantamento-quantitativos/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/planilha-orcamento-reforma-passo-a-passo/","/conteudos/projeto-basico-incompleto-obra-publica/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/documentos-reequilibrio-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/documentos-reequilibrio-obra-publica/",false,true,false,[],true,2,["/conteudos/reequilibrio-economico-financeiro-obra-publica/","/reequilibrio-obras-publicas/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/dosimetria-multa-contrato-administrativo/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/dosimetria-multa-contrato-administrativo/",false,true,false,[],true,1,["/conteudos/impedimento-de-licitar-construtora/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/empreitada-preco-global-preco-unitario/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/empreitada-preco-global-preco-unitario/",false,false,false,["/sitemap.xml"],true,8,["/conteudos/","/conteudos/capacidade-tecnica-operacional-profissional-licitacao/","/conteudos/comprovacao-exequibilidade-proposta-obra/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/erro-de-projeto-gera-aditivo-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/erro-de-projeto-gera-aditivo-obra-publica/",false,true,false,[],true,1,["/conteudos/contratacao-integrada-semi-integrada-obra/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/erros-comunicacao-contrato-publico-construtora/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/erros-comunicacao-contrato-publico-construtora/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/evento-previsivel-consequencias-incalculaveis-reequilibrio/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/evento-previsivel-consequencias-incalculaveis-reequilibrio/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/extincao-contrato-culpa-administracao/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/extincao-contrato-culpa-administracao/",false,true,false,[],true,2,["/conteudos/rescisao-unilateral-contrato-obra-publica/","/conteudos/seguro-garantia-execucao-contrato-publico/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/extincao-contrato-obra-publica-pelo-contratado/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/extincao-contrato-obra-publica-pelo-contratado/",false,true,false,[],true,1,["/conteudos/rescisao-unilateral-contrato-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/ferramentas-gratis-creditos-indicacao/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/ferramentas-gratis-creditos-indicacao/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/caminho-critico-cronograma-exemplo/","/conteudos/planilha-orcamento-reforma-passo-a-passo/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/fiscal-mandou-executar-sem-aditivo/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/fiscal-mandou-executar-sem-aditivo/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/fiscal-nao-assina-medicao-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/fiscal-nao-assina-medicao-obra-publica/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/diario-de-obra-pleito-contrato-publico/","/conteudos/prova-de-medicao-diario-de-obra-fotos/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/frente-de-servico-nao-liberada-obra/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/frente-de-servico-nao-liberada-obra/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/garantia-proposta-licitacao-obra/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/garantia-proposta-licitacao-obra/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/seguro-garantia-execucao-contrato-publico/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/gestao-contrato-obra-publica-indicadores/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/cronograma-fisico-financeiro-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/glosa-de-medicao-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/glosa-de-medicao-obra-publica/",false,true,false,[],true,1,["/conteudos/divergencia-quantitativo-medicao-as-built/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/glosa-por-qualidade-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/glosa-por-qualidade-obra-publica/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/guias-contratos-obras/","/medicoes-glosas-obras-publicas/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/impedimento-de-licitar-construtora/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/recurso-inabilitacao-tecnica-licitacao/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/indenizacao-servico-extracontratual-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/indenizacao-servico-extracontratual-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/interferencia-concessionaria-obra-publica-atraso/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/interferencia-concessionaria-obra-publica-atraso/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/jogo-de-planilha-aditivo-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/jogo-de-planilha-aditivo-obra-publica/",false,true,false,[],true,1,["/aditivos-obras-publicas/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/juros-atraso-pagamento-contrato-administrativo/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/juros-atraso-pagamento-contrato-administrativo/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/laudo-de-reforma/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/laudo-de-reforma/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/planilha-orcamento-reforma-passo-a-passo/","/engenharia-condominios/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/limite-aditivo-25-50-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/limite-aditivo-25-50-obra-publica/",false,false,false,["/sitemap.xml"],true,8,["/aditivos-obras-publicas/","/conteudos/","/conteudos/aditivo-empreitada-por-preco-global/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/manutencao-habilitacao-contrato-publico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/manutencao-habilitacao-contrato-publico/",false,true,false,[],true,1,["/conteudos/capacidade-tecnica-operacional-profissional-licitacao/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/matriz-de-riscos-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/matriz-de-riscos-obra-publica/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/contratacao-integrada-semi-integrada-obra/","/conteudos/projeto-basico-incompleto-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/",false,false,false,["/sitemap.xml"],true,7,["/conteudos/","/conteudos/data-base-orcamento-reajuste-obra-publica/","/conteudos/empreitada-preco-global-preco-unitario/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/medicao-de-obra-publica-rejeitada/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/medicao-de-obra-publica-rejeitada/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/medicao-por-evento-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/medicao-por-evento-obra-publica/",false,false,false,["/sitemap.xml"],true,5,["/conteudos/","/conteudos/cronograma-fisico-financeiro-obra-publica/","/conteudos/divergencia-quantitativo-medicao-as-built/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/mobilizacao-desmobilizacao-orcamento-obra/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/mobilizacao-desmobilizacao-orcamento-obra/",false,false,false,["/sitemap.xml"],true,3,["/auditoria-orcamento-licitacao/","/conteudos/","/conteudos/administracao-local-orcamento-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/mudanca-metodo-construtivo-obra-publica-aditivo/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/mudanca-metodo-construtivo-obra-publica-aditivo/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/multa-atraso-parcial-contrato-publico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/multa-atraso-parcial-contrato-publico/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/multa-contrato-obra-publica-defesa/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/multa-contrato-obra-publica-defesa/",false,true,false,[],true,1,["/conteudos/seguro-garantia-execucao-contrato-publico/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/notas-fiscais-reequilibrio-contrato/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/notas-fiscais-reequilibrio-contrato/",false,true,false,[],true,1,["/conteudos/calculo-reequilibrio-economico-financeiro/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/notificacao-impacto-prazo-custo-obra/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/notificacao-impacto-prazo-custo-obra/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/orcamento-incompleto-edital-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/orcamento-sigiloso-licitacao-obra/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/cotacao-mercado-orcamento-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/ordem-paralisacao-obra-publica-custos/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/ordem-paralisacao-obra-publica-custos/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/pagamento-contrato-publico-certidao-vencida/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/pagamento-contrato-publico-certidao-vencida/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/pagamento-parcial-etapa-empreitada-global/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/medicoes-glosas-obras-publicas/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/parcela-incontroversa-medicao-contrato-publico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/parcela-incontroversa-medicao-contrato-publico/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/pedido-de-reequilibrio-negado/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/pedido-de-reequilibrio-negado/",false,true,false,[],true,2,["/conteudos/calculo-reequilibrio-economico-financeiro/","/conteudos/reequilibrio-economico-financeiro-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/pedido-prorrogacao-prazo-antes-vencimento/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/pedido-prorrogacao-prazo-antes-vencimento/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/planilha-orcamento-reforma-passo-a-passo/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/",false,false,false,["/sitemap.xml"],true,6,["/conteudos/","/conteudos/caminho-critico-cronograma-exemplo/","/conteudos/ferramentas-gratis-creditos-indicacao/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/plano-recuperacao-obra-atrasada/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/plano-recuperacao-obra-atrasada/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/pleito-tecnico-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/pleito-tecnico-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/preco-de-item-novo-aditivo-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/preco-de-item-novo-aditivo-obra-publica/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/preco-unitario-acima-referencia-proposta-global/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/preco-unitario-acima-referencia-proposta-global/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/produtividade-sinapi-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/produtividade-sinapi-obra-publica/",false,true,false,[],true,1,["/conteudos/composicao-propria-preco-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/projeto-basico-incompleto-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/projeto-basico-incompleto-obra-publica/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/matriz-de-riscos-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/proposta-inexequivel-obra-publica-lei-14133/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/proposta-inexequivel-obra-publica-lei-14133/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/prorrogacao-prazo-obra-publica-documentos/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/prorrogacao-prazo-obra-publica-documentos/",false,false,false,["/sitemap.xml"],true,6,["/atrasos-prorrogacao-obras-publicas/","/conteudos/","/conteudos/atraso-na-medicao-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/prova-custos-adicionais-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/prova-custos-adicionais-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/prova-de-medicao-diario-de-obra-fotos/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/prova-de-medicao-diario-de-obra-fotos/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/diario-de-obra-pleito-contrato-publico/","/conteudos/divergencia-quantitativo-medicao-as-built/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/quando-compatibilizar-projetos/","engineering-projects-coordination-contents","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/quando-compatibilizar-projetos/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/como-contratar-compatibilizacao-projetos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/quantitativo-insuficiente-planilha-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/quantitativo-insuficiente-planilha-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/reajuste-repactuacao-reequilibrio-diferenca/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/reajuste-repactuacao-reequilibrio-diferenca/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/curva-abc-orcamento-obra/","/conteudos/reequilibrio-economico-financeiro-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/recuperar-contrato-obra-publica-problematico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/recuperar-contrato-obra-publica-problematico/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/recurso-inabilitacao-tecnica-licitacao/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/recurso-inabilitacao-tecnica-licitacao/",false,false,false,["/sitemap.xml"],true,1,["/conteudos/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/reequilibrio-antes-da-prorrogacao-contrato/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/reequilibrio-antes-da-prorrogacao-contrato/",false,true,false,[],true,1,["/conteudos/reequilibrio-economico-financeiro-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/reequilibrio-apos-fim-do-contrato/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/reequilibrio-apos-fim-do-contrato/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/reequilibrio-economico-financeiro-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/reequilibrio-economico-financeiro-obra-publica/",false,false,false,["/sitemap.xml"],true,5,["/conteudos/","/conteudos/calculo-reequilibrio-economico-financeiro/","/conteudos/gestao-contrato-obra-publica-indicadores/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/reequilibrio-empreitada-preco-global/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/reequilibrio-empreitada-preco-global/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/registro-contemporaneo-pleito-obra/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/registro-contemporaneo-pleito-obra/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/reprogramacao-cronograma-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/reprogramacao-cronograma-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/rescisao-unilateral-contrato-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/rescisao-unilateral-contrato-obra-publica/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/seguro-garantia-execucao-contrato-publico/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/resposta-notificacao-atraso-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/resposta-notificacao-atraso-obra-publica/",false,false,false,["/sitemap.xml"],true,6,["/conteudos/","/conteudos/chuva-prorrogacao-prazo-obra-publica/","/conteudos/impedimento-de-licitar-construtora/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/como-contratar-projetos-complementares/","/conteudos/como-contratar-revisao-tecnica-projeto/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/revisar-ou-refazer-orcamento-obra/","private-engineering-quantities-budget","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/revisar-ou-refazer-orcamento-obra/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/conteudos/cotacao-mercado-orcamento-obra-publica/","/conteudos/curva-abc-orcamento-obra/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/seguro-garantia-execucao-contrato-publico/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/seguro-garantia-execucao-contrato-publico/",false,false,false,["/sitemap.xml"],true,3,["/conteudos/","/conteudos/garantia-proposta-licitacao-obra/","/conteudos/rescisao-unilateral-contrato-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/servico-executado-sem-projeto-aprovado/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/servico-executado-sem-projeto-aprovado/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/servico-executado-sem-termo-aditivo/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/servico-executado-sem-termo-aditivo/",false,true,false,[],true,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/servico-nao-previsto-na-planilha-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/servico-nao-previsto-na-planilha-obra-publica/",false,true,false,[],true,1,["/conteudos/gestao-contrato-obra-publica-indicadores/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/sinapi-desonerado-nao-desonerado/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/sinapi-desonerado-nao-desonerado/",false,false,false,["/sitemap.xml"],true,11,["/auditoria-orcamento-licitacao/","/conteudos/","/conteudos/bdi-diferenciado-obra-publica/"],"editorial_disposition_hold",["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/sinapi-ou-sicro-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/sinapi-ou-sicro-obra-publica/",false,false,false,["/sitemap.xml"],true,5,["/auditoria-orcamento-licitacao/","/conteudos/","/conteudos/composicao-propria-preco-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/subcontratacao-obra-publica-autorizacao/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/subcontratacao-obra-publica-autorizacao/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/suspensao-execucao-contrato-publico-contratado/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/suspensao-execucao-contrato-publico-contratado/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/tributos-bdi-obra-publica/","editorial-library","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/conteudos/tributos-bdi-obra-publica/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/conteudos/bdi-obra-publica/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/conteudos/troca-responsavel-tecnico-contrato-publico/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/troca-responsavel-tecnico-contrato-publico/",false,true,false,[],true,1,["/conteudos/capacidade-tecnica-operacional-profissional-licitacao/"],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/conteudos/visita-tecnica-licitacao-obra-publica/","editorial-library","commercial_content","noindex",200,[200],"https://confenge.com.br/conteudos/visita-tecnica-licitacao-obra-publica/",false,true,false,[],false,0,[],"editorial_disposition_hold",["site-ci:html-zip","site-ci:inventário"]],
+    ["/correcoes","triagem-tecnica","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/triagem-tecnica/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/defesa-margem-contratos-publicos/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/defesa-margem-contratos-publicos/",false,false,false,["/sitemap.xml"],true,13,["/acompanhamento-contratos-obras/","/analises-contratos-publicos/","/atrasos-prorrogacao-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/defesa-tecnica-contratos-publicos/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/defesa-tecnica-contratos-publicos/",false,false,false,["/sitemap.xml"],true,10,["/acompanhamento-contratos-obras/","/atrasos-prorrogacao-obras-publicas/","/conteudos/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/diagnostico-b2g-360/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/diagnostico-b2g-360/",false,false,false,["/sitemap.xml"],true,6,["/aditivos-obras-publicas/","/bid-room-licitacoes-obras/","/defesa-margem-contratos-publicos/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/diagnostico-b2g-expansao/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/diagnostico-b2g-expansao/",false,false,false,["/sitemap.xml"],true,16,["/bid-room-licitacoes-obras/","/casos/modelo-apresentacao-executiva-resultados/","/casos/modelo-base-quantitativa-canonica/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/diagnostico-b2g-expansao/cancelado/","diagnostico-b2g-expansao-estados","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["site-ci:html-zip","site-ci:inventário"]],
+    ["/diagnostico-b2g-expansao/expirado/","diagnostico-b2g-expansao-estados","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["site-ci:html-zip","site-ci:inventário"]],
+    ["/diagnostico-b2g-expansao/obrigado/","diagnostico-b2g-expansao-estados","trust_or_legal","noindex",200,[200],"https://confenge.com.br/diagnostico-b2g-expansao/obrigado/",false,true,false,[],false,0,[],"post_transaction_state",["site-ci:html-zip","site-ci:inventário"]],
+    ["/diagnostico-pre-licitacao/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/diagnostico-pre-licitacao/",false,false,false,["/sitemap.xml"],true,13,["/conteudos/","/conteudos/capacidade-tecnica-operacional-profissional-licitacao/","/conteudos/comprovacao-exequibilidade-proposta-obra/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/diretoria-b2g/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/diretoria-b2g/",false,false,false,["/sitemap.xml"],true,20,["/atrasos-prorrogacao-obras-publicas/","/auditoria-orcamento-licitacao/","/bid-room-licitacoes-obras/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/edificacoes/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/edificacoes/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/elaboracao-pgr/","elaboracao-pgr","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/elaboracao-pgr/",false,false,false,["/sitemap.xml"],true,3,["/entregas/","/revisao-atualizacao-pgr/","/seguranca-trabalho-apoio-tecnico/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/empresa/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/empresa/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/engenharia-condominios/","engenharia-condominios","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/engenharia-condominios/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/entregas/","entregas","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/entregas/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/especialista/tiago-jun-sasaki/","especialista","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/especialista/tiago-jun-sasaki/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/","ferramentas-hub","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/analise-de-viga-continua/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/analise-de-viga-continua/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/analises-de-obra/","analises-de-obra-workbench","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/analises-de-obra/",false,true,false,[],true,1,["/ferramentas/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/calculadora-bdi/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/calculadora-bdi/",false,false,false,["/sitemap.xml"],true,22,["/conteudos/administracao-local-orcamento-obra-publica/","/conteudos/bdi-diferenciado-obra-publica/","/conteudos/bdi-obra-publica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/calculadora-de-beiral/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/calculadora-de-beiral/",false,false,false,["/sitemap.xml"],true,4,["/ferramentas/","/ferramentas/calculadora-psicrometrica/","/ferramentas/conforto-termico/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/calculadora-psicrometrica/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/calculadora-psicrometrica/",false,false,false,["/sitemap.xml"],true,3,["/ferramentas/","/ferramentas/calculadora-de-beiral/","/ferramentas/conforto-termico/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/caminho-critico-obra/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/caminho-critico-obra/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/checklist-reequilibrio/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/checklist-reequilibrio/",false,false,false,["/sitemap.xml"],true,14,["/conteudos/calculo-reequilibrio-economico-financeiro/","/conteudos/curva-abc-orcamento-obra/","/conteudos/data-base-orcamento-reajuste-obra-publica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/comparador-cronogramas/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/comparador-cronogramas/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/atraso-obra-culpa-administracao/","/conteudos/caminho-critico-cronograma-exemplo/","/conteudos/cronograma-fisico-financeiro-obra-publica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/comparador-geometrico-ifc/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/comparador-geometrico-ifc/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/conforto-termico/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/conforto-termico/",false,false,false,["/sitemap.xml"],true,7,["/ferramentas/","/ferramentas/energia-solar-fotovoltaica/","/ferramentas/geotecnia-cpt-estacas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/conversor-utm-sirgas-2000/","ferramentas-e-guias-bim","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/conversor-utm-sirgas-2000/",false,false,false,["/sitemap.xml"],true,4,["/ferramentas/","/ferramentas/converter-shp-geojson/","/ferramentas/geoportal/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/converter-shp-geojson/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/converter-shp-geojson/",false,false,false,["/sitemap.xml"],true,3,["/ferramentas/","/ferramentas/geoportal/","/ferramentas/visualizador-nuvem-pontos/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/criador-tour-360/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/criador-tour-360/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/croqui-de-obra/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/croqui-de-obra/",false,false,false,["/sitemap.xml"],true,3,["/ferramentas/","/ferramentas/diagrama-fluxo-de-obra/","/ferramentas/editor-svg/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/diagnostico-defesa-margem/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/diagnostico-defesa-margem/",false,false,false,["/sitemap.xml"],true,14,["/aditivos-obras-publicas/","/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/","/atrasos-prorrogacao-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/diagrama-fluxo-de-obra/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/diagrama-fluxo-de-obra/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/diagrama-fluxo-de-obra/runtime/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/diagrama-fluxo-de-obra/",false,true,true,[],false,0,[],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/diagrama-unifilar/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/diagrama-unifilar/",false,false,false,["/sitemap.xml"],true,4,["/ferramentas/","/ferramentas/croqui-de-obra/","/ferramentas/editor-svg/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/editor-ifc/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/editor-ifc/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/editor-svg/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/editor-svg/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/energia-solar-fotovoltaica/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/energia-solar-fotovoltaica/",false,false,false,["/sitemap.xml"],true,7,["/ferramentas/","/ferramentas/conforto-termico/","/ferramentas/geotecnia-cpt-estacas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/epanet-inp/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/epanet-inp/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/federacao-bcf/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/federacao-bcf/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/quando-compatibilizar-projetos/","/ferramentas/","/ferramentas/comparador-geometrico-ifc/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/geoportal/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/geoportal/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/geoportal/runtime/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/geoportal/",false,true,true,[],false,0,[],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/geoportal/runtime/views/both/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/geoportal/",false,true,true,[],true,1,["/ferramentas/geoportal/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/geoportal/runtime/views/florianopolis/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/geoportal/",false,true,true,[],true,1,["/ferramentas/geoportal/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/geoportal/runtime/views/none/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/geoportal/",false,true,true,[],false,0,[],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/geoportal/runtime/views/sao-jose/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/geoportal/",false,true,true,[],true,1,["/ferramentas/geoportal/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/georreferenciador-ifc/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/georreferenciador-ifc/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/geotecnia-cpt-estacas/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/geotecnia-cpt-estacas/",false,false,false,["/sitemap.xml"],true,8,["/ferramentas/","/ferramentas/conforto-termico/","/ferramentas/energia-solar-fotovoltaica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/gerador-etp/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/gerador-etp/",false,false,false,["/sitemap.xml"],true,2,["/ferramentas/","/lei-14133-obras/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/inventario-ifc/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/inventario-ifc/",false,false,false,["/sitemap.xml"],true,3,["/ferramentas/","/ferramentas/comparador-geometrico-ifc/","/ferramentas/modelador-parametrico-3d/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/limite-acrescimos-supressoes/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/limite-acrescimos-supressoes/",false,false,false,["/sitemap.xml"],true,19,["/aditivos-obras-publicas/","/casos/","/casos/aditivo-art125-demonstrativo/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/matriz-atraso-obra/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/matriz-atraso-obra/",false,false,false,["/sitemap.xml"],true,15,["/atrasos-prorrogacao-obras-publicas/","/casos/","/conteudos/atraso-obra-culpa-administracao/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/medir-planta-pdf","ferramentas","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/ferramentas/medir-planta-pdf/",false,false,false,[],false,0,[],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/ferramentas/medir-planta-pdf/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/medir-planta-pdf/",false,false,false,["/sitemap.xml"],true,9,["/conteudos/demolicao-nao-prevista-obra-publica/","/conteudos/divergencia-quantitativo-medicao-as-built/","/conteudos/documentos-para-levantamento-quantitativos/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/medir-planta-pdf/?utm_source=auditoria_sintetica","ferramentas-modelos-mapas-vistoria","commercial_content","200-variante-canonizada",200,[200],"https://confenge.com.br/ferramentas/medir-planta-pdf/",false,false,false,[],false,0,[],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/ferramentas/medir-planta-pdf/index.html","ferramentas","commercial_content","200-variante-canonizada",200,[200],"https://confenge.com.br/ferramentas/medir-planta-pdf/",false,false,false,[],false,0,[],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/ferramentas/medir-planta-pdf/workbench/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/medir-planta-pdf/",false,true,false,[],true,1,["/ferramentas/medir-planta-pdf/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/medir-planta-pdf/workbench/app/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/medir-planta-pdf/",false,true,true,[],true,0,[],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/memorial-de-calculo/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/memorial-de-calculo/",false,false,false,["/sitemap.xml"],true,7,["/ferramentas/","/ferramentas/conforto-termico/","/ferramentas/energia-solar-fotovoltaica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/modelador-parametrico-3d/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/modelador-parametrico-3d/",false,false,false,["/sitemap.xml"],true,2,["/ferramentas/","/ferramentas/visualizador-step-iges/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/modelador-parametrico-3d/ambiente-leve/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/modelador-parametrico-3d/",false,true,false,[],true,1,["/ferramentas/modelador-parametrico-3d/"],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/modelador-parametrico-3d/ambiente-leve/app/","ferramentas-aec-runtime","commercial_content","noindex",200,[200],"https://confenge.com.br/ferramentas/modelador-parametrico-3d/",false,true,true,[],false,0,[],"interactive_workbench",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ferramentas/orcamento-de-obras/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/orcamento-de-obras/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/organizar-pranchas-pdf/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/organizar-pranchas-pdf/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/",false,false,false,["/sitemap-planilhas.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/aco-armaduras/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/aco-armaduras/",false,false,false,["/sitemap-planilhas.xml"],true,2,["/","/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/aquecimento-agua-potencia/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/aquecimento-agua-potencia/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/aterro-compactado/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/aterro-compactado/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/canal-retangular/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/canal-retangular/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/concreto-volume/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/concreto-volume/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/corte-aterro-secoes/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/corte-aterro-secoes/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/drenagem-metodo-racional/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/drenagem-metodo-racional/",false,false,false,["/sitemap-planilhas.xml"],true,2,["/","/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/eletrica-correcao-fator-potencia/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/eletrica-correcao-fator-potencia/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/eletrica-corrente-trifasica/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/eletrica-corrente-trifasica/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/eletrica-curto-teorico/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/eletrica-curto-teorico/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/eletrica-potencia-motor/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/eletrica-potencia-motor/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/eletrica-queda-tensao-monofasica/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/eletrica-queda-tensao-monofasica/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/eletrica-queda-tensao-trifasica/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/eletrica-queda-tensao-trifasica/",false,false,false,["/sitemap-planilhas.xml"],true,2,["/","/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/energia-payback-simples/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/energia-payback-simples/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/escada-geometria/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/escada-geometria/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/esgoto-vazao-contribuicao/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/esgoto-vazao-contribuicao/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/fotovoltaico-dimensionamento/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/fotovoltaico-dimensionamento/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/fotovoltaico-geracao/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/fotovoltaico-geracao/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/galeria-manning/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/galeria-manning/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/hvac-carga-estimativa/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/hvac-carga-estimativa/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/hvac-vazao-ar-sensivel/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/hvac-vazao-ar-sensivel/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/iluminacao-metodo-lumens/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/iluminacao-metodo-lumens/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/laje-faixa/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/laje-faixa/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/muro-empuxo-ativo/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/muro-empuxo-ativo/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/obra-indice-produtividade/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/obra-indice-produtividade/",false,false,false,["/sitemap-planilhas.xml"],true,2,["/conteudos/composicao-propria-preco-obra-publica/","/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/obra-lucro-contribuicao/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/obra-lucro-contribuicao/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/obra-reajuste-indice/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/obra-reajuste-indice/",false,false,false,["/sitemap-planilhas.xml"],true,3,["/conteudos/data-base-orcamento-reajuste-obra-publica/","/conteudos/reajuste-repactuacao-reequilibrio-diferenca/","/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/obra-valor-agregado/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/obra-valor-agregado/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/pavimento-asfalto/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/pavimento-asfalto/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/perda-darcy-weisbach/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/perda-darcy-weisbach/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/perda-hazen-williams/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/perda-hazen-williams/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/perda-singular/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/perda-singular/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/pilar-tensao-media/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/pilar-tensao-media/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/potencia-bombeamento/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/potencia-bombeamento/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/pressao-hidrostatica/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/pressao-hidrostatica/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/reservatorio-consumo/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/reservatorio-consumo/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/sapata-pressao/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/sapata-pressao/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/secao-retangular/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/secao-retangular/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/secao-t/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/secao-t/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/topografia-declividade/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/topografia-declividade/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/transmitancia-multicamadas/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/transmitancia-multicamadas/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/velocidade-tubulacao/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/velocidade-tubulacao/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/viabilidade-valor-presente/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/viabilidade-valor-presente/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/viga-bi-apoiada/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/viga-bi-apoiada/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/planilhas/viga-carga-pontual/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/",false,false,false,["/sitemap-planilhas.xml"],true,1,["/ferramentas/planilhas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/plantas-cortes-ifc/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/plantas-cortes-ifc/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/prontidao-tecnica-obra-privada/","prontidao-tecnica-obra-privada","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/prontidao-tecnica-obra-privada/",false,false,false,["/sitemap.xml"],true,5,["/avaliacao-imoveis-urbanos/inferencia/","/casos/","/ferramentas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/propriedades-de-secoes/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/propriedades-de-secoes/",false,false,false,["/sitemap.xml"],true,7,["/ferramentas/","/ferramentas/conforto-termico/","/ferramentas/energia-solar-fotovoltaica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/quantitativos-dxf/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/quantitativos-dxf/",false,false,false,["/sitemap.xml"],true,5,["/conteudos/divergencia-quantitativo-medicao-as-built/","/conteudos/documentos-para-levantamento-quantitativos/","/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/radar-mercado-publico/","radar-mercado-publico","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/radar-mercado-publico/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/radar-mercado-publico/?q=amostra-sintetica","radar-mercado-publico","commercial_content","200-variante-canonizada",200,[200],"https://confenge.com.br/ferramentas/radar-mercado-publico/",false,false,false,[],false,0,[],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/ferramentas/radier-solo-elastico/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/radier-solo-elastico/",false,false,false,["/sitemap.xml"],true,1,["/ferramentas/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/rede-de-agua/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/rede-de-agua/",false,false,false,["/sitemap.xml"],true,3,["/ferramentas/","/ferramentas/epanet-inp/","/ferramentas/memorial-de-calculo/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/relatorio-fotografico-vistoria/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/relatorio-fotografico-vistoria/",false,false,false,["/sitemap.xml"],true,6,["/conteudos/laudo-de-reforma/","/ferramentas/","/ferramentas/criador-tour-360/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/secao-de-concreto-armado/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/secao-de-concreto-armado/",false,false,false,["/sitemap.xml"],true,8,["/ferramentas/","/ferramentas/conforto-termico/","/ferramentas/energia-solar-fotovoltaica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/trelicas-e-porticos/","ferramentas","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/trelicas-e-porticos/",false,false,false,["/sitemap.xml"],true,8,["/ferramentas/","/ferramentas/conforto-termico/","/ferramentas/energia-solar-fotovoltaica/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/visualizador-nuvem-pontos/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/visualizador-nuvem-pontos/",false,false,false,["/sitemap.xml"],true,2,["/ferramentas/","/ferramentas/geoportal/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/ferramentas/visualizador-step-iges/","ferramentas-modelos-mapas-vistoria","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/ferramentas/visualizador-step-iges/",false,false,false,["/sitemap.xml"],true,4,["/cad/","/ferramentas/","/ferramentas/modelador-parametrico-3d/"],null,["catálogo:data/site/tool-showcase.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/guias-contratos-obras/","guias-contratos-obras","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/guias-contratos-obras/",false,false,false,["/sitemap-editorial.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],"pending_named_human_approval",["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/guias-contratos-obras/checklist-pedido-aditivo/","guias-contratos-obras","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/guias-contratos-obras/checklist-pedido-aditivo/",false,false,false,["/sitemap-editorial.xml"],true,1,["/guias-contratos-obras/"],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/guias-contratos-obras/contestar-glosa-medicao/","guias-contratos-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/guias-contratos-obras/contestar-glosa-medicao/",false,true,false,[],false,0,[],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/guias-contratos-obras/documentos-pedido-reequilibrio/","guias-contratos-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/guias-contratos-obras/documentos-pedido-reequilibrio/",false,true,false,[],true,1,["/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/"],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/guias-contratos-obras/responder-notificacao-atraso/","guias-contratos-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/guias-contratos-obras/responder-notificacao-atraso/",false,true,false,[],false,0,[],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/ia","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/imprensa/","legal-and-trust","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/imprensa/",false,false,false,["/sitemap.xml"],true,1,["/empresa/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inspecao-diagnostico-edificacoes/","inspecao-diagnostico-edificacoes","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inspecao-diagnostico-edificacoes/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/services/institutional-service-pages.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia-artificial","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/inteligencia/","inteligencia-mercado","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/",false,false,false,["/sitemap-inteligencia.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/acompanhamento/","inteligencia-mercado","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/acompanhamento/",false,false,false,["/sitemap-inteligencia.xml"],true,1,["/inteligencia/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/cenarios/","inteligencia-pseo","commercial_content","noindex",200,[200],"https://confenge.com.br/inteligencia/cenarios/",false,true,false,[],true,1,["/aditivos-obras-publicas/"],"pseo_publication_gate_unmet",["site-ci:html-zip","site-ci:inventário"]],
+    ["/inteligencia/cenarios/aditivos-e-risco-de-margem/","inteligencia-pseo","commercial_content","noindex",200,[200],"https://confenge.com.br/inteligencia/cenarios/aditivos-e-risco-de-margem/",false,true,false,[],true,1,["/aditivos-obras-publicas/"],"pseo_publication_gate_unmet",["site-ci:html-zip","site-ci:inventário"]],
+    ["/inteligencia/cenarios/inconsistencia-orcamento-edital/","inteligencia-pseo","commercial_content","noindex",200,[200],"https://confenge.com.br/inteligencia/cenarios/inconsistencia-orcamento-edital/",false,true,false,[],true,2,["/auditoria-orcamento-licitacao/","/diagnostico-pre-licitacao/"],"pseo_publication_gate_unmet",["site-ci:html-zip","site-ci:inventário"]],
+    ["/inteligencia/cenarios/medicao-glosa-contratos-recorrentes/","inteligencia-pseo","commercial_content","noindex",200,[200],"https://confenge.com.br/inteligencia/cenarios/medicao-glosa-contratos-recorrentes/",false,true,false,[],true,0,[],"pseo_publication_gate_unmet",["site-ci:html-zip","site-ci:inventário"]],
+    ["/inteligencia/cenarios/reequilibrio-e-dispersao-de-precos/","inteligencia-pseo","commercial_content","noindex",200,[200],"https://confenge.com.br/inteligencia/cenarios/reequilibrio-e-dispersao-de-precos/",false,true,false,[],true,0,[],"pseo_publication_gate_unmet",["site-ci:html-zip","site-ci:inventário"]],
+    ["/inteligencia/cenarios/referencia-sinapi-sicro-margem/","inteligencia-pseo","commercial_content","noindex",200,[200],"https://confenge.com.br/inteligencia/cenarios/referencia-sinapi-sicro-margem/",false,true,false,[],true,1,["/auditoria-orcamento-licitacao/"],"pseo_publication_gate_unmet",["site-ci:html-zip","site-ci:inventário"]],
+    ["/inteligencia/composicao-contratos-amostra/","inteligencia-amostras-reais","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/composicao-contratos-amostra/",false,false,false,["/sitemap-inteligencia.xml"],true,4,["/inteligencia/","/inteligencia/acompanhamento/","/inteligencia/precos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/concorrencia/","inteligencia-mercado","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/concorrencia/",false,false,false,["/sitemap-inteligencia.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/fornecedores-climatizacao-contratos-publicos/","inteligencia-climatizacao","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/fornecedores-climatizacao-contratos-publicos/",false,false,false,["/sitemap-inteligencia.xml"],true,3,["/inteligencia/","/inteligencia/mercados/","/inteligencia/orgaos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/mercados/","inteligencia-mercado","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/mercados/",false,false,false,["/sitemap-inteligencia.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/orgaos/","inteligencia-mercado","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/orgaos/",false,false,false,["/sitemap-inteligencia.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/orgaos/mrs-prefeitura-municipal-de-caxias-do-sul-rs/","inteligencia-pseo","commercial_content","redirecionamento",404,[301,404],null,false,true,false,[],false,0,[],"pseo_publication_gate_unmet",["amostra:regra-dinâmica-ou-alias"]],
+    ["/inteligencia/orgaos/mrs-prefeitura-municipal-de-caxias-do-sul-rs/amostra-auditoria-cfg","inteligencia-pseo","commercial_content","redirecionamento",404,[301,404],null,false,true,false,[],false,0,[],"pseo_publication_gate_unmet",["public-contract:_redirects"]],
+    ["/inteligencia/orgaos/mrs-prefeitura-municipal-de-caxias-do-sul-rs/engenharia/","inteligencia-pseo","commercial_content","redirecionamento",404,[301,404],null,false,true,false,[],false,0,[],"pseo_publication_gate_unmet",["amostra:regra-dinâmica-ou-alias"]],
+    ["/inteligencia/pesquisa-sob-encomenda/","inteligencia-mercado","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/pesquisa-sob-encomenda/",false,false,false,["/sitemap-inteligencia.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/precos/","inteligencia-mercado","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/precos/",false,false,false,["/sitemap-inteligencia.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/relacoes-compradores-fornecedores/","inteligencia-amostras-reais","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/inteligencia/relacoes-compradores-fornecedores/",false,false,false,["/sitemap-inteligencia.xml"],true,5,["/inteligencia/","/inteligencia/composicao-contratos-amostra/","/inteligencia/concorrencia/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/inteligencia/valor-tipico-contratos-pavimentacao/","market-answer-canary","commercial_content","noindex",200,[200],"https://confenge.com.br/inteligencia/valor-tipico-contratos-pavimentacao/",false,true,false,[],false,0,[],"market_answer_freshness_stale",["site-ci:html-zip","site-ci:inventário"]],
+    ["/jurisprudencia-contratos-obras/","jurisprudencia-contratos-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/jurisprudencia-contratos-obras/",false,true,false,[],false,0,[],"editorial_source_verification_failed",["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário"]],
+    ["/jurisprudencia-contratos-obras/tcu-sumula-260-art-obras/","jurisprudencia-contratos-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/jurisprudencia-contratos-obras/tcu-sumula-260-art-obras/",false,true,false,[],false,0,[],"editorial_source_verification_failed",["site-ci:html-zip","site-ci:inventário"]],
+    ["/lei-14133-obras/","lei-14133-obras","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/lei-14133-obras/",false,false,false,["/sitemap-editorial.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],"pending_named_human_approval",["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/lei-14133-obras/art-124-alteracao-contratual-obra/","lei-14133-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/lei-14133-obras/art-124-alteracao-contratual-obra/",false,true,false,[],true,2,["/conteudos/limite-aditivo-25-50-obra-publica/","/guias-contratos-obras/checklist-pedido-aditivo/"],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/lei-14133-obras/atraso-imputavel-administracao/","lei-14133-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/lei-14133-obras/atraso-imputavel-administracao/",false,true,false,[],true,2,["/conteudos/chuva-prorrogacao-prazo-obra-publica/","/conteudos/resposta-notificacao-atraso-obra-publica/"],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/lei-14133-obras/limite-25-50-aditivo-obra/","lei-14133-obras","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/conteudos/limite-aditivo-25-50-obra-publica/",false,false,false,[],false,0,[],"pending_named_human_approval",["public-contract:_redirects","site-ci:html-zip","site-ci:inventário"]],
+    ["/lei-14133-obras/parcela-incontroversa-medicao-pagamento/","lei-14133-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/lei-14133-obras/parcela-incontroversa-medicao-pagamento/",false,true,false,[],false,0,[],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/lei-14133-obras/preco-item-novo-desconto-proposta/","lei-14133-obras","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/lei-14133-obras/preco-item-novo-desconto-proposta/",false,false,false,["/sitemap-editorial.xml"],true,1,["/lei-14133-obras/"],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/lei-14133-obras/reequilibrio-reajuste-repactuacao/","lei-14133-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/lei-14133-obras/reequilibrio-reajuste-repactuacao/",false,true,false,[],true,1,["/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/"],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/lei-14133-obras/servico-executado-sem-termo-aditivo/","lei-14133-obras","commercial_content","noindex",200,[200],"https://confenge.com.br/lei-14133-obras/servico-executado-sem-termo-aditivo/",false,true,false,[],false,0,[],"pending_named_human_approval",["site-ci:html-zip","site-ci:inventário"]],
+    ["/medicoes-glosas-obras-publicas/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/medicoes-glosas-obras-publicas/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/metodologia-inteligencia/","metodologia-inteligencia","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/metodologia-inteligencia/",false,false,false,["/sitemap.xml"],true,11,["/conflitos/","/ferramentas/diagnostico-defesa-margem/","/inteligencia/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/nexgen","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/noticias","noticias-contratos-publicos","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/noticias/contratos-publicos/",false,false,false,[],false,0,[],"dynamic_publication_shell",["public-contract:_redirects"]],
+    ["/noticias/contratos-publicos","fora-registro","não-declarado","redirecionamento",200,[308,200],"https://confenge.com.br/noticias/contratos-publicos/",false,false,false,[],false,0,[],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/noticias/contratos-publicos/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,10,["/inteligencia/","/noticias/contratos-publicos/divergencia-no-valor-da-pavimentacao-de-ruas-em-paulista-331e95542969dcca/","/noticias/contratos-publicos/duplicacao-e-restauracao-da-pr-em-guarapuava-157fdd16e8a71f85/"],"dynamic_publication_shell",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/noticias/contratos-publicos/divergencia-no-valor-da-pavimentacao-de-ruas-em-paulista-331e95542969dcca/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/divergencia-no-valor-da-pavimentacao-de-ruas-em-paulista-331e95542969dcca/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/duplicacao-e-restauracao-da-pr-em-guarapuava-157fdd16e8a71f85/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/duplicacao-e-restauracao-da-pr-em-guarapuava-157fdd16e8a71f85/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/escopo-da-obra-esportiva-contratada-pelo-ciminas-em-vicosa-4845ac2131c44fa6/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/escopo-da-obra-esportiva-contratada-pelo-ciminas-em-vicosa-4845ac2131c44fa6/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/estudos-e-modelagem-de-projetos-de-parceria-em-sao-paulo-a35d567928507741/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/estudos-e-modelagem-de-projetos-de-parceria-em-sao-paulo-a35d567928507741/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/fornecimento-de-gas-canalizado-a-escolas-estaduais-paulistas-1a79dcad14e09bd7/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/fornecimento-de-gas-canalizado-a-escolas-estaduais-paulistas-1a79dcad14e09bd7/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/index.html","noticias-contratos-publicos","commercial_content","redirecionamento",200,[308,200],"https://confenge.com.br/noticias/contratos-publicos/",false,false,false,[],false,0,[],"dynamic_publication_shell",["amostra:regra-dinâmica-ou-alias"]],
+    ["/noticias/contratos-publicos/obras-de-drenagem-e-revitalizacao-urbana-em-cariacica-c406a8488c8025ba/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/obras-de-drenagem-e-revitalizacao-urbana-em-cariacica-c406a8488c8025ba/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/pagina/1/","noticias-contratos-publicos","commercial_content","redirecionamento",200,[308,200],"https://confenge.com.br/noticias/contratos-publicos/",false,false,false,[],false,0,[],"dynamic_publication_shell",["amostra:regra-dinâmica-ou-alias"]],
+    ["/noticias/contratos-publicos/pagina/2/","noticias-contratos-publicos","commercial_content","HTTP 404",404,[404],"https://confenge.com.br/noticias/contratos-publicos/pagina/2/",false,true,true,[],false,0,[],"dynamic_publication_shell",["amostra:regra-dinâmica-ou-alias"]],
+    ["/noticias/contratos-publicos/pagina/98765/","noticias-contratos-publicos","commercial_content","HTTP 404",404,[404],"https://confenge.com.br/noticias/contratos-publicos/pagina/98765/",false,true,true,[],false,0,[],"dynamic_publication_shell",["amostra:regra-dinâmica-ou-alias"]],
+    ["/noticias/contratos-publicos/pavimentacao-e-drenagem-no-centro-de-santa-helena-de-minas-cdda862c36b30896/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/pavimentacao-e-drenagem-no-centro-de-santa-helena-de-minas-cdda862c36b30896/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/revitalizacao-e-melhoria-de-pracas-canteiros-passeios-logradouros-e-demais-espacos-publico-bc4185bb6865f0de/","noticias-contratos-publicos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/noticias/contratos-publicos/revitalizacao-e-melhoria-de-pracas-canteiros-passeios-logradouros-e-demais-espacos-publico-bc4185bb6865f0de/",false,false,false,["/noticias/contratos-publicos/sitemap.xml"],true,1,["/noticias/contratos-publicos/"],"dynamic_publication_shell",["sitemap-ativo"]],
+    ["/noticias/contratos-publicos/sem-edicao-amostra-auditoria-cfg/","noticias-contratos-publicos","commercial_content","HTTP 404",404,[404],"https://confenge.com.br/noticias/contratos-publicos/sem-edicao-amostra-auditoria-cfg/",false,true,true,[],false,0,[],"dynamic_publication_shell",["amostra:regra-dinâmica-ou-alias"]],
+    ["/nurture/","nurture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/nurture/",false,false,false,["/sitemap.xml"],true,2,["/conteudos/","/privacidade/"],"transactional_exit",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/nurture/sair/","nurture","commercial_content","noindex",200,[200],"https://confenge.com.br/nurture/sair/",false,true,false,[],true,2,["/nurture/","/privacidade/"],"transactional_exit",["site-ci:html-zip","site-ci:inventário"]],
+    ["/obrigado","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,true,[],false,0,[],"post_transaction_state",["public-contract:_redirects"]],
+    ["/obrigado-contrato","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["public-contract:_redirects"]],
+    ["/obrigado-contrato.html","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["site-ci:html-zip","site-ci:raiz"]],
+    ["/obrigado-edital","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["public-contract:_redirects"]],
+    ["/obrigado-edital.html","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["site-ci:html-zip","site-ci:raiz"]],
+    ["/obrigado-operacao","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["public-contract:_redirects"]],
+    ["/obrigado-operacao.html","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["site-ci:html-zip","site-ci:raiz"]],
+    ["/obrigado.html","obrigado-transacional","trust_or_legal","noindex",200,[200],null,false,true,false,[],false,0,[],"post_transaction_state",["site-ci:html-zip","site-ci:raiz"]],
+    ["/oportunidades/","live-intelligence-opportunity","commercial_content","noindex",200,[200],"https://confenge.com.br/oportunidades/",false,true,false,[],false,0,[],"fixture_synthetic",["amostra:regra-dinâmica-ou-alias"]],
+    ["/oportunidades/amostra-auditoria-cfg/","live-intelligence-opportunity","commercial_content","HTTP 404",404,[404],null,false,true,false,[],false,0,[],"fixture_synthetic",["amostra:regra-dinâmica-ou-alias"]],
+    ["/oportunidades/cc-2026-000047-ponte-rio-do-sul-sc","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/oportunidades/cc-2026-000047-ponte-rio-do-sul-sc/index.html","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/oportunidades/pe-2026-000188-reforma-ubs-londrina-pr","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/oportunidades/pe-2026-000188-reforma-ubs-londrina-pr/index.html","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/oportunidades/pe-2026-000412-pav-urbana-chapeco-sc","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/oportunidades/pe-2026-000412-pav-urbana-chapeco-sc/index.html","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/oportunidades/pe-2026-000903-sinalizacao-viaria-caxias-rs","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/oportunidades/pe-2026-000903-sinalizacao-viaria-caxias-rs/index.html","live-intelligence-opportunity","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_synthetic",["public-contract:_redirects"]],
+    ["/ops/","shell-conta-operacional","não-aquisição","bloqueado-robots",200,[200],"https://confenge.com.br/ops/",true,true,true,[],false,0,[],null,["site-ci:html-zip","site-ci:inventário"]],
+    ["/panorama-mercado-obras-publicas","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/panorama-mercado-obras-publicas/amostra-auditoria-cfg","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,true,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/parcerias-engenharia/","parcerias-engenharia","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/parcerias-engenharia/",false,false,false,["/sitemap.xml"],true,3,["/","/projetos/","/servicos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/pgr-documentacao-sst-obras/","pgr-documentacao-sst-obras","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/pgr-documentacao-sst-obras/",false,false,false,["/sitemap.xml"],true,2,["/entregas/","/seguranca-trabalho-apoio-tecnico/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/piloto","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/piloto/amostra-auditoria-cfg","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/politica-de-privacidade","legal-and-trust","trust_or_legal","redirecionamento",200,[301,200],"https://confenge.com.br/privacidade/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/politica-editorial/","politica-editorial","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/politica-editorial/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/politica-editorial/historico/","politica-editorial","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/politica-editorial/historico/",false,false,false,["/sitemap.xml"],true,2,["/conflitos/","/politica-editorial/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/politica-editorial/v/1.0.0","politica-editorial","trust_or_legal","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/politica-editorial/v/1.0.0/index.html","politica-editorial","trust_or_legal","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/portal-interno/","shell-conta-operacional","não-aquisição","noindex",200,[200],null,false,true,true,[],true,260,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["amostra:regra-dinâmica-ou-alias"]],
+    ["/privacidade.html","legal-and-trust","trust_or_legal","redirecionamento",200,[301,200],"https://confenge.com.br/privacidade/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/privacidade/","legal-and-trust","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/privacidade/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/privacy-policy","legal-and-trust","trust_or_legal","redirecionamento",200,[301,200],"https://confenge.com.br/privacidade/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/problemas-que-resolvemos/","problemas-que-resolvemos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/problemas-que-resolvemos/",false,false,false,["/sitemap.xml"],true,9,["/acompanhamento-contratos-obras/","/aditivos-obras-publicas/","/atrasos-prorrogacao-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/profissionais/","marketplace-engenharia","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/profissionais/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/cadastro-profissional-engenharia-confenge/","/conteudos/como-contratar-engenheiro/","/privacidade/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projeto-eletrico/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projeto-eletrico/",false,false,false,["/sitemap.xml"],true,10,["/","/conteudos/como-contratar-compatibilizacao-projetos/","/conteudos/quando-compatibilizar-projetos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projeto-estrutura-metalica/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projeto-estrutura-metalica/",false,false,false,["/sitemap.xml"],true,7,["/","/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/","/ferramentas/analise-de-viga-continua/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projeto-estrutural-concreto-armado/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projeto-estrutural-concreto-armado/",false,false,false,["/sitemap.xml"],true,10,["/","/conteudos/como-contratar-compatibilizacao-projetos/","/conteudos/quando-compatibilizar-projetos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projeto-hidrossanitario/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projeto-hidrossanitario/",false,false,false,["/sitemap.xml"],true,9,["/","/conteudos/como-contratar-compatibilizacao-projetos/","/conteudos/quando-compatibilizar-projetos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos-complementares-engenharia/","complementary-engineering-elaboration","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos-complementares-engenharia/",false,false,false,["/sitemap.xml"],true,6,["/casos/","/casos/demonstrativo-infraestrutura/","/conteudos/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/services/institutional-service-pages.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos-prontos/","ready_projects","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos-prontos/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos-prontos/condicoes/","ready_projects_terms","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos-prontos/condicoes/",false,false,false,["/sitemap.xml"],true,1,["/projetos-prontos/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos-prontos/pedidos/","ready_projects_orders","trust_or_legal","noindex",200,[200],"https://confenge.com.br/projetos-prontos/pedidos/",false,true,false,[],false,0,[],"commercial_transactional_form",["site-ci:html-zip","site-ci:inventário"]],
+    ["/projetos/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos/coordenacao-multidisciplinar/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos/coordenacao-multidisciplinar/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos/estruturas/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos/estruturas/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos/infraestrutura/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos/infraestrutura/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/projetos/instalacoes/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/projetos/instalacoes/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/quantitativos-orcamento-obras/","private-engineering-quantities-budget","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/quantitativos-orcamento-obras/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/services/institutional-service-pages.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/radar/","radar","commercial_content","noindex",200,[200],"https://confenge.com.br/radar/",false,true,false,[],true,2,["/diagnostico-pre-licitacao/","/radar/nacional-obras-publicas/"],"fixture_preview_staging",["catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário"]],
+    ["/radar/nacional-obras-publicas/","radar","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/radar/nacional-obras-publicas/",false,false,false,["/sitemap.xml"],true,4,["/conteudos/","/imprensa/","/metodologia-inteligencia/"],"fixture_preview_staging",["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/radar/pesquisa/edicao-zero-4uf","radar","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_preview_staging",["public-contract:_redirects"]],
+    ["/radar/pesquisa/edicao-zero-4uf/edicao-zero-citation.json","radar","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_preview_staging",["public-contract:_redirects"]],
+    ["/radar/pesquisa/edicao-zero-4uf/index.html","radar","commercial_content","HTTP 410",410,[410],null,false,true,false,[],false,0,[],"fixture_preview_staging",["public-contract:_redirects"]],
+    ["/reequilibrio-obras-publicas/","service-pillars","service_pillar","tecnicamente-indexável",200,[200],"https://confenge.com.br/reequilibrio-obras-publicas/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/organic/bofu-intent-matrix.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/revisao-atualizacao-pgr/","revisao-atualizacao-pgr","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/revisao-atualizacao-pgr/",false,false,false,["/sitemap.xml"],true,4,["/elaboracao-pgr/","/entregas/","/pgr-documentacao-sst-obras/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/revisao-tecnica-projetos-engenharia/","private-engineering-project-review","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/revisao-tecnica-projetos-engenharia/",false,false,false,["/sitemap.xml"],true,16,["/bim/guias/pdf-escaneado-para-dwg/","/cad/","/casos/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/services/institutional-service-pages.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/seguranca-trabalho-apoio-tecnico/","seguranca-trabalho-apoio-tecnico","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/seguranca-trabalho-apoio-tecnico/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/services","servicos-obras-publicas","priced_offer","redirecionamento",200,[301,200],"https://confenge.com.br/servicos-obras-publicas/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/servicos-obras-publicas/","servicos-obras-publicas","priced_offer","tecnicamente-indexável",200,[200],"https://confenge.com.br/servicos-obras-publicas/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/servicos.html","servicos-corporativos","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/servicos/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/servicos/","servicos-corporativos","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/servicos/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","catálogo:data/site/public-ia-map.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/sobre","especialista","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/especialista/tiago-jun-sasaki/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/sobre-nos","especialista","commercial_content","redirecionamento",200,[301,200],"https://confenge.com.br/especialista/tiago-jun-sasaki/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/terceirizacao-documentacao-sst/","terceirizacao-documentacao-sst","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/terceirizacao-documentacao-sst/",false,false,false,["/sitemap.xml"],true,2,["/entregas/","/seguranca-trabalho-apoio-tecnico/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/terceirizacao-projetos-engenharia/","engineering-projects-commercial-architecture","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/terceirizacao-projetos-engenharia/",false,false,false,["/sitemap.xml"],true,259,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/termos-de-uso/","legal-and-trust","trust_or_legal","tecnicamente-indexável",200,[200],"https://confenge.com.br/termos-de-uso/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/terms-and-conditions","legal-and-trust","trust_or_legal","redirecionamento",200,[301,200],"https://confenge.com.br/termos-de-uso/",false,false,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/trabalhe-conosco","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/triagem-tecnica/","triagem-tecnica","commercial_content","tecnicamente-indexável",200,[200],"https://confenge.com.br/triagem-tecnica/",false,false,false,["/sitemap.xml"],true,261,["/","/acompanhamento-contratos-obras/","/aditivos-obras-publicas/"],null,["catálogo:data/bofu-dominance/core/purchase-route-map.v1.json","catálogo:data/site/canonical-destination-map.v1.json","site-ci:html-zip","site-ci:inventário","sitemap-ativo"]],
+    ["/uso-de-ia","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/uso-de-ia/index.html","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]],
+    ["/vision","retirada-explícita","não-aquisição","HTTP 410",410,[410],null,false,true,false,[],false,0,[],null,["public-contract:_redirects"]]
+  ]
+}

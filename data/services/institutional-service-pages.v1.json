@@ -5,12 +5,18 @@
       "route": "projetos-complementares-engenharia",
       "journey": "projeto",
       "contact_id": "escopo-projeto",
+      "last_material_change": "2026-11-28",
+      "last_material_change_label": "28/11/2026",
       "hero": {
-        "eyebrow": "Engenharia coordenada para empreendimentos públicos e privados",
+        "eyebrow": "Elaboração para empreendimentos públicos e privados",
         "title": "Projetos complementares de engenharia",
-        "lead": "A CONFENGE organiza as disciplinas que transformam a arquitetura e os requisitos do empreendimento em documentação técnica para aprovar, orçar, contratar e executar.",
-        "value": "A proposta define as especialidades, a fase de desenvolvimento, as interfaces e os responsáveis. A entrega reúne desenhos, memoriais, cálculos, especificações e registros de coordenação compatíveis com o escopo contratado.",
+        "lead": "A CONFENGE elabora projetos de estruturas, instalações e infraestrutura para quem precisa desenvolver uma disciplina ou um pacote coordenado com a arquitetura.",
+        "value": "Você recebe os desenhos, cálculos, memoriais e especificações previstos para a fase contratada. A proposta identifica as disciplinas, as interfaces e os responsáveis por cada entrega.",
         "cta": "Solicitar proposta de projetos complementares",
+        "proof_link": {
+          "href": "/projetos-complementares-engenharia/#provas-pacote",
+          "label": "Confira duas pranchas demonstrativas do pacote de entrega"
+        },
         "signal_title": "Uma contratação, disciplinas coordenadas",
         "signals": [
           [
@@ -204,7 +210,7 @@
           }
         ]
       },
-      "description": "Projetos estruturais, de instalações e infraestrutura coordenados com a arquitetura. Desenhos, cálculos, memoriais e especificações conforme a fase contratada."
+      "description": "Elaboração de projetos estruturais, de instalações e infraestrutura. Desenhos, cálculos e memoriais para uma disciplina ou um pacote coordenado."
     },
     {
       "route": "revisao-tecnica-projetos-engenharia",

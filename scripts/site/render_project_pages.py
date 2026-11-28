@@ -300,10 +300,15 @@ def _technical_panel(panel: dict[str, Any]) -> str:
 
 def _render_section(key: str, page: dict[str, Any]) -> str:
     if key == "questions":
-        questions = "".join(
-            f'<article><h3>{esc(item["question"])}</h3><p>{esc(item["answer"])}</p></article>'
-            for item in page["questions"]
-        )
+        def answer(item: dict[str, Any]) -> str:
+            links = "".join(
+                f'<li><a class="pp-text-link" href="{esc(local_bridge_href(link["href"]))}">{esc(link["label"])}</a></li>'
+                for link in item.get("links", [])
+            )
+            next_steps = f"<ul>{links}</ul>" if links else ""
+            return f'<article><h3>{esc(item["question"])}</h3><p>{esc(item["answer"])}</p>{next_steps}</article>'
+
+        questions = "".join(answer(item) for item in page["questions"])
         layout = ' class="pp-interface-grid"' if len(page["questions"]) > 1 else ""
         return f'''<section class="pp-section pp-section--soft" id="duvidas-contratacao" aria-labelledby="questions-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">Antes de contratar</p><h2 id="questions-title">Dúvidas sobre a contratação</h2></header><div{layout}>{questions}</div></div></section>'''
     if key == "scope":

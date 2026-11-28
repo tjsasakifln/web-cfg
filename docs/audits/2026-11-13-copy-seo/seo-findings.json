@@ -138,6 +138,12 @@
         "title": "Projetos complementares de engenharia | CONFENGE",
         "description": "Projetos estruturais, de instalações e infraestrutura coordenados com a arquitetura. Desenhos, cálculos, memoriais e especificações conforme a fase contratada."
       },
+      "current_expectation": {
+        "revision_date": "2026-11-28",
+        "reason": "A abertura distingue elaboração de coordenação e aponta para a composição demonstrativa do pacote.",
+        "title": "Projetos complementares de engenharia | CONFENGE",
+        "description": "Elaboração de projetos estruturais, de instalações e infraestrutura. Desenhos, cálculos e memoriais para uma disciplina ou um pacote coordenado."
+      },
       "correction": "Atualizar apenas o título e/ou a descrição na fonte proprietária e projetá-los para as prévias.",
       "acceptance": "Título e descrição correspondem ao conteúdo e aos valores revisados; canonical, corpo, preços, condições e indexabilidade preservados.",
       "validation": "scripts/site/test_search_metadata.py e verificação do HTML publicado",
