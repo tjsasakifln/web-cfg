@@ -55,7 +55,7 @@ test("each route sells a concrete remote result and a specific next step", () =>
   const requirements = new Map([
     ["/seguranca-trabalho-apoio-tecnico/", ["execução documental remota", "Resolver minha documentação de SST"]],
     ["/elaboracao-pgr/", ["Inventário de Riscos", "Plano de Ação", "Solicitar elaboração do PGR"]],
-    ["/revisao-atualizacao-pgr/", ["versão revisada", "Enviar meu PGR para revisão"]],
+    ["/revisao-atualizacao-pgr/", ["versão revisada", "Solicitar revisão do PGR"]],
     ["/pgr-documentacao-sst-obras/", ["etapas da obra", "Organizar a documentação de SST da obra"]],
     ["/terceirizacao-documentacao-sst/", ["braço técnico externo", "Passar a documentação de SST para a CONFENGE"]],
   ]);
@@ -66,6 +66,18 @@ test("each route sells a concrete remote result and a specific next step", () =>
     assert.ok(text.includes("ART quando aplicável"), route);
     assert.ok(text.includes("nota fiscal"), route);
   }
+});
+
+test("PGR review asks for context before asking for the document", () => {
+  const review = pages.get("/revisao-atualizacao-pgr/");
+  assert.match(review, /<h1\b[^>]*>Revisão e atualização do PGR<\/h1>/);
+  assert.match(review, /<a\b[^>]*data-cta-id="pgr-review-cta"[^>]*href="#contato-revisao"[^>]*>Solicitar revisão do PGR/);
+  const contact = review.match(/<section\b[^>]*id="contato-revisao"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.match(contact, /Explique o que mudou desde a última versão/);
+  assert.match(contact, /data-cta-id="pgr-review-contact-whatsapp"[^>]*href="https:\/\/wa\.me\/[^>]*>Falar sobre a revisão pelo WhatsApp<\/a>/);
+  assert.match(visible(review), /Não envie o arquivo no primeiro contato/);
+  assert.doesNotMatch(visible(review), /Enviar meu PGR para revisão/);
+  assert.doesNotMatch(review, /Envie seu PGR existente para revisão/);
 });
 
 test("published copy excludes field work from the remote offer without overpromising", () => {
