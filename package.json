@@ -370,7 +370,7 @@
     "lighthouse": "^13.6.0",
     "parse5": "^8.0.1",
     "playwright": "1.65.1",
-    "puppeteer-core": "^25.8.0",
+    "puppeteer-core": "^25.19.0",
     "terser": "^5.51.4"
   },
   "dependencies": {
