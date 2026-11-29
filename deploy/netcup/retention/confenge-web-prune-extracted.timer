@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily retention of extracted CONFENGE web releases
+
+[Timer]
+OnCalendar=*-*-* 03:40:00 America/Sao_Paulo
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=10min
+Unit=confenge-web-prune-extracted.service
+
+[Install]
+WantedBy=timers.target
