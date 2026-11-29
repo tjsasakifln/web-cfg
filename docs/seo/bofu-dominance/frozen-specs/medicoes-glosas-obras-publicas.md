@@ -27,7 +27,7 @@ Recuperar medição, contestar glosa e transformar serviço executado em valor r
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, Country, Person, ContactPoint, CollegeOrUniversity, CollectionPage, WebSite, ItemList, ListItem, Service, BreadcrumbList, FAQPage, Question, Answer |
 | og:title | Glosa de medição em obra pública: como contestar item a item | CONFENGE |
-| content_sha256 | `0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5` |
+| content_sha256 | `635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939` |
 | hero CTA |  → `` |
 | when-not-to-hire | True |
 
