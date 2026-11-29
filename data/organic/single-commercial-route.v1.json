@@ -96,14 +96,21 @@
       "published_price_cents": 490000,
       "currency": "BRL",
       "display_surfaces": [
-        "services_hub"
+        "services_hub",
+        "canonical_destination"
       ],
       "public_display_authorized": true,
       "buyable": false,
       "checkout_authorized": false,
       "depends_on_form_presence": false,
       "proposal_condition_pt_br": "A contratação depende da conferência do escopo, dos documentos mínimos e da agenda; o envio da demanda não inicia cobrança.",
-      "reason_pt_br": "R$ 4.900 é o preço-piloto público existente de CFG-D18 no hub de serviços. O estado VALIDATE não o torna compra imediata, margem validada ou checkout autorizado, e a presença de formulário não cria nem revoga o preço."
+      "reason_pt_br": "R$ 4.900 é o preço-piloto público existente de CFG-D18 no hub de serviços. O estado VALIDATE não o torna compra imediata, margem validada ou checkout autorizado, e a presença de formulário não cria nem revoga o preço. Em 29/11/2026 o fundador autorizou exibir o mesmo preço no pilar canônico.",
+      "founder_display_authorization": {
+        "decided_at": "2026-11-29",
+        "authority": "founder",
+        "quote_pt_br": "item 4: sim",
+        "scope_pt_br": "Exibir no próprio pilar de medição o preço e o prazo já publicados de CFG-D18 (R$ 4.900, 5 dias úteis), sem checkout e sem mudança de preço."
+      }
     }
   },
   "surfaces": [

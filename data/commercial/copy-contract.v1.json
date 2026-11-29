@@ -940,7 +940,7 @@
     "gate_rule": "O runner deriva todas as rotas a cada execução, expõe cada ocorrência viva no relatório e reprova qualquer violação. Não existe exceção nominal ou de rota para apresentar nome público aposentado. pages e boundaries abaixo preservam apenas a medição histórica inicial e não limitam nem autorizam a varredura viva.",
     "live_measurement": {
       "routes_derived": 24,
-      "language_boundaries": 26,
+      "language_boundaries": 29,
       "language_observations": 0,
       "language_violations": 0,
       "structured_social_proof_hits": 0,
