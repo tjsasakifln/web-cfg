@@ -9,6 +9,8 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
+from scripts.site.sync_content_directory_schema import DirectoryParser
+
 ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://confenge.com.br"
 SERVICE = "/servicos/software-sob-medida-engenharia/"
@@ -101,7 +103,12 @@ def test_existing_entry_points_keep_tool_and_guide_navigation():
         links = [a for a in Page(route).main_links if a.get("href") == SERVICE]
         assert len(links) == 1, route
         assert links[0].get("data-navigation-link") == "true", route
-    assert {SHEETS, CAD_BIM} <= Page("/conteudos/").destinations
+    directory = DirectoryParser()
+    directory.feed((ROOT / "conteudos/index.html").read_text(encoding="utf-8"))
+    policy = read_json("seo/content-disposition-2026-08-02.json")["items"]
+    for guide in (SHEETS, CAD_BIM):
+        assert directory.urls.count(SITE + guide) == 1
+        assert [item["disposition"] for item in policy if item["path"] == guide] == ["manter"]
     assert {SHEETS, CAD_BIM} <= Page(SERVICE).destinations
 
 
