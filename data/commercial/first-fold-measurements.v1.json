@@ -1,15 +1,15 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-29T02:54:44.348Z",
+  "measured_at": "2026-11-29T03:00:32.199Z",
   "measured_on": "2026-11-29",
-  "commit_sha": "515323f91376b0f347e9f5dc0cadd7162f7a6190",
+  "commit_sha": "cc9c66e89ab7ee17ccfefce5f1d5ea42e797de1b",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "dba5082501d6d59d7741427206d3d0a6de3ce50154c39eaefe9f6194261d4117",
     "@control/scripts/site/measure_first_fold.mjs": "640885fc9f7a7ddfde0fc691e6689c951625ee35cba7d46f2c0360ace9d4a696",
-    "acompanhamento-contratos-obras/index.html": "8589db1e265f7686d0c6014060c386cd572a98b7f4020519b9f3f1278f35aa56",
+    "acompanhamento-contratos-obras/index.html": "80bf550e4957d33ca1696845a9774c74a2958d2bf445cce831749de33f5b6f7b",
     "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
@@ -27,7 +27,7 @@
     "assets/report-capture.css": "669b93f113f417ba6a8175d9d0ab0dd846a19e991245ad9f2f1ebea48d8c0552",
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
-    "atrasos-prorrogacao-obras-publicas/index.html": "9603d5782696db8b1a7e88694666d38034ff0f5705dd21fc6dc61938cb50de5d",
+    "atrasos-prorrogacao-obras-publicas/index.html": "9a5f216c0dc2b67ca2f4c7c3f407d96721dfeac6b94351a3a8c53e9415c87b0f",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "bid-room-licitacoes-obras/index.html": "a638204bb4f77eca440698cc929aa2132d1b0a74a47c2005d1c18eda288f46a3",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
@@ -46,8 +46,8 @@
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
-    "defesa-margem-contratos-publicos/index.html": "1fbcc3e8552e139a5e824d7cc48ce51eee810f6e5573c964434fa5cf10b4e179",
-    "defesa-tecnica-contratos-publicos/index.html": "b8764c1213e25d72f0c6b90bc1966034ef34ba23dd58beb89d2710e9110afc98",
+    "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
+    "defesa-tecnica-contratos-publicos/index.html": "30344d139d41569998d87c051d50de2fe422e550c9b0d4538d3b784d39e97919",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-b2g-expansao/index.html": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
@@ -1909,7 +1909,7 @@
     },
     {
       "route": "/defesa-margem-contratos-publicos/",
-      "html_sha256": "1fbcc3e8552e139a5e824d7cc48ce51eee810f6e5573c964434fa5cf10b4e179",
+      "html_sha256": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2515,7 +2515,7 @@
     },
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
-      "html_sha256": "9603d5782696db8b1a7e88694666d38034ff0f5705dd21fc6dc61938cb50de5d",
+      "html_sha256": "9a5f216c0dc2b67ca2f4c7c3f407d96721dfeac6b94351a3a8c53e9415c87b0f",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2922,7 +2922,7 @@
     },
     {
       "route": "/defesa-tecnica-contratos-publicos/",
-      "html_sha256": "b8764c1213e25d72f0c6b90bc1966034ef34ba23dd58beb89d2710e9110afc98",
+      "html_sha256": "30344d139d41569998d87c051d50de2fe422e550c9b0d4538d3b784d39e97919",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -3336,7 +3336,7 @@
     },
     {
       "route": "/acompanhamento-contratos-obras/",
-      "html_sha256": "8589db1e265f7686d0c6014060c386cd572a98b7f4020519b9f3f1278f35aa56",
+      "html_sha256": "80bf550e4957d33ca1696845a9774c74a2958d2bf445cce831749de33f5b6f7b",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -3970,8 +3970,8 @@
                 "top": 345,
                 "bottom": 417,
                 "left": 83,
-                "right": 679,
-                "width": 596,
+                "right": 706,
+                "width": 623,
                 "height": 72
               },
               "text": "Esta é a fonte única de verdade quantitativa da qual todos os outros entregáveis derivam. Se um número aparece em um relatório, em um painel ou em um slide, ele é re-derivável aqui, por aba e por célula, com a fórmula à vista."
@@ -3982,8 +3982,8 @@
                 "top": 512,
                 "bottom": 551,
                 "left": 83,
-                "right": 589,
-                "width": 506,
+                "right": 613,
+                "width": 530,
                 "height": 39
               },
               "text": "O exemplo sintético completo está publicado nesta página, sem cadastro. Preço, escopo e prazo ficam na vitrine de entregas."
@@ -3994,8 +3994,8 @@
                 "top": 567,
                 "bottom": 615,
                 "left": 83,
-                "right": 548,
-                "width": 465,
+                "right": 549,
+                "width": 466,
                 "height": 48
               },
               "text": "Pedir a base de mercado de obras públicas por R$ 690"
@@ -4009,8 +4009,8 @@
                 "top": 567,
                 "bottom": 615,
                 "left": 83,
-                "right": 548,
-                "width": 465,
+                "right": 549,
+                "width": 466,
                 "height": 48
               }
             }
