@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-09",
+  "updated": "2026-11-26",
   "groups": [
     {
       "id": "destaques",
@@ -46,6 +46,10 @@
       "title": "Editor de DWG e DXF",
       "summary": "Abra a planta, confira camadas e medidas, faça ajustes e baixe uma cópia editada. Você pode começar com uma planta de exemplo.",
       "format": "DWG · DXF",
+      "file_formats": [
+        "DWG",
+        "DXF"
+      ],
       "action": "Abrir editor DWG",
       "href": "/cad/",
       "art": "plan",
@@ -53,12 +57,14 @@
       "keywords": "autocad planta baixa arquivo dxf",
       "page": {
         "title": "Editor de DWG online: abrir e editar plantas",
-        "updated": "2026-11-11",
-        "desc": "Abra e edite DWG ou DXF online. Confira camadas e medidas, teste com uma planta de exemplo e salve uma cópia em DWG ou DXF.",
+        "desc": "Abra e edite DWG ou DXF no navegador sem cadastro. Teste com a planta de exemplo, confira camadas e medidas e consulte as condições para salvar.",
         "related": [
           "cad-suite",
+          "visualizador-step-iges",
           "pdf-cad"
-        ]
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "exemplo-dwg"
       }
     },
     {
@@ -67,18 +73,30 @@
       "title": "Ferramentas BIM e IFC",
       "summary": "Abra um modelo em 3D, confira propriedades de elementos e leve os quantitativos para uma planilha. Experimente com o IFC do Pavilhão Ipê.",
       "format": "IFC · BIM · XLSX",
+      "file_formats": [
+        "IFC",
+        "DWG",
+        "DXF",
+        "PDF",
+        "XLSX",
+        "CSV",
+        "SVG",
+        "JSON",
+        "TXT"
+      ],
       "action": "Explorar ferramentas BIM",
       "href": "/bim/",
       "art": "iso",
       "mark": "IFC4",
       "keywords": "building information modeling revit openbim visualizador excel",
       "page": {
-        "title": "Ferramentas BIM online: IFC 3D, DWG e quantitativos",
-        "desc": "Abra IFC em 3D, compare revisões, extraia quantitativos para Excel e converta pranchas para DWG. Experimente com modelos BIM de exemplo.",
+        "title": "IFC online grátis: visualize modelos exportados do Revit",
+        "desc": "Abra IFC exportado do Revit ou de outro programa BIM. Confira o modelo em 3D, compare revisões e prepare quantitativos para Excel no navegador.",
         "related": [
           "ifc-excel",
           "ifc-revisoes"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -87,6 +105,11 @@
       "title": "Modela Pro: avaliação de imóveis",
       "summary": "Importe comparáveis de mercado para estimar o valor de um imóvel. Examine a regressão, os intervalos e os diagnósticos ou trabalhe pelo custo de reedição.",
       "format": "CSV · XLSX",
+      "file_formats": [
+        "CSV",
+        "XLSX",
+        "JSON"
+      ],
       "action": "Abrir Modela Pro",
       "href": "/avaliacao-imoveis-urbanos/inferencia/",
       "art": "chart",
@@ -101,7 +124,8 @@
           "prontidao",
           "dwg"
         ],
-        "start_label": "Começar pela amostra"
+        "start_label": "Começar pela amostra",
+        "updated": "2026-11-11"
       }
     },
     {
@@ -110,6 +134,18 @@
       "title": "Aplicativos CAD e engenharia",
       "summary": "Encontre oito ambientes de trabalho: do desenho 2D à coordenação de modelos, passando por revisão, quantitativos, civil e detalhamento.",
       "format": "DWG · DXF · IFC · PDF",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "IFC",
+        "PDF",
+        "XLSX",
+        "CSV",
+        "JSON",
+        "TXT",
+        "STEP",
+        "LANDXML"
+      ],
       "action": "Explorar aplicativos CAD",
       "href": "/cad/aplicativos/",
       "art": "grid",
@@ -121,7 +157,8 @@
         "related": [
           "dwg",
           "bim"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -130,6 +167,12 @@
       "title": "Desenhar em CAD 2D",
       "summary": "Trabalhe com linhas, camadas, blocos e cotas e organize a folha para plotagem.",
       "format": "DESENHO 2D",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "PDF",
+        "JSON"
+      ],
       "action": "Abrir CAD 2D",
       "href": "/cad/aplicativos/#cadcraft",
       "art": "plan",
@@ -142,6 +185,11 @@
       "title": "Revisar pranchas em PDF",
       "summary": "Destaque uma interferência, registre a correção e compare revisões de desenho para localizar mudanças.",
       "format": "PDF · REVISÕES",
+      "file_formats": [
+        "PDF",
+        "CSV",
+        "JSON"
+      ],
       "action": "Abrir revisão de pranchas",
       "href": "/cad/aplicativos/#markupcraft",
       "art": "sheet",
@@ -154,6 +202,11 @@
       "title": "Converter PDF vetorial em CAD",
       "summary": "Selecione a folha e confira a unidade antes de exportar a geometria. Use quando o PDF já contém linhas vetoriais.",
       "format": "PDF · DXF · DWG",
+      "file_formats": [
+        "PDF",
+        "DWG",
+        "DXF"
+      ],
       "action": "Converter PDF vetorial",
       "href": "/bim/web/cad.html",
       "art": "plan",
@@ -166,6 +219,14 @@
       "title": "Digitalizar planta escaneada para DWG",
       "summary": "Recupere traços e textos de um PDF escaneado ou de uma imagem. Calibre a escala e confira o que o reconhecimento encontrou.",
       "format": "OCR · DWG",
+      "file_formats": [
+        "PDF",
+        "PNG",
+        "JPEG",
+        "WEBP",
+        "DWG",
+        "DXF"
+      ],
       "action": "Abrir OCR e vetorização",
       "href": "/bim/web/digitalizar.html",
       "art": "sheet",
@@ -188,6 +249,10 @@
       "title": "Visualizar IFC em 3D",
       "summary": "Selecione vigas, paredes e lajes para consultar classes e identificadores. Abra um exemplo antes de escolher seu arquivo.",
       "format": "IFC · VISUALIZAÇÃO",
+      "file_formats": [
+        "IFC",
+        "XLSX"
+      ],
       "action": "Abrir visualizador IFC",
       "href": "/bim/web/visualizador.html",
       "art": "iso",
@@ -195,11 +260,331 @@
       "keywords": "abrir ifc viewer ifc 4 ifc4 propriedades"
     },
     {
+      "id": "visualizador-step-iges",
+      "group": "modelos",
+      "title": "Visualizar STEP, IGES e 3DM",
+      "summary": "Abra a peça do fornecedor e gire o modelo sem carregar um ambiente de modelagem. Experimente com uma peça de demonstração.",
+      "format": "STEP · IGES · 3DM",
+      "file_formats": [
+        "STEP",
+        "IGES",
+        "3DM"
+      ],
+      "action": "Abrir visualizador 3D",
+      "href": "/ferramentas/visualizador-step-iges/",
+      "art": "part",
+      "mark": "3D",
+      "keywords": "abrir arquivo stp step igs iges 3dm rhino viewer peça fornecedor sólidos visualização",
+      "page": {
+        "title": "Visualizador STEP, IGES e 3DM online",
+        "desc": "Abra e gire modelos STEP, IGES e Rhino 3DM no navegador. Experimente as amostras ou selecione um arquivo do seu dispositivo.",
+        "related": [
+          "modelador-parametrico-3d",
+          "dwg"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "open-example",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "converter-shp-geojson",
+      "group": "modelos",
+      "title": "Converter SHP para GeoJSON",
+      "summary": "Abra um Shapefile em ZIP, confira a projeção e simplifique a camada antes de exportar em longitude e latitude.",
+      "format": "SHP → GEOJSON",
+      "file_formats": [
+        "SHP",
+        "GEOJSON"
+      ],
+      "action": "Converter Shapefile",
+      "href": "/ferramentas/converter-shp-geojson/",
+      "art": "grid",
+      "mark": "SHP",
+      "keywords": "converter shapefile shp geojson zip prj projeção gis dados geográficos mapa georreferenciamento",
+      "page": {
+        "title": "Converter SHP para GeoJSON online",
+        "desc": "Converta um Shapefile em ZIP para GeoJSON no navegador. Confira a projeção, experimente simplificar a geometria e baixe o resultado.",
+        "related": [
+          "conversor-utm-sirgas-2000",
+          "civil"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "exemplo"
+      }
+    },
+    {
+      "id": "relatorio-fotografico-vistoria",
+      "group": "modelos",
+      "title": "Montar relatório fotográfico de vistoria",
+      "summary": "Organize fotos e observações por ambiente, confira a prévia e baixe o relatório em PDF.",
+      "format": "FOTOS · PDF",
+      "file_formats": [
+        "PDF",
+        "JPEG",
+        "PNG",
+        "WEBP"
+      ],
+      "action": "Montar relatório de vistoria",
+      "href": "/ferramentas/relatorio-fotografico-vistoria/",
+      "art": "photo",
+      "mark": "VISTORIA",
+      "keywords": "modelo relatório fotográfico vistoria inspeção fotos obra registro ambiente pdf",
+      "page": {
+        "title": "Relatório fotográfico de vistoria em PDF",
+        "desc": "Organize fotos e observações de uma vistoria em um relatório paginado. Veja um exemplo e salve o PDF pelo navegador, sem enviar as imagens.",
+        "related": [
+          "prontidao",
+          "medir-planta"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "exemplo-vistoria",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "medir-planta",
+      "group": "modelos",
+      "title": "Medir planta PDF online",
+      "summary": "Calibre a escala com uma medida conhecida. Levante comprimentos, áreas e contagens no TakeoffCraft.",
+      "format": "MEDIÇÕES · CUSTOS",
+      "file_formats": [
+        "IFC",
+        "PDF",
+        "XLSX",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Medir uma planta PDF",
+      "href": "/ferramentas/medir-planta-pdf/",
+      "art": "plan",
+      "mark": "m²",
+      "keywords": "takeoff orçamento medir quantidade comprimento planta",
+      "page": {
+        "title": "Medir planta PDF online: áreas, comprimentos e contagens",
+        "desc": "Confira a escala de uma planta em PDF e levante áreas, comprimentos e contagens no TakeoffCraft. Baixe uma planta de exemplo para testar.",
+        "related": [
+          "quantitativos-dxf",
+          "orcamento-de-obras"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "exemplo-medicao",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "editor-svg",
+      "group": "desenho",
+      "title": "Editar esquema vetorial SVG",
+      "summary": "Abra formas e textos de um SVG ou experimente uma legenda de instalações. Ajuste os símbolos e baixe o arquivo editado.",
+      "format": "SVG · LEGENDA",
+      "file_formats": [
+        "SVG"
+      ],
+      "action": "Editar esquema SVG",
+      "href": "/ferramentas/editor-svg/",
+      "art": "plan",
+      "mark": "SVG",
+      "keywords": "editar svg vetor legenda simbologia instalações esquema desenho",
+      "page": {
+        "title": "Editor SVG online para esquemas e legendas",
+        "desc": "Edite geometrias e textos de um SVG no navegador. Abra uma legenda CONFENGE de exemplo e baixe o esquema vetorial.",
+        "related": [
+          "croqui-de-obra",
+          "diagrama-unifilar"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "svg-exemplo",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "organizar-pranchas-pdf",
+      "group": "desenho",
+      "title": "Organizar pranchas e anexos PDF",
+      "summary": "Reúna documentos de engenharia em um PDF e ajuste a ordem das pranchas e anexos antes de baixar.",
+      "format": "PDF · PRANCHAS",
+      "file_formats": [
+        "PDF"
+      ],
+      "action": "Organizar PDFs",
+      "href": "/ferramentas/organizar-pranchas-pdf/",
+      "art": "plan",
+      "mark": "PDF",
+      "keywords": "juntar pdf combinar pranchas pdf unir anexos organizar ordem projeto documentos engenharia",
+      "page": {
+        "title": "Organizar pranchas PDF: reúna e reordene anexos",
+        "desc": "Reúna pranchas e anexos PDF no navegador. Ajuste a sequência com os controles da lista e confira o arquivo baixado.",
+        "related": [
+          "medir-planta",
+          "relatorio-fotografico-vistoria"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "exemplo",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "visualizador-nuvem-pontos",
+      "group": "modelos",
+      "title": "Inspecionar nuvem de pontos",
+      "summary": "Gire uma nuvem de pontos sintética em 3D, alterne as cores por elevação e meça a distância entre dois pontos de referência.",
+      "format": "NUVEM 3D · DEMONSTRAÇÃO",
+      "file_formats": [],
+      "action": "Abrir a nuvem de demonstração",
+      "href": "/ferramentas/visualizador-nuvem-pontos/",
+      "art": "grid",
+      "mark": "3D",
+      "keywords": "nuvem de pontos potree octree visualizar 3d demonstração exemplo medição distância elevação",
+      "page": {
+        "title": "Visualizador de nuvem de pontos 3D: demonstração",
+        "desc": "Explore uma nuvem de pontos 3D de exemplo, confira a caixa envolvente e meça distâncias. Use um arquivo XYZ ou COPC (.laz) para extrair um perfil na Oficina BIM.",
+        "related": [
+          "perfil-nuvem",
+          "visualizador-step-iges",
+          "converter-shp-geojson"
+        ],
+        "updated": "2026-11-28",
+        "share_fragment": "abrir-nuvem",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "diagrama-fluxo-de-obra",
+      "group": "desenho",
+      "title": "Diagramar fluxo de não conformidade",
+      "summary": "Defina quem registra, verifica, corrige e aprova uma não conformidade de obra. Baixe o fluxo editável ou o SVG para comunicar à equipe.",
+      "format": "DRAWIO · SVG",
+      "file_formats": [
+        "SVG",
+        "XML"
+      ],
+      "action": "Abrir diagrama de fluxo",
+      "href": "/ferramentas/diagrama-fluxo-de-obra/",
+      "art": "grid",
+      "mark": "FLUXO",
+      "keywords": "diagrama de fluxo de obra fluxograma não conformidade aprovação vistoria encaminhamento drawio svg",
+      "page": {
+        "title": "Diagrama de fluxo de obra e não conformidade online",
+        "desc": "Edite um fluxo para registrar, verificar e encaminhar uma não conformidade de obra. Abra o exemplo CONFENGE e exporte o arquivo editável ou SVG.",
+        "related": [
+          "croqui-de-obra",
+          "relatorio-fotografico-vistoria",
+          "caminho-critico-obra"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "fluxo-exemplo",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "geoportal",
+      "group": "modelos",
+      "title": "Comparar limites municipais no mapa",
+      "summary": "Abra as malhas públicas de Florianópolis e São José em um geoportal. Ligue e desligue as camadas e compartilhe o recorte.",
+      "format": "MAPA · GEOJSON",
+      "file_formats": [
+        "GEOJSON"
+      ],
+      "action": "Abrir o geoportal",
+      "href": "/ferramentas/geoportal/",
+      "art": "grid",
+      "mark": "MAPA",
+      "keywords": "geoportal ibge mapa gratuito limites municipais florianópolis são josé camadas geojson infraestrutura",
+      "page": {
+        "title": "Geoportal IBGE de Florianópolis e São José",
+        "desc": "Compare duas malhas municipais públicas do IBGE no navegador. Abra o mapa, alterne as camadas e compartilhe uma configuração do geoportal.",
+        "related": [
+          "converter-shp-geojson",
+          "conversor-utm-sirgas-2000",
+          "visualizador-nuvem-pontos"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "abrir-mapa",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "croqui-de-obra",
+      "group": "desenho",
+      "title": "Criar croqui de obra",
+      "summary": "Desenhe um esquema de vistoria, frente de obra ou interface. Baixe o SVG ou reabra o arquivo editável.",
+      "format": "SVG · CROQUI",
+      "file_formats": [
+        "SVG",
+        "JSON"
+      ],
+      "action": "Abrir croqui de obra",
+      "href": "/ferramentas/croqui-de-obra/",
+      "art": "grid",
+      "mark": "CROQUI",
+      "keywords": "croqui de obra rascunho desenho esquema interface SVG diagrama vistoria frente etapas",
+      "page": {
+        "title": "Croqui de obra online: desenhe fluxos e esquemas",
+        "desc": "Desenhe croquis de obra, vistoria e projeto no navegador. Edite um modelo CONFENGE e exporte em SVG ou em arquivo editável.",
+        "related": [
+          "diagrama-unifilar",
+          "relatorio-fotografico-vistoria",
+          "caminho-critico-obra"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "modelos",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "criador-tour-360",
+      "group": "modelos",
+      "title": "Criar tour 360° com panoramas",
+      "summary": "Organize panoramas, vincule cenas com pontos de navegação e salve o tour em um arquivo editável.",
+      "format": "PANORAMA · JSON",
+      "file_formats": [
+        "JPEG",
+        "WEBP",
+        "JSON"
+      ],
+      "action": "Criar tour 360°",
+      "href": "/ferramentas/criador-tour-360/",
+      "art": "photo",
+      "mark": "360°",
+      "keywords": "tour virtual panorama esférico 360 realidade imobiliária visita foto equiretangular",
+      "page": {
+        "title": "Criador de tour virtual 360° online",
+        "desc": "Monte um tour com panoramas 360°, adicione pontos entre cenas e reabra o arquivo editável. Explore três ambientes de demonstração.",
+        "related": [
+          "relatorio-fotografico-vistoria",
+          "prontidao"
+        ],
+        "updated": "2026-11-23",
+        "share_fragment": "exemplo-tour",
+        "export_terms": false
+      }
+    },
+    {
+      "id": "editor-ifc",
+      "group": "modelos",
+      "title": "Editor IFC online",
+      "summary": "Abra um IFC em 3D, corrija nomes, descrições e propriedades dos elementos e salve uma cópia editada sem instalar programas.",
+      "format": "IFC · EDIÇÃO",
+      "file_formats": [
+        "IFC"
+      ],
+      "action": "Abrir editor IFC",
+      "href": "/ferramentas/editor-ifc/",
+      "art": "iso",
+      "mark": "EDIT",
+      "keywords": "editar ifc online propriedades bim nome descrição pset parede laje exportar abrir"
+    },
+    {
       "id": "ifc-excel",
       "group": "modelos",
       "title": "Extrair quantitativos de IFC para Excel",
       "summary": "Exporte comprimentos, áreas e volumes declarados no IFC. Use o identificador do elemento para reencontrá-lo no modelo.",
       "format": "IFC → XLSX",
+      "file_formats": [
+        "IFC",
+        "XLSX"
+      ],
       "action": "Extrair quantitativos IFC",
       "href": "/bim/web/ifc-excel.html",
       "art": "table",
@@ -218,6 +603,10 @@
       "title": "Comparar revisões de IFC",
       "summary": "Coloque duas versões lado a lado para identificar mudanças nos quantitativos declarados entre as entregas.",
       "format": "IFC · REVISÕES",
+      "file_formats": [
+        "IFC",
+        "CSV"
+      ],
       "action": "Comparar dois arquivos IFC",
       "href": "/bim/web/comparar.html",
       "art": "bars",
@@ -230,6 +619,14 @@
       "title": "Coordenar um modelo BIM",
       "summary": "Navegue por pavimentos, confira as propriedades dos objetos e separe elementos por disciplina no ambiente de trabalho.",
       "format": "COORDENAÇÃO",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "IFC",
+        "PDF",
+        "CSV",
+        "STEP"
+      ],
       "action": "Abrir coordenação BIM",
       "href": "/cad/aplicativos/#bimcraft",
       "art": "iso",
@@ -242,6 +639,14 @@
       "title": "Modelar volumes em 3D",
       "summary": "Desenhe uma face, use a extrusão para dar altura e agrupe componentes para estudar a volumetria.",
       "format": "MODELAGEM 3D",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "IFC",
+        "PDF",
+        "JSON",
+        "STEP"
+      ],
       "action": "Abrir modelador de volumes",
       "href": "/cad/aplicativos/#modelcraft",
       "art": "iso",
@@ -249,23 +654,17 @@
       "keywords": "volumetria estudar edifício forma"
     },
     {
-      "id": "medir-planta",
-      "group": "modelos",
-      "title": "Medir e levantar quantitativos na planta",
-      "summary": "Calibre uma distância conhecida, meça áreas e comprimentos, conte itens e associe os custos às quantidades.",
-      "format": "MEDIÇÕES · CUSTOS",
-      "action": "Abrir levantamento na planta",
-      "href": "/cad/aplicativos/#takeoffcraft",
-      "art": "plan",
-      "mark": "m²",
-      "keywords": "takeoff orçamento medir quantidade comprimento planta"
-    },
-    {
       "id": "medir-foto",
       "group": "modelos",
       "title": "Medir distâncias e áreas em uma foto",
       "summary": "Calibre uma superfície plana com uma medida conhecida e meça comprimentos, ângulos e áreas na imagem.",
       "format": "FOTO · ESCALA",
+      "file_formats": [
+        "JPEG",
+        "PNG",
+        "WEBP",
+        "TXT"
+      ],
       "action": "Abrir régua fotográfica",
       "href": "/bim/web/regua.html",
       "art": "photo",
@@ -284,6 +683,11 @@
       "title": "Gerar paredes IFC a partir de eixos CAD",
       "summary": "Escolha os eixos do DWG, confira unidade e camada e informe a altura, a espessura e o pavimento das paredes.",
       "format": "DWG → IFC",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "IFC"
+      ],
       "action": "Converter eixos em paredes",
       "href": "/bim/web/modelagem.html#paredes",
       "art": "plan",
@@ -306,6 +710,11 @@
       "title": "Reconstruir um objeto a partir de fotos",
       "summary": "Use tomadas de vários ângulos para reconstruir um objeto no laboratório de fotogrametria. A malha PLY pode ser convertida em IFC em outra etapa.",
       "format": "FOTOS · MALHA 3D",
+      "file_formats": [
+        "JPEG",
+        "PNG",
+        "PLY"
+      ],
       "action": "Abrir laboratório de fotogrametria",
       "href": "/bim/web/fotogrametria.html",
       "art": "mesh",
@@ -324,6 +733,16 @@
       "title": "Estudar terrenos, traçados e perfis",
       "summary": "Crie uma superfície a partir de pontos e linhas de quebra e explore alinhamentos, perfis e terraplenagem.",
       "format": "INFRAESTRUTURA",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "IFC",
+        "PDF",
+        "CSV",
+        "JSON",
+        "TXT",
+        "LANDXML"
+      ],
       "action": "Abrir ambiente civil",
       "href": "/cad/aplicativos/#civilcraft",
       "art": "profile",
@@ -336,6 +755,11 @@
       "title": "Converter terreno LandXML em IFC",
       "summary": "Use os triângulos de uma superfície topográfica para gerar IFC4.3 e confira as coordenadas antes da entrega.",
       "format": "LANDXML → IFC4.3",
+      "file_formats": [
+        "LANDXML",
+        "XML",
+        "IFC"
+      ],
       "action": "Converter superfície do terreno",
       "href": "/bim/web/modelagem.html#terreno",
       "art": "mesh",
@@ -348,6 +772,12 @@
       "title": "Extrair um perfil de nuvem de pontos",
       "summary": "Selecione uma faixa do levantamento XYZ ou COPC para extrair o perfil das cotas.",
       "format": "XYZ · COPC",
+      "file_formats": [
+        "XYZ",
+        "TXT",
+        "LAZ",
+        "CSV"
+      ],
       "action": "Extrair perfil da nuvem",
       "href": "/bim/web/oficina.html#perfil",
       "art": "profile",
@@ -360,6 +790,10 @@
       "title": "Estudar a sombra de um modelo IFC",
       "summary": "Ajuste local, norte verdadeiro, fuso e hora para observar a sombra da volumetria.",
       "format": "IFC · INSOLAÇÃO",
+      "file_formats": [
+        "IFC",
+        "CSV"
+      ],
       "action": "Abrir estudo solar",
       "href": "/bim/web/visualizador.html#estudo-solar",
       "art": "photo",
@@ -372,6 +806,11 @@
       "title": "Conferir requisitos IDS em um IFC",
       "summary": "Carregue o IFC e as especificações de entrega para conferir os requisitos e baixar o relatório por elemento.",
       "format": "IFC · IDS",
+      "file_formats": [
+        "IFC",
+        "IDS",
+        "JSON"
+      ],
       "action": "Verificar requisitos IDS",
       "href": "/bim/web/oficina.html#ids",
       "art": "check",
@@ -384,6 +823,14 @@
       "title": "Detalhar aço e armaduras",
       "summary": "Organize perfis metálicos e ligações ou posicione barras de armadura para preparar desenhos de fabricação.",
       "format": "ESTRUTURAS",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "IFC",
+        "PDF",
+        "CSV",
+        "JSON"
+      ],
       "action": "Abrir detalhamento estrutural",
       "href": "/cad/aplicativos/#detailcraft",
       "art": "plan",
@@ -396,6 +843,14 @@
       "title": "Projetar peças e conjuntos",
       "summary": "Parta de um esboço com restrições, modele a peça e organize as juntas para estudar o encaixe do conjunto.",
       "format": "MECÂNICA · 3D",
+      "file_formats": [
+        "DWG",
+        "DXF",
+        "IFC",
+        "PDF",
+        "JSON",
+        "STEP"
+      ],
       "action": "Abrir modelador de peças",
       "href": "/cad/aplicativos/#partcraft",
       "art": "part",
@@ -408,6 +863,10 @@
       "title": "Gerar uma chapa ou flange em 3D",
       "summary": "Informe as dimensões, a espessura e os furos para gerar um sólido em STEP ou IFC.",
       "format": "STEP · IFC",
+      "file_formats": [
+        "STEP",
+        "IFC"
+      ],
       "action": "Gerar chapa ou flange",
       "href": "/bim/web/modelagem.html#peca",
       "art": "part",
@@ -420,11 +879,22 @@
       "title": "Converter peça de fornecedor para IFC",
       "summary": "Abra a geometria STEP ou IGES, confira o envelope e exporte a superfície para usar na coordenação.",
       "format": "STEP · IGES → IFC",
+      "file_formats": [
+        "STEP",
+        "IGES",
+        "IFC"
+      ],
       "action": "Converter peça de fornecedor",
       "href": "/bim/web/oficina.html#fornecedor",
       "art": "iso",
       "mark": "IGES",
-      "keywords": "arquivo mecânico stp sat envelope fornecedor conversor"
+      "keywords": "arquivo mecânico stp sat envelope fornecedor conversor",
+      "links": [
+        [
+          "Só conferir a peça em 3D",
+          "/ferramentas/visualizador-step-iges/"
+        ]
+      ]
     },
     {
       "id": "chapas",
@@ -432,6 +902,10 @@
       "title": "Planejar o aproveitamento de chapas",
       "summary": "Distribua os contornos das peças na superfície da chapa com a folga e as rotações permitidas.",
       "format": "FABRICAÇÃO",
+      "file_formats": [
+        "DXF",
+        "SVG"
+      ],
       "action": "Montar arranjo de chapas",
       "href": "/bim/web/chapas.html",
       "art": "grid",
@@ -439,11 +913,40 @@
       "keywords": "corte chapa arranjo encaixe aproveitamento nesting"
     },
     {
+      "id": "gerador-etp",
+      "group": "obras",
+      "title": "Gerador de ETP",
+      "summary": "Prepare o Estudo Técnico Preliminar com uma entrevista guiada e documentos de apoio. A geração da minuta em Word e PDF usa 1 crédito.",
+      "format": "DOCX · PDF",
+      "file_formats": [
+        "DOCX",
+        "PDF"
+      ],
+      "action": "Abrir Gerador de ETP",
+      "href": "/ferramentas/gerador-etp/",
+      "art": "check",
+      "mark": "ART. 18",
+      "keywords": "gerador de etp estudo técnico preliminar etp licitação lei 14133 art 18 modelo de etp preenchido word pdf dispensa inexigibilidade adesão ata dfd termo de referência etp digital obras serviços tic prefeitura",
+      "page": {
+        "title": "Gerador de ETP online: modelo de Estudo Técnico Preliminar | Lei 14.133",
+        "desc": "Monte o ETP da Lei 14.133 com entrevista guiada: os 13 elementos do art. 18, quando é obrigatório e minuta em Word e PDF para obras, serviços, bens e TIC.",
+        "related": [
+          "radar-mercado-publico",
+          "orcamento-de-obras"
+        ],
+        "export_terms": false,
+        "updated": "2026-11-26"
+      }
+    },
+    {
       "id": "aditivos",
       "group": "obras",
       "title": "Calculadora de limite de aditivo",
       "summary": "Calcule separadamente o saldo para acréscimos e supressões em obra pública e veja o que muda com o próximo termo.",
       "format": "ART. 125 · LEI 14.133",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Calcular limite de aditivo",
       "href": "/ferramentas/limite-acrescimos-supressoes/",
       "art": "bars",
@@ -457,7 +960,8 @@
         "related": [
           "reequilibrio",
           "atrasos"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -466,6 +970,9 @@
       "title": "Checklist de reequilíbrio econômico-financeiro",
       "summary": "Veja quais evidências sustentam o pedido, o que falta documentar e o que deve ser resolvido primeiro.",
       "format": "DOCUMENTAÇÃO · CONTRATO",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Revisar pedido de reequilíbrio",
       "href": "/ferramentas/checklist-reequilibrio/",
       "art": "check",
@@ -479,7 +986,8 @@
         "related": [
           "aditivos",
           "margem"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -488,6 +996,9 @@
       "title": "Matriz de atraso de obra",
       "summary": "Registre datas, evidências e a relação com o caminho crítico. Veja hipóteses por evento e os pontos que ainda precisam de prova.",
       "format": "PRAZO · EVIDÊNCIAS",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir matriz de atraso",
       "href": "/ferramentas/matriz-atraso-obra/",
       "art": "timeline",
@@ -501,7 +1012,8 @@
         "related": [
           "reequilibrio",
           "margem"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -510,6 +1022,9 @@
       "title": "Diagnóstico de defesa de margem",
       "summary": "Consulte o recorte público de um contrato para ver a linha do tempo, os eventos documentados, as fontes e o que ainda precisa de conferência.",
       "format": "CONTRATOS · FONTES",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Consultar contrato público",
       "href": "/ferramentas/diagnostico-defesa-margem/",
       "art": "timeline",
@@ -523,7 +1038,8 @@
         "related": [
           "aditivos",
           "atrasos"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -532,6 +1048,7 @@
       "title": "Prontidão técnica de obra privada",
       "summary": "Identifique o que está documentado e o que falta esclarecer antes de contratar ou retomar uma obra. O diagnóstico é opcional.",
       "format": "PROJETOS · DOCUMENTAÇÃO",
+      "file_formats": [],
       "action": "Ver o que falta na obra",
       "href": "/ferramentas/prontidao-tecnica-obra-privada/",
       "art": "check",
@@ -545,7 +1062,8 @@
         "related": [
           "medir-planta",
           "modela"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
     },
     {
@@ -554,6 +1072,7 @@
       "title": "Consultar perfil público por CNPJ",
       "summary": "Pesquise o histórico público de contratações e as oportunidades relacionadas quando houver cobertura das fontes.",
       "format": "CNPJ · DADOS PÚBLICOS",
+      "file_formats": [],
       "action": "Pesquisar um CNPJ",
       "href": "/analise-cnpj/",
       "art": "table",
@@ -566,6 +1085,9 @@
       "title": "Caminho crítico da obra",
       "summary": "Monte a rede de atividades e veja o prazo, as folgas e as tarefas que podem atrasar a entrega.",
       "format": "Planejamento · CSV",
+      "file_formats": [
+        "CSV"
+      ],
       "action": "Calcular caminho crítico",
       "href": "/ferramentas/caminho-critico-obra/",
       "art": "timeline",
@@ -576,8 +1098,24 @@
         "desc": "Informe as atividades, durações e predecessoras. Veja o prazo total da obra, o início e o fim de cada tarefa e as folgas.",
         "related": [
           "orcamento-de-obras"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
+    },
+    {
+      "id": "planilhas-engenharia",
+      "group": "calculo",
+      "title": "Planilhas de engenharia",
+      "summary": "Escolha entre 45 modelos de estruturas, instalações, drenagem e custos. Calcule no navegador e confira a memória de cálculo.",
+      "format": "XLSX",
+      "file_formats": [
+        "XLSX"
+      ],
+      "action": "Ver as 45 planilhas",
+      "href": "/ferramentas/planilhas/",
+      "art": "sheet",
+      "mark": "EXCEL",
+      "keywords": "planilha excel xlsx armaduras concreto drenagem queda de tensão hidráulica estruturas fórmulas"
     },
     {
       "id": "calculo-cronograma-custos",
@@ -585,6 +1123,9 @@
       "title": "Cronograma e custos",
       "summary": "Organize atividades, predecessoras, duração, equipe e custo para conferir a sequência de execução.",
       "format": "PLANEJAMENTO · CUSTOS",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir modelo de cronograma",
       "href": "/cad/aplicativos/#calculo-schedule",
       "art": "bars",
@@ -597,6 +1138,9 @@
       "title": "Redes hidráulicas e sistemas elétricos",
       "summary": "Compare vazão, perda de carga e velocidade em tubulações ou fluxo, carga e proteção em uma rede elétrica.",
       "format": "HIDRÁULICA · ELÉTRICA",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir modelo de rede",
       "href": "/cad/aplicativos/#calculo-network",
       "art": "iso",
@@ -609,6 +1153,9 @@
       "title": "Esquemas e conexões",
       "summary": "Teste uma partida e parada com lâmpada e identifique falhas de ligação no esquema.",
       "format": "COMANDOS · CONEXÕES",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir esquema elétrico",
       "href": "/cad/aplicativos/#calculo-schematic",
       "art": "grid",
@@ -621,6 +1168,9 @@
       "title": "Mecanismos e robôs",
       "summary": "Simule braços articulados, quatro barras, biela e manivela ou um braço SCARA.",
       "format": "CINEMÁTICA · ROBÓTICA",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir modelo de mecanismo",
       "href": "/cad/aplicativos/#calculo-motion",
       "art": "iso",
@@ -633,6 +1183,9 @@
       "title": "Filas e processos",
       "summary": "Modele atendimento, percurso e saída para comparar capacidade e tempo de espera de um processo.",
       "format": "PROCESSOS · FILAS",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir modelo de processo",
       "href": "/cad/aplicativos/#calculo-des",
       "art": "bars",
@@ -645,6 +1198,9 @@
       "title": "Requisitos e testes",
       "summary": "Relacione requisitos e resultados de teste para conferir um conjunto de bombeamento.",
       "format": "REQUISITOS · TESTES",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir matriz de testes",
       "href": "/cad/aplicativos/#calculo-trace",
       "art": "table",
@@ -657,6 +1213,9 @@
       "title": "Risco e confiabilidade",
       "summary": "Explore árvore de falhas, reparos e vida útil para comparar cenários de confiabilidade.",
       "format": "RISCO · CONFIABILIDADE",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir análise de risco",
       "href": "/cad/aplicativos/#calculo-risk",
       "art": "chart",
@@ -669,6 +1228,9 @@
       "title": "Dados e protocolos industriais",
       "summary": "Inspecione exemplos de mensagens Modbus e MQTT para acompanhar dados de equipamentos.",
       "format": "MODBUS · MQTT",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir protocolos industriais",
       "href": "/cad/aplicativos/#calculo-live",
       "art": "grid",
@@ -681,6 +1243,9 @@
       "title": "Circuitos elétricos",
       "summary": "Analise a resposta de um filtro RC em frequência ou a um degrau de tensão.",
       "format": "CIRCUITOS · RC",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir análise de circuito",
       "href": "/cad/aplicativos/#calculo-em",
       "art": "chart",
@@ -693,6 +1258,9 @@
       "title": "Placas de circuito",
       "summary": "Confira uma placa com LED e localize conexões que precisam de revisão no projeto.",
       "format": "PCB · ELETRÔNICA",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir modelo de placa",
       "href": "/cad/aplicativos/#calculo-pcb",
       "art": "plan",
@@ -705,6 +1273,9 @@
       "title": "Sistemas térmicos e elétricos",
       "summary": "Compare resfriamento de um corpo e divisão resistiva para estudar respostas de sistema.",
       "format": "TÉRMICA · ELÉTRICA",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir modelo de sistema",
       "href": "/cad/aplicativos/#calculo-sys",
       "art": "chart",
@@ -717,6 +1288,9 @@
       "title": "Controladores programáveis",
       "summary": "Teste temporizador, liberação por grupos, elevação de carga e contador com lâmpada.",
       "format": "CLP · AUTOMAÇÃO",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Abrir controlador programável",
       "href": "/cad/aplicativos/#calculo-plc",
       "art": "grid",
@@ -729,6 +1303,9 @@
       "title": "Beiral e sombra na janela",
       "summary": "Compare horários e orientações de fachada para estimar o avanço de um beiral horizontal.",
       "format": "Estudo solar",
+      "file_formats": [
+        "TXT"
+      ],
       "action": "Calcular sombra",
       "href": "/ferramentas/calculadora-de-beiral/",
       "art": "plan",
@@ -739,7 +1316,8 @@
         "desc": "Calcule o avanço de um beiral horizontal e a sombra na janela pela posição do sol, orientação da fachada, data e hora.",
         "related": [
           "calculadora-psicrometrica"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
     },
     {
@@ -748,6 +1326,9 @@
       "title": "Conversor UTM e SIRGAS 2000",
       "summary": "Passe de latitude e longitude para UTM e confira o fuso e o hemisfério usados no levantamento.",
       "format": "Topografia · UTM",
+      "file_formats": [
+        "CSV"
+      ],
       "action": "Converter coordenadas",
       "href": "/ferramentas/conversor-utm-sirgas-2000/",
       "art": "grid",
@@ -758,7 +1339,8 @@
         "desc": "Converta coordenadas geográficas e UTM no mesmo referencial SIRGAS 2000. Confira fuso, hemisfério e unidades no resultado.",
         "related": [
           "bim"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -767,6 +1349,9 @@
       "title": "Ponto de orvalho e condensação",
       "summary": "Informe temperatura e umidade e compare o limite de saturação com a temperatura da superfície.",
       "format": "Conforto · CSV",
+      "file_formats": [
+        "CSV"
+      ],
       "action": "Calcular ponto de orvalho",
       "href": "/ferramentas/calculadora-psicrometrica/",
       "art": "chart",
@@ -777,26 +1362,31 @@
         "desc": "Calcule ponto de orvalho ou geada, bulbo úmido e outras propriedades do ar com temperatura, umidade e pressão ou altitude.",
         "related": [
           "calculadora-de-beiral"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
     },
     {
       "id": "calculadora-bdi",
       "group": "obras",
       "title": "Calculadora de BDI",
-      "summary": "Componha as parcelas do BDI e calcule o preço de venda a partir do custo direto.",
+      "summary": "Calcule BDI e preço de venda grátis. Compare cenários e leve a taxa calculada para o orçamento de obras.",
       "format": "Orçamento · BDI",
+      "file_formats": [
+        "CSV"
+      ],
       "action": "Calcular BDI",
       "href": "/ferramentas/calculadora-bdi/",
       "art": "bars",
       "mark": "BDI",
       "keywords": "bdi benefícios despesas indiretas custo preço lucro tributos",
       "page": {
-        "title": "Calculadora de BDI e preço de venda da obra",
-        "desc": "Calcule BDI e preço de venda com as despesas, o lucro e os tributos que você informar. Compare cenários de orçamento.",
+        "title": "Calculadora de BDI grátis: taxa e preço de venda",
+        "desc": "Calcule BDI e preço de venda grátis. Use a taxa no orçamento de obras e exporte a composição CSV conforme as condições da conta.",
         "related": [
           "orcamento-de-obras"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
     },
     {
@@ -805,36 +1395,48 @@
       "title": "Análise de viga contínua",
       "summary": "Modele vãos e apoios e confira reações, cortante, momento fletor e flecha.",
       "format": "Estruturas · CSV",
+      "file_formats": [
+        "CSV"
+      ],
       "action": "Analisar uma viga",
       "href": "/ferramentas/analise-de-viga-continua/",
       "art": "profile",
       "mark": "VIGA",
       "keywords": "viga flecha momento cortante reações estrutura engaste",
       "page": {
-        "title": "Calculadora de viga contínua: esforços e flecha",
-        "desc": "Calcule reações, força cortante, momento fletor e flecha de uma viga contínua com cargas distribuídas no navegador.",
+        "title": "Cálculo estrutural grátis: análise de vigas contínuas",
+        "desc": "Calcule reações, cortantes, momentos e flechas de vigas com até seis vãos grátis no navegador. Exporte a memória CSV conforme as condições da conta.",
         "related": [
           "dwg"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
     },
     {
       "id": "orcamento-de-obras",
       "group": "obras",
       "title": "Orçamento de obras",
-      "summary": "Organize serviços por etapa, use preços próprios ou importe o XLSX do SINAPI e exporte uma planilha editável.",
+      "summary": "Organize serviços por etapa, use preços próprios ou SINAPI e salve o projeto JSON grátis para continuar depois. Excel e CSV seguem a regra de créditos.",
       "format": "SINAPI · XLSX · CSV",
+      "file_formats": [
+        "XLSX",
+        "CSV",
+        "JSON",
+        "TXT",
+        "TSV"
+      ],
       "action": "Montar orçamento",
       "href": "/ferramentas/orcamento-de-obras/",
       "art": "sheet",
       "mark": "XLSX",
       "keywords": "planilha sinapi orçamento obra orçamento custo etapa composições",
       "page": {
-        "title": "Orçamento de obras por etapa com SINAPI e Excel",
-        "desc": "Monte o orçamento de obras por etapa com preços próprios, composições ou tabelas SINAPI. Exporte Excel editável, CSV ou JSON.",
+        "title": "Orçamento de obra grátis: planilha SINAPI online",
+        "desc": "Monte seu orçamento com SINAPI e BDI. Salve e reabra o projeto JSON grátis. Exporte Excel com fórmulas ou CSV conforme as condições da conta.",
         "related": [
           "calculadora-bdi"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
     },
     {
@@ -843,6 +1445,10 @@
       "title": "Editor de diagrama unifilar",
       "summary": "Escolha os símbolos, conecte terminais e exporte o diagrama elétrico em SVG ou o projeto em JSON.",
       "format": "Elétrica · SVG · JSON",
+      "file_formats": [
+        "SVG",
+        "JSON"
+      ],
       "action": "Desenhar unifilar",
       "href": "/ferramentas/diagrama-unifilar/",
       "art": "grid",
@@ -853,7 +1459,8 @@
         "desc": "Desenhe um diagrama unifilar no navegador com símbolos e conexões. Baixe em SVG ou salve o projeto em JSON para editar depois.",
         "related": [
           "dwg"
-        ]
+        ],
+        "updated": "2026-11-19"
       }
     },
     {
@@ -862,6 +1469,11 @@
       "title": "Simulador de rede de água",
       "summary": "Monte uma rede pressurizada e compare pressões e vazões em dois cenários de consumo.",
       "format": "Hidráulica · EPANET",
+      "file_formats": [
+        "INP",
+        "CSV",
+        "JSON"
+      ],
       "action": "Simular rede de água",
       "href": "/ferramentas/rede-de-agua/",
       "art": "iso",
@@ -872,7 +1484,8 @@
         "desc": "Compare pressões e vazões de uma rede de água em dois cenários de consumo, com o motor EPANET 2.2 rodando no navegador.",
         "related": [
           "calculadora-bdi"
-        ]
+        ],
+        "updated": "2026-11-11"
       }
     },
     {
@@ -881,6 +1494,9 @@
       "title": "Radar de Mercado Público",
       "summary": "Pesquise o que o governo contratou, descubra compradores e fornecedores e acompanhe fins de vigência registrados.",
       "format": "PNCP · Contratos",
+      "file_formats": [
+        "CSV"
+      ],
       "action": "Pesquisar mercado público",
       "href": "/ferramentas/radar-mercado-publico/",
       "art": "bars",
@@ -892,7 +1508,460 @@
         "related": [
           "cnpj",
           "aditivos"
-        ]
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "quantitativos-dxf",
+      "group": "desenho",
+      "title": "Quantitativos de DXF por camada",
+      "summary": "Meça comprimentos e áreas de contornos, conte blocos e extraia textos. Confira unidades e exclusões antes de exportar CSV ou JSON.",
+      "format": "DXF · CSV · JSON",
+      "file_formats": [
+        "DXF",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Levantar quantitativos",
+      "href": "/ferramentas/quantitativos-dxf/",
+      "art": "plan",
+      "mark": "QUANTITATIVOS 2D",
+      "keywords": "comprimentos blocos levantamento orçamento autocad texto camada",
+      "page": {
+        "title": "Quantitativos DXF online: áreas, comprimentos e blocos",
+        "desc": "Extraia quantitativos de DXF por camada no navegador: comprimentos, áreas de contornos, blocos e textos. Confira unidades e exporte CSV ou JSON.",
+        "related": [
+          "dwg",
+          "orcamento-de-obras",
+          "ifc-excel"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "epanet-inp",
+      "group": "calculo",
+      "title": "Simulador de redes EPANET",
+      "summary": "Importe um INP e compare a rede original com demanda adicional ou fechamento de um trecho. Confira pressão e vazão ao longo do período.",
+      "format": "INP · CSV · JSON",
+      "file_formats": [
+        "INP",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Simular arquivo INP",
+      "href": "/ferramentas/epanet-inp/",
+      "art": "plan",
+      "mark": "PRESSÃO E VAZÃO",
+      "keywords": "epanet hidráulica rede abastecimento hidrante incêndio válvula fechamento watermain",
+      "page": {
+        "title": "Simulador EPANET: vazão adicional e fechamento de redes",
+        "desc": "Abra seu arquivo INP, simule a rede de água e compare pressão e vazão após aumentar a demanda ou fechar um trecho.",
+        "related": [
+          "rede-de-agua",
+          "diagrama-unifilar",
+          "dwg"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "comparador-cronogramas",
+      "group": "obras",
+      "title": "Comparador de cronogramas",
+      "summary": "Preserve a baseline, compare durações e dependências e teste quanto um evento altera o término. Veja a folga e o caminho crítico.",
+      "format": "CSV · SVG · JSON",
+      "file_formats": [
+        "CSV",
+        "SVG",
+        "JSON"
+      ],
+      "action": "Comparar cronogramas",
+      "href": "/ferramentas/comparador-cronogramas/",
+      "art": "timeline",
+      "mark": "BASELINE E IMPACTO",
+      "keywords": "gantt cronograma atraso impacto pleito baseline caminho crítico folga planejamento obra",
+      "page": {
+        "title": "Comparador de cronogramas e impacto de atrasos",
+        "desc": "Compare a baseline com um cronograma atualizado, veja a mudança do caminho crítico e simule quanto um atraso afeta o término da obra.",
+        "related": [
+          "caminho-critico-obra",
+          "atrasos",
+          "margem"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "inventario-ifc",
+      "group": "modelos",
+      "title": "Inventário de propriedades IFC",
+      "summary": "Extraia elementos, espaços, sistemas e propriedades de tipo e ocorrência em tabelas. Preserve a origem de cada valor no CSV ou JSON.",
+      "format": "IFC · CSV · JSON",
+      "file_formats": [
+        "IFC",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Extrair inventário IFC",
+      "href": "/ferramentas/inventario-ifc/",
+      "art": "table",
+      "mark": "INVENTÁRIO BIM",
+      "keywords": "inventário de propriedades ifc bim revit dados geometria local",
+      "page": {
+        "title": "Inventário de propriedades IFC online",
+        "desc": "Extraia elementos, espaços, sistemas e propriedades de tipo e ocorrência em tabelas. Preserve a origem de cada valor no CSV ou JSON.",
+        "related": [
+          "ifc-excel",
+          "ids"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "plantas-cortes-ifc",
+      "group": "modelos",
+      "title": "Plantas e cortes de modelos IFC",
+      "summary": "Corte a geometria real do IFC em um plano horizontal ou vertical. Confira dimensões e exporte uma vista vetorial SVG em escala.",
+      "format": "IFC · SVG",
+      "file_formats": [
+        "IFC",
+        "SVG"
+      ],
+      "action": "Gerar plantas e cortes",
+      "href": "/ferramentas/plantas-cortes-ifc/",
+      "art": "plan",
+      "mark": "CORTE GEOMÉTRICO",
+      "keywords": "plantas e cortes de modelos ifc bim revit dados geometria local",
+      "page": {
+        "title": "Plantas e cortes de modelos IFC online",
+        "desc": "Corte a geometria real do IFC em um plano horizontal ou vertical. Confira dimensões e exporte uma vista vetorial SVG em escala.",
+        "related": [
+          "ifc-3d",
+          "dwg"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "federacao-bcf",
+      "group": "modelos",
+      "title": "Federação IFC e apontamentos BCF",
+      "summary": "Sobreponha modelos IFC na origem comum, isole disciplinas e registre apontamentos com seleção de elementos para exportar BCF.",
+      "format": "IFC · BCF",
+      "file_formats": [
+        "IFC",
+        "BCF"
+      ],
+      "action": "Coordenar modelos IFC",
+      "href": "/ferramentas/federacao-bcf/",
+      "art": "iso",
+      "mark": "COORDENAÇÃO BIM",
+      "keywords": "federação ifc e apontamentos bcf bim revit dados geometria local",
+      "page": {
+        "title": "Federação IFC e apontamentos BCF online",
+        "desc": "Sobreponha modelos IFC na origem comum, isole disciplinas e registre apontamentos com seleção de elementos para exportar BCF.",
+        "related": [
+          "ifc-revisoes",
+          "ids"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "georreferenciador-ifc",
+      "group": "modelos",
+      "title": "Georreferenciador IFC para SIRGAS 2000",
+      "summary": "Defina origem e rotação do IFC ou ajuste pontos de controle em SIRGAS 2000/UTM. Confira resíduos e exporte o modelo georreferenciado.",
+      "format": "IFC · JSON",
+      "file_formats": [
+        "IFC",
+        "JSON"
+      ],
+      "action": "Georreferenciar IFC",
+      "href": "/ferramentas/georreferenciador-ifc/",
+      "art": "profile",
+      "mark": "SIRGAS 2000 / UTM",
+      "keywords": "georreferenciador ifc para sirgas 2000 bim revit dados geometria local",
+      "page": {
+        "title": "Georreferenciador IFC para SIRGAS 2000 online",
+        "desc": "Defina origem e rotação do IFC ou ajuste pontos de controle em SIRGAS 2000/UTM. Confira resíduos e exporte o modelo georreferenciado.",
+        "related": [
+          "conversor-utm-sirgas-2000",
+          "federacao-bcf"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "memorial-de-calculo",
+      "group": "calculo",
+      "title": "Memorial de cálculo com fórmulas",
+      "summary": "Gere memórias de cálculo de vigas biapoiadas, barras axiais e perda de carga, com fórmulas, valores substituídos e equações LaTeX.",
+      "format": "HTML · CSV · JSON · TEX",
+      "file_formats": [
+        "HTML",
+        "CSV",
+        "JSON",
+        "TEX"
+      ],
+      "action": "Calcular e conferir memória",
+      "href": "/ferramentas/memorial-de-calculo/",
+      "art": "sheet",
+      "mark": "FÓRMULAS E PREMISSAS",
+      "keywords": "memorial de cálculo com fórmulas e substituições cálculo grátis engenharia online",
+      "page": {
+        "title": "Memorial de cálculo com fórmulas e substituições",
+        "desc": "Gere memórias de cálculo de vigas biapoiadas, barras axiais e perda de carga, com fórmulas, valores substituídos e equações LaTeX.",
+        "related": [
+          "analise-de-viga-continua",
+          "rede-de-agua"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "propriedades-de-secoes",
+      "group": "calculo",
+      "title": "Propriedades de seções e tensões",
+      "summary": "Calcule área, centroide, inércias, torção e tensões de uma seção poligonal com furos. Compare malhas e consulte os resultados por nó.",
+      "format": "HTML · CSV · JSON",
+      "file_formats": [
+        "HTML",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Calcular propriedades",
+      "href": "/ferramentas/propriedades-de-secoes/",
+      "art": "part",
+      "mark": "GEOMETRIA E INÉRCIA",
+      "keywords": "propriedades de seções e tensões elásticas cálculo grátis engenharia online",
+      "page": {
+        "title": "Propriedades de seções e tensões elásticas",
+        "desc": "Calcule área, centroide, inércias, torção e tensões de uma seção poligonal com furos. Compare malhas e consulte os resultados por nó.",
+        "related": [
+          "analise-de-viga-continua",
+          "memorial-de-calculo"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "secao-de-concreto-armado",
+      "group": "calculo",
+      "title": "Seção de concreto armado",
+      "summary": "Trace interação N-M, interação biaxial e momento-curvatura de seções de concreto armado com geometria e barras definidas por você.",
+      "format": "HTML · CSV · JSON",
+      "file_formats": [
+        "HTML",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Calcular seção de concreto",
+      "href": "/ferramentas/secao-de-concreto-armado/",
+      "art": "part",
+      "mark": "INTERAÇÃO N-M",
+      "keywords": "análise de seção de concreto armado cálculo grátis engenharia online",
+      "page": {
+        "title": "Análise de seção de concreto armado",
+        "desc": "Trace interação N-M, interação biaxial e momento-curvatura de seções de concreto armado com geometria e barras definidas por você.",
+        "related": [
+          "propriedades-de-secoes",
+          "memorial-de-calculo"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "trelicas-e-porticos",
+      "group": "calculo",
+      "title": "Pórticos, treliças e grelhas",
+      "summary": "Desenhe pórticos, treliças e grelhas no navegador. Defina apoios e cargas, calcule esforços e exporte diagramas SVG e resultados CSV.",
+      "format": "SVG · CSV · HTML · JSON",
+      "file_formats": [
+        "SVG",
+        "HTML",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Calcular estrutura",
+      "href": "/ferramentas/trelicas-e-porticos/",
+      "art": "mesh",
+      "mark": "ESFORÇOS E TORÇÃO",
+      "keywords": "análise estrutural 2D pórtico plano treliça grelha torção diagramas cálculo online",
+      "page": {
+        "title": "Análise estrutural 2D: pórticos, treliças e grelhas",
+        "desc": "Desenhe pórticos, treliças e grelhas no navegador. Defina apoios e cargas, calcule esforços e exporte diagramas SVG e resultados CSV.",
+        "related": [
+          "analise-de-viga-continua",
+          "propriedades-de-secoes"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "geotecnia-cpt-estacas",
+      "group": "calculo",
+      "title": "CPT e resistência de estacas",
+      "summary": "Normalize ensaios CPT e calcule resistência axial de estacas cravadas por camadas com os métodos geotécnicos do Groundhog.",
+      "format": "HTML · CSV · JSON",
+      "file_formats": [
+        "HTML",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Calcular CPT e estacas",
+      "href": "/ferramentas/geotecnia-cpt-estacas/",
+      "art": "profile",
+      "mark": "SOLO E FUNDAÇÕES",
+      "keywords": "cpt e resistência axial de estacas cálculo grátis engenharia online",
+      "page": {
+        "title": "CPT e resistência axial de estacas",
+        "desc": "Normalize ensaios CPT e calcule resistência axial de estacas cravadas por camadas com os métodos geotécnicos do Groundhog.",
+        "related": [
+          "memorial-de-calculo",
+          "orcamento-de-obras"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "conforto-termico",
+      "group": "calculo",
+      "title": "Conforto e estresse térmico",
+      "summary": "Compare ambientes por PMV, PPD, SET e UTCI com temperatura, radiação, umidade, velocidade do ar, atividade e vestimenta.",
+      "format": "HTML · CSV · JSON",
+      "file_formats": [
+        "HTML",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Calcular conforto térmico",
+      "href": "/ferramentas/conforto-termico/",
+      "art": "chart",
+      "mark": "PMV · PPD · SET · UTCI",
+      "keywords": "conforto térmico: pmv, ppd, set e utci cálculo grátis engenharia online",
+      "page": {
+        "title": "Conforto térmico: PMV, PPD, SET e UTCI",
+        "desc": "Compare ambientes por PMV, PPD, SET e UTCI com temperatura, radiação, umidade, velocidade do ar, atividade e vestimenta.",
+        "related": [
+          "calculadora-psicrometrica",
+          "calculadora-de-beiral"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "energia-solar-fotovoltaica",
+      "group": "calculo",
+      "title": "Energia solar fotovoltaica",
+      "summary": "Calcule irradiância no plano, temperatura de célula, potência e energia fotovoltaica com a sua série meteorológica e o motor pvlib.",
+      "format": "HTML · CSV · JSON",
+      "file_formats": [
+        "HTML",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Calcular geração solar",
+      "href": "/ferramentas/energia-solar-fotovoltaica/",
+      "art": "chart",
+      "mark": "GERAÇÃO E PERDAS",
+      "keywords": "simulador de energia solar fotovoltaica cálculo grátis engenharia online",
+      "page": {
+        "title": "Simulador de energia solar fotovoltaica",
+        "desc": "Calcule irradiância no plano, temperatura de célula, potência e energia fotovoltaica com a sua série meteorológica e o motor pvlib.",
+        "related": [
+          "conforto-termico",
+          "calculadora-de-beiral"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "radier-solo-elastico",
+      "group": "calculo",
+      "title": "Radier sobre solo elástico",
+      "summary": "Analise um radier retangular com placa MITC4 e molas de Winkler. Compare recalques, pressões no solo e momentos, com cargas uniformes e pontuais.",
+      "format": "CSV · JSON · SVG",
+      "file_formats": [
+        "CSV",
+        "JSON",
+        "SVG"
+      ],
+      "action": "Analisar radier",
+      "href": "/ferramentas/radier-solo-elastico/",
+      "art": "plan",
+      "mark": "PLACA E SOLO",
+      "keywords": "radier fundação laje placa solo elástico winkler cálculo estrutural grátis recalque pressão momento",
+      "page": {
+        "title": "Cálculo de radier sobre solo elástico online",
+        "desc": "Analise um radier retangular com placa MITC4 e molas de Winkler. Compare recalques, pressões no solo e momentos, com cargas uniformes e pontuais.",
+        "related": [
+          "trelicas-e-porticos",
+          "secao-de-concreto-armado",
+          "geotecnia-cpt-estacas"
+        ],
+        "updated": "2026-11-11"
+      }
+    },
+    {
+      "id": "modelador-parametrico-3d",
+      "group": "modelos",
+      "title": "Modelador paramétrico 3D",
+      "summary": "Crie sólidos e esboços com FreeCAD no navegador. Altere medidas, salve o arquivo FCStd gratuitamente e prepare STEP ou STL. Ambiente de 503 MB, aberto sob demanda.",
+      "format": "FCStd · STEP · STL",
+      "file_formats": [
+        "FCSTD",
+        "STEP",
+        "STL",
+        "IGES",
+        "3MF",
+        "SVG",
+        "DXF"
+      ],
+      "action": "Conhecer o modelador 3D",
+      "href": "/ferramentas/modelador-parametrico-3d/",
+      "art": "iso",
+      "mark": "MODELAGEM 3D",
+      "keywords": "freecad grátis modelador cad paramétrico sólido sketch esboço extrusão peça desenho 3d",
+      "page": {
+        "title": "Modelador paramétrico 3D grátis no navegador",
+        "desc": "Crie sólidos, esboços e peças com FreeCAD no navegador. Salve uma cópia editável FCStd grátis e prepare exportações STEP e STL.",
+        "related": [
+          "visualizador-step-iges",
+          "dwg",
+          "inventario-ifc",
+          "quantitativos-dxf"
+        ],
+        "updated": "2026-11-19"
+      }
+    },
+    {
+      "id": "comparador-geometrico-ifc",
+      "group": "modelos",
+      "title": "Comparador geométrico de IFC",
+      "summary": "Compare elementos por GlobalId e identifique inclusão, remoção, deslocamento e alteração da malha. Ajuste a tolerância e exporte a conferência CSV ou JSON.",
+      "format": "IFC · CSV · JSON",
+      "file_formats": [
+        "IFC",
+        "CSV",
+        "JSON"
+      ],
+      "action": "Comparar geometria IFC",
+      "href": "/ferramentas/comparador-geometrico-ifc/",
+      "art": "iso",
+      "mark": "REVISÕES BIM",
+      "keywords": "comparação geométrica ifc revisão modelo revit forma posição malha globalid alteração",
+      "page": {
+        "title": "Comparador geométrico de IFC: mudanças de forma e posição",
+        "desc": "Compare a geometria de duas revisões IFC por GlobalId, com tolerância definida. Identifique inclusão, remoção e alterações de forma e posição.",
+        "related": [
+          "ifc-revisoes",
+          "inventario-ifc",
+          "federacao-bcf"
+        ],
+        "updated": "2026-11-11"
       }
     }
   ]

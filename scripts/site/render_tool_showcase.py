@@ -16,10 +16,10 @@ from urllib.parse import urlencode, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 HOST = "https://confenge.com.br"
 HUB = "/ferramentas/"
-TITLE = "Ferramentas de engenharia online: CAD, BIM, obras e imóveis"
+TITLE = "Ferramentas grátis de engenharia: CAD, BIM e cálculos"
 DESCRIPTION = (
-    "Abra e edite DWG, trabalhe com IFC, calcule limites de aditivos e avalie imóveis "
-    "com o Modela Pro. Escolha uma ferramenta de engenharia e use no navegador."
+    "Abra DWG e modelos 3D, converta arquivos de mapas, calcule BDI e monte orçamentos online. "
+    "Teste com exemplos e confira as condições de exportação."
 )
 CSS = '<link rel="stylesheet" href="/assets/tool-showcase/showcase.css"/>'
 HUB_CSS = '<link rel="stylesheet" href="/assets/tool-showcase/vitrine.css"/>'
@@ -74,6 +74,11 @@ def load_registry(root: Path = ROOT) -> dict:
     for entry in entries:
         if entry["group"] not in groups or not ID.fullmatch(entry["id"]) or entry["art"] not in ART:
             raise ValueError(f"Invalid tool: {entry['id']}")
+        file_formats = entry.get("file_formats", [])
+        if (not isinstance(file_formats, list) or
+                any(not isinstance(value, str) or not re.fullmatch(r"[A-Z0-9]{1,16}", value) for value in file_formats) or
+                len(set(file_formats)) != len(file_formats)):
+            raise ValueError(f"Invalid file formats: {entry['id']}")
         for href in [entry["href"], *(link for _, link in entry.get("links", []))]:
             if not PATH.fullmatch(href):
                 raise ValueError(f"Nonlocal tool destination: {href}")
@@ -85,6 +90,8 @@ def load_registry(root: Path = ROOT) -> dict:
                 raise ValueError(f"Invalid related links: {entry['id']}")
             if "start" in page and not ID.fullmatch(page["start"]):
                 raise ValueError(f"Invalid start target: {entry['id']}")
+            if "share_fragment" in page and not ID.fullmatch(page["share_fragment"]):
+                raise ValueError(f"Invalid example fragment: {entry['id']}")
     return data
 
 
@@ -113,8 +120,12 @@ def card(item: dict) -> str:
         for label, href in item.get("links", [])
     )
     share_target = item["href"] if "page" in item else f"{HUB}#ferramenta-{tool}"
+    fragment = item.get("page", {}).get("share_fragment")
+    if fragment:
+        share_target += "#" + fragment
     share = escape(share_url(share_target, "confenge_share"))
-    return f'''<li class="ts-card" id="ferramenta-{tool}" data-tool-card="{tool}" data-tool-keywords="{escape(item['keywords'])}"{link_tag}>
+    file_formats = " ".join(item.get("file_formats", [])) if "file_formats" in item else item["format"]
+    return f'''<li class="ts-card" id="ferramenta-{tool}" data-tool-card="{tool}" data-tool-format="{escape(file_formats)}" data-tool-keywords="{escape(item['keywords'])}"{link_tag}>
 {plate(item['art'], item['mark'])}
 <div class="ts-card-body"><span class="ts-card-format">{escape(item['format'])}</span>
 <h3>{escape(item['title'])}</h3><p>{escape(item['summary'])}</p>
@@ -131,20 +142,42 @@ def share_url(path: str, source: str) -> str:
     return f"{HOST}{parsed.path}?{query}" + (f"#{parsed.fragment}" if parsed.fragment else "")
 
 
-def share_panel(path: str, title: str, key: str, related: list[dict]) -> str:
-    wa = "https://wa.me/?" + urlencode({"text": f"{title} | CONFENGE\n{share_url(path, 'whatsapp')}"})
-    linked = "https://www.linkedin.com/sharing/share-offsite/?" + urlencode({"url": share_url(path, "linkedin")})
-    copy_url = share_url(path, "confenge_share")
+def export_terms(tool_id: str | None = None, *, public_intro: bool = False) -> str:
+    """Expose current export terms before use without loading authentication."""
+    scope = ('<strong>A cópia editável FCStd é sempre gratuita. '
+             'Para STEP, STL e outras exportações técnicas:</strong> '
+             if tool_id == "modelador-parametrico-3d" else "")
+    visibility = ' data-public-export-intro' if public_intro else ' hidden'
+    fallback = ('Simule e confira resultados sem pagar. Cada conta verificada tem 2 exportações de cortesia por mês; '
+                'as seguintes usam 1 crédito. As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.'
+                if public_intro else '')
+    access_href = '#como-funciona' if public_intro else '/ferramentas/#meus-creditos'
+    access_label = 'Como funcionam os créditos' if public_intro else 'Minha conta e créditos'
+    return ('<p class="tool-export-terms" data-tool-export-terms' + visibility + '>'
+            + scope +
+            '<span data-tool-export-copy>' + fallback + '</span> '
+            f'<a href="{access_href}" data-tool-export-wallet>{access_label}</a></p>')
+
+
+def share_panel(path: str, title: str, key: str, related: list[dict], fragment: str | None = None, *, paid_export: bool = True) -> str:
+    target = f"{path}#{fragment}" if fragment else path
+    wa = "https://wa.me/?" + urlencode({"text": f"{title} | CONFENGE\n{share_url(target, 'whatsapp')}"})
+    linked = "https://www.linkedin.com/sharing/share-offsite/?" + urlencode({"url": share_url(target, "linkedin")})
+    copy_url = share_url(target, "confenge_share")
     more = f'<a href="{HUB}">Ver todas as ferramentas</a>' if path != HUB else ""
     more += "".join(f'<a href="{escape(item["href"])}">{escape(item["title"])}</a>' for item in related)
     text = "Envie a alguém que precisa resolver uma tarefa de engenharia." if path == HUB else (
         "Envie o link da ferramenta para um colega. O link não leva os dados do seu trabalho."
     )
     heading = "Compartilhe as ferramentas CONFENGE" if path == HUB else "Compartilhe esta ferramenta"
+    if fragment:
+        heading = "Compartilhe o exemplo da ferramenta"
+        text = "Seu colega recebe um link para experimentar com dados de demonstração. O seu trabalho fica no seu dispositivo."
     referral_path = (
         "/avaliacao-imoveis-urbanos/inferencia/#programa-indicacao"
         if key == "modela" else f"{HUB}#programa-indicacao"
     )
+    referral_heading = "Indique e continue exportando sem pagar" if paid_export else "Ganhe créditos por indicação"
     return f'''<section class="tool-share container" aria-labelledby="tool-share-title" data-tool-share data-share-title="{escape(title)}">
 <h2 id="tool-share-title">{heading}</h2>
 <p>{text}</p>
@@ -157,8 +190,8 @@ def share_panel(path: str, title: str, key: str, related: list[dict]) -> str:
 <label class="tool-share-manual" hidden>Link da ferramenta<input type="text" value="{escape(copy_url)}" readonly data-share-url></label>
 <p class="tool-share-status" role="status"></p>
 <aside id="programa-indicacao" class="tool-referral-entry" data-referral-entry hidden aria-label="Programa de indicação">
-<h3>Indique e ganhe créditos de uso</h3>
-<p>Gere seu link pessoal na sua conta. Quando uma nova pessoa indicada fizer a primeira exportação paga, você recebe 1 crédito cortesia. Até 10 cortesias por mês.</p>
+<h3>{referral_heading}</h3>
+<p>Compartilhe seu link pessoal. Quando um novo usuário indicado fizer a primeira exportação paga, você ganha 1 crédito cortesia para usar nas ferramentas. Até 10 créditos por mês.</p>
 <a href="{referral_path}" {cta_attrs('tool-referral-entry-' + key, 'tool_share')}>Gerar meu link de indicação</a>
 <a href="/termos-de-uso/#creditos-ferramentas">Ver as regras</a>
 </aside>
@@ -216,7 +249,7 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
             f'<meta property="og:updated_time" content="{escape(updated)}"/>',
         ))
     css = f"{CSS}\n{HUB_CSS}" if path == HUB else ROUTE_CSS.get(path, CSS)
-    js = JS.replace("showcase.mjs", "showcase.mjs?v=vitrine2") if path == HUB else JS
+    js = JS.replace("showcase.mjs", "showcase.mjs?v=growth20261119") if path == HUB else JS
     tags += [meta_tags(path, title, desc, key), css, js]
     return marker(head + "</head>", "head", "\n".join(tags), "</head>") + rest
 
@@ -248,11 +281,15 @@ def catalogue(html: str, data: dict) -> str:
     html = marker(html, "collection",
                   f'<script type="application/ld+json">\n{json.dumps(collection, ensure_ascii=False, indent=2)}\n</script>',
                   "</head>")
-    total = len(entries)
     group_entries = {
         group["id"]: [entry for entry in entries if entry["group"] == group["id"]]
         for group in data["groups"]
     }
+    # Keep ready-to-use tools above the advanced CAD example models.
+    group_entries["calculo"].sort(key=lambda item: (
+        item["id"] != "planilhas-engenharia",
+        item["href"].startswith("/cad/aplicativos/#calculo-"),
+    ))
     jumps = "".join(
         f'''<a href="#{group["id"]}" data-group-link="{group["id"]}">
 <span class="ts-jump-index" aria-hidden="true">{number:02d}</span>
@@ -269,40 +306,76 @@ def catalogue(html: str, data: dict) -> str:
 <div class="ts-section-heading"><div class="ts-section-title"><span class="ts-section-index" aria-hidden="true">{number:02d}</span><div><p class="ts-section-kicker">{len(group_items)} {'opção de uso' if len(group_items) == 1 else 'opções de uso'}</p><h2 id="{key}-title">{escape(group["title"])}</h2></div></div><p>{escape(group["summary"])}</p></div>
 <ul class="ts-grid">
 {cards}
-</ul></section>''')
+</ul><button type="button" class="ts-more" data-show-more hidden>Ver todas as opções deste grupo</button></section>''')
     section_html = "\n".join(sections)
-    hero_items = entries[:3]
-    hero_cards = "".join(
-        f'''<div class="ts-workbench-item"><span>{escape(item["format"])}</span><strong>{escape(item["title"])}</strong></div>'''
-        for item in hero_items
+    by_id = {item["id"]: item for item in entries}
+    starts = [
+        ("calculadora-bdi", "Calcular BDI e preço", "Compare cenários grátis e leve a taxa ao orçamento."),
+        ("orcamento-de-obras", "Montar um orçamento", "Organize os serviços, confira os custos e salve o orçamento para continuar depois."),
+        ("ifc-excel", "Conferir quantitativos IFC", "Consulte as quantidades grátis; o Excel segue a regra de créditos."),
+        ("dwg", "Ajustar uma planta", "Abra o desenho, confira medidas e edite no navegador."),
+    ]
+    quickstarts = "".join(
+        f'<li><a href="{escape(by_id[key]["href"])}" {cta_attrs("tool-quick-" + key, "tool_intro")}>'
+        f'<span class="ts-quick-copy"><strong>{escape(title)}</strong><small>{escape(result)}</small></span>'
+        '<span aria-hidden="true">↗</span></a></li>'
+        for key, title, result in starts
     )
+    format_labels = {"GEOJSON": "GeoJSON"}
+    formats = "".join(f'<option value="{fmt}">{format_labels.get(fmt, fmt)}</option>' for fmt in [
+        "DWG", "DXF", "STEP", "IGES", "IFC", "SHP", "GEOJSON", "PDF", "DOCX",
+        "XLSX", "CSV", "JPEG", "WEBP", "SVG", "JSON", "TXT",
+    ])
     main = f'''<main id="conteudo" class="tool-showcase">
 <nav class="breadcrumbs container ts-crumb" aria-label="Navegação estrutural"><ol><li><a href="/">Início</a><span aria-hidden="true">/</span></li><li aria-current="page">Ferramentas</li></ol></nav>
 <header class="ts-hero"><div class="container ts-hero-inner">
 <div class="ts-hero-copy">
-<p class="eyebrow">CONFENGE · Ferramentas online</p>
-<h1>Ferramentas de engenharia <span>online.</span></h1>
-<p data-tool-job>Abra uma planta, confira um modelo, faça um cálculo ou organize a próxima decisão da obra. Tudo direto no navegador.</p>
-<div class="ts-hero-actions"><a class="button button-primary" href="#destaques">Explorar ferramentas</a><a class="ts-hero-link" href="#tool-share-title" aria-label="Compartilhar com um colega">Compartilhar</a><button type="button" class="ts-hero-link" id="meus-creditos" hidden>Minha conta e créditos</button></div>
+<p class="eyebrow">CONFENGE · Ferramentas grátis</p>
+<h1>Ferramentas de engenharia <span>para começar grátis.</span></h1>
+<p data-tool-job>Edite plantas, abra modelos, prepare mapas e confira orçamentos no navegador. Teste com um exemplo ou use seu próprio arquivo.</p>
+<div class="ts-hero-actions"><a class="button button-primary" href="/ferramentas/planilhas/" {cta_attrs('tool-catalog-planilhas', 'tool_intro')}>Abrir planilhas de engenharia</a><a class="ts-hero-link" href="#ts-browser-title" {cta_attrs('tool-catalog-start', 'tool_intro')}>Buscar outras ferramentas</a><button type="button" class="ts-hero-link" id="meus-creditos" hidden>Minha conta e créditos</button></div>
 <p id="meus-creditos-status" role="status"></p>
-<dl class="ts-hero-facts"><div><dt>{total}</dt><dd>opções de uso</dd></div><div><dt>{len(data["groups"])}</dt><dd>frentes de trabalho</dd></div><div><dt>web</dt><dd>uso direto no navegador</dd></div></dl>
+{export_terms(public_intro=True)}
 </div>
-<figure class="ts-hero-visual" aria-hidden="true">
-<div class="ts-workbench">
-<div class="ts-workbench-bar"><span></span><span></span><span></span><b>PAINEL DE PROJETO</b></div>
-<div class="ts-workbench-canvas">{plate(hero_items[0]['art'], hero_items[0]['mark'])}<div class="ts-workbench-axis ts-workbench-axis-x"></div><div class="ts-workbench-axis ts-workbench-axis-y"></div><span class="ts-workbench-coordinate">X 024.70 · Y 118.42</span></div>
-<div class="ts-workbench-list">{hero_cards}</div>
-</div>
-</figure>
+<nav class="ts-quickstart" aria-label="Comece por uma tarefa"><p>Para usar no dia a dia</p><ul>{quickstarts}</ul></nav>
 </div></header>
 <section class="ts-browser" aria-labelledby="ts-browser-title"><div class="container">
 <div class="ts-browser-heading"><div><p class="ts-browser-kicker">Seu ponto de partida</p><h2 id="ts-browser-title">O que você precisa fazer?</h2></div>
-<div class="ts-search" data-tool-search hidden><label for="ts-query">Buscar no catálogo</label><div class="ts-search-field"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="ts-query" placeholder="Busque por tarefa, formato ou resultado" autocomplete="off" maxlength="120"><kbd aria-hidden="true">/</kbd><button type="button" data-search-clear hidden>Limpar</button></div></div></div>
+<div class="ts-search" data-tool-search hidden><label for="ts-query">Buscar no catálogo</label><div class="ts-search-field"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="ts-query" placeholder="Ex.: planilha, orçamento, viga, IFC" autocomplete="off" maxlength="120"><kbd aria-hidden="true">/</kbd><button type="button" data-search-clear hidden>Limpar</button></div><label class="ts-format-label" for="ts-format">Formato de arquivo<select id="ts-format"><option value="">Todos os formatos</option>{formats}</select></label></div></div>
 <nav class="ts-jumps" aria-label="Grupos de ferramentas">{jumps}</nav>
-<div class="ts-mobile-preview" aria-hidden="true"><div><span>Painel de projeto</span><strong>Desenhe, calcule e decida no navegador.</strong></div>{plate(hero_items[0]['art'], hero_items[0]['mark'])}</div>
 </div></section>
 <div class="container"><p class="ts-search-status" role="status" data-search-status></p></div>
 {section_html}
+<section class="container ts-how" id="como-funciona" aria-labelledby="ts-how-title">
+<p class="ts-browser-kicker">Do primeiro resultado às próximas entregas</p>
+<h2 id="ts-how-title">Comece grátis. Exporte quando precisar.</h2>
+<ol class="ts-how-steps">
+<li><strong>1. Use sempre que precisar</strong><p>Calcule, consulte e edite na tela sem pagar. No orçamento de obras, salve o projeto JSON grátis e reabra nesta ferramenta para continuar em outro dia.</p></li>
+<li><strong>2. Exporte pela primeira vez</strong><p>Entre e confirme seu e-mail para usar suas 2 exportações grátis por mês. As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.</p></li>
+<li><strong>3. Exporte novamente com créditos</strong><p>Cada exportação de resultado após a cortesia usa 1 crédito do mesmo saldo. Os projetos editáveis identificados como gratuitos continuam livres. Compre créditos avulsos só quando precisar, sem prazo de validade, ou assine o Confenge Pro: seis créditos por ciclo pago, sem acúmulo.</p></li>
+</ol>
+<p><a href="/conteudos/ferramentas-gratis-creditos-indicacao/">Como usar as ferramentas grátis e ganhar créditos por indicação</a></p>
+<div class="ts-pricing-heading"><div><h3>Quanto custa continuar?</h3><p>Compre créditos avulsos, sem prazo de validade, ou assine o Confenge Pro. Os valores aparecem antes de você confirmar.</p></div><a href="/termos-de-uso/#creditos-ferramentas">Condições de uso dos créditos</a></div>
+<p class="ts-pricing-status" data-credit-pricing-status role="status">Consulte os pacotes avulsos e a assinatura Confenge Pro na sua conta. Os valores e os meios de pagamento são apresentados antes de confirmar a compra.</p>
+<ul class="ts-credit-grid" data-credit-packages aria-label="Pacotes de créditos para exportação" hidden></ul>
+<p class="ts-pricing-note" data-credit-pricing-note hidden>Confira a forma de pagamento e o total do pacote antes de confirmar a compra. O saldo é liberado após a confirmação do pagamento.</p>
+<div class="ts-how-questions">
+<details><summary>“Ferramentas grátis” significa uso ilimitado?</summary><p>Você pode experimentar e consultar os resultados na tela sem pagar. Cada conta verificada tem 2 exportações grátis por mês. Novas exportações usam créditos avulsos ou os créditos do Confenge Pro. Formatos editáveis que a própria ferramenta identifica como gratuitos continuam livres.</p></details>
+<details><summary>Preciso comprar antes de testar?</summary><p>Não. Comece pela ferramenta e confira o resultado. A conta com e-mail confirmado é necessária para a exportação por créditos, inclusive para as cortesias mensais.</p></details>
+<details><summary>Preciso assinar?</summary><p>Não. O Confenge Free não exige cartão e a assinatura Confenge Pro é opcional: seis créditos por ciclo pago, sem acúmulo e sem fidelidade. Os créditos avulsos continuam sem prazo de validade.</p></details>
+<details><summary>Recebo uma exportação grátis em cada ferramenta?</summary><p>Não. A conta tem 2 cortesias por mês para usar entre as ferramentas, sem acúmulo. Depois, o mesmo saldo de créditos serve para novas exportações nas ferramentas participantes.</p></details>
+<details><summary>Qual arquivo vou receber?</summary><p>Cada ferramenta informa os formatos disponíveis junto às ações de exportação. Escolha pela tarefa ou pelo filtro de formato do catálogo e confira o resultado antes de exportar.</p></details>
+</div>
+<a class="button button-primary" href="#ts-browser-title" {cta_attrs('tool-pricing-start-free', 'tool_pricing')}>Escolher uma ferramenta e começar grátis</a>
+</section>
+<section class="container ts-learn" aria-labelledby="ts-learn-title">
+<p class="ts-browser-kicker">Veja como chegar ao resultado</p><h2 id="ts-learn-title">Guias para usar no seu próximo trabalho</h2>
+<ul class="ts-learn-grid">
+<li><a href="/bim/guias/quantitativos-ifc-para-excel/" {cta_attrs('tool-guide-ifc-excel', 'tool_catalog')}><strong>Quantitativos IFC para Excel</strong><span>Entenda comprimentos, áreas e volumes antes de levar o modelo à planilha.</span></a></li>
+<li><a href="/bim/guias/pdf-escaneado-para-dwg/" {cta_attrs('tool-guide-pdf-dwg', 'tool_catalog')}><strong>PDF escaneado para DWG</strong><span>Prepare a imagem, ajuste a escala e confira o desenho convertido.</span></a></li>
+<li><a href="/cad/guias/escala-e-unidade-do-dwg/" {cta_attrs('tool-guide-dwg-scale', 'tool_catalog')}><strong>Escala e unidade do DWG</strong><span>Confira as medidas antes de editar ou aproveitar um desenho recebido.</span></a></li>
+</ul>
+</section>
 <div class="container ts-end" id="metodo">
 <h2>Da ferramenta à decisão</h2>
 <p data-tool-decision>Comece pela tarefa que você tem em mãos. Algumas ferramentas oferecem arquivos de exemplo. Nas de contratos, o resultado distingue fato, cálculo, inferência e o que ainda é desconhecido. A prontidão de obra privada é opcional e não é etapa obrigatória para solicitar um serviço.</p>
@@ -329,6 +402,18 @@ def tool_page(html: str, item: dict, by_id: dict, updated: str) -> str:
     def sync_date(block: re.Match) -> str:
         return re.sub(r'("dateModified"\s*:\s*")[^"]+(")', lambda m: m[1] + updated + m[2], block[0])
     html = re.sub(r'<script type="application/ld\+json">.*?</script>', sync_date, html, flags=re.S)
+    if not page.get("export_terms", True):
+        if "<!-- tool-showcase:export-terms -->" in html:
+            raise ValueError(f"Unexpected credits panel on a tool without paid export: {path}")
+    elif "<!-- tool-showcase:export-terms -->" in html:
+        html = marker(html, "export-terms", export_terms(key), "")
+    else:
+        # Keep the introduction ahead of account conditions. This is a short
+        # runtime-controlled note, not an authentication gate on tool use.
+        end_h1 = html.index("</h1>", html.index("<main")) + len("</h1>")
+        intro = re.match(r'\s*<p\b[^>]*>.*?</p>', html[end_h1:], flags=re.S)
+        where = end_h1 + intro.end() if intro else end_h1
+        html = html[:where] + "\n" + marker("", "export-terms", export_terms(key), "") + html[where:]
     if "brief" in page:
         # Keep existing form and scripting intact. The intro points to the real start control.
         if not re.search(r'\bid=["\x27]' + re.escape(page["start"]) + r'["\x27]', html):
@@ -360,7 +445,13 @@ def tool_page(html: str, item: dict, by_id: dict, updated: str) -> str:
         html = html[:button.end()] + link + html[button.end():]
     html = re.sub(r'(<a\b[^>]*class="text-link tool-result-share"[^>]*>).*?(</a>)',
                   r'\1Compartilhar esta ferramenta\2', html)
-    share = share_panel(path, item["title"], key, [by_id[ref] for ref in page["related"]])
+    fragment = page.get("share_fragment")
+    if fragment and not re.search(r'\bid=["\x27]' + re.escape(fragment) + r'["\x27]', html):
+        raise ValueError(f"Missing example fragment: {path}#{fragment}")
+    share = share_panel(
+        path, item["title"], key, [by_id[ref] for ref in page["related"]], fragment,
+        paid_export=page.get("export_terms", True),
+    )
     return marker(html, "share", share, "</main>")
 
 

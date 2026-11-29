@@ -425,6 +425,9 @@ if (!/text\/html/.test(native.headers["Content-Type"] || "")) fail("native_form_
 if (!/noindex/i.test(native.headers["X-Robots-Tag"] || "")) fail("native_form_page_is_indexable", native.headers);
 // The answer is served, not withheld: a no-JS visitor still gets their result.
 if (!/Perfil contratual/i.test(native.body)) fail("js_absent_visitor_got_no_result");
+const monitorRequestCta = /<button\b(?=[^>]*data-intent-kind="MONITOR_COMPANY")(?=[^>]*data-cta-id="intel_monitor_company")[^>]*>Solicitar acompanhamento de oportunidades<\/button>/;
+if (!monitorRequestCta.test(native.body)) fail("native_monitor_cta_must_offer_a_request");
+pass("native_monitor_cta_offers_a_request");
 // Provenance is disclosed, not just computed: fonte_kind must actually render —
 // but as reader copy, not as the raw `source_kind` constant. Both halves are
 // asserted, so this cannot be satisfied by dropping the disclosure OR by

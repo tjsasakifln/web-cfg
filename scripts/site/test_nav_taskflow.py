@@ -82,7 +82,6 @@ HOME_SERVICE_DESTINATIONS = {
     "/servicos-obras-publicas/",
     "/inteligencia/",
     "/conteudos/",
-    "/ferramentas/",
     "/ferramentas/radar-mercado-publico/",
     "/projeto-estrutural-concreto-armado/",
     "/projeto-estrutura-metalica/",
@@ -154,6 +153,10 @@ def internal_hrefs(html: str) -> set[str]:
 
 
 def public_target_exists(href: str) -> bool:
+    # Authenticated portals are served by the private runtime shell and are
+    # intentionally excluded from the static public-artifact route census.
+    if href in {"/area-do-cliente/", "/portal-interno/"}:
+        return True
     path, _, fragment = href.partition("#")
     path = path.split("?", 1)[0]
     target = ROOT / "index.html" if path in ("", "/") else ROOT / path.strip("/") / "index.html"
@@ -179,7 +182,7 @@ def main() -> int:
         child
         for group in ia["header"]["destinations"]
         for child in group.get("children", [])
-    ] + ia["header"].get("quick_links", []) + ia["header"].get("utility_links", [])
+    ] + ia["header"].get("quick_links", []) + ia["header"].get("portal_links", []) + ia["header"].get("utility_links", [])
     for item in discovery_items:
         if not public_target_exists(item["href"]):
             failures.append(f"discovery target missing: {item['label']!r} -> {item['href']}")
@@ -549,6 +552,14 @@ def main() -> int:
         failures.append("home institutional discovery must precede transversal conduction")
     if 'href="/servicos-obras-publicas/"' not in home:
         failures.append("public-works vertical lost its canonical entry")
+
+    public_works = (ROOT / "servicos-obras-publicas" / "index.html").read_text(encoding="utf-8")
+    checklist = re.findall(
+        r'<a\b(?=[^>]*data-cta-id="obras-publicas-resource-checklist")[^>]*href="([^"]+)"',
+        public_works,
+    )
+    if checklist != ["/ferramentas/checklist-reequilibrio/"]:
+        failures.append(f"public-works rebalancing checklist entry differs: {checklist}")
 
     failures.extend(
         f"nav hygiene: {err}" for err in audit_primary_nav_hygiene(ROOT, ia)

@@ -115,14 +115,24 @@ def test_historical_patch_hash_is_retained_but_cannot_mutate_current_html():
         assert parsed["earliest_safe_action_at"] == EARLIEST_SAFE_ACTION_AT.isoformat()
         assert parsed["html_mutation_authorized"] is False
         assert parsed["replacements"]
+        page = html_path(slug, ROOT)
+        before = page.read_bytes()
         result = apply_frozen_patch(
             slug, root=ROOT, mutate=False, now=FROZEN_NOW, evidential_close=False
         )
         pending = any(item["before"] != item["after"] for item in parsed["replacements"])
-        if pending:
-            assert result["would_mutate"] is True
+        assert result["hash_match"] is (
+            parsed["content_sha256"] == content_sha256(page)
+        )
+        if result["hash_match"]:
+            assert result["would_mutate"] is pending
+        else:
+            # Reviewed pages may no longer contain a historical before-string.
+            # A stale patch must be refused, not forced to remain applicable.
+            assert result["reason"] == "hash_mismatch"
         assert result["html_mutation"] is False
         assert result["refused"] is True
+        assert page.read_bytes() == before
 
 
 def test_apply_refused_before_gate_and_html_mutation_false():
@@ -246,19 +256,52 @@ def test_recapture_provenance_snapshot_matches_baseline_bytes_with_or_without_gi
             check=False,
         )
         ancestor_pin = ancestor.returncode == 0
+    # A checkpoint can recapture a freshly generated, reviewed sitemap after
+    # the pinned ancestor was written. In that case verify BOTH the historical
+    # ancestor bytes against the append-only recapture history AND the current
+    # artifact against the new committed hash. No pillar, CSS, JS or other
+    # protected file may use this narrowly scoped sitemap lineage.
+    pinned_hashes = {}
     for rel, expected in payload["forbidden"].items():
         if ancestor_pin:
-            # Strongest proof: the pinned commit is reachable, so read the bytes
-            # it actually recorded rather than trusting the working tree.
             content = subprocess.check_output(
                 ["git", "-C", str(ROOT), "show", f"{commit}:{rel}"]
             )
-            assert hashlib.sha256(content).hexdigest() == expected, rel
+            pinned_hashes[rel] = hashlib.sha256(content).hexdigest()
+            if pinned_hashes[rel] == expected:
+                continue
+            assert rel in {"sitemap.txt", "sitemap-index.xml"}, rel
+            assert content_sha256(ROOT / rel) == expected, rel
         else:
             # The historical pin may be unreachable after a squash/archive export.
             # Keep the attested digest as history; current campaign authorization is
             # checked by functional contracts rather than by repinning every page.
             assert len(expected) == 64 and all(c in "0123456789abcdef" for c in expected), rel
+
+    if ancestor_pin:
+        recaptured = {
+            rel for rel, expected in payload["forbidden"].items()
+            if pinned_hashes[rel] != expected
+        }
+        if recaptured:
+            # Only generated sitemap children may be recaptured; a single changed child is valid.
+            assert recaptured.issubset({"sitemap.txt", "sitemap-index.xml"}), recaptured
+            archive = payload.get("recapture_history") or []
+            assert any(
+                all(
+                    row.get("forbidden", {}).get(rel) == pinned_hashes[rel]
+                    for rel in recaptured
+                )
+                for row in archive
+            ), "sitemap ancestor bytes absent from immutable recapture history"
+            # The new page family must remain discoverable in the recaptured
+            # index and in the text sitemap, not merely have different hashes.
+            assert "sitemap-planilhas.xml" in (
+                ROOT / "sitemap-index.xml"
+            ).read_text(encoding="utf-8")
+            assert "https://confenge.com.br/ferramentas/planilhas/" in (
+                ROOT / "sitemap.txt"
+            ).read_text(encoding="utf-8")
 
 
 def test_forbidden_drift_reads_committed_baseline(tmp_path):

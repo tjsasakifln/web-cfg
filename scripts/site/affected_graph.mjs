@@ -61,6 +61,7 @@ const PUBLIC_SURFACE_PREFIXES = Object.freeze([
   "obrigado",
   "ops/",
   "inteligencia/",
+  "noticias/contratos-publicos/",
 ]);
 
 /**
@@ -85,6 +86,23 @@ export const SUITE_GRAPH = Object.freeze({
     ],
     artifacts: ["build/netcup-host-contract/"],
     surfaces: ["/", "/robots.txt", "/sitemap.xml", "/.well-known/"],
+  },
+  "test:migration-manifesto": {
+    // The migration and legacy-equity pytest inventories share a single npm
+    // suite. Both producer trees and the publicly shipped migration contracts
+    // must select it; never let the affected-graph omit an npm test suite.
+    producers: [
+      "scripts/migration/",
+      "scripts/legacy_equity/",
+      "data/migration/",
+      "data/legacy_equity/",
+      "_redirects",
+      "netlify.toml",
+      "robots.txt",
+      "sitemap.txt",
+    ],
+    artifacts: ["build/migration/", "data/legacy_equity/"],
+    surfaces: ["/", "/robots.txt", "/sitemap-index.xml"],
   },
   "test:runtime-authority": {
     // The scan inventory is derived from `git ls-files`, so any tracked text
@@ -1494,11 +1512,6 @@ export const SUITE_GRAPH = Object.freeze({
     artifacts: ["docs/research/icp-trust-session-v1/runs/"],
     surfaces: [],
   },
-  "test:migration-manifesto": {
-    producers: ["scripts/migration/", "data/migration/", "docs/migration/"],
-    artifacts: ["data/migration/smartlic-confenge/manifesto.v1.json"],
-    surfaces: [],
-  },
   "test:article-pillar-form": {
     producers: [
       "scripts/site/apply_article_pillar_form.py",
@@ -1615,6 +1628,36 @@ export const SUITE_GRAPH = Object.freeze({
     ],
     artifacts: ["seo/visible-parity.json", "seo/visible-parity.md"],
     surfaces: [],
+  },
+  "test:contract-news": {
+    producers: [
+      "scripts/contract_news/",
+      "scripts/ops/contract_news_release.py",
+      "tests/contract_news/",
+      "runtime/contract-news/",
+      "runtime/test/contract-news*.mjs",
+      "assets/js/contract-news.js",
+      "runtime/lib/server.mjs",
+      "runtime/contract.json",
+      "deploy/contract-news/",
+      ".github/workflows/contract-news*.yml",
+      "data/editorial/contract-news-source.json",
+      "docs/ops/CONTRACT-NEWS.md",
+      "scripts/organic/sitemap_graph.py",
+      "scripts/organic/tests/test_contract_news_sitemap.py",
+      "scripts/site/test_contract_news_runtime.py",
+      "scripts/site/contract_news_runtime.py",
+      "scripts/site/public_server_acceptance.py",
+      "deploy/netcup/lib/release_control.py",
+      "noticias/contratos-publicos/",
+    ],
+    artifacts: ["noticias/contratos-publicos/"],
+    surfaces: [
+      "/noticias/contratos-publicos/",
+      "/noticias/contratos-publicos/sitemap.xml",
+      "/noticias/contratos-publicos/news-sitemap.xml",
+      "/noticias/contratos-publicos/feed.xml",
+    ],
   },
   "test:contract-analysis": {
     producers: [

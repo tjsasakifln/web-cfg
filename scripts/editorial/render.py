@@ -433,7 +433,7 @@ def _default_aside_title(archetype: str) -> str:
     }.get(archetype, "Aplicar esta análise ao seu contrato")
 
 
-def render_page(page: dict[str, Any]) -> str:
+def _render_page_shell(page: dict[str, Any]) -> str:
     archetype = page.get("archetype") or "guia"
     hub_name, hub_url = _hub_label(archetype)
     canonical_path = page.get("canonical_path") or page["url"]
@@ -743,13 +743,21 @@ def render_hub(hub: dict[str, Any], pages: list[dict[str, Any]]) -> str:
 </div>
 </div></section>
 """
+    # Optional contextual tool link under the lead, kept in the source so rebuilds preserve it.
+    lead_link = hub.get("lead_link")
+    lead_link_html = (
+        f'<p>{e(lead_link["before"])}<a href="{e(lead_link["url"])}" data-event-name="cta_click" '
+        f'data-cta-id="{e(lead_link["cta_id"])}" data-cta-position="{e(lead_link["position"])}">{e(lead_link["label"])}</a>'
+        f'{e(lead_link["after"])}</p>\n'
+        if lead_link else ""
+    )
     body = f"""
 {breadcrumbs_html(crumbs)}
 <header class="content-hero article-hero"><div class="container content-hero-grid"><div>
 <p class="eyebrow t-kicker">Biblioteca técnica</p>
 <h1>{e(title)}</h1>
 <p class="content-lead">{e(desc)}</p>
-</div></div></header>
+{lead_link_html}</div></div></header>
 {library_block}
 {related_block}
 {case_cta}
@@ -782,3 +790,16 @@ def render_hub(hub: dict[str, Any], pages: list[dict[str, Any]]) -> str:
             "page-id": hub.get("id") or "",
         },
     )
+
+
+def render_page(page: dict[str, Any]) -> str:
+    """Render an editorial page, keeping its route-exact tool section.
+
+    The section map lives in scripts/site/article_tool_links.py; routes outside
+    it render unchanged.
+    """
+    from scripts.site.article_tool_links import apply as apply_tool_links
+
+    html = _render_page_shell(page)
+    url = page.get("url") or ""
+    return apply_tool_links(html, url) if url else html

@@ -53,6 +53,12 @@ function expectSubset(result, mustInclude, because) {
   assert.ok(SUITE_GRAPH["distribution:test"], "distribution:test must be in the map");
   assert.ok(!inventory.includes("organic:test"), "organic:test stays outside merge npm test");
   assert.ok(!inventory.includes("distribution:test"), "distribution:test stays outside merge npm test");
+  // Migration and equity integrity must remain in the mandatory merge suite.
+  // test:legacy-equity is an alternate manual entrypoint to the same pytest corpus.
+  assert.ok(inventory.includes("test:migration-manifesto"), "migration integrity must run in npm test");
+  assert.ok(SUITE_GRAPH["test:migration-manifesto"], "migration integrity must remain selectable");
+  assert.ok(!inventory.includes("test:legacy-equity") && !SUITE_GRAPH["test:legacy-equity"],
+    "test:legacy-equity is the manual-only duplicate");
 }
 
 // --- (a) narrow path → proper subset ---
@@ -77,6 +83,29 @@ function expectSubset(result, mustInclude, because) {
   const result = selectAffected(paths, scripts);
   expectSubset(result, ["test:research-pack"], "narrow research producer");
   assert.ok(result.selected_ids.length <= 3, `research should stay small, got ${result.selected_ids.join(",")}`);
+}
+
+{
+  for (const input of [
+    "scripts/contract_news/pipeline.py",
+    "scripts/ops/contract_news_release.py",
+    "tests/contract_news/test_pipeline.py",
+    "runtime/contract-news/render.mjs",
+    "runtime/test/contract-news.test.mjs",
+    "runtime/test/contract-news-host.test.mjs",
+    "assets/js/contract-news.js",
+    "deploy/contract-news/run.py",
+    ".github/workflows/contract-news.yml",
+    "data/editorial/contract-news-source.json",
+    "scripts/organic/tests/test_contract_news_sitemap.py",
+    "scripts/site/test_contract_news_runtime.py",
+    "scripts/site/contract_news_runtime.py",
+    "scripts/site/public_server_acceptance.py",
+    "deploy/netcup/lib/release_control.py",
+    "noticias/contratos-publicos/index.html",
+  ]) {
+    expectSubset(selectAffected([input], scripts), ["test:contract-news"], `contract news input ${input}`);
+  }
 }
 
 {

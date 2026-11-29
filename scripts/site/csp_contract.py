@@ -11,6 +11,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 DATA_TYPES = frozenset({"application/ld+json", "application/json"})
+NO_JS_BOOTSTRAP_BODY = "document.documentElement.classList.replace('no-js','js');"
+MENU_LOAD_RECOVERY_BODY = (
+    "document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{"
+    "if(document.querySelector('.site-header .menu-toggle:not([data-mobile-nav-ready])'))"
+    "document.documentElement.classList.replace('js','no-js');"
+    "},0),{once:true});"
+)
+RESPONSIVE_BOOTSTRAPS = frozenset({NO_JS_BOOTSTRAP_BODY, MENU_LOAD_RECOVERY_BODY})
 ALLOWED_SCRIPT_HOSTS = frozenset(
     {"'self'", "https://challenges.cloudflare.com", "https://www.googletagmanager.com"}
 )
@@ -47,6 +55,8 @@ FIREBASE_POPUP_SCRIPT = "https://apis.google.com"
 FIREBASE_POPUP_FRAMES = (
     "https://confenge-ferramentas-pj-prod.firebaseapp.com",
     "https://confenge-ferramentas-pj-hml.firebaseapp.com",
+    "https://auth.confenge.com.br",
+    "https://auth-hml.confenge.com.br",
 )
 PROJECT_ORDERS_DOCUMENT = "/projetos-prontos/pedidos/"
 PROJECT_ORDERS_POLICY = {
@@ -66,6 +76,13 @@ PROJECT_ORDERS_POLICY = {
     "upgrade-insecure-requests": (),
 }
 WALLET_ISOLATED_DOCUMENT = "/bim/fotogrametria/"
+FREECAD_RUNTIME_DOCUMENTS = ("/cad/freecad/", "/cad/freecad/index.html")
+WALLET_ISOLATED_DOCUMENTS = (WALLET_ISOLATED_DOCUMENT, *FREECAD_RUNTIME_DOCUMENTS)
+STEP_VIEWER_DOCUMENT = "/ferramentas/visualizador-step-iges/"
+LOCAL_MEDIA_DOCUMENTS = (
+    "/ferramentas/criador-tour-360/",
+    "/ferramentas/relatorio-fotografico-vistoria/",
+)
 WALLET_DOCUMENTS = (
     "/analise-cnpj/",
     "/analise-cnpj/r/",
@@ -80,6 +97,9 @@ WALLET_DOCUMENTS = (
     "/bim/web/regua.html",
     "/bim/web/visualizador.html",
     WALLET_ISOLATED_DOCUMENT,
+    *FREECAD_RUNTIME_DOCUMENTS,
+    "/ferramentas/editor-ifc/",
+    "/ferramentas/modelador-parametrico-3d/",
     "/cad/",
     "/cad/aplicativos/",
     "/ferramentas/",
@@ -90,14 +110,61 @@ WALLET_DOCUMENTS = (
     "/ferramentas/caminho-critico-obra/",
     "/ferramentas/checklist-reequilibrio/",
     "/ferramentas/conversor-utm-sirgas-2000/",
+    "/ferramentas/converter-shp-geojson/",
     "/ferramentas/diagnostico-defesa-margem/",
     "/ferramentas/diagrama-unifilar/",
+    "/ferramentas/gerador-etp/",
     "/ferramentas/limite-acrescimos-supressoes/",
     "/ferramentas/matriz-atraso-obra/",
     "/ferramentas/orcamento-de-obras/",
     "/ferramentas/prontidao-tecnica-obra-privada/",
     "/ferramentas/radar-mercado-publico/",
     "/ferramentas/rede-de-agua/",
+    "/ferramentas/planilhas/viga-bi-apoiada/",
+    "/ferramentas/planilhas/viga-carga-pontual/",
+    "/ferramentas/planilhas/secao-retangular/",
+    "/ferramentas/planilhas/secao-t/",
+    "/ferramentas/planilhas/laje-faixa/",
+    "/ferramentas/planilhas/sapata-pressao/",
+    "/ferramentas/planilhas/muro-empuxo-ativo/",
+    "/ferramentas/planilhas/aco-armaduras/",
+    "/ferramentas/planilhas/concreto-volume/",
+    "/ferramentas/planilhas/pilar-tensao-media/",
+    "/ferramentas/planilhas/pressao-hidrostatica/",
+    "/ferramentas/planilhas/velocidade-tubulacao/",
+    "/ferramentas/planilhas/perda-hazen-williams/",
+    "/ferramentas/planilhas/perda-darcy-weisbach/",
+    "/ferramentas/planilhas/galeria-manning/",
+    "/ferramentas/planilhas/canal-retangular/",
+    "/ferramentas/planilhas/drenagem-metodo-racional/",
+    "/ferramentas/planilhas/potencia-bombeamento/",
+    "/ferramentas/planilhas/reservatorio-consumo/",
+    "/ferramentas/planilhas/esgoto-vazao-contribuicao/",
+    "/ferramentas/planilhas/perda-singular/",
+    "/ferramentas/planilhas/eletrica-queda-tensao-monofasica/",
+    "/ferramentas/planilhas/eletrica-queda-tensao-trifasica/",
+    "/ferramentas/planilhas/eletrica-corrente-trifasica/",
+    "/ferramentas/planilhas/eletrica-correcao-fator-potencia/",
+    "/ferramentas/planilhas/eletrica-potencia-motor/",
+    "/ferramentas/planilhas/eletrica-curto-teorico/",
+    "/ferramentas/planilhas/iluminacao-metodo-lumens/",
+    "/ferramentas/planilhas/hvac-vazao-ar-sensivel/",
+    "/ferramentas/planilhas/hvac-carga-estimativa/",
+    "/ferramentas/planilhas/transmitancia-multicamadas/",
+    "/ferramentas/planilhas/aquecimento-agua-potencia/",
+    "/ferramentas/planilhas/fotovoltaico-dimensionamento/",
+    "/ferramentas/planilhas/fotovoltaico-geracao/",
+    "/ferramentas/planilhas/energia-payback-simples/",
+    "/ferramentas/planilhas/corte-aterro-secoes/",
+    "/ferramentas/planilhas/aterro-compactado/",
+    "/ferramentas/planilhas/pavimento-asfalto/",
+    "/ferramentas/planilhas/obra-valor-agregado/",
+    "/ferramentas/planilhas/obra-reajuste-indice/",
+    "/ferramentas/planilhas/obra-lucro-contribuicao/",
+    "/ferramentas/planilhas/viabilidade-valor-presente/",
+    "/ferramentas/planilhas/obra-indice-produtividade/",
+    "/ferramentas/planilhas/topografia-declividade/",
+    "/ferramentas/planilhas/escada-geometria/",
 )
 
 
@@ -214,11 +281,22 @@ def csp_directives_from_text(text: str) -> dict[str, list[str]]:
 
 
 def _uses_global_policy(root: Path, page: Path) -> bool:
-    # The CAD and photogrammetry documents run under their own local-only CSP.
-    # Their code must never grant inline-script or style authority to the site.
+    # These documents have dedicated CSPs. Their inline scripts and styles
+    # must not grant authority to unrelated pages through the global policy.
     relative = page.relative_to(root)
-    return relative.as_posix() != "projetos-prontos/pedidos/index.html" and relative.parts[:2] not in {
-        ("bim", "web"), ("bim", "fotogrametria")
+    return relative.as_posix() not in {
+        "projetos-prontos/pedidos/index.html",
+        "ferramentas/editor-ifc/index.html",
+        "ferramentas/diagrama-fluxo-de-obra/runtime/index.html",
+        "ferramentas/medir-planta-pdf/workbench/app/index.html",
+        "ferramentas/modelador-parametrico-3d/ambiente-leve/app/index.html",
+        "ferramentas/geoportal/runtime/index.html",
+        "ferramentas/geoportal/runtime/views/both/index.html",
+        "ferramentas/geoportal/runtime/views/florianopolis/index.html",
+        "ferramentas/geoportal/runtime/views/none/index.html",
+        "ferramentas/geoportal/runtime/views/sao-jose/index.html",
+    } and relative.parts[:2] not in {
+        ("bim", "web"), ("bim", "fotogrametria"), ("cad", "freecad")
     }
 
 
@@ -338,7 +416,7 @@ def evaluate_project_order_policy(directives: dict[str, list[str]]) -> list[str]
 
 
 def apply_wallet_document_policies(headers_text: str, root: Path) -> str:
-    """Authorize Firebase only on documents that can open the export wallet."""
+    """Scope Firebase, local preview media and the STEP engine to their tools."""
     lines = headers_text.splitlines(keepends=True)
     route = ""
     blocks: dict[str, int] = {}
@@ -355,24 +433,62 @@ def apply_wallet_document_policies(headers_text: str, root: Path) -> str:
 
     insertions: dict[int, str] = {}
     appended: list[str] = []
-    for route in WALLET_DOCUMENTS:
+    # All wallet-capable pages are listed explicitly above so the security
+    # gate can reject unrecognized pages that request Firebase origins.
+    for route in (*WALLET_DOCUMENTS, *LOCAL_MEDIA_DOCUMENTS, STEP_VIEWER_DOCUMENT):
         path = route.lstrip("/") + ("index.html" if route.endswith("/") else "")
         if not (root / path).is_file():
             continue
         # BIM keeps its application policy. The ordinary pages inherit the
         # artifact's inline hashes. WebSfM keeps its isolated worker policy.
         parent = "/*"
-        if route.startswith("/bim/web/"):
+        if route.startswith("/bim/web/") or route == "/ferramentas/editor-ifc/":
             parent = "/bim/web/*"
         elif route == WALLET_ISOLATED_DOCUMENT:
             parent = "/bim/fotogrametria/*"
+        elif route in FREECAD_RUNTIME_DOCUMENTS:
+            parent = "/cad/freecad/*"
         directives = csp_directives_from_text(lines[policies[parent]])
-        directives["connect-src"].extend(FIREBASE_AUTH_CONNECTIONS)
-        if route != WALLET_ISOLATED_DOCUMENT:
-            directives["script-src"].append(FIREBASE_POPUP_SCRIPT)
-            directives["frame-src"].extend(FIREBASE_POPUP_FRAMES)
-        if route == "/avaliacao-imoveis-urbanos/inferencia/":
+        if route == "/ferramentas/editor-ifc/":
+            # The IFC editor inherits BIM's isolated WASM policy. Its exact
+            # inline metadata blocks must be authorized in this document
+            # alone, never by widening the site's global script policy.
+            page = (root / path).read_text(encoding="utf-8")
+            # build_site.py prepends one exact, required no-JS class bootstrap
+            # when /script.js is present. The BIM policy must authorize that
+            # immutable statement on this route, without granting arbitrary
+            # inline execution or loosening the shared CSP.
+            directives["script-src"].extend(
+                sha256_source(body)
+                for attrs, body in parse_scripts(page)
+                if body
+                and not any(name == "src" for name, _ in attrs)
+                and (
+                    next((value or "" for name, value in attrs if name == "type"), "").strip().lower() in DATA_TYPES
+                    or body in RESPONSIVE_BOOTSTRAPS
+                )
+            )
+        if route in FREECAD_RUNTIME_DOCUMENTS:
+            # The pinned Emscripten build creates Embind invokers with
+            # new Function. wasm-unsafe-eval alone cannot authorize that.
+            # Grant this only to the runtime document and its explicit alias,
+            # never to the launcher, license page or whole CAD directory.
+            directives["script-src"].append("'unsafe-eval'")
+        if route in WALLET_DOCUMENTS:
+            directives["connect-src"].extend(FIREBASE_AUTH_CONNECTIONS)
+            if route not in WALLET_ISOLATED_DOCUMENTS:
+                directives["script-src"].append(FIREBASE_POPUP_SCRIPT)
+                directives["frame-src"].extend(FIREBASE_POPUP_FRAMES)
+        if route in (*LOCAL_MEDIA_DOCUMENTS, "/avaliacao-imoveis-urbanos/inferencia/"):
             directives["img-src"].append("blob:")
+        if route == "/ferramentas/criador-tour-360/":
+            # Pannellum reads the panorama from the local Blob URL.
+            directives["connect-src"].append("blob:")
+        if route == STEP_VIEWER_DOCUMENT:
+            # OCCT runs in a dedicated worker with its own asset-level CSP.
+            directives["worker-src"] = ["'self'"]
+            # The Rhino 3DM reader instantiates its pinned WebAssembly in this document.
+            directives["script-src"].append("'wasm-unsafe-eval'")
         value = "; ".join(
             " ".join([name, *dict.fromkeys(sources)]) for name, sources in directives.items()
         )

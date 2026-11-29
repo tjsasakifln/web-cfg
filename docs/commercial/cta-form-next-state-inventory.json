@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 295
+    "expected_declared_ctas": 300
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 42,
-    "declared_ctas": 295,
+    "declared_ctas": 300,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -4406,6 +4406,81 @@
           ]
         },
         {
+          "cta_id": "home-tools-cad",
+          "position": "home_tools",
+          "href": "/cad/",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Abrir e editar DWG Confira a planta e continue o desenho em DWG ou DXF.",
+          "useful_next_state": "Abre a ferramenta pública para calcular ou inspecionar a situação antes do contato.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-tools-ifc",
+          "position": "home_tools",
+          "href": "/bim/",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Conferir um modelo IFC Visualização 3D, comparação de revisões e quantitativos.",
+          "useful_next_state": "Abre a ferramenta pública para calcular ou inspecionar a situação antes do contato.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-tools-budget",
+          "position": "home_tools",
+          "href": "/ferramentas/orcamento-de-obras/",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Montar um orçamento Etapas, custos, SINAPI e BDI em uma planilha editável.",
+          "useful_next_state": "Abre a ferramenta pública para calcular ou inspecionar a situação antes do contato.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-tools-beam",
+          "position": "home_tools",
+          "href": "/ferramentas/analise-de-viga-continua/",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Calcular uma viga contínua Reações, cortantes, momentos e flechas por vão.",
+          "useful_next_state": "Abre a ferramenta pública para calcular ou inspecionar a situação antes do contato.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-open-planilhas",
+          "position": "home_tools",
+          "href": "/ferramentas/planilhas/",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Ver 45 planilhas de engenharia",
+          "useful_next_state": "Abre a ferramenta pública para calcular ou inspecionar a situação antes do contato.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "home-service-projects",
           "position": "home_services",
           "href": "/projetos/",
@@ -4591,8 +4666,8 @@
           "href": "/inteligencia/",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "pesquisa de inteligência de mercado",
-          "useful_next_state": "Abre o destino declarado por “pesquisa de inteligência de mercado” para continuar a decisão.",
+          "current_label": "pesquisa de mercado sob encomenda",
+          "useful_next_state": "Abre o destino declarado por “pesquisa de mercado sob encomenda” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
@@ -4608,21 +4683,6 @@
           "commitment": "low",
           "current_label": "Ler guias técnicos",
           "useful_next_state": "Abre o destino declarado por “Ler guias técnicos” para continuar a decisão.",
-          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
-          "field_purpose": "not_applicable",
-          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
-          "event_semantics": [
-            "cta_click"
-          ]
-        },
-        {
-          "cta_id": "home-resource-tools",
-          "position": "home_services",
-          "href": "/ferramentas/",
-          "stage": "calculate",
-          "commitment": "low",
-          "current_label": "Explorar ferramentas de engenharia",
-          "useful_next_state": "Abre a ferramenta pública para calcular ou inspecionar a situação antes do contato.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
@@ -4883,7 +4943,7 @@
           "href": "#captura-estudo",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "current_label": "Definir acompanhamento",
+          "current_label": "Solicitar proposta de acompanhamento",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
@@ -4898,8 +4958,8 @@
           "href": "/inteligencia/composicao-contratos-amostra/",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "Examinar uma análise pública",
-          "useful_next_state": "Abre o destino declarado por “Examinar uma análise pública” para continuar a decisão.",
+          "current_label": "Conferir vigências na amostra pública",
+          "useful_next_state": "Abre o destino declarado por “Conferir vigências na amostra pública” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
@@ -4910,7 +4970,7 @@
         {
           "cta_id": "im-acompanhamento-v1-whatsapp",
           "position": "",
-          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20contratar%20uma%20pesquisa%20de%20mercado.%20Minha%20necessidade%20%C3%A9%3A%20informe%20o%20tema%2C%20o%20territ%C3%B3rio%2C%20a%20frequ%C3%AAncia%20desejada%20e%20quais%20mudan%C3%A7as%20alterariam%20sua%20decis%C3%A3o.",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20uma%20proposta%20de%20acompanhamento%20de%20contrata%C3%A7%C3%B5es%20p%C3%BAblicas.%20Produto%20ou%20servi%C3%A7o%3A%20__.%20Regi%C3%A3o%3A%20__.%20O%20que%20muda%20minha%20decis%C3%A3o%3A%20__.",
           "stage": "talk",
           "commitment": "medium",
           "current_label": "Falar pelo WhatsApp",
@@ -4958,7 +5018,7 @@
           "href": "#captura-estudo",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "current_label": "Definir acompanhamento",
+          "current_label": "Solicitar proposta de acompanhamento",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
@@ -5461,6 +5521,21 @@
           ]
         },
         {
+          "cta_id": "intelligence-contract-news",
+          "position": "content",
+          "href": "/noticias/contratos-publicos/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Ver notícias de contratos públicos",
+          "useful_next_state": "Abre o destino declarado por “Ver notícias de contratos públicos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "im-hub-v1-whatsapp",
           "position": "",
           "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20contratar%20uma%20pesquisa%20de%20mercado.%20Minha%20necessidade%20%C3%A9%3A%20informe%20a%20necessidade%2C%20o%20setor%20ou%20produto%20e%20o%20recorte%20que%20j%C3%A1%20conhece.",
@@ -5537,8 +5612,8 @@
           "runtime_profile": "shared_lead_form_v1",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "submit_label": "Solicitar proposta de estudo de mercado",
-          "current_label": "Solicitar proposta de estudo de mercado",
+          "submit_label": "Solicitar estudo para meu mercado",
+          "current_label": "Solicitar estudo para meu mercado",
           "useful_next_state": "O protocolo confirma o registro da solicitação. A CONFENGE retorna para conversar sobre a necessidade e preparar a proposta.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "pre_form_value": "Conte sua necessidade e indique um canal para retorno. Você pode começar com as informações que já tiver.",
@@ -5593,7 +5668,7 @@
           "href": "#captura-estudo",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "current_label": "Solicitar estudo de mercado",
+          "current_label": "Solicitar estudo para meu mercado",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
@@ -5605,11 +5680,11 @@
         {
           "cta_id": "im-mercados-v1-hero-proof",
           "position": "hero-proof",
-          "href": "/inteligencia/composicao-contratos-amostra/",
+          "href": "/inteligencia/fornecedores-climatizacao-contratos-publicos/",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "Examinar uma análise de mercado",
-          "useful_next_state": "Abre o destino declarado por “Examinar uma análise de mercado” para continuar a decisão.",
+          "current_label": "Ver a amostra de climatização",
+          "useful_next_state": "Abre o destino declarado por “Ver a amostra de climatização” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
@@ -5620,7 +5695,7 @@
         {
           "cta_id": "im-mercados-v1-whatsapp",
           "position": "",
-          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20contratar%20uma%20pesquisa%20de%20mercado.%20Minha%20necessidade%20%C3%A9%3A%20informe%20o%20produto%20ou%20categoria%2C%20o%20territ%C3%B3rio%20e%20se%20a%20decis%C3%A3o%20envolve%20expans%C3%A3o%2C%20cat%C3%A1logo%2C%20abastecimento%20ou%20assist%C3%AAncia%20t%C3%A9cnica.",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20um%20estudo%20de%20mercado.%20Minha%20empresa%20fornece%20__.%20Regi%C3%B5es%20que%20considero%20__.%20O%20que%20preciso%20decidir%20__.",
           "stage": "talk",
           "commitment": "medium",
           "current_label": "Falar pelo WhatsApp",
@@ -5635,7 +5710,7 @@
         {
           "cta_id": "im-mercados-v1-email",
           "position": "",
-          "href": "mailto:tiago.sasaki@confenge.com.br?subject=Pesquisa%20de%20mercado%3A%20Delimite%20o%20mercado%2C%20a%20decis%C3%A3o%20e%20o%20per%C3%ADodo%20de%20interesse",
+          "href": "mailto:tiago.sasaki@confenge.com.br?subject=Pesquisa%20de%20mercado%3A%20Conte%20o%20que%20sua%20empresa%20fornece%20e%20o%20que%20precisa%20decidir",
           "stage": "talk",
           "commitment": "medium",
           "current_label": "Enviar contexto por e-mail",
@@ -5668,7 +5743,7 @@
           "href": "#captura-estudo",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "current_label": "Solicitar estudo de mercado",
+          "current_label": "Solicitar estudo para meu mercado",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
@@ -5907,7 +5982,7 @@
           "href": "#captura-estudo",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "current_label": "Contratar pesquisa",
+          "current_label": "Solicitar proposta de pesquisa",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
@@ -5922,8 +5997,8 @@
           "href": "/inteligencia/relacoes-compradores-fornecedores/",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "Examinar uma análise pública",
-          "useful_next_state": "Abre o destino declarado por “Examinar uma análise pública” para continuar a decisão.",
+          "current_label": "Ver método e fontes em uma análise pública",
+          "useful_next_state": "Abre o destino declarado por “Ver método e fontes em uma análise pública” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
@@ -5934,7 +6009,7 @@
         {
           "cta_id": "im-institucional-v1-whatsapp",
           "position": "",
-          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20contratar%20uma%20pesquisa%20de%20mercado.%20Minha%20necessidade%20%C3%A9%3A%20informe%20a%20pergunta%2C%20quem%20utilizar%C3%A1%20a%20entrega%2C%20o%20formato%20desejado%20e%20se%20haver%C3%A1%20circula%C3%A7%C3%A3o%20entre%20participantes%20ou%20clientes.",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20uma%20proposta%20de%20pesquisa%20de%20mercado%20sob%20encomenda.%20Pergunta%20a%20responder%3A%20__.%20Quem%20usar%C3%A1%20o%20estudo%3A%20__.%20Uso%20previsto%3A%20__.",
           "stage": "talk",
           "commitment": "medium",
           "current_label": "Falar pelo WhatsApp",
@@ -5982,7 +6057,7 @@
           "href": "#captura-estudo",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "current_label": "Contratar pesquisa",
+          "current_label": "Solicitar proposta de pesquisa",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
@@ -7403,6 +7478,15 @@
       "nojs_degradation": "none"
     },
     {
+      "route": "/ferramentas/analises-de-obra/",
+      "form_id": "formulario",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
       "route": "/ferramentas/calculadora-bdi/",
       "form_id": "composicao",
       "form_class": "tool-form",
@@ -7457,6 +7541,15 @@
       "nojs_degradation": "runtime_status"
     },
     {
+      "route": "/ferramentas/gerador-etp/",
+      "form_id": "etp-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "",
+      "method": "get",
+      "nojs_degradation": "noscript_note"
+    },
+    {
       "route": "/ferramentas/limite-acrescimos-supressoes/",
       "form_id": "limite-form",
       "form_class": "tool-form tool-workflow",
@@ -7502,9 +7595,18 @@
       "nojs_degradation": "noscript_note"
     },
     {
+      "route": "/ferramentas/radier-solo-elastico/",
+      "form_id": "dados",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "",
+      "method": "get",
+      "nojs_degradation": "noscript_note"
+    },
+    {
       "route": "/profissionais/",
       "form_id": "market-search-form",
-      "form_class": "market-search-form",
+      "form_class": "market-search-form panel",
       "kind": "tool_form",
       "action": "/api/web/engineering-marketplace",
       "method": "get",

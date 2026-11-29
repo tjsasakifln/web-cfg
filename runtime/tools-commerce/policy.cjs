@@ -1,7 +1,7 @@
 const { createHash, createHmac } = require('node:crypto');
 
-const TERMS = 'ferramentas-creditos-v2';
-const TERMS_HASH = '39e7ed6f4db8a21666ebce3a30bda3b2a498adfb1737070cd6d617408661c6e4';
+const TERMS = 'ferramentas-creditos-v3';
+const TERMS_HASH = '2a7d38655241c70a3b958d2fa4a17a035a754bf843de42346b2b0cccb57bc7c6';
 const CATALOG_VERSION = 'brl-2026-11-08-v2';
 const PACKAGES = Object.freeze([
   { id: 'creditos-1', credits: 1, amountCents: 1490 },
@@ -56,6 +56,7 @@ function loadConfig(env) {
   let authEmulator;
   if (mode === 'emulator') {
     valid(projectId === 'demo-confenge-tools' && loopback.test(env.FIREBASE_AUTH_EMULATOR_HOST || '') && loopback.test(env.FIRESTORE_EMULATOR_HOST || ''));
+    valid(!env.TOOLS_COMMERCE_FIREBASE_AUTH_DOMAIN);
     authEmulator = `http://${env.FIREBASE_AUTH_EMULATOR_HOST}`;
     firebase = { apiKey: 'demo-confenge-tools', projectId, authDomain: `${projectId}.firebaseapp.com`, appId: 'demo-confenge-tools' };
   } else {
@@ -63,7 +64,14 @@ function loadConfig(env) {
     valid(mode === 'sandbox' ? projectId.endsWith('-hml') : projectId.endsWith('-prod'));
     valid(/^AIza[A-Za-z0-9_-]{20,70}$/.test(env.TOOLS_COMMERCE_FIREBASE_WEB_KEY || ''));
     valid(/^1:\d+:web:[a-f0-9]+$/.test(env.TOOLS_COMMERCE_FIREBASE_WEB_APP || ''));
-    firebase = { apiKey: env.TOOLS_COMMERCE_FIREBASE_WEB_KEY, authDomain: `${projectId}.firebaseapp.com`, projectId, appId: env.TOOLS_COMMERCE_FIREBASE_WEB_APP };
+    const firebaseDomain = `${projectId}.firebaseapp.com`;
+    const customAuthDomain = mode === 'live' ? 'auth.confenge.com.br' : 'auth-hml.confenge.com.br';
+    const defaultAuthDomain = mode === 'live' && projectId === 'confenge-ferramentas-pj-prod'
+      ? customAuthDomain : firebaseDomain;
+    const authDomain = env.TOOLS_COMMERCE_FIREBASE_AUTH_DOMAIN || defaultAuthDomain;
+    valid(authDomain === firebaseDomain || authDomain === customAuthDomain);
+    firebase = { apiKey: env.TOOLS_COMMERCE_FIREBASE_WEB_KEY,
+      authDomain, projectId, appId: env.TOOLS_COMMERCE_FIREBASE_WEB_APP };
   }
   const identityKey = env.TOOLS_COMMERCE_HMAC_KEY || '';
   valid(/^[A-Za-z0-9_-]{43,86}$/.test(identityKey) && Buffer.from(identityKey, 'base64url').length >= 32);

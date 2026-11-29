@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Drain inbound handoff and lead email queue
         env:
           BASE_URL: https://confenge.com.br
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Read-only authenticated inbound counters proof
         env:
           BASE_URL: https://confenge.com.br
@@ -135,7 +135,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Nurture tick
         env:
           BASE_URL: https://confenge.com.br
@@ -157,7 +157,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Restore authenticated durable GSC history
         env:
           BASE_URL: https://confenge.com.br
@@ -181,11 +181,6 @@ jobs:
           GSC_CLIENT_SECRETS_JSON: ${{ secrets.GSC_CLIENT_SECRETS_JSON }}
           GSC_TOKEN_JSON: ${{ secrets.GSC_TOKEN_JSON }}
         run: |
-          # Write service account file if secret is JSON content
-          if [ -n "$GSC_CREDENTIALS_JSON" ] && [ "${GSC_CREDENTIALS_JSON:0:1}" = "{" ]; then
-            echo "$GSC_CREDENTIALS_JSON" > /tmp/gsc-sa.json
-            export GSC_CREDENTIALS_JSON=/tmp/gsc-sa.json
-          fi
           set +e
           python3 scripts/revops/search_demand_observatory.py sync --days 28 --reprocess-days 3
           sync_exit=$?
@@ -220,7 +215,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Weekly real-only report + email
         env:
           BASE_URL: https://confenge.com.br

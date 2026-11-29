@@ -110,6 +110,7 @@
     "/conteudos/medicao-de-obra-publica-rejeitada/": "medicoes-pagamentos",
     "/conteudos/medicao-por-evento-obra-publica/": "medicoes-pagamentos",
     "/conteudos/mobilizacao-desmobilizacao-orcamento-obra/": "orcamento-bdi",
+    "/conteudos/orcamento-incompleto-edital-obra-publica/": "orcamento-bdi",
     "/conteudos/pagamento-parcial-etapa-empreitada-global/": "medicoes-pagamentos",
     "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/": "atrasos-prorrogacao",
     "/conteudos/prorrogacao-prazo-obra-publica-documentos/": "atrasos-prorrogacao",

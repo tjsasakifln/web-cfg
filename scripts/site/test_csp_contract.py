@@ -19,9 +19,13 @@ from scripts.site.csp_contract import (  # noqa: E402
     FIREBASE_AUTH_CONNECTIONS,
     FIREBASE_POPUP_FRAMES,
     FIREBASE_POPUP_SCRIPT,
+    MENU_LOAD_RECOVERY_BODY,
+    NO_JS_BOOTSTRAP_BODY,
     PROJECT_ORDERS_DOCUMENT,
+    STEP_VIEWER_DOCUMENT,
     WALLET_DOCUMENTS,
     WALLET_ISOLATED_DOCUMENT,
+    WALLET_ISOLATED_DOCUMENTS,
     apply_artifact_csp_hashes,
     apply_script_src_hashes,
     apply_style_src_hashes,
@@ -33,6 +37,7 @@ from scripts.site.csp_contract import (  # noqa: E402
     executable_inline_hashes,
     inline_style_hashes,
     parse_styles,
+    sha256_source,
     verify_parser_is_fail_closed,
 )
 
@@ -54,6 +59,17 @@ def test_wallet_policy_is_scoped_and_idempotent() -> None:
         root = Path(directory)
         (root / "ferramentas").mkdir()
         (root / "ferramentas/index.html").touch()
+        (root / "ferramentas/editor-ifc").mkdir()
+        editor_jsonld = '{"@context":"https://schema.org","name":"Editor IFC"}'
+        responsive_bootstrap = NO_JS_BOOTSTRAP_BODY
+        navigation_recovery = MENU_LOAD_RECOVERY_BODY
+        (root / "ferramentas/editor-ifc/index.html").write_text(
+            f'<script>{responsive_bootstrap}</script>'
+            f'<script>{navigation_recovery}</script>'
+            f'<script type="application/ld+json">{editor_jsonld}</script>'
+            '<script>window.unauthorized=1</script>',
+            encoding="utf-8",
+        )
         (root / "bim/web").mkdir(parents=True)
         (root / "bim/web/visualizador.html").touch()
         (root / "bim/fotogrametria").mkdir()
@@ -74,7 +90,7 @@ def test_wallet_policy_is_scoped_and_idempotent() -> None:
             assert after[pattern] == before[pattern]
         assert after["/ferramentas/"]["x-content-type-options"] == "nosniff"
         assert "/ferramentas/calculadora-bdi/" not in after
-        for route in ("/ferramentas/", "/bim/web/visualizador.html", WALLET_ISOLATED_DOCUMENT):
+        for route in ("/ferramentas/", "/ferramentas/editor-ifc/", "/bim/web/visualizador.html", WALLET_ISOLATED_DOCUMENT):
             directives = _policy(after[route]["content-security-policy"])
             assert set(FIREBASE_AUTH_CONNECTIONS) <= set(directives["connect-src"])
             if route == WALLET_ISOLATED_DOCUMENT:
@@ -83,9 +99,79 @@ def test_wallet_policy_is_scoped_and_idempotent() -> None:
             else:
                 assert set(FIREBASE_POPUP_FRAMES) <= set(directives["frame-src"])
                 assert FIREBASE_POPUP_SCRIPT in directives["script-src"]
-            if route.startswith("/bim/"):
+            if route.startswith("/bim/") or route == "/ferramentas/editor-ifc/":
                 assert directives["default-src"] == ["'none'"]
                 assert "'wasm-unsafe-eval'" in directives["script-src"]
+            if route == "/ferramentas/editor-ifc/":
+                assert sha256_source(editor_jsonld) in directives["script-src"]
+                assert sha256_source(responsive_bootstrap) in directives["script-src"]
+                assert sha256_source(navigation_recovery) in directives["script-src"]
+                assert sha256_source("window.unauthorized=1") not in directives["script-src"]
+                assert "'unsafe-inline'" not in directives["script-src"]
+                assert sha256_source(editor_jsonld) not in _policy(after["/*"]["content-security-policy"])["script-src"]
+                assert sha256_source(responsive_bootstrap) not in _policy(after["/*"]["content-security-policy"])["script-src"]
+
+
+def test_cad_viewer_allows_wasm_only_on_its_document() -> None:
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        viewer = root / STEP_VIEWER_DOCUMENT.lstrip("/") / "index.html"
+        viewer.parent.mkdir(parents=True)
+        viewer.touch()
+        original = _headers_with_script_src("'self'")
+        rendered = apply_wallet_document_policies(original, root)
+        policies = parse_header_rules(rendered)
+        assert policies["/*"] == parse_header_rules(original)["/*"]
+        viewer_policy = _policy(policies[STEP_VIEWER_DOCUMENT]["content-security-policy"])
+        assert viewer_policy["script-src"] == ["'self'", "'wasm-unsafe-eval'"]
+        assert viewer_policy["worker-src"] == ["'self'"]
+        assert apply_wallet_document_policies(rendered, root) == rendered
+
+
+def test_final_artifact_csp_rehashes_responsive_editor() -> None:
+    """The _site policy must match the post-assembly HTML, not stale source headers."""
+    import tempfile
+
+    from scripts.pseo.build_site import (
+        ensure_progressive_enhancement_marker,
+        refresh_final_public_csp,
+    )
+
+    bootstrap = "document.documentElement.classList.replace('no-js','js');"
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "index.html").write_text("<html><head></head><body></body></html>", encoding="utf-8")
+        editor = root / "ferramentas/editor-ifc/index.html"
+        editor.parent.mkdir(parents=True)
+        original_html = (
+            '<html class="no-js"><head><script defer src="/script.js"></script>'
+            '</head><body><h1>Editor IFC</h1></body></html>'
+        )
+        editor.write_text(original_html, encoding="utf-8")
+        source_headers = _headers_with_script_src("'self'") + (
+            "\n/bim/web/*\n  Content-Security-Policy: default-src 'none'; "
+            "script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; frame-src 'self'\n"
+        )
+        headers = root / "_headers"
+        headers.write_text(apply_artifact_csp_hashes(source_headers, root), encoding="utf-8")
+        before = parse_header_rules(headers.read_text(encoding="utf-8"))
+        assert sha256_source(bootstrap) not in _policy(
+            before["/ferramentas/editor-ifc/"]["content-security-policy"]
+        )["script-src"]
+
+        final_html = ensure_progressive_enhancement_marker(original_html)
+        assert f"<script>{bootstrap}</script>" in final_html
+        editor.write_text(final_html, encoding="utf-8")
+        assert refresh_final_public_csp(root)
+        after = parse_header_rules(headers.read_text(encoding="utf-8"))
+        assert sha256_source(bootstrap) in _policy(
+            after["/ferramentas/editor-ifc/"]["content-security-policy"]
+        )["script-src"]
+        assert sha256_source(bootstrap) not in _policy(after["/*"]["content-security-policy"])["script-src"]
+        assert sha256_source(bootstrap) not in _policy(after["/bim/web/*"]["content-security-policy"])["script-src"]
+        assert not refresh_final_public_csp(root)
 
 
 def test_websfm_meta_allows_firebase_without_popup_sources() -> None:
@@ -110,6 +196,10 @@ def test_project_orders_password_policy_is_exact_and_isolated() -> None:
         (root / "projetos-prontos/pedidos").mkdir(parents=True)
         page = root / "projetos-prontos/pedidos/index.html"
         page.write_text('<script>privateBootstrap()</script><style>.private{color:red}</style>', encoding="utf-8")
+        (root / "cad/freecad").mkdir(parents=True)
+        (root / "cad/freecad/index.html").write_text(
+            '<script>freecadBootstrap()</script><style>.freecad{color:blue}</style>', encoding="utf-8"
+        )
         (root / "index.html").write_text('<script>publicBootstrap()</script>', encoding="utf-8")
         original = _headers_with_script_src("'self'") + (
             "\n/ferramentas/\n  Content-Security-Policy: script-src 'self' https://apis.google.com\n"
@@ -279,12 +369,9 @@ def test_apply_script_src_hashes_round_trip() -> None:
     original = _headers_with_script_src("'self' 'sha256-oldhash==' https://challenges.cloudflare.com")
     updated = apply_script_src_hashes(original, ["'sha256-aaa='", "'sha256-bbb='"])
     directives = csp_directives_from_text(updated)
-    script_src = directives["script-src"]
-    assert "'self'" in script_src
-    assert "https://challenges.cloudflare.com" in script_src
-    assert "'sha256-aaa='" in script_src
-    assert "'sha256-bbb='" in script_src
-    assert "'sha256-oldhash=='" not in script_src
+    assert set(directives["script-src"]) == {
+        "'self'", "https://challenges.cloudflare.com", "'sha256-aaa='", "'sha256-bbb='",
+    }
 
 
 def test_apply_style_src_hashes_round_trip() -> None:
@@ -328,6 +415,33 @@ def test_style_parser_covers_blocks_and_attributes() -> None:
     assert attributes == ["--bar: 25%"]
 
 
+def wallet_policy_errors(route: str, value: str) -> list[str]:
+    errors = []
+    wallet = _policy(value)
+    if not set(FIREBASE_AUTH_CONNECTIONS) <= set(wallet.get("connect-src", [])):
+        errors.append(f"Wallet CSP blocks Firebase Auth: {route}")
+    frames = set(wallet.get("frame-src", []))
+    popup_script = FIREBASE_POPUP_SCRIPT in wallet.get("script-src", [])
+    if route in WALLET_ISOLATED_DOCUMENTS:
+        if popup_script or frames.intersection(FIREBASE_POPUP_FRAMES):
+            errors.append(f"Isolated wallet should open social login in the catalogue: {route}")
+    elif not popup_script or not set(FIREBASE_POPUP_FRAMES) <= frames:
+        errors.append(f"Wallet CSP blocks Firebase OAuth: {route}")
+    if len(value.encode("utf-8")) > 7168:
+        errors.append(f"Wallet CSP exceeds 7168 bytes: {route}")
+    return errors
+
+
+def test_isolated_wallet_policy_accepts_token_auth_and_rejects_popup_sources() -> None:
+    base = "default-src 'none'; script-src 'self'; connect-src 'self' " + " ".join(FIREBASE_AUTH_CONNECTIONS) + "; frame-src 'none'"
+    for route in WALLET_ISOLATED_DOCUMENTS:
+        assert wallet_policy_errors(route, base) == []
+        assert wallet_policy_errors(route, base.replace("script-src 'self'", "script-src 'self' " + FIREBASE_POPUP_SCRIPT))
+        assert wallet_policy_errors(route, base.replace("frame-src 'none'", "frame-src " + FIREBASE_POPUP_FRAMES[0]))
+        assert wallet_policy_errors(route, base.replace(FIREBASE_AUTH_CONNECTIONS[0], ""))
+    assert wallet_policy_errors("/ferramentas/", base), "the catalogue still requires its social login policy"
+
+
 def evaluate_live() -> tuple[list[str], Counter[str], Counter[str], Counter[str]]:
     verify_parser_is_fail_closed()
     text = HEADERS.read_text(encoding="utf-8")
@@ -343,18 +457,7 @@ def evaluate_live() -> tuple[list[str], Counter[str], Counter[str], Counter[str]
         if not value:
             errors.append(f"Wallet document has no scoped CSP: {route}")
             continue
-        wallet = _policy(value)
-        if not set(FIREBASE_AUTH_CONNECTIONS) <= set(wallet.get("connect-src", [])):
-            errors.append(f"Wallet CSP blocks Firebase Auth: {route}")
-        frames = set(wallet.get("frame-src", []))
-        popup_script = FIREBASE_POPUP_SCRIPT in wallet.get("script-src", [])
-        if route == WALLET_ISOLATED_DOCUMENT:
-            if popup_script or frames.intersection(FIREBASE_POPUP_FRAMES):
-                errors.append(f"Isolated wallet should open social login in the catalogue: {route}")
-        elif not popup_script or not set(FIREBASE_POPUP_FRAMES) <= frames:
-            errors.append(f"Wallet CSP blocks Firebase OAuth: {route}")
-        if len(value.encode("utf-8")) > 7168:
-            errors.append(f"Wallet CSP exceeds 7168 bytes: {route}")
+        errors.extend(wallet_policy_errors(route, value))
     order_policy = rules.get(PROJECT_ORDERS_DOCUMENT, {}).get("content-security-policy", "")
     if not (SITE / "projetos-prontos/pedidos/index.html").is_file():
         errors.append("Project orders document missing from the artifact")

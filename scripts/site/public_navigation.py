@@ -25,6 +25,10 @@ BRAND_PATH = ROOT / "data/site/brand.json"
 # on-page capture (2026-09-16); shell_nav derives the same release from the
 # unlock plan, so the two contracts cannot diverge.
 FROZEN_NAV_HTML_PATHS = frozenset(item["html_rel"] for item in PILLARS) & FROZEN_SHELL_FILES
+PORTAL_NAV_ASSETS = (
+    "assets/portal/public-nav.css",
+    "assets/portal/public-nav.js",
+)
 
 _NAV_RE = re.compile(
     r'(<nav\b[^>]*\bclass="[^"]*(?<![\w-])(?:desktop-nav|mobile-nav)(?![\w-])[^"]*"[^>]*>)'
@@ -50,6 +54,7 @@ _ATTRIBUTE_RE = re.compile(
 )
 _TAG_RE = re.compile(r"<[^>]+>")
 _MENU_LABEL = '<span class="menu-toggle__label">Menu</span>'
+_SHEET_HEADER_RE = re.compile(r'<header class="site-header ps-topbar">(.*?)</header>', re.DOTALL)
 
 
 def _brand_contract() -> dict:
@@ -339,13 +344,53 @@ def _canonicalize_header_cta(anchor: str, *, relative_path: str) -> str:
     return _canonical_cta_anchor(kind="desktop")
 
 
-def promote_public_navigation(html: str, *, relative_path: str) -> str:
+def _promote_sheet_header(html: str, relative_path: str) -> str:
+    """Use the normal shell in the spreadsheet library and all its calculators."""
+    if not relative_path.startswith("ferramentas/planilhas/"):
+        return html
+    match = _SHEET_HEADER_RE.search(html)
+    if not match:
+        return html
+    brand = next(
+        (anchor for anchor in _ANCHOR_RE.findall(match[1]) if "brand" in _attribute(anchor, "class").split()),
+        None,
+    )
+    if brand is None:
+        raise ValueError(f"{relative_path}: spreadsheet header has no brand link")
+    current = _public_path(relative_path)
+    desktop = render_navigation(kind="desktop", current=current)
+    mobile = render_navigation(kind="mobile", current=current)
+    header = (
+        '<header class="site-header"><div class="container header-inner">\n'
+        f'{brand}\n<nav class="desktop-nav" aria-label="Navegação principal">\n{desktop}\n</nav>\n'
+        f'{_canonical_cta_anchor(kind="desktop")}\n'
+        '<button class="menu-toggle" type="button" aria-controls="mobile-menu" '
+        'aria-expanded="false" aria-label="Abrir menu">'
+        '<svg class="icon menu-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+        '<svg class="icon menu-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>'
+        f'{_MENU_LABEL}</button></div>\n'
+        f'<nav class="mobile-nav" id="mobile-menu" aria-label="Navegação móvel">\n{mobile}\n'
+        f'{_canonical_cta_anchor(kind="mobile")}\n</nav></header>'
+    )
+    html = html[:match.start()] + header + html[match.end():]
+    if not re.search(r'<script\b[^>]*\bsrc=["\']/script\.js(?:\?[^"\']*)?["\']', html, re.IGNORECASE):
+        html = html.replace("</head>", '<script defer src="/script.js"></script></head>', 1)
+    return html
+
+
+def promote_public_navigation(
+    html: str, *, relative_path: str, include_portals: bool = True,
+) -> str:
     """Canonicalize each mutable top nav; leave frozen BOFU pages intact."""
 
     normalized_path = Path(relative_path).as_posix()
     while normalized_path.startswith("./"):
         normalized_path = normalized_path[2:]
     normalized_path = normalized_path.lstrip("/")
+    # Published contract analyses bind editorial approval to the complete
+    # rendered HTML, including its navigation.
+    include_portals = include_portals and not normalized_path.startswith("analises-contratos-publicos/")
+    html = _promote_sheet_header(html, normalized_path)
     html = _canonicalize_menu_toggle(html, relative_path=normalized_path)
     if normalized_path in FROZEN_NAV_HTML_PATHS:
         return html
@@ -358,7 +403,7 @@ def promote_public_navigation(html: str, *, relative_path: str) -> str:
             f"openings={len(nav_openings)}, parsed={len(blocks)}"
         )
     if not blocks:
-        return html
+        return sync_discovery_bar(html, include_portals=include_portals)
     nav_kinds = [_nav_kind(block.group(1)) for block in blocks]
     if len(blocks) > 2 or len(set(nav_kinds)) != len(nav_kinds):
         raise ValueError(
@@ -381,7 +426,7 @@ def promote_public_navigation(html: str, *, relative_path: str) -> str:
         pieces.append(block.group(3))
         cursor = block.end()
     pieces.append(html[cursor:])
-    result = sync_discovery_bar("".join(pieces))
+    result = sync_discovery_bar("".join(pieces), include_portals=include_portals)
 
     header_ctas = list(_HEADER_CTA_RE.finditer(result))
     if len(header_ctas) > 1:
@@ -414,10 +459,13 @@ def promote_public_navigation_tree(site_root: Path) -> int:
     """Rewrite mutable public HTML in-place and return the number changed."""
 
     changed = 0
+    include_portals = all((site_root / asset).is_file() for asset in PORTAL_NAV_ASSETS)
     for html_path in sorted(site_root.rglob("*.html")):
         relative_path = html_path.relative_to(site_root).as_posix()
         before = html_path.read_text(encoding="utf-8")
-        after = promote_public_navigation(before, relative_path=relative_path)
+        after = promote_public_navigation(
+            before, relative_path=relative_path, include_portals=include_portals,
+        )
         if after == before:
             continue
         html_path.write_text(after, encoding="utf-8", newline="\n")
@@ -431,6 +479,7 @@ def audit_public_navigation_tree(site_root: Path) -> dict[str, int]:
     audited_files = 0
     audited_blocks = 0
     frozen_files = 0
+    include_portals = all((site_root / asset).is_file() for asset in PORTAL_NAV_ASSETS)
     for html_path in sorted(site_root.rglob("*.html")):
         relative_path = html_path.relative_to(site_root).as_posix()
         html = html_path.read_text(encoding="utf-8")
@@ -440,7 +489,9 @@ def audit_public_navigation_tree(site_root: Path) -> dict[str, int]:
         blocks = list(_NAV_RE.finditer(html))
         if not blocks:
             continue
-        if promote_public_navigation(html, relative_path=relative_path) != html:
+        if promote_public_navigation(
+            html, relative_path=relative_path, include_portals=include_portals,
+        ) != html:
             raise ValueError(
                 f"{relative_path}: mutable artifact navigation is not canonical"
             )

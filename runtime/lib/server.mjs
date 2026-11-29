@@ -1,6 +1,11 @@
 import http from "node:http";
 import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { createCadEditions } from "./cad-editions.mjs";
+import { createContractNews } from "../contract-news/server.mjs";
+import { createPortal, isPortalRoute } from "../portal/server.mjs";
+import { createIntelligenceReader } from "../portal/intelligence.mjs";
+import { createRecoveryMailer } from "../portal/recovery-mail.mjs";
 import { createHttpAdapter, writeJson } from "./adapter.mjs";
 import {
   evaluateReadiness,
@@ -28,7 +33,9 @@ export function createPortableRuntime({
   const sockets = new Set();
   let shutdownPromise = null;
 
-  const readiness = () => evaluateReadiness(config, functionRegistry);
+  // Public health checks validate access to storage without scanning records
+  // or waiting for the global writer lock. Startup still verifies integrity.
+  const readiness = () => evaluateReadiness(config, functionRegistry, { deep: false });
   const trackInvocation = (promise) => {
     activeHandlers.add(promise);
     promise.then(
@@ -47,9 +54,22 @@ export function createPortableRuntime({
   });
 
   const serveEdition = createCadEditions(fileURLToPath(new URL("../../_site/cad/suite/pacotes/", import.meta.url)));
+  const serveNews = createContractNews();
+  const storage = config.env.CONFENGE_STORAGE_DIR;
+  const portal = createPortal({
+    directory: storage && join(storage, "portal"),
+    origin: config.production ? undefined : config.env.PORTAL_ORIGIN,
+    deliverRecovery: config.production ? createRecoveryMailer(config.env) : null,
+    readIntelligence: createIntelligenceReader(config.env.EXTRA_PORTAL_INTELLIGENCE_PATH),
+    logger,
+  });
   const server = http.createServer((req, res) => {
     const request = req.url?.startsWith("/cad/suite/runtime/")
-      ? serveEdition(req, res) : adapter(req, res);
+      ? serveEdition(req, res)
+      : /^\/noticias\/contratos-publicos(?:\/|\?|$)/.test(req.url || "")
+        ? serveNews(req, res)
+        : isPortalRoute(req.url)
+          ? portal.handle(req, res) : adapter(req, res);
     activeRequests.add(request);
     request.then(
       () => activeRequests.delete(request),
@@ -73,7 +93,7 @@ export function createPortableRuntime({
   });
 
   async function listen() {
-    const initial = readiness();
+    const initial = evaluateReadiness(config, functionRegistry);
     const fatal = fatalStartupCodes(config, initial);
     if (fatal.length) {
       const error = new Error("runtime_startup_refused");
@@ -145,6 +165,7 @@ export function createPortableRuntime({
       if (!closeResolved && server.listening) {
         for (const socket of sockets) socket.destroy();
       }
+      if (!forced) portal.close();
       logger(forced ? "error" : "info", "runtime_shutdown_complete", {
         signal,
         status: forced ? 1 : 0,

@@ -31,6 +31,7 @@ from scripts.site.audit_css_usage import (  # noqa: E402
     compare,
     decoration_counts,
     derived_route_bundles,
+    dynamic_stylesheets,
     is_test_path,
     public_css_files,
     stylesheet_references,
@@ -388,6 +389,25 @@ def test_html_frame_stylesheet_and_classes_are_in_scope() -> None:
         assert stylesheet_references(root, "frame.css") == 1
 
 
+def test_dynamic_stylesheets_require_a_reachable_loader_and_registered_chunk() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        geo = Path("ferramentas/geoportal/runtime")
+        (root / geo / "build").mkdir(parents=True)
+        (root / geo / "build/TerriaMap.js").write_text(
+            'a.miniCssF=e=>e+".TerriaMap.css";'
+            'a.f.miniCss=(t,n)=>{0!==e[t]&&{217:1,314:1,999:1}[t]&&n.push(load(t))};'
+            'a.e(217);',
+            encoding="utf-8",
+        )
+        (root / geo / "build/217.TerriaMap.js").write_text('a.e(314);', encoding="utf-8")
+        for chunk in (217, 314, 999):
+            (root / geo / f"build/{chunk}.TerriaMap.css").touch()
+        assert dynamic_stylesheets(root) == set()
+        (root / geo / "index.html").write_text('<script src="build/TerriaMap.js"></script>', encoding="utf-8")
+        assert dynamic_stylesheets(root) == {(geo / f"build/{chunk}.TerriaMap.css").as_posix() for chunk in (217, 314)}
+
+
 def test_quoted_strings_are_not_class_selectors() -> None:
     selectors = class_selectors('@import url("/styles-tokens.css");\na[href$=".css"]{color:red}')
     assert "css" not in selectors, selectors
@@ -471,6 +491,17 @@ def test_prototype_markup_does_not_keep_a_public_class_alive() -> None:
             assert not rel.startswith(PROTOTYPE_SOURCE_DIR + "/"), f"{name} kept alive by {rel}"
 
 
+
+def test_private_scientific_runtime_cannot_keep_public_css_alive() -> None:
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        private = root / "runtime/science-tools/python/lib/vendor"
+        private.mkdir(parents=True)
+        (private / "screen.css").write_text(".runtime-only { border-radius: 100px; }")
+        (private / "screen.html").write_text('<div class="public-dead-class">private documentation</div>')
+        assert public_css_files(root) == []
+        assert "public-dead-class" not in used_classes(root)
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted(globals().items()):
@@ -522,3 +553,4 @@ def test_neutralising_declarations_do_not_spend_the_decoration_ceiling():
     counts = decoration_counts(ornament)
     assert counts["border_radius"] == 4, counts
     assert counts["box_shadow"] == 3, counts
+

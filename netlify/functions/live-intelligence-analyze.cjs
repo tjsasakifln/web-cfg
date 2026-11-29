@@ -358,7 +358,7 @@ ${result.as_of ? `<p class="form-note">Dados declarados até ${esc(result.as_of)
 <h2>Próximo passo</h2>
 <p>Este endereço é o resultado desta análise. Ele pode ser guardado ou compartilhado: o CNPJ consultado não aparece nele e não foi gravado.</p>
 <div class="journey-next">
-<button class="button button-primary" type="button" data-intel-cta="request" data-intent-kind="MONITOR_COMPANY" data-cta-id="intel_monitor_company" data-cta-position="company_next_action">Monitorar oportunidades aderentes ao CNPJ</button>
+<button class="button button-primary" type="button" data-intel-cta="request" data-intent-kind="MONITOR_COMPANY" data-cta-id="intel_monitor_company" data-cta-position="company_next_action">Solicitar acompanhamento de oportunidades</button>
 <button class="button button-secondary" type="button" data-intel-cta="request" data-intent-kind="REQUEST_DEEP_DIVE" data-cta-id="intel_request_deep_dive" data-cta-position="company_next_action">Pedir aprofundamento desta análise</button>
 <button class="button button-secondary" type="button" data-intel-cta="request" data-intent-kind="REQUEST_HUMAN_REVIEW" data-cta-id="intel_request_human_review" data-cta-position="company_next_action">Pedir revisão do responsável técnico</button>
 </div>

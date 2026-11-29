@@ -34,28 +34,123 @@ const ROUTES = [
   { id: "cpm", path: "/ferramentas/caminho-critico-obra/", primary: "#planejar" },
   { id: "beiral", path: "/ferramentas/calculadora-de-beiral/", primary: "#simulador" },
   { id: "sirgas2000", path: "/ferramentas/conversor-utm-sirgas-2000/", primary: "#conversor" },
+  { id: "shp-geojson", path: "/ferramentas/converter-shp-geojson/", primary: "#converter-title" },
+  { id: "criador-tour", path: "/ferramentas/criador-tour-360/", primary: "#montar-tour" },
+  { id: "fluxo-obra", path: "/ferramentas/diagrama-fluxo-de-obra/", primary: "#fluxo-exemplo" },
+  { id: "geoportal", path: "/ferramentas/geoportal/", primary: "#abrir-mapa" },
+  { id: "croqui-obra", path: "/ferramentas/croqui-de-obra/", primary: "#croqui-titulo" },
+  { id: "editor-svg", path: "/ferramentas/editor-svg/", primary: "#svg-titulo" },
   { id: "psicrometria", path: "/ferramentas/calculadora-psicrometrica/", primary: "#ambiente" },
   { id: "bdi", path: "/ferramentas/calculadora-bdi/", primary: "#composicao" },
+  { id: "gerador-etp", path: "/ferramentas/gerador-etp/", primary: "#entrevista" },
   { id: "viga", path: "/ferramentas/analise-de-viga-continua/", primary: "#entrada" },
   { id: "orcamento", path: "/ferramentas/orcamento-de-obras/", primary: "#editor-servico" },
+  { id: "organizar-pdf", path: "/ferramentas/organizar-pranchas-pdf/", primary: "#montar-pdf" },
   { id: "unifilar", path: "/ferramentas/diagrama-unifilar/", primary: "#editor" },
   { id: "hidraulica", path: "/ferramentas/rede-de-agua/", primary: "#modelo" },
+  { id: "cronogramas", path: "/ferramentas/comparador-cronogramas/", primary: ".engineering-tool > .tool-card" },
+  { id: "geometriaifc", path: "/ferramentas/comparador-geometrico-ifc/", primary: 'section[aria-labelledby="entrada"]' },
+  { id: "editorifc", path: "/ferramentas/editor-ifc/", primary: ".ifce-app" },
+  { id: "conforto", path: "/ferramentas/conforto-termico/", primary: "[data-science-tool] > form" },
+  { id: "fotovoltaica", path: "/ferramentas/energia-solar-fotovoltaica/", primary: "[data-science-tool] > form" },
+  { id: "epanet", path: "/ferramentas/epanet-inp/", primary: ".engineering-tool > .tool-card" },
+  { id: "federacao", path: "/ferramentas/federacao-bcf/", primary: ".tool-form" },
+  { id: "georreferencia", path: "/ferramentas/georreferenciador-ifc/", primary: 'section[aria-labelledby="abrir-titulo"]' },
+  { id: "cpt", path: "/ferramentas/geotecnia-cpt-estacas/", primary: "[data-science-tool] > form" },
+  { id: "inventario", path: "/ferramentas/inventario-ifc/", primary: ".tool-form" },
+  { id: "memorial", path: "/ferramentas/memorial-de-calculo/", primary: "[data-science-tool] > form" },
+  { id: "medir-planta", path: "/ferramentas/medir-planta-pdf/", primary: "#medir-planta" },
+  { id: "modelador3d", path: "/ferramentas/modelador-parametrico-3d/", primary: "#modelador-abrir" },
+  { id: "cortes", path: "/ferramentas/plantas-cortes-ifc/", primary: ".tool-form" },
+  { id: "secoes", path: "/ferramentas/propriedades-de-secoes/", primary: "[data-science-tool] > form" },
+  { id: "dxf", path: "/ferramentas/quantitativos-dxf/", primary: "#modelo" },
+  { id: "radier", path: "/ferramentas/radier-solo-elastico/", primary: "#dados" },
+  { id: "concreto", path: "/ferramentas/secao-de-concreto-armado/", primary: "[data-science-tool] > form" },
+  { id: "porticos", path: "/ferramentas/trelicas-e-porticos/", primary: "[data-s2d-canvas]" },
   { id: "catalogo", path: "/ferramentas/", primary: "#destaques" },
+  { id: "analises-obra", path: "/ferramentas/analises-de-obra/", primary: ".portfolio-workspace" },
   { id: "reequilibrio", path: "/ferramentas/checklist-reequilibrio/", primary: "#f" },
   { id: "limite", path: "/ferramentas/limite-acrescimos-supressoes/", primary: "#limite-form" },
   { id: "matriz", path: "/ferramentas/matriz-atraso-obra/", primary: "#f" },
   { id: "margem", path: "/ferramentas/diagnostico-defesa-margem/", primary: "#lookup" },
   { id: "prontidao", path: "/ferramentas/prontidao-tecnica-obra-privada/", primary: "#diagnostico" },
   { id: "radar", path: "/ferramentas/radar-mercado-publico/", primary: "#market-radar-form" },
+  { id: "relatorio-fotografico", path: "/ferramentas/relatorio-fotografico-vistoria/", primary: "#montar-relatorio" },
+  { id: "visualizador-step", path: "/ferramentas/visualizador-step-iges/", primary: "#abrir-arquivo" },
+  { id: "visualizador-pontos", path: "/ferramentas/visualizador-nuvem-pontos/", primary: "#abrir-nuvem" },
+  // These routes are published in the public artifact but canonically point to
+  // their landing tools. They are not sitemap candidates; keeping them here
+  // makes the deployed runtime surface accountable for the same viewport
+  // checks as its canonical page.
+  { id: "fluxo-runtime", path: "/ferramentas/diagrama-fluxo-de-obra/runtime/", primary: "#conteudo", runtime: "interactive-canvas" },
+  { id: "geoportal-runtime", path: "/ferramentas/geoportal/runtime/", primary: "#conteudo", runtime: "interactive-canvas" },
+  { id: "geoportal-both", path: "/ferramentas/geoportal/runtime/views/both/", primary: "#conteudo", runtime: "interactive-canvas" },
+  { id: "geoportal-florianopolis", path: "/ferramentas/geoportal/runtime/views/florianopolis/", primary: "#conteudo", runtime: "interactive-canvas" },
+  { id: "geoportal-none", path: "/ferramentas/geoportal/runtime/views/none/", primary: "#conteudo", runtime: "interactive-canvas" },
+  { id: "geoportal-sao-jose", path: "/ferramentas/geoportal/runtime/views/sao-jose/", primary: "#conteudo", runtime: "interactive-canvas" },
+  { id: "medir-planta-workbench", path: "/ferramentas/medir-planta-pdf/workbench/", primary: "#medicao-montagem", runtime: "launcher" },
+  { id: "medir-planta-app", path: "/ferramentas/medir-planta-pdf/workbench/app/", primary: "#conteudo", runtime: "interactive-canvas" },
+  { id: "modelador-workbench", path: "/ferramentas/modelador-parametrico-3d/ambiente-leve/", primary: ".aec-workbench", runtime: "launcher" },
+  { id: "modelador-app", path: "/ferramentas/modelador-parametrico-3d/ambiente-leve/app/", primary: "#conteudo", runtime: "interactive-canvas" },
 ];
+// The spreadsheet family publishes a separate sitemap, but still belongs to
+// the complete public tools inventory. Audit every one of its 46 public pages
+// at the same five acceptance widths as existing tools.
+const spreadsheetToolPaths = [...readFileSync(join(ROOT, "sitemap-planilhas.xml"), "utf8").matchAll(
+  /<loc>https:\/\/confenge\.com\.br(\/ferramentas\/planilhas\/[^<]*)<\/loc>/g,
+)].map((match) => match[1]);
+if (spreadsheetToolPaths.length !== 46 ||
+    new Set(spreadsheetToolPaths).size !== 46 ||
+    !spreadsheetToolPaths.includes("/ferramentas/planilhas/")) {
+  throw new Error("spreadsheet sitemap must list the library and exactly 45 unique models");
+}
+for (const path of spreadsheetToolPaths) {
+  ROUTES.push({
+    id: `planilha-${path.split("/").filter(Boolean).at(-1)}`,
+    path,
+    primary: ".ps-hero",
+  });
+}
+const interactiveCanvasRuntimeIds = new Set(ROUTES
+  .filter(({ runtime }) => runtime === "interactive-canvas")
+  .map(({ id }) => id));
 const expectedRoutePaths = ROUTES.map(({ path }) => path).sort();
+// Indexing is a separate contract from public browser coverage. Workspaces and
+// runtime entry points stay audited in Chrome and in the artifact manifest, but
+// must not enter the XML sitemap before an explicit SEO release.
+const intentionallyNoindexRoutes = [
+  { path: "/ferramentas/analises-de-obra/", canonical: "/ferramentas/analises-de-obra/" },
+  { path: "/ferramentas/diagrama-fluxo-de-obra/runtime/", canonical: "/ferramentas/diagrama-fluxo-de-obra/" },
+  { path: "/ferramentas/geoportal/runtime/", canonical: "/ferramentas/geoportal/" },
+  { path: "/ferramentas/geoportal/runtime/views/both/", canonical: "/ferramentas/geoportal/" },
+  { path: "/ferramentas/geoportal/runtime/views/florianopolis/", canonical: "/ferramentas/geoportal/" },
+  { path: "/ferramentas/geoportal/runtime/views/none/", canonical: "/ferramentas/geoportal/" },
+  { path: "/ferramentas/geoportal/runtime/views/sao-jose/", canonical: "/ferramentas/geoportal/" },
+  { path: "/ferramentas/medir-planta-pdf/workbench/", canonical: "/ferramentas/medir-planta-pdf/" },
+  { path: "/ferramentas/medir-planta-pdf/workbench/app/", canonical: "/ferramentas/medir-planta-pdf/" },
+  { path: "/ferramentas/modelador-parametrico-3d/ambiente-leve/", canonical: "/ferramentas/modelador-parametrico-3d/" },
+  { path: "/ferramentas/modelador-parametrico-3d/ambiente-leve/app/", canonical: "/ferramentas/modelador-parametrico-3d/" },
+];
+const intentionallyNoindexPaths = intentionallyNoindexRoutes.map(({ path }) => path);
+for (const { path, canonical } of intentionallyNoindexRoutes) {
+  if (!expectedRoutePaths.includes(path)) throw new Error(`unmeasured noindex tool: ${path}`);
+  const html = readFileSync(join(ROOT, path.slice(1), "index.html"), "utf8");
+  // Follow is intentionally a per-runtime decision: the engine can have
+  // isolated assets or stateful views. All must be non-indexable and must
+  // nominate their reviewed landing page as the canonical representative.
+  if (!/<meta\s+name="robots"\s+content="[^"]*\bnoindex\b[^"]*"\s*\/?\s*>/i.test(html) ||
+      !html.includes(`<link rel="canonical" href="https://confenge.com.br${canonical}">`)) {
+    throw new Error(`noindex tool's robots/canonical contract changed: ${path}`);
+  }
+}
+const expectedSitemapPaths = expectedRoutePaths.filter((path) => !intentionallyNoindexPaths.includes(path));
 const sitemapToolPaths = [...readFileSync(join(ROOT, "sitemap.xml"), "utf8").matchAll(
   /<loc>https:\/\/confenge\.com\.br(\/ferramentas\/[^<]*)<\/loc>/g,
-)].map((match) => match[1]).sort();
+)].map((match) => match[1]).concat(spreadsheetToolPaths).sort();
 const manifestToolPaths = JSON.parse(readFileSync(join(ROOT, "seo", "PUBLIC-ARTIFACT-MANIFEST.json"), "utf8"))
   .html_routes.filter((route) => route.startsWith("/ferramentas/"))
   .sort();
-if (JSON.stringify(sitemapToolPaths) !== JSON.stringify(expectedRoutePaths)) {
+if (JSON.stringify(sitemapToolPaths) !== JSON.stringify(expectedSitemapPaths)) {
   throw new Error(`tool sitemap inventory changed: ${JSON.stringify(sitemapToolPaths)}`);
 }
 if (JSON.stringify(manifestToolPaths) !== JSON.stringify(expectedRoutePaths)) {
@@ -122,7 +217,7 @@ async function waitForPaint(page) {
 }
 
 async function geometry(page, route, state, width) {
-  return page.evaluate(({ route, state, width }) => {
+  return page.evaluate(({ route, state, width, interactiveCanvasRuntime }) => {
     const findings = [];
     const visible = (element) => {
       if (!(element instanceof Element)) return false;
@@ -144,8 +239,52 @@ async function geometry(page, route, state, width) {
     });
 
     const root = document.documentElement;
+    let frameCount = 0;
+    let controlCount = 0;
     if (root.scrollWidth > root.clientWidth + 1) {
       add("document_horizontal_overflow", null, { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth });
+    }
+
+    if (interactiveCanvasRuntime) {
+      // Engine-owned canvases often paint overscan tiles for continuous
+      // panning. Inspect the CONFENGE runtime shell instead of mistaking those
+      // implementation tiles for document overflow; the primary surface and
+      // document scroll width are still checked at every viewport.
+      const shell = document.getElementById("conteudo") || document.querySelector("main, [role=main]");
+      if (!shell || !visible(shell)) {
+        add("interactive_runtime_shell_missing", shell);
+      } else {
+        const box = shell.getBoundingClientRect();
+        if (box.left < -1 || box.right > innerWidth + 1) {
+          add("interactive_runtime_shell_outside_viewport", shell, {
+            left: rounded(box.left),
+            right: rounded(box.right),
+            viewport: innerWidth,
+          });
+        }
+      }
+      // Leaflet tiles deliberately extend beyond the map viewport. Other
+      // canvas surfaces must stay inside the runtime shell.
+      for (const canvas of [...document.querySelectorAll("main canvas:not(.leaflet-tile)")].filter(visible)) {
+        const box = canvas.getBoundingClientRect();
+        if (box.left < -1 || box.right > innerWidth + 1) {
+          add("interactive_canvas_outside_viewport", canvas, {
+            left: rounded(box.left),
+            right: rounded(box.right),
+            viewport: innerWidth,
+          });
+        }
+      }
+      return {
+        route,
+        state,
+        width,
+        title: document.title,
+        frameCount,
+        controlCount,
+        findings,
+        computed: { toolFormPadding: null },
+      };
     }
 
     const frameSelectors = [
@@ -165,6 +304,7 @@ async function geometry(page, route, state, width) {
       ".pptr-cta",
     ];
     const frames = [...document.querySelectorAll(frameSelectors.join(","))].filter(visible);
+    frameCount = frames.length;
     for (const frame of frames) {
       const style = getComputedStyle(frame);
       const box = frame.getBoundingClientRect();
@@ -181,6 +321,7 @@ async function geometry(page, route, state, width) {
     const controls = [...document.querySelectorAll(
       "main input:not([type=hidden]), main select, main textarea, main button, main .button, main .ts-card-action, main .ts-jumps a, main .tool-share-social a",
     )].filter(visible);
+    controlCount = controls.length;
     for (const control of controls) {
       const box = control.getBoundingClientRect();
       const style = getComputedStyle(control);
@@ -241,8 +382,8 @@ async function geometry(page, route, state, width) {
       state,
       width,
       title: document.title,
-      frameCount: frames.length,
-      controlCount: controls.length,
+      frameCount,
+      controlCount,
       findings,
       computed: {
         toolFormPadding: (() => {
@@ -253,7 +394,7 @@ async function geometry(page, route, state, width) {
         })(),
       },
     };
-  }, { route, state, width });
+  }, { route, state, width, interactiveCanvasRuntime: interactiveCanvasRuntimeIds.has(route) });
 }
 
 async function screenshot(page, id, width, state, selector) {
@@ -281,6 +422,29 @@ async function requireVisiblePrimary(page, route) {
 }
 
 async function exercise(page, id) {
+  if (id === "shp-geojson") {
+    await page.click("#exemplo");
+    await page.waitForSelector("#resultado:not([hidden])", { timeout: 8000 });
+    return [await geometry(page, id, "resultado", page.viewport().width)];
+  }
+  if (id === "relatorio-fotografico") {
+    await page.click("#exemplo-vistoria");
+    await page.waitForSelector("[data-print]:not([disabled])", { timeout: 8000 });
+    return [await geometry(page, id, "exemplo", page.viewport().width)];
+  }
+  if (id === "analises-obra") {
+    await page.waitForSelector("#lista-ferramentas button.portfolio-tool", { timeout: 8000 });
+    await page.waitForFunction(() => !document.querySelector("#calcular")?.disabled, { timeout: 8000 });
+    await page.click("#calcular");
+    await page.waitForSelector("#resultado:not([hidden])", { timeout: 8000 });
+    if (!await page.$eval("#resultado", (element) =>
+      element.querySelectorAll("#metricas .portfolio-metric").length > 0 &&
+      element.querySelectorAll("#linhas li").length > 0 &&
+      !document.getElementById("exportar").disabled)) {
+      throw new Error("analysis workspace did not render metrics, methodology and export readiness");
+    }
+    return [await geometry(page, id, "resultado", page.viewport().width)];
+  }
   if (id === "cpm") {
     await page.click("#executar");
     await page.waitForSelector("#resultado:not([hidden])");

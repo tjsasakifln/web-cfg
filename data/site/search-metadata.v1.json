@@ -29,8 +29,12 @@
     "/casos/modelo-painel-precos-obras-publicas/": {},
     "/casos/modelo-relatorio-executivo-consolidado/": {},
     "/casos/modelo-relatorio-inteligencia-licitacoes/": {},
+    "/comercial/privacidade-leads/": {},
+    "/comercial/termos-diagnostico-b2g/": {},
     "/como-trabalhamos/": {},
     "/compatibilizacao-projetos-engenharia/": {},
+    "/conteudos/atraso-na-medicao-obra-publica/": {},
+    "/conteudos/atraso-pagamento-contrato-publico-suspender/": {},
     "/conteudos/como-contratar-compatibilizacao-projetos/": {},
     "/conteudos/como-contratar-projetos-complementares/": {},
     "/conteudos/como-contratar-revisao-tecnica-projeto/": {},
@@ -40,13 +44,18 @@
     "/conteudos/documentos-para-levantamento-quantitativos/": {
       "article": true
     },
+    "/conteudos/empreitada-preco-global-preco-unitario/": {},
+    "/conteudos/pagamento-parcial-etapa-empreitada-global/": {},
     "/conteudos/quando-compatibilizar-projetos/": {},
     "/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/": {},
     "/conteudos/revisar-ou-refazer-orcamento-obra/": {
       "article": true
     },
+    "/conteudos/sinapi-desonerado-nao-desonerado/": {},
     "/defesa-margem-contratos-publicos/": {},
     "/defesa-tecnica-contratos-publicos/": {},
+    "/diagnostico-b2g-360/": {},
+    "/diagnostico-b2g-expansao/": {},
     "/edificacoes/": {},
     "/elaboracao-pgr/": {},
     "/empresa/": {
@@ -54,12 +63,16 @@
     },
     "/engenharia-condominios/": {},
     "/entregas/": {},
+    "/especialista/tiago-jun-sasaki/": {},
     "/ferramentas/prontidao-tecnica-obra-privada/": {},
     "/imprensa/": {},
     "/inspecao-diagnostico-edificacoes/": {},
+    "/medicoes-glosas-obras-publicas/": {},
     "/metodologia-inteligencia/": {},
+    "/nurture/": {},
     "/parcerias-engenharia/": {},
     "/pgr-documentacao-sst-obras/": {},
+    "/privacidade/": {},
     "/problemas-que-resolvemos/": {
       "page_type": "CollectionPage"
     },
@@ -75,6 +88,7 @@
     "/projetos/infraestrutura/": {},
     "/projetos/instalacoes/": {},
     "/quantitativos-orcamento-obras/": {},
+    "/radar/nacional-obras-publicas/": {},
     "/revisao-atualizacao-pgr/": {},
     "/revisao-tecnica-projetos-engenharia/": {},
     "/seguranca-trabalho-apoio-tecnico/": {},
@@ -85,6 +99,8 @@
       "page_type": "CollectionPage"
     },
     "/terceirizacao-documentacao-sst/": {},
-    "/terceirizacao-projetos-engenharia/": {}
+    "/terceirizacao-projetos-engenharia/": {},
+    "/termos-de-uso/": {},
+    "/triagem-tecnica/": {}
   }
 }

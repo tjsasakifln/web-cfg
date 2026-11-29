@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "updated_at": "2026-11-12",
+  "updated_at": "2026-11-19",
   "purpose": "Single navigation contract: six visitor-oriented groups, direct product access and consistent discovery on every public page.",
   "rollout": {
     "campaign": "CONFENGE_MV_CAMPAIGN=09",
@@ -94,6 +94,7 @@
     }
   ],
   "breadcrumb_labels": {
+    "/ferramentas/planilhas/": "Planilhas de engenharia",
     "/bim/": "Ferramentas BIM",
     "/cad/": "Editor de DWG",
     "/projetos/": "Projetos",
@@ -149,7 +150,8 @@
     "/inteligencia/fornecedores-climatizacao-contratos-publicos/": "Fornecedores de climatização",
     "/projetos-prontos/": "Projetos prontos",
     "/projetos-prontos/condicoes/": "Condições",
-    "/projetos-prontos/pedidos/": "Meus pedidos"
+    "/projetos-prontos/pedidos/": "Meus pedidos",
+    "/noticias/contratos-publicos/": "Notícias de contratos públicos"
   },
   "quality_baseline": {
     "source_git_head": "ec863006054684279baa45eb6c7ecc5f4e4d712f",
@@ -309,6 +311,12 @@
         "eyebrow": "Usar no navegador",
         "description": "Abra desenhos e modelos, faça cálculos e organize o trabalho técnico.",
         "children": [
+          {
+            "id": "planilhas",
+            "label": "Planilhas de engenharia",
+            "href": "/ferramentas/planilhas/",
+            "description": "45 modelos com cálculo online e exportação para Excel."
+          },
           {
             "id": "cad",
             "label": "Editor DWG",
@@ -517,6 +525,18 @@
         "id": "empresa",
         "label": "A CONFENGE",
         "href": "/empresa/"
+      }
+    ],
+    "portal_links": [
+      {
+        "id": "area-do-cliente",
+        "label": "Área do cliente",
+        "href": "/area-do-cliente/"
+      },
+      {
+        "id": "intranet",
+        "label": "Intranet",
+        "href": "/portal-interno/"
       }
     ]
   },
@@ -795,6 +815,15 @@
       "prefix": "/ferramentas/",
       "parent": "/",
       "exact": true
+    },
+    {
+      "prefix": "/ferramentas/planilhas/",
+      "parent": "/ferramentas/",
+      "exact": true
+    },
+    {
+      "prefix": "/ferramentas/planilhas/",
+      "parent": "/ferramentas/planilhas/"
     },
     {
       "prefix": "/ferramentas/",
@@ -1112,6 +1141,10 @@
       "prefix": "/assistencia-tecnica-pericia-trabalhista/",
       "parent": "/servicos/",
       "exact": true
+    },
+    {
+      "prefix": "/noticias/contratos-publicos/",
+      "parent": "/conteudos/"
     }
   ],
   "active_header": [
@@ -1345,6 +1378,10 @@
     },
     {
       "prefix": "/casos/",
+      "href": "/conteudos/"
+    },
+    {
+      "prefix": "/noticias/contratos-publicos/",
       "href": "/conteudos/"
     }
   ],

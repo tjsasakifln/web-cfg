@@ -85,6 +85,29 @@ class TestProjectPages(unittest.TestCase):
             self.assertTrue(path.is_file(), route)
             self.assertEqual(source, path.read_text(encoding="utf-8"), route)
 
+    def test_purchase_questions_link_to_the_distinct_service_routes(self) -> None:
+        expected = {
+            "/projetos/": [
+                "/projetos-complementares-engenharia/",
+                "/revisao-tecnica-projetos-engenharia/",
+                "/compatibilizacao-projetos-engenharia/",
+            ],
+            "/projetos/coordenacao-multidisciplinar/": [
+                "/compatibilizacao-projetos-engenharia/",
+            ],
+        }
+        for route, paths in expected.items():
+            source = self.rendered[route]
+            questions = source.split('id="duvidas-contratacao"', 1)[1].split("</section>", 1)[0]
+            parser = ProjectHTMLParser()
+            parser.feed(questions)
+            self.assertEqual(paths, [link["href"] for link in parser.links])
+            self.assertTrue(all((ROOT / path.strip("/") / "index.html").is_file() for path in paths))
+            self.assertIn('"dateModified":"2026-11-28"', source)
+        coordination = self.rendered["/projetos/coordenacao-multidisciplinar/"]
+        self.assertIn("acompanha as decisões ao longo das revisões", coordination)
+        self.assertIn("A compatibilização cruza as peças disponíveis", coordination)
+
     def test_semantics_capture_and_schema(self) -> None:
         for page in self.pages:
             with self.subTest(route=page["route"]):

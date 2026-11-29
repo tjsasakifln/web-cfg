@@ -82,7 +82,7 @@
   "hub": {
     "route": "/servicos-obras-publicas/",
     "page_file": "servicos-obras-publicas/index.html",
-    "proof": "Preço e prazo aparecem onde já estão publicados; nos demais casos, a conversa inicial define o escopo. ART e nota fiscal, responsabilidade assumida na proposta. Exemplos completos você consulta sem cadastro.",
+    "proof": "Preços e prazos publicados ficam nas ofertas. Nos demais casos, a proposta define o escopo. O trabalho tem responsabilidade técnica definida, ART quando aplicável e nota fiscal. Veja um dossiê demonstrativo sem cadastro.",
     "cited_offer_ids": [
       "CFG-D24",
       "diretoria_fracionada",

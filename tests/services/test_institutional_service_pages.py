@@ -72,6 +72,54 @@ class PageFacts(HTMLParser):
 
 
 class InstitutionalServicePagesTest(unittest.TestCase):
+    def test_elaboration_hero_and_service_hub_show_proof_and_separate_jobs(self):
+        route = "projetos-complementares-engenharia"
+        page = (ROOT / route / "index.html").read_text(encoding="utf-8")
+        hero = page.split('class="svc-open"', 1)[1].split("</section>", 1)[0]
+        proof = page.split('id="provas-pacote"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("elabora projetos de estruturas, instalações e infraestrutura", hero)
+        self.assertIn(f'href="/{route}/#provas-pacote"', hero)
+        self.assertEqual(proof.count("Exemplo demonstrativo"), 2)
+        self.assertEqual(cta_href(hero, f"{route}-hero-proposal"), "#escopo-projeto")
+        self.assertIn('<time datetime="2026-11-28">28/11/2026</time>', page)
+        hub = (ROOT / "servicos" / "index.html").read_text(encoding="utf-8")
+        for anchor, owner in (
+            ("servico-revisao", "/revisao-tecnica-projetos-engenharia/"),
+            ("servico-compatibilizacao", "/compatibilizacao-projetos-engenharia/"),
+        ):
+            paragraph = hub.split(f'id="{anchor}"', 1)[1].split("</p>", 1)[0]
+            self.assertIn(f'href="{owner}"', paragraph)
+        self.assertEqual(cta_href(hub, "services-private-elaboration"), f"/{route}/")
+
+    def test_project_service_openings_connect_the_right_demo_to_existing_intake(self):
+        cases = (
+            ("revisao-tecnica-projetos-engenharia", "revisao", "contato-revisao", "pergunta ao autor, não como defeito"),
+            ("compatibilizacao-projetos-engenharia", "compatibilizacao", "pedido-compatibilizacao", "correção foi conferida na R01"),
+        )
+        demo_route = "/casos/demonstrativo-projeto-privado/"
+        demo = (ROOT / demo_route.strip("/") / "index.html").read_text(encoding="utf-8")
+        for route, anchor, contact_id, evidence in cases:
+            with self.subTest(route=route):
+                document = (ROOT / route / "index.html").read_text(encoding="utf-8")
+                opening = re.search(r'<section\b[^>]*class="svc-open"[^>]*>[\s\S]*?</section>', document)
+                self.assertIsNotNone(opening)
+                opening = opening.group(0)
+                self.assertIn("data-service-hero-proof", opening)
+                self.assertIn("Exemplo demonstrativo", opening)
+                self.assertIn(evidence, opening)
+                self.assertIn(f'href="{demo_route}#{anchor}"', opening)
+                self.assertIn(f'id="{anchor}"', demo)
+                asset = "revisao-conferencia-mobile.svg"
+                self.assertIn(f'"/assets/pranchas/{asset}"', opening)
+                self.assertTrue((ROOT / "assets" / "pranchas" / asset).is_file())
+                self.assertRegex(opening, r'<div\b[^>]*plate__sheet--native-pan[^>]*role="group"[^>]*tabindex="0"[^>]*>')
+                self.assertIn('<picture class="plate__picture plate__picture--narrow">', opening)
+                self.assertLess(opening.index(f'href="{demo_route}#{anchor}"'), opening.index("data-service-hero-proof"))
+                self.assertIn("a cidade", opening)
+                self.assertIn("Não é preciso anexar", opening)
+                self.assertEqual(cta_href(opening, f"{route}-hero-proposal"), f"#{contact_id}")
+                self.assertIn(f'id="{contact_id}"', document)
+
     def test_pages_replace_the_legacy_template_with_service_specific_content(self):
         forbidden = (
             "Em 30 segundos",
@@ -319,6 +367,11 @@ class InstitutionalServicePagesTest(unittest.TestCase):
                 for phrase in ("19,60", "6,84", "banheiro", "WN-01", "2,30 m", "0,40 mm"):
                     self.assertNotIn(phrase, document)
         quantity = (ROOT / "quantitativos-orcamento-obras/index.html").read_text(encoding="utf-8")
+        self.assertEqual(
+            cta_href(quantity, "quantitativos-resource-budget"),
+            "/ferramentas/orcamento-de-obras/",
+        )
+        self.assertEqual(quantity.count('data-cta-id="quantitativos-resource-budget"'), 1)
         for term in ("critérios de medição", "composições", "data-base", "equalização"):
             self.assertIn(term, quantity.lower())
         for route in ("demonstrativo-projeto-privado", "demonstrativo-infraestrutura"):

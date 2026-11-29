@@ -261,7 +261,7 @@
         "netlify/functions/lib/analytics-agg.cjs",
         "netlify/functions/lib/closed-loop.cjs"
       ],
-      "semantic": "Canonical CTA activation. Engagement; not a lead or pipeline. destination_type (form | anchor | route | whatsapp | email | tel) qualifies the destination: only form/whatsapp/email/tel are intent (closed-loop stage cta, analytics-agg cta_clicks); route/anchor are navigation (cta_nav_clicks); absent = legacy_unclassified, counted as intent and labelled. Since web-cfg#706 W3, an internal link whose destination path is masked for PII (e.g. a long digit run in the URL) still emits destination_type=route: it is a real route navigation, only the path is withheld, so it no longer falls into legacy_unclassified. Series break 2026-09-19 (JOR-02): an internal link to ANOTHER route whose fragment is a capture anchor (#captura*, #pedido*, #triagem*; #contato* already behaved this way) counts as cta_click destination_type=form with destination_path set to the target route (before: content_to_service). This covers the article and case CTAs '/{pilar}/#captura-pilar' that replaced '/?tema=...#contato'; cta_clicks / view_to_cta / cta_to_start from that date are not comparable with the days before it."
+      "semantic": "Canonical CTA activation. Engagement; not a lead or pipeline. destination_type (form | anchor | route | whatsapp | email | tel | tool_action) qualifies the destination: tool_action is a local tool-use click, never commercial intent, successful application, saved file or payment; only form/whatsapp/email/tel are intent (closed-loop stage cta, analytics-agg cta_clicks); route/anchor are navigation and tool_action is local use (all in cta_nav_clicks); absent = legacy_unclassified, counted as intent and labelled. Since web-cfg#706 W3, an internal link whose destination path is masked for PII (e.g. a long digit run in the URL) still emits destination_type=route: it is a real route navigation, only the path is withheld, so it no longer falls into legacy_unclassified. Series break 2026-09-19 (JOR-02): an internal link to ANOTHER route whose fragment is a capture anchor (#captura*, #pedido*, #triagem*; #contato* already behaved this way) counts as cta_click destination_type=form with destination_path set to the target route (before: content_to_service). This covers the article and case CTAs '/{pilar}/#captura-pilar' that replaced '/?tema=...#contato'; cta_clicks / view_to_cta / cta_to_start from that date are not comparable with the days before it."
     },
     "sst_cta_click": {
       "layer": "engagement",
@@ -541,6 +541,135 @@
         "netlify/functions/lib/analytics-agg.cjs"
       ],
       "semantic": "Tool page bound/viewed."
+    },
+    "tool_workflow_step": {
+      "layer": "engagement",
+      "owner": "web-cfg",
+      "schema_version": "1.0.0",
+      "producers": ["assets/js/aec-tool-metrics.mjs"],
+      "consumers": ["netlify/functions/collect.cjs", "netlify/functions/lib/analytics-agg.cjs"],
+      "strict_property_allowlist": true,
+      "required_properties": ["tool_id", "step", "entry", "device"],
+      "property_allowlist": {
+        "tool_id": ["cad-editor", "visualizador-step-iges", "converter-shp-geojson", "relatorio-fotografico-vistoria", "criador-tour-360", "croqui-de-obra", "editor-svg", "organizar-pranchas-pdf", "visualizador-nuvem-pontos"],
+        "step": ["view", "started", "ready", "failed", "edited", "exported"],
+        "entry": ["share", "other"],
+        "device": ["compact", "wide"],
+        "format": ["dwg", "dxf", "step", "iges", "3dm", "shp", "pdf", "panorama", "croqui", "svg", "octree", "unknown"],
+        "input": ["file", "example", "new", "import"],
+        "size_band": ["none", "up-to-1-mib", "up-to-10-mib", "over-10-mib"],
+        "duration_band": ["under-2s", "under-8s", "8s-or-more"]
+      },
+      "semantic": "A tool page view or the first observation of a workflow stage per attempt. Shared entry means a recognized public sharing campaign marker. Ready means the tool produced a usable result. Exported means delivery initiated; never a sale, qualified lead or receipt. Finite fields only."
+    },
+    "tool_commerce_step": {
+      "layer": "engagement",
+      "owner": "web-cfg",
+      "schema_version": "1.0.0",
+      "producers": [
+        "assets/tool-showcase/showcase.mjs",
+        "assets/js/tool-credits.mjs"
+      ],
+      "consumers": [
+        "netlify/functions/collect.cjs",
+        "netlify/functions/lib/analytics-agg.cjs"
+      ],
+      "strict_property_allowlist": true,
+      "required_properties": [
+        "step",
+        "tool_id"
+      ],
+      "property_allowlist": {
+        "step": [
+          "pricing_view",
+          "wallet_view",
+          "auth_required",
+          "credits_required",
+          "order_started",
+          "payment_confirmed",
+          "export_delivered",
+          "export_failed"
+        ],
+        "tool_id": [
+          "analise-cnpj",
+          "analise-de-viga-continua",
+          "analises-de-obra",
+          "bim-cad",
+          "bim-chapas",
+          "bim-comparador-geometrico",
+          "bim-comparar",
+          "bim-cortes",
+          "bim-digitalizar",
+          "bim-editor-ifc",
+          "bim-federacao",
+          "bim-fotogrametria",
+          "bim-georreferenciador",
+          "bim-ifc-excel",
+          "bim-inventario",
+          "bim-modelagem",
+          "bim-oficina",
+          "bim-regua",
+          "bim-visualizador",
+          "cad-editor",
+          "cad-suite-bimcraft",
+          "cad-suite-cadcraft",
+          "cad-suite-calculos",
+          "cad-suite-civilcraft",
+          "cad-suite-detailcraft",
+          "cad-suite-markupcraft",
+          "cad-suite-modelcraft",
+          "cad-suite-partcraft",
+          "cad-suite-takeoffcraft",
+          "calculadora-bdi",
+          "calculadora-de-beiral",
+          "calculadora-psicrometrica",
+          "caminho-critico-obra",
+          "checklist-reequilibrio",
+          "comparador-cronogramas",
+          "conforto-termico",
+          "conversor-utm-sirgas-2000",
+          "converter-shp-geojson",
+          "diagnostico-defesa-margem",
+          "diagrama-unifilar",
+          "energia-solar-fotovoltaica",
+          "epanet-inp",
+          "geotecnia-cpt-estacas",
+          "limite-acrescimos-supressoes",
+          "matriz-atraso-obra",
+          "memorial-de-calculo",
+          "modela-memoria",
+          "modelador-parametrico-3d",
+          "orcamento-de-obras",
+          "planilhas-engenharia",
+          "prontidao-tecnica-obra-privada",
+          "propriedades-de-secoes",
+          "quantitativos-dxf",
+          "radar-mercado-publico",
+          "radier-solo-elastico",
+          "rede-de-agua",
+          "secao-de-concreto-armado",
+          "shared-wallet",
+          "trelicas-e-porticos"
+        ],
+        "payment_flow": [
+          "pix",
+          "checkout"
+        ],
+        "credit_bucket": [
+          "free",
+          "promo",
+          "paid"
+        ],
+        "package_id": [
+          "creditos-1",
+          "creditos-3",
+          "creditos-5",
+          "creditos-10",
+          "creditos-25",
+          "creditos-50"
+        ]
+      },
+      "semantic": "Observed public tool-credit journey step. payment_confirmed requires the authenticated account response after provider reconciliation and is deduplicated per order in memory. export_delivered requires successful delivery, never entitlement alone. Finite tool, package, flow and credit category only; no account, file, input, balance, order, receipt or payment identifiers. Engagement observation, never a financial ledger, received revenue, qualified lead or pipeline."
     },
     "tool_referral_visit": {
       "layer": "engagement",
@@ -1371,6 +1500,7 @@
       "/guias-contratos-obras/": "editorial",
       "/analises-contratos-publicos/": "editorial",
       "/panorama-mercado-obras-publicas/": "editorial",
+      "/noticias/contratos-publicos/": "editorial",
       "/casos/": "case",
       "/servicos-obras-publicas/": "hub",
       "/servicos/": "hub",
@@ -1382,7 +1512,9 @@
       "/problemas-que-resolvemos/": "hub",
       "/inteligencia/": "data",
       "/radar/": "data",
-      "/ferramentas/": "tool"
+      "/ferramentas/": "tool",
+      "/cad/": "tool",
+      "/bim/": "tool"
     },
     "chrome_prefixes": [
       "/especialista/",

@@ -165,9 +165,29 @@ function modalityLabel(profile = {}) {
   return (Array.isArray(profile.modalities) ? profile.modalities : []).filter(value => ['remoto', 'presencial'].includes(value)).map(value => value === 'remoto' ? 'Remoto' : 'Presencial').join(' e ');
 }
 function empty(container, title, message, withContact = true) {
-  const box = node('div', null, 'market-empty');
+  const box = node('div', null, 'market-empty card');
   if (title) box.append(node('h3', title)); box.append(node('p', message));
   if (withContact) { const paragraph = node('p'); const link = node('a', 'Converse com a CONFENGE sobre o seu projeto'); link.href = '/triagem-tecnica/'; paragraph.append(link); box.append(paragraph); }
+  container.append(box);
+}
+function startProviderRegistration() {
+  if (!state.session.authenticated) { $('#market-auth-form input[value=provider]').checked = true; configureAuth('register'); }
+  openTab('account', true);
+}
+// An empty catalog must not end the visit: route the demand to the CONFENGE
+// intake and invite professionals to publish a profile.
+function emptyCatalog(container) {
+  const box = node('div', null, 'market-empty market-empty--catalog card');
+  box.append(node('h3', 'Conte o que precisa resolver'),
+    node('p', 'Descreva o serviço, o local e o prazo. A CONFENGE organiza o escopo e reúne os profissionais habilitados para o seu projeto, com escopo, prazo e valor definidos na proposta.'));
+  const actions = node('div', null, 'market-actions');
+  const intake = node('a', 'Descrever meu projeto', 'button button-primary');
+  intake.href = '/triagem-tecnica/';
+  Object.assign(intake.dataset, { eventName: 'cta_click', ctaId: 'marketplace-empty-intake', ctaPosition: 'marketplace_empty_catalog' });
+  const join = button('Sou profissional e quero me cadastrar', startProviderRegistration);
+  Object.assign(join.dataset, { eventName: 'cta_click', ctaId: 'marketplace-empty-provider-signup', ctaPosition: 'marketplace_empty_catalog' });
+  actions.append(intake, join);
+  box.append(actions);
   container.append(box);
 }
 function openTab(name, focus = false) {
@@ -251,7 +271,11 @@ async function loadProviders(offset = 0) {
     if (!Array.isArray(result.providers) || !Number.isSafeInteger(result.count) || result.count < 0) throw new ApiError('INVALID_UPSTREAM_RESPONSE', 502);
     status($('#market-search-status'));
     $('#market-result-count').textContent = result.count === 1 ? '1 profissional encontrado' : `${result.count.toLocaleString('pt-BR')} profissionais encontrados`;
-    if (!result.providers.length) empty($('#market-provider-list'), 'Nenhum perfil neste recorte', state.query ? 'Tente outra especialidade ou um termo mais amplo.' : 'Ainda não há perfis disponíveis para consulta.');
+    const catalogEmpty = !result.providers.length && !state.query && offset === 0 && result.count === 0;
+    $('#market-search-form').hidden = catalogEmpty;
+    $('#market-search-view .market-result-heading').hidden = catalogEmpty;
+    if (catalogEmpty) emptyCatalog($('#market-provider-list'));
+    else if (!result.providers.length) empty($('#market-provider-list'), 'Nenhum perfil neste recorte', state.query ? 'Tente outra especialidade ou um termo mais amplo.' : 'Ainda não há perfis disponíveis para consulta.');
     for (const provider of result.providers) renderProviderCard(provider);
     if (offset > 0 || offset + PAGE_SIZE < result.count) {
       const previous = button('Anterior', () => void loadProviders(Math.max(0, offset - PAGE_SIZE))); previous.disabled = offset === 0;
@@ -397,7 +421,7 @@ function proposalProvider(request) {
 }
 function renderRequest(request) {
   if (!request || typeof request.id !== 'string') return;
-  const card = node('article', null, 'market-request-card'); card.dataset.requestId = request.id;
+  const card = node('article', null, 'market-request-card card'); card.dataset.requestId = request.id;
   const header = node('header'); header.append(node('h3', request.title || 'Solicitação de serviço'), node('span', STATUS_LABELS[request.status] || 'Consultar situação', 'market-state')); card.append(header);
   card.append(node('p', `Protocolo ${request.id}${Number.isSafeInteger(request.revision) ? ` · Revisão ${request.revision}` : ''}`, 'market-request-reference'));
   card.append(node('p', [INTENT_NAMES.get(request.intent_family), request.location, request.created_at ? `Enviado em ${dateLabel(request.created_at)}` : null].filter(Boolean).join(' · '), 'market-request-meta'));
@@ -413,7 +437,7 @@ function renderRequest(request) {
     card.append(who);
   }
   if (request.proposal) {
-    const proposal = node('section', null, 'market-proposal'); proposal.append(node('h4', 'Proposta'));
+    const proposal = node('section', null, 'market-proposal panel'); proposal.append(node('h4', 'Proposta'));
     if (providerAtQuote) {
       const identity = node('dl', null, 'market-profile-facts market-contract-identity');
       identity.append(node('dt', 'Profissional da proposta'), node('dd', providerAtQuote.name), node('dt', 'Registro informado'), node('dd', `${providerAtQuote.registration_board} ${providerAtQuote.registration}`)); proposal.append(identity);
@@ -424,8 +448,8 @@ function renderRequest(request) {
       proposal.append(node('p', `Comissão CONFENGE prevista nesta proposta: ${money(fee)} (${commissionLabel(bps)}). Valor do profissional após essa comissão: ${money(amount - fee)}, antes de outras tarifas e tributos aplicáveis.`, 'market-small'));
     }
   }
-  if (request.delivery?.note) { const delivery = node('section', null, 'market-proposal'); delivery.append(node('h4', 'Entrega do profissional'), node('p', request.delivery.note)); card.append(delivery); }
-  if (request.review) { const review = node('section', null, 'market-proposal'); review.append(node('h4', state.session.role === 'provider' ? 'Avaliação do cliente' : 'Sua avaliação'), node('p', `${request.review.rating} de 5`)); if (request.review.note) review.append(node('p', request.review.note)); card.append(review); }
+  if (request.delivery?.note) { const delivery = node('section', null, 'market-proposal panel'); delivery.append(node('h4', 'Entrega do profissional'), node('p', request.delivery.note)); card.append(delivery); }
+  if (request.review) { const review = node('section', null, 'market-proposal panel'); review.append(node('h4', state.session.role === 'provider' ? 'Avaliação do cliente' : 'Sua avaliação'), node('p', `${request.review.rating} de 5`)); if (request.review.note) review.append(node('p', request.review.note)); card.append(review); }
   const provider = state.session.role === 'provider';
   if (provider && ['requested','quoted'].includes(request.status)) {
     if (state.commissionBps === null) card.append(node('p', 'O envio de propostas estará disponível após a definição das condições comerciais. Converse com a equipe CONFENGE para continuar.', 'market-status'));
@@ -504,10 +528,14 @@ async function bootstrap() {
     try { setSession(await api('session')); }
     catch (error) { setSession({ authenticated: false }); if (error.code !== 'AUTH_REQUIRED') notice('Não foi possível consultar sua conta. Você pode tentar entrar novamente.', 'error'); }
     await loadProviders(0); openTab(state.activeTab);
-    const result = new URLSearchParams(window.location.search).get('payment');
-    if (result === 'return' || result === 'success') { notice('Você voltou do pagamento. Consulte a situação atual da contratação.'); openTab('requests'); }
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get('payment');
+    const checkoutReturn = window.location.hash === '#contratacoes' && params.has('session_id');
+    if (checkoutReturn || result === 'return' || result === 'success') { notice('Você voltou do pagamento. Consulte a situação atual da contratação.'); openTab('requests'); }
     else if (result === 'cancel') { notice('O pagamento não foi concluído nesta visita. Confira a contratação antes de tentar novamente.', 'info'); openTab('requests'); }
+    else if (window.location.hash === '#contratacoes') openTab('requests');
     else if (window.location.hash === '#minha-conta') openTab('account');
+    else if (window.location.hash === '#cadastro-profissional') startProviderRegistration();
     // Returning from a payment provider never changes the service/payment state.
   } catch {
     state.enabled = false; state.paymentsEnabled = false; state.commissionBps = null; $('#market-provider-entry').disabled = true; $('#market-workbench').hidden = true;
@@ -529,7 +557,10 @@ $('.market-tabs').addEventListener('keydown', event => {
   openTab(tabs[next].dataset.marketTab, true);
 });
 for (const trigger of document.querySelectorAll('[data-market-open]')) trigger.addEventListener('click', () => openTab(trigger.dataset.marketOpen, true));
-$('#market-provider-entry').addEventListener('click', () => { if (!state.session.authenticated) { $('#market-auth-form input[value=provider]').checked = true; configureAuth('register'); } openTab('account', true); });
+$('#market-provider-entry').addEventListener('click', startProviderRegistration);
+window.addEventListener('hashchange', () => {
+  if (state.enabled && window.location.hash === '#cadastro-profissional') startProviderRegistration();
+});
 $('#market-mode-login').addEventListener('click', () => configureAuth('login'));
 $('#market-mode-register').addEventListener('click', () => configureAuth('register'));
 for (const role of document.querySelectorAll('#market-auth-form input[name=role]')) role.addEventListener('change', () => configureAuth());

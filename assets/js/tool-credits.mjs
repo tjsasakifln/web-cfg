@@ -2,8 +2,11 @@ import { referralFirstTouch, validReferral } from './tool-referral.mjs';
 
 const ENDPOINT = '/api/web/tool-credits';
 const ORDER_KEY = 'confenge-tool-orders-v1';
-const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos2';
+const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos5';
 const localWallets = new Map();
+// A page can host a tool wallet and the shared wallet simultaneously. These
+// keys stay in memory and never enter analytics or browser storage.
+const startedOrders = new Set(), confirmedOrders = new Set();
 const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const makeId = () => crypto.randomUUID();
 const el = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
@@ -31,7 +34,15 @@ const message = e => ({
   EMAIL_UNVERIFIED: 'Este acesso não forneceu um e-mail confirmado. Entre com e-mail e senha ou escolha outro provedor.',
   NO_CREDITS: 'Você não tem créditos disponíveis.',
   ACCOUNT_BLOCKED: 'Esta conta está temporariamente bloqueada.',
+  ACCOUNT_CHANGED: 'A conta de acesso mudou. Entre novamente na conta usada para esta exportação e retome o mesmo resultado.',
   EXPORT_PAUSED: 'As exportações estão temporariamente pausadas.',
+  'auth/invalid-credential': 'E-mail ou senha incorretos. Confira os dados e tente novamente.',
+  'auth/invalid-email': 'Confira o endereço de e-mail informado.',
+  'auth/email-already-in-use': 'Este e-mail já possui uma conta. Entre ou redefina a senha.',
+  'auth/weak-password': 'Escolha uma senha mais forte para criar a conta.',
+  'auth/too-many-requests': 'Muitas tentativas seguidas. Tente novamente mais tarde.',
+  'auth/network-request-failed': 'Sem conexão com o serviço de acesso. Confira a internet e tente novamente.',
+  'auth/unauthorized-domain': 'Este endereço ainda não está autorizado para o login. Entre em contato com a CONFENGE.',
   'auth/popup-closed-by-user': 'A janela de acesso foi fechada antes da conclusão.',
   'auth/popup-blocked': 'O navegador bloqueou a janela de acesso. Permita pop-ups para confenge.com.br e tente novamente.',
   'auth/operation-not-allowed': 'Este provedor ainda não está disponível. Escolha outro método de acesso.',
@@ -52,7 +63,7 @@ function loadStyles() {
   document.head.append(link);
 }
 
-function exportNotice(text, { receipt, retry } = {}) {
+function exportNotice(text, { receipt, retry, referral } = {}) {
   loadStyles();
   document.querySelector('.tool-credits__export-notice')?.remove();
   const notice = el('aside');
@@ -70,8 +81,52 @@ function exportNotice(text, { receipt, retry } = {}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }));
   if (retry) notice.append(btn('Retomar exportação', retry));
+  if (referral) notice.append(btn('Indique e ganhe créditos', referral));
   notice.append(btn('Fechar', () => notice.remove()));
   document.body.append(notice);
+}
+
+/** Prints only the prepared text, never the mutable calculator underneath. */
+export async function printToolResultSnapshot(content, { assertCurrent = () => {} } = {}) {
+  const text = typeof content === 'string' ? content : content instanceof Blob ? await content.text() : '';
+  if (!text) throw new Error('O resultado está vazio.');
+  assertCurrent();
+  loadStyles();
+  const frame = el('iframe');
+  frame.className = 'tool-credits__print-frame';
+  frame.title = 'Impressão do resultado preparado';
+  frame.setAttribute('aria-hidden', 'true');
+  frame.src = 'about:blank';
+  document.body.append(frame);
+  const doc = frame.contentDocument, printWindow = frame.contentWindow;
+  let expiry;
+  const remove = () => { clearTimeout(expiry); frame.remove(); };
+  try {
+    if (!doc || !printWindow) throw new Error('Não foi possível preparar a impressão.');
+    doc.title = 'CONFENGE | Resultado da ferramenta';
+    doc.documentElement.lang = 'pt-BR';
+    doc.body.className = 'tool-credits__print-document';
+    const heading = doc.createElement('h1'); heading.textContent = 'CONFENGE';
+    const prepared = doc.createElement('pre');
+    prepared.className = 'tool-credits__print-text';
+    prepared.textContent = text;
+    doc.body.replaceChildren(heading, prepared);
+    const stylesheet = doc.createElement('link');
+    stylesheet.rel = 'stylesheet'; stylesheet.href = CREDIT_STYLES;
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error('Não foi possível preparar a impressão.')), 10000);
+      stylesheet.onload = () => { clearTimeout(timeout); resolve(); };
+      stylesheet.onerror = () => { clearTimeout(timeout); reject(new Error('Não foi possível preparar a impressão.')); };
+      doc.head.append(stylesheet);
+    });
+    assertCurrent();
+    printWindow.addEventListener('afterprint', remove, { once: true });
+    printWindow.focus();
+    printWindow.print();
+    // Some embedded browsers do not send afterprint. The private snapshot is
+    // still temporary and never written to storage or an external window.
+    if (frame.isConnected) expiry = setTimeout(remove, 120000);
+  } catch (error) { remove(); throw error; }
 }
 
 /** Fail-closed export entitlement UI with consent-aware aggregate referral measurement. */
@@ -80,14 +135,32 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
   let config, firebase, auth, account, dialog, init, provisionedUid, opening, renderVersion = 0, pollTimer;
   let preferredFlow = 'pix';
   let referralFocusPending = false, referralPanelTracked = false;
+  let pendingExport, selectedPackageId;
   referralFirstTouch();
   const referralDestination = toolId === 'modela-memoria' && !shared
-    ? { url: '/avaliacao-imoveis-urbanos/inferencia/', kind: 'modela', label: 'Modela Pro' }
-    : { url: '/ferramentas/', kind: 'catalog', label: 'catálogo de ferramentas' };
+    ? {
+      url: '/avaliacao-imoveis-urbanos/inferencia/',
+      kind: 'modela',
+      title: 'Modela Pro da CONFENGE',
+      pitch: 'Vai avaliar um imóvel urbano? Use o Modela Pro, da CONFENGE, para organizar os dados de mercado e estimar o valor do imóvel por inferência estatística.',
+    }
+    : {
+      url: '/ferramentas/',
+      kind: 'catalog',
+      title: 'Ferramentas de engenharia da CONFENGE',
+      pitch: 'Precisa montar um orçamento com o SINAPI ou dimensionar uma rede de água? Dá para fazer isso direto no navegador com as ferramentas da CONFENGE.',
+    };
   const measure = (event, props = {}) => {
     if (!shared && toolId !== 'modela-memoria') return;
     try { window.confengeTrack?.(event, { tool_id: shared ? 'shared-wallet' : toolId, destination_kind: referralDestination.kind, ...props }); } catch {}
   };
+  const commerceStep = (step, props = {}) => {
+    try { window.confengeTrack?.('tool_commerce_step', {
+      step, tool_id: shared && toolId === 'modela-memoria' ? 'shared-wallet' : toolId, ...props,
+    }); } catch {}
+  };
+  const packageProps = id => config?.packages?.some(pack => pack.id === id && pack.id === `creditos-${pack.credits}`)
+    ? { package_id: id } : {};
   const url = (op, more = '') => `${ENDPOINT}?op=${encodeURIComponent(op)}${more}`;
   const ready = async () => {
     if (init) return init;
@@ -116,6 +189,9 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
         account = undefined;
         provisionedUid = undefined;
         preferredFlow = 'pix';
+        // A prepared result stays only in this page and cannot follow an
+        // already identified visitor into another account.
+        if (pendingExport?.uid && pendingExport.uid !== auth.currentUser?.uid && !pendingExport.recovery) pendingExport = undefined;
         if (dialog?.open) render();
       });
       return true;
@@ -126,22 +202,56 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       return available;
     } catch (error) { init = undefined; throw error; }
   };
-  const token = async () => { if (!auth?.currentUser) throw { error: 'AUTH_REQUIRED' }; return auth.currentUser.getIdToken(); };
-  const api = async (op, options = {}, extra = '') => {
-    const response = await fetchImpl(url(op, extra), { ...options, headers: { Accept: 'application/json', Authorization: `Bearer ${await token()}`, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers } });
-    return asJson(response);
+  const requireUser = user => {
+    if (!user) throw { error: 'AUTH_REQUIRED' };
+    if (auth?.currentUser !== user || auth.currentUser.uid !== user.uid) throw { error: 'ACCOUNT_CHANGED', status: 409 };
+    return user;
   };
-  const provision = async () => {
-    const user = auth.currentUser; if (!user) throw { error: 'AUTH_REQUIRED' }; await user.reload();
-    if (!user.emailVerified) throw { error: 'EMAIL_UNVERIFIED' }; await user.getIdToken(true);
+  const token = async user => {
+    requireUser(user);
+    const value = await user.getIdToken();
+    requireUser(user);
+    return value;
+  };
+  const authorizedFetch = async (op, options = {}, extra = '', user = auth?.currentUser, onSend) => {
+    const bearer = await token(user);
+    requireUser(user);
+    onSend?.();
+    const response = await fetchImpl(url(op, extra), { ...options, headers: { Accept: 'application/json', Authorization: `Bearer ${bearer}`, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers } });
+    requireUser(user);
+    return response;
+  };
+  const api = async (op, options = {}, extra = '', user = auth?.currentUser, onSend) => {
+    const response = await authorizedFetch(op, options, extra, user, onSend);
+    const data = await asJson(response);
+    requireUser(user);
+    return data;
+  };
+  const provision = async (user = auth?.currentUser) => {
+    requireUser(user);
+    await user.reload();
+    requireUser(user);
+    if (!user.emailVerified) throw { error: 'EMAIL_UNVERIFIED' };
+    await user.getIdToken(true);
+    requireUser(user);
     if (provisionedUid !== user.uid) {
       const referralCode = referralFirstTouch();
-      account = await api('account', { method: 'POST', body: JSON.stringify(referralCode ? { referralCode } : {}) });
+      const provisioned = await api('account', { method: 'POST', body: JSON.stringify(referralCode ? { referralCode } : {}) }, '', user);
+      requireUser(user);
+      account = provisioned;
       provisionedUid = user.uid;
     }
     return account;
   };
-  const refresh = async () => { await provision(); account = await api('account'); return account; };
+  const refresh = async () => {
+    const user = auth?.currentUser;
+    await provision(user);
+    requireUser(user);
+    const refreshed = await api('account', {}, '', user);
+    requireUser(user);
+    account = refreshed;
+    return account;
+  };
   const orderKey = () => `${ORDER_KEY}:${auth?.currentUser?.uid || 'anonymous'}`;
   const cleanOrders = all => Object.fromEntries(Object.entries(all).filter(([, value]) => value?.at > Date.now() - 2 * 864e5 || value?.creating));
   const saveOrder = order => { const all = cleanOrders(getStore(orderKey())); all[order.id] = { id: order.id, status: order.status, at: Date.now() }; setStore(orderKey(), all); };
@@ -159,41 +269,153 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
   const configuredProviders = () => Object.entries(AUTH_PROVIDER_DETAILS)
     .filter(([id]) => Array.isArray(config?.authProviders) && config.authProviders.includes(id));
   const authView = (host, notice) => {
-    host.append(el('h2', 'Seu primeiro uso completo é gratuito'), el('p', 'Entre para guardar seus créditos e exportações.')); note(host, notice);
+    const layout = el('div'); layout.className = 'tool-credits__auth-layout';
+    const intro = el('section'); intro.className = 'tool-credits__auth-intro';
+    // Keep the visitor on this page: leaving would discard a prepared export.
+    const brand = el('div'); brand.className = 'tool-credits__auth-brand';
+    const logo = el('img'); logo.src = '/assets/logo-confenge-white-500-1677038e.png';
+    logo.alt = 'CONFENGE'; logo.width = 224; logo.height = 58; brand.append(logo);
+    const eyebrow = el('span', 'FERRAMENTAS CONFENGE'); eyebrow.className = 'tool-credits__auth-eyebrow';
+    // A visitor who chose a package is buying, not trying: keep that choice in
+    // view through sign-in instead of switching to the free-trial pitch.
+    const chosen = !pendingExport && config?.purchasesEnabled
+      ? config.packages?.find(pack => pack.id === selectedPackageId) : undefined;
+    const chosenQuantity = chosen ? `${chosen.credits} crédito${chosen.credits === 1 ? '' : 's'}` : '';
+    intro.append(brand, ...(chosen ? [
+      eyebrow,
+      el('h2', `Entre para comprar ${chosenQuantity}`),
+      el('p', `Pacote escolhido: ${chosenQuantity} por ${BRL.format(chosen.amountCents / 100)}. Depois de entrar, confira a forma de pagamento e conclua a compra.`),
+    ] : []));
+    if (chosen) {
+      const benefits = el('ul'); benefits.className = 'tool-credits__auth-benefits';
+      for (const benefit of [
+      'Créditos avulsos não vencem e não exigem assinatura. O Confenge Pro é opcional.',
+      'O saldo vale em todas as ferramentas com exportação por créditos.',
+      'Cada conta verificada tem 2 exportações de cortesia por mês, compartilhadas entre as ferramentas.',
+    ]) benefits.append(el('li', benefit));
+      intro.append(benefits);
+    }
+
+    const panel = el('section'); panel.className = 'tool-credits__auth-panel';
+    panel.append(el(chosen ? 'h3' : 'h2', chosen ? 'Entre na sua conta' : (pendingExport ? 'Entre para exportar' : 'Acesse sua conta')),
+      el('p', referralFocusPending
+        ? 'Entre ou crie sua conta para acessar seu link pessoal de indicação.'
+        : (chosen
+          ? 'Use o Google para entrar em poucos cliques ou escolha o acesso por e-mail.'
+          : 'Use a mesma conta em todas as ferramentas. Você tem 2 exportações de cortesia por mês após confirmar seu e-mail.')));
+    if (pendingExport) {
+      const pending = el('p', 'Seu resultado está pronto nesta página. Após entrar, você poderá concluir a exportação.');
+      pending.className = 'tool-credits__auth-pending';
+      panel.append(pending);
+    }
+    note(panel, notice);
     const authContent = el('div'); authContent.className = 'tool-credits__auth-content';
-    const form = el('form'), email = el('input'), password = el('input'); email.type = 'email'; email.required = true; email.autocomplete = 'email'; password.type = 'password'; password.required = true; password.minLength = 6; password.autocomplete = 'current-password';
-    for (const [text, field] of [['E-mail', email], ['Senha', password]]) { const label = el('label', text); label.append(field); form.append(label); }
-    const login = btn('Entrar'); login.type = 'submit';
-    form.append(login, btn('Criar conta', async () => { setBusy(authContent, true); try { const created = await firebase.createUserWithEmailAndPassword(auth, email.value, password.value); await firebase.sendEmailVerification(created.user); render('Conta criada. Confirme seu e-mail para ativá-la.'); } catch (e) { render(message(e)); } }), btn('Esqueci a senha', async () => { setBusy(authContent, true); try { if (!email.value) throw new Error('Informe seu e-mail para redefinir a senha.'); await firebase.sendPasswordResetEmail(auth, email.value); render('Enviamos o link para redefinir a senha.'); } catch (e) { render(message(e)); } }));
-    form.onsubmit = async event => { event.preventDefault(); setBusy(authContent, true); try { await firebase.signInWithEmailAndPassword(auth, email.value, password.value); render('Conta acessada.'); } catch (e) { render(message(e)); } }; authContent.append(form);
+    const feedback = el('p'); feedback.className = 'tool-credits__auth-error';
+    feedback.setAttribute('role', 'alert'); feedback.tabIndex = -1; feedback.hidden = true;
+    const authError = error => {
+      const code = error?.code || error?.error;
+      if (typeof code === 'string' && code.startsWith('auth/')) {
+        const known = message(error);
+        return known === error?.message
+          ? 'Não foi possível concluir o acesso. Verifique os dados ou tente outro método.'
+          : known;
+      }
+      return message(error);
+    };
+    const perform = async (action, success) => {
+      feedback.hidden = true;
+      setBusy(authContent, true);
+      try { await action(); await render(success); }
+      catch (error) {
+        setBusy(authContent, false);
+        feedback.textContent = authError(error);
+        feedback.hidden = false;
+        feedback.focus({ preventScroll: true });
+      }
+    };
     const providers = configuredProviders();
     const isolated = globalThis.crossOriginIsolated === true;
-    if (providers.length) {
-      const social = el('section'); social.className = 'tool-credits__social'; social.setAttribute('aria-label', 'Outras formas de acesso');
-      social.append(el('p', 'Ou entre com'));
-      if (isolated) {
-        social.append(el('p', 'O acesso por rede social abre na carteira central desta ferramenta.'));
-        const central = el('a', 'Abrir carteira central para acesso social');
-        central.className = 'tool-credits__central-wallet';
-        central.href = '/ferramentas/#meus-creditos';
-        central.target = '_blank';
-        central.rel = 'noopener';
-        social.append(central);
-      }
-      for (const [, detail] of isolated ? [] : providers) {
-        const access = btn(`Continuar com ${detail.label}`, async () => {
-          setBusy(authContent, true);
-          try { await firebase.signInWithPopup(auth, detail.create(firebase), firebase.browserPopupRedirectResolver); render('Conta acessada.'); }
-          catch (e) { render(message(e)); }
-        });
-        access.className = `tool-credits__provider tool-credits__provider--${detail.className}`;
-        access.setAttribute('aria-label', `Continuar com ${detail.label}`);
+    const social = el('section'); social.className = 'tool-credits__social';
+    social.setAttribute('aria-label', 'Acesso com contas existentes');
+    if (isolated && providers.length) {
+      social.append(el('p', 'Para entrar com Google ou outro provedor, abra sua carteira central.'));
+      const central = el('a', 'Abrir carteira central');
+      central.className = 'tool-credits__central-wallet';
+      central.href = referralFocusPending ? '/ferramentas/#programa-indicacao' : '/ferramentas/#meus-creditos';
+      central.target = '_blank'; central.rel = 'noopener noreferrer';
+      social.append(central);
+    } else {
+      for (const [, detail] of providers) {
+        const access = btn('Continuar com ' + detail.label,
+          () => perform(() => firebase.signInWithPopup(auth, detail.create(firebase), firebase.browserPopupRedirectResolver), 'Conta acessada.'));
+        access.className = 'tool-credits__provider tool-credits__provider--' + detail.className;
+        access.setAttribute('aria-label', 'Continuar com ' + detail.label);
         if (detail.className === 'google') access.prepend(googleMark());
         social.append(access);
       }
-      authContent.append(social);
     }
-    host.append(authContent);
+    if (social.childElementCount) authContent.append(social);
+
+    const emailAccess = el('details'); emailAccess.className = 'tool-credits__auth-email';
+    if (!providers.length) emailAccess.open = true;
+    const summary = el('summary', 'Prefiro entrar com e-mail');
+    emailAccess.append(summary);
+    const form = el('form'), email = el('input'), password = el('input');
+    email.type = 'email'; email.name = 'email'; email.required = true;
+    email.autocomplete = 'email'; email.placeholder = 'voce@empresa.com.br';
+    password.type = 'password'; password.name = 'password'; password.required = true;
+    password.minLength = 6; password.autocomplete = 'current-password';
+    for (const [labelText, field] of [['E-mail', email], ['Senha', password]]) {
+      const label = el('label', labelText); label.append(field); form.append(label);
+    }
+    let creating = false;
+    const submit = btn('Entrar com e-mail'); submit.type = 'submit';
+    submit.className = 'tool-credits__auth-submit';
+    const actions = el('div'); actions.className = 'tool-credits__auth-actions';
+    const changeMode = btn('Criar uma conta', () => {
+      creating = !creating;
+      password.autocomplete = creating ? 'new-password' : 'current-password';
+      submit.textContent = creating ? 'Criar conta grátis' : 'Entrar com e-mail';
+      changeMode.textContent = creating ? 'Já tenho conta' : 'Criar uma conta';
+      reset.hidden = creating;
+      feedback.hidden = true;
+    });
+    changeMode.className = 'tool-credits__auth-helper';
+    const reset = btn('Esqueci a senha', () => perform(async () => {
+      if (!email.value.trim()) throw new Error('Informe seu e-mail para redefinir a senha.');
+      await firebase.sendPasswordResetEmail(auth, email.value.trim());
+    }, 'Se houver uma conta para este e-mail, você receberá instruções de recuperação.'));
+    reset.className = 'tool-credits__auth-helper';
+    actions.append(changeMode, reset);
+    form.append(submit, actions);
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (creating) {
+        perform(async () => {
+          const created = await firebase.createUserWithEmailAndPassword(auth, email.value.trim(), password.value);
+          await firebase.sendEmailVerification(created.user);
+        }, 'Conta criada. Confirme seu e-mail para ativá-la.');
+      } else {
+        perform(() => firebase.signInWithEmailAndPassword(auth, email.value.trim(), password.value), 'Conta acessada.');
+      }
+    };
+    emailAccess.append(form);
+    authContent.append(emailAccess);
+    panel.append(feedback, authContent);
+    const legal = el('p'); legal.className = 'tool-credits__auth-legal';
+    legal.append('Sua conta é usada para gerenciar as exportações. Consulte os ');
+    for (const [text, href] of [
+      ['Termos de uso', '/termos-de-uso/#creditos-ferramentas'],
+      ['Política de privacidade', '/privacidade/'],
+    ]) {
+      const link = el('a', text); link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      if (legal.querySelector('a')) legal.append(' e ');
+      legal.append(link);
+    }
+    legal.append('.');
+    panel.append(legal);
+    layout.append(intro, panel);
+    host.append(layout);
   };
   const verifyView = (host, notice) => {
     const user = auth.currentUser;
@@ -211,12 +433,19 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     const section = el('section'); section.id = 'tool-credits-referral'; section.tabIndex = -1; section.setAttribute('aria-labelledby', 'tool-credits-referral-title');
     const title = el('h3', 'Indique e ganhe créditos'); title.id = 'tool-credits-referral-title';
     section.append(title,
-      el('p', `Compartilhe seu link pessoal para o ${referralDestination.label}. Você recebe 1 crédito cortesia quando uma nova conta indicada e verificada fizer a primeira exportação paga. Limite de 10 cortesias por mês.`),
+      el('p', 'Envie o convite a um colega. Você recebe 1 crédito de cortesia se a nova conta indicada e verificada fizer a primeira exportação paga. Até 10 créditos por mês.'),
       el('p', 'O primeiro link de indicação válido aberto nesse navegador fica atribuído por 30 dias e precisa estar ativo ao confirmar a nova conta. A indicação vale para contas novas com e-mail diferente do indicador. Estorno do pagamento que gerou a recompensa cancela a cortesia conforme os termos.'));
     const link = new URL(referralDestination.url, 'https://confenge.com.br'); link.searchParams.set('ref', account.referralCode);
     const linkText = link.href;
-    const text = `Veja o ${referralDestination.label} da CONFENGE: ${linkText}. Posso receber um crédito cortesia se você fizer a primeira exportação paga.`;
+    const text = [
+      referralDestination.pitch,
+      'Você tem 2 exportações grátis por mês depois que confirma o e-mail.',
+      `Abra meu link e teste com os dados do seu próximo trabalho.\n${linkText}`,
+      'Se você fizer a primeira exportação paga, posso receber 1 crédito de cortesia pela indicação.',
+    ].join('\n\n');
     const input = el('input'); input.readOnly = true; input.value = linkText; input.setAttribute('aria-label', 'Seu link pessoal de indicação');
+    const invitation = el('textarea'); invitation.readOnly = true; invitation.value = text; invitation.rows = 6;
+    invitation.setAttribute('aria-label', 'Mensagem do convite'); invitation.hidden = true;
     const feedback = el('p'); feedback.className = 'tool-credits__notice'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite'); feedback.hidden = true;
     const report = (channel, outcome, status) => { feedback.hidden = false; feedback.textContent = status; measure('tool_referral_action', { share_channel: channel, action_outcome: outcome }); };
     const external = (channel, destination) => {
@@ -240,33 +469,121 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
         report(channel, 'failure', 'Não foi possível abrir a nova janela. Copie o link abaixo para compartilhar.');
       }
     };
-    section.append(btn('Copiar link pessoal', async () => {
-      try { await navigator.clipboard.writeText(linkText); report('copy', 'success', 'Link pessoal copiado.'); }
-      catch { input.focus(); input.select(); report('copy', 'failure', 'Não foi possível copiar automaticamente. O link está selecionado para você copiar.'); }
-    }),
-    btn('Compartilhar no LinkedIn', () => external('linkedin', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(linkText)}`)),
-    btn('Compartilhar no WhatsApp', () => external('whatsapp', `https://wa.me/?text=${encodeURIComponent(text)}`)));
+    const copy = (label, field, success, failure) => btn(label, async () => {
+      try { await navigator.clipboard.writeText(field.value); report('copy', 'success', success); }
+      catch { field.hidden = false; field.focus(); field.select(); report('copy', 'failure', failure); }
+    });
+    section.append(
+      btn('Compartilhar no WhatsApp', () => external('whatsapp', `https://wa.me/?text=${encodeURIComponent(text)}`)),
+      copy('Copiar convite', invitation, 'Convite copiado com seu link de indicação.', 'A mensagem do convite está selecionada para você copiar.'),
+      btn('Compartilhar no LinkedIn', () => external('linkedin', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(linkText)}`)));
     if (navigator.share) section.append(btn('Mais opções de compartilhamento', async () => {
-      try { await navigator.share({ title: `Ferramenta CONFENGE — ${referralDestination.label}`, text }); report('native', 'success', 'Compartilhamento concluído.'); }
+      try { await navigator.share({ title: referralDestination.title, text }); report('native', 'success', 'Compartilhamento concluído.'); }
       catch (error) { report('native', error?.name === 'AbortError' ? 'cancelled' : 'failure', error?.name === 'AbortError' ? 'Compartilhamento cancelado.' : 'Não foi possível abrir as opções de compartilhamento.'); }
     }));
-    const disclosure = el('p'); const terms = el('a', 'Consulte as regras completas'); terms.href = '/termos-de-uso/#creditos-ferramentas'; disclosure.append('Ao divulgar, informe que você pode receber uma cortesia se houver uso pago. ', terms, '.');
-    section.append(disclosure, input, feedback); host.append(section);
+    const disclosure = el('p'); const terms = el('a', 'Consulte as regras completas'); terms.href = '/termos-de-uso/#creditos-ferramentas'; disclosure.append('Ao divulgar, informe que você pode receber uma cortesia se houver uso pago. No LinkedIn, use “Copiar convite” para colar a mensagem no post. ', terms, '.');
+    section.append(disclosure,
+      copy('Copiar link pessoal', input, 'Link pessoal copiado.', 'O link está selecionado para você copiar.'), input, invitation, feedback);
+    host.append(section);
     if (!referralPanelTracked) { referralPanelTracked = true; measure('tool_referral_panel_view'); }
     if (referralFocusPending) { referralFocusPending = false; requestAnimationFrame(() => section.focus()); }
   };
   const accountView = (host, notice) => {
     host.append(el('h2', 'Créditos de exportação'));
-    const amount = (account?.paid || 0) + (account?.promo || 0) + (account?.freeAvailable ? 1 : 0);
-    const balance = amount === 1 ? '1 crédito disponível' : `${amount} créditos disponíveis`;
-    const courtesy = (account?.promo || 0) + Number(Boolean(account?.freeAvailable));
+    const experimental = account?.experimental?.available && account.experimental.eligibleTools?.includes(toolId);
+    // Tool-level availability is informational; only the server quote for the
+    // specific prepared format can authorize a restricted experiment.
+    const free = Number.isInteger(account?.freeRemaining) ? account.freeRemaining : Number(Boolean(account?.freeAvailable));
+    const amount = Number(Boolean(experimental)) + (account?.subscriptionCredits || 0) + (account?.paid || 0) + (account?.promo || 0) + free;
+    const conventional=amount-Number(Boolean(experimental));
+    const balance = conventional === 1 ? '1 crédito disponível' : `${conventional} créditos disponíveis`;
+    const courtesy = (account?.promo || 0) + free;
     const summary = el('div');
     summary.className = 'tool-credits__balance';
     summary.append(el('strong', balance));
     if (courtesy) summary.append(el('span', `${courtesy} de cortesia`));
+    if (Number.isInteger(account?.freeMonthlyLimit) && Number.isFinite(account?.freeResetsAt)) summary.append(el('p', `Cortesias do mês: ${free} de ${account.freeMonthlyLimit}. Renovam em ${new Date(account.freeResetsAt).toLocaleDateString('pt-BR')}.`));
+    if(experimental) summary.append(el('p','Você pode ter uma exportação gratuita experimental nesta ferramenta, nos formatos elegíveis. Confira ao exportar.'));
+    else if(account?.experimental?.available) summary.append(el('p','Há uma exportação experimental disponível apenas em ferramentas básicas elegíveis.'));
     if (config.sharedExportsEnabled) summary.append(el('p', 'Use o mesmo saldo em qualquer ferramenta com exportação por créditos.'));
+    if (account?.subscriptionCredits) summary.append(el('p', account.subscriptionCredits + ' créditos Pro, válidos até ' +
+      new Date(account.subscriptionExpiresAt).toLocaleDateString('pt-BR')));
+    if(account?.futureSubscriptionCredits) summary.append(el('p',account.futureSubscriptionCredits+' créditos Pro reservados para o ciclo que começa em '+new Date(account.futureSubscriptionStartsAt).toLocaleDateString('pt-BR')));
+    summary.append(el('p', (account?.paid || 0) + ' créditos comprados, sem vencimento.'));
     host.append(summary);
     note(host, notice);
+    const pro = config.plans?.pro;
+    if (pro || account?.subscription) {
+      const section = el('section'); section.append(el('h3', 'Confenge Pro'));
+      const user = auth.currentUser;
+      const feedback = el('p'); feedback.setAttribute('role','status');
+      const action = async (op, options={}, extra='') => {
+        setBusy(host,true);
+        try {
+          const result = await api(op,options,extra,user);
+          if (user.uid !== auth.currentUser?.uid) return;
+          await render(result?.status==='cancelled'?'Assinatura cancelada. O período pago continua válido.':
+            result?.status==='cancel_requested'?'Cancelamento solicitado. Consulte a confirmação.':undefined);
+          if (Array.isArray(result?.history) && result.history.length) {
+            const history=el('section'); history.append(el('h3','Histórico de ciclos'));
+            for (const cycle of result.history) history.append(el('p',(cycle.startsAt!=null?new Date(cycle.startsAt).toLocaleDateString('pt-BR'):'Competência em conferência')+' · '+BRL.format(cycle.amountCents/100)+' · '+({paid:'Pago',failed:'Recusado',pending:'Pendente',review:'Em análise',reversed:'Revertido'}[cycle.status]||'Em análise')));
+            dialog.querySelector('.tool-credits__content').prepend(history);
+          }
+          if (result?.checkoutUrl?.startsWith('https://www.mercadopago.com.br/subscriptions/')) {
+            const link=el('a','Continuar contratação no Mercado Pago'); link.href=result.checkoutUrl;
+            link.target='_blank';link.rel='noopener noreferrer';
+            dialog.querySelector('.tool-credits__content').prepend(link);
+          }
+        } catch { feedback.textContent='Não foi possível confirmar a operação. Consulte novamente antes de tentar contratar.';setBusy(host,false); }
+      };
+      if (account?.subscription) {
+        section.append(el('p','Situação: '+({pending:'Aguardando pagamento',authorized:'Autorizada',requested:'Solicitada',
+          creation_uncertain:'Em conciliação',cancel_requested:'Cancelamento solicitado',cancelled:'Cancelada',paused:'Pausada'}[account.subscription.status]||'Em análise')));
+        if(account.subscription.latestInvoiceState) section.append(el('p','Última cobrança: '+({paid:'Pagamento confirmado',failed:'Recusada',pending:'Pendente',review:'Em análise',reversed:'Revertida'}[account.subscription.latestInvoiceState]||'Em análise')));
+        if(account.subscription.nextPaymentAt && account.subscription.status!=='cancelled') section.append(el('p','Próxima cobrança prevista: '+new Date(account.subscription.nextPaymentAt).toLocaleDateString('pt-BR')));
+        section.append(btn('Consultar assinatura',()=>action('subscription',{},'&refresh=1')));
+        if(['authorized','paused'].includes(account.subscription.status)){
+          const guidance=el('p','Para atualizar o cartão, acesse Assinaturas na sua conta Mercado Pago e escolha o meio de pagamento. Os dados do cartão ficam com o Mercado Pago.');
+          const portal=el('a','Acessar Mercado Pago');portal.href='https://www.mercadopago.com.br/';portal.target='_blank';portal.rel='noopener noreferrer';
+          section.append(guidance,portal);
+        }
+        if(account.subscription.status!=='cancelled') section.append(btn('Cancelar renovação',()=>{
+          if(window.confirm('Cancelar as próximas cobranças? O período já pago continua válido.'))
+            action('subscription-cancel',{method:'POST',body:'{}'});
+        }));
+      }
+      if(pro && (!account?.subscription || account.subscription.status==='cancelled') && (!account?.subscriptionExpiresAt || account.subscriptionExpiresAt<=Date.now()) && !account?.futureSubscriptionCredits && !account?.blocked) {
+        section.append(el('p',BRL.format(pro.amountCents/100)+' por mês, '+pro.credits+' exportações por ciclo pago. Renovação automática, sem fidelidade. Créditos do ciclo não acumulam.'));
+        const terms=el('a','Condições da assinatura');terms.href=pro.termsUrl;terms.target='_blank';terms.rel='noopener noreferrer';
+        const consent=el('input');consent.type='checkbox';const label=el('label');label.append(consent,' Aceito a assinatura recorrente e suas condições.');
+        section.append(terms,label,btn('Contratar Confenge Pro',()=>{
+          if(!consent.checked){feedback.textContent='Confirme a contratação recorrente.';return;}
+          action('subscription',{method:'POST',body:JSON.stringify({offerId:pro.id,termsVersion:pro.termsVersion,termsHash:pro.termsHash,accepted:true})});
+        }));
+      }
+      section.append(feedback); host.append(section);
+    }
+    if (pendingExport && (!pendingExport.uid || pendingExport.uid === auth.currentUser?.uid)) {
+      pendingExport.uid ||= auth.currentUser?.uid;
+      const resume = el('section');
+      resume.className = 'tool-credits__resume';
+      resume.append(el('h3', 'Concluir sua exportação'), el('p', amount > 0
+        ? 'O resultado preparado continua nesta página. Confirme abaixo para baixar o arquivo.'
+        : 'O resultado preparado continua nesta página. Após a confirmação do pagamento, conclua a exportação aqui.'));
+      const continueExport = btn(account?.subscriptionCredits ? 'Concluir exportação com 1 crédito Pro' : experimental ? 'Concluir exportação gratuita' : account?.freeAvailable ? 'Concluir exportação grátis' : 'Concluir exportação por 1 crédito', async () => {
+        const pending = pendingExport;
+        const user = auth.currentUser;
+        if (!pending || pending.uid !== user?.uid) return;
+        // Returning to the result is a separate, explicit action. Neither
+        // login nor a confirmed payment authorizes a debit or a download.
+        dialog.close();
+        try { await pending.resume(user); } catch { /* the export path displays its own recovery state */ }
+      });
+      continueExport.dataset.resumeExport = '';
+      continueExport.disabled = amount < 1 || account?.blocked || config.exportsPaused === true;
+      resume.append(continueExport);
+      host.append(resume);
+    }
     const section = el('section'); section.append(el('h3', config.checkoutEnabled ? 'Comprar créditos' : 'Comprar por Pix'));
     if (account?.blocked) section.append(el('p', 'Sua conta está em análise. Fale com a CONFENGE pelo contato nos termos.'));
     else if (!config.purchasesEnabled) section.append(el('p', 'As compras ainda não estão disponíveis.'));
@@ -288,13 +605,17 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       accepted.type = 'checkbox';
       termsLabel.append(accepted, ' Li e aceito os termos aplicáveis.');
       cards.className = 'tool-credits__packs';
+      const selected = config.packages?.find(pack => pack.id === selectedPackageId);
+      if (selected) section.append(el('p', `Pacote escolhido: ${selected.credits} crédito${selected.credits === 1 ? '' : 's'} por ${BRL.format(selected.amountCents / 100)}. Confira a forma de pagamento e os termos antes de comprar.`));
       for (const pack of config.packages || []) {
         const unit = BRL.format(pack.amountCents / pack.credits / 100);
         const quantity = `${pack.credits} crédito${pack.credits === 1 ? '' : 's'}`;
         const price = BRL.format(pack.amountCents / 100);
         const choice = btn('', () => createOrder(pack.id, accepted.checked, paymentMethod.value || 'pix'));
+        choice.dataset.packageId = pack.id;
         choice.setAttribute('aria-label', `Comprar ${quantity} por ${price}. ${unit} por crédito.`);
         choice.append(el('span', quantity), el('strong', price), el('small', `${unit} por crédito`));
+        if (pack.id === selectedPackageId) choice.append(el('small', 'Pacote escolhido'));
         cards.append(choice);
       }
       section.append(termsLabel, cards);
@@ -309,12 +630,14 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     preserveDialogFocus(host);
     host.replaceChildren();
     const user = auth?.currentUser;
+    dialog.classList?.toggle?.('tool-credits--auth', !user);
     const version = ++renderVersion;
     if (!user) return authView(host, notice); try { await user.reload(); } catch (error) { notice = message(error); } if (version !== renderVersion) return;
     if (!user.emailVerified) return verifyView(host, notice);
     try { await refresh(); } catch (error) { notice = message(error); } if (version !== renderVersion) return; accountView(host, notice);
   };
   const createOrder = async (packageId, accepted, paymentFlow) => {
+    selectedPackageId = packageId;
     if (!accepted) return render('Confirme que leu os termos para continuar.');
     const key = orderKey(), store = getStore(key);
     const attempt = `${config.termsVersion}:${paymentFlow}:${packageId}`;
@@ -324,7 +647,14 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     try {
       const order = await api('orders', { method: 'POST', body: JSON.stringify({ packageId, requestId, termsVersion: config.termsVersion, paymentFlow }) });
       delete store.creating[attempt]; setStore(key, store);
-      if (key === orderKey()) { saveOrder(order); showOrder(order); }
+      if (key === orderKey()) {
+        const measurementKey = `${key}:${order.id}`;
+        if (!startedOrders.has(measurementKey)) {
+          startedOrders.add(measurementKey);
+          commerceStep('order_started', { payment_flow: paymentFlow, ...packageProps(packageId) });
+        }
+        saveOrder(order); showOrder(order);
+      }
     } catch (e) { if (key === orderKey()) render(`${message(e)} Você pode tentar novamente; a identificação do pedido será preservada.`); }
   };
   const checkOrder = async (id, remaining = 15) => {
@@ -338,6 +668,12 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     clearTimeout(pollTimer);
     const key = orderKey();
     if (['paid', 'failed', 'review', 'reversed'].includes(order.status)) {
+      const measurementKey = `${key}:${order.id}`;
+      if (order.status === 'paid' && !confirmedOrders.has(measurementKey)) {
+        confirmedOrders.add(measurementKey);
+        commerceStep('payment_confirmed', { ...packageProps(order.packageId),
+          ...(['pix', 'checkout'].includes(order.paymentFlow) ? { payment_flow: order.paymentFlow } : {}) });
+      }
       dropOrder(order.id);
       return render(order.status === 'paid' ? 'Pagamento confirmado. Seus créditos foram atualizados.' : order.status === 'review' ? 'Pedido em análise. Consulte os termos para falar com a CONFENGE.' : order.status === 'reversed' ? 'Pagamento estornado.' : 'Não foi possível concluir este pagamento.');
     }
@@ -363,63 +699,164 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     if (remaining > 0) pollTimer = setTimeout(() => checkOrder(order.id, remaining - 1), 8000);
   };
   const ensure = () => { if (dialog) return; loadStyles(); dialog = el('dialog'); dialog.className = 'tool-credits'; dialog.setAttribute('aria-label', 'Créditos CONFENGE'); const close = btn('×', () => dialog.close()); close.className = 'tool-credits__close'; close.setAttribute('aria-label', 'Fechar'); const content = el('div'); content.className = 'tool-credits__content'; dialog.append(close, content); dialog.addEventListener('close', () => clearTimeout(pollTimer)); dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); root.append(dialog); };
-  const open = async notice => { if (opening) return opening; opening = (async () => { if (!await ready()) return false; ensure(); if (!dialog.open) dialog.showModal(); await render(notice); return true; })(); try { return await opening; } finally { opening = undefined; } };
+  const open = async options => {
+    if (opening) return opening;
+    opening = (async () => {
+      if (!await ready()) return false;
+      const notice = typeof options === 'string' ? options : options?.notice;
+      if (typeof options?.packageId === 'string' && config.packages?.some(pack => pack.id === options.packageId)) selectedPackageId = options.packageId;
+      ensure();
+      if (!dialog.open) {
+        dialog.showModal();
+        commerceStep('wallet_view');
+        if (!auth.currentUser) commerceStep('auth_required');
+      }
+      await render(typeof notice === 'string' ? notice : undefined);
+      return true;
+    })();
+    try { return await opening; } finally { opening = undefined; }
+  };
   const openReferral = async () => {
     if (!await ready() || !config?.purchasesEnabled) return false;
     referralFocusPending = true;
     return open(auth?.currentUser ? undefined : 'Entre ou crie sua conta para acessar seu link pessoal de indicação.');
   };
   const attempts = new Map();
+  const confirmations = new Map();
+  const preparedResults = new WeakMap();
+  async function confirmExport(input,user) {
+    const key='cfg-export-consent:'+user.uid+':'+input.requestId;
+    let saved=confirmations.get(key);
+    try{saved ||=sessionStorage.getItem(key);}catch{}
+    if(saved)return saved;
+    const quote=await api('export-quote',{method:'POST',body:JSON.stringify(input)},'',user);
+    const descriptions={free:'uma das suas exportações gratuitas do mês',experiment:'a exportação gratuita experimental deste mês',
+      subscription:'1 crédito Pro do ciclo pago',promo:'1 crédito promocional',paid:'1 crédito comprado, sem vencimento'};
+    if(!descriptions[quote.bucket]||quote.credits!==1||typeof quote.token!=='string')throw new Error('Não foi possível confirmar o tipo de crédito.');
+    requireUser(user);
+    if(!quote.recovery&&!window.confirm('Autorizar esta exportação usando '+descriptions[quote.bucket]+'?'))return null;
+    confirmations.set(key,quote.token);
+    try{sessionStorage.setItem(key,quote.token);}catch{}
+    return quote.token;
+  }
+  function forgetConsent(user,requestId) {
+    if(!user||!requestId)return;
+    const key='cfg-export-consent:'+user.uid+':'+requestId;
+    confirmations.delete(key);try{sessionStorage.removeItem(key);}catch{}
+  }
   let exporting = false, interrupted;
-  async function deliverLocal(result) {
+  async function deliverLocal(result, expectedUser = auth?.currentUser) {
     if (exporting) return false;
     if (interrupted && interrupted.result !== result) {
       exportNotice('Há uma emissão pendente nesta página. Retome-a antes de exportar outro resultado.',
         { retry: () => deliverLocal(interrupted.result) });
       return false;
     }
-    const { format, content, deliver } = result;
+    let prepared = preparedResults.get(result);
+    if (!prepared) {
+      const { format, content, deliver, requireEntitlement, isCurrent } = result;
+      prepared = Object.freeze({ format, deliver, requireEntitlement, isCurrent, file: typeof content === 'string' ? new Blob([content]) : content });
+      preparedResults.set(result, prepared);
+    }
+    const { format, file, deliver } = prepared;
     exporting = true;
-    let key, ownerUid, started = false;
+    let key, ownerUid, requestId, started = false;
+    const checkCurrent = () => {
+      // Once a debit may exist, recover that exact immutable snapshot.
+      if (interrupted?.result !== result && typeof prepared.isCurrent === 'function' && !prepared.isCurrent()) {
+        throw { error:'RESULT_CHANGED', status:409 };
+      }
+    };
     try {
-      if (!await ready()) { await deliver(); return true; }
-      await provision();
-      const user = auth.currentUser;
-      if (interrupted && interrupted.uid !== user?.uid) throw { error: 'AUTH_REQUIRED' };
+      checkCurrent();
+      if (!await ready()) {
+        if (prepared.requireEntitlement === true) {
+          commerceStep('export_failed');
+          exportNotice('A emissão está indisponível. Mantenha o resultado aberto e tente novamente.');
+          return false;
+        }
+        await deliver();
+        return true;
+      }
+      const user = expectedUser || auth.currentUser;
       ownerUid = user?.uid;
-      const file = typeof content === 'string' ? new Blob([content]) : content;
+      requireUser(user);
+      if (interrupted && interrupted.uid !== user.uid) throw { error: 'ACCOUNT_CHANGED', status: 409 };
+      await provision(user);
+      requireUser(user);
       if (!(file instanceof Blob) || !file.size) throw new Error('O resultado está vazio.');
       const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
       const sha256 = Array.from(new Uint8Array(hash), value => value.toString(16).padStart(2, '0')).join('');
-      if (auth.currentUser !== user) throw { error: 'AUTH_REQUIRED' };
+      requireUser(user);
       key = `confenge-export-v1:${user.uid}:${toolId}:${format}:${sha256}:${file.size}`;
-      let requestId = attempts.get(key);
+      requestId = attempts.get(key);
       try { requestId ||= sessionStorage.getItem(key); } catch { /* storage is optional */ }
       if (!requestId) {
-        if (!window.confirm('Exportar este resultado por um crédito? A primeira exportação da conta é cortesia. O arquivo fica no seu dispositivo.')) return false;
+        if (!config.exportAuthorization && !window.confirm(account?.subscriptionCredits ? 'Exportar este resultado com um crédito Pro do ciclo atual? O arquivo fica no seu dispositivo.' : 'Exportar este resultado por um crédito? As cortesias do mês são usadas primeiro. O arquivo fica no seu dispositivo.')) return false;
         requestId = makeId();
         attempts.set(key, requestId);
         try { sessionStorage.setItem(key, requestId); } catch { /* storage is optional */ }
       }
-      started = true;
+      const input={toolId,requestId,payload:{format,bytes:file.size,sha256}};
+      checkCurrent();
+      if(config.exportAuthorization) {
+        const authorization=await confirmExport(input,user);
+        if(!authorization)return false;
+        input.authorization=authorization;
+      }
       const receipt = await api('export-local', { method: 'POST',
-        body: JSON.stringify({ toolId, requestId, payload: { format, bytes: file.size, sha256 } }) });
+        body: JSON.stringify(input) }, '', user, () => { checkCurrent(); started = true; });
       if (receipt.schema !== 'confenge.tools.emission/v1' || receipt.toolId !== toolId ||
           receipt.format !== format || receipt.bytes !== file.size || receipt.sha256 !== sha256 ||
           !/^[0-9a-f]{64}$/.test(receipt.id || '') || !/^[0-9a-f]{64}$/.test(receipt.proof || '')) {
         throw new Error('Comprovante indisponível. Tente novamente.');
       }
-      await deliver(receipt);
+      requireUser(user);
+      await deliver(receipt, () => requireUser(user));
+      requireUser(user);
+      pendingExport = undefined;
+      preparedResults.delete(result);
+      commerceStep('export_delivered');
       interrupted = undefined;
       attempts.delete(key);
+      forgetConsent(user,requestId);
       try { sessionStorage.removeItem(key); } catch { /* storage is optional */ }
-      exportNotice('Exportação autorizada. O comprovante identifica este resultado.', { receipt });
+      exportNotice('Exportação autorizada. O comprovante identifica este resultado.', {
+        receipt,
+        ...(config.purchasesEnabled ? { referral: () => openReferral() } : {}),
+      });
       return true;
     } catch (error) {
-      if (started && (!error.status || error.status >= 500)) {
+      if (error.error === 'RESULT_CHANGED') {
+        pendingExport = undefined;
+        preparedResults.delete(result);
+        forgetConsent(expectedUser||auth?.currentUser,requestId);
+        if (key) {
+          attempts.delete(key);
+          try { sessionStorage.removeItem(key); } catch { /* storage is optional */ }
+        }
+        exportNotice('O modelo mudou. Calcule novamente para exportar o resultado atual.');
+        return false;
+      }
+      if(['EXPORT_CONFIRMATION_CHANGED','EXPORT_CONFIRMATION_REQUIRED'].includes(error.error)) {
+        forgetConsent(expectedUser||auth?.currentUser,requestId);
+        if(ownerUid===auth?.currentUser?.uid)pendingExport={uid:ownerUid,resume:user=>deliverLocal(result,user)};
+        exportNotice('O saldo ou a validade do benefício mudou. Confirme novamente a exportação.',{retry:()=>deliverLocal(result)});
+        return false;
+      }
+      if (['AUTH_REQUIRED', 'EMAIL_UNVERIFIED', 'NO_CREDITS'].includes(error.error)) {
+        if (!ownerUid || ownerUid === auth.currentUser?.uid) pendingExport = { uid: ownerUid, resume: user => deliverLocal(result, user) };
+        if (error.error === 'NO_CREDITS') commerceStep('credits_required');
+      } else commerceStep('export_failed');
+      if (started && (!error.status || error.status >= 500 || error.error === 'ACCOUNT_CHANGED')) {
         interrupted ??= { result, uid: ownerUid };
         exportNotice('A exportação foi interrompida. Retome o mesmo resultado para evitar outro débito.',
           { retry: () => deliverLocal(result) });
+        return false;
+      }
+      if (error.error === 'ACCOUNT_CHANGED') {
+        if (!interrupted) { pendingExport = undefined; preparedResults.delete(result); }
+        exportNotice(message(error), interrupted ? { retry: () => deliverLocal(interrupted.result) } : {});
         return false;
       }
       if (started && ['NO_CREDITS', 'ACCOUNT_BLOCKED', 'REQUEST_CONFLICT'].includes(error.error)) {
@@ -433,20 +870,71 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     } finally { exporting = false; }
   }
 
-  return { ready, open, openReferral, deliverLocal, async exportReport({ payload, requestId = makeId() } = {}) {
+  async function exportReport({ payload, requestId = makeId(), deliver } = {}, expectedUser = auth?.currentUser,
+    preparedBody = JSON.stringify({ toolId, requestId, payload })) {
     if (!await ready()) return null;
+    const user = expectedUser || auth.currentUser;
+    const ownerUid = user?.uid;
+    let started = false;
+    const resume = nextUser => {
+      if (ownerUid && nextUser?.uid !== ownerUid) { exportNotice(message({error:'ACCOUNT_CHANGED'})); return false; }
+      return exportReport({ payload, requestId, deliver }, nextUser, preparedBody);
+    };
     try {
-      await provision();
-      const response = await fetchImpl(url('export'), { method: 'POST', headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ toolId, requestId, payload }) });
-      if (!response.ok) throw Object.assign(new Error(), await response.json().catch(() => ({})));
+      requireUser(user);
+      await provision(user);
+      let body=preparedBody;
+      if(config.exportAuthorization) {
+        const input=JSON.parse(preparedBody),authorization=await confirmExport(input,user);
+        if(!authorization)return null;
+        body=JSON.stringify({...input,authorization});
+      }
+      const response = await authorizedFetch('export', { method: 'POST', body }, '', user, () => { started = true; });
+      if (!response.ok) throw Object.assign(new Error(), await response.json().catch(() => ({})), { status: response.status });
       if (!/^attachment;/i.test(response.headers.get('Content-Disposition') || '')) throw new Error('Arquivo indisponível. Tente novamente.');
-      return response.blob();
-    } catch (error) { try { await open(message(error)); } catch {} throw error; }
-  } };
+      const blob = await response.blob();
+      requireUser(user);
+      if (typeof deliver === 'function') {
+        await deliver(blob);
+        requireUser(user);
+        pendingExport = undefined;
+        commerceStep('export_delivered');
+      }
+      forgetConsent(user,requestId);
+      return blob;
+    } catch (error) {
+      if(['EXPORT_CONFIRMATION_CHANGED','EXPORT_CONFIRMATION_REQUIRED'].includes(error.error)) {
+        forgetConsent(user,requestId);
+        if(typeof deliver==='function'&&ownerUid===auth?.currentUser?.uid)pendingExport={uid:ownerUid,resume};
+        exportNotice('O saldo ou a validade do benefício mudou. Confirme novamente a exportação.',{retry:()=>resume(auth.currentUser)});
+        return null;
+      }
+      if (['AUTH_REQUIRED', 'EMAIL_UNVERIFIED', 'NO_CREDITS'].includes(error.error)) {
+        if (typeof deliver === 'function' && (!ownerUid || ownerUid === auth.currentUser?.uid)) {
+          pendingExport = { uid: ownerUid, resume };
+        }
+        if (error.error === 'NO_CREDITS') commerceStep('credits_required');
+      } else commerceStep('export_failed');
+      if (error.error === 'ACCOUNT_CHANGED') {
+        if (started && typeof deliver === 'function') {
+          pendingExport = { uid: ownerUid, resume, recovery: true };
+          exportNotice(message(error), { retry: async () => { try { await resume(auth.currentUser); } catch {} } });
+        } else exportNotice(message(error));
+        throw error;
+      }
+      try { await open(message(error)); } catch {}
+      throw error;
+    }
+  }
+  // provision is shared so tools with their own flow keep the first-touch referral of the wallet.
+  return { ready, open, openReferral, deliverLocal, exportReport, provision };
 }
 
 /** Authorizes the tool's normal delivery after its local generator has succeeded. */
-export function exportToolResult({ toolId, format, content, deliver }) {
+export function exportToolResult(result) {
+  const { toolId } = result;
   if (!localWallets.has(toolId)) localWallets.set(toolId, createToolCredits({ toolId, shared: true }));
-  return localWallets.get(toolId).deliverLocal({ format, content, deliver });
+  // Preserve the caller's result identity so its own retry action can resume
+  // an interrupted emission. A different result remains blocked by the wallet.
+  return localWallets.get(toolId).deliverLocal(result);
 }

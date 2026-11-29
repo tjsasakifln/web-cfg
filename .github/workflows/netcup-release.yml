@@ -87,7 +87,7 @@ jobs:
     name: immutable release package and attestation
     needs: [gates, pseo_gates]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
@@ -99,7 +99,7 @@ jobs:
           fetch-depth: 1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
@@ -126,6 +126,13 @@ jobs:
           # is locked, included in the immutable tarball and never installed on
           # the VPS during stage or promotion.
           npm ci --omit=dev --ignore-scripts --no-bin-links --prefix runtime/tools-commerce/deps
+          # Build the pinned Python scientific closure into this immutable
+          # release. No package installation or new service occurs on Netcup.
+          python3 -B runtime/science-tools/build_runtime.py
+          node --test runtime/science-tools/tests/platform.test.cjs
+          node --test runtime/science-tools/tests/http.test.mjs
+          OPENBLAS_NUM_THREADS=1 runtime/science-tools/python/bin/python3.12 -B runtime/science-tools/tests/test_mesh.py
+          python3 -B runtime/science-tools/tests/validate_runtime.py
           source_date_epoch=$(git show -s --format=%ct "$RELEASE_SHA")
           node_version=$(node --version)
           python_version=$(python3 --version | awk '{print $2}')
@@ -155,6 +162,11 @@ jobs:
           smoke=$(mktemp -d)
           tar -xzf "dist/netcup/$RELEASE_SHA/confenge-web-$RELEASE_SHA.tar.gz" -C "$smoke" --wildcards 'runtime/tools-commerce/*'
           node -e 'const {sdk}=require(process.argv[1]); for (const module of ["app","auth","firestore"]) sdk("firebase-admin/"+module)' "$smoke/runtime/tools-commerce/firebase.cjs"
+          tar -xzf "dist/netcup/$RELEASE_SHA/confenge-web-$RELEASE_SHA.tar.gz" -C "$smoke" --wildcards 'runtime/science-tools/*'
+          # Run from the extracted location with isolated Python and a scrubbed
+          # child environment, proving the interpreter is relocatable.
+          python3 -B "$smoke/runtime/science-tools/tests/validate_runtime.py"
+          rm -rf "$smoke"
       - name: Attest immutable deploy artifact
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
@@ -302,7 +314,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - name: Install the gated Lighthouse toolchain
         run: npm ci --ignore-scripts
@@ -459,7 +471,7 @@ jobs:
           }
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - name: Install the gated Lighthouse toolchain
         run: npm ci --ignore-scripts
@@ -535,6 +547,7 @@ jobs:
         id: atomic_promote
         env:
           GH_TOKEN: ${{ github.token }}
+          PORTAL_SETUP: ${{ secrets.CONFENGE_PORTAL_SETUP }}
           NETCUP_DEPLOY_HOST: ${{ secrets.NETCUP_DEPLOY_HOST }}
           NETCUP_DEPLOY_PORT: ${{ vars.NETCUP_DEPLOY_PORT }}
           NETCUP_DEPLOY_USER: ${{ secrets.NETCUP_DEPLOY_USER }}
@@ -560,6 +573,20 @@ jobs:
           target="$NETCUP_DEPLOY_USER@$NETCUP_DEPLOY_HOST"
           controller_ssh=()
           for option in "${ssh_options[@]}"; do controller_ssh+=("--ssh-option=$option"); done
+          # Bootstrap hashes are delivered directly to protected host storage.
+          # The file stays outside release archives and a rollback preserves it.
+          if [ -n "${PORTAL_SETUP:-}" ]; then
+            printf '%s' "$PORTAL_SETUP" | ssh "${ssh_options[@]}" "$target" '
+              set -eu
+              umask 077
+              directory=/var/lib/confenge-web/portal
+              install -d -m 0700 "$directory"
+              setup=$(mktemp "$directory/.setup.XXXXXX")
+              trap "rm -f -- \"$setup\"" EXIT
+              cat > "$setup"
+              mv -f -- "$setup" "$directory/setup.json"
+            '
+          fi
           python3 deploy/netcup/run_bundle_control.py \
             --bundle-directory "dist/netcup/$RELEASE_SHA" --sha "$RELEASE_SHA" \
             --target "$target" "${controller_ssh[@]}" --operation promote \
@@ -712,7 +739,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          name: netcup-runtime-acceptance-${{ github.sha }}
+          name: netcup-runtime-acceptance-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             build/reports/server-inventory-${{ github.sha }}.json
             build/reports/served-public-acceptance/
@@ -831,7 +858,7 @@ jobs:
         id: setup_node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - name: Install the capture dependencies
         id: dependencies

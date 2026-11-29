@@ -47,6 +47,10 @@ from scripts.pseo.reproducible import (  # noqa: E402
 )
 from scripts.pseo.schema import SnapshotError, validate_snapshot  # noqa: E402
 from scripts.pseo.validate import validate_all  # noqa: E402
+from scripts.site.csp_contract import (  # noqa: E402
+    MENU_LOAD_RECOVERY_BODY,
+    NO_JS_BOOTSTRAP_BODY,
+)
 from scripts.site.responsive_text import mark_opaque_tokens_in_html_text  # noqa: E402
 
 
@@ -215,6 +219,7 @@ def write_public_manifest(summary: dict, snap: dict) -> Path:
             "https://confenge.com.br/sitemap-index.xml",
             "https://confenge.com.br/sitemap.xml",
             "https://confenge.com.br/sitemap-inteligencia.xml",
+            "https://confenge.com.br/sitemap-planilhas.xml",
         ],
         "note": (
             "Public build marker only. Does not imply Google indexation. "
@@ -402,7 +407,8 @@ _TURNSTILE_WIDGET_RE = re.compile(
     r"(?i)\bclass\s*=\s*[\"'][^\"']*\bcf-turnstile\b[^\"']*[\"']"
 )
 _CURRENCY_BREAKABLE_GAP_RE = re.compile(r"R\$[\t\r\n ]+(?=\d)")
-_NO_JS_BOOTSTRAP = "<script>document.documentElement.classList.replace('no-js','js');</script>"
+_NO_JS_BOOTSTRAP = f"<script>{NO_JS_BOOTSTRAP_BODY}</script>"
+_MENU_LOAD_RECOVERY = f"<script>{MENU_LOAD_RECOVERY_BODY}</script>"
 _MAIN_SCRIPT_SRC_RE = re.compile(
     r'(?is)(<script\b[^>]*\bsrc=["\'])/script\.js(?:\?[^"\']*)?(["\'])'
 )
@@ -518,7 +524,7 @@ def mark_visible_opaque_tokens(html: str) -> str:
     )
 
 
-def ensure_progressive_enhancement_marker(html: str) -> str:
+def ensure_progressive_enhancement_marker(html: str, *, navigation_recovery: bool = True) -> str:
     """Give every shell a deterministic JS-on and useful JS-off state."""
     html_match = re.search(r"(?is)<html\b[^>]*>", html)
     if html_match is None:
@@ -550,6 +556,11 @@ def ensure_progressive_enhancement_marker(html: str) -> str:
         if head_match is None:
             raise RuntimeError("responsive_html_missing_head_element")
         html = html[:head_match.end()] + "\n" + _NO_JS_BOOTSTRAP + html[head_match.end():]
+    # A successful inline bootstrap does not mean the deferred menu bundle ran.
+    # Check after all DOMContentLoaded listeners so a failed bundle leaves the
+    # native, inline disclosures available instead of an inert Menu button.
+    if navigation_recovery and _MENU_LOAD_RECOVERY not in html and _NO_JS_BOOTSTRAP in html and 'menu-toggle' in html:
+        html = html.replace(_NO_JS_BOOTSTRAP, _NO_JS_BOOTSTRAP + _MENU_LOAD_RECOVERY, 1)
     return html
 
 
@@ -563,7 +574,11 @@ def normalize_responsive_public_html(public_root: Path) -> dict[str, int]:
         raw = path.read_text(encoding="utf-8")
         with_currency = atomize_visible_currency(raw)
         with_opaque_tokens = mark_visible_opaque_tokens(with_currency)
-        normalized = ensure_progressive_enhancement_marker(with_opaque_tokens)
+        relative = path.relative_to(public_root).as_posix()
+        normalized = ensure_progressive_enhancement_marker(
+            with_opaque_tokens,
+            navigation_recovery=not relative.startswith("analises-contratos-publicos/"),
+        )
         files += 1
         if with_currency != raw:
             currency_files += 1
@@ -579,6 +594,25 @@ def normalize_responsive_public_html(public_root: Path) -> dict[str, int]:
         "opaque_token_files": opaque_token_files,
         "marker_files": marker_files,
     }
+
+
+def refresh_final_public_csp(public_root: Path) -> bool:
+    """Rehash the final HTML, after progressive enhancement adds inline code.
+
+    The initial assembly hashes HTML before the no-JS bootstrap is injected.
+    Recalculate the published _site/_headers itself, not only the source
+    _headers, before reproducible artifact identity is stamped.
+    """
+    from scripts.site.csp_contract import apply_artifact_csp_hashes
+
+    headers = public_root / "_headers"
+    if not headers.is_file():
+        raise RuntimeError("final_public_csp_headers_missing")
+    previous = headers.read_text(encoding="utf-8")
+    updated = apply_artifact_csp_hashes(previous, public_root)
+    if updated != previous:
+        headers.write_text(updated, encoding="utf-8", newline="\n")
+    return updated != previous
 
 
 def fingerprint_main_script(public_root: Path) -> dict[str, str | int]:
@@ -895,13 +929,20 @@ def main(argv: list[str] | None = None) -> int:
     # Page owners supply title/description; this gate never rewrites the artifact.
     from scripts.site.search_metadata import synchronize as verify_search_metadata
 
-    search_metadata = verify_search_metadata(ROOT / PUBLIC_DIR_NAME)
+    search_metadata = verify_search_metadata(ROOT / PUBLIC_DIR_NAME, artifact=True)
     if not search_metadata["ok"]:
         errors.append("search_metadata_artifact:" + json.dumps(search_metadata, ensure_ascii=False))
 
     # Responsive token wrappers affect extracted word boundaries. Derive the
     # final Article metadata after every HTML transform and before tree hashing.
     final_word_counts = sync_article_word_counts(ROOT / PUBLIC_DIR_NAME)
+
+    # Assembly hashes the initial HTML. Responsive normalization later injects
+    # the exact no-JS bootstrap; the final artifact CSP must hash those bytes.
+    try:
+        refresh_final_public_csp(ROOT / PUBLIC_DIR_NAME)
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"final_public_csp_failed:{exc}")
 
     # Write identity, then hash the final publish tree, then stamp those hashes.
     repro_manifest: dict = {}

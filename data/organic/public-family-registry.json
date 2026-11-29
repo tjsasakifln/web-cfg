@@ -1,6 +1,6 @@
 {
   "schema_version": "public-family-registry-v1",
-  "as_of": "2026-11-12",
+  "as_of": "2026-11-23",
   "owner_issue": 300,
   "fail_closed": true,
   "purpose": "Declaração versionada das famílias públicas indexáveis de confenge.com.br. O gate de conversão é fail-closed: toda rota indexável varrida por _conversion_files() precisa pertencer a uma família declarada aqui, e a ação terminal declarada é conferida contra o HTML renderizado. Rota indexável sem família reprova o CI.",
@@ -41,7 +41,7 @@
   "families": [
     {
       "id": "marketplace-engenharia",
-      "visitor_job": "Encontrar um profissional de engenharia, preencher o perfil, solicitar e acompanhar uma proposta, contratar e avaliar a entrega; enquanto o serviço estiver indisponível, conversar com a CONFENGE pela triagem técnica.",
+      "visitor_job": "Profissional de engenharia ou arquitetura: criar a conta, enviar o perfil para revisão e responder a pedidos de proposta. Cliente: descrever o projeto na triagem técnica da CONFENGE enquanto não houver perfis publicados; com perfis publicados, pedir e acompanhar a proposta.",
       "profile": "commercial_content",
       "terminal_action": "capture_form_or_whatsapp",
       "match": {
@@ -57,7 +57,7 @@
       "declared_at": "2026-11-12",
       "owner_issue": 830,
       "debt": [],
-      "note": "Rota noindex até a implantação e a validação operacional descritas em docs/architecture/ADR-MARKETPLACE-001-engineering-services.md e docs/marketplace/operations.md. A declaração de família não autoriza indexação, cadastro, contratação ou pagamento. A ação terminal e os demais gates devem ser comprovados antes de qualquer futura indexação."
+      "note": "Indexável por decisão do fundador de 2026-11-26 (emenda ao ADR-MARKETPLACE-001): página dirigida primeiro ao cadastro de profissionais e, para o cliente, à triagem técnica. Pagamento online só é anunciado com paymentsEnabled=true. A indexação não autoriza preço, percentual de comissão, contagem de profissionais nem avaliações não comprovados. Reversão conforme a emenda."
     },
     {
       "id": "radar-mercado-publico",
@@ -164,7 +164,22 @@
       },
       "declared_at": "2026-09-05",
       "owner_issue": 577,
-      "debt": []
+      "debt": [],
+      "index_evidence": {
+        "substrate": "first_party_publication",
+        "not_applicable": [
+          "citable_source"
+        ],
+        "reason": "A página inicial é a apresentação institucional da própria CONFENGE e descreve seus serviços, ferramentas e canais. Não representa um registro adquirido de terceiros; a autoridade das afirmações é a constituição comercial e a taxonomia da empresa. Atualidade, segurança pública, identidade, conversão e demais verificações continuam aplicáveis.",
+        "authority": [
+          "docs/architecture/ADR-STRAT-002-confenge-canonical-public-surface.md",
+          "docs/architecture/ADR-STRAT-004-commercial-constitution-and-finite-portfolio.md",
+          "data/corporate/commercial-constitution.v1.json",
+          "data/corporate/taxonomy.v1.json"
+        ],
+        "declared_at": "2026-11-11",
+        "owner_issue": 577
+      }
     },
     {
       "id": "servicos-corporativos",
@@ -755,6 +770,26 @@
       "declared_at": "2026-08-24",
       "owner_issue": 61,
       "debt": []
+    },
+    {
+      "id": "analises-de-obra-workbench",
+      "visitor_job": "Executar uma análise de custos, contratos, condomínio, segurança do trabalho ou entrega técnica, conferir a memória e obter o resultado antes de solicitar ajuda.",
+      "profile": "commercial_content",
+      "terminal_action": "capture_form_or_whatsapp",
+      "match": {
+        "routes": [
+          "/ferramentas/analises-de-obra/"
+        ]
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-21",
+      "owner_issue": 865,
+      "debt": [],
+      "note": "Rota exata de execução interativa, noindex enquanto o catálogo /ferramentas/ permanece a entrada pública indexável. Sem autorização automática de revisão profissional, assinatura ou preço adicional."
     },
     {
       "id": "ferramentas",
@@ -1618,7 +1653,7 @@
       },
       "value_first_header_cta": {
         "mode": "local_fragment_before_contact",
-        "label": "Enviar meu PGR para revisão",
+        "label": "Solicitar revisão do PGR",
         "href": "#contato-revisao",
         "desktop_cta_id": "pgr-review-header",
         "mobile_cta_id": "pgr-review-mobile",
@@ -1912,6 +1947,64 @@
       }
     },
     {
+      "id": "ferramentas-modelos-mapas-vistoria",
+      "visitor_job": "Conferir um modelo 3D, preparar uma base geográfica ou registrar uma vistoria e encaminhar a necessidade de engenharia correspondente.",
+      "profile": "commercial_content",
+      "terminal_action": "capture_form_or_whatsapp",
+      "match": {
+        "routes": [
+          "/ferramentas/visualizador-step-iges/",
+          "/ferramentas/converter-shp-geojson/",
+          "/ferramentas/relatorio-fotografico-vistoria/",
+          "/ferramentas/criador-tour-360/",
+          "/ferramentas/medir-planta-pdf/",
+          "/ferramentas/croqui-de-obra/",
+          "/ferramentas/editor-svg/",
+          "/ferramentas/organizar-pranchas-pdf/",
+          "/ferramentas/visualizador-nuvem-pontos/",
+          "/ferramentas/diagrama-fluxo-de-obra/",
+          "/ferramentas/geoportal/"
+        ]
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-23",
+      "owner_issue": 577,
+      "debt": []
+    },
+    {
+      "id": "ferramentas-aec-runtime",
+      "visitor_job": "Executar o mapa ou o diagrama iniciado pela página pública de apresentação da ferramenta.",
+      "profile": "commercial_content",
+      "terminal_action": "capture_form_or_whatsapp",
+      "match": {
+        "routes": [
+          "/ferramentas/diagrama-fluxo-de-obra/runtime/",
+          "/ferramentas/geoportal/runtime/",
+          "/ferramentas/geoportal/runtime/views/both/",
+          "/ferramentas/geoportal/runtime/views/florianopolis/",
+          "/ferramentas/geoportal/runtime/views/none/",
+          "/ferramentas/geoportal/runtime/views/sao-jose/",
+          "/ferramentas/medir-planta-pdf/workbench/",
+          "/ferramentas/medir-planta-pdf/workbench/app/",
+          "/ferramentas/modelador-parametrico-3d/ambiente-leve/",
+          "/ferramentas/modelador-parametrico-3d/ambiente-leve/app/"
+        ]
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-23",
+      "owner_issue": 577,
+      "debt": [],
+      "note": "Endereços de execução independentes, fora do índice e dos sitemaps. Cada rota aponta para a sua página institucional e compartilhável de apresentação."
+    },
+    {
       "id": "ferramentas-e-guias-bim",
       "visitor_job": "Conferir um modelo, desenho ou levantamento, executar a tarefa com o próprio arquivo e conversar sobre revisão, compatibilização ou orçamento do projeto.",
       "profile": "commercial_content",
@@ -2079,6 +2172,78 @@
       "debt": [],
       "exemption_reason": "Área transacional autenticada, permanentemente fora da indexação. A descoberta e a consulta de disponibilidade acontecem em /projetos-prontos/. Condições e preço de uma futura compra são conferidos antes do aceite nesta área, sem compor uma página de aquisição orgânica.",
       "note": "Área legada de licença e arquivos condicionada a produto aprovado. Pedidos de elaboração sob encomenda usam recibo privado na própria página da oferta, sem expor dados no HTML público."
+    },
+    {
+      "id": "cad-freecad-aplicativo",
+      "visitor_job": "Modelar e editar arquivos localmente no ambiente paramétrico 3D, guardar uma cópia editável e preparar uma exportação técnica.",
+      "profile": "commercial_content",
+      "terminal_action": "capture_form_or_whatsapp",
+      "match": {
+        "routes": [
+          "/cad/freecad/"
+        ]
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-11",
+      "owner_issue": 827,
+      "debt": [],
+      "note": "Área de execução noindex acessada pela página indexável /ferramentas/modelador-parametrico-3d/. A declaração cobre somente a rota de execução; apresentação, descoberta e condições da ferramenta permanecem na página pública."
+    },
+    {
+      "id": "cad-freecad-fontes-licencas",
+      "visitor_job": "Consultar autoria, versões, licenças, código-fonte e instruções de reconstrução dos componentes distribuídos no modelador paramétrico 3D.",
+      "profile": "trust_or_legal",
+      "terminal_action": "none",
+      "match": {
+        "prefix": "/cad/freecad/creditos.html"
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-11",
+      "owner_issue": 827,
+      "debt": [],
+      "exemption_reason": "Avisos de autoria, fontes e licenças que acompanham a distribuição de software, sem oferta precificada ou captura comercial própria. O visitante consulta seus direitos e a proveniência dos componentes.",
+      "note": "Correspondência unitária com /cad/freecad/creditos.html, como o precedente /404.html: o registro usa o nome completo do arquivo porque match.routes exige barra final. O teste de escopo impede que outras páginas herdem esta família. A página de apresentação /ferramentas/modelador-parametrico-3d/ permanece indexável e fora desta classificação."
+    },
+    {
+      "id": "noticias-contratos-publicos",
+      "visitor_job": "Acompanhar contratações recentes de obras, projetos e infraestrutura, conferir valor e fonte e conhecer apoio técnico para a execução contratual.",
+      "profile": "commercial_content",
+      "terminal_action": "capture_form_or_whatsapp",
+      "match": {
+        "prefix": "/noticias/contratos-publicos/"
+      },
+      "intent_family": "executar_proteger_contrato_publico",
+      "canonical_service_family": "public_contract_execution",
+      "nucleus_id": "public_works_b2g",
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-19",
+      "owner_issue": 61,
+      "debt": [],
+      "index_evidence": {
+        "substrate": "external_record",
+        "not_applicable": [],
+        "reason": "Notícias derivadas de contratos PNCP confirmados pelo extra-cli, com valor tipado, identidade, fonte e datas conferidos antes de cada publicação pelo validador do HTML efetivamente servido.",
+        "authority": [
+          "docs/architecture/ADR-STRAT-002-confenge-canonical-public-surface.md",
+          "runtime/contract-news/validate.mjs",
+          "scripts/contract_news/pipeline.py"
+        ],
+        "declared_at": "2026-11-19",
+        "owner_issue": 61
+      },
+      "note": "O acervo é servido pelo runtime a partir de publicação durável. O censo estático inclui somente o índice vazio noindex usado para montagem e prévia. Cada publicação passa pelo mesmo schema e renderer Node antes da troca atômica do ponteiro; nenhuma revisão humana é alegada."
     }
   ]
 }

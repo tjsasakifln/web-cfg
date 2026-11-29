@@ -37,6 +37,7 @@ let contracts = [];
 let checkoutUrl = 'https://untrusted.example.invalid/pay';
 let checkoutError = '';
 let delayRequests = false;
+let catalogEmpty = false;
 const provider = {
   id: 'sel_frontendtest', name: 'Perfil de teste <img src=x onerror=alert(1)>',
   description: 'Perfil exclusivo de teste de navegador, usado para verificar a apresentação segura dos dados.',
@@ -60,6 +61,7 @@ async function api(req, res, url) {
     const q = url.searchParams.get('q');
     if (q === 'failure') return json(res, 503, { error: 'MARKETPLACE_UNAVAILABLE' });
     if (q === 'old') await new Promise(resolve => setTimeout(resolve, 150));
+    if (catalogEmpty && !q) return json(res, 200, { providers: [], count: 0, limit: 12, offset: 0 });
     return json(res, 200, { providers: q === 'empty' ? [] : [{ ...provider, name: q === 'current' ? 'Consulta mais recente' : q === 'old' ? 'Consulta ultrapassada' : provider.name }], count: q === 'empty' ? 0 : 1, limit: 12, offset: 0 });
   }
   if (op === 'provider') return json(res, 200, { provider });
@@ -181,6 +183,21 @@ async function auditAccessibility(stateName, visibleSelector) {
           .filter(animation => Number.isFinite(animation.effect?.getComputedTiming().endTime))
           .map(animation => animation.finished.catch(() => {})));
       });
+      const identity = await page.$eval(visibleSelector, surface => {
+        const control = surface.querySelector('input:not([type=checkbox],[type=radio])');
+        const primary = surface.querySelector('.button-primary');
+        const logo = document.querySelector('.site-header .brand img');
+        return {
+          logo: logo?.naturalWidth > 0 && logo.alt.includes('CONFENGE'),
+          menu: document.querySelector('.menu-toggle')?.textContent.trim() === 'Menu',
+          type: getComputedStyle(document.querySelector('main h1')).fontFamily.startsWith('"Archivo Var"'),
+          field: !control || getComputedStyle(control).fontFamily.startsWith('"Archivo Var"'),
+          action: !primary || getComputedStyle(primary).fontFamily.startsWith('"Archivo Var"'),
+          fits: document.documentElement.scrollWidth <= innerWidth,
+        };
+      });
+      assert.deepEqual(identity, { logo: true, menu: true, type: true, field: true, action: true, fits: true },
+        `CONFENGE design system at ${stateName}/${viewport.id}`);
       const filename = `axe-${stateName}-${viewport.id}`;
       await capture(`${filename}.png`);
       await page.addScriptTag({ content: axeSource });
@@ -217,13 +234,36 @@ try {
   await page.goto(url, { waitUntil: 'networkidle0' });
   await visible('#market-unavailable-actions');
   assert.equal(await page.$eval('#market-workbench', node => node.hidden), true);
-  assert.equal(await page.$eval('meta[name=robots]', node => node.content), 'noindex,follow');
+  assert.equal(await page.$eval('meta[name=robots]', node => node.content), 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
   assert.equal(await page.$eval('#market-unavailable-actions a', node => node.getAttribute('href')), '/triagem-tecnica/');
   assert.equal(count('providers'), 0, 'Disabled service does not pretend to search');
+  const registrationPath = '/profissionais/#cadastro-profissional';
+  for (const menu of ['.desktop-nav', '.mobile-nav']) {
+    assert.deepEqual(await page.$$eval(`${menu} [data-nav-group=servicos] [data-nav-destination]`, links => links
+      .filter(link => link.dataset.navDestination === 'marketplace' || link.dataset.navDestination === 'cadastro-profissional')
+      .map(link => link.getAttribute('href'))), ['/profissionais/', registrationPath]);
+  }
+  assert.equal(await page.$eval('[data-cta-id=marketplace-provider-signup-footer]', link => link.getAttribute('href')), registrationPath);
   await capture('unavailable-desktop.png');
   await auditAccessibility('unavailable', '#market-unavailable-actions');
 
   enabled = true; await page.click('#market-retry'); await visible('.market-provider-card');
+  await page.goto(`${origin}${registrationPath}`, { waitUntil: 'networkidle0' });
+  await visible('#market-auth-form');
+  assert.equal(await page.$eval('#market-auth-form input[value=provider]', node => node.checked), true);
+  assert.equal(await page.$eval('#market-mode-register', node => node.getAttribute('aria-pressed')), 'true');
+  await page.goto(url, { waitUntil: 'networkidle0' });
+  // An empty catalog routes demand to the intake and recruits professionals instead of ending the visit.
+  catalogEmpty = true; await page.reload({ waitUntil: 'networkidle0' }); await visible('.market-empty--catalog');
+  assert.equal(await page.$eval('#market-search-form', node => node.hidden), true, 'Empty catalog hides a search that cannot return results');
+  assert.equal(await page.$eval('.market-empty--catalog a.button-primary', node => node.getAttribute('href')), '/triagem-tecnica/');
+  assert.equal(await page.$eval('.market-empty--catalog a.button-primary', node => node.dataset.ctaId), 'marketplace-empty-intake');
+  await page.click('.market-empty--catalog button');
+  assert.equal(await page.$eval('#market-tab-account', node => node.getAttribute('aria-selected')), 'true', 'Empty catalog invites professionals to register');
+  assert.equal(await page.$eval('#market-auth-form input[value=provider]', node => node.checked), true);
+  assert.equal(await page.$eval('#market-mode-register', node => node.getAttribute('aria-pressed')), 'true');
+  catalogEmpty = false; await page.reload({ waitUntil: 'networkidle0' }); await visible('.market-provider-card');
+  assert.equal(await page.$eval('#market-search-form', node => node.hidden), false, 'Search returns once profiles exist');
   assert.match(await page.$eval('.market-provider-card', node => node.textContent), /Ainda sem avaliações/);
   assert.equal(await page.$$eval('.market-provider-card img', nodes => nodes.length), 0, 'Provider text is not executable HTML');
   assert.deepEqual(await page.$$eval('#market-request-intent option[value]:not([value=""])', nodes => nodes.map(node => node.value)), canonicalIntents, 'Public category IDs match the backend subset');
@@ -313,13 +353,18 @@ try {
   assert.match(await page.$eval('#market-request-list', node => node.textContent), /pagamento online ainda não está disponível/);
   assert.equal(count('checkout'), 0);
 
-  paymentsEnabled = true; await page.goto(`${url}?payment=success`, { waitUntil: 'networkidle0' }); await visible('.market-request-card');
+  paymentsEnabled = true;
+  await page.evaluate(() => history.replaceState(null, '', '#contratacoes'));
+  await page.reload({ waitUntil: 'domcontentloaded' }); await visible('.market-request-card');
+  const checkoutReturn = `${url}?session_id=cs_test_browser#contratacoes`;
+  await page.evaluate(returnUrl => history.replaceState(null, '', returnUrl), checkoutReturn);
+  await page.reload({ waitUntil: 'domcontentloaded' }); await visible('.market-request-card');
   assert.equal(contracts[0].status, 'accepted');
   assert.equal(await page.$eval('.market-state', node => node.textContent), 'Proposta aceita', 'Payment return URL cannot fabricate paid status');
   assert.match(await page.$eval('#market-request-list', node => node.textContent), /sem aguardar a conclusão/, 'Payment timing is explicit before checkout');
   await page.click('.market-request-action button');
   await page.waitForFunction(() => document.querySelector('.market-request-action [role=status]').textContent.includes('confirmar a resposta'));
-  assert.equal(page.url(), `${url}?payment=success`); assert.deepEqual(navigationAttempts, [], 'Untrusted payment redirect is refused');
+  assert.equal(page.url(), checkoutReturn); assert.deepEqual(navigationAttempts, [], 'Untrusted payment redirect is refused');
   checkoutError = 'PAYMENT_RECONCILIATION_REQUIRED'; await page.click('.market-request-action button');
   await page.waitForFunction(() => document.querySelector('.market-request-action button')?.textContent === 'Pagamento em conferência');
   assert.equal(await page.$eval('.market-request-action button', node => node.disabled), true, 'An interrupted payment requires reconciliation before another attempt');

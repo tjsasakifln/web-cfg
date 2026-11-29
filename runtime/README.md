@@ -195,10 +195,12 @@ header, path value, token or secret logging.
 GET /healthz proves only that the process can answer. It does not claim storage,
 Warmbly, Resend, Asaas or any other dependency is healthy.
 
-GET /ready re-evaluates the selected host-owned backend and performs an actual
-write/read/delete probe in production. A missing, unsafe or corrupt filesystem
-backend returns 503 and fails closed. Production never selects MemoryStore.
-Non-production can bind while readiness is false to support diagnosis.
+GET /ready checks configuration and access to the host-owned storage
+directories without traversing records or taking a writer lock. A missing or
+unsafe storage layout returns 503 in production. Production startup validates
+the record layout and lead idempotency indexes, then proves write access before
+binding. Record access continues to reject corrupt data. Non-production may
+bind while readiness is false to support diagnosis.
 
 GET /runtime-identity and GET /.well-known/runtime-info.json return the same
 public evidence:
@@ -216,7 +218,7 @@ It never returns environment keys, tokens, credentials, filesystem paths or PII.
 
 Production startup requires:
 
-- Node 22;
+- Node 22 for the Netcup production profile
 - the exact full 40-character git release SHA;
 - an explicit valid build timestamp;
 - safe bind configuration;
@@ -232,6 +234,22 @@ Production startup requires:
 The existing lead production policy additionally requires origin and Turnstile
 guards plus the private IP hash salt. The runtime calls that policy rather than
 duplicating it.
+
+## Recuperação de senha da Área do Cliente
+
+O cliente acessa a conta com a senha atual e cadastra um e-mail de recuperação.
+O endereço só se torna ativo depois de confirmado pelo link enviado. Ao
+esquecer a senha, usa o mesmo e-mail no login para receber um link de uso
+único, válido por 30 minutos. A redefinição revoga as sessões da conta cliente
+e não altera a conta da Intranet. Sem e-mail previamente confirmado, a conta
+existente ainda depende do procedimento de atendimento.
+
+A origem Netcup usa a configuração transacional existente
+`RESEND_API_KEY` e `RESEND_FROM`, com `ops@confenge.com.br` como remetente
+padrão. Os links usam a origem canônica. E-mail confirmado, estado de
+verificação e hashes de links ficam no SQLite persistente do portal.
+O cadastro é aditivo. Voltar a um release anterior preserva a nova senha
+porque a autenticação continua usando a mesma tabela de contas.
 
 ## Environment variables
 
@@ -301,7 +319,7 @@ run concurrently; see `deploy/netcup/README.md`.
 
 ## Local commands without Netlify CLI
 
-Use Node 22. Keep storage outside the repository:
+Use Node 24.12 or later within Node 24. Keep storage outside the repository:
 
     RUNTIME_LOCAL_STORE="$(mktemp -d)"
     chmod 700 "$RUNTIME_LOCAL_STORE"
