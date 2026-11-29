@@ -1624,6 +1624,7 @@
     },
     {
       "route": "assistencia-tecnica-pericia-trabalhista",
+      "contact_topic": "Assistência técnica trabalhista em SST",
       "journey": "pericia",
       "contact_id": "contato-assistencia-tecnica-pericia-trabalhista",
       "last_material_change": "2026-11-28",

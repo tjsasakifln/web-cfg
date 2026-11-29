@@ -114,7 +114,7 @@ def contextual_form_attributes(
         "data-journey": page["journey"],
         "data-origem": f"/{route}/",
         "data-origin-url": f"/{route}/",
-        "data-tema": topic or page["hero"]["title"],
+        "data-tema": topic or page.get("contact_topic") or page["hero"]["title"],
     }
     if asset_id:
         attributes["data-asset-id"] = asset_id

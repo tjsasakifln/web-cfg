@@ -228,7 +228,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
                     self.assertEqual(cta_href(document, cta_id), "/#contato")
                     self.assertNotIn("?", attrs["href"])
                     self.assertEqual(attrs["data-journey"], page["journey"])
-                    self.assertEqual(attrs["data-tema"], page["hero"]["title"])
+                    self.assertEqual(attrs["data-tema"], page.get("contact_topic") or page["hero"]["title"])
                     self.assertEqual(attrs["data-origem"], f"/{route}/")
                     self.assertEqual(attrs["data-origin-url"], f"/{route}/")
                     self.assertEqual(attrs["data-route-family"], route_families[route])
