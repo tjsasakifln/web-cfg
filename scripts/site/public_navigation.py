@@ -241,11 +241,8 @@ def _value_first_cta_anchor(relative_path: str, *, kind: str) -> str | None:
     )
 
 
-_PILLAR_CAPTURE_ID_RE = re.compile(r'\bid\s*=\s*["\']captura-pilar["\']', re.IGNORECASE)
-_PILLAR_HERO_CTA_RE = re.compile(
-    r'<a\b(?=[^>]*\bdata-cta-position\s*=\s*["\']pillar_hero["\'])'
-    r'(?=[^>]*\bhref\s*=\s*["\']#captura-pilar["\'])[^>]*>(?P<label>.*?)</a>',
-    flags=re.IGNORECASE | re.DOTALL,
+_PILLAR_CAPTURE_ID_RE = re.compile(
+    r'<(?:section|form)\b[^>]*\sid\s*=\s*["\']captura-pilar["\']', re.IGNORECASE,
 )
 
 
@@ -260,10 +257,23 @@ def _pillar_capture_cta_anchor(page_html: str, *, kind: str) -> str | None:
     """
     if not page_html or not _PILLAR_CAPTURE_ID_RE.search(page_html):
         return None
-    match = _PILLAR_HERO_CTA_RE.search(page_html)
-    if match is None:
-        return None
-    label = re.sub(r"\s+", " ", unescape(_TAG_RE.sub("", match.group("label")))).strip()
+    label = ""
+    for anchor in _ANCHOR_RE.findall(page_html):
+        opening = anchor.split(">", 1)[0]
+        if _attribute(opening, "href") != "#captura-pilar":
+            continue
+        if "button-primary" not in _attribute(opening, "class").split():
+            continue
+        # The legacy pillar hero uses its CTA ID alone. Its inline action
+        # may share the same ID, so a declared non-hero position takes precedence.
+        position = _attribute(opening, "data-cta-position")
+        if position not in {"pillar_hero", "offer_hero"} and (
+            position or _attribute(opening, "data-cta-id") != "pillar_hero"
+        ):
+            continue
+        label = _anchor_text(anchor)
+        if label:
+            break
     if not label:
         return None
     classes = (
@@ -380,7 +390,7 @@ def _canonicalize_header_cta(
 ) -> str:
     """Preserve versioned offer actions; normalize the generic shell CTA."""
 
-    value_first = _page_cta_anchor(relative_path, page_html, kind="desktop")
+    value_first = _value_first_cta_anchor(relative_path, kind="desktop")
     if value_first:
         return value_first
     if (
@@ -389,7 +399,9 @@ def _canonicalize_header_cta(
         and _attribute(anchor, "data-offer-id")
     ):
         return anchor
-    return _canonical_cta_anchor(kind="desktop")
+    return _pillar_capture_cta_anchor(
+        page_html, kind="desktop"
+    ) or _canonical_cta_anchor(kind="desktop")
 
 
 def _promote_sheet_header(html: str, relative_path: str) -> str:
