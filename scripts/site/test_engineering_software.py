@@ -1,0 +1,124 @@
+"""Public discovery and direct-contact contract for engineering software."""
+from __future__ import annotations
+
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+from xml.etree import ElementTree as ET
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = "https://confenge.com.br"
+SERVICE = "/servicos/software-sob-medida-engenharia/"
+SHEETS = "/conteudos/automatizar-planilhas-de-engenharia/"
+CAD_BIM = "/conteudos/automacao-cad-bim/"
+ROUTES = (SERVICE, SHEETS, CAD_BIM)
+
+
+class Page(HTMLParser):
+    def __init__(self, route):
+        super().__init__(convert_charrefs=True)
+        self.main = False
+        self.main_links = []
+        self.header_contact = []
+        self.meta = {}
+        self.canonical = []
+        self.feed((ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "main":
+            self.main = True
+        if self.main and tag == "a":
+            self.main_links.append(a)
+        if tag == "a" and a.get("data-value-first-cta") == "true":
+            self.header_contact.append(a.get("href"))
+        if tag == "meta" and "name" in a:
+            self.meta[a["name"]] = a.get("content", "")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical.append(a["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.main = False
+
+    @property
+    def destinations(self):
+        return {a.get("href") for a in self.main_links}
+
+
+def read_json(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize(
+    ("route", "tools"),
+    [
+        (SERVICE, {"/ferramentas/", "/ferramentas/planilhas/", "/cad/", "/bim/"}),
+        (SHEETS, {"/ferramentas/planilhas/", "/ferramentas/orcamento-de-obras/"}),
+        (CAD_BIM, {"/cad/", "/bim/", "/ferramentas/inventario-ifc/"}),
+    ],
+)
+def test_pages_are_discoverable_and_contact_is_contextual(route, tools):
+    page = Page(route)
+    url = SITE + route
+    assert page.canonical == [url]
+    assert page.header_contact == ["#contato-software", "#contato-software"]
+    assert "noindex" not in page.meta.get("robots", "").lower()
+    sitemap = ET.parse(ROOT / "sitemap.xml")
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    assert [value.text for value in sitemap.findall("sm:url/sm:loc", ns)].count(url) == 1
+    assert (ROOT / "sitemap.txt").read_text(encoding="utf-8").splitlines().count(url) == 1
+    assert tools <= page.destinations
+    if route != SERVICE:
+        assert SERVICE in page.destinations
+
+    contact = read_json("data/site/brand.json")["contact"]
+    for event, base in [("whatsapp_click", contact["whatsapp_base"]), ("email_click", "mailto:" + contact["email"])]:
+        channels = [a for a in page.main_links if a.get("data-event-name") == event]
+        assert len(channels) == 1
+        link = channels[0]
+        target = urlsplit(link["href"])
+        assert link.get("data-cta-id")
+        assert link["href"].split("?", 1)[0] == base
+        query = parse_qs(target.query)
+        assert url in query["text" if event == "whatsapp_click" else "body"][0]
+        assert "engenharia" in (query.get("text") or query["subject"])[0].lower()
+
+
+def test_existing_entry_points_keep_tool_and_guide_navigation():
+    for route in (
+        "/ferramentas/",
+        "/ferramentas/planilhas/",
+        "/cad/",
+        "/bim/",
+        "/ferramentas/orcamento-de-obras/",
+        "/ferramentas/analise-de-viga-continua/",
+        "/servicos/",
+    ):
+        links = [a for a in Page(route).main_links if a.get("href") == SERVICE]
+        assert len(links) == 1, route
+        assert links[0].get("data-navigation-link") == "true", route
+    assert {SHEETS, CAD_BIM} <= Page("/conteudos/").destinations
+    assert {SHEETS, CAD_BIM} <= Page(SERVICE).destinations
+
+
+def test_consultation_uses_existing_commercial_ownership():
+    matrix = read_json("data/corporate/intent-family-matrix.v1.json")
+    intent = next(i for i in matrix["intent_families"] if i["intent_family"] == "automatizar_rotina_engenharia")
+    assert intent["terminal_action"] == "REQUEST_SCOPE_REVIEW"
+    assert not intent["offer_ids"]
+    family = next(s for s in matrix["service_families"] if s["id"] == intent["canonical_service_family"])
+    assert family["operational_domain"] == "building_engineering_documentation"
+    registry = read_json("data/organic/public-family-registry.json")
+    for route in ROUTES:
+        match = [f for f in registry["families"] if route in f["match"].get("routes", [])]
+        assert len(match) == 1
+        record = match[0]
+        assert record["intent_family"] == intent["intent_family"]
+        assert record["canonical_service_family"] == family["id"]
+        assert record["nucleus_id"] == family["operational_domain"]
+        assert record["terminal_action"] == "whatsapp"
+        assert not record["debt"]

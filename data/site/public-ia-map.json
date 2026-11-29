@@ -151,7 +151,10 @@
     "/projetos-prontos/": "Projetos prontos",
     "/projetos-prontos/condicoes/": "Condições",
     "/projetos-prontos/pedidos/": "Meus pedidos",
-    "/noticias/contratos-publicos/": "Notícias de contratos públicos"
+    "/noticias/contratos-publicos/": "Notícias de contratos públicos",
+    "/servicos/software-sob-medida-engenharia/": "Software sob encomenda",
+    "/conteudos/automatizar-planilhas-de-engenharia/": "Automatizar planilhas de engenharia",
+    "/conteudos/automacao-cad-bim/": "Automação CAD e BIM"
   },
   "quality_baseline": {
     "source_git_head": "ec863006054684279baa45eb6c7ecc5f4e4d712f",

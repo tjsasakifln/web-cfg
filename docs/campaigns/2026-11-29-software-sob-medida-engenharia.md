@@ -1,0 +1,51 @@
+# Desenvolvimento de software sob medida para engenharia
+
+Decisão do fundador em 29/11/2026. `EXECUTE_NOW` na frente `INBOUND_ENGINE`
+para publicar a oferta e `VALIDATE` para avaliar sua procura. Alavancas de
+distribuição e receita. A hipótese é que quem testa uma ferramenta pública
+reconheça um trabalho que precisa repetir com critérios próprios e relate um
+caso viável. O mesmo percurso atende cada nova visita sem criar trabalho
+manual até haver consulta.
+
+## Percurso público
+
+- `/servicos/software-sob-medida-engenharia/` explica aplicações, escopo,
+  teste e entrega. A oferta é por proposta, sem preço ou checkout publicados.
+- `/conteudos/automatizar-planilhas-de-engenharia/` ajuda a escolher entre
+  melhorar o Excel, automatizar uma etapa e contratar um aplicativo.
+- `/conteudos/automacao-cad-bim/` trata de arquivos em lote, exceções e
+  conferência de propriedades. Não duplica os guias operacionais de formato.
+- Os três textos usam exemplos demonstrativos e apontam para ferramentas
+  prontas. Serviços e Biblioteca ligam as páginas novas. O catálogo oferece
+  acesso logo após os atalhos, e CAD, BIM, planilhas, orçamento e vigas
+  têm convites contextuais, sem mudar a execução das ferramentas.
+- Usar os canais institucionais de WhatsApp e e-mail. A mensagem identifica
+  a oferta e a página. Não solicitar arquivo nem cobrar pelo contato. O
+  visitante decide enviar a mensagem em seu aplicativo.
+
+## Responsabilidade, medição e reversão
+
+Aplicam-se as emendas de ADR-STRAT-002 e ADR-STRAT-004. O web-cfg publica o
+conteúdo e a descoberta em HTML. Não grava conversa externa, não envia
+mensagens e não cria origem comercial paralela. A carteira, a proposta e os
+resultados pertencem ao fluxo comercial existente.
+
+Os cliques usam identificadores estáticos por ponto de entrada. Abertura de
+WhatsApp ou e-mail não comprova envio, recebimento ou persistência. Não
+registrar conteúdo de mensagem, arquivo, fórmula ou dados pessoais nas
+medições do site. Na carteira, contar separadamente consultas recebidas,
+oportunidades com rotina e entrega definidas, propostas, contratos e valores
+recebidos. Qualificar frequência, esforço atual, disponibilidade dos dados e
+capacidade de entrega antes de propor prazo e valor. Se uma solução pronta
+atender, indicar a ferramenta adequada antes de propor desenvolvimento.
+
+Evidência técnica após release: SHA público, links de ida e volta, citações
+canônicas e sitemap, além dos canais com assunto certo e sem envio automático.
+A primeira leitura de demanda usa 28 dias completos após publicação, com o
+Search Console e a carteira quando disponíveis. Uma amostra pequena não
+sustenta concluir ganho ou ausência de demanda. Sem gerar variações de URL por
+palavra-chave, disciplina ou local.
+
+Reverter pelo fluxo canônico da Netcup com a release anterior ou pelo revert
+desta alteração. O commit não muda credenciais, coleta de dados, preços,
+créditos de ferramentas, pedidos ou exportações.

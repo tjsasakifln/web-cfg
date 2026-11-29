@@ -1,7 +1,7 @@
 {
   "schema": "confenge.public-intent-matrix/1.0",
   "contract": "CONFENGE_PUBLIC_INTENT_MATRIX/1.0.0",
-  "effective_at": "2026-10-14",
+  "effective_at": "2026-11-29",
   "routing_rule": "A situação e a decisão definem a família. A audiência é somente exemplo e nunca resolve rota ou oferta.",
   "operational_domains_note": "Os cinco núcleos da taxonomia são agrupamentos internos. Os nomes abaixo são famílias canônicas de serviço e situações públicas; não são sub-marcas.",
   "offer_id_semantics": {
@@ -84,6 +84,11 @@
       "id": "market_intelligence_research",
       "operational_domain": "public_works_b2g",
       "canonical_name_pt_br": "Inteligência de mercado e pesquisa baseada em contratações públicas"
+    },
+    {
+      "id": "engineering_software_custom_development",
+      "operational_domain": "building_engineering_documentation",
+      "canonical_name_pt_br": "Desenvolvimento de software sob medida para engenharia"
     }
   ],
   "intent_families": [
@@ -461,6 +466,23 @@
       "terminal_action": "REQUEST_SCOPE_REVIEW",
       "adjacent_intents": [],
       "disambiguation": "Pesquisa por proposta com decisão, recorte, entrega, insumos e direitos de uso delimitados. O agrupamento operacional de dados públicos não restringe o setor do comprador nem determina uma jornada de engenharia ou disputa de licitação. Oferta sem preço público e sem checkout; o contato não cria SKU, assinatura, exclusividade ou autorização outbound."
+    },
+    {
+      "intent_family": "automatizar_rotina_engenharia",
+      "public_wording": "Preciso automatizar a minha rotina de engenharia com as regras, arquivos ou modelos de entrega que uso no trabalho.",
+      "canonical_service_family": "engineering_software_custom_development",
+      "offer_ids": [],
+      "audience_examples": [
+        "profissionais de engenharia autônomos",
+        "escritórios de engenharia",
+        "equipes de projetos e obras"
+      ],
+      "terminal_action": "REQUEST_SCOPE_REVIEW",
+      "adjacent_intents": [
+        "projetar_revisar_compatibilizar",
+        "orcar_planejar_decidir"
+      ],
+      "disambiguation": "Desenvolvimento para uso profissional individual ou interno de uma equipe, com escopo e testes combinados em proposta. Distinto das ferramentas de uso imediato e da execução ou revisão de um projeto de engenharia."
     }
   ]
 }
