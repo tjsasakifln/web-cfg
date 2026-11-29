@@ -33,13 +33,16 @@ class ProjectHTMLParser(HTMLParser):
         self.jsonld: list[str] = []
         self._jsonld = False
         self._jsonld_buffer: list[str] = []
+        self._link: dict[str, str | None] | None = None
 
     def handle_starttag(self, tag: str, attrs) -> None:
         attributes = dict(attrs)
         if attributes.get("id"):
             self.ids.add(attributes["id"])
         if tag == "a":
+            attributes["text"] = ""
             self.links.append(attributes)
+            self._link = attributes
         elif tag == "img":
             self.images.append(attributes)
         elif tag == "h1":
@@ -51,10 +54,14 @@ class ProjectHTMLParser(HTMLParser):
             self._jsonld_buffer = []
 
     def handle_data(self, data: str) -> None:
+        if self._link is not None:
+            self._link["text"] = str(self._link["text"]) + data
         if self._jsonld:
             self._jsonld_buffer.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self._link = None
         if tag == "script" and self._jsonld:
             self.jsonld.append("".join(self._jsonld_buffer))
             self._jsonld = False
@@ -174,7 +181,7 @@ class TestProjectPages(unittest.TestCase):
                     link for link in parser.links
                     if link.get("data-event-name") == "project_cta_click"
                 ]
-                self.assertEqual(4, len(project_ctas))
+                self.assertEqual(5, len(project_ctas))
                 self.assertTrue(all(link.get("data-cta-id") for link in project_ctas))
                 self.assertTrue(all(link.get("data-cta-position") for link in project_ctas))
                 self.assertIn('<summary aria-label="Menu">', source)
@@ -241,13 +248,18 @@ class TestProjectPages(unittest.TestCase):
             with self.subTest(route=page["route"]):
                 parser = ProjectHTMLParser()
                 parser.feed(self.rendered[page["route"]])
-                for position in ("hero", "final"):
+                # Same label, same destination: header, hero and the call after the
+                # deliverables open the on-page contact section; only the final link
+                # leaves for the canonical form and says so.
+                for position, href, label in (
+                    ("hero", "#contato-projetos", "Solicitar proposta"),
+                    ("after-deliverables", "#contato-projetos", "Solicitar proposta"),
+                    ("final", "/#contato", "Preencher a solicitação de proposta"),
+                ):
                     link = next(link for link in parser.links if link.get("data-cta-id") == f"{page['id']}-{position}")
-                    destination = urlsplit(str(link["href"]))
-                    self.assertEqual("", destination.netloc)
-                    self.assertEqual("/", destination.path)
-                    self.assertEqual("contato", destination.fragment)
-                    self.assertEqual("", destination.query)
+                    self.assertEqual(href, link["href"])
+                    self.assertEqual(label, link["text"].strip())
+                    self.assertEqual(position, link.get("data-cta-position"))
                     self.assertEqual("projeto" if page.get("service_type") else "outro", link.get("data-journey"))
                     self.assertEqual(page.get("whatsapp_context") or page["breadcrumb"].lower(), link.get("data-tema"))
                     self.assertEqual(page["id"], link.get("data-route-family"))
