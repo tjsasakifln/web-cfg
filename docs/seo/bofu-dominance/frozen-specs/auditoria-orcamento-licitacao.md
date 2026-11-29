@@ -21,13 +21,13 @@ Encontrar itens que concentram risco de preço/BDI/referência e conhecer a marg
 | Field | Value |
 |---|---|
 | title | Auditoria de orçamento, BDI, SINAPI e preço | CONFENGE |
-| meta | BDI, deságio, exequibilidade, SINAPI, SICRO, composições próprias, cotações e data-base tratados como sistema econômico, não como preenchimento mecânico de planilha. |
+| meta | Vai disputar uma obra pública? Conferimos planilha, composições, SINAPI/SICRO, BDI e exequibilidade item a item, com memória de cálculo, antes de assinar a proposta. |
 | H1 | Auditoria de orçamento, BDI, SINAPI e preço |
 | canonical | https://confenge.com.br/auditoria-orcamento-licitacao/ |
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, Country, ContactPoint, Person, CollegeOrUniversity, CollectionPage, WebSite, ItemList, ListItem, Service, BreadcrumbList, FAQPage, Question, Answer |
 | og:title | Auditoria de orçamento, BDI, SINAPI e preço | CONFENGE |
-| content_sha256 | `6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a` |
+| content_sha256 | `ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1` |
 | hero CTA |  → `` |
 | when-not-to-hire | True |
 

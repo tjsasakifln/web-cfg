@@ -165,7 +165,7 @@
     "path": "/auditoria-orcamento-licitacao/",
     "html_rel": "auditoria-orcamento-licitacao/index.html",
     "title": "Auditoria de orçamento, BDI, SINAPI e preço | CONFENGE",
-    "meta_description": "BDI, deságio, exequibilidade, SINAPI, SICRO, composições próprias, cotações e data-base tratados como sistema econômico, não como preenchimento mecânico de planilha.",
+    "meta_description": "Vai disputar uma obra pública? Conferimos planilha, composições, SINAPI/SICRO, BDI e exequibilidade item a item, com memória de cálculo, antes de assinar a proposta.",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "canonical": "https://confenge.com.br/auditoria-orcamento-licitacao/",
     "og_title": "Auditoria de orçamento, BDI, SINAPI e preço | CONFENGE",
@@ -271,8 +271,8 @@
       "whatsapp_present": true,
       "form_count": 1
     },
-    "content_sha256": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
-    "bytes": 37715,
+    "content_sha256": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+    "bytes": 40099,
     "noindex": false
   }
 }
