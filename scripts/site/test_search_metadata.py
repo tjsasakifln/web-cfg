@@ -1,6 +1,7 @@
 """Adversarial checks for approved metadata and its regeneration boundary."""
 from copy import deepcopy
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -39,6 +40,24 @@ def graphs(text):
     return [node for match in sm.LD.finditer(text) for node in sm._nodes(json.loads(match.group(2)))]
 
 
+class DirectoryLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "div" and (self.depth or values.get("id") == "diretorio"):
+            self.depth += 1
+        if tag == "a" and self.depth:
+            self.hrefs.append(values.get("href"))
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.depth:
+            self.depth -= 1
+
+
 def test_all_approved_sources_are_stable_and_assets_exist():
     result = sm.synchronize(sm.ROOT)
     assert result == {"ok": True, "checked": 75, "audited_indexable": 256, "changed": [], "errors": []}
@@ -67,8 +86,9 @@ def test_recovered_commercial_guides_are_discoverable_and_keep_context(slug, ser
     xml_entries = parse_urlset_entries((sm.ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     assert sum(loc == canonical for loc, _ in xml_entries) == 1
     assert (sm.ROOT / "sitemap.txt").read_text(encoding="utf-8").splitlines().count(canonical) == 1
-    hub = (sm.ROOT / "conteudos/index.html").read_text(encoding="utf-8")
-    assert f'href="{route}"' in hub
+    directory = DirectoryLinks()
+    directory.feed((sm.ROOT / "conteudos/index.html").read_text(encoding="utf-8"))
+    assert directory.hrefs.count(route) == 1
 
     cta = re.search(rf'<a\s+[^>]*href="{re.escape(service)}#captura-pilar"[^>]*>', html)
     assert cta and f'data-origem="{route}"' in cta[0] and 'data-tema="' in cta[0]
