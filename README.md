@@ -1,35 +1,23 @@
 # CONFENGE | Engineering services website and digital tools
 
-Source repository for [confenge.com.br](https://confenge.com.br/), a Brazil-based engineering services website with public technical content, customer journeys and web tools. The codebase includes static pages, JavaScript and Node.js tooling, server-side runtime components, and automated tests for several business and website workflows.
+Source repository for [confenge.com.br](https://confenge.com.br/), the public site for CONFENGE's engineering, technical expertise and intelligence services in Brazil. The site pairs service and research pages with browser-based engineering tools. Public works is a specialist vertical within that portfolio.
 
-**Public product:** [CONFENGE website](https://confenge.com.br/) · **Technical overview:** [Engineering case study](docs/portfolio/CASE_STUDY.md) · **Maintainer's selected work:** [International portfolio](https://github.com/tjsasakifln/devflow/blob/main/PORTFOLIO.md)
+Start with the [engineering case study](docs/portfolio/CASE_STUDY.md) for a walkthrough of a visitor journey, the boundaries between systems and the release checks.
 
-## What is in this repository?
+## Where to start
 
 | Area | Where to start |
 | --- | --- |
-| Public website and service journeys | [`index.html`](index.html), [`projetos-prontos/`](projetos-prontos/), [`servicos/`](servicos/) |
-| Frontend assets | [`css/`](css/), [`js/`](js/), [`assets/`](assets/) |
+| Public pages and service journeys | [Homepage](index.html), [services](servicos/), [technical inquiry](triagem-tecnica/) |
 | Interactive tools | [`bim/`](bim/), [`cad/`](cad/), [`ferramentas/`](ferramentas/) |
-| Service-side code and integrations | [`runtime/`](runtime/), [`netlify/`](netlify/), [`supabase/`](supabase/) |
-| Tests and build tasks | [`tests/`](tests/), [`scripts/`](scripts/), [`package.json`](package.json) |
-| Architecture and operating guidance | [`docs/`](docs/), [`netlify.toml`](netlify.toml) |
+| Frontend assets | [`css/`](css/), [`js/`](js/), [`assets/`](assets/) |
+| Server-side code and host contract | [`runtime/`](runtime/), [runtime authority](docs/architecture/RUNTIME-AUTHORITY.md) |
+| Build and verification | [Package scripts](package.json), [site CI](.github/workflows/site-ci.yml), [release workflow](.github/workflows/netcup-release.yml) |
 
-The presence of a tool directory or test does not by itself prove that a feature is deployed, available to every visitor, or fully validated.
+The frontend uses HTML, CSS and JavaScript. Build and validation tasks use Node.js and Python. For a change, start with the project-specific checks in the package scripts and the gates in site CI.
 
-## Technical orientation
+## How to verify a release
 
-- **Frontend:** HTML, CSS and JavaScript.
-- **Tooling:** Node.js scripts, Python-based checks and automated tests; see [package.json](package.json) for available tasks.
-- **Delivery:** The repository includes Netlify configuration for previews and other deployment artifacts. **A GitHub merge must not be interpreted as proof that the canonical production environment was updated.**
-- **Testing:** Run the relevant documented project-specific checks. Do not assume a global test command covers every service or revenue-critical flow.
+The canonical site is served from Netcup through the Cloudflare edge. A merge to `main` starts the release workflow. To verify production, compare the expected revision with the [public build marker](https://confenge.com.br/.well-known/build-info.json) and check the affected live route. Netlify code and settings are kept for compatibility or legacy previews, not as the production deployment path.
 
-## Intended audience
-
-This repository serves the CONFENGE website and its operations. The public code and case study can also help engineering technology reviewers understand product constraints, workflow design and verification practices. Commercial operations, customer data and confidential integrations are outside the scope of public portfolio demonstrations.
-
-For career-oriented context and additional open projects, see [Tiago Sasaki's selected work](https://github.com/tjsasakifln/devflow/blob/main/PORTFOLIO.md).
-
-## Use and limitations
-
-This repository is not a turnkey product or a supported public API. Review all licensing, data rights, authentication, payment and security boundaries before reuse. Do not publish or reuse customer information, protected engineering deliverables, secrets or production credentials.
+This is the source of an operating website, not a turnkey product or a supported public API. The [maintainer's selected work](https://github.com/tjsasakifln/devflow/blob/main/PORTFOLIO.md) provides context on other projects.

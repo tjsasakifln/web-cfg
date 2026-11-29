@@ -1,37 +1,20 @@
-# CONFENGE website: engineering and product case study
+# CONFENGE website | From technical question to next step
 
-## Context
+Someone working on a project, a technical dispute or a public contract can have a concrete problem without knowing the name of the engineering service they need. The public site organizes this journey by situation. A visitor can read about the work, inspect a demonstrative deliverable or use a tool, then decide whether to ask CONFENGE for an assessment. The [canonical public surface decision](../architecture/ADR-STRAT-002-confenge-canonical-public-surface.md) records the rationale and limits of that design.
 
-CONFENGE operates a public website for engineering services and digital tools. The site must explain specialized engineering offerings, support inquiries and customer journeys, and preserve the difference between published information and authenticated or operational workflows.
+## A path a reviewer can follow
 
-**Public reference:** [confenge.com.br](https://confenge.com.br/)
+1. Open [services](https://confenge.com.br/servicos/) and choose a situation. This page is the entry to related services and resources, including specialist public works content.
+2. Follow [the tool directory](https://confenge.com.br/ferramentas/) or [the technical examples](https://confenge.com.br/casos/). A demonstrative example shows how a deliverable is structured. It does not imply client work or promise a result.
+3. Open [technical inquiry](https://confenge.com.br/triagem-tecnica/) to see how a visitor can describe the work. Reviewing the public journey does not require submitting the form.
 
-## Engineering and product challenges
+## How the system keeps its boundaries
 
-- Convey complex technical services in a form that visitors can understand and act on.
-- Organize a large set of service and topic pages without losing navigability.
-- Connect public interfaces to operational services and external integrations with clear boundaries.
-- Maintain SEO and accessibility considerations alongside functional tests.
-- Separate Git history, preview deployments and actual production verification.
-
-## Implementation evidence
-
-| Concern | Repository evidence |
+| Concern | Where to verify it |
 | --- | --- |
-| Public pages and navigation | [Homepage](../../index.html), [service paths](../../servicos/), [site assets](../../assets/) |
-| Browser-side behavior and UI | [JavaScript](../../js/), [styles](../../css/) |
-| Digital engineering tools | [BIM section](../../bim/), [CAD section](../../cad/) |
-| Runtime and integration boundaries | [Runtime](../../runtime/), [Netlify code](../../netlify/), [configuration](../../netlify.toml) |
-| Verification assets | [Tests](../../tests/), [scripts](../../scripts/), [package scripts](../../package.json) |
+| Service discovery and tools | [Service source](../../servicos/), [tool directory source](../../ferramentas/), [navigation checks](../../.github/workflows/navigation-discovery-qa.yml) |
+| Publication quality | [Site CI](../../.github/workflows/site-ci.yml) and [programmatic SEO gates](../../.github/workflows/pseo.yml) check the publication artifact and its public routes. |
+| Operational handoff | The site owns the visitor experience. Source data and commercial execution have separate owners under the [public surface decision](../architecture/ADR-STRAT-002-confenge-canonical-public-surface.md). An inquiry is not a proposal or a sale. |
+| Production evidence | The [release workflow](../../.github/workflows/netcup-release.yml) validates the exact Git revision and verifies the staged artifact before promotion. The [public build marker](https://confenge.com.br/.well-known/build-info.json) and affected public routes are the production readback. |
 
-These links show what can be inspected in source control. They are not substitutes for a live user test, security review or verified deployment log.
-
-## Limitations
-
-This case study makes **no unverified claims** about lead conversion rate, organic traffic, availability, payment success, production deployment of every feature or monetary results. Such statements require contemporaneous analytics, end-to-end evidence and appropriate authorization to disclose.
-
-The repository contains business-specific code; prospective collaborators should not treat it as a public playground or use it to access customer information.
-
-## Role and collaboration context
-
-The project combines engineering-domain requirements, product direction, web delivery and acceptance testing. For the maintainer's other projects and international collaboration interests, see [the selected portfolio](https://github.com/tjsasakifln/devflow/blob/main/PORTFOLIO.md).
+These sources let a reviewer trace the journey and test the boundaries. They do not establish traffic lift, conversion, payment success or revenue, or show that every tool in source control is live.
