@@ -1094,7 +1094,8 @@
       ],
       "inspection_field_rule": {
         "included_by_default": false,
-        "when_required": "visita pontual só se a proposta incluir local e propósito",
+        "when_required": "visita pontual só se a proposta incluir local e propósito; vistoria presencial no litoral catarinense, com agendamento; fora do litoral catarinense, visita, logística e registro profissional confirmados na proposta antes do aceite técnico",
+        "field_area": "litoral catarinense",
         "output": "registro da visita, se houver"
       },
       "method_standard": {
@@ -1159,8 +1160,24 @@
         "intervenção indefinida",
         "pedido para burlar regra condominial"
       ],
-      "readiness": "CAPACITY_UNKNOWN",
-      "wave_class": "WITHHELD_CAPACITY"
+      "founder_decisions": [
+        {
+          "decision_id": "FD-20261129-REFORMA-CAPACIDADE",
+          "decided_at": "2026-11-29",
+          "quote_pt_br": "Pode publicar litoral catarinense como área de atuação",
+          "effect": "Capacidade confirmada para vistoria presencial no litoral catarinense; fora dele a regra condicional permanece. A oferta sai de WITHHELD_CAPACITY para MODELED/MODEL_ONLY; modelar continua não sendo publicar o catálogo.",
+          "record": "docs/seo/2026-11-29-decisoes-do-fundador.md"
+        },
+        {
+          "decision_id": "FD-20261129-REFORMA-PRECO",
+          "decided_at": "2026-11-29",
+          "quote_pt_br": "preço na mediana dos concorrentes",
+          "effect": "Preço público do plano de reforma de uma unidade autorizado na rota /conteudos/laudo-de-reforma/. O price_model deste catálogo permanece sem valor público; a autoridade da exibição é a projeção de rota.",
+          "record": "data/commercial/renovation-plan-public-price.v1.json"
+        }
+      ],
+      "readiness": "MODELED",
+      "wave_class": "MODEL_ONLY"
     },
     {
       "offer_id": "asbuilt_document_reconciliation",

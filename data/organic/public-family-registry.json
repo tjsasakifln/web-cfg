@@ -1,6 +1,6 @@
 {
   "schema_version": "public-family-registry-v1",
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-29",
   "owner_issue": 300,
   "fail_closed": true,
   "purpose": "Declaração versionada das famílias públicas indexáveis de confenge.com.br. O gate de conversão é fail-closed: toda rota indexável varrida por _conversion_files() precisa pertencer a uma família declarada aqui, e a ação terminal declarada é conferida contra o HTML renderizado. Rota indexável sem família reprova o CI.",
@@ -1405,6 +1405,48 @@
         "declared_at": "2026-09-11",
         "owner_issue": 20260911
       }
+    },
+    {
+      "id": "laudo-de-reforma",
+      "visitor_job": "Entender quando a reforma de apartamento exige laudo, plano de reforma e ART pela NBR 16280, o que apresentar ao condomínio e contratar o plano de reforma de uma unidade com preço de entrada publicado.",
+      "profile": "priced_offer",
+      "terminal_action": "capture_form_or_whatsapp",
+      "match": {
+        "routes": [
+          "/conteudos/laudo-de-reforma/"
+        ]
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-29",
+      "owner_issue": 20261129,
+      "debt": [],
+      "index_evidence": {
+        "substrate": "first_party_publication",
+        "not_applicable": [
+          "official_live",
+          "citable_source"
+        ],
+        "reason": "Guia de primeira parte da CONFENGE sobre a documentação da reforma e oferta própria do plano de reforma de uma unidade. Preço público autorizado pelo fundador em 29/11/2026 na mediana dos concorrentes; checkout não autorizado.",
+        "authority": [
+          "data/commercial/renovation-plan-public-price.v1.json",
+          "docs/seo/2026-11-29-decisoes-do-fundador.md",
+          "data/corporate/intent-family-matrix.v1.json"
+        ],
+        "declared_at": "2026-11-29",
+        "owner_issue": 20261129
+      },
+      "intent_families": [
+        "receber_entregar_reformar"
+      ],
+      "canonical_service_families": [
+        "building_condition_documentation"
+      ],
+      "nucleus_id": "building_engineering_documentation",
+      "note": "Route-exact precede o prefixo editorial-library /conteudos/. O preço aparece com unidade-base e adicionais na mesma tela; o contato contextual é direto por WhatsApp e e-mail com a rota canônica no texto."
     },
     {
       "id": "engenharia-condominios",

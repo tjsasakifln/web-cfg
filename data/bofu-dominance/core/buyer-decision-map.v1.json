@@ -49,7 +49,7 @@
     },
     {
       "path": "data/organic/public-family-registry.json",
-      "sha256": "96a89c93ff4efd248541c15ba84d03925a3426de3a8b63efb45ad7aaa6353bce"
+      "sha256": "8e8adedd1a82acece57798f7091a7bbdef85165481c7b18bd67ad3faeafe1ac3"
     },
     {
       "path": "data/bofu-dominance/frozen-specs/query-ownership.json",

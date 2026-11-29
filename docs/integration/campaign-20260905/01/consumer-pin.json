@@ -2,7 +2,7 @@
   "campaign": "CONFENGE_MV_CAMPAIGN=01",
   "source": "CONFENGE_WEB",
   "catalog_contract": "CONFENGE_OFFER_CATALOG/2.0.0",
-  "catalog_hash": "sha256:d9d37af89c48b152b83e034680ff74882be9bb6b5808467014602a788ffb9e4d",
+  "catalog_hash": "sha256:a0c6cbde3e344f821aed52eb1f39c6147ad1e5657e98bb68624c05713a4277a3",
   "taxonomy_contract": "CONFENGE_CORPORATE_TAXONOMY/1.0.0",
   "taxonomy_hash": "sha256:d5e97c65ed564936a5a310dd1166f69e97c0648854bdc0782cd241c6ed33361b",
   "constitution_contract": "CONFENGE_COMMERCIAL_CONSTITUTION/1.0.0",
