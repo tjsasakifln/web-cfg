@@ -77,7 +77,7 @@ class PointCloudViewerTests(unittest.TestCase):
             with self.subTest(relative=relative):
                 canonical_bytes = (vendor / relative).read_bytes().replace(b"\r\n", b"\n")
                 self.assertEqual(hashlib.sha256(canonical_bytes).hexdigest(), digest)
-        for license_name in ("LICENSE-Potree.txt", "LICENSE-jQuery.txt", "LICENSE-Tween.txt", "LICENSE-Proj4js.md", "LICENSE-BinaryHeap.txt"):
+        for license_name in ("LICENSE-Potree.txt", "LICENSE-jQuery.txt", "LICENSE-Tween.txt", "LICENSE-Proj4js.txt", "LICENSE-BinaryHeap.txt"):
             self.assertTrue((vendor / license_name).is_file())
 
 
