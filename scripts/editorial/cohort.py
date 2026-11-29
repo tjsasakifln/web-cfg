@@ -15,20 +15,26 @@ FIRST_COHORT_IDS = (
 )
 FIRST_COHORT_SET = frozenset(FIRST_COHORT_IDS)
 
-# Eight reviewed pages stay noindex for a future, separately approved release.
+# Reviewed pages that stay noindex for a future, separately approved release.
+# DEC-B2G-20261129 (founder, item 6 "redirecionar"): five duplicates left this
+# backlog and became 301 migrations to the indexable owner of the same query.
 WAVE1_IDS = frozenset(
     {
         "guia-checklist-aditivo",
-        "guia-docs-reequilibrio",
-        "guia-glosa",
-        "guia-notificacao-atraso",
         "lei-art124-alteracao-obra",
         "lei-atraso-administracao",
         "lei-item-novo-desconto",
         "lei-parcela-incontroversa",
+    }
+)
+MIGRATED_IDS = frozenset(
+    {
+        "lei-limite-25-50",
+        "guia-docs-reequilibrio",
+        "guia-glosa",
+        "guia-notificacao-atraso",
         "lei-reequilibrio-reajuste",
         "lei-servico-sem-aditivo",
     }
 )
-MIGRATED_IDS = frozenset({"lei-limite-25-50"})
 REJECTED_IDS = frozenset({"jur-sumula-260-art"})
