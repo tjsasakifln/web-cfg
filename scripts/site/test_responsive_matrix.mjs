@@ -146,6 +146,13 @@ async function renderedGeometry(page, route, width) {
         const style = getComputedStyle(current);
         if (style.display === "none" || style.visibility === "hidden"
             || style.visibility === "collapse" || Number(style.opacity) === 0) return false;
+        // The current breadcrumb remains in the accessibility tree on mobile
+        // but is deliberately clipped. Do not count its 1px accessibility box
+        // as a visible starved column or exempt an unclipped breadcrumb.
+        if (current.matches(".breadcrumbs li[aria-current='page']")
+            && style.position === "absolute" && style.width === "1px"
+            && style.height === "1px" && style.overflow === "hidden"
+            && style.clipPath === "inset(50%)") return false;
       }
       const box = element.getBoundingClientRect();
       return box.width > 0 && box.height > 0;
