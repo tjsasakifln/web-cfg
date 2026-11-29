@@ -1,17 +1,18 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-29T04:36:24.860Z",
+  "measured_at": "2026-11-29T04:57:14.954Z",
   "measured_on": "2026-11-29",
-  "commit_sha": "e7ee43f59106dfbb313fc58618b446bad55b105f",
+  "commit_sha": "1aa1be3d3349462aa52373e6fd07411d2f059e4e",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "dba5082501d6d59d7741427206d3d0a6de3ce50154c39eaefe9f6194261d4117",
     "@control/scripts/site/measure_first_fold.mjs": "640885fc9f7a7ddfde0fc691e6689c951625ee35cba7d46f2c0360ace9d4a696",
     "acompanhamento-contratos-obras/index.html": "80bf550e4957d33ca1696845a9774c74a2958d2bf445cce831749de33f5b6f7b",
-    "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+    "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
+    "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
     "assets/editorial-article.css": "c3031fe6eb553540bfd70084e49c32bb9830a0c27009ed2d412e6f9446cbf012",
@@ -46,6 +47,7 @@
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
+    "conteudos/laudo-de-reforma/index.html": "4a3a880cba259b91b40122b6d674f22c8707f2649ce7521de3ff7ec673439cb5",
     "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
     "defesa-tecnica-contratos-publicos/index.html": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
@@ -55,12 +57,12 @@
     "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
     "index.html": "954561d120becd82bd401dc597afbd1e4b60db68d585246cac6629ec5891bbfe",
-    "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+    "medicoes-glosas-obras-publicas/index.html": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
     "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
     "projetos-prontos/index.html": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
-    "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
-    "script.js": "0947a374db58d447c0490717c359f219a90dd25c263abacd6ba4f717954cc8f3",
-    "servicos-obras-publicas/index.html": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
+    "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+    "script.js": "894bd31197353e8359888182d8c0f32a0f12d58fa396342fc4e6b931e08a84a8",
+    "servicos-obras-publicas/index.html": "cf768ac58dc25f7996bbbea20bfce0874723890ae23d2cb896433bef5b41e228",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
@@ -320,6 +322,194 @@
           "laudos",
           "planilhas",
           "tecnicos"
+        ]
+      }
+    },
+    {
+      "route": "/conteudos/laudo-de-reforma/",
+      "html_sha256": "4a3a880cba259b91b40122b6d674f22c8707f2649ce7521de3ff7ec673439cb5",
+      "measured_on": "2026-11-29",
+      "viewports": {
+        "1366x768": {
+          "viewport": "1366x768",
+          "roles": {
+            "eyebrow": {
+              "selector": "header .eyebrow",
+              "box": {
+                "top": 195,
+                "bottom": 214,
+                "left": 83,
+                "right": 1283,
+                "width": 1200,
+                "height": 20
+              },
+              "text": "Reforma em edificações"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 226,
+                "bottom": 353,
+                "left": 83,
+                "right": 632,
+                "width": 549,
+                "height": 126
+              },
+              "text": "Laudo de reforma de apartamento: plano, ART e NBR 16280"
+            },
+            "lead": {
+              "selector": ".content-lead",
+              "box": {
+                "top": 369,
+                "bottom": 466,
+                "left": 83,
+                "right": 728,
+                "width": 645,
+                "height": 97
+              },
+              "text": "O que o síndico pede como laudo de reforma, quando a NBR 16280:2024 exige plano e ART ou RRT, o que apresentar por tipo de obra e como contratar a documentação técnica da reforma."
+            },
+            "substance": {
+              "selector": ".authority-byline",
+              "box": {
+                "top": 482,
+                "bottom": 515,
+                "left": 83,
+                "right": 1283,
+                "width": 1200,
+                "height": 33
+              },
+              "text": "Por Tiago SasakiPublicado em 23 de novembro de 2026Atualizado em 29 de novembro de 2026"
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 515,
+                "bottom": 559,
+                "left": 83,
+                "right": 448,
+                "width": 365,
+                "height": 44
+              },
+              "text": "Ver preço e contratação do plano de reforma"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Ver preço e contratação do plano de reforma",
+              "href": "#contratar",
+              "box": {
+                "top": 515,
+                "bottom": 559,
+                "left": 83,
+                "right": 448,
+                "width": 365,
+                "height": 44
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        },
+        "390x844": {
+          "viewport": "390x844",
+          "roles": {
+            "eyebrow": {
+              "selector": "header .eyebrow",
+              "box": {
+                "top": 228,
+                "bottom": 248,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 20
+              },
+              "text": "Reforma em edificações"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 260,
+                "bottom": 344,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 84
+              },
+              "text": "Laudo de reforma de apartamento: plano, ART e NBR 16280"
+            },
+            "lead": {
+              "selector": ".content-lead",
+              "box": {
+                "top": 360,
+                "bottom": 498,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 138
+              },
+              "text": "O que o síndico pede como laudo de reforma, quando a NBR 16280:2024 exige plano e ART ou RRT, o que apresentar por tipo de obra e como contratar a documentação técnica da reforma."
+            },
+            "substance": {
+              "selector": ".authority-byline",
+              "box": {
+                "top": 514,
+                "bottom": 599,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 85
+              },
+              "text": "Por Tiago SasakiPublicado em 23 de novembro de 2026Atualizado em 29 de novembro de 2026"
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 599,
+                "bottom": 658,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 60
+              },
+              "text": "Ver preço e contratação do plano de reforma"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Ver preço e contratação do plano de reforma",
+              "href": "#contratar",
+              "box": {
+                "top": 599,
+                "bottom": 658,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 60
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        }
+      },
+      "category_repetition": {
+        "ok": true,
+        "reason": "cada_campo_acrescenta_palavra_de_conteudo",
+        "eyebrow_new": [
+          "edificacoes"
+        ],
+        "lead_new": [
+          "2024",
+          "apresentar",
+          "contratar",
+          "documentacao",
+          "exige",
+          "obra",
+          "pede",
+          "sindico",
+          "tecnica",
+          "tipo"
         ]
       }
     },
@@ -712,7 +902,7 @@
     },
     {
       "route": "/servicos-obras-publicas/",
-      "html_sha256": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
+      "html_sha256": "cf768ac58dc25f7996bbbea20bfce0874723890ae23d2cb896433bef5b41e228",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2115,7 +2305,7 @@
     },
     {
       "route": "/medicoes-glosas-obras-publicas/",
-      "html_sha256": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+      "html_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2319,7 +2509,7 @@
     },
     {
       "route": "/aditivos-obras-publicas/",
-      "html_sha256": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+      "html_sha256": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2729,7 +2919,7 @@
     },
     {
       "route": "/reequilibrio-obras-publicas/",
-      "html_sha256": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+      "html_sha256": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
