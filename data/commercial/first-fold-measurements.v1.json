@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-29T03:00:32.199Z",
+  "measured_at": "2026-11-29T03:58:24.822Z",
   "measured_on": "2026-11-29",
-  "commit_sha": "cc9c66e89ab7ee17ccfefce5f1d5ea42e797de1b",
+  "commit_sha": "ce0fa19fc09c8b2c8d844a54b6bca62fb4066e85",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -12,6 +12,7 @@
     "acompanhamento-contratos-obras/index.html": "80bf550e4957d33ca1696845a9774c74a2958d2bf445cce831749de33f5b6f7b",
     "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
+    "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
     "assets/editorial-article.css": "b0e2fe57e76e860bb885c7091caa74bbf46751d7ec54a717a2053b902faf2a1b",
@@ -46,6 +47,7 @@
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
+    "conteudos/laudo-de-reforma/index.html": "4a3a880cba259b91b40122b6d674f22c8707f2649ce7521de3ff7ec673439cb5",
     "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
     "defesa-tecnica-contratos-publicos/index.html": "30344d139d41569998d87c051d50de2fe422e550c9b0d4538d3b784d39e97919",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
@@ -320,6 +322,194 @@
           "laudos",
           "planilhas",
           "tecnicos"
+        ]
+      }
+    },
+    {
+      "route": "/conteudos/laudo-de-reforma/",
+      "html_sha256": "4a3a880cba259b91b40122b6d674f22c8707f2649ce7521de3ff7ec673439cb5",
+      "measured_on": "2026-11-29",
+      "viewports": {
+        "1366x768": {
+          "viewport": "1366x768",
+          "roles": {
+            "eyebrow": {
+              "selector": "header .eyebrow",
+              "box": {
+                "top": 195,
+                "bottom": 214,
+                "left": 83,
+                "right": 1283,
+                "width": 1200,
+                "height": 20
+              },
+              "text": "Reforma em edificações"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 226,
+                "bottom": 353,
+                "left": 83,
+                "right": 632,
+                "width": 549,
+                "height": 126
+              },
+              "text": "Laudo de reforma de apartamento: plano, ART e NBR 16280"
+            },
+            "lead": {
+              "selector": ".content-lead",
+              "box": {
+                "top": 369,
+                "bottom": 466,
+                "left": 83,
+                "right": 728,
+                "width": 645,
+                "height": 97
+              },
+              "text": "O que o síndico pede como laudo de reforma, quando a NBR 16280:2024 exige plano e ART ou RRT, o que apresentar por tipo de obra e como contratar a documentação técnica da reforma."
+            },
+            "substance": {
+              "selector": ".authority-byline",
+              "box": {
+                "top": 482,
+                "bottom": 515,
+                "left": 83,
+                "right": 1283,
+                "width": 1200,
+                "height": 33
+              },
+              "text": "Por Tiago SasakiPublicado em 23 de novembro de 2026Atualizado em 29 de novembro de 2026"
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 515,
+                "bottom": 559,
+                "left": 83,
+                "right": 448,
+                "width": 365,
+                "height": 44
+              },
+              "text": "Ver preço e contratação do plano de reforma"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Ver preço e contratação do plano de reforma",
+              "href": "#contratar",
+              "box": {
+                "top": 515,
+                "bottom": 559,
+                "left": 83,
+                "right": 448,
+                "width": 365,
+                "height": 44
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        },
+        "390x844": {
+          "viewport": "390x844",
+          "roles": {
+            "eyebrow": {
+              "selector": "header .eyebrow",
+              "box": {
+                "top": 280,
+                "bottom": 300,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 20
+              },
+              "text": "Reforma em edificações"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 312,
+                "bottom": 396,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 84
+              },
+              "text": "Laudo de reforma de apartamento: plano, ART e NBR 16280"
+            },
+            "lead": {
+              "selector": ".content-lead",
+              "box": {
+                "top": 412,
+                "bottom": 550,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 138
+              },
+              "text": "O que o síndico pede como laudo de reforma, quando a NBR 16280:2024 exige plano e ART ou RRT, o que apresentar por tipo de obra e como contratar a documentação técnica da reforma."
+            },
+            "substance": {
+              "selector": ".authority-byline",
+              "box": {
+                "top": 566,
+                "bottom": 651,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 85
+              },
+              "text": "Por Tiago SasakiPublicado em 23 de novembro de 2026Atualizado em 29 de novembro de 2026"
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 651,
+                "bottom": 710,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 60
+              },
+              "text": "Ver preço e contratação do plano de reforma"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Ver preço e contratação do plano de reforma",
+              "href": "#contratar",
+              "box": {
+                "top": 651,
+                "bottom": 710,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 60
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        }
+      },
+      "category_repetition": {
+        "ok": true,
+        "reason": "cada_campo_acrescenta_palavra_de_conteudo",
+        "eyebrow_new": [
+          "edificacoes"
+        ],
+        "lead_new": [
+          "2024",
+          "apresentar",
+          "contratar",
+          "documentacao",
+          "exige",
+          "obra",
+          "pede",
+          "sindico",
+          "tecnica",
+          "tipo"
         ]
       }
     },

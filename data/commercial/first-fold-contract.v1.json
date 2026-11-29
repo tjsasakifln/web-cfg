@@ -72,8 +72,12 @@
     {
       "route": "/conteudos/laudo-de-reforma/",
       "surface_class": "money_hub",
-      "evidence_state": "PENDING",
-      "measurement": null
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-11-29",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=353; substância técnica de y=482 a y=515; ação primária inteira de y=515 a y=559 em 1366x768, e de y=651 a y=710 em 390x844, dentro da dobra nos dois"
+      }
     },
     {
       "route": "/projetos-prontos/",
@@ -389,6 +393,13 @@
           }
         },
         {
+          "route": "/conteudos/laudo-de-reforma/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
           "route": "/projetos-prontos/",
           "primary_actions_in_fold": {
             "1366x768": 1,
@@ -589,6 +600,19 @@
             "compatibilizacao",
             "confenge",
             "contratacao"
+          ]
+        },
+        {
+          "route": "/conteudos/laudo-de-reforma/",
+          "ok": true,
+          "eyebrow_adds": [
+            "edificacoes"
+          ],
+          "lead_adds": [
+            "2024",
+            "apresentar",
+            "contratar",
+            "documentacao"
           ]
         },
         {
@@ -999,6 +1023,16 @@
             "projetosorcamentoinspecao",
             "publicas",
             "sstobras"
+          ]
+        },
+        {
+          "route": "/conteudos/laudo-de-reforma/",
+          "content_words": [
+            "2026",
+            "2026atualizado",
+            "novembro",
+            "sasakipublicado",
+            "tiago"
           ]
         },
         {
