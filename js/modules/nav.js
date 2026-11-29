@@ -965,6 +965,41 @@
       try { form.dispatchEvent(new Event('confenge:journeychange')); } catch (_) { /* no Event ctor */ }
     };
     const automaticMessageForTheme = (theme) => `Demanda relacionada a: ${theme}.\n\nContexto:\n`;
+    // CONVERSAO-20261128 (P1-3). O assunto que trouxe a pessoa ate o formulario
+    // da home ja viaja no campo oculto `tema`; esta linha so o torna visivel.
+    // Texto via textContent, a partir do valor saneado; nada novo e coletado.
+    const NEED_CONTEXT_SELECTOR = '[data-form-need-context]';
+    const removeNeedContext = () => {
+      try {
+        const existing = form && form.querySelector(NEED_CONTEXT_SELECTOR);
+        if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      } catch (_) { /* optional */ }
+    };
+    const renderNeedContext = () => {
+      try { paintNeedContext(); } catch (_) { /* optional: the hidden field still travels */ }
+    };
+    const paintNeedContext = () => {
+      if (!form || ownsResearchContext) return;
+      if (window.location.pathname !== '/') return;
+      const theme = String(form.querySelector('input[name="tema"]')?.value || '').trim();
+      // Identificadores de rota (ex.: "inspecao-diagnostico-edificacoes") nao
+      // sao texto para o visitante; so um assunto legivel aparece.
+      if (!theme || /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(theme)) { removeNeedContext(); return; }
+      let line = form.querySelector(NEED_CONTEXT_SELECTOR);
+      if (!line) {
+        line = document.createElement('p');
+        line.className = 'form-need-context';
+        line.setAttribute('data-form-need-context', '');
+        const anchor = form.querySelector('#contact-title');
+        if (anchor && anchor.parentNode === form) anchor.insertAdjacentElement('afterend', line);
+        else form.insertBefore(line, form.firstChild);
+      }
+      line.textContent = '';
+      line.appendChild(document.createTextNode('Pedido sobre: '));
+      const strong = document.createElement('strong');
+      strong.textContent = theme.slice(0, 120);
+      line.appendChild(strong);
+    };
     const clearSupersededNeedContext = () => {
       // `tema` e `jornada` descrevem a necessidade que trouxe a pessoa ate a
       // home. Uma escolha manual diferente em #estagio passa a ser a
@@ -982,6 +1017,7 @@
       const themeInput = form && form.querySelector('input[name="tema"]');
       const previousTheme = themeInput && themeInput.value;
       if (themeInput) themeInput.value = '';
+      removeNeedContext();
       if (mensagem && previousTheme) {
         const automatic = automaticMessageForTheme(previousTheme);
         if (mensagem.value === automatic) mensagem.value = '';
@@ -1054,6 +1090,7 @@
       // was denied even though the hidden journey already held the service.
       const journeyParam = fromUrl.jornada || storedPseo.jornada || storedPseo.journey;
       if (!ownsResearchContext && journeyParam) applyJourneyToForm(journeyParam);
+      renderNeedContext();
       const stage = form.querySelector('#estagio');
       if (stage) {
         let previousStage = stage.value || '';
@@ -1188,7 +1225,15 @@
         node = node.parentElement;
       }
     };
-    const focusAnchor = (el) => {
+    const focusAnchor = (target) => {
+      // CONVERSAO-20261128 (P1-1). Na secao de captura dos pilares, o foco da
+      // chegada vai ao formulario: o Tab seguinte e o primeiro campo, na mesma
+      // ordem em que o celular mostra a secao.
+      const captureForm = target && target.id === 'captura-pilar'
+        && typeof target.querySelector === 'function'
+        ? target.querySelector('form')
+        : null;
+      const el = captureForm || target;
       if (!el || typeof el.focus !== 'function' || typeof el.setAttribute !== 'function') return;
       revealDetails(el);
       if (el.contains && el.contains(document.activeElement)) return;
@@ -1307,7 +1352,10 @@
         || document.getElementById('contato');
       if (contact) {
         anchoredOnLoad = true;
-        goToAnchor(contact, true);
+        // CONVERSAO-20261128 (P1-3). Quem chega de outra pagina ja pediu o
+        // formulario: o salto e direto. A rolagem animada atravessava a home
+        // inteira (~10.000 px no celular) antes de mostrar o formulario.
+        goToAnchor(contact, false);
       }
     }
     if (!anchoredOnLoad) {

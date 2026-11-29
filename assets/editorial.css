@@ -179,6 +179,7 @@
 .nowrap{white-space:nowrap}
 .page-index+.article-layout,.page-index+.container>.article-layout,.container>.page-index+.article-layout{padding-top:.5rem}
 .phases+.plate,.list-ruled+.plate,.steps+.plate,.svc-chain+.plate{margin-top:clamp(1.5rem,3vw,2.5rem)}
+@media (max-width:700px){/* CONVERSAO-20261128: the current trail item repeated the H1 below it; it stays for assistive technology (aria-current) and leaves the visual first screen. */.breadcrumbs li[aria-current="page"]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}.breadcrumbs li:has(+li[aria-current="page"])>span[aria-hidden="true"]{display:none}}
 
 /* Service opening: need, work, document, next step ---------------------------- */
 .svc-open{padding:clamp(1.25rem,3vw,2.5rem) 0 clamp(1.5rem,3vw,2.5rem)}
@@ -225,6 +226,9 @@
 .contact-alt a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:720;color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .contact-alt a .icon{width:1em;height:1em}
 .contact-alt small{display:block;font-weight:400;font-size:var(--text-small);opacity:.85}
+
+/* Pillar capture on mobile: section title, form, then supporting copy -------- */
+@media (max-width:760px){/* CONVERSAO-20261128: the hero action lands on the form. HTML order stays; nav.js moves the arrival focus to the form. */.pillar-capture-grid{row-gap:0}.pillar-capture-grid>.pillar-capture-copy{display:contents}.pillar-capture-grid>.pillar-capture-copy>.eyebrow{order:-3}.pillar-capture-grid>.pillar-capture-copy>h2{order:-2;margin-bottom:16px}.pillar-capture-grid>.pillar-capture-form{order:-1;margin-bottom:28px}}
 
 /* Valuation: object and structure of the analysis, no market value ---------- */
 .valuation{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 3rem;align-items:start}

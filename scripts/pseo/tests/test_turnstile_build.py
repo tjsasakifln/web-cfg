@@ -286,3 +286,29 @@ def test_issue_440_every_tracked_capture_route_receives_turnstile(tmp_path: Path
             missing.append(rel)
     assert missing == []
     assert ready == len(rows)
+
+
+def test_inserted_slot_precedes_the_submit_button(tmp_path: Path) -> None:
+    # A challenge below the button stays out of sight; a tap on the button then
+    # posts without a token and the server refuses it (403 anti_abuse).
+    (tmp_path / "index.html").write_text(
+        '<form method="post" action="/.netlify/functions/lead">'
+        '<input name="nome"/><button type="submit">Enviar</button>'
+        '<p class="form-status" role="status"></p><p class="form-hint">Privacidade</p></form>\n',
+        encoding="utf-8",
+    )
+    configure_turnstile_site_key(tmp_path, PROD)
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert html.index('id="turnstile-slot"') < html.index('type="submit"')
+    assert html.index('id="turnstile-slot"') > html.index('name="nome"')
+
+
+def test_form_without_submit_control_keeps_slot_at_form_end(tmp_path: Path) -> None:
+    (tmp_path / "index.html").write_text(
+        '<form method="post" action="/.netlify/functions/lead"><input name="nome"/></form>\n',
+        encoding="utf-8",
+    )
+    configure_turnstile_site_key(tmp_path, PROD)
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert html.index('id="turnstile-slot"') > html.index('name="nome"')
+    assert html.index('id="turnstile-slot"') < html.index("</form>")

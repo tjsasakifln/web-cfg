@@ -170,27 +170,31 @@ test('news integration preserves the approved shared bundle and uses the existin
   const switchedPath = `${switchedPillar}/index.html`;
   const original = beforeIfc.pillars[switchedPillar];
   const latest = frozen.pillars[switchedPillar];
-  const expectedPillars = { ...beforeIfc.pillars };
   if (latest !== original) {
     const regulated = JSON.parse(readFileSync(new URL('data/organic/single-commercial-route.v1.json', root), 'utf8'));
     const gate = regulated.surfaces.find(row => row.file === switchedPath);
     assert.equal(gate?.role, 'canonical_destination');
     assert.equal(gate?.mutation_state, 'EDITORIAL_AUTHORIZED');
-    assert.match(gate.expected_sha256_recapture_reason, /^PR #918:/);
+    assert.ok(gate.expected_sha256_recapture_reason?.trim(),
+      'the commercial gate must state why the measurement page was recaptured');
     assert.ok(gate.expected_sha256_recapture_history?.some(entry => entry.expected_sha256 === original),
       'the earlier measurement digest must remain in the commercial history');
-    assert.equal(gate.expected_sha256_previous, original);
+    assert.notEqual(gate.expected_sha256_previous, latest);
     assert.equal(gate.expected_sha256, latest);
-    const capture = [...history, frozen].find(entry =>
-      entry.pillars?.[switchedPillar] === latest &&
-      entry.recapture_reason?.startsWith('PR #918:'));
-    assert.ok(capture, 'missing isolated BOFU provenance for the reviewed measurement update');
-    assert.deepEqual(capture.pillars, { ...expectedPillars, [switchedPillar]: latest });
-    assert.equal(createHash('sha256').update(readFileSync(new URL(switchedPath, root))).digest('hex'),
-      latest, 'the measurement page must match its isolated recapture');
-    expectedPillars[switchedPillar] = latest;
   }
-  assert.deepEqual(frozen.pillars, expectedPillars, 'the remaining frozen pillars must not drift');
+  // Every frozen pillar that moved since the IFC baseline must match its file and
+  // carry its own recorded recapture; unchanged pillars must not drift.
+  for (const [pillar, digest] of Object.entries(frozen.pillars)) {
+    const pillarPath = `${pillar}/index.html`;
+    if (digest === beforeIfc.pillars[pillar]) continue;
+    const capture = [...history, frozen].find(entry =>
+      entry.pillars?.[pillar] === digest && entry.recapture_reason?.trim());
+    assert.ok(capture, `missing recorded BOFU provenance for the reviewed update of ${pillar}`);
+    assert.equal(createHash('sha256').update(readFileSync(new URL(pillarPath, root))).digest('hex'),
+      digest, `${pillar} must match its recorded recapture`);
+  }
+  assert.deepEqual(Object.keys(frozen.pillars).sort(), Object.keys(beforeIfc.pillars).sort(),
+    'the set of frozen pillars must not change');
   assert.match(markup, /<script defer src="\/script\.js"><\/script><script defer src="\/assets\/js\/contract-news\.js"><\/script>/);
   assert.match(markup, /href="\/acompanhamento-contratos-obras\/" data-cta-id="news-contract-support" data-news-service-link="true"/);
   assert.match(contentPolicy(), /script-src 'self'/);

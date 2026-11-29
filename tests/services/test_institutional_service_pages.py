@@ -278,15 +278,15 @@ class InstitutionalServicePagesTest(unittest.TestCase):
         data = json.loads(source.read_text(encoding="utf-8"))
         pages = {page["route"]: page for page in data["pages"]}
 
-        for route in (
-            "avaliacao-imoveis-urbanos",
-            "assistencia-tecnica-pericia-trabalhista",
+        for route, date, label in (
+            ("avaliacao-imoveis-urbanos", "2026-11-28", "28 de novembro de 2026"),
+            ("assistencia-tecnica-pericia-trabalhista", "2026-11-28", "28 de novembro de 2026"),
         ):
             with self.subTest(route=route):
-                self.assertEqual(pages[route]["last_material_change"], "2026-10-12")
+                self.assertEqual(pages[route]["last_material_change"], date)
                 document = (ROOT / route / "index.html").read_text(encoding="utf-8")
                 self.assertIn(
-                    '<time datetime="2026-10-12">12 de outubro de 2026</time>',
+                    f'<time datetime="{date}">{label}</time>',
                     document,
                 )
                 block = re.search(
@@ -298,7 +298,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
                 webpage = next(
                     item for item in schema["@graph"] if item.get("@type") == "WebPage"
                 )
-                self.assertEqual(webpage["dateModified"], "2026-10-12")
+                self.assertEqual(webpage["dateModified"], date)
 
     def test_new_routes_keep_demonstrative_scope_and_contracting_boundaries(self):
         valuation = (ROOT / "avaliacao-imoveis-urbanos" / "index.html").read_text(
@@ -314,7 +314,8 @@ class InstitutionalServicePagesTest(unittest.TestCase):
             "finalidade",
             "data-base",
             "método",
-            "não anuncia avaliação rural, em massa ou fora do Brasil",
+            "avaliação rural ou em massa não integra esta oferta",
+            "Vistorias presenciais são realizadas na Grande Florianópolis",
             "Política de Privacidade",
         ):
             self.assertIn(phrase, valuation)
@@ -323,8 +324,9 @@ class InstitutionalServicePagesTest(unittest.TestCase):
             "Não há trabalhador, empresa, processo ou laudo real",
             "verificação de conflito",
             "sem assumir a representação jurídica ou a função do perito do juízo",
-            "Analisar esses documentos não significa elaborar novos programas",
-            "Esse serviço inclui elaborar PGR ou LTCAT?",
+            "examinados como prova",
+            "A elaboração ou atualização desses documentos é feita pela frente de segurança do trabalho",
+            "A assistência examina PGR, LTCAT e laudos da empresa?",
             "Política de Privacidade",
         ):
             self.assertIn(phrase, labor)

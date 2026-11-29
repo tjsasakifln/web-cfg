@@ -40,15 +40,15 @@ JOB = {
         "frontier": ("detecção", "documentação", "cálculo", "decisão"),
     },
     "atrasos-prorrogacao-obras-publicas": {
-        "phrase": "causa, responsabilidade, caminho crítico e registro contemporâneo",
+        "phrase": "prorrogação de prazo",
         "frontier": ("causa", "responsabilidade", "caminho crítico", "registro contemporâneo"),
     },
     "defesa-tecnica-contratos-publicos": {
-        "phrase": "subsídio técnico, não advocacia",
-        "frontier": ("subsídio técnico", "não advocacia"),
+        "phrase": "notificação, multa e sanção",
+        "frontier": ("notificação", "multa", "sanção"),
     },
     "acompanhamento-contratos-obras": {
-        "phrase": "rotina preventiva e recorrente",
+        "phrase": "rotina preventiva",
         "frontier": ("rotina preventiva", "recorrente"),
     },
 }

@@ -1,7 +1,7 @@
 format: frozen_patch_v1
 slug: medicoes-glosas-obras-publicas
 path: medicoes-glosas-obras-publicas/index.html
-content_sha256: 47e2588236e9e53361dc19779c15135356eca05d39aa5f6ad9549727f6cbca0c
+content_sha256: 0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5
 earliest_safe_action_at: 2026-09-16
 corresponding_issue: 128
 html_mutation_authorized: false
