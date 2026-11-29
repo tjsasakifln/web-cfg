@@ -379,6 +379,10 @@
           [
             "O que devo informar para pedir a revisão?",
             "Indique a disciplina, a fase, os arquivos disponíveis, a decisão a apoiar e o prazo desejado. Não é preciso conhecer previamente todas as verificações necessárias."
+          ],
+          [
+            "Vocês revisam projeto estrutural?",
+            "Sim. Em concreto armado, estrutura metálica e fundações, a revisão confronta ações, combinações e memória de cálculo com formas, armações e detalhes, e registra cada achado por prancha e revisão. Em instalações, confere critérios, dimensionamento e coerência entre plantas, diagramas e memoriais. O autor continua responsável pelo projeto."
           ]
         ]
       },
@@ -480,7 +484,7 @@
           ],
           [
             "Documentos e modelos",
-            "Pranchas, memoriais, planilhas e modelos vinculados às revisões efetivamente examinadas."
+            "Pranchas em PDF ou DWG, memoriais, planilhas e modelos BIM em IFC, vinculados às revisões efetivamente examinadas."
           ],
           [
             "Gestão de decisões",
