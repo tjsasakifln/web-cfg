@@ -123,10 +123,10 @@
   "frozen_siblings": [
     {
       "path": "conteudos/glosa-de-medicao-obra-publica/index.html",
-      "sha256": "9ac0cb5c9aa814c3adeb1fe3be300898d7819aa07f71696b9999b62cc0b6020d",
-      "sha256_previous": "ed1c84526935c73ab6982de949130295ac135241be42b0b232ddd34c95930da3",
-      "sha256_recaptured_at": "2026-10-03",
-      "sha256_recapture_reason": "CONFENGE-COMUNICACAO-INSTITUCIONAL-20261003: Corpo técnico, fatos, cálculos, títulos, fontes, datas, canonical, robots e destino comercial preservados. Saudação institucional nos prefills e wordCount derivado do texto visível; sem nova revisão humana alegada."
+      "sha256": "02ee2de76105f3e15c5e2b87c29cfbc60a502c82eb4f3a448d7070f331ed1e31",
+      "sha256_previous": "9ac0cb5c9aa814c3adeb1fe3be300898d7819aa07f71696b9999b62cc0b6020d",
+      "sha256_recaptured_at": "2026-11-28",
+      "sha256_recapture_reason": "CONVERSAO-20261128 (EXECUTE_NOW, frente INBOUND_ENGINE): correção de grafia visível na primeira dobra e nas perguntas: 'glosa de medicao' passa a 'glosa de medição' (14 ocorrências, inclusive no JSON-LD que espelha o texto visível) e a frase 'Reúna classificar glosa por quantidade, qualidade ou documentação e a organização de contrato antes de discutir mérito.' passa a 'Classifique a glosa por quantidade, qualidade ou documentação e organize os documentos do contrato antes de discutir o mérito.' Título, H1, fatos, cálculos, fontes, datas, canonical, robots, sitemap e destino comercial preservados; sem nova data; sem revisão humana independente alegada."
     },
     {
       "path": "conteudos/medicao-de-obra-publica-rejeitada/index.html",
