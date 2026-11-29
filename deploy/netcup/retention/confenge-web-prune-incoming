@@ -1,0 +1,132 @@
+#!/usr/bin/python3
+"""Remove the oldest CONFENGE web release bundles only while free space is low.
+
+Each deploy leaves a verified bundle in /opt/confenge-web/incoming/<sha>. They
+are rollback sources, so this job deletes as few as possible: it stops as soon
+as the filesystem that holds PostgreSQL has at least --target-free-bytes free.
+
+Never removed: the bundles of `current`, `rollback`, every release still
+extracted under releases/ (prune-extracted needs them), the --keep-newest most
+recent bundles, staging uploads and anything not owned by this user.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+
+sys.path.insert(0, "/opt/confenge-web/lib")
+import release_control as control
+
+SPACE_PATH = Path("/var/lib/postgresql")
+DEFAULT_TARGET = 60 * 1024**3
+DEFAULT_KEEP_NEWEST = 20
+
+
+def arrival(directory):
+    manifest = directory / "release-manifest.json"
+    try:
+        if not manifest.is_symlink() and manifest.is_file():
+            return manifest.stat().st_mtime_ns
+    except OSError:
+        pass
+    return directory.stat().st_mtime_ns
+
+
+def free_bytes():
+    return shutil.disk_usage(SPACE_PATH.resolve(strict=True)).free
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--target-free-bytes", type=int, default=DEFAULT_TARGET)
+    parser.add_argument("--keep-newest", type=int, default=DEFAULT_KEEP_NEWEST)
+    args = parser.parse_args()
+    if args.target_free_bytes <= 0 or args.keep_newest < 1:
+        raise SystemExit("target and keep-newest must be positive")
+
+    root = control.release_root()
+    incoming = root / "incoming"
+    releases = root / "releases"
+    if incoming.is_symlink() or releases.is_symlink():
+        raise control.ReleaseError("invalid release storage paths")
+    if incoming.stat().st_dev != SPACE_PATH.resolve(strict=True).stat().st_dev:
+        raise control.ReleaseError("incoming is not on the PostgreSQL filesystem")
+
+    with control.deploy_lock(root):
+        current = control.read_release_link(root, "current")
+        rollback = control.read_release_link(root, "rollback")
+        if not current:
+            raise control.ReleaseError("current release required for pruning")
+        extracted = {p.name for p in releases.iterdir() if control.FULL_SHA.fullmatch(p.name)}
+        protected = {current, rollback, *extracted} - {None}
+
+        bundles = []
+        for path in incoming.iterdir():
+            if not control.FULL_SHA.fullmatch(path.name):
+                continue  # .upload-* staging belongs to the deploy controller
+            if path.is_symlink() or not path.is_dir():
+                continue
+            bundles.append(path)
+        bundles.sort(key=arrival, reverse=True)
+        newest = {p.name for p in bundles[: args.keep_newest]}
+        candidates = [
+            p for p in reversed(bundles)  # oldest first
+            if p.name not in protected and p.name not in newest
+            and p.stat().st_uid == os.getuid()
+        ]
+
+        before = free_bytes()
+        plan, projected = [], before
+        for path in candidates:
+            if projected >= args.target_free_bytes:
+                break
+            size = sum(f.stat().st_blocks * 512 for f in path.iterdir() if f.is_file() and not f.is_symlink())
+            plan.append((path, size))
+            projected += size
+
+        print(json.dumps({
+            "mode": "apply" if args.apply else "plan",
+            "free_before": before, "target_free_bytes": args.target_free_bytes,
+            "bundles": len(bundles), "protected": len(protected | newest),
+            "eligible": len(candidates), "planned": [p.name for p, _ in plan],
+            "planned_bytes": sum(s for _, s in plan), "projected_free": projected,
+        }), flush=True)
+        if not args.apply or not plan:
+            return
+
+        removed, failures = [], []
+        for path, _ in plan:
+            if free_bytes() >= args.target_free_bytes:
+                break
+            try:
+                shutil.rmtree(path)
+                removed.append(path.name)
+            except OSError as exc:
+                failures.append(path.name)
+                print(f"could not prune {path.name}: {exc}", file=sys.stderr, flush=True)
+        after = free_bytes()
+        control.append_evidence(
+            root, "INCOMING_BUNDLES_PRUNED", current, rollback_sha=rollback,
+            target_free_bytes=args.target_free_bytes, keep_newest=args.keep_newest,
+            free_before=before, free_after=after, removed=removed, failed=failures,
+        )
+        print(json.dumps({"removed_count": len(removed), "failed": failures,
+                          "free_after": after}), flush=True)
+        if failures:
+            raise SystemExit(1)
+        if after < args.target_free_bytes:
+            print(json.dumps({"warning": "target not reached; nothing else eligible",
+                              "shortfall_bytes": args.target_free_bytes - after}), flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except control.ReleaseError as exc:
+        if str(exc) == "deploy lock busy; another host operation is active":
+            print("deployment active; pruning deferred")
+        else:
+            raise

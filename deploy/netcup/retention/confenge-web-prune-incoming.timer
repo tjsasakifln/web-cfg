@@ -1,0 +1,12 @@
+[Unit]
+Description=Hourly free-space watermark for CONFENGE web bundles
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=5min
+Unit=confenge-web-prune-incoming.service
+
+[Install]
+WantedBy=timers.target
