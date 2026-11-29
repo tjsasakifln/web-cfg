@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-29T03:35:43.604Z",
+  "measured_at": "2026-11-29T04:29:31.673Z",
   "measured_on": "2026-11-29",
-  "commit_sha": "88927a1cc99bdc1ae4695c9490589873efe315e5",
+  "commit_sha": "6e94c1fe4e1639134ddf602c411bb5ff5b7f0731",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -14,11 +14,11 @@
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
-    "assets/editorial-article.css": "c3031fe6eb553540bfd70084e49c32bb9830a0c27009ed2d412e6f9446cbf012",
-    "assets/editorial.css": "4a7652012b15989ae71fafb4cb8ee659530c667cabb47244bbf059f81517da23",
+    "assets/editorial-article.css": "b0e2fe57e76e860bb885c7091caa74bbf46751d7ec54a717a2053b902faf2a1b",
+    "assets/editorial.css": "7d20c2e78c5ccc3a56a77821d1efb11b10e68dd13fb278a452e0628fd05c86ec",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/home-10x.css": "95bb8e8fad9320f18c915969a3dacda9ef77f8d85fe5ed1b411f4f9ff2e7d0f2",
-    "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
+    "assets/home-base.css": "af809153d0808d8f4f009b52903833cf3b311e1cbcd7d34f0002f14cfd625ca8",
     "assets/js/ready-project-services.mjs": "c56c9e336fbfbc4c6f36c7781b88eeb29abb14f1781454b13004ac7d1f0bcefb",
     "assets/project-practices.css": "b6a3bf960cb7880cd4b3f2d4e53c08ba866e13201cdd3cdc7861f99874ef653a",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
@@ -47,19 +47,19 @@
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
     "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
-    "defesa-tecnica-contratos-publicos/index.html": "30344d139d41569998d87c051d50de2fe422e550c9b0d4538d3b784d39e97919",
+    "defesa-tecnica-contratos-publicos/index.html": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-b2g-expansao/index.html": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
     "diretoria-b2g/index.html": "6fd6bbe227edfda6423413d4c9e9c8ce75b0186451147972c9ef0bdee9c77d2d",
     "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "954561d120becd82bd401dc597afbd1e4b60db68d585246cac6629ec5891bbfe",
+    "index.html": "33418ba6f6273be2119276fc2ec84db1d9a1ba2ab0fe86f18f303d116bb309a0",
     "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
     "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
     "projetos-prontos/index.html": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
     "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
-    "script.js": "0947a374db58d447c0490717c359f219a90dd25c263abacd6ba4f717954cc8f3",
+    "script.js": "b20ff37bad972a5788360e5fd190b5a1f71400e8331741733c186c11a326165c",
     "servicos-obras-publicas/index.html": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
@@ -117,7 +117,7 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "954561d120becd82bd401dc597afbd1e4b60db68d585246cac6629ec5891bbfe",
+      "html_sha256": "33418ba6f6273be2119276fc2ec84db1d9a1ba2ab0fe86f18f303d116bb309a0",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -1190,8 +1190,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 238,
-                "bottom": 277,
+                "top": 267,
+                "bottom": 306,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1202,8 +1202,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 289,
-                "bottom": 399,
+                "top": 318,
+                "bottom": 428,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1214,8 +1214,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 415,
-                "bottom": 519,
+                "top": 444,
+                "bottom": 548,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1226,8 +1226,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 531,
-                "bottom": 573,
+                "top": 560,
+                "bottom": 602,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1238,8 +1238,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 716,
-                "bottom": 760,
+                "top": 744,
+                "bottom": 788,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1253,8 +1253,8 @@
               "text": "Solicitar o diagnóstico",
               "href": "#pedido-diagnostico",
               "box": {
-                "top": 716,
-                "bottom": 760,
+                "top": 744,
+                "bottom": 788,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1262,12 +1262,7 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [
-            {
-              "text": "Tirar uma dúvida pelo WhatsApp",
-              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20avaliar%20o%20Diagn%C3%B3stico%20de%20Expans%C3%A3o%20no%20Mercado%20P%C3%BAblico."
-            }
-          ],
+          "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
@@ -1392,8 +1387,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 168,
+                "bottom": 188,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1404,8 +1399,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 200,
+                "bottom": 299,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1416,8 +1411,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 414,
+                "top": 313,
+                "bottom": 443,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1428,8 +1423,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 434,
-                "bottom": 602,
+                "top": 463,
+                "bottom": 631,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1440,8 +1435,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 626,
-                "bottom": 670,
+                "top": 655,
+                "bottom": 699,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1455,8 +1450,8 @@
               "text": "Descrever a licitação",
               "href": "#captura-pilar",
               "box": {
-                "top": 626,
-                "bottom": 670,
+                "top": 655,
+                "bottom": 699,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1600,8 +1595,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 168,
+                "bottom": 188,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1612,8 +1607,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 237,
+                "top": 200,
+                "bottom": 266,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1624,8 +1619,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 251,
-                "bottom": 381,
+                "top": 280,
+                "bottom": 410,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1636,8 +1631,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 401,
-                "bottom": 569,
+                "top": 430,
+                "bottom": 598,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1648,8 +1643,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 593,
-                "bottom": 637,
+                "top": 622,
+                "bottom": 666,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1663,8 +1658,8 @@
               "text": "Descrever o orçamento",
               "href": "#captura-pilar",
               "box": {
-                "top": 593,
-                "bottom": 637,
+                "top": 622,
+                "bottom": 666,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2210,8 +2205,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 168,
+                "bottom": 188,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2222,8 +2217,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 200,
+                "bottom": 299,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2234,8 +2229,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 388,
+                "top": 313,
+                "bottom": 417,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2246,8 +2241,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 408,
-                "bottom": 528,
+                "top": 437,
+                "bottom": 557,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2258,8 +2253,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 552,
-                "bottom": 596,
+                "top": 581,
+                "bottom": 625,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2273,8 +2268,8 @@
               "text": "Descrever a medição",
               "href": "#captura-pilar",
               "box": {
-                "top": 552,
-                "bottom": 596,
+                "top": 581,
+                "bottom": 625,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2414,8 +2409,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 178,
+                "top": 168,
+                "bottom": 207,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2426,8 +2421,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 190,
-                "bottom": 324,
+                "top": 219,
+                "bottom": 352,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2438,8 +2433,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 337,
-                "bottom": 467,
+                "top": 366,
+                "bottom": 496,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2450,8 +2445,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 487,
-                "bottom": 655,
+                "top": 516,
+                "bottom": 684,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2462,8 +2457,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 679,
-                "bottom": 723,
+                "top": 708,
+                "bottom": 752,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2477,8 +2472,8 @@
               "text": "Descrever o aditivo",
               "href": "#captura-pilar",
               "box": {
-                "top": 679,
-                "bottom": 723,
+                "top": 708,
+                "bottom": 752,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2486,12 +2481,7 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [
-            {
-              "text": "Ver os 3 guias",
-              "href": "#guias"
-            }
-          ],
+          "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
@@ -2620,8 +2610,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 228,
-                "bottom": 267,
+                "top": 257,
+                "bottom": 296,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2632,8 +2622,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 279,
-                "bottom": 446,
+                "top": 308,
+                "bottom": 474,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2644,8 +2634,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 470,
-                "bottom": 574,
+                "top": 498,
+                "bottom": 603,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2656,8 +2646,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 710,
-                "bottom": 773,
+                "top": 739,
+                "bottom": 802,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2668,8 +2658,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 594,
-                "bottom": 638,
+                "top": 623,
+                "bottom": 667,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2683,8 +2673,8 @@
               "text": "Enviar meus dados",
               "href": "#captura-pilar",
               "box": {
-                "top": 594,
-                "bottom": 638,
+                "top": 623,
+                "bottom": 667,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2824,8 +2814,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 168,
+                "bottom": 188,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2836,8 +2826,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 200,
+                "bottom": 299,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2848,8 +2838,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 440,
+                "top": 313,
+                "bottom": 469,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2860,8 +2850,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 460,
-                "bottom": 652,
+                "top": 489,
+                "bottom": 681,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2872,8 +2862,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 676,
-                "bottom": 720,
+                "top": 705,
+                "bottom": 749,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2887,8 +2877,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 676,
-                "bottom": 720,
+                "top": 705,
+                "bottom": 749,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2896,12 +2886,7 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [
-            {
-              "text": "Ler a resposta direta",
-              "href": "#resposta"
-            }
-          ],
+          "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
@@ -2937,7 +2922,7 @@
     },
     {
       "route": "/defesa-tecnica-contratos-publicos/",
-      "html_sha256": "30344d139d41569998d87c051d50de2fe422e550c9b0d4538d3b784d39e97919",
+      "html_sha256": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -3032,8 +3017,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 228,
-                "bottom": 267,
+                "top": 257,
+                "bottom": 296,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3044,8 +3029,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 279,
-                "bottom": 413,
+                "top": 308,
+                "bottom": 441,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3056,8 +3041,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 437,
-                "bottom": 541,
+                "top": 465,
+                "bottom": 569,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3068,8 +3053,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 677,
-                "bottom": 740,
+                "top": 705,
+                "bottom": 768,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3080,8 +3065,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 561,
-                "bottom": 605,
+                "top": 589,
+                "bottom": 633,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3095,8 +3080,8 @@
               "text": "Enviar meus dados",
               "href": "#captura-pilar",
               "box": {
-                "top": 561,
-                "bottom": 605,
+                "top": 589,
+                "bottom": 633,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3233,8 +3218,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 168,
+                "bottom": 188,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3245,8 +3230,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 200,
+                "bottom": 299,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3257,8 +3242,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 446,
+                "top": 313,
+                "bottom": 474,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3269,8 +3254,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 458,
-                "bottom": 626,
+                "top": 486,
+                "bottom": 654,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3281,8 +3266,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 650,
-                "bottom": 694,
+                "top": 678,
+                "bottom": 722,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3296,8 +3281,8 @@
               "text": "Solicitar diagnóstico da operação",
               "href": "#captura-pilar",
               "box": {
-                "top": 650,
-                "bottom": 694,
+                "top": 678,
+                "bottom": 722,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3446,8 +3431,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 228,
-                "bottom": 267,
+                "top": 257,
+                "bottom": 296,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3458,8 +3443,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 279,
-                "bottom": 413,
+                "top": 308,
+                "bottom": 441,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3470,8 +3455,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 437,
-                "bottom": 515,
+                "top": 465,
+                "bottom": 543,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3482,8 +3467,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 651,
-                "bottom": 735,
+                "top": 679,
+                "bottom": 763,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3494,8 +3479,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 535,
-                "bottom": 579,
+                "top": 563,
+                "bottom": 607,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3509,8 +3494,8 @@
               "text": "Enviar meus dados",
               "href": "#captura-pilar",
               "box": {
-                "top": 535,
-                "bottom": 579,
+                "top": 563,
+                "bottom": 607,
                 "left": 18,
                 "right": 372,
                 "width": 353,

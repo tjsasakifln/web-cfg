@@ -146,9 +146,9 @@ def _proposal_href() -> str:
     return "/#contato"
 
 
-# Every "Solicitar proposta" on the page (header, mobile menu, hero and the
-# contextual call after the deliverables) opens the same on-page contact
-# section. Only the final form link leaves the page, with its own label.
+# The header and mobile menu open the on-page contact section, with every
+# channel. The hero and the contextual call after the deliverables open the
+# request form directly, as the event contract expects for project CTAs.
 LOCAL_PROPOSAL_HREF = "#contato-projetos"
 LOCAL_PROPOSAL_LABEL = "Solicitar proposta"
 FORM_PROPOSAL_LABEL = "Preencher a solicitação de proposta"
@@ -156,7 +156,7 @@ FORM_PROPOSAL_LABEL = "Preencher a solicitação de proposta"
 
 def _local_proposal_cta(page: dict[str, Any], *, position: str, css: str) -> str:
     return (
-        f'<a class="{css}" href="{LOCAL_PROPOSAL_HREF}" data-event-name="project_cta_click" '
+        f'<a class="{css}" href="{_proposal_href()}" data-event-name="project_cta_click" '
         f'{_contact_attrs(page)} data-cta-id="{esc(page["id"])}-{position}" '
         f'data-cta-position="{position}">{LOCAL_PROPOSAL_LABEL} {_icon("arrow")}</a>'
     )

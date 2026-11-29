@@ -252,8 +252,8 @@ class TestProjectPages(unittest.TestCase):
                 # deliverables open the on-page contact section; only the final link
                 # leaves for the canonical form and says so.
                 for position, href, label in (
-                    ("hero", "#contato-projetos", "Solicitar proposta"),
-                    ("after-deliverables", "#contato-projetos", "Solicitar proposta"),
+                    ("hero", "/#contato", "Solicitar proposta"),
+                    ("after-deliverables", "/#contato", "Solicitar proposta"),
                     ("final", "/#contato", "Preencher a solicitação de proposta"),
                 ):
                     link = next(link for link in parser.links if link.get("data-cta-id") == f"{page['id']}-{position}")
