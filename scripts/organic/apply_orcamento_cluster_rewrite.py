@@ -626,7 +626,7 @@ def page_exequib(html: str) -> str:
     html = replace_article(html, inner)
     return set_head(
         html,
-        title="Exequibilidade da proposta: o que comprovar | CONFENGE",
+        title="Proposta de obra abaixo de 75%: como comprovar a exequibilidade | CONFENGE",
         description="Como aplicar os 75% do art. 59 da Lei 14.133 na proposta, o que enviar na diligência e o que não misturar com reajuste.",
         h1="Exequibilidade da proposta: o que comprovar",
         lead="Abaixo de 75% do orçamento de referência, o art. 59 diz que a proposta de obra será considerada inexequível. A diligência pede composição, não índice de reajuste nem evento de matriz.",
@@ -694,6 +694,7 @@ def page_database(html: str) -> str:
     "Memória do primeiro aniversário e dos meses descobertos",
     "Distinção escrita entre reajuste, repactuação e reequilíbrio",
 ])}
+<p>Se o caso é aplicar a cláusula de reajuste ao saldo, o <a href="/servicos-obras-publicas/#entrega-21">Cálculo de Reajuste Contratual</a> faz a conta pela fórmula, pelo índice e pela data-base do contrato, com memória para o pedido.</p>
 </section>
 <section id="plano"><p class="eyebrow">Antes da primeira medição</p>
 <h2>Calendário que um terceiro reproduz</h2>
