@@ -12,8 +12,8 @@
 | https://confenge.com.br/aditivos-obras-publicas/ | True | — | Organization,Person,BreadcrumbList | Aditivos e serviços extras em obras públicas: documentar, precificar e decidir |
 | https://confenge.com.br/analises-contratos-publicos/ | True | — | Organization,Person,BreadcrumbList | Análises técnicas de contratos públicos |
 | https://confenge.com.br/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/ | True | — | Organization,Person,BreadcrumbList,Article; Três relógios de reajuste no mesmo instrumento de pavimentação em paralelepípedo | Três relógios de reajuste no mesmo instrumento de pavimentação em paralelepípedo |
-| https://confenge.com.br/assistencia-tecnica-pericia-trabalhista/ | True | — | BreadcrumbList | Assistência técnica trabalhista em SST |
-| https://confenge.com.br/assistencia-tecnica-pericial-engenharia/ | True | — | BreadcrumbList | Assistência técnica de engenharia em disputas |
+| https://confenge.com.br/assistencia-tecnica-pericia-trabalhista/ | True | — | BreadcrumbList | Assistência técnica em perícias de insalubridade e periculosidade |
+| https://confenge.com.br/assistencia-tecnica-pericial-engenharia/ | True | — | BreadcrumbList | Assistência técnica em perícias de engenharia |
 | https://confenge.com.br/atrasos-prorrogacao-obras-publicas/ | True | — | Organization,Person,BreadcrumbList | Atrasos e prorrogações: causa, responsabilidade, caminho crítico e registro contemporâneo |
 | https://confenge.com.br/auditoria-orcamento-licitacao/ | True | — | Organization,Person,BreadcrumbList | Auditoria de orçamento, BDI, SINAPI e preço |
 | https://confenge.com.br/avaliacao-imoveis-urbanos/ | True | — | BreadcrumbList | Avaliação de imóveis urbanos |

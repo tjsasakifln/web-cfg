@@ -280,7 +280,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
 
         for route, date, label in (
             ("avaliacao-imoveis-urbanos", "2026-11-28", "28 de novembro de 2026"),
-            ("assistencia-tecnica-pericia-trabalhista", "2026-10-12", "12 de outubro de 2026"),
+            ("assistencia-tecnica-pericia-trabalhista", "2026-11-28", "28 de novembro de 2026"),
         ):
             with self.subTest(route=route):
                 self.assertEqual(pages[route]["last_material_change"], date)
@@ -324,8 +324,9 @@ class InstitutionalServicePagesTest(unittest.TestCase):
             "Não há trabalhador, empresa, processo ou laudo real",
             "verificação de conflito",
             "sem assumir a representação jurídica ou a função do perito do juízo",
-            "Analisar esses documentos não significa elaborar novos programas",
-            "Esse serviço inclui elaborar PGR ou LTCAT?",
+            "examinados como prova",
+            "A elaboração ou atualização desses documentos é feita pela frente de segurança do trabalho",
+            "A assistência examina PGR, LTCAT e laudos da empresa?",
             "Política de Privacidade",
         ):
             self.assertIn(phrase, labor)

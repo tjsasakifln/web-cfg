@@ -191,9 +191,33 @@ def render_inspection_paths(page: dict, document: str) -> str:
     return f'''<section aria-labelledby="inspection-paths-title" class="sec sec--soft" id="situacoes-inspecao"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">{esc(page['situations_intro']['kicker'])}</span><h2 class="t-editorial" id="inspection-paths-title">{esc(page['situations_intro']['title'])}</h2><p>{esc(page['situations_intro']['intro'])}</p></header><ol class="list-ruled">{cards}</ol></div></section>'''
 
 
+def render_rich_text(value: object) -> str:
+    """Render a plain string or a list of text segments and local links.
+
+    A segment is either a string or ``{"label": ..., "href": ...}``. Links are
+    restricted to local paths so a data edit cannot point visitors off-site.
+    """
+    if isinstance(value, str):
+        return esc(value)
+    if not isinstance(value, list):
+        raise ValueError("rich text must be a string or a list of segments")
+    parts = []
+    for segment in value:
+        if isinstance(segment, str):
+            parts.append(esc(segment))
+        elif isinstance(segment, dict) and {"label", "href"} <= segment.keys():
+            parts.append(
+                f'<a class="text-link" href="{esc(local_bridge_href(segment["href"]))}">'
+                f'{esc(segment["label"])}</a>'
+            )
+        else:
+            raise ValueError(f"invalid rich text segment: {segment!r}")
+    return "".join(parts)
+
+
 def render_grid(block: dict, section_id: str, soft: bool = False) -> str:
     cards = "\n".join(
-        f"<article><h3>{esc(title)}</h3><p>{esc(text)}</p></article>"
+        f"<article><h3>{esc(title)}</h3><p>{render_rich_text(text)}</p></article>"
         for title, text in block["items"]
     )
     section_class = "sec sec--soft" if soft else "sec"
@@ -223,14 +247,18 @@ def render_deliverables(block: dict, section_id: str, legacy_anchor_ids: list[st
 
 def render_engagement(block: dict, section_id: str) -> str:
     items = "\n".join(
-        f"<li><b>{esc(title)}.</b> {esc(text)}</li>" for title, text in block["items"]
+        f"<li><b>{esc(title)}.</b> {render_rich_text(text)}</li>" for title, text in block["items"]
     )
-    bridge = block.get("market_intelligence_bridge")
+    bridge = block.get("bridge") or block.get("market_intelligence_bridge")
     bridge_html = ""
     if bridge:
         href = local_bridge_href(bridge.get("href"))
+        cta_attr = (
+            f' data-cta-id="{esc(bridge["cta_id"])}" data-cta-position="engagement"'
+            if bridge.get("cta_id") else ""
+        )
         bridge_html = (
-            f'<p>{esc(bridge["before_link"])}<a href="{esc(href)}">'
+            f'<p>{esc(bridge["before_link"])}<a{cta_attr} href="{esc(href)}">'
             f'{esc(bridge["link_label"])}</a>{esc(bridge["after_link"])}</p>'
         )
     return f'''<section aria-labelledby="{section_id}-title" class="sec sec--soft" id="{section_id}">
@@ -265,9 +293,17 @@ def strip_empty_client_frame(section: str) -> str:
 def render_related_guides(block: dict) -> str:
     if not block:
         return ""
+    def guide_item(index: int, item: list) -> str:
+        title, text, href, *rest = item
+        label = rest[0] if rest else "Ler orientação"
+        return (
+            f'<li><span class="list-ruled__index">{index:02d}</span><div><h3>{esc(title)}</h3>'
+            f'<p>{esc(text)}</p><p><a class="text-link" href="{esc(local_bridge_href(href))}">'
+            f'{esc(label)}</a></p></div></li>'
+        )
+
     items = "\n".join(
-        f'<li><span class="list-ruled__index">{index:02d}</span><div><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a class="text-link" href="{esc(href)}">Ler orientação</a></p></div></li>'
-        for index, (title, text, href) in enumerate(block["items"], 1)
+        guide_item(index, item) for index, item in enumerate(block["items"], 1)
     )
     tool_link = ""
     if tool := block.get("tool"):
@@ -278,7 +314,7 @@ def render_related_guides(block: dict) -> str:
         )
     return f'''<section aria-labelledby="guias-relacionados-title" class="sec sec--soft" id="guias-relacionados">
 <div class="container">
-<header class="sec-head sec-head--split"><span class="t-kicker">Orientação para contratar</span><h2 class="t-editorial" id="guias-relacionados-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
+<header class="sec-head sec-head--split"><span class="t-kicker">{esc(block.get('kicker', 'Orientação para contratar'))}</span><h2 class="t-editorial" id="guias-relacionados-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
 <ol class="list-ruled">{items}</ol>{tool_link}
 </div></section>'''
 
@@ -300,6 +336,49 @@ def render_technical_figures(block: dict) -> str:
 <header class="sec-head sec-head--split"><span class="t-kicker">{esc(block['kicker'])}</span><h2 class="t-editorial" id="provas-pacote-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
 {''.join(figures)}
 </div></section>'''
+
+
+CONTACT_FORM_LABEL = "Preencher a solicitação"
+WHATSAPP_LABEL = "Conversar pelo WhatsApp"
+
+
+def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
+    """Make the contextual request form the primary visible action.
+
+    The previous block carried WhatsApp as the green primary button, so the
+    proposal CTA landed on a control that silently opened wa.me. The form link
+    now leads, keeps the ``<route>-contact-calm`` id used by attribution, and
+    WhatsApp, e-mail and telephone follow as explicitly named alternatives.
+    The rebuild is deterministic so re-rendering an already converted page is
+    byte-stable.
+    """
+    anchors = re.findall(r"<a\b[^>]*>[\s\S]*?</a>", channels)
+    by_kind: dict[str, str] = {}
+    for anchor in anchors:
+        href = re.search(r'\bhref="([^"]*)"', anchor)
+        target = href.group(1) if href else ""
+        if target.startswith("https://wa.me/"):
+            opening = re.match(r"<a\b[^>]*>", anchor).group(0)
+            opening = re.sub(r'\s+class="[^"]*"', "", opening)
+            by_kind.setdefault("whatsapp", f"{opening}{WHATSAPP_LABEL}</a>")
+        elif target.startswith("mailto:"):
+            by_kind.setdefault("email", anchor)
+        elif target.startswith("tel:"):
+            by_kind.setdefault("phone", anchor)
+    missing = {"whatsapp", "email", "phone"} - by_kind.keys()
+    if missing:
+        raise ValueError(f"{page['route']}: contact channels missing {sorted(missing)}")
+    form = (
+        f'<a class="button button-primary" data-cta-id="{esc(page["route"])}-contact-calm" '
+        f'{calm_attr} href="/#contato">{CONTACT_FORM_LABEL}</a>'
+    )
+    alternatives = "\n".join(
+        f"<li>{by_kind[kind]}</li>" for kind in ("whatsapp", "email", "phone")
+    )
+    return (
+        f'<div class="contact-primary">\n{form}\n'
+        f'<ul class="contact-alt">\n{alternatives}\n</ul>\n</div>'
+    )
 
 
 def render_contact(page: dict, document: str) -> str:
@@ -348,10 +427,8 @@ def render_contact(page: dict, document: str) -> str:
     )
     family, asset = channel_meta(document, contact_id)
     calm_attr = contextual_form_attributes(page, family, asset)
-    calm = (
-        '<p class="contact-note">Se preferir escrever com calma, '
-        f'<a data-cta-id="{esc(page["route"])}-contact-calm" {calm_attr} href="/#contato">preencha a solicitação com este contexto</a>.</p>'
-    )
+    channels = render_contact_channels(page, channels, calm_attr)
+    calm = ""
     revision = ""
     if page.get("last_material_change"):
         revision = (
@@ -459,9 +536,8 @@ def render_condominium_contact(hub: dict) -> str:
     )
     return f'''<section aria-labelledby="contact-title" class="sec sec--dark" data-journey="{esc(hub['journey'])}" data-section-archetype="cta_formal" id="contato-condominios">
 <div class="container"><div class="capture-grid"><div><span class="t-kicker">Próximo passo</span><h2 class="t-editorial" id="contact-title">{esc(hub['contact']['title'])}</h2><p data-form-value>{esc(hub['contact']['intro'])}</p><h3>Fale com a CONFENGE</h3><div class="contact-primary">
-<a class="button button-primary" data-cta-id="condominios-whatsapp" data-fallback-channel="whatsapp" {attr} href="https://wa.me/5548988344559?text={message}" rel="noopener" target="_blank">Conversar sobre o condomínio</a>
-<ul class="contact-alt"><li><a data-cta-id="condominios-email" data-fallback-channel="email" {attr} href="mailto:tiago.sasaki@confenge.com.br?subject={subject}">Enviar o contexto por e-mail</a></li><li><a data-cta-id="condominios-phone" data-fallback-channel="phone" {attr} href="tel:+5548988344559">Ligar: <span class="nowrap">(48) 98834-4559</span></a></li></ul></div>
-<p class="contact-note">Se preferir escrever com calma, <a data-cta-id="condominios-contact-calm" {calm_attr} href="/#contato">preencha a solicitação com este contexto</a>.</p></div>
+<a class="button button-primary" data-cta-id="condominios-contact-calm" {calm_attr} href="/#contato">{CONTACT_FORM_LABEL}</a>
+<ul class="contact-alt"><li><a data-cta-id="condominios-whatsapp" data-fallback-channel="whatsapp" {attr} href="https://wa.me/5548988344559?text={message}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li><li><a data-cta-id="condominios-email" data-fallback-channel="email" {attr} href="mailto:tiago.sasaki@confenge.com.br?subject={subject}">Enviar o contexto por e-mail</a></li><li><a data-cta-id="condominios-phone" data-fallback-channel="phone" {attr} href="tel:+5548988344559">Ligar: <span class="nowrap">(48) 98834-4559</span></a></li></ul></div></div>
 <aside aria-label="Informações para a proposta"><h3>Informações que ajudam a preparar a proposta</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{esc(hub['contact']['boundary'])} <a href="/privacidade/">Política de Privacidade</a>.</p></aside></div></div>
 </section>'''
 
@@ -588,6 +664,26 @@ def render_technical_scope(page: dict) -> str:
 </div></section>'''
 
 
+def append_deliverables_cta(page: dict, document: str, section: str) -> str:
+    """Offer the proposal path right after the visitor reads the deliverables.
+
+    Same destination and label as the hero proposal CTA, inline (no sticky
+    bar), so the click does exactly what the hero promises.
+    """
+    contact_id = page["contact_id"]
+    family, asset = channel_meta(document, contact_id)
+    attr = tracking_attributes({**page, "asset_id": asset or page.get("asset_id")}, family)
+    cta = (
+        f'<p class="deliverables-cta"><a class="button button-secondary" '
+        f'data-cta-id="{esc(page["route"])}-deliverables-proposal" data-cta-position="deliverables" '
+        f'{attr} href="#{esc(contact_id)}">{esc(page["hero"]["cta"])}</a></p>\n'
+    )
+    closing = "</div></section>"
+    if not section.endswith(closing):
+        raise ValueError(f"{page['route']}: unexpected deliverables markup")
+    return section[: -len(closing)] + cta + closing
+
+
 def render_page(page: dict, document: str) -> str:
     old_main = main_of(document)
     breadcrumb = re.search(r'<nav aria-label="Navegação estrutural"[\s\S]*?</nav>', old_main)
@@ -617,6 +713,7 @@ def render_page(page: dict, document: str) -> str:
         "engagement": render_engagement(page["engagement"], "proposta-tecnica"),
         "technical": technical,
     }
+    blocks["deliverables"] = append_deliverables_cta(page, document, blocks["deliverables"])
     if page.get("distinctions"):
         blocks["distinctions"] = render_grid(
             page["distinctions"], "etapas-encadeadas", soft=True
