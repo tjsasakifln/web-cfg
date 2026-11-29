@@ -137,3 +137,48 @@ def test_renderer_rich_text_and_guides_keep_links_local_and_labelled() -> None:
         "proposta-tecnica",
     )
     assert '<a data-cta-id="x" data-cta-position="engagement" href="/b/">b</a>' in engagement
+
+
+GENERATED_ROUTES = (
+    "projetos-complementares-engenharia",
+    "revisao-tecnica-projetos-engenharia",
+    "compatibilizacao-projetos-engenharia",
+    "quantitativos-orcamento-obras",
+    "inspecao-diagnostico-edificacoes",
+    "assistencia-tecnica-pericial-engenharia",
+    "avaliacao-imoveis-urbanos",
+    "assistencia-tecnica-pericia-trabalhista",
+    "engenharia-condominios",
+)
+
+
+def test_contact_block_leads_with_the_request_form_and_names_whatsapp() -> None:
+    for route in GENERATED_ROUTES:
+        document = read(route)
+        block = re.search(r'<div class="contact-primary">[\s\S]*?</div>', document).group(0)
+        primary = re.findall(r'<a\b[^>]*class="button button-primary"[^>]*>([^<]*)</a>', block)
+        assert primary == ["Preencher a solicitação"], route
+        form = re.search(r'<a\b[^>]*class="button button-primary"[^>]*>', block).group(0)
+        assert 'href="/#contato"' in form and "-contact-calm" in form, route
+        whatsapp = re.search(r'<a\b[^>]*href="https://wa\.me/[^>]*>([^<]*)</a>', block)
+        assert whatsapp and whatsapp.group(1) == "Conversar pelo WhatsApp", route
+        assert "button" not in re.search(r"<a\b[^>]*href=\"https://wa\.me/[^>]*>", block).group(0).split("href")[0], route
+        # One contextual form CTA per contact section, not a duplicate note.
+        assert document.count(f'data-cta-id="{"condominios" if route == "engenharia-condominios" else route}-contact-calm"') == 1
+
+
+def test_deliverables_offer_the_hero_proposal_path_inline() -> None:
+    data = json.loads((ROOT / "data/services/institutional-service-pages.v1.json").read_text(encoding="utf-8"))
+    for page in data["pages"]:
+        document = read(page["route"])
+        section_id = page.get("deliverables_id", "entregas-servico")
+        section = document.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
+        tag = re.search(
+            rf'<a\b[^>]*data-cta-id="{re.escape(page["route"])}-deliverables-proposal"[^>]*>([^<]*)</a>',
+            section,
+        )
+        assert tag, page["route"]
+        assert tag.group(1) == page["hero"]["cta"]
+        assert f'href="#{page["contact_id"]}"' in tag.group(0)
+        assert f'id="{page["contact_id"]}"' in document
+        assert "position:fixed" not in section and "sticky" not in section

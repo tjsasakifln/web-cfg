@@ -95,8 +95,14 @@ export function privateRouteChannelProblems(root = here) {
     }
     // A-06: "escrever com calma" leva a formulário ou carrega o tema. O laço
     // nunca é vazio em silêncio: a rota tem o link ou está em CALM_PATH_EXCEPTIONS.
+    // Desde 28/11/2026 o formulário contextual é a ação primária do bloco de
+    // contato ("Preencher a solicitação", data-cta-id <rota>-contact-calm);
+    // a nota antiga continua aceita. As mesmas exigências de destino valem.
     const calmNote = main.match(/<p class="contact-note">Se preferir escrever com calma[\s\S]*?<\/p>/i)?.[0] || "";
-    const calm = anchors(calmNote);
+    const contactPrimary = main.match(/<div class="contact-primary">[\s\S]*?<\/div>/i)?.[0] || "";
+    const primaryForm = anchors(contactPrimary).filter(a =>
+      /\bbutton-primary\b/.test(attr(a, "class") || "") && attr(a, "data-cta-id") === `${route}-contact-calm`);
+    const calm = [...anchors(calmNote), ...primaryForm];
     const exception = CALM_PATH_EXCEPTIONS[route];
     if (exception) {
       if (calm.length) problems.push(`/${route}/: tem 'escrever com calma' mas está em CALM_PATH_EXCEPTIONS (remover a exceção)`);

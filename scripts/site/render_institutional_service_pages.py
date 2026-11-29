@@ -338,6 +338,49 @@ def render_technical_figures(block: dict) -> str:
 </div></section>'''
 
 
+CONTACT_FORM_LABEL = "Preencher a solicitação"
+WHATSAPP_LABEL = "Conversar pelo WhatsApp"
+
+
+def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
+    """Make the contextual request form the primary visible action.
+
+    The previous block carried WhatsApp as the green primary button, so the
+    proposal CTA landed on a control that silently opened wa.me. The form link
+    now leads, keeps the ``<route>-contact-calm`` id used by attribution, and
+    WhatsApp, e-mail and telephone follow as explicitly named alternatives.
+    The rebuild is deterministic so re-rendering an already converted page is
+    byte-stable.
+    """
+    anchors = re.findall(r"<a\b[^>]*>[\s\S]*?</a>", channels)
+    by_kind: dict[str, str] = {}
+    for anchor in anchors:
+        href = re.search(r'\bhref="([^"]*)"', anchor)
+        target = href.group(1) if href else ""
+        if target.startswith("https://wa.me/"):
+            opening = re.match(r"<a\b[^>]*>", anchor).group(0)
+            opening = re.sub(r'\s+class="[^"]*"', "", opening)
+            by_kind.setdefault("whatsapp", f"{opening}{WHATSAPP_LABEL}</a>")
+        elif target.startswith("mailto:"):
+            by_kind.setdefault("email", anchor)
+        elif target.startswith("tel:"):
+            by_kind.setdefault("phone", anchor)
+    missing = {"whatsapp", "email", "phone"} - by_kind.keys()
+    if missing:
+        raise ValueError(f"{page['route']}: contact channels missing {sorted(missing)}")
+    form = (
+        f'<a class="button button-primary" data-cta-id="{esc(page["route"])}-contact-calm" '
+        f'{calm_attr} href="/#contato">{CONTACT_FORM_LABEL}</a>'
+    )
+    alternatives = "\n".join(
+        f"<li>{by_kind[kind]}</li>" for kind in ("whatsapp", "email", "phone")
+    )
+    return (
+        f'<div class="contact-primary">\n{form}\n'
+        f'<ul class="contact-alt">\n{alternatives}\n</ul>\n</div>'
+    )
+
+
 def render_contact(page: dict, document: str) -> str:
     contact = page["contact"]
     contact_id = page["contact_id"]
@@ -384,10 +427,8 @@ def render_contact(page: dict, document: str) -> str:
     )
     family, asset = channel_meta(document, contact_id)
     calm_attr = contextual_form_attributes(page, family, asset)
-    calm = (
-        '<p class="contact-note">Se preferir escrever com calma, '
-        f'<a data-cta-id="{esc(page["route"])}-contact-calm" {calm_attr} href="/#contato">preencha a solicitação com este contexto</a>.</p>'
-    )
+    channels = render_contact_channels(page, channels, calm_attr)
+    calm = ""
     revision = ""
     if page.get("last_material_change"):
         revision = (
@@ -495,9 +536,8 @@ def render_condominium_contact(hub: dict) -> str:
     )
     return f'''<section aria-labelledby="contact-title" class="sec sec--dark" data-journey="{esc(hub['journey'])}" data-section-archetype="cta_formal" id="contato-condominios">
 <div class="container"><div class="capture-grid"><div><span class="t-kicker">Próximo passo</span><h2 class="t-editorial" id="contact-title">{esc(hub['contact']['title'])}</h2><p data-form-value>{esc(hub['contact']['intro'])}</p><h3>Fale com a CONFENGE</h3><div class="contact-primary">
-<a class="button button-primary" data-cta-id="condominios-whatsapp" data-fallback-channel="whatsapp" {attr} href="https://wa.me/5548988344559?text={message}" rel="noopener" target="_blank">Conversar sobre o condomínio</a>
-<ul class="contact-alt"><li><a data-cta-id="condominios-email" data-fallback-channel="email" {attr} href="mailto:tiago.sasaki@confenge.com.br?subject={subject}">Enviar o contexto por e-mail</a></li><li><a data-cta-id="condominios-phone" data-fallback-channel="phone" {attr} href="tel:+5548988344559">Ligar: <span class="nowrap">(48) 98834-4559</span></a></li></ul></div>
-<p class="contact-note">Se preferir escrever com calma, <a data-cta-id="condominios-contact-calm" {calm_attr} href="/#contato">preencha a solicitação com este contexto</a>.</p></div>
+<a class="button button-primary" data-cta-id="condominios-contact-calm" {calm_attr} href="/#contato">{CONTACT_FORM_LABEL}</a>
+<ul class="contact-alt"><li><a data-cta-id="condominios-whatsapp" data-fallback-channel="whatsapp" {attr} href="https://wa.me/5548988344559?text={message}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li><li><a data-cta-id="condominios-email" data-fallback-channel="email" {attr} href="mailto:tiago.sasaki@confenge.com.br?subject={subject}">Enviar o contexto por e-mail</a></li><li><a data-cta-id="condominios-phone" data-fallback-channel="phone" {attr} href="tel:+5548988344559">Ligar: <span class="nowrap">(48) 98834-4559</span></a></li></ul></div></div>
 <aside aria-label="Informações para a proposta"><h3>Informações que ajudam a preparar a proposta</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{esc(hub['contact']['boundary'])} <a href="/privacidade/">Política de Privacidade</a>.</p></aside></div></div>
 </section>'''
 
@@ -624,6 +664,26 @@ def render_technical_scope(page: dict) -> str:
 </div></section>'''
 
 
+def append_deliverables_cta(page: dict, document: str, section: str) -> str:
+    """Offer the proposal path right after the visitor reads the deliverables.
+
+    Same destination and label as the hero proposal CTA, inline (no sticky
+    bar), so the click does exactly what the hero promises.
+    """
+    contact_id = page["contact_id"]
+    family, asset = channel_meta(document, contact_id)
+    attr = tracking_attributes({**page, "asset_id": asset or page.get("asset_id")}, family)
+    cta = (
+        f'<p class="deliverables-cta"><a class="button button-secondary" '
+        f'data-cta-id="{esc(page["route"])}-deliverables-proposal" data-cta-position="deliverables" '
+        f'{attr} href="#{esc(contact_id)}">{esc(page["hero"]["cta"])}</a></p>\n'
+    )
+    closing = "</div></section>"
+    if not section.endswith(closing):
+        raise ValueError(f"{page['route']}: unexpected deliverables markup")
+    return section[: -len(closing)] + cta + closing
+
+
 def render_page(page: dict, document: str) -> str:
     old_main = main_of(document)
     breadcrumb = re.search(r'<nav aria-label="Navegação estrutural"[\s\S]*?</nav>', old_main)
@@ -653,6 +713,7 @@ def render_page(page: dict, document: str) -> str:
         "engagement": render_engagement(page["engagement"], "proposta-tecnica"),
         "technical": technical,
     }
+    blocks["deliverables"] = append_deliverables_cta(page, document, blocks["deliverables"])
     if page.get("distinctions"):
         blocks["distinctions"] = render_grid(
             page["distinctions"], "etapas-encadeadas", soft=True
