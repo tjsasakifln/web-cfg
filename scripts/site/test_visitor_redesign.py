@@ -378,7 +378,8 @@ def test_global_no_zero_or_one_guias_plural_bugs():
         lower = text.lower()
         n_items = len(re.findall(r'class="[^"]*library-item', text))
         for phrase in BANNED_ZERO:
-            if phrase.lower() in lower:
+            # "11 guias" e "10 guias" são plurais corretos; só o número isolado é bug.
+            if re.search(r"(?<!\d)" + re.escape(phrase.lower()), lower):
                 failures.append(f"{path.relative_to(ROOT)}: {phrase}")
         if re.search(r"ver os\s+0\s+guias", lower):
             failures.append(f"{path.relative_to(ROOT)}: Ver os 0 guias (regex)")
