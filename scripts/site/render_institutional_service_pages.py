@@ -184,8 +184,14 @@ def render_inspection_paths(page: dict, document: str) -> str:
     _, asset = channel_meta(document, "contato-inspecao")
     attr = tracking_attributes({**page, "asset_id": asset}, "inspecao-diagnostico-edificacoes")
     base = "https://wa.me/5548988344559?text="
+    def guide_link(item: dict) -> str:
+        guide = item.get("guide")
+        if not guide:
+            return ""
+        return f'<p><a href="{esc(guide["href"])}" data-cta-id="inspection-path-{esc(item["id"])}-guide" data-cta-position="inspection_path">{esc(guide["label"])}</a></p>'
+
     cards = "\n".join(
-        f'<li id="{esc(item["id"])}"><span class="list-ruled__index">{index:02d}</span><div><h3>{esc(item["title"])}</h3><p>{esc(item["text"])}</p><p><a class="text-link" data-cta-id="inspection-path-{esc(item["id"])}" {attr} href="{base}{quote(item["message"])}" rel="noopener" target="_blank">{esc(item["cta"])}</a></p></div></li>'
+        f'<li id="{esc(item["id"])}"><span class="list-ruled__index">{index:02d}</span><div><h3>{esc(item["title"])}</h3><p>{esc(item["text"])}</p><p><a class="text-link" data-cta-id="inspection-path-{esc(item["id"])}" {attr} href="{base}{quote(item["message"])}" rel="noopener" target="_blank">{esc(item["cta"])}</a></p>{guide_link(item)}</div></li>'
         for index, item in enumerate(page["situations"], 1)
     )
     return f'''<section aria-labelledby="inspection-paths-title" class="sec sec--soft" id="situacoes-inspecao"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">{esc(page['situations_intro']['kicker'])}</span><h2 class="t-editorial" id="inspection-paths-title">{esc(page['situations_intro']['title'])}</h2><p>{esc(page['situations_intro']['intro'])}</p></header><ol class="list-ruled">{cards}</ol></div></section>'''

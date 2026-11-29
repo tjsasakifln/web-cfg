@@ -946,7 +946,11 @@
           "title": "Reforma em condomínio e manutenção",
           "text": "A análise pode reunir condição existente, interferências, prioridades e documentação técnica para que síndico, conselho, administradora e responsáveis decidam a intervenção com o mesmo recorte.",
           "message": "Olá, CONFENGE. Preciso avaliar tecnicamente uma reforma ou manutenção em condomínio.",
-          "cta": "Conversar sobre reforma ou manutenção"
+          "cta": "Conversar sobre reforma ou manutenção",
+          "guide": {
+            "href": "/conteudos/laudo-de-reforma/",
+            "label": "Documentos da reforma pela NBR 16280"
+          }
         },
         {
           "id": "documentacao-as-built",
@@ -1948,7 +1952,7 @@
           "title": "Laudo e plano de reforma",
           "text": "Veja quando uma intervenção exige avaliação técnica, como reunir os documentos da NBR 16280 e o que guardar depois da obra.",
           "href": "/conteudos/laudo-de-reforma/",
-          "cta": "Consultar o guia de laudo de reforma"
+          "cta": "Ver laudo, plano de reforma e ART"
         }
       ],
       "faq": {
