@@ -589,7 +589,7 @@ try {
               && formHandoff.href === "/#contato"
               && formHandoff.journey === "pericia"
               && formHandoff.family === "assistencia-tecnica-pericia-trabalhista"
-              && formHandoff.theme === "Assistência técnica em perícias de insalubridade e periculosidade",
+              && formHandoff.theme === "Assistência técnica trabalhista em SST",
             JSON.stringify(formHandoff),
             { journey: journey.id, route: journey.secondHref },
           );
@@ -598,7 +598,7 @@ try {
           await page.waitForFunction(expected => location.pathname === expected.pathname && location.hash === expected.hash, {}, { pathname: "/", hash: "#contato" });
           await page.waitForFunction(() => document.querySelector("#formulario-contato")?.dataset.formReady === "true");
           const context = await page.evaluate(() => { const f = document.querySelector("#formulario-contato"); const v = name => f.querySelector(`[name="${name}"]`)?.value || ""; return { journey: v("jornada"), theme: v("tema"), firstOrigin: v("origem"), sourceFamily: v("source_origin_route_family"), routeFamily: v("route_family"), asset: v("asset_id"), consent: f.querySelector('[name="consentimento"]')?.checked || false }; });
-          required("journey_labor_sst_contact_preserves_specific_context", context.journey === "pericia" && context.theme === "Assistência técnica em perícias de insalubridade e periculosidade" && context.sourceFamily === "assistencia-tecnica-pericia-trabalhista" && context.routeFamily === "home" && context.asset === "home-institutional" && !context.consent, JSON.stringify(context), { journey: journey.id, route: "/#contato" });
+          required("journey_labor_sst_contact_preserves_specific_context", context.journey === "pericia" && context.theme === "Assistência técnica trabalhista em SST" && context.sourceFamily === "assistencia-tecnica-pericia-trabalhista" && context.routeFamily === "home" && context.asset === "home-institutional" && !context.consent, JSON.stringify(context), { journey: journey.id, route: "/#contato" });
         }
       }
     }
