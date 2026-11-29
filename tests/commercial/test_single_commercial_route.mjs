@@ -75,7 +75,12 @@ const priceExposureErrors = ({ exposure, terms, sourceItem, registryItem, pageIm
   if (exposure.observed_state !== registryItem.price_state || exposure.observed_state !== terms.price_state) {
     errors.push("price_state_mismatch");
   }
-  if (!equal(exposure.display_surfaces, ["services_hub"])) errors.push("display_surfaces_mismatch");
+  // DEC-B2G-20261129: o fundador autorizou ("item 4: sim") o mesmo preço no pilar canônico.
+  if (!equal(exposure.display_surfaces, ["services_hub", "canonical_destination"])) errors.push("display_surfaces_mismatch");
+  if (
+    exposure.founder_display_authorization?.decided_at !== "2026-11-29" ||
+    exposure.founder_display_authorization?.quote_pt_br !== "item 4: sim"
+  ) errors.push("pillar_display_without_founder_authority");
   const pricePattern = /R\$\s*4\.900(?:,00)?/i;
   for (const [role, html] of Object.entries(surfaceContexts || {})) {
     if (pricePattern.test(html) !== exposure.display_surfaces.includes(role)) {
@@ -349,7 +354,8 @@ assert(
     item18Card.includes("R$ 4.900") &&
     item18Card.includes("5 dias úteis") &&
     item18Card.includes('data-deliverable-id="CFG-D18"') &&
-    item18Card.includes('href="#captura-contrato"'),
+    // DEC-B2G-20261129: com o preço no pilar, o cartão leva à transferência única.
+    item18Card.includes(`href="${route.commercial_transfer_route}"`),
   item18Card,
 );
 assert(

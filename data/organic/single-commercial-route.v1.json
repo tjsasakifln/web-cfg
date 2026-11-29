@@ -96,14 +96,21 @@
       "published_price_cents": 490000,
       "currency": "BRL",
       "display_surfaces": [
-        "services_hub"
+        "services_hub",
+        "canonical_destination"
       ],
       "public_display_authorized": true,
       "buyable": false,
       "checkout_authorized": false,
       "depends_on_form_presence": false,
       "proposal_condition_pt_br": "A contratação depende da conferência do escopo, dos documentos mínimos e da agenda; o envio da demanda não inicia cobrança.",
-      "reason_pt_br": "R$ 4.900 é o preço-piloto público existente de CFG-D18 no hub de serviços. O estado VALIDATE não o torna compra imediata, margem validada ou checkout autorizado, e a presença de formulário não cria nem revoga o preço."
+      "reason_pt_br": "R$ 4.900 é o preço-piloto público existente de CFG-D18 no hub de serviços. O estado VALIDATE não o torna compra imediata, margem validada ou checkout autorizado, e a presença de formulário não cria nem revoga o preço. Em 29/11/2026 o fundador autorizou exibir o mesmo preço no pilar canônico.",
+      "founder_display_authorization": {
+        "decided_at": "2026-11-29",
+        "authority": "founder",
+        "quote_pt_br": "item 4: sim",
+        "scope_pt_br": "Exibir no próprio pilar de medição o preço e o prazo já publicados de CFG-D18 (R$ 4.900, 5 dias úteis), sem checkout e sem mudança de preço."
+      }
     }
   },
   "surfaces": [
@@ -141,11 +148,11 @@
         128,
         291
       ],
-      "expected_sha256": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+      "expected_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
       "expected_sha256_note": "Hash recapturado para a melhoria comercial autorizada da página prioritária, mantendo fatos, fontes, termos, campos, destinos e controles do canário #389.",
-      "expected_sha256_recaptured_at": "2026-11-29T02:52:49Z",
-      "expected_sha256_recapture_reason": "SEO B2G 28/11/2026 (EXECUTE_NOW do fundador): títulos e descrições na forma da tarefa, bibliotecas #guias com os artigos indexados das ondas 1 e 2, ponte para o Cálculo de Reajuste Contratual e limpeza de texto na medição; preços, prazos, formulários, eventos, canônicas e robots inalterados.",
-      "expected_sha256_previous": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
+      "expected_sha256_recaptured_at": "2026-11-29T04:02:33Z",
+      "expected_sha256_recapture_reason": "DEC-B2G 29/11/2026 (fundador): itens 4 e 6. Preço e prazo já publicados de D18, D19 e D22 exibidos nos próprios pilares, sem checkout; duplicatas redirecionadas com 301 e links da análise de reajuste apontados ao destino. Texto técnico, preços, canônicas e robots dos pilares inalterados.",
+      "expected_sha256_previous": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
       "commercial_recapture_history": [
         {
           "recorded_sha256": "b909e81f7326a5677ad2fee40d3e2786ecc72526a3c05b555e37dedb6e90cda6",
@@ -191,6 +198,12 @@
           "expected_sha256_previous": "e8705fb9ca2611b9cc3d796793150be1168f3b49e87f1fb6d7b63d45a171cce8",
           "expected_sha256_recaptured_at": "2026-11-28T06:12:35Z",
           "expected_sha256_recapture_reason": "PR #918: recaptura exclusiva da página de medição após revisão de abertura e instrução para conferir o boletim. Permanecem os termos, origens, campos, eventos, canônica, destinos e controles do canário #389."
+        },
+        {
+          "expected_sha256": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+          "expected_sha256_previous": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
+          "expected_sha256_recaptured_at": "2026-11-29T02:52:49Z",
+          "expected_sha256_recapture_reason": "SEO B2G 28/11/2026 (EXECUTE_NOW do fundador): títulos e descrições na forma da tarefa, bibliotecas #guias com os artigos indexados das ondas 1 e 2, ponte para o Cálculo de Reajuste Contratual e limpeza de texto na medição; preços, prazos, formulários, eventos, canônicas e robots inalterados."
         }
       ]
     }

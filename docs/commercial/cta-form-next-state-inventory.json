@@ -226,14 +226,18 @@
           "pre_form_value": "Conte sua necessidade e indique um canal para retorno. Você pode começar com as informações que já tiver.",
           "pre_form_value_visible": true,
           "field_purpose": {
-            "visible_text": "Obrigatórios: nome do representante, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.",
+            "visible_text": "Obrigatórios: evento observado, nome do representante, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.",
             "visible": true,
             "required": [
+              "contract_event",
               "nome",
               "consentimento",
               "email_or_whatsapp"
             ],
             "optional": [
+              "public_contract_id",
+              "opportunity_deadline",
+              "contract_stage",
               "empresa",
               "email",
               "telefone",
@@ -398,6 +402,21 @@
           "current_label": "Diagnóstico da Operação em Obras Públicas",
           "useful_next_state": "Abre o destino declarado por “Diagnóstico da Operação em Obras Públicas” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "#captura-pilar",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Solicitar proposta para este caso",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
@@ -6359,14 +6378,18 @@
           "pre_form_value": "Conte sua necessidade e indique um canal para retorno. Você pode começar com as informações que já tiver.",
           "pre_form_value_visible": true,
           "field_purpose": {
-            "visible_text": "Obrigatórios: nome do representante, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.",
+            "visible_text": "Obrigatórios: evento observado, nome do representante, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.",
             "visible": true,
             "required": [
+              "contract_event",
               "nome",
               "consentimento",
               "email_or_whatsapp"
             ],
             "optional": [
+              "public_contract_id",
+              "opportunity_deadline",
+              "contract_stage",
               "empresa",
               "email",
               "telefone",
@@ -6516,6 +6539,21 @@
           "current_label": "Ver o dossiê demonstrativo de medição com glosa",
           "useful_next_state": "Abre o demonstrativo sintético para inspecionar formato, método e limites.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "#captura-pilar",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Solicitar proposta para este caso",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
@@ -6771,14 +6809,18 @@
           "pre_form_value": "Conte sua necessidade e indique um canal para retorno. Você pode começar com as informações que já tiver.",
           "pre_form_value_visible": true,
           "field_purpose": {
-            "visible_text": "Obrigatórios: nome do representante, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.",
+            "visible_text": "Obrigatórios: evento observado, nome do representante, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.",
             "visible": true,
             "required": [
+              "contract_event",
               "nome",
               "consentimento",
               "email_or_whatsapp"
             ],
             "optional": [
+              "public_contract_id",
+              "opportunity_deadline",
+              "contract_stage",
               "empresa",
               "email",
               "telefone",
@@ -6913,6 +6955,21 @@
           "current_label": "Diretoria Fracionada para o Mercado Público",
           "useful_next_state": "Abre o destino declarado por “Diretoria Fracionada para o Mercado Público” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "#captura-pilar",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Solicitar proposta para este caso",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
@@ -7097,51 +7154,6 @@
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
             "whatsapp_click"
-          ]
-        },
-        {
-          "cta_id": "",
-          "position": "",
-          "href": "#captura-contrato",
-          "stage": "request_fit_review",
-          "commitment": "medium",
-          "current_label": "Registrar este evento",
-          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
-          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
-          "field_purpose": "not_applicable",
-          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
-          "event_semantics": [
-            "no_direct_event_declared"
-          ]
-        },
-        {
-          "cta_id": "",
-          "position": "",
-          "href": "#captura-contrato",
-          "stage": "request_fit_review",
-          "commitment": "medium",
-          "current_label": "Registrar este evento",
-          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
-          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
-          "field_purpose": "not_applicable",
-          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
-          "event_semantics": [
-            "no_direct_event_declared"
-          ]
-        },
-        {
-          "cta_id": "",
-          "position": "",
-          "href": "#captura-contrato",
-          "stage": "request_fit_review",
-          "commitment": "medium",
-          "current_label": "Registrar este evento",
-          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
-          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
-          "field_purpose": "not_applicable",
-          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
-          "event_semantics": [
-            "no_direct_event_declared"
           ]
         },
         {

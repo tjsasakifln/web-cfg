@@ -1,14 +1,14 @@
 {
   "schema_version": "3.0.0",
-  "derived_at": "2026-10-03T18:39:34Z",
-  "commit_sha": "c7d2d0a42ebb531efc0547b34f2f38b4077ee45e",
+  "derived_at": "2026-11-29T03:59:54Z",
+  "commit_sha": "22db8cadfe3f13f87b48fdfef0f4f9c5ed603828",
   "commit_sha_role": "informational_only",
   "terminal_status": "READY_FOR_RELEASE",
   "registry_counts": {
     "INDEXABLE": 2,
-    "EDITORIAL_REVIEWED": 8,
+    "MIGRATED": 6,
     "REJECTED": 1,
-    "MIGRATED": 1
+    "EDITORIAL_REVIEWED": 3
   },
   "first_cohort": {
     "total": 2,
@@ -31,19 +31,14 @@
     ]
   },
   "editorial_backlog": {
-    "total": 8,
-    "editorial_reviewed": 8,
+    "total": 3,
+    "editorial_reviewed": 3,
     "human_approved": 0,
     "indexable": 0,
     "page_ids": [
-      "guia-docs-reequilibrio",
-      "guia-glosa",
-      "guia-notificacao-atraso",
       "lei-art124-alteracao-obra",
       "lei-atraso-administracao",
-      "lei-parcela-incontroversa",
-      "lei-reequilibrio-reajuste",
-      "lei-servico-sem-aditivo"
+      "lei-parcela-incontroversa"
     ]
   },
   "rejected": {
@@ -53,9 +48,14 @@
     ]
   },
   "migrated": {
-    "count": 1,
+    "count": 6,
     "page_ids": [
-      "lei-limite-25-50"
+      "guia-docs-reequilibrio",
+      "guia-glosa",
+      "guia-notificacao-atraso",
+      "lei-limite-25-50",
+      "lei-reequilibrio-reajuste",
+      "lei-servico-sem-aditivo"
     ]
   },
   "release": {
@@ -69,22 +69,22 @@
     "awaiting_page_ids": []
   },
   "public_inventory": {
-    "conteudos_indexable": 30,
-    "hub_claimed_guides": 30,
-    "legacy_indexable_public_surface": 30,
+    "conteudos_indexable": 59,
+    "hub_claimed_guides": 59,
+    "legacy_indexable_public_surface": 59,
     "first_cohort_awaiting_approval": 0,
     "first_cohort_published": 2,
-    "editorial_backlog_awaiting_approval": 8,
+    "editorial_backlog_awaiting_approval": 3,
     "note": "Only FIRST_COHORT_IDS may become indexable through this registry. A legacy /conteudos/ canary requires its own fail-closed approval gate."
   },
   "sitemaps": {
     "editorial_locs": 4,
     "jurisprudencia_locs": 0,
     "editorial_urls": [
+      "/guias-contratos-obras/",
       "/guias-contratos-obras/checklist-pedido-aditivo/",
-      "/lei-14133-obras/preco-item-novo-desconto-proposta/",
       "/lei-14133-obras/",
-      "/guias-contratos-obras/"
+      "/lei-14133-obras/preco-item-novo-desconto-proposta/"
     ],
     "expected_urls": [
       "/guias-contratos-obras/",
@@ -119,11 +119,11 @@
     {
       "page_id": "guia-docs-reequilibrio",
       "url": "/guias-contratos-obras/documentos-pedido-reequilibrio/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/guias-contratos-obras/documentos-pedido-reequilibrio/",
+      "canonical": "https://confenge.com.br/conteudos/documentos-reequilibrio-obra-publica/",
       "sitemaps": [],
       "hub": "/guias-contratos-obras/",
       "hub_listed": false
@@ -131,11 +131,11 @@
     {
       "page_id": "guia-glosa",
       "url": "/guias-contratos-obras/contestar-glosa-medicao/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/guias-contratos-obras/contestar-glosa-medicao/",
+      "canonical": "https://confenge.com.br/medicoes-glosas-obras-publicas/",
       "sitemaps": [],
       "hub": "/guias-contratos-obras/",
       "hub_listed": false
@@ -143,11 +143,11 @@
     {
       "page_id": "guia-notificacao-atraso",
       "url": "/guias-contratos-obras/responder-notificacao-atraso/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/guias-contratos-obras/responder-notificacao-atraso/",
+      "canonical": "https://confenge.com.br/conteudos/resposta-notificacao-atraso-obra-publica/",
       "sitemaps": [],
       "hub": "/guias-contratos-obras/",
       "hub_listed": false
@@ -229,11 +229,11 @@
     {
       "page_id": "lei-reequilibrio-reajuste",
       "url": "/lei-14133-obras/reequilibrio-reajuste-repactuacao/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/lei-14133-obras/reequilibrio-reajuste-repactuacao/",
+      "canonical": "https://confenge.com.br/conteudos/reajuste-repactuacao-reequilibrio-diferenca/",
       "sitemaps": [],
       "hub": "/lei-14133-obras/",
       "hub_listed": false
@@ -241,11 +241,11 @@
     {
       "page_id": "lei-servico-sem-aditivo",
       "url": "/lei-14133-obras/servico-executado-sem-termo-aditivo/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/lei-14133-obras/servico-executado-sem-termo-aditivo/",
+      "canonical": "https://confenge.com.br/conteudos/servico-executado-sem-termo-aditivo/",
       "sitemaps": [],
       "hub": "/lei-14133-obras/",
       "hub_listed": false
@@ -269,11 +269,11 @@
     {
       "page_id": "guia-docs-reequilibrio",
       "url": "/guias-contratos-obras/documentos-pedido-reequilibrio/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/guias-contratos-obras/documentos-pedido-reequilibrio/",
+      "canonical": "https://confenge.com.br/conteudos/documentos-reequilibrio-obra-publica/",
       "sitemaps": [],
       "hub": "/guias-contratos-obras/",
       "hub_listed": false
@@ -281,11 +281,11 @@
     {
       "page_id": "guia-glosa",
       "url": "/guias-contratos-obras/contestar-glosa-medicao/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/guias-contratos-obras/contestar-glosa-medicao/",
+      "canonical": "https://confenge.com.br/medicoes-glosas-obras-publicas/",
       "sitemaps": [],
       "hub": "/guias-contratos-obras/",
       "hub_listed": false
@@ -293,11 +293,11 @@
     {
       "page_id": "guia-notificacao-atraso",
       "url": "/guias-contratos-obras/responder-notificacao-atraso/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/guias-contratos-obras/responder-notificacao-atraso/",
+      "canonical": "https://confenge.com.br/conteudos/resposta-notificacao-atraso-obra-publica/",
       "sitemaps": [],
       "hub": "/guias-contratos-obras/",
       "hub_listed": false
@@ -379,11 +379,11 @@
     {
       "page_id": "lei-reequilibrio-reajuste",
       "url": "/lei-14133-obras/reequilibrio-reajuste-repactuacao/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/lei-14133-obras/reequilibrio-reajuste-repactuacao/",
+      "canonical": "https://confenge.com.br/conteudos/reajuste-repactuacao-reequilibrio-diferenca/",
       "sitemaps": [],
       "hub": "/lei-14133-obras/",
       "hub_listed": false
@@ -391,11 +391,11 @@
     {
       "page_id": "lei-servico-sem-aditivo",
       "url": "/lei-14133-obras/servico-executado-sem-termo-aditivo/",
-      "registry_status": "EDITORIAL_REVIEWED",
+      "registry_status": "MIGRATED",
       "valid_indexable": false,
       "html_exists": true,
       "robots": "noindex,follow",
-      "canonical": "https://confenge.com.br/lei-14133-obras/servico-executado-sem-termo-aditivo/",
+      "canonical": "https://confenge.com.br/conteudos/servico-executado-sem-termo-aditivo/",
       "sitemaps": [],
       "hub": "/lei-14133-obras/",
       "hub_listed": false

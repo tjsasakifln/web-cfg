@@ -16,7 +16,16 @@ const unlockPlan = JSON.parse(fs.readFileSync(path.join(root, "data/bofu-dominan
 const frozenHashes = JSON.parse(fs.readFileSync(path.join(root, "data/bofu-dominance/frozen-specs/hashes.json"), "utf8"));
 const mutationAuthorized = unlockPlan.html_mutation_authorized === true &&
   (unlockPlan.preconditions_all_required || []).every((entry) => entry.state === "READY");
-const heldProtectedSlugs = mutationAuthorized ? new Set() : new Set(unlockPlan.protected_pillars || []);
+// DEC-B2G-20261129: o fundador autorizou em 29/11/2026 exibir nos proprios
+// pilares o preco ja publicado de cada dossie ("item 4: sim"). Os itens ativos
+// do contrato saem da exclusao legada; os demais pilares protegidos seguem fora.
+const activeRouteItems = new Set(contract.public_implementation?.active_route_items || []);
+const activeRouteSlugs = new Set(
+  contract.items.filter((item) => activeRouteItems.has(item.item) && item.route).map((item) => item.route.replace(/^\/|\/$/g, "")),
+);
+const heldProtectedSlugs = mutationAuthorized
+  ? new Set()
+  : new Set((unlockPlan.protected_pillars || []).filter((slug) => !activeRouteSlugs.has(slug)));
 const ROUTE_START = "<!-- GENERATED:CONTRACT-DEFENSE-PRODUCT:START -->";
 const ROUTE_END = "<!-- GENERATED:CONTRACT-DEFENSE-PRODUCT:END -->";
 const FIELDS_START = "<!-- GENERATED:CONTRACT-DEFENSE-FIELDS:START -->";
@@ -81,7 +90,10 @@ function isHeldProtected(item, current) {
 // o evento da propria pagina; a troca continua livre.
 const EVENT_BY_DELIVERABLE = {
   "CFG-D17": "risco_margem",
+  "CFG-D18": "medicao_glosa_pagamento",
+  "CFG-D19": "mudanca_escopo",
   "CFG-D20": "atraso_prorrogacao",
+  "CFG-D22": "reequilibrio",
   "CFG-D23": "notificacao_sancao",
 };
 // FAMILIAS-PUBLICAS-01 (decisao C1): o orgao contratante entra pelo mesmo
