@@ -470,6 +470,107 @@
         });
       });
 
+      // CONVERSAO-20261128 (P2-1). Formularios de um passo (pilares) validam
+      // tudo de uma vez: o navegador mostrava um balao por campo e a regra
+      // "WhatsApp ou e-mail" so aparecia no envio seguinte. Sem JS, a
+      // validacao nativa continua valendo.
+      if (!multi && typeof form.noValidate === 'boolean') form.noValidate = true;
+      const consentEl = form.querySelector('input[name="consentimento"]');
+      const joinMissing = (items) => (items.length < 2
+        ? items.join('')
+        : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`);
+      const validateSingleStep = () => {
+        markStart();
+        const missing = [];
+        const flagged = new Set();
+        let firstInvalid = null;
+        const flag = (el, invalid, message) => {
+          if (!el) return;
+          setControlInvalid(el, invalid, message);
+          if (!invalid) return;
+          flagged.add(el);
+          if (!firstInvalid) firstInvalid = el;
+        };
+        if (nomeEl) {
+          const empty = nomeEl.required && !(nomeEl.value || '').trim();
+          flag(nomeEl, empty, 'Informe o seu nome.');
+          if (empty) missing.push('o nome');
+        }
+        if (emailEl || phoneEl) {
+          const email = (emailEl?.value || '').trim();
+          const phone = (phoneEl?.value || '').trim();
+          if (!email && !phone) {
+            flag(phoneEl || emailEl, true);
+            setControlInvalid(emailEl, true);
+            setControlInvalid(phoneEl, true);
+            if (emailEl) flagged.add(emailEl);
+            if (phoneEl) flagged.add(phoneEl);
+            applyContactDescribedBy(true);
+            missing.push('um WhatsApp ou e-mail para a resposta');
+          } else {
+            clearContactValidity();
+            if (phone && phoneEl?.validity && !phoneEl.validity.valid) {
+              flag(phoneEl, true);
+              missing.push('o WhatsApp com DDD e 10 ou 11 dígitos');
+            }
+            if (email && emailEl?.validity && !emailEl.validity.valid) {
+              flag(emailEl, true);
+              missing.push('o e-mail completo');
+            }
+          }
+        }
+        if (consentEl) {
+          const unchecked = consentEl.required && !consentEl.checked;
+          flag(consentEl, unchecked, 'Marque a autorização para receber o retorno.');
+          if (unchecked) missing.push('a autorização de uso dos dados');
+        }
+        const others = [...(form.elements || [])].filter((el) => el && el.willValidate
+          && !flagged.has(el) && el.validity && !el.validity.valid);
+        others.forEach((el) => flag(el, true));
+        if (others.length) missing.push('os campos destacados');
+        if (!missing.length) return true;
+        showFormStatus(`Para enviar, falta ${joinMissing(missing)}.`, 'error');
+        if (firstInvalid && typeof firstInvalid.focus === 'function') {
+          withInstantScroll(() => {
+            try { firstInvalid.focus({ preventScroll: true }); } catch (_) { firstInvalid.focus(); }
+            if (!boxFullyInViewport(firstInvalid) && typeof firstInvalid.scrollIntoView === 'function') {
+              try { firstInvalid.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+              catch (_) { firstInvalid.scrollIntoView(true); }
+            }
+          });
+        }
+        track('lead_form_error', {
+          page_path: pagePath,
+          content_cluster: defaultCluster,
+          device_context: deviceContext,
+          destination_type: 'form',
+          form_step: formStep,
+          validation_category: validationCategory(),
+        });
+        return false;
+      };
+
+      // CONVERSAO-20261128 (P0-1). O desafio antiabuso fica acima do botao.
+      // Enquanto ele estiver visivel e sem token, o POST seria recusado com
+      // 403 anti_abuse; em vez de enviar, o visitante e levado ao desafio.
+      const turnstileSlotEl = form.querySelector('#turnstile-slot');
+      const TURNSTILE_PENDING_MESSAGE = 'Conclua a verificação acima do botão e envie de novo.';
+      const turnstileReady = () => Boolean(turnstileSlotEl && !turnstileSlotEl.hidden
+        && window.turnstile && typeof window.turnstile.render === 'function');
+      const turnstileToken = () => String(form.querySelector('[name="cf-turnstile-response"]')?.value || '').trim();
+      const pointToTurnstile = () => {
+        showFormStatus(TURNSTILE_PENDING_MESSAGE, 'error');
+        if (!turnstileSlotEl) return;
+        if (!turnstileSlotEl.hasAttribute('tabindex')) turnstileSlotEl.setAttribute('tabindex', '-1');
+        withInstantScroll(() => {
+          try { turnstileSlotEl.focus({ preventScroll: true }); } catch (_) { turnstileSlotEl.focus(); }
+          if (!boxFullyInViewport(turnstileSlotEl) && typeof turnstileSlotEl.scrollIntoView === 'function') {
+            try { turnstileSlotEl.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+            catch (_) { turnstileSlotEl.scrollIntoView(true); }
+          }
+        });
+      };
+
       form.addEventListener('submit', (event) => {
         // A disabled button does not cover Enter or duplicate programmatic
         // submit events. Keep exactly one receipt-bearing request active.
@@ -497,6 +598,10 @@
             return;
           }
         }
+        if (!multi && !validateSingleStep()) {
+          event.preventDefault();
+          return;
+        }
         if (!requireEmailOrPhone() || !form.checkValidity()) {
           event.preventDefault();
           form.reportValidity();
@@ -507,6 +612,22 @@
             destination_type: 'form',
             form_step: formStep,
             validation_category: validationCategory(),
+          });
+          return;
+        }
+        const usesFetch = typeof window.fetch === 'function' && form.getAttribute('data-ajax') !== 'false';
+        if (usesFetch && turnstileReady() && !turnstileToken()) {
+          event.preventDefault();
+          pointToTurnstile();
+          // A verificacao e uma condicao obrigatoria do envio: categoria finita
+          // existente, sem token nem texto do visitante.
+          track('lead_form_error', {
+            page_path: pagePath,
+            content_cluster: defaultCluster,
+            device_context: deviceContext,
+            destination_type: 'form',
+            form_step: formStep,
+            validation_category: 'required',
           });
           return;
         }
@@ -711,6 +832,21 @@
               restoreSubmitFocus = true;
               resetTurnstile();
               showFormStatus('Confira o município, a UF e o interesse. As dimensões do terreno podem ficar em branco.', 'error');
+              return;
+            }
+            if (res.status === 403 && data && data.error === 'anti_abuse' && turnstileReady()) {
+              // Nada foi gravado: o servidor recusou antes do registro. O token
+              // usado ja foi consumido; um novo desafio fica acima do botao.
+              resetTurnstile();
+              pointToTurnstile();
+              track('lead_form_backend_error', {
+                page_path: pagePath,
+                content_cluster: defaultCluster,
+                device_context: deviceContext,
+                destination_type: 'form',
+                journey: journey || '',
+                error_code: 'anti_abuse',
+              });
               return;
             }
             if (res.status === 429) {
