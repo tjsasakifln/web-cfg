@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 253,
-  "static_url_count": 253,
+  "url_count": 256,
+  "static_url_count": 256,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 253,
+  "unique_paths": 256,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -76,12 +76,14 @@
     "https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-publica/",
     "https://confenge.com.br/conteudos/curva-abc-orcamento-obra/",
     "https://confenge.com.br/conteudos/data-base-orcamento-reajuste-obra-publica/",
+    "https://confenge.com.br/conteudos/defesa-processo-sancionador-contrato-publico/",
     "https://confenge.com.br/conteudos/demolicao-nao-prevista-obra-publica/",
     "https://confenge.com.br/conteudos/diario-de-obra-pleito-contrato-publico/",
     "https://confenge.com.br/conteudos/divergencia-quantitativo-medicao-as-built/",
     "https://confenge.com.br/conteudos/documentos-para-levantamento-quantitativos/",
     "https://confenge.com.br/conteudos/empreitada-preco-global-preco-unitario/",
     "https://confenge.com.br/conteudos/ferramentas-gratis-creditos-indicacao/",
+    "https://confenge.com.br/conteudos/fiscal-mandou-executar-sem-aditivo/",
     "https://confenge.com.br/conteudos/fiscal-nao-assina-medicao-obra-publica/",
     "https://confenge.com.br/conteudos/garantia-proposta-licitacao-obra/",
     "https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/",
@@ -93,6 +95,7 @@
     "https://confenge.com.br/conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/",
     "https://confenge.com.br/conteudos/medicao-por-evento-obra-publica/",
     "https://confenge.com.br/conteudos/mobilizacao-desmobilizacao-orcamento-obra/",
+    "https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/",
     "https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/",
     "https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/",
     "https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/",
@@ -269,7 +272,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 191,
+    "core": 194,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,
