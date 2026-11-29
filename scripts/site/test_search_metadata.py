@@ -72,7 +72,7 @@ def test_all_approved_sources_are_stable_and_assets_exist():
     ("defesa-processo-sancionador-contrato-publico", "/defesa-tecnica-contratos-publicos/"),
 ])
 def test_recovered_commercial_guides_are_discoverable_and_keep_context(slug, service):
-    from scripts.organic.service_map import map_content_to_service
+    from scripts.organic.service_map import extract_bridge_service, map_content_to_service
     from scripts.organic.sitemap_graph import meta_robots_noindex, parse_urlset_entries
 
     route = f"/conteudos/{slug}/"
@@ -93,6 +93,7 @@ def test_recovered_commercial_guides_are_discoverable_and_keep_context(slug, ser
     cta = re.search(rf'<a\s+[^>]*href="{re.escape(service)}#captura-pilar"[^>]*>', html)
     assert cta and f'data-origem="{route}"' in cta[0] and 'data-tema="' in cta[0]
     assert map_content_to_service(route)["service_path"] == service
+    assert extract_bridge_service(html) == service
     destination = (sm.ROOT / service.strip("/") / "index.html").read_text(encoding="utf-8")
     assert 'id="captura-pilar"' in destination
 
