@@ -363,7 +363,7 @@
   },
   "devDependencies": {
     "@firebase/app": "0.16.7",
-    "@firebase/auth": "1.13.6",
+    "@firebase/auth": "1.13.11",
     "axe-core": "^4.14.1",
     "chrome-launcher": "^1.2.3",
     "esbuild": "0.28.2",
@@ -371,7 +371,7 @@
     "parse5": "^8.0.1",
     "playwright": "1.65.1",
     "puppeteer-core": "^25.8.0",
-    "terser": "^5.50.0"
+    "terser": "^5.51.4"
   },
   "dependencies": {
     "@netlify/blobs": "^10.7.13"
