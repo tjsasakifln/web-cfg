@@ -529,6 +529,13 @@
         others.forEach((el) => flag(el, true));
         if (others.length) missing.push('os campos destacados');
         if (!missing.length) return true;
+        // O foco vai ao primeiro campo pendente na ordem da pagina (campos de
+        // qualificacao podem vir antes do nome).
+        flagged.forEach((el) => {
+          if (el === firstInvalid || typeof el.compareDocumentPosition !== 'function') return;
+          // 4 = DOCUMENT_POSITION_FOLLOWING: firstInvalid vem depois de el.
+          if (firstInvalid && (el.compareDocumentPosition(firstInvalid) & 4)) firstInvalid = el;
+        });
         showFormStatus(`Para enviar, falta ${joinMissing(missing)}.`, 'error');
         if (firstInvalid && typeof firstInvalid.focus === 'function') {
           withInstantScroll(() => {
