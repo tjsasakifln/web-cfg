@@ -191,9 +191,33 @@ def render_inspection_paths(page: dict, document: str) -> str:
     return f'''<section aria-labelledby="inspection-paths-title" class="sec sec--soft" id="situacoes-inspecao"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">{esc(page['situations_intro']['kicker'])}</span><h2 class="t-editorial" id="inspection-paths-title">{esc(page['situations_intro']['title'])}</h2><p>{esc(page['situations_intro']['intro'])}</p></header><ol class="list-ruled">{cards}</ol></div></section>'''
 
 
+def render_rich_text(value: object) -> str:
+    """Render a plain string or a list of text segments and local links.
+
+    A segment is either a string or ``{"label": ..., "href": ...}``. Links are
+    restricted to local paths so a data edit cannot point visitors off-site.
+    """
+    if isinstance(value, str):
+        return esc(value)
+    if not isinstance(value, list):
+        raise ValueError("rich text must be a string or a list of segments")
+    parts = []
+    for segment in value:
+        if isinstance(segment, str):
+            parts.append(esc(segment))
+        elif isinstance(segment, dict) and {"label", "href"} <= segment.keys():
+            parts.append(
+                f'<a class="text-link" href="{esc(local_bridge_href(segment["href"]))}">'
+                f'{esc(segment["label"])}</a>'
+            )
+        else:
+            raise ValueError(f"invalid rich text segment: {segment!r}")
+    return "".join(parts)
+
+
 def render_grid(block: dict, section_id: str, soft: bool = False) -> str:
     cards = "\n".join(
-        f"<article><h3>{esc(title)}</h3><p>{esc(text)}</p></article>"
+        f"<article><h3>{esc(title)}</h3><p>{render_rich_text(text)}</p></article>"
         for title, text in block["items"]
     )
     section_class = "sec sec--soft" if soft else "sec"
@@ -223,14 +247,18 @@ def render_deliverables(block: dict, section_id: str, legacy_anchor_ids: list[st
 
 def render_engagement(block: dict, section_id: str) -> str:
     items = "\n".join(
-        f"<li><b>{esc(title)}.</b> {esc(text)}</li>" for title, text in block["items"]
+        f"<li><b>{esc(title)}.</b> {render_rich_text(text)}</li>" for title, text in block["items"]
     )
-    bridge = block.get("market_intelligence_bridge")
+    bridge = block.get("bridge") or block.get("market_intelligence_bridge")
     bridge_html = ""
     if bridge:
         href = local_bridge_href(bridge.get("href"))
+        cta_attr = (
+            f' data-cta-id="{esc(bridge["cta_id"])}" data-cta-position="engagement"'
+            if bridge.get("cta_id") else ""
+        )
         bridge_html = (
-            f'<p>{esc(bridge["before_link"])}<a href="{esc(href)}">'
+            f'<p>{esc(bridge["before_link"])}<a{cta_attr} href="{esc(href)}">'
             f'{esc(bridge["link_label"])}</a>{esc(bridge["after_link"])}</p>'
         )
     return f'''<section aria-labelledby="{section_id}-title" class="sec sec--soft" id="{section_id}">
@@ -265,9 +293,17 @@ def strip_empty_client_frame(section: str) -> str:
 def render_related_guides(block: dict) -> str:
     if not block:
         return ""
+    def guide_item(index: int, item: list) -> str:
+        title, text, href, *rest = item
+        label = rest[0] if rest else "Ler orientação"
+        return (
+            f'<li><span class="list-ruled__index">{index:02d}</span><div><h3>{esc(title)}</h3>'
+            f'<p>{esc(text)}</p><p><a class="text-link" href="{esc(local_bridge_href(href))}">'
+            f'{esc(label)}</a></p></div></li>'
+        )
+
     items = "\n".join(
-        f'<li><span class="list-ruled__index">{index:02d}</span><div><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a class="text-link" href="{esc(href)}">Ler orientação</a></p></div></li>'
-        for index, (title, text, href) in enumerate(block["items"], 1)
+        guide_item(index, item) for index, item in enumerate(block["items"], 1)
     )
     tool_link = ""
     if tool := block.get("tool"):
@@ -278,7 +314,7 @@ def render_related_guides(block: dict) -> str:
         )
     return f'''<section aria-labelledby="guias-relacionados-title" class="sec sec--soft" id="guias-relacionados">
 <div class="container">
-<header class="sec-head sec-head--split"><span class="t-kicker">Orientação para contratar</span><h2 class="t-editorial" id="guias-relacionados-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
+<header class="sec-head sec-head--split"><span class="t-kicker">{esc(block.get('kicker', 'Orientação para contratar'))}</span><h2 class="t-editorial" id="guias-relacionados-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
 <ol class="list-ruled">{items}</ol>{tool_link}
 </div></section>'''
 
