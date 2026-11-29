@@ -108,6 +108,57 @@ class TestProjectPages(unittest.TestCase):
         self.assertIn("acompanha as decisões ao longo das revisões", coordination)
         self.assertIn("A compatibilização cruza as peças disponíveis", coordination)
 
+    def test_discipline_questions_reach_house_offer_review_and_responsible(self) -> None:
+        house = ["/projetos-prontos/#monte-seu-projeto", "/projetos-prontos/condicoes/"]
+        responsible = ["/especialista/tiago-jun-sasaki/"]
+        review = [
+            "/revisao-tecnica-projetos-engenharia/",
+            "/compatibilizacao-projetos-engenharia/",
+            "/quantitativos-orcamento-obras/",
+        ]
+        existing = ["/projetos/estruturas/#duvidas-contratacao"]
+        expected = {
+            "/projeto-estrutural-concreto-armado/": house + responsible + review + existing,
+            "/projeto-estrutura-metalica/": responsible + review + existing,
+            "/projeto-eletrico/": house + responsible + review,
+            "/projeto-hidrossanitario/": house + responsible + review,
+            "/edificacoes/": ["/projetos-prontos/condicoes/"],
+        }
+        for route, paths in expected.items():
+            with self.subTest(route=route):
+                source = self.rendered[route]
+                questions = source.split('id="duvidas-contratacao"', 1)[1].split("</section>", 1)[0]
+                parser = ProjectHTMLParser()
+                parser.feed(questions)
+                self.assertEqual(paths, [link["href"] for link in parser.links])
+                for path in paths:
+                    target = urlsplit(path)
+                    self.assertTrue((ROOT / target.path.strip("/") / "index.html").is_file(), path)
+                    if target.fragment:
+                        page = (ROOT / target.path.strip("/") / "index.html").read_text(encoding="utf-8")
+                        rendered_page = self.rendered.get(target.path, page)
+                        self.assertIn(f'id="{target.fragment}"', rendered_page, path)
+                self.assertIn('"dateModified":"2026-11-28"', source)
+                self.assertNotIn("—", questions)
+                self.assertNotIn("–", questions)
+        # The house offer keeps its own published price: discipline pages link to it, never repeat it.
+        for route in ("/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"):
+            self.assertNotIn("R$", self.rendered[route])
+        for route in (
+            "/projeto-estrutural-concreto-armado/",
+            "/projeto-estrutura-metalica/",
+            "/projeto-eletrico/",
+            "/projeto-hidrossanitario/",
+        ):
+            with self.subTest(route=route, block="related"):
+                related = self.rendered[route].split('id="relacionadas"', 1)[1].split("</section>", 1)[0]
+                self.assertIn('href="/projetos-complementares-engenharia/"', related)
+                self.assertIn('href="/revisao-tecnica-projetos-engenharia/"', related)
+                self.assertIn("Referências normativas", self.rendered[route])
+        electrical = self.rendered["/projeto-eletrico/"]
+        self.assertNotIn("média ou alta tensão", electrical)
+        self.assertIn("profissional de engenharia elétrica responsável identificado na proposta", electrical)
+
     def test_semantics_capture_and_schema(self) -> None:
         for page in self.pages:
             with self.subTest(route=page["route"]):
