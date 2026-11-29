@@ -36,7 +36,7 @@ PAGES = (
 
 JOB = {
     "defesa-margem-contratos-publicos": {
-        "phrase": "Defesa de margem em contratos públicos",
+        "phrase": "detecção, documentação, cálculo e decisão",
         "frontier": ("detecção", "documentação", "cálculo", "decisão"),
     },
     "atrasos-prorrogacao-obras-publicas": {

@@ -344,7 +344,13 @@
         ],
         "accepted": true
       },
-      "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado."
+      "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado.",
+      "current_expectation": {
+        "revision_date": "2026-11-28",
+        "reason": "A rotina ganhou biblioteca com os guias indexados de gestão do contrato e diário de obra; o título fica mais curto com o termo principal.",
+        "title": "Acompanhamento de contratos de obras públicas: rotina preventiva | CONFENGE",
+        "description": "Acompanhamento mensal de um contrato de obra pública: matriz de obrigações, painel de prazo, medição e caixa, alertas e pauta para decisões da direção."
+      }
     },
     {
       "id": "S12",
@@ -375,7 +381,13 @@
         ],
         "accepted": true
       },
-      "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado."
+      "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado.",
+      "current_expectation": {
+        "revision_date": "2026-11-28",
+        "reason": "O H1 e o título passam a nomear a prorrogação de prazo e a biblioteca inclui os guias de chuva e cronograma físico-financeiro.",
+        "title": "Atraso e prorrogação de prazo em obra pública: dossiê técnico | CONFENGE",
+        "description": "Análise de atrasos em obras públicas: eventos, responsabilidades, caminho crítico e documentação para fundamentar pedidos de prorrogação de prazo."
+      }
     },
     {
       "id": "S13",
@@ -437,7 +449,13 @@
         ],
         "accepted": true
       },
-      "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado."
+      "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado.",
+      "current_expectation": {
+        "revision_date": "2026-11-28",
+        "reason": "O título e o H1 nomeiam notificação, multa e sanção em vez de abrir pela limitação (decisão do fundador de 03/10/2026); a biblioteca passa a quatro guias indexados.",
+        "title": "Defesa técnica para notificação, multa e sanção em contrato público | CONFENGE",
+        "description": "Análise de notificações e controvérsias em contratos de obras públicas, com cronologia, documentos e fundamentos de engenharia para apoiar a resposta técnica."
+      }
     },
     {
       "id": "S15",
