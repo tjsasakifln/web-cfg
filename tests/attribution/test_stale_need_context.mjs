@@ -15,7 +15,7 @@ const source = ["analytics", "nav", "offer-fit", "form"]
     .replace(/^\/\* MODULE[\s\S]*?\*\/\r?\n/, ""))
   .join("\n");
 
-const laborTheme = "Assistência técnica trabalhista em SST";
+const laborTheme = "Assistência técnica em perícias de insalubridade e periculosidade";
 const automaticMessage = (theme) => `Demanda relacionada a: ${theme}.\n\nContexto:\n`;
 const servicesHtml = fs.readFileSync(path.join(root, "servicos/index.html"), "utf8");
 const laborCtaTag = servicesHtml.match(/<a\b(?=[^>]*data-hub-link="servicos-sst-labor-assistance")[^>]*>/i)?.[0] || "";
