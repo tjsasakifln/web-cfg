@@ -937,7 +937,7 @@
     },
     {
       "id": "buildings",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-28",
       "route": "/edificacoes/",
       "breadcrumb": "Edificações",
       "title": "Projetos de engenharia para edificações",
@@ -1066,7 +1066,13 @@
         },
         {
           "question": "A contratação online de uma casa vale para qualquer edificação?",
-          "answer": "A oferta online tem condições próprias para residências unifamiliares novas. Edificações comerciais, industriais, institucionais e casos que não atendam a essas condições recebem proposta conforme uso, área, disciplinas e fase do trabalho. Antes de contratar online, confira se a oferta atende ao seu caso."
+          "answer": "A oferta online tem condições próprias para residências unifamiliares novas. Edificações comerciais, industriais, institucionais e casos que não atendam a essas condições recebem proposta conforme uso, área, disciplinas e fase do trabalho. Antes de contratar online, confira se a oferta atende ao seu caso.",
+          "links": [
+            {
+              "href": "/projetos-prontos/condicoes/",
+              "label": "Conferir as condições da contratação online"
+            }
+          ]
         }
       ],
       "related": [
@@ -1629,7 +1635,7 @@
     },
     {
       "id": "reinforced-concrete",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-28",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
@@ -1743,6 +1749,10 @@
           {
             "label": "Compatibilização",
             "value": "Coordenar geometria, níveis, reações de fundação, juntas e passagens de instalações, refletindo as soluções nos desenhos e nas memórias."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "ABNT NBR 6118 para estruturas de concreto, NBR 6120 para ações, NBR 6122 para fundações e NBR 6123 para vento, aplicadas conforme o objeto."
           }
         ],
         "link_label": "Ver o conteúdo das entregas"
@@ -1760,6 +1770,62 @@
         {
           "question": "O que diferencia plantas de forma e detalhamento de armaduras?",
           "answer": "As plantas de forma apresentam a geometria, os níveis e as dimensões dos elementos. O detalhamento de armaduras apresenta barras, posições, ancoragens e emendas dos elementos contratados. São peças complementares, relacionadas à mesma solução estrutural e à fase de desenvolvimento."
+        },
+        {
+          "question": "Preciso do projeto estrutural de uma casa. Como contrato?",
+          "answer": "Para casa nova unifamiliar de até dois pavimentos, nas condições da contratação online, você escolhe o projeto estrutural, define o prazo e vê o valor antes de pagar. Reforma, ampliação, subsolo, contenção, piscina e outros usos recebem proposta a partir da arquitetura e das informações do terreno.",
+          "links": [
+            {
+              "href": "/projetos-prontos/#monte-seu-projeto",
+              "label": "Calcular o projeto estrutural da casa"
+            },
+            {
+              "href": "/projetos-prontos/condicoes/",
+              "label": "Ler as condições da contratação online"
+            }
+          ]
+        },
+        {
+          "question": "Como são definidos o valor e o prazo do projeto?",
+          "answer": "Pela área, pelo sistema estrutural, pelo número de pavimentos, pela fase e pelas peças pedidas: memória, formas, armações e fundações. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da arquitetura e das informações do solo. Revisões de outros autores e aprovações de terceiros seguem prazos próprios."
+        },
+        {
+          "question": "Quem assina o projeto e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "Já tenho um projeto estrutural. Vocês conferem antes da obra?",
+          "answer": "Sim. Quando o projeto vem de outro autor, a revisão técnica confere memória, formas e armações e registra cada achado por prancha e revisão, sem assumir a autoria. Se estrutura e instalações também precisam conversar, a compatibilização entra na mesma proposta, e o levantamento de quantitativos pode partir das peças conferidas.",
+          "links": [
+            {
+              "href": "/revisao-tecnica-projetos-engenharia/",
+              "label": "Ver a revisão técnica de projetos"
+            },
+            {
+              "href": "/compatibilizacao-projetos-engenharia/",
+              "label": "Ver a compatibilização de projetos"
+            },
+            {
+              "href": "/quantitativos-orcamento-obras/",
+              "label": "Ver quantitativos e orçamento"
+            }
+          ]
+        },
+        {
+          "question": "A estrutura já existe e vou reformar ou ampliar. Como começa?",
+          "answer": "Pela estrutura atual, pelo uso e pela intervenção pretendida, com os documentos e levantamentos disponíveis. A proposta define a investigação, a verificação estrutural e, quando for o caso, o projeto de reforço.",
+          "links": [
+            {
+              "href": "/projetos/estruturas/#duvidas-contratacao",
+              "label": "Ver como começa o trabalho em uma estrutura existente"
+            }
+          ]
         }
       ],
       "related": [
@@ -1777,21 +1843,59 @@
           "route": "/projetos/coordenacao-multidisciplinar/",
           "label": "Integração",
           "title": "Coordenação multidisciplinar"
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "label": "Pacote",
+          "title": "Projetos complementares à arquitetura"
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "label": "Projeto recebido",
+          "title": "Revisão técnica de projetos"
         }
       ],
-      "service_type": "Projeto estrutural de concreto armado"
+      "service_type": "Projeto estrutural de concreto armado",
+      "deliverables_intro": "Pranchas em PDF e arquivos DWG, com memória e especificações em revisões identificadas, para a fase contratada.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Ler arquitetura, uso e solo",
+          "body": "A arquitetura, o uso previsto, as sondagens e a fase definem vãos, cargas e o que o projeto precisa sustentar. As informações que faltam são listadas antes do cálculo."
+        },
+        {
+          "label": "Conceber",
+          "title": "Arranjar o sistema resistente",
+          "body": "Lajes, vigas, pilares, paredes, juntas e fundações são arranjados pelos vãos, pela estabilidade e pela construção, antes do detalhamento."
+        },
+        {
+          "label": "Desenvolver",
+          "title": "Analisar e dimensionar",
+          "body": "Modelos, combinações e verificações dos estados limites pertinentes dimensionam os elementos, com as premissas registradas na memória."
+        },
+        {
+          "label": "Coordenar",
+          "title": "Fechar interfaces com arquitetura e instalações",
+          "body": "Furos, shafts, reservatórios, níveis e reações de fundação são conferidos com os outros autores, e cada mudança volta ao modelo e às formas."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir formas, armações e memória",
+          "body": "Plantas de forma, detalhamento de armaduras e memória saem coerentes entre si, com a revisão identificada para a fase contratada."
+        }
+      ]
     },
     {
       "id": "steel-structure",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-28",
       "route": "/projeto-estrutura-metalica/",
       "parent": "/projetos/",
       "breadcrumb": "Estrutura metálica",
-      "title": "Projeto de estrutura metálica",
-      "description": "Projeto de estrutura metálica para coberturas, mezaninos e estruturas industriais. Cálculo, ligações, desenhos e interfaces de fabricação e montagem.",
+      "title": "Projeto de estrutura metálica para galpões, coberturas e mezaninos",
+      "description": "Projeto de estrutura metálica para galpões, coberturas, mezaninos e estruturas industriais. Cálculo, ligações, desenhos e interfaces de fabricação e montagem.",
       "eyebrow": "Projeto estrutural",
       "h1": "Projeto de estrutura metálica com cálculo e detalhamento.",
-      "lead": "A CONFENGE elabora projetos de estruturas metálicas para coberturas, mezaninos, passarelas e estruturas industriais. O trabalho relaciona estabilidade, perfis, ligações e desenhos às condições de fabricação e montagem.",
+      "lead": "A CONFENGE elabora projetos de estruturas metálicas para galpões, coberturas, mezaninos, passarelas e estruturas industriais. O trabalho relaciona estabilidade, perfis, ligações e desenhos às condições de fabricação e montagem.",
       "summary": "O projeto coordena o comportamento da estrutura com ligações, apoios e condições de montagem. As peças de entrega são definidas conforme a divisão de responsabilidades entre projeto estrutural e detalhamento de fabricação.",
       "cta": "Solicitar proposta",
       "hero_note": "Conte o uso da estrutura, os vãos e o local da obra, mesmo com dados iniciais parciais. Definimos a fase e o nível de detalhamento na proposta.",
@@ -1897,6 +2001,10 @@
           {
             "label": "Fabricação e montagem",
             "value": "Considerar segmentação, transporte, tolerâncias, acessos e sequência de montagem nas decisões de projeto e nos detalhes contratados."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "ABNT NBR 8800 para perfis laminados e soldados, NBR 14762 para perfis formados a frio e NBR 6120 e NBR 6123 para ações e vento."
           }
         ],
         "link_label": "Ver o conteúdo das entregas"
@@ -1914,6 +2022,48 @@
         {
           "question": "Quais informações do fabricante e dos equipamentos precisam ser alinhadas?",
           "answer": "Dimensões, cargas dos equipamentos, apoios, restrições de transporte e condições de montagem influenciam o projeto. Registramos as informações disponíveis e os pontos que dependem dos fornecedores, com responsáveis e etapas definidos para o desenvolvimento."
+        },
+        {
+          "question": "Como são definidos o valor e o prazo do projeto?",
+          "answer": "Pelos vãos, pela área, pelo sistema, pelas ligações e pelo nível de detalhamento pedido, inclusive se o pacote chega aos desenhos de fabricação. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento do uso, dos vãos e das informações de equipamentos e fechamentos. Revisões de outros autores e aprovações de terceiros seguem prazos próprios."
+        },
+        {
+          "question": "Quem assina o projeto e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "Já tenho um projeto de estrutura metálica. Vocês conferem antes da fabricação?",
+          "answer": "Sim. Quando o projeto vem de outro autor, a revisão técnica confere ações, perfis, ligações e bases e a coerência entre memória, desenhos e listas, e registra cada achado por prancha e revisão, sem assumir a autoria. Interfaces com concreto e instalações podem entrar na mesma proposta como compatibilização, e as listas conferidas apoiam o levantamento de quantitativos.",
+          "links": [
+            {
+              "href": "/revisao-tecnica-projetos-engenharia/",
+              "label": "Ver a revisão técnica de projetos"
+            },
+            {
+              "href": "/compatibilizacao-projetos-engenharia/",
+              "label": "Ver a compatibilização de projetos"
+            },
+            {
+              "href": "/quantitativos-orcamento-obras/",
+              "label": "Ver quantitativos e orçamento"
+            }
+          ]
+        },
+        {
+          "question": "A estrutura metálica já existe e vou ampliar ou reforçar. Como começa?",
+          "answer": "Pela estrutura atual, pelo uso e pela intervenção pretendida, com os documentos e levantamentos disponíveis. A proposta define a investigação, a verificação estrutural e, quando for o caso, o projeto de reforço.",
+          "links": [
+            {
+              "href": "/projetos/estruturas/#duvidas-contratacao",
+              "label": "Ver como começa o trabalho em uma estrutura existente"
+            }
+          ]
         }
       ],
       "related": [
@@ -1931,22 +2081,60 @@
           "route": "/terceirizacao-projetos-engenharia/",
           "label": "Forma de contratação",
           "title": "Terceirização de projetos"
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "label": "Pacote",
+          "title": "Projetos complementares à arquitetura"
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "label": "Projeto recebido",
+          "title": "Revisão técnica de projetos"
         }
       ],
-      "service_type": "Projeto de estrutura metálica"
+      "service_type": "Projeto de estrutura metálica",
+      "deliverables_intro": "Pranchas em PDF e arquivos DWG, com memória e especificações em revisões identificadas, para a fase contratada.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Ler uso, vãos e cargas",
+          "body": "Uso da estrutura, vãos, local, equipamentos e fechamentos definem as ações e o nível de detalhamento pedido."
+        },
+        {
+          "label": "Conceber",
+          "title": "Arranjar pórticos e contraventamentos",
+          "body": "Pórticos, treliças, contraventamentos e diafragmas são arranjados pelo caminho de cargas e pela estabilidade global e local."
+        },
+        {
+          "label": "Desenvolver",
+          "title": "Dimensionar perfis, ligações e bases",
+          "body": "Perfis, ligações parafusadas ou soldadas, chapas de base e chumbadores são dimensionados com as tolerâncias e a sequência de montagem."
+        },
+        {
+          "label": "Coordenar",
+          "title": "Fechar com fabricação, montagem e concreto",
+          "body": "Emendas, transporte, içamento, chumbadores e apoios em concreto são alinhados com fabricante, montador e demais autores."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir desenhos gerais, detalhes e listas",
+          "body": "Desenhos gerais, detalhes e listas de materiais saem no nível de detalhamento contratado, com a revisão identificada."
+        }
+      ]
     },
     {
       "id": "electrical-project",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-28",
       "route": "/projeto-eletrico/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto elétrico",
       "title": "Projeto elétrico: dimensionamento, plantas e diagramas",
-      "description": "Projeto elétrico com levantamento de cargas, dimensionamento, plantas, diagramas e especificações para edificações e indústria. Solicite uma proposta.",
+      "description": "Projeto elétrico predial, comercial e industrial: cargas, quadros, diagramas unifilares, plantas e memorial. Peça proposta pelo uso, área e fase da obra.",
       "eyebrow": "Projeto de instalações",
       "h1": "Projeto elétrico: demanda, distribuição e proteção.",
       "lead": "A CONFENGE elabora projetos elétricos para edificações, instalações industriais e infraestrutura. O desenvolvimento reúne estudo das demandas, distribuição, proteção e documentação para implantação dos sistemas contratados.",
-      "summary": "O escopo pode envolver baixa, média ou alta tensão, entrada de energia, subestação, distribuição, iluminação, emergência, SPDA, aterramento e interfaces com telecomunicações, automação e sistemas especiais.",
+      "summary": "O escopo pode envolver entrada de energia, distribuição em baixa tensão, iluminação, emergência, SPDA, aterramento e interfaces com telecomunicações e automação. Média tensão e subestação entram quando o objeto exige, com o profissional de engenharia elétrica responsável identificado na proposta.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso e a área do empreendimento, o município e a fase desejada. Plantas e cargas conhecidas ajudam a preparar a proposta.",
       "technical_panel": {
@@ -2051,6 +2239,10 @@
           {
             "label": "Coordenação documental",
             "value": "Compatibilizar rotas, quadros, espaços técnicos e aterramento, mantendo coerência entre plantas, unifilares, quadros de cargas e especificações."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "ABNT NBR 5410 para instalações de baixa tensão, NBR 5419 para SPDA, NBR ISO/CIE 8995-1 para iluminação de ambientes de trabalho e regulamento da concessionária local."
           }
         ],
         "link_label": "Ver o conteúdo das entregas"
@@ -2068,6 +2260,52 @@
         {
           "question": "Contratar o projeto também inclui executar a instalação e pedir a ligação?",
           "answer": "A contratação de projeto produz a documentação das instalações definidas. Execução, fornecimento de materiais e procedimentos junto à concessionária têm responsabilidades próprias. A proposta identifica a atuação da CONFENGE e os documentos necessários para que essas etapas possam ser conduzidas."
+        },
+        {
+          "question": "O projeto elétrico é de uma casa nova?",
+          "answer": "Para residência unifamiliar nova nas condições da contratação online, o projeto elétrico pode ser contratado sozinho ou com estrutura, hidrossanitário e arquitetura, com prazo e valor mostrados antes do pagamento. Comércio, indústria, reforma e outros usos recebem proposta conforme cargas, fornecimento e fase.",
+          "links": [
+            {
+              "href": "/projetos-prontos/#monte-seu-projeto",
+              "label": "Calcular o projeto elétrico da casa"
+            },
+            {
+              "href": "/projetos-prontos/condicoes/",
+              "label": "Ler as condições da contratação online"
+            }
+          ]
+        },
+        {
+          "question": "Como são definidos o valor e o prazo do projeto?",
+          "answer": "Pela área, pelas cargas e equipamentos, pelo tipo de fornecimento, pelos quadros e pelos sistemas incluídos no escopo, como iluminação, emergência e SPDA. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da arquitetura e da relação de cargas. Revisões de outros autores e análises da concessionária seguem prazos próprios."
+        },
+        {
+          "question": "Quem assina o projeto e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "Já tenho um projeto elétrico. Vocês conferem antes da obra?",
+          "answer": "Sim. Quando o projeto vem de outro autor, a revisão técnica confere cargas, dimensionamento, proteções e a coerência entre unifilares, plantas e memorial, e registra cada achado por prancha e revisão, sem assumir a autoria. Rotas e espaços técnicos podem entrar na mesma proposta como compatibilização, e o levantamento de quantitativos pode partir das peças conferidas.",
+          "links": [
+            {
+              "href": "/revisao-tecnica-projetos-engenharia/",
+              "label": "Ver a revisão técnica de projetos"
+            },
+            {
+              "href": "/compatibilizacao-projetos-engenharia/",
+              "label": "Ver a compatibilização de projetos"
+            },
+            {
+              "href": "/quantitativos-orcamento-obras/",
+              "label": "Ver quantitativos e orçamento"
+            }
+          ]
         }
       ],
       "related": [
@@ -2085,18 +2323,56 @@
           "route": "/projetos/coordenacao-multidisciplinar/",
           "label": "Integração",
           "title": "Coordenação multidisciplinar"
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "label": "Pacote",
+          "title": "Projetos complementares à arquitetura"
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "label": "Projeto recebido",
+          "title": "Revisão técnica de projetos"
         }
       ],
-      "service_type": "Projeto de instalações elétricas"
+      "service_type": "Projeto de instalações elétricas",
+      "deliverables_intro": "Pranchas em PDF e arquivos DWG, com memória e especificações em revisões identificadas, para a fase contratada.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Levantar cargas e fornecimento",
+          "body": "Uso, equipamentos, regime de operação, tipo de fornecimento e dados da concessionária definem a demanda e a continuidade necessária."
+        },
+        {
+          "label": "Conceber",
+          "title": "Definir origem e distribuição",
+          "body": "Ponto de entrega, quadros, alimentadores e fontes de emergência são organizados pela demanda e pelos critérios de continuidade."
+        },
+        {
+          "label": "Desenvolver",
+          "title": "Dimensionar circuitos e proteções",
+          "body": "Condutores, queda de tensão, curto-circuito, proteções, aterramento e o SPDA incluído no escopo são dimensionados e registrados na memória."
+        },
+        {
+          "label": "Coordenar",
+          "title": "Reservar rotas e espaços técnicos",
+          "body": "Salas, shafts, rotas, suportes e travessias são combinados com arquitetura e estrutura, com limites claros junto à concessionária e aos sistemas especiais."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir unifilares, plantas e memorial",
+          "body": "Diagramas unifilares, plantas, quadros de cargas, memorial e especificações saem coerentes entre si, com a revisão identificada."
+        }
+      ]
     },
     {
       "id": "plumbing-project",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-28",
       "route": "/projeto-hidrossanitario/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto hidrossanitário",
       "title": "Projeto hidrossanitário: água, esgoto e águas pluviais",
-      "description": "Projeto hidrossanitário com dimensionamento de água, esgoto e águas pluviais. Plantas, isométricos, memórias e especificações para a fase contratada.",
+      "description": "Projeto hidrossanitário de água, esgoto e águas pluviais para residências, edifícios e comércio. Plantas, isométricos, memórias e especificações para a fase contratada.",
       "eyebrow": "Projeto de instalações",
       "h1": "Projeto hidrossanitário de água, esgoto e águas pluviais.",
       "lead": "A CONFENGE desenvolve projetos de água, esgoto sanitário e águas pluviais, integrando dimensionamento e traçados à arquitetura e à implantação. Plantas, isométricos e memórias registram os critérios para execução e operação dos sistemas.",
@@ -2205,6 +2481,10 @@
           {
             "label": "Integração da documentação",
             "value": "Conferir níveis, diâmetros, materiais e identificação dos componentes entre plantas, isométricos, memórias e especificações."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "ABNT NBR 5626 para água fria e quente, NBR 8160 para esgoto sanitário, NBR 10844 para águas pluviais e exigências da concessionária."
           }
         ],
         "link_label": "Ver o conteúdo das entregas"
@@ -2222,6 +2502,52 @@
         {
           "question": "O que preciso informar sobre as conexões de água e esgoto?",
           "answer": "Se disponíveis, informe os pontos de ligação, as cotas de entrada e saída, a pressão de abastecimento e as redes existentes. Esses dados ajudam a definir reservação, distribuição e escoamento. As informações ainda necessárias são relacionadas para orientar o desenvolvimento."
+        },
+        {
+          "question": "O projeto hidrossanitário é de uma casa nova?",
+          "answer": "Para residência unifamiliar nova nas condições da contratação online, água, esgoto e águas pluviais podem ser contratados sozinhos ou com as outras disciplinas, com prazo e valor mostrados antes do pagamento. Edifícios, comércio, reforma e outros usos recebem proposta conforme pontos de consumo, conexões e fase.",
+          "links": [
+            {
+              "href": "/projetos-prontos/#monte-seu-projeto",
+              "label": "Calcular o projeto hidrossanitário da casa"
+            },
+            {
+              "href": "/projetos-prontos/condicoes/",
+              "label": "Ler as condições da contratação online"
+            }
+          ]
+        },
+        {
+          "question": "Como são definidos o valor e o prazo do projeto?",
+          "answer": "Pela área, pelos pontos de consumo, pelas prumadas, pela reservação e pelas conexões com a rede, além dos sistemas incluídos no escopo. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da arquitetura e das informações de conexão. Revisões de outros autores e análises da concessionária seguem prazos próprios."
+        },
+        {
+          "question": "Quem assina o projeto e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "Já tenho um projeto hidrossanitário. Vocês conferem antes da obra?",
+          "answer": "Sim. Quando o projeto vem de outro autor, a revisão técnica confere dimensionamento, traçados e a coerência entre plantas, isométricos e memorial, e registra cada achado por prancha e revisão, sem assumir a autoria. Furos, rebaixos e shafts podem entrar na mesma proposta como compatibilização, e o levantamento de quantitativos pode partir das peças conferidas.",
+          "links": [
+            {
+              "href": "/revisao-tecnica-projetos-engenharia/",
+              "label": "Ver a revisão técnica de projetos"
+            },
+            {
+              "href": "/compatibilizacao-projetos-engenharia/",
+              "label": "Ver a compatibilização de projetos"
+            },
+            {
+              "href": "/quantitativos-orcamento-obras/",
+              "label": "Ver quantitativos e orçamento"
+            }
+          ]
         }
       ],
       "related": [
@@ -2239,9 +2565,47 @@
           "route": "/projetos/infraestrutura/",
           "label": "Conexões externas",
           "title": "Projetos de infraestrutura"
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "label": "Pacote",
+          "title": "Projetos complementares à arquitetura"
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "label": "Projeto recebido",
+          "title": "Revisão técnica de projetos"
         }
       ],
-      "service_type": "Projeto de instalações hidrossanitárias"
+      "service_type": "Projeto de instalações hidrossanitárias",
+      "deliverables_intro": "Pranchas em PDF e arquivos DWG, com memória e especificações em revisões identificadas, para a fase contratada.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Ler demanda, níveis e conexões",
+          "body": "Pontos de consumo, níveis, pressão disponível e cotas de chegada e saída das redes públicas definem o sistema."
+        },
+        {
+          "label": "Conceber",
+          "title": "Definir abastecimento, coleta e drenagem",
+          "body": "Entrada, medição, reservação, recalque, prumadas e captação pluvial são organizados pela demanda e pelos espaços técnicos."
+        },
+        {
+          "label": "Desenvolver",
+          "title": "Dimensionar e traçar as redes",
+          "body": "Água fria e quente, esgoto, ventilação e águas pluviais são dimensionados e traçados com acesso para manutenção."
+        },
+        {
+          "label": "Coordenar",
+          "title": "Prever furos, rebaixos e suportes",
+          "body": "Furos, rebaixos, reservatórios, bombas e suportes são combinados com estrutura e arquitetura antes da obra."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir plantas, isométricos e memorial",
+          "body": "Plantas, isométricos, memórias e especificações saem coerentes entre si, com a revisão identificada."
+        }
+      ]
     }
   ]
 }
