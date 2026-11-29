@@ -420,12 +420,17 @@ def test_empty_pillar_no_library_or_counter():
     html = pillar.read_text(encoding="utf-8")
     assert "0 guias" not in html.lower()
     assert not re.search(r"\b0\s+guias?\b", html, re.I)
-    # no library section at all when empty
-    assert "library-section" not in html
-    assert "library-item" not in html
-    # no CTA to empty list — SVG-tolerant
-    assert not re.search(r'href=["\']#guias["\']', html, re.I)
-    assert not re.search(r"Ver os\b", html, re.I)
+    items = re.findall(r'class="[^"]*library-item', html)
+    if not items:
+        # no library section at all when empty
+        assert "library-section" not in html
+        # no CTA to empty list — SVG-tolerant
+        assert not re.search(r'href=["\']#guias["\']', html, re.I)
+        assert not re.search(r"Ver os\b", html, re.I)
+    else:
+        # 2026-11-28: a rotina ganhou guias indexados; o contador acompanha os cartões.
+        counter = re.search(r'<span class="t-data">(\d+)</span> guias? públicos? neste tema', html)
+        assert counter and int(counter.group(1)) == len(items)
     # still presents technical theme + case action
     assert "Gestão contratual" in html or "gestão contratual" in html.lower()
     assert "Analisar meu caso" in html or "wa.me" in html or "/#contato" in html
@@ -466,7 +471,8 @@ def test_public_taxonomy_jargon_absent():
                 # objective bans "taxonomia interna" in public UI
                 failures.append(f"{path.relative_to(ROOT)}: {phrase}")
         for phrase in ("0 guias", "1 guias", "Wave 1", "arquitetura de conteúdo"):
-            if phrase.lower() in lower:
+            # "10 guias"/"11 guias" são plurais corretos, não o bug do número isolado.
+            if re.search(r"(?<!\d)" + re.escape(phrase.lower()), lower):
                 failures.append(f"{path.relative_to(ROOT)}: {phrase}")
     assert not failures, failures[:40]
 
