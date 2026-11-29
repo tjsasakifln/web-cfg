@@ -33,13 +33,16 @@ class ProjectHTMLParser(HTMLParser):
         self.jsonld: list[str] = []
         self._jsonld = False
         self._jsonld_buffer: list[str] = []
+        self._link: dict[str, str | None] | None = None
 
     def handle_starttag(self, tag: str, attrs) -> None:
         attributes = dict(attrs)
         if attributes.get("id"):
             self.ids.add(attributes["id"])
         if tag == "a":
+            attributes["text"] = ""
             self.links.append(attributes)
+            self._link = attributes
         elif tag == "img":
             self.images.append(attributes)
         elif tag == "h1":
@@ -51,10 +54,14 @@ class ProjectHTMLParser(HTMLParser):
             self._jsonld_buffer = []
 
     def handle_data(self, data: str) -> None:
+        if self._link is not None:
+            self._link["text"] = str(self._link["text"]) + data
         if self._jsonld:
             self._jsonld_buffer.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self._link = None
         if tag == "script" and self._jsonld:
             self.jsonld.append("".join(self._jsonld_buffer))
             self._jsonld = False
@@ -108,6 +115,57 @@ class TestProjectPages(unittest.TestCase):
         self.assertIn("acompanha as decisões ao longo das revisões", coordination)
         self.assertIn("A compatibilização cruza as peças disponíveis", coordination)
 
+    def test_discipline_questions_reach_house_offer_review_and_responsible(self) -> None:
+        house = ["/projetos-prontos/#monte-seu-projeto", "/projetos-prontos/condicoes/"]
+        responsible = ["/especialista/tiago-jun-sasaki/"]
+        review = [
+            "/revisao-tecnica-projetos-engenharia/",
+            "/compatibilizacao-projetos-engenharia/",
+            "/quantitativos-orcamento-obras/",
+        ]
+        existing = ["/projetos/estruturas/#duvidas-contratacao"]
+        expected = {
+            "/projeto-estrutural-concreto-armado/": house + responsible + review + existing,
+            "/projeto-estrutura-metalica/": responsible + review + existing,
+            "/projeto-eletrico/": house + responsible + review,
+            "/projeto-hidrossanitario/": house + responsible + review,
+            "/edificacoes/": ["/projetos-prontos/condicoes/"],
+        }
+        for route, paths in expected.items():
+            with self.subTest(route=route):
+                source = self.rendered[route]
+                questions = source.split('id="duvidas-contratacao"', 1)[1].split("</section>", 1)[0]
+                parser = ProjectHTMLParser()
+                parser.feed(questions)
+                self.assertEqual(paths, [link["href"] for link in parser.links])
+                for path in paths:
+                    target = urlsplit(path)
+                    self.assertTrue((ROOT / target.path.strip("/") / "index.html").is_file(), path)
+                    if target.fragment:
+                        page = (ROOT / target.path.strip("/") / "index.html").read_text(encoding="utf-8")
+                        rendered_page = self.rendered.get(target.path, page)
+                        self.assertIn(f'id="{target.fragment}"', rendered_page, path)
+                self.assertIn('"dateModified":"2026-11-28"', source)
+                self.assertNotIn("—", questions)
+                self.assertNotIn("–", questions)
+        # The house offer keeps its own published price: discipline pages link to it, never repeat it.
+        for route in ("/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"):
+            self.assertNotIn("R$", self.rendered[route])
+        for route in (
+            "/projeto-estrutural-concreto-armado/",
+            "/projeto-estrutura-metalica/",
+            "/projeto-eletrico/",
+            "/projeto-hidrossanitario/",
+        ):
+            with self.subTest(route=route, block="related"):
+                related = self.rendered[route].split('id="relacionadas"', 1)[1].split("</section>", 1)[0]
+                self.assertIn('href="/projetos-complementares-engenharia/"', related)
+                self.assertIn('href="/revisao-tecnica-projetos-engenharia/"', related)
+                self.assertIn("Referências normativas", self.rendered[route])
+        electrical = self.rendered["/projeto-eletrico/"]
+        self.assertNotIn("média ou alta tensão", electrical)
+        self.assertIn("profissional de engenharia elétrica responsável identificado na proposta", electrical)
+
     def test_semantics_capture_and_schema(self) -> None:
         for page in self.pages:
             with self.subTest(route=page["route"]):
@@ -123,7 +181,7 @@ class TestProjectPages(unittest.TestCase):
                     link for link in parser.links
                     if link.get("data-event-name") == "project_cta_click"
                 ]
-                self.assertEqual(4, len(project_ctas))
+                self.assertEqual(5, len(project_ctas))
                 self.assertTrue(all(link.get("data-cta-id") for link in project_ctas))
                 self.assertTrue(all(link.get("data-cta-position") for link in project_ctas))
                 self.assertIn('<summary aria-label="Menu">', source)
@@ -190,13 +248,18 @@ class TestProjectPages(unittest.TestCase):
             with self.subTest(route=page["route"]):
                 parser = ProjectHTMLParser()
                 parser.feed(self.rendered[page["route"]])
-                for position in ("hero", "final"):
+                # Same label, same destination: header, hero and the call after the
+                # deliverables open the on-page contact section; only the final link
+                # leaves for the canonical form and says so.
+                for position, href, label in (
+                    ("hero", "#contato-projetos", "Solicitar proposta"),
+                    ("after-deliverables", "#contato-projetos", "Solicitar proposta"),
+                    ("final", "/#contato", "Preencher a solicitação de proposta"),
+                ):
                     link = next(link for link in parser.links if link.get("data-cta-id") == f"{page['id']}-{position}")
-                    destination = urlsplit(str(link["href"]))
-                    self.assertEqual("", destination.netloc)
-                    self.assertEqual("/", destination.path)
-                    self.assertEqual("contato", destination.fragment)
-                    self.assertEqual("", destination.query)
+                    self.assertEqual(href, link["href"])
+                    self.assertEqual(label, link["text"].strip())
+                    self.assertEqual(position, link.get("data-cta-position"))
                     self.assertEqual("projeto" if page.get("service_type") else "outro", link.get("data-journey"))
                     self.assertEqual(page.get("whatsapp_context") or page["breadcrumb"].lower(), link.get("data-tema"))
                     self.assertEqual(page["id"], link.get("data-route-family"))
