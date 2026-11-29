@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-28T20:00:53.787Z",
-  "measured_on": "2026-11-28",
-  "commit_sha": "15446c84f797cd1695fe7fcd178827157ae52316",
+  "measured_at": "2026-11-29T03:24:32.060Z",
+  "measured_on": "2026-11-29",
+  "commit_sha": "21fa805fb64dbd516efb9f50427ff1fd4440f55b",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -14,11 +14,11 @@
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
-    "assets/editorial-article.css": "b0e2fe57e76e860bb885c7091caa74bbf46751d7ec54a717a2053b902faf2a1b",
-    "assets/editorial.css": "7d20c2e78c5ccc3a56a77821d1efb11b10e68dd13fb278a452e0628fd05c86ec",
+    "assets/editorial-article.css": "c3031fe6eb553540bfd70084e49c32bb9830a0c27009ed2d412e6f9446cbf012",
+    "assets/editorial.css": "4a7652012b15989ae71fafb4cb8ee659530c667cabb47244bbf059f81517da23",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/home-10x.css": "95bb8e8fad9320f18c915969a3dacda9ef77f8d85fe5ed1b411f4f9ff2e7d0f2",
-    "assets/home-base.css": "af809153d0808d8f4f009b52903833cf3b311e1cbcd7d34f0002f14cfd625ca8",
+    "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/ready-project-services.mjs": "c56c9e336fbfbc4c6f36c7781b88eeb29abb14f1781454b13004ac7d1f0bcefb",
     "assets/project-practices.css": "b6a3bf960cb7880cd4b3f2d4e53c08ba866e13201cdd3cdc7861f99874ef653a",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
@@ -54,12 +54,12 @@
     "diretoria-b2g/index.html": "8e400a5a7d134625a2cbf2a7a16e0966b47b6c4844f5fe03d80989b76e1c155c",
     "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "33418ba6f6273be2119276fc2ec84db1d9a1ba2ab0fe86f18f303d116bb309a0",
+    "index.html": "954561d120becd82bd401dc597afbd1e4b60db68d585246cac6629ec5891bbfe",
     "medicoes-glosas-obras-publicas/index.html": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
     "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
     "projetos-prontos/index.html": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
     "reequilibrio-obras-publicas/index.html": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
-    "script.js": "b20ff37bad972a5788360e5fd190b5a1f71400e8331741733c186c11a326165c",
+    "script.js": "0947a374db58d447c0490717c359f219a90dd25c263abacd6ba4f717954cc8f3",
     "servicos-obras-publicas/index.html": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
@@ -117,8 +117,8 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "33418ba6f6273be2119276fc2ec84db1d9a1ba2ab0fe86f18f303d116bb309a0",
-      "measured_on": "2026-11-28",
+      "html_sha256": "954561d120becd82bd401dc597afbd1e4b60db68d585246cac6629ec5891bbfe",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -326,7 +326,7 @@
     {
       "route": "/projetos-prontos/",
       "html_sha256": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -515,7 +515,7 @@
     {
       "route": "/entregas/",
       "html_sha256": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -713,7 +713,7 @@
     {
       "route": "/servicos-obras-publicas/",
       "html_sha256": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -906,7 +906,7 @@
     {
       "route": "/problemas-que-resolvemos/",
       "html_sha256": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1096,7 +1096,7 @@
     {
       "route": "/diagnostico-b2g-expansao/",
       "html_sha256": "2321fbbf394e04f72541be3d4c1b3fdc7a2311f2fee6112607719412d969e047",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1190,8 +1190,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 267,
-                "bottom": 306,
+                "top": 238,
+                "bottom": 277,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1202,8 +1202,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 318,
-                "bottom": 428,
+                "top": 289,
+                "bottom": 399,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1214,8 +1214,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 444,
-                "bottom": 548,
+                "top": 415,
+                "bottom": 519,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1226,8 +1226,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 560,
-                "bottom": 602,
+                "top": 531,
+                "bottom": 573,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1238,8 +1238,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 744,
-                "bottom": 788,
+                "top": 716,
+                "bottom": 760,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1253,8 +1253,8 @@
               "text": "Solicitar o diagnóstico",
               "href": "#pedido-diagnostico",
               "box": {
-                "top": 744,
-                "bottom": 788,
+                "top": 716,
+                "bottom": 760,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1262,7 +1262,12 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [],
+          "secondary_actions_in_fold": [
+            {
+              "text": "Tirar uma dúvida pelo WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20avaliar%20o%20Diagn%C3%B3stico%20de%20Expans%C3%A3o%20no%20Mercado%20P%C3%BAblico."
+            }
+          ],
           "horizontal_overflow": false
         }
       },
@@ -1293,7 +1298,7 @@
     {
       "route": "/diagnostico-pre-licitacao/",
       "html_sha256": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1387,8 +1392,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 168,
-                "bottom": 188,
+                "top": 139,
+                "bottom": 159,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1399,8 +1404,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 200,
-                "bottom": 299,
+                "top": 171,
+                "bottom": 271,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1411,8 +1416,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 313,
-                "bottom": 443,
+                "top": 284,
+                "bottom": 414,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1423,8 +1428,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 463,
-                "bottom": 631,
+                "top": 434,
+                "bottom": 602,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1435,8 +1440,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 655,
-                "bottom": 699,
+                "top": 626,
+                "bottom": 670,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1450,8 +1455,8 @@
               "text": "Descrever a licitação",
               "href": "#captura-pilar",
               "box": {
-                "top": 655,
-                "bottom": 699,
+                "top": 626,
+                "bottom": 670,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1501,7 +1506,7 @@
     {
       "route": "/auditoria-orcamento-licitacao/",
       "html_sha256": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1595,8 +1600,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 168,
-                "bottom": 188,
+                "top": 139,
+                "bottom": 159,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1607,8 +1612,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 200,
-                "bottom": 266,
+                "top": 171,
+                "bottom": 237,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1619,8 +1624,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 280,
-                "bottom": 410,
+                "top": 251,
+                "bottom": 381,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1631,8 +1636,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 430,
-                "bottom": 598,
+                "top": 401,
+                "bottom": 569,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1643,8 +1648,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 622,
-                "bottom": 666,
+                "top": 593,
+                "bottom": 637,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1658,8 +1663,8 @@
               "text": "Descrever o orçamento",
               "href": "#captura-pilar",
               "box": {
-                "top": 622,
-                "bottom": 666,
+                "top": 593,
+                "bottom": 637,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1710,7 +1715,7 @@
     {
       "route": "/bid-room-licitacoes-obras/",
       "html_sha256": "a638204bb4f77eca440698cc929aa2132d1b0a74a47c2005d1c18eda288f46a3",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1910,7 +1915,7 @@
     {
       "route": "/defesa-margem-contratos-publicos/",
       "html_sha256": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2111,7 +2116,7 @@
     {
       "route": "/medicoes-glosas-obras-publicas/",
       "html_sha256": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2205,8 +2210,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 168,
-                "bottom": 188,
+                "top": 139,
+                "bottom": 159,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2217,8 +2222,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 200,
-                "bottom": 299,
+                "top": 171,
+                "bottom": 271,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2229,8 +2234,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 313,
-                "bottom": 417,
+                "top": 284,
+                "bottom": 388,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2241,8 +2246,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 437,
-                "bottom": 557,
+                "top": 408,
+                "bottom": 528,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2253,8 +2258,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 581,
-                "bottom": 625,
+                "top": 552,
+                "bottom": 596,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2268,8 +2273,8 @@
               "text": "Descrever a medição",
               "href": "#captura-pilar",
               "box": {
-                "top": 581,
-                "bottom": 625,
+                "top": 552,
+                "bottom": 596,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2315,7 +2320,7 @@
     {
       "route": "/aditivos-obras-publicas/",
       "html_sha256": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2409,8 +2414,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 168,
-                "bottom": 207,
+                "top": 139,
+                "bottom": 178,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2421,8 +2426,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 219,
-                "bottom": 352,
+                "top": 190,
+                "bottom": 324,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2433,8 +2438,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 366,
-                "bottom": 496,
+                "top": 337,
+                "bottom": 467,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2445,8 +2450,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 516,
-                "bottom": 684,
+                "top": 487,
+                "bottom": 655,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2457,8 +2462,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 708,
-                "bottom": 752,
+                "top": 679,
+                "bottom": 723,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2472,8 +2477,8 @@
               "text": "Descrever o aditivo",
               "href": "#captura-pilar",
               "box": {
-                "top": 708,
-                "bottom": 752,
+                "top": 679,
+                "bottom": 723,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2481,7 +2486,12 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [],
+          "secondary_actions_in_fold": [
+            {
+              "text": "Ver os 3 guias",
+              "href": "#guias"
+            }
+          ],
           "horizontal_overflow": false
         }
       },
@@ -2516,7 +2526,7 @@
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
       "html_sha256": "337b3e307f3b4e30d2b1f570ee64dd39a0129e388fb604f986fb80834d187915",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2610,8 +2620,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 257,
-                "bottom": 296,
+                "top": 228,
+                "bottom": 267,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2622,8 +2632,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 308,
-                "bottom": 474,
+                "top": 279,
+                "bottom": 446,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2634,8 +2644,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 498,
-                "bottom": 603,
+                "top": 470,
+                "bottom": 574,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2646,8 +2656,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 739,
-                "bottom": 802,
+                "top": 710,
+                "bottom": 773,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2658,8 +2668,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 623,
-                "bottom": 667,
+                "top": 594,
+                "bottom": 638,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2673,8 +2683,8 @@
               "text": "Enviar meus dados",
               "href": "#captura-pilar",
               "box": {
-                "top": 623,
-                "bottom": 667,
+                "top": 594,
+                "bottom": 638,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2721,7 +2731,7 @@
     {
       "route": "/reequilibrio-obras-publicas/",
       "html_sha256": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2815,8 +2825,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 168,
-                "bottom": 188,
+                "top": 139,
+                "bottom": 159,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2827,8 +2837,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 200,
-                "bottom": 299,
+                "top": 171,
+                "bottom": 271,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2839,8 +2849,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 313,
-                "bottom": 469,
+                "top": 284,
+                "bottom": 440,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2851,8 +2861,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 489,
-                "bottom": 681,
+                "top": 460,
+                "bottom": 652,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2863,8 +2873,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 705,
-                "bottom": 749,
+                "top": 676,
+                "bottom": 720,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2878,8 +2888,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 705,
-                "bottom": 749,
+                "top": 676,
+                "bottom": 720,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2887,7 +2897,12 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [],
+          "secondary_actions_in_fold": [
+            {
+              "text": "Ler a resposta direta",
+              "href": "#resposta"
+            }
+          ],
           "horizontal_overflow": false
         }
       },
@@ -2924,7 +2939,7 @@
     {
       "route": "/defesa-tecnica-contratos-publicos/",
       "html_sha256": "a27ac976dbe27daa5043b26adb3410b23c72abaf436b6d78d4a0a546c4b5629c",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3018,8 +3033,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 257,
-                "bottom": 296,
+                "top": 228,
+                "bottom": 267,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3030,8 +3045,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 308,
-                "bottom": 441,
+                "top": 279,
+                "bottom": 413,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3042,8 +3057,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 465,
-                "bottom": 569,
+                "top": 437,
+                "bottom": 541,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3054,8 +3069,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 705,
-                "bottom": 768,
+                "top": 677,
+                "bottom": 740,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3066,8 +3081,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 589,
-                "bottom": 633,
+                "top": 561,
+                "bottom": 605,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3081,8 +3096,8 @@
               "text": "Enviar meus dados",
               "href": "#captura-pilar",
               "box": {
-                "top": 589,
-                "bottom": 633,
+                "top": 561,
+                "bottom": 605,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3125,7 +3140,7 @@
     {
       "route": "/diagnostico-b2g-360/",
       "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3219,8 +3234,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 168,
-                "bottom": 188,
+                "top": 139,
+                "bottom": 159,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3231,8 +3246,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 200,
-                "bottom": 299,
+                "top": 171,
+                "bottom": 271,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3243,8 +3258,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 313,
-                "bottom": 474,
+                "top": 284,
+                "bottom": 446,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3255,8 +3270,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 486,
-                "bottom": 654,
+                "top": 458,
+                "bottom": 626,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3267,8 +3282,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 678,
-                "bottom": 722,
+                "top": 650,
+                "bottom": 694,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3282,8 +3297,8 @@
               "text": "Solicitar diagnóstico da operação",
               "href": "#captura-pilar",
               "box": {
-                "top": 678,
-                "bottom": 722,
+                "top": 650,
+                "bottom": 694,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3338,7 +3353,7 @@
     {
       "route": "/acompanhamento-contratos-obras/",
       "html_sha256": "7de989a235994d0cb4767674f0d19dbf7e235b58d80600fc2bbf9f0353d33a94",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3432,8 +3447,8 @@
             "eyebrow": {
               "selector": "header .eyebrow",
               "box": {
-                "top": 257,
-                "bottom": 296,
+                "top": 228,
+                "bottom": 267,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3444,8 +3459,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 308,
-                "bottom": 441,
+                "top": 279,
+                "bottom": 413,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3456,8 +3471,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 465,
-                "bottom": 543,
+                "top": 437,
+                "bottom": 515,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3468,8 +3483,8 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 679,
-                "bottom": 763,
+                "top": 651,
+                "bottom": 735,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3480,8 +3495,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 563,
-                "bottom": 607,
+                "top": 535,
+                "bottom": 579,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3495,8 +3510,8 @@
               "text": "Enviar meus dados",
               "href": "#captura-pilar",
               "box": {
-                "top": 563,
-                "bottom": 607,
+                "top": 535,
+                "bottom": 579,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3541,7 +3556,7 @@
     {
       "route": "/diretoria-b2g/",
       "html_sha256": "8e400a5a7d134625a2cbf2a7a16e0966b47b6c4844f5fe03d80989b76e1c155c",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3734,7 +3749,7 @@
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
       "html_sha256": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3936,7 +3951,7 @@
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
       "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4138,7 +4153,7 @@
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
       "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4342,7 +4357,7 @@
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
       "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4546,7 +4561,7 @@
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
       "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4751,7 +4766,7 @@
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
       "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4951,7 +4966,7 @@
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
       "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5157,7 +5172,7 @@
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
       "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
-      "measured_on": "2026-11-28",
+      "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
