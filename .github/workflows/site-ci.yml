@@ -303,7 +303,9 @@ jobs:
       - name: FreeCAD creation recovery and authorized exports in Chrome
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
-        run: node tests/freecad-browser.mjs
+        run: |
+          node --test tests/freecad/boot-retry.test.mjs
+          node tests/freecad/run-browser-with-boot-retry.mjs
       - name: Market radar filters, failures and export in Chrome
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
