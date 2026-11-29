@@ -1,6 +1,7 @@
 """Adversarial checks for approved metadata and its regeneration boundary."""
 from copy import deepcopy
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -39,12 +40,62 @@ def graphs(text):
     return [node for match in sm.LD.finditer(text) for node in sm._nodes(json.loads(match.group(2)))]
 
 
+class DirectoryLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "div" and (self.depth or values.get("id") == "diretorio"):
+            self.depth += 1
+        if tag == "a" and self.depth:
+            self.hrefs.append(values.get("href"))
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.depth:
+            self.depth -= 1
+
+
 def test_all_approved_sources_are_stable_and_assets_exist():
     result = sm.synchronize(sm.ROOT)
-    assert result == {"ok": True, "checked": 75, "audited_indexable": 253, "changed": [], "errors": []}
+    assert result == {"ok": True, "checked": 75, "audited_indexable": 256, "changed": [], "errors": []}
     for route in sm.policy()["routes"]:
         source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert sm.normalize_metadata_html(source, route) == source, route
+
+
+@pytest.mark.parametrize(("slug", "service"), [
+    ("orcamento-incompleto-edital-obra-publica", "/auditoria-orcamento-licitacao/"),
+    ("fiscal-mandou-executar-sem-aditivo", "/aditivos-obras-publicas/"),
+    ("defesa-processo-sancionador-contrato-publico", "/defesa-tecnica-contratos-publicos/"),
+])
+def test_recovered_commercial_guides_are_discoverable_and_keep_context(slug, service):
+    from scripts.organic.service_map import extract_bridge_service, map_content_to_service
+    from scripts.organic.sitemap_graph import meta_robots_noindex, parse_urlset_entries
+
+    route = f"/conteudos/{slug}/"
+    html = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
+    head = sm.Tags()
+    head.feed(html.split("</head>", 1)[0])
+    canonical = sm.SITE + route
+    assert head.canonicals == [canonical]
+    assert not meta_robots_noindex(html)
+
+    xml_entries = parse_urlset_entries((sm.ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+    assert sum(loc == canonical for loc, _ in xml_entries) == 1
+    assert (sm.ROOT / "sitemap.txt").read_text(encoding="utf-8").splitlines().count(canonical) == 1
+    directory = DirectoryLinks()
+    directory.feed((sm.ROOT / "conteudos/index.html").read_text(encoding="utf-8"))
+    assert directory.hrefs.count(route) == 1
+
+    cta = re.search(rf'<a\s+[^>]*href="{re.escape(service)}#captura-pilar"[^>]*>', html)
+    assert cta and f'data-origem="{route}"' in cta[0] and 'data-tema="' in cta[0]
+    assert map_content_to_service(route)["service_path"] == service
+    assert extract_bridge_service(html) == service
+    destination = (sm.ROOT / service.strip("/") / "index.html").read_text(encoding="utf-8")
+    assert 'id="captura-pilar"' in destination
 
 
 def test_search_demand_priorities_are_in_the_metadata_policy():

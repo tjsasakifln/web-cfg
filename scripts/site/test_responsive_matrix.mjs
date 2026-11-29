@@ -117,9 +117,21 @@ async function waitForStyles(page) {
   return ready;
 }
 
+async function visitWithStyles(page, route) {
+  const options = { waitUntil: "domcontentloaded", timeout: 30000 };
+  let response = await page.goto(`${BASE}${route.path}`, options);
+  if (!response || response.status() >= 400) return { response, stylesReady: false };
+  if (await waitForStyles(page)) return { response, stylesReady: true };
+
+  // The long matrix can lose an individual localhost CSS request in Chromium.
+  // Reload the same successful document once and require the same CSSOM check.
+  response = await page.reload(options);
+  const stylesReady = Boolean(response && response.status() < 400 && await waitForStyles(page));
+  return { response, stylesReady };
+}
+
 async function renderedGeometry(page, route, width) {
-  const response = await page.goto(`${BASE}${route.path}`, { waitUntil: "domcontentloaded", timeout: 30000 });
-  const stylesReady = await waitForStyles(page);
+  const { response, stylesReady } = await visitWithStyles(page, route);
   if (!response || response.status() >= 400) {
     return { errors: [{ code: "http_status", detail: response?.status() || 0 }] };
   }
@@ -497,14 +509,10 @@ try {
     await noJsPage.setJavaScriptEnabled(false);
     await noJsPage.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     try {
-      let response = await noJsPage.goto(`${BASE}${route.path}`, { waitUntil: "domcontentloaded", timeout: 30000 });
-      let stylesReady = await waitForStyles(noJsPage);
-      // A fresh JS-disabled Chrome occasionally loses one localhost CSS request
-      // after the preceding 192 navigations. Retry the whole document once;
-      // the second miss still fails closed as a real stylesheet outage.
-      if (!stylesReady && response && response.status() < 400) {
-        response = await noJsPage.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
-        stylesReady = await waitForStyles(noJsPage);
+      const { response, stylesReady } = await visitWithStyles(noJsPage, route);
+      if (!response || response.status() >= 400) {
+        failures.push({ family: route.family, route: route.path, width: 390, mode: "js-off", code: "http_status", detail: response?.status() || 0 });
+        continue;
       }
       if (!stylesReady) {
         failures.push({ family: route.family, route: route.path, width: 390, mode: "js-off", code: "stylesheet_unavailable", detail: route.path });
@@ -537,9 +545,6 @@ try {
         };
       });
       const cta = noJs.headerCta || noJs.menuCta || noJs.heroCta;
-      if (!response || response.status() >= 400) {
-        failures.push({ family: route.family, route: route.path, width: 390, mode: "js-off", code: "http_status", detail: response?.status() || 0 });
-      }
       if (!cta || cta.width < 44 || cta.height < 44 || !cta.href) {
         failures.push({ family: route.family, route: route.path, width: 390, mode: "js-off", code: "js_off_commercial_cta_unavailable", detail: { headerCta: noJs.headerCta, menuCta: noJs.menuCta, heroCta: noJs.heroCta } });
       }
