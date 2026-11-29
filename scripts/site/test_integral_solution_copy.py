@@ -567,6 +567,7 @@ RESSALVA_ROUTES = (
     "inspecao-diagnostico-edificacoes/index.html",
     "seguranca-trabalho-apoio-tecnico/index.html",
     "assistencia-tecnica-pericial-engenharia/index.html",
+    "avaliacao-imoveis-urbanos/index.html",
     "casos/index.html",
     "casos/medicao-glosa-demonstrativo/index.html",
     "casos/aditivo-art125-demonstrativo/index.html",

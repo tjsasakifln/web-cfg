@@ -1360,8 +1360,8 @@
       "route": "avaliacao-imoveis-urbanos",
       "journey": "avaliacao",
       "contact_id": "contato-avaliacao-imoveis-urbanos",
-      "last_material_change": "2026-10-12",
-      "last_material_change_label": "12 de outubro de 2026",
+      "last_material_change": "2026-11-28",
+      "last_material_change_label": "28 de novembro de 2026",
       "hero": {
         "eyebrow": "Valor fundamentado para a decisão sobre o imóvel",
         "title": "Avaliação de imóveis urbanos",
@@ -1369,8 +1369,12 @@
           "href": "/avaliacao-imoveis-urbanos/inferencia/",
           "label": "Abrir o Modela Pro gratuito"
         },
-        "lead": "Precisa de um laudo de avaliação de imóvel para inventário, partilha ou negociação? A CONFENGE avalia imóveis urbanos conforme a finalidade e a data de referência.",
+        "lead": "Precisa de um laudo de avaliação de imóvel para inventário, partilha ou negociação? A CONFENGE avalia imóveis urbanos conforme a ABNT NBR 14653, a finalidade e a data de referência.",
         "value": "A proposta define se a sua decisão pede um laudo ou uma análise preliminar. Você sabe de antemão o que será entregue, quais dados serão usados e se a vistoria é necessária.",
+        "proof_link": {
+          "href": "/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos",
+          "label": "Veja no exemplo fictício por que os dados são conferidos antes do número"
+        },
         "cta": "Conversar sobre a avaliação",
         "signal_title": "O que define o trabalho",
         "signals": [
@@ -1388,7 +1392,7 @@
           ]
         ]
       },
-      "description": "Laudo de avaliação de imóvel urbano para inventário, partilha ou negociação. Defina a finalidade, a data de referência e o destinatário antes da proposta.",
+      "description": "Laudo de avaliação de imóvel urbano conforme a ABNT NBR 14653 para inventário, partilha, compra e venda, garantia ou desapropriação. A proposta parte da finalidade e da data de referência.",
       "deliverables": {
         "kicker": "Entrega",
         "title": "Um valor precisa vir acompanhado de uma explicação.",
@@ -1400,7 +1404,7 @@
           ],
           [
             "Método e dados",
-            "Explicação do método pertinente, das fontes e dos critérios de análise. Preços de anúncios e preços de transações não são tratados como informações equivalentes."
+            "Método comparativo de dados de mercado ou evolutivo, conforme o caso e a ABNT NBR 14653, com as fontes, o tratamento dos dados e os graus de fundamentação e, quando aplicável, de precisão alcançados. Preços de anúncios e de transações não são tratados como informações equivalentes."
           ],
           [
             "Análise e conclusão",
@@ -1408,7 +1412,7 @@
           ],
           [
             "Responsabilidade e apresentação",
-            "Identificação do responsável e dos registros aplicáveis ao trabalho contratado. Formato, destinatário e eventuais exigências específicas entram na proposta."
+            "Identificação do responsável técnico habilitado, com ART quando aplicável ao ato. Formato, destinatário e exigências específicas, como as do cartório, do banco ou do processo, entram na proposta."
           ]
         ]
       },
@@ -1418,12 +1422,20 @@
         "intro": "O mesmo endereço pode exigir trabalhos diferentes conforme a decisão. Descreva a finalidade em vez de escolher um documento apenas pelo nome.",
         "items": [
           [
-            "Compra, venda e negociação",
-            "Uma referência fundamentada para apoiar a decisão de quem compra ou vende. O trabalho não promete o preço pelo qual o negócio será efetivamente fechado."
+            "Inventário, partilha e divórcio",
+            "O laudo fixa o valor do imóvel na data de referência indicada para o inventário, a partilha ou o divórcio. As exigências do cartório ou do juízo, informadas pelo advogado, entram no escopo."
           ],
           [
-            "Partilha e inventário",
-            "A finalidade, a data-base e os destinatários precisam estar definidos. A participação de advogado e as exigências do procedimento são consideradas no escopo."
+            "Compra, venda e negociação",
+            "Um valor de mercado fundamentado para definir preço, examinar uma oferta ou negociar condições, com os dados e o método à vista de quem decide."
+          ],
+          [
+            "Garantia e financiamento",
+            "Avaliação do imóvel oferecido em garantia, considerando as exigências que a instituição credora informar para o laudo."
+          ],
+          [
+            "Desapropriação e processos judiciais",
+            "Laudo de valor para a parte ou, quando já existe perícia, análise do laudo do perito do juízo pela assistência técnica, conforme a etapa do processo."
           ],
           [
             "Análise patrimonial",
@@ -1442,21 +1454,27 @@
         "items": [
           [
             "Documentos",
-            "Identificação registral quando disponível, plantas, áreas, características e finalidade. Não é necessário anexar documentos pessoais no primeiro contato."
+            "Matrícula atualizada, carnê do IPTU, plantas ou habite-se e as áreas conhecidas ajudam a preparar a proposta, junto com a exigência do destinatário, como a nota do cartório ou do banco. Documentos pessoais não são necessários no primeiro contato."
           ],
           [
             "Vistoria e localização",
-            "Município, acesso, quantidade e finalidade das visitas são combinados. Não se presume que uma avaliação possa ser concluída só por fotografias."
+            "Vistorias presenciais são realizadas na Grande Florianópolis. Para imóveis em outros municípios, a proposta define como o trabalho de campo será feito, por quem e com qual responsabilidade técnica. Número de visitas e acesso ao imóvel são combinados antes do aceite."
           ],
           [
             "Método e responsabilidade",
-            "Método, responsável habilitado e registros pertinentes são confirmados para o objeto. Esta página não anuncia avaliação rural, em massa ou fora do Brasil."
+            "Método, responsável habilitado e ART aplicável são confirmados para o imóvel antes do aceite. O trabalho abrange imóveis urbanos no Brasil; avaliação rural ou em massa não integra esta oferta."
           ],
           [
             "Investimento e prazo",
-            "Dependem do tipo de imóvel, finalidade, dados e diligências. Não há valor calculado automaticamente nem promessa de aceitação por qualquer terceiro."
+            "Dependem do tipo de imóvel, da finalidade, dos dados e das diligências e são fixados na proposta antes do início."
           ]
-        ]
+        ],
+        "market_intelligence_bridge": {
+          "before_link": "Se o valor do imóvel já está em discussão em um processo ou em uma desapropriação, a ",
+          "link_label": "assistência técnica em perícias de engenharia",
+          "href": "/assistencia-tecnica-pericial-engenharia/",
+          "after_link": " analisa o laudo do perito, prepara quesitos e acompanha a diligência."
+        }
       },
       "faq": {
         "kicker": "Dúvidas de contratação",
@@ -1473,7 +1491,15 @@
           ],
           [
             "Quanto custa e qual é o prazo?",
-            "A proposta depende do objeto, dos dados, do método e do trabalho de campo necessário. Envie o tipo de imóvel, município, finalidade e prazo desejado para definirmos o escopo."
+            "O valor e o prazo são fixados na proposta, conforme o tipo e o tamanho do imóvel, a finalidade, os documentos disponíveis, a vistoria e o grau de fundamentação pedido pelo destinatário. Envie o tipo de imóvel, o município, a finalidade e a data em que precisa do laudo."
+          ],
+          [
+            "Qual a diferença entre PTAM e laudo de avaliação?",
+            "O PTAM é o parecer de avaliação mercadológica emitido por corretor de imóveis. O laudo de avaliação segue a ABNT NBR 14653, apresenta método, dados e graus de fundamentação e é assinado por profissional habilitado, com ART quando aplicável. Confirme com o cartório, o banco ou o juízo qual documento é exigido; essa exigência orienta a proposta."
+          ],
+          [
+            "Por quanto tempo o laudo vale?",
+            "O laudo expressa o valor na data de referência indicada. Não há prazo único: cartório, banco, órgão ou juízo podem fixar o seu. Se o mercado ou o imóvel mudarem, a avaliação pode ser atualizada para uma nova data."
           ],
           [
             "O valor de um anúncio basta?",
@@ -1510,8 +1536,8 @@
         ]
       },
       "sharing": {
-        "title": "Laudo de avaliação de imóveis urbanos | CONFENGE",
-        "description": "Laudo de avaliação de imóvel urbano para inventário, partilha ou negociação. Defina a finalidade, a data de referência e o destinatário antes da proposta.",
+        "title": "Laudo de avaliação de imóveis urbanos pela NBR 14653 | CONFENGE",
+        "description": "Laudo de avaliação de imóvel urbano conforme a ABNT NBR 14653 para inventário, partilha, compra e venda, garantia ou desapropriação. A proposta parte da finalidade e da data de referência.",
         "image": "https://confenge.com.br/assets/og-confenge.jpg"
       }
     },
