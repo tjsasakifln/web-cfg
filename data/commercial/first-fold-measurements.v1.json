@@ -1,16 +1,16 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-11-29T03:00:32.199Z",
+  "measured_at": "2026-11-29T04:07:12.722Z",
   "measured_on": "2026-11-29",
-  "commit_sha": "cc9c66e89ab7ee17ccfefce5f1d5ea42e797de1b",
+  "commit_sha": "000644f4d2ad1357bf48f19d2cb9afbe63e41c02",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "dba5082501d6d59d7741427206d3d0a6de3ce50154c39eaefe9f6194261d4117",
     "@control/scripts/site/measure_first_fold.mjs": "640885fc9f7a7ddfde0fc691e6689c951625ee35cba7d46f2c0360ace9d4a696",
     "acompanhamento-contratos-obras/index.html": "80bf550e4957d33ca1696845a9774c74a2958d2bf445cce831749de33f5b6f7b",
-    "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+    "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
@@ -47,7 +47,7 @@
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
     "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
-    "defesa-tecnica-contratos-publicos/index.html": "30344d139d41569998d87c051d50de2fe422e550c9b0d4538d3b784d39e97919",
+    "defesa-tecnica-contratos-publicos/index.html": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-b2g-expansao/index.html": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
@@ -55,12 +55,12 @@
     "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
     "index.html": "33418ba6f6273be2119276fc2ec84db1d9a1ba2ab0fe86f18f303d116bb309a0",
-    "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+    "medicoes-glosas-obras-publicas/index.html": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
     "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
     "projetos-prontos/index.html": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
-    "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+    "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
     "script.js": "b20ff37bad972a5788360e5fd190b5a1f71400e8331741733c186c11a326165c",
-    "servicos-obras-publicas/index.html": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
+    "servicos-obras-publicas/index.html": "cf768ac58dc25f7996bbbea20bfce0874723890ae23d2cb896433bef5b41e228",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
@@ -712,7 +712,7 @@
     },
     {
       "route": "/servicos-obras-publicas/",
-      "html_sha256": "cd39bebd34058321ce77466f0a663f48abeec47dbde3e8adf5ecdf7f4b47ed8a",
+      "html_sha256": "cf768ac58dc25f7996bbbea20bfce0874723890ae23d2cb896433bef5b41e228",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2110,7 +2110,7 @@
     },
     {
       "route": "/medicoes-glosas-obras-publicas/",
-      "html_sha256": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+      "html_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2314,7 +2314,7 @@
     },
     {
       "route": "/aditivos-obras-publicas/",
-      "html_sha256": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+      "html_sha256": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2719,7 +2719,7 @@
     },
     {
       "route": "/reequilibrio-obras-publicas/",
-      "html_sha256": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+      "html_sha256": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
@@ -2922,7 +2922,7 @@
     },
     {
       "route": "/defesa-tecnica-contratos-publicos/",
-      "html_sha256": "30344d139d41569998d87c051d50de2fe422e550c9b0d4538d3b784d39e97919",
+      "html_sha256": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
       "measured_on": "2026-11-29",
       "viewports": {
         "1366x768": {
