@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 62,
+    "manter": 64,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2016,6 +2016,20 @@
       "slug": "ferramentas-gratis-creditos-indicacao",
       "path": "/conteudos/ferramentas-gratis-creditos-indicacao/",
       "title": "Como usar as ferramentas grátis e ganhar créditos por indicação",
+      "classification": "guia_pratico",
+      "disposition": "manter"
+    },
+    {
+      "slug": "automatizar-planilhas-de-engenharia",
+      "path": "/conteudos/automatizar-planilhas-de-engenharia/",
+      "title": "Quando automatizar uma planilha de engenharia?",
+      "classification": "guia_pratico",
+      "disposition": "manter"
+    },
+    {
+      "slug": "automacao-cad-bim",
+      "path": "/conteudos/automacao-cad-bim/",
+      "title": "Como planejar uma automação CAD ou BIM",
       "classification": "guia_pratico",
       "disposition": "manter"
     }

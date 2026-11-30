@@ -22,6 +22,16 @@ canibalizar a vertical já publicada.
 
 ### Emenda vigente de 2026-09-09
 
+### Aplicação autorizada em 2026-11-29: software sob medida
+
+A intenção `automatizar_rotina_engenharia` resolve para `engineering_software_custom_development`,
+com responsabilidade operacional no núcleo existente `building_engineering_documentation`.
+A consulta acolhe uso profissional individual e interno de equipes. A proposta
+define regras, entradas, entregas, testes de aceitação e condições de implantação,
+manutenção e código-fonte. Não nasce um novo núcleo, SKU, preço, prazo público,
+checkout ou autorização de envio comercial. O contato utiliza os canais existentes
+com o assunto da oferta. A trajetória comercial continua com Warmbly.
+
 ### Emenda vigente de 2026-10-03
 
 A campanha Comunicação Institucional, Competência e Conversão substitui regras

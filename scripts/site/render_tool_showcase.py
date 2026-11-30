@@ -16,6 +16,13 @@ from urllib.parse import urlencode, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 HOST = "https://confenge.com.br"
 HUB = "/ferramentas/"
+SOFTWARE = "/servicos/software-sob-medida-engenharia/"
+SOFTWARE_CONTEXT = {
+    "dwg": "Precisa adaptar camadas, padronizar pranchas ou processar desenhos em lote?",
+    "bim": "Precisa conferir seus próprios critérios em IFC ou extrair dados no padrão do escritório?",
+    "orcamento-de-obras": "Precisa reunir composições, validações e relatórios no padrão da sua empresa?",
+    "analise-de-viga-continua": "Precisa de uma ferramenta de cálculo com as verificações e a memória que você usa?",
+}
 TITLE = "Ferramentas grátis de engenharia: CAD, BIM e cálculos"
 DESCRIPTION = (
     "Abra DWG e modelos 3D, converta arquivos de mapas, calcule BDI e monte orçamentos online. "
@@ -249,6 +256,8 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
             f'<meta property="og:updated_time" content="{escape(updated)}"/>',
         ))
     css = f"{CSS}\n{HUB_CSS}" if path == HUB else ROUTE_CSS.get(path, CSS)
+    if path == HUB or key in SOFTWARE_CONTEXT:
+        css += '\n<link rel="stylesheet" href="/assets/engineering-software.css"/>'
     js = JS.replace("showcase.mjs", "showcase.mjs?v=growth20261119") if path == HUB else JS
     tags += [meta_tags(path, title, desc, key), css, js]
     return marker(head + "</head>", "head", "\n".join(tags), "</head>") + rest
@@ -349,6 +358,9 @@ def catalogue(html: str, data: dict) -> str:
 <nav class="ts-jumps" aria-label="Grupos de ferramentas">{jumps}</nav>
 </div></section>
 <div class="container"><p class="ts-search-status" role="status" data-search-status></p></div>
+<aside class="container tool-software-note" aria-label="Software sob encomenda">
+<p>Não encontrou uma ferramenta para o seu jeito de calcular, conferir ou entregar? <a href="{SOFTWARE}" data-navigation-link="true" {cta_attrs('tool-catalog-engineering-software', 'related_resources')}>Conheça o software sob encomenda</a>.</p>
+</aside>
 {section_html}
 <section class="container ts-how" id="como-funciona" aria-labelledby="ts-how-title">
 <p class="ts-browser-kicker">Do primeiro resultado às próximas entregas</p>
@@ -458,6 +470,14 @@ def tool_page(html: str, item: dict, by_id: dict, updated: str) -> str:
         path, item["title"], key, [by_id[ref] for ref in page["related"]], fragment,
         paid_export=page.get("export_terms", True),
     )
+    if key in SOFTWARE_CONTEXT:
+        share = (
+            '<aside class="container tool-software-note" aria-label="Software sob encomenda">'
+            f'<p>{escape(SOFTWARE_CONTEXT[key])} '
+            f'<a href="{SOFTWARE}" data-navigation-link="true" '
+            f'{cta_attrs(f"tool-{key}-engineering-software", "related_resources")}>'
+            'Conhecer o desenvolvimento sob encomenda</a>.</p></aside>\n'
+        ) + share
     return marker(html, "share", share, "</main>")
 
 

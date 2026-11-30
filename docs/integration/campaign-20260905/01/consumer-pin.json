@@ -8,7 +8,7 @@
   "constitution_contract": "CONFENGE_COMMERCIAL_CONSTITUTION/1.0.0",
   "constitution_hash": "sha256:2384c120cae45cef3844cb896aad5b6bc2a61878288802dadc331fbeddbd1072",
   "intent_matrix_contract": "CONFENGE_PUBLIC_INTENT_MATRIX/1.0.0",
-  "intent_matrix_hash": "sha256:858ec19826131745ff8026cd38ae5434b94871bfacdb7da6644c96922ca6fbb4",
+  "intent_matrix_hash": "sha256:c4a417446a96434bccdc0d2bbe7c0f76be9a73d6bc4af942b229edafbcb1386b",
   "page_contract": "CONFENGE_PUBLIC_SERVICE_PAGE/1.0.0",
   "page_contract_hash": "sha256:81eb1349d3826611a71ae0058a5ccf5e9ca4bf60e457cf930bd55f17d737a3ef",
   "price_gate_projection": "CONFENGE_PRICE_GATE_PROJECTION/1.0.0",

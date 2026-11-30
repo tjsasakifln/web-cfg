@@ -39,7 +39,8 @@
   "publication_cohorts": {
     "existing-pre-inb-20260911": "Páginas já publicadas; histórico preservado.",
     "inb-20260911-new": "Páginas novas desta campanha, sem apagar o histórico existente.",
-    "confenge-r04-20261012": "Apresentações específicas R04 que preservam os hubs anteriores como caminhos de descoberta."
+    "confenge-r04-20261012": "Apresentações específicas R04 que preservam os hubs anteriores como caminhos de descoberta.",
+    "confenge-software-20261129": "Consulta para desenvolver software de engenharia sob encomenda."
   },
   "gsc_sample_bound": {
     "property": "sc-domain:confenge.com.br",
@@ -1836,6 +1837,50 @@
       "purchase_id": "market-intelligence-institutional", "campaign_owner": "public_works_b2g", "visitor_job": "Delimitar pesquisa institucional sob encomenda.",
       "seed_query_hypothesis": {"query": "pesquisa institucional sob encomenda", "status": "HYPOTHESIS", "date": "2026-10-14", "uncertainty": "Nova superfície; sem alegação de volume ou conversão.", "impressions_are_volume_claim": false},
       "intent_family": "contratar_pesquisa_institucional", "offer_id": null, "page_kind": "serviço", "question_answered": "Que escopo e entrega institucional contratar?", "business_context": "mixed", "primary_url": "/inteligencia/pesquisa-sob-encomenda/", "proposed_primary_url": "/inteligencia/pesquisa-sob-encomenda/", "source_of_truth": "/inteligencia/pesquisa-sob-encomenda/", "requested_alias": null, "supporting_urls": [], "required_proof": "Escopo, direitos de uso e entrega definidos em proposta.", "terminal_contact": {"mode": "capture_form", "destination": "/inteligencia/pesquisa-sob-encomenda/"}, "decision": "KEEP", "function_differentiation": "Pesquisa institucional por proposta, sem produto, owner humano ou formulário B2G.", "requested_indexability": "index,follow", "release_unit": "CORE", "publication_cohort": {"id": "confenge-r04-20261012", "history_preserved": true}, "contact_mode": "capture_form", "quality_state": "PASS_PENDING_PUBLICATION"
+    },
+    {
+      "purchase_id": "engineering-software-custom",
+      "campaign_owner": "building_engineering_documentation",
+      "visitor_job": "Resolver uma rotina de engenharia que se repete e depende de regras ou formatos do próprio escritório ou profissional.",
+      "seed_query_hypothesis": {
+        "query": "desenvolvimento de software para engenharia",
+        "status": "HYPOTHESIS",
+        "date": "2026-11-29",
+        "uncertainty": "Nova oferta sem volume, conversão ou ranking atribuídos.",
+        "impressions_are_volume_claim": false
+      },
+      "intent_family": "automatizar_rotina_engenharia",
+      "offer_id": null,
+      "page_kind": "serviço",
+      "question_answered": "Como encomendar uma ferramenta que aplique meus critérios e produza os arquivos de que preciso?",
+      "business_context": "private",
+      "primary_url": "/servicos/software-sob-medida-engenharia/",
+      "proposed_primary_url": "/servicos/software-sob-medida-engenharia/",
+      "source_of_truth": "/servicos/software-sob-medida-engenharia/",
+      "requested_alias": null,
+      "supporting_urls": [
+        "/conteudos/automatizar-planilhas-de-engenharia/",
+        "/conteudos/automacao-cad-bim/"
+      ],
+      "support_destinations": [
+        "/servicos/software-sob-medida-engenharia/"
+      ],
+      "required_proof": "Exemplo demonstrativo, entrega delimitada e casos de aceitação acordados em proposta.",
+      "terminal_contact": {
+        "mode": "whatsapp",
+        "destination": "/servicos/software-sob-medida-engenharia/#contato-software"
+      },
+      "decision": "CREATE",
+      "function_differentiation": "Desenvolvimento para regras e documentos próprios. Os guias ensinam a decidir como automatizar e as ferramentas resolvem tarefas no navegador.",
+      "requested_indexability": "index,follow",
+      "release_unit": "CORE",
+      "publication_cohort": {
+        "id": "confenge-software-20261129",
+        "history_preserved": true
+      },
+      "contact_mode": "whatsapp",
+      "quality_state": "PASS_PENDING_PUBLICATION",
+      "gsc_impressions": null
     }
   ]
 }

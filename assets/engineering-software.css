@@ -1,0 +1,48 @@
+/* Software sob encomenda. Service, guides and contextual invitations. */
+.es-hero {
+  background: #f1f6fb;
+  border-block: 1px solid #d8e3ef;
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+.es-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+.es-hero .t-service { margin-block: .5rem 1rem; max-width: 23ch; }
+.es-lead { font-size: clamp(1.0625rem, 2.2vw, 1.25rem); max-width: 60ch; }
+.es-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.125rem; margin-top: 1.25rem; }
+.es-actions a { max-width: 100%; }
+.es-panel {
+  min-width: 0;
+  padding: clamp(1.125rem, 3vw, 1.75rem);
+  border: 1px solid #d8e3ef;
+  background: #fff;
+}
+.es-panel h2, .es-panel h3 { margin-block: .4rem .65rem; }
+.es-example { margin: 0; }
+.es-example div { padding-block: .625rem; border-top: 1px solid #d8e3ef; }
+.es-example div:last-child { padding-bottom: 0; }
+.es-example dt { font-weight: 700; }
+.es-example dd { margin: .15rem 0 0; }
+.es-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.es-copy-width { max-width: min(100%, 76ch); }
+.es-steps, .es-list, .es-tool-links { padding-inline-start: 1.45rem; }
+.es-steps { list-style: decimal; max-width: 73ch; }
+.es-list, .es-tool-links { list-style: disc; }
+.es-steps li + li, .es-list li + li, .es-tool-links li + li { margin-top: .5rem; }
+.es-tool-links a { text-decoration: underline; text-underline-offset: .18em; }
+.es-faq details { padding-block: .75rem; border-top: 1px solid #d8e3ef; }
+.es-faq summary { font-weight: 650; cursor: pointer; }
+.es-faq p { margin: .5rem 0 0; }
+.es-contact { scroll-margin-top: 7rem; }
+.es-contact .es-email { color: inherit; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .18em; }
+@media (max-width: 760px) {
+  .es-hero-grid, .es-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A secondary path after tool search or workspace controls. */
+.tool-software-note a { color: var(--ts-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.tool-software-note { margin-block: 1.25rem; }
+.tool-software-note p { border-inline-start: 3px solid var(--ts-link); margin: 0; padding: .5rem 0 .5rem .9rem; }
