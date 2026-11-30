@@ -1,0 +1,13 @@
+[Unit]
+Description=Evening cadence guard for CONFENGE contract news
+
+[Timer]
+# After the 18:55 scheduled run and before the 22:55 one, independent of GitHub.
+OnCalendar=*-*-* 21:40:00 America/Sao_Paulo
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=2min
+Unit=confenge-news-reserve.service
+
+[Install]
+WantedBy=timers.target

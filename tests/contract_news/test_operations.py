@@ -545,3 +545,90 @@ class HostStorageTests(unittest.TestCase):
         value = json.loads(output.getvalue())
         self.assertEqual(value["code"], "stale_or_invalid_radar_clock")
         self.assertEqual(value["host_storage"], {"status": "below_crawler_floor"})
+
+
+class ReserveFallbackTests(unittest.TestCase):
+    """The reserve covers a day when upstream, the API or GitHub fail."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.release = self.root / "web/releases" / WEB_SHA
+        self.release.mkdir(parents=True)
+        self.current = self.root / "web/current"
+        self.current.symlink_to(self.release)
+        self.state = self.root / "news"
+        (self.state / "private").mkdir(parents=True)
+        (self.state / "public").mkdir()
+        (self.state / "private/ledger.json").write_text("{}")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def main(self, *extra, worker=None, run_error=None):
+        argv = ["run.py", "--current", str(self.current), "--state", str(self.state),
+                "--runtime-env", str(self.root / "absent.env"), *extra]
+        output, seen = io.StringIO(), []
+
+        def fake_worker(command, cwd, env, timeout):
+            seen.append((command, cwd, env))
+            if isinstance(worker, Exception):
+                raise worker
+            return worker or {"status": "published", "published": 1, "daily_target_met": True,
+                              "reserve_status": "released", "reserve_size": 0, "snapshot_sha256": "f" * 64}
+
+        with patch.object(sys, "argv", argv), patch("sys.stdout", output), \
+                patch.object(ops, "approved_release", return_value=self.release), \
+                patch.object(ops, "process_json", side_effect=fake_worker), \
+                patch.object(ops, "run", side_effect=run_error or ops.RunError("stale_or_invalid_radar_clock")), \
+                patch.object(ops, "host_storage", return_value={"status": "ok"}):
+            code = ops.main()
+        return code, json.loads(output.getvalue()), seen
+
+    def test_upstream_failure_still_releases_the_reserve(self):
+        code, value, seen = self.main("--expected-release", WEB_SHA, "--bundle", "/x", "--bundle-sha256", "0" * 64)
+
+        self.assertEqual(code, 1)  # the upstream failure is still reported
+        self.assertEqual(value["code"], "stale_or_invalid_radar_clock")
+        self.assertEqual(value["reserve"]["reserve_status"], "released")
+        self.assertNotIn("snapshot_sha256", value["reserve"])
+        command, cwd, env = seen[0]
+        self.assertEqual(command[-5:], ["release-reserve", "--state-dir", str(self.state / "private"),
+                                        "--output-dir", str(self.state / "public")])
+        self.assertEqual(cwd, self.release)
+        self.assertEqual(env["CONFENGE_NEWS_RELEASE_SHA"], WEB_SHA)
+        self.assertNotIn("OPENAI_API_KEY", env)
+
+    def test_disabled_publication_never_releases(self):
+        code, value, seen = self.main("--expected-release", WEB_SHA, "--bundle", "/x", "--bundle-sha256", "0" * 64,
+                                      "--enabled", "0")
+
+        self.assertEqual(code, 1)
+        self.assertNotIn("reserve", value)
+        self.assertEqual(seen, [])
+
+    def test_reserve_only_resolves_the_current_release_and_needs_no_bundle(self):
+        code, value, seen = self.main("--reserve-only")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(value["status"], "published")
+        self.assertEqual(seen[0][2]["CONFENGE_NEWS_RELEASE_SHA"], WEB_SHA)
+
+    def test_reserve_only_signals_a_day_without_a_new_story(self):
+        code, value, _ = self.main("--reserve-only", worker={
+            "status": "unchanged", "published": 0, "daily_target_met": False, "reserve_status": "empty"})
+
+        self.assertEqual(code, ops.EXIT_CADENCE_ALARM)
+        self.assertEqual(value["reserve_status"], "empty")
+
+    def test_reserve_only_honours_the_stop_file(self):
+        (self.state / "private/STOP").touch()
+
+        code, value, seen = self.main("--reserve-only")
+
+        self.assertEqual((code, value["status"], seen), (0, "disabled", []))
+
+    def test_normal_runs_still_require_their_inputs(self):
+        with patch.object(sys, "argv", ["run.py"]), patch("sys.stderr", io.StringIO()), \
+                self.assertRaises(SystemExit):
+            ops.main()
