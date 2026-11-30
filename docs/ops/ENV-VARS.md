@@ -28,6 +28,7 @@ público.
 | `NURTURE_TOKEN_SECRET_PREVIOUS` | durante rotação nurture | Chave anterior de 32+ caracteres; manter somente durante a janela de migração |
 | `LEAD_FROM_EMAIL` | para e-mail | Remetente, ex. `CONFENGE Leads <leads@confenge.com.br>` |
 | `LEAD_NOTIFY_EMAIL` | para e-mail | Destino ops, ex. `tiago.sasaki@confenge.com.br` |
+| `LEAD_NATIVE_ADAPTIVE_OPS_EMAIL` | opcional, padrão desligado | `1` avisa apenas a caixa interna `LEAD_NOTIFY_EMAIL` da CONFENGE quando um novo pedido adaptativo real e consentido é gravado e não há URL do Warmbly. Sem dados do visitante e sem reenvio histórico. |
 | `TURNSTILE_SECRET_KEY` | obrigatório em produção | Secret Cloudflare Turnstile; nunca expor no HTML/build |
 | `TURNSTILE_SITE_KEY` | obrigatório no build de produção | Chave pública injetada em `_site/index.html`; build falha fechado se ausente |
 | `LEAD_REQUIRE_TURNSTILE` | obrigatório em produção | Deve ser `1`; força Turnstile no endpoint |

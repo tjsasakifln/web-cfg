@@ -212,6 +212,13 @@ function inboundHandoffReadiness(env) {
       return { ok: false, code: "inbound_handoff_config_check_missing" };
     }
     const result = module.resolveInboundConfig(env);
+    if (result.skip === true && result.reason === "not_configured" && env.LEAD_NATIVE_ADAPTIVE_OPS_EMAIL === "1") {
+      const delivery = require(resolve(REPO_ROOT, "netlify/functions/lib/lead-delivery.cjs"));
+      return {
+        ok: delivery.nativeAdaptiveOpsEmailConfigured(env),
+        code: "native_ops_email_config_invalid",
+      };
+    }
     return {
       ok: result.ok === true && result.blocked !== true && result.skip !== true,
       code: result.reason || "inbound_handoff_config_invalid",

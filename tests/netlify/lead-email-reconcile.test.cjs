@@ -31,6 +31,32 @@ const { reconcileEmailDeliveries, classifyEmailRetry, emailIdempotencyKey, EMAIL
   require(deliveryPath);
 const { MemoryStore } = require(storePath);
 
+test("only newly opted-in real adaptive leads can reuse the native email retry", () => {
+  const { NATIVE_ADAPTIVE_OPS_EMAIL } = require(deliveryPath);
+  const now = new Date();
+  const env = {
+    LEAD_NATIVE_ADAPTIVE_OPS_EMAIL: "1",
+    LEAD_NOTIFY_EMAIL: "ops@confenge.com.br",
+    RESEND_API_KEY: "re_test_native_fixture",
+  };
+  const optedIn = realRecord({
+    lead_id: "lead-native-ops-fixture",
+    adaptive_intake: true,
+    ops_alert_mode: NATIVE_ADAPTIVE_OPS_EMAIL,
+  });
+  assert.equal(classifyEmailRetry(optedIn, now, env).class, "retry");
+  for (const [record, override] of [
+    [optedIn, { LEAD_NATIVE_ADAPTIVE_OPS_EMAIL: "0" }],
+    [optedIn, { CONFENGE_INBOUND_WEBHOOK_URL: "https://api.example.com/hook" }],
+    [optedIn, { LEAD_NOTIFY_EMAIL: "outside@example.com" }],
+    [{ ...optedIn, consentimento: false }, {}],
+    [{ ...optedIn, ops_alert_mode: undefined }, {}],
+    [{ ...optedIn, record_kind: "synthetic" }, {}],
+  ]) {
+    assert.equal(classifyEmailRetry(record, now, { ...env, ...override }).class, "ignore");
+  }
+});
+
 const PII = {
   email: "pessoa.privada@construtora.com.br",
   phone: "48999990000",
