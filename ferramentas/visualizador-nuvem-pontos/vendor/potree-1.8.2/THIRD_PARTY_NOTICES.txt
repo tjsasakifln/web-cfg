@@ -29,7 +29,7 @@ Nota de rastreabilidade: a tag oficial é 1.8.2, embora o campo de versão inter
 ## Proj4js
 
 - Origem: arquivo `libs/proj4/proj4.js` distribuído com a tag oficial do Potree.
-- Licença: MIT, em `LICENSE-Proj4js.md`.
+- Licença: MIT, em `LICENSE-Proj4js.txt`.
 - SHA-256: `3744bf6f4563dc03f246454cfdc0e7fdd556ef14492baf99da0bfe1563b44d8d`.
 
 ## BinaryHeap

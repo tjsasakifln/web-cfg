@@ -99,7 +99,11 @@ def _visible(fragment: str) -> str:
 # solicitação" and urgency is identified as the visitor's desired deadline.
 # Reversing those two exact text substitutions reproduces the previous form
 # bytes and SHA above. Controls, validation, consent and receipt are unchanged.
-CAPTURE_FORM_SHA256 = "6a1da8aa89793e4768de80ff979e09c95d2a3c5f558f7bff493780712cba7576"
+# PRs #927/#934: use a generic phone placeholder rather than CONFENGE's
+# contact number. Reversing only that placeholder reproduces the prior
+# reviewed digest 6a1da8aa89793e4768de80ff979e09c95d2a3c5f558f7bff493780712cba7576.
+# No controls, contact destinations, validation, consent or receipt changed.
+CAPTURE_FORM_SHA256 = "8761e11db864291fb54721b293f541982f106e2419f0589418df29398013faaa"
 
 
 def _home() -> str:

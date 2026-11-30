@@ -316,7 +316,7 @@
         "breadcrumbs": [
           "Início",
           "Serviços",
-          "Assistência técnica trabalhista em SST"
+          "Assistência técnica trabalhista"
         ],
         "dataset_names": [],
         "dates": [],
@@ -344,14 +344,14 @@
         "breadcrumb_names": [
           "Início",
           "Serviços",
-          "Assistência técnica trabalhista em SST"
+          "Assistência técnica trabalhista"
         ],
         "canonical": "https://confenge.com.br/assistencia-tecnica-pericia-trabalhista/",
         "dates": [
-          "2026-10-12"
+          "2026-11-28"
         ],
-        "description": "Assistência técnica em perícia trabalhista de SST: quesitos, análise documental e crítica de laudo. Informe a etapa e o prazo para definir a proposta.",
-        "h1": "Assistência técnica trabalhista em SST",
+        "description": "Assistente técnico de engenharia de segurança do trabalho para empresa ou reclamante em perícia de insalubridade (NR-15) e periculosidade (NR-16): quesitos, vistoria e parecer sobre o laudo.",
+        "h1": "Assistência técnica em perícias de insalubridade e periculosidade",
         "has_dataset_surface": false,
         "licenses": [
           "https://confenge.com.br/termos-de-uso/",
@@ -359,7 +359,7 @@
         ],
         "permission_class": "demonstrativo",
         "reviewers": [],
-        "title": "Assistência técnica trabalhista em SST | CONFENGE",
+        "title": "Assistente técnico em perícia de insalubridade e periculosidade | CONFENGE",
         "versions": []
       }
     },
@@ -400,17 +400,19 @@
           "Assistência técnica em disputas"
         ],
         "canonical": "https://confenge.com.br/assistencia-tecnica-pericial-engenharia/",
-        "dates": [],
-        "description": "Assistência técnica de engenharia para partes, condomínios, empresas e advogados: quesitos, diligência, análise de laudo e manifestação técnica com escopo definido.",
-        "h1": "Assistência técnica de engenharia em disputas",
+        "dates": [
+          "2026-11-28"
+        ],
+        "description": "Assistente técnico de engenharia para a parte em perícia judicial: quesitos, acompanhamento da vistoria e parecer sobre o laudo em disputas sobre vícios construtivos, infiltrações, danos a vizinhos e obras.",
+        "h1": "Assistência técnica em perícias de engenharia",
         "has_dataset_surface": false,
         "licenses": [
           "https://confenge.com.br/termos-de-uso/",
           "license-token-visible"
         ],
-        "permission_class": "demonstrativo",
+        "permission_class": null,
         "reviewers": [],
-        "title": "Assistência técnica de engenharia em disputas | CONFENGE",
+        "title": "Assistência técnica em perícias de engenharia | CONFENGE",
         "versions": []
       }
     },
@@ -5042,7 +5044,7 @@
           "https://confenge.com.br/termos-de-uso/",
           "license-token-visible"
         ],
-        "permission_class": "demonstrativo",
+        "permission_class": null,
         "reviewers": [],
         "title": "Inspeção e diagnóstico de edificações | CONFENGE",
         "versions": []
@@ -6502,8 +6504,10 @@
           "Projetos complementares"
         ],
         "canonical": "https://confenge.com.br/projetos-complementares-engenharia/",
-        "dates": [],
-        "description": "Elaboração de projetos complementares de engenharia a partir da arquitetura e dos insumos de origem, com disciplina, interfaces, entregáveis e responsável delimitados.",
+        "dates": [
+          "2026-11-28"
+        ],
+        "description": "Elaboração de projetos estruturais, de instalações e infraestrutura. Desenhos, cálculos e memoriais para uma disciplina ou um pacote coordenado.",
         "h1": "Projetos complementares de engenharia",
         "has_dataset_surface": false,
         "licenses": [

@@ -30,7 +30,7 @@ test("the two contents answer distinct visitor jobs", () => {
   assert.match(visible(when), /Quando compatibilizar os projetos que você já tem/);
   assert.match(visible(how), /Como contratar a compatibilização de projetos/);
   assert.match(visible(when), /se a conferência de interfaces cabe agora/);
-  assert.match(visible(how), /fecha escopo, insumos e entrega/);
+  assert.match(visible(how), /Defina o escopo, os insumos e a entrega da compatibilização/);
   assert.notEqual(visible(mainHtml(when)).slice(0, 400), visible(mainHtml(how)).slice(0, 400));
 });
 

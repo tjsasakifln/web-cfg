@@ -14,12 +14,12 @@ const define = (slug, area, title, summary, fields, steps, driver, method, limit
     keyResult:s[s.length-1].key}));
 };
 define('viga-bi-apoiada','Estruturas','Viga biapoiada com carga distribuída',
-'Momento, cortante, flecha elástica e comparação com limite definido pelo calculista.',
+'Carga distribuída uniforme em viga biapoiada: momento máximo no meio do vão, cortante no apoio, flecha elástica e comparação com o limite adotado.',
 'q|Carga linear|kN/m|12|0|10000;L|Vão livre|m|6|0.1|150;E|Módulo de elasticidade|GPa|30|1|400;I|Inércia bruta|cm^4|45000|1|100000000;rel|Divisor de flecha adotado|L/n|250|50|3000',
 'M|Momento máximo|kN·m|q*L^2/8;V|Cortante no apoio|kN|q*L/2;delta|Flecha teórica|mm|5*q*(L*1000)^4/(384*(E*1000)*(I*10000));lim|Limite informado|mm|L*1000/rel;uso|Relação flecha / limite|vezes|delta/lim',
 'L','Equações elásticas de Euler-Bernoulli para viga prismática simplesmente apoiada. Inércia e rigidez informadas pelo usuário.','Não inclui fissuração, fluência, instabilidade, combinações de ações ou esforços adicionais.','ABNT NBR 6118; ABNT NBR 6120:2019');
 define('viga-carga-pontual','Estruturas','Viga biapoiada com carga concentrada',
-'Reações, momento sob a carga e deslocamento no ponto de aplicação.',
+'Carga concentrada em qualquer posição do vão: reações nos apoios, momento sob a carga e flecha no ponto de aplicação.',
 'P|Carga concentrada|kN|45|0|100000;L|Vão|m|7|0.1|150;a|Distância ao apoio A|m|2.5|0.01|100;E|Módulo de elasticidade|GPa|30|1|400;I|Inércia|cm^4|70000|1|100000000',
 'b|Distância ao apoio B|m|L-a;Ra|Reação A|kN|P*b/L;Rb|Reação B|kN|P*a/L;M|Momento sob a carga|kN·m|P*a*b/L;delta|Flecha sob a carga|mm|(P*1000)*(a*1000)^2*(b*1000)^2/(3*(E*1000)*(I*10000)*(L*1000))',
 'P','Modelo linear elástico, carregamento pontual localizado e apoios simples.','Exige 0 < a < L; não calcula o deslocamento máximo fora do ponto de carga.','ABNT NBR 6120:2019');
@@ -74,12 +74,12 @@ define('velocidade-tubulacao','Hidrossanitário','Velocidade média em tubulaç�
 'A|Área da seção plena|m²|PI()*(D/1000)^2/4;Qm|Vazão SI|m³/s|Q/1000;v|Velocidade média|m/s|Qm/A',
 'Q','Continuidade para escoamento pleno de seção circular.','Verificar regime, rugosidade, pressões e limites do sistema conforme aplicação.','ABNT NBR 5626:2020');
 define('perda-hazen-williams','Hidrossanitário','Perda de carga por Hazen-Williams',
-'Perda de carga distribuída, perda por metro e velocidade estimada.',
+'Fórmula empírica para água com o coeficiente C do material: perda de carga distribuída, perda por metro e velocidade média no tubo.',
 'Q|Vazão|L/s|5|0.001|100000;L|Comprimento|m|120|0.1|100000;D|Diâmetro interno|mm|100|1|2000;C|Coeficiente Hazen-Williams|adim.|130|10|200',
 'qm|Vazão SI|m³/s|Q/1000;dm|Diâmetro SI|m|D/1000;v|Velocidade média|m/s|qm/(PI()*dm^2/4);hf|Perda de carga|m|10.67*L*qm^1.852/(C^1.852*dm^4.87);J|Perda unitária|m/m|hf/L',
 'L','Expressão empírica de Hazen-Williams para água, com C declarado pelo usuário.','Verificar faixa de validade do método e perdas localizadas antes do dimensionamento.','ABNT NBR 5626:2020');
 define('perda-darcy-weisbach','Hidrossanitário','Perda de carga por Darcy-Weisbach',
-'Velocidade, perda distribuída, perdas localizadas e perda total.',
+'Fórmula universal com fator de atrito f e coeficientes K informados: velocidade, perda distribuída, perdas localizadas e perda total do trecho.',
 'Q|Vazão|L/s|10|0.001|100000;L|Trecho|m|180|0.1|100000;D|Diâmetro interno|mm|100|1|2000;f|Fator de atrito Darcy|adim.|0.02|0.001|1;K|Somatório dos K locais|adim.|4|0|10000',
 'v|Velocidade|m/s|(Q/1000)/(PI()*(D/1000)^2/4);hd|Perda distribuída|m|f*(L/(D/1000))*v^2/(2*9.81);hl|Perda localizada|m|K*v^2/(2*9.81);ht|Perda total|m|hd+hl',
 'Q','Formulação energética de Darcy com fator f e K informados.','Fator de atrito não é estimado automaticamente; confira regime e rugosidade.','ABNT NBR 5626:2020');
@@ -119,12 +119,12 @@ define('perda-singular','Hidrossanitário','Perda localizada em conexões e aces
 'v|Velocidade do fluido|m/s|(Q/1000)/(PI()*(D/1000)^2/4);hv|Altura de velocidade|m|v^2/(2*9.81);hl|Perda localizada|m|K*hv',
 'K','Formulação energética para perdas singulares; usuário informa K total.','Não substitui levantamento dos acessórios, redução de seção ou estudo de transientes.','ABNT NBR 5626:2020');
 define('eletrica-queda-tensao-monofasica','Instalações elétricas','Queda de tensão em circuito monofásico',
-'Queda de tensão em ida e volta com resistência e reatância, percentual e limite da NBR 5410.',
+'Circuito monofásico com percurso de ida e volta: queda em volts e em percentual pela resistência e reatância do cabo, com o limite da NBR 5410.',
 'I|Corrente de projeto|A|24|0.01|100000;L|Comprimento unidirecional|m|60|0.01|100000;rho|Resistividade na temperatura de serviço|ohm.mm²/m|0.0225|0.0001|1;S|Seção do condutor|mm²|6|0.01|10000;X|Reatância indutiva por condutor (catálogo do fabricante)|ohm/km|0.1|0|5;V|Tensão nominal do circuito|V|220|1|100000;fp|Fator de potência da carga|adim.|0.92|0.01|1;lim|Limite adotado (4% no circuito terminal, 5% a 7,5% só para a queda acumulada)|%|4|0.1|7.5',
 'R|Resistência ida e volta|ohm|2*rho*L/S;XL|Reatância ida e volta|ohm|2*X*L/1000;dV|Queda de tensão|V|I*(R*fp+XL*SQRT(1-fp^2));pct|Queda relativa|%|dV/V*100;uso|Relação queda / limite adotado|vezes|pct/lim',
 'L','Queda de tensão em regime permanente pela fórmula dU = I·(R·cos(fi) + X·sen(fi)), com resistência e reatância do condutor de ida e do de retorno e corrente de projeto conforme ABNT NBR 5410 6.2.7.4.','I é a corrente de projeto eficaz, incluindo as componentes harmônicas (ABNT NBR 5410 6.2.7.4, Nota 1); a reatância é a da frequência fundamental e a carga é indutiva. O limite de 4% vale para circuitos terminais (6.2.7.2), que também devem respeitar a queda acumulada desde a origem: 5% ou 7% conforme 6.2.7.1, acrescidos de 0,005% por metro além de 100 m de linhas principais, até 0,5%, somente nos casos a), b) e d) (Nota 3). Use valores acima de 4% apenas para conferir a queda acumulada, não um trecho isolado. A reatância inicial é demonstrativa; use o catálogo do fabricante. Não trata a partida de motores (6.2.7.3) nem os critérios de capacidade de condução, agrupamento e proteção.','ABNT NBR 5410:2004, versão corrigida 2008, 6.2.7');
 define('eletrica-queda-tensao-trifasica','Instalações elétricas','Queda de tensão em circuito trifásico',
-'Queda trifásica equilibrada com resistência e reatância, percentual e limite da NBR 5410.',
+'Circuito trifásico equilibrado com fator raiz de 3: queda entre fases em volts e em percentual pela resistência e reatância do cabo, com o limite da NBR 5410.',
 'I|Corrente de projeto por fase|A|63|0.01|100000;L|Comprimento|m|90|0.01|100000;rho|Resistividade na temperatura de serviço|ohm.mm²/m|0.0225|0.0001|1;S|Seção do condutor|mm²|25|0.01|10000;X|Reatância indutiva por condutor (catálogo do fabricante)|ohm/km|0.1|0|5;V|Tensão entre fases|V|380|1|100000;fp|Fator de potência da carga|adim.|0.9|0.01|1;lim|Limite adotado (4% no circuito terminal, 5% a 7,5% só para a queda acumulada)|%|4|0.1|7.5',
 'R|Resistência de fase|ohm|rho*L/S;XL|Reatância de fase|ohm|X*L/1000;dV|Queda de tensão entre fases|V|SQRT(3)*I*(R*fp+XL*SQRT(1-fp^2));pct|Queda relativa|%|100*dV/V;uso|Relação queda / limite adotado|vezes|pct/lim',
 'L','Circuito trifásico equilibrado pela fórmula dU = 3^(1/2)·I·(R·cos(fi) + X·sen(fi)), com corrente de projeto conforme ABNT NBR 5410 6.2.7.4.','I é a corrente de projeto eficaz, incluindo as componentes harmônicas (ABNT NBR 5410 6.2.7.4, Nota 1); a reatância é a da frequência fundamental e a carga é indutiva. O limite de 4% vale para circuitos terminais (6.2.7.2), que também devem respeitar a queda acumulada desde a origem: 5% ou 7% conforme 6.2.7.1, acrescidos de 0,005% por metro além de 100 m de linhas principais, até 0,5%, somente nos casos a), b) e d) (Nota 3). Use valores acima de 4% apenas para conferir a queda acumulada, não um trecho isolado. A reatância inicial é demonstrativa; use o catálogo do fabricante. Dimensionamento final exige partida de motores (6.2.7.3), capacidade de condução, agrupamento, temperatura, proteção e demais verificações da norma.','ABNT NBR 5410:2004, versão corrigida 2008, 6.2.7');

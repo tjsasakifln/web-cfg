@@ -93,3 +93,30 @@ def test_valuation_distinguishes_formal_report_from_initial_opinion():
     assert "inventário, partilha ou negociação" in body[:body.index('id="service-signal-title"')]
     assert "Uma opinião preliminar ajuda a orientar uma decisão inicial." in body
     assert "A aceitação pelo destinatário não é presumida." in body
+
+
+def test_valuation_names_standard_purposes_field_base_and_dispute_bridge():
+    raw, body = body_for("avaliacao-imoveis-urbanos")
+    head = inspect_search_head(raw, "/avaliacao-imoveis-urbanos/")
+    assert "NBR 14653" in head["title"]
+    assert "ABNT NBR 14653" in head["description"]
+    for purpose in (
+        "Inventário, partilha e divórcio",
+        "Garantia e financiamento",
+        "Desapropriação e processos judiciais",
+    ):
+        assert purpose in body
+    assert "graus de fundamentação" in body
+    assert "Vistorias presenciais são realizadas na Grande Florianópolis." in body
+    assert "Qual a diferença entre PTAM e laudo de avaliação?" in body
+    assert "Por quanto tempo o laudo vale?" in body
+    assert 'href="/assistencia-tecnica-pericial-engenharia/"' in body
+    assert 'href="/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos"' in body
+    assert "—" not in body[body.index('id="service-title"'):]
+
+
+def test_project_review_and_coordination_answer_structural_and_ifc_questions():
+    _, review = body_for("revisao-tecnica-projetos-engenharia")
+    assert "Vocês revisam projeto estrutural?" in review
+    _, coordination = body_for("compatibilizacao-projetos-engenharia")
+    assert "modelos BIM em IFC" in coordination

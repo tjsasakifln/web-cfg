@@ -664,6 +664,17 @@ def _capture_form_bounds(html: str) -> tuple[int, int, int]:
     return opening.end(), closing.start(), closing.end()
 
 
+_SUBMIT_CONTROL_RE = re.compile(
+    r'(?is)<(?:button|input)\b(?=[^>]*\btype\s*=\s*["\']?submit\b)[^>]*>'
+)
+
+
+def _last_submit_control_start(html: str, form_start: int, form_end: int) -> int:
+    """Offset of the last submit control inside the form, or the form end."""
+    controls = list(_SUBMIT_CONTROL_RE.finditer(html, form_start, form_end))
+    return controls[-1].start() if controls else form_end
+
+
 def _ensure_turnstile_slot(html: str) -> str:
     form_start, form_end, _ = _capture_form_bounds(html)
     marker_matches = list(_TURNSTILE_MARKER_RE.finditer(html))
@@ -686,7 +697,11 @@ def _ensure_turnstile_slot(html: str) -> str:
 
     counts = (len(marker_inside), len(slot_inside), len(widget_inside))
     if counts == (0, 0, 0):
-        return html[:form_end] + TURNSTILE_SLOT + html[form_end:]
+        # The challenge must sit above the button that sends the form. Placed
+        # after it, an interactive challenge stays out of sight and a tap on
+        # the button posts without a token (403 anti_abuse).
+        insert_at = _last_submit_control_start(html, form_start, form_end)
+        return html[:insert_at] + TURNSTILE_SLOT + html[insert_at:]
     if counts != (1, 1, 1):
         raise RuntimeError(
             "turnstile_slot_insert_failed: expected exactly one marker, slot and widget "
