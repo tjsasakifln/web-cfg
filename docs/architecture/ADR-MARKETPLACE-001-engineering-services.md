@@ -44,3 +44,11 @@ A rota `/profissionais/` passa a `index,follow`, com estas condições. A descob
 4. A indexação não habilita pagamentos nem altera os critérios de revisão, cobrança, avaliação e verificação deste ADR.
 
 Reversão: se o Search Console classificar a rota como soft 404 ou como não indexada por qualidade em até 28 dias, se o modo voltar a `off`, ou se a página passar a exibir afirmação não comprovada, restaurar `noindex,follow`, retirar a rota do sitemap e registrar o motivo em `data/organic/noindex-governance-registry.json` com o código `marketplace_operation_pending`.
+
+## Emenda 2026-11-30 — primeiras demandas e perfis
+
+Estado: EXECUTE_NOW para melhorar as duas entradas, VALIDATE para liquidez. A prioridade editorial do profissional e a URL canônica continuam. A triagem da CONFENGE passa a ter entrada no próprio `/profissionais/`, independente de login, perfil publicado ou disponibilidade do Mercur, usando `/api/web/lead` e o armazenamento de captação existente. O recibo confirma somente persistência na triagem privada da CONFENGE. Não cria pedido em nome de prestador, não distribui o contato a terceiros e não automatiza proposta ou contratação. Warmbly mantém a operação comercial da CONFENGE e recebe a origem `CONFENGE_WEB` no contrato existente.
+
+Perfil profissional pode ser revisado e publicado sem habilitar Stripe, depois da conferência já exigida. O profissional tem um link para o perfil aprovado, que fica indisponível enquanto o perfil estiver oculto. Isso não altera os critérios de aprovação, a apuração de atribuições para cada escopo, as condições de cobrança e repasse ou os gates de avaliação. Checkout e Connect continuam condicionados à configuração financeira. A captação assistida permanece disponível com ou sem ofertas de proposta direta.
+
+O piloto e seus critérios de observação ficam em [Primeiras demandas e perfis](../marketplace/first-demand.md). A reversão pode restaurar a entrada anterior sem excluir perfis, pedidos ou recibos.

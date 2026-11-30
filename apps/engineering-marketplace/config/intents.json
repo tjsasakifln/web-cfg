@@ -1,6 +1,6 @@
 {
   "source": "data/corporate/intent-family-matrix.v1.json",
-  "sha256": "668f2b27cfcd9c8a5c8f128409d4da6b7d8bef0a5c5040e0cdf73b58a375d059",
+  "sha256": "25d0f84aee4665c9fdcbb5df1b00def7db5d55c8f617081a724f427f7e0a8397",
   "intents": [
     {
       "intent_family": "projetar_revisar_compatibilizar",
