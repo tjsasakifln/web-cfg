@@ -59,6 +59,7 @@
 # The linked dependency notices below must stay publicly readable, but they
 # are not standalone search landing pages. Keep crawling allowed so the header
 # can be seen by search engines, and leave the tool pages themselves unchanged.
+# Match these published URL paths (and query strings), not the vendor directories.
 /assets/science-tools/THIRD_PARTY_NOTICES.txt
   X-Robots-Tag: noindex
 

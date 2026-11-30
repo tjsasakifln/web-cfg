@@ -519,10 +519,14 @@ test("only selected dependency notices emit noindex, not their tool pages or sib
     ["/ferramentas/organizar-pranchas-pdf/", "text/html"],
     ["/ferramentas/quantitativos-dxf/", "text/html"],
     ["/ferramentas/conforto-termico/", "text/html"],
-    ["/ferramentas/editor-svg/app.mjs", "application/javascript"],
+    ["/ferramentas/editor-svg/editor.mjs", "application/javascript"],
+    ["/ferramentas/editor-svg/vendor/LICENSE-MIT.txt", "text/plain"],
     ["/sitemap-index.xml", "application/xml"],
   ]) {
+    const file = resolve(ROOT, `.${path}${path.endsWith("/") ? "index.html" : ""}`);
+    assert.ok(readFileSync(file).length > 0, path);
     assert.doesNotMatch(renderedHeaderValue(rendered, name, path, type), /\bnoindex\b/i, path);
+    assert.doesNotMatch(renderedHeaderValue(rendered, name, `${path}?probe=1`, type), /\bnoindex\b/i, path);
   }
 });
 
