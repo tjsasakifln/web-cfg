@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Deterministic build-time minification of the PUBLIC copies of the tool
- * scripts served from _site/assets/js/*.js and two explicit tool modules.
+ * scripts served from _site/assets/js/*.js and explicit tool modules.
  *
  * Why: the Lighthouse gate caps critical payload at 153600 gzip content
  * bytes. Source files under assets/js/ stay readable and untouched — this
  * script only rewrites copied publication files, including the explicit
- * showcase/referral modules. Authored source files remain untouched.
+ * tool showcase, referral and offer modules. Authored source files remain untouched.
  *
  * Usage:
  *   node scripts/site/minify_public_js.mjs           # minify _site in place
@@ -30,6 +30,7 @@ const NEVER_TOUCH = new Set(["script.js"]);
 export const PUBLIC_MODULE_PATHS = Object.freeze([
   "assets/tool-showcase/showcase.mjs",
   "assets/js/tool-referral.mjs",
+  "assets/js/tool-offers.mjs",
 ]);
 
 const TERSER_OPTIONS = {
