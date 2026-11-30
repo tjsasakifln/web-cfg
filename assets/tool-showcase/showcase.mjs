@@ -51,17 +51,22 @@ const renderPricing = config => {
       : 'Novas compras estão temporariamente indisponíveis. Consulte sua conta para ver o saldo e as exportações disponíveis.');
     return;
   }
-  const packs = (Array.isArray(config.packages) ? config.packages : []).filter(pack =>
-    /^creditos-(1|3|5|10|25|50)$/.test(pack.id) &&
+  const candidates = (config.purchasesEnabled === true && Array.isArray(config.packages) ? config.packages : []).filter(pack =>
+    pack && /^creditos-(1|3|5|10|25|50)$/.test(pack.id) &&
     Number.isSafeInteger(pack.credits) && pack.credits > 0 &&
     pack.id === `creditos-${pack.credits}` && Number.isSafeInteger(pack.amountCents) && pack.amountCents > 0
   ).sort((a, b) => a.credits - b.credits);
-  if (!packs.length || new Set(packs.map(pack => pack.id)).size !== packs.length) {
-    pricingUnavailable('Não foi possível consultar os preços agora. Tente novamente ou confira os pacotes na sua conta.');
+  const packs = new Set(candidates.map(pack => pack.id)).size === candidates.length ? candidates : [];
+  const pro = config.plans?.pro;
+  const proAvailable = pro?.currency === 'BRL' && pro.frequency === 1 && pro.frequencyType === 'months'
+    && pro.autoRenew === true && Number.isSafeInteger(pro.amountCents) && pro.amountCents > 0
+    && Number.isSafeInteger(pro.credits) && pro.credits > 0;
+  if (!packs.length && !proAvailable) {
+    pricingUnavailable('Não foi possível consultar os preços agora. Tente novamente ou verifique as opções na sua conta.');
     return;
   }
   const brl = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value / 100);
-  const nodes = (config.purchasesEnabled===true?packs:[]).map(pack => {
+  const nodes = packs.map(pack => {
     const card = document.createElement('li');
     const heading = document.createElement('h4');
     heading.textContent = `${pack.credits} ${pack.credits === 1 ? 'crédito' : 'créditos'}`;
@@ -89,18 +94,22 @@ const renderPricing = config => {
     card.append(heading, total, unit, action);
     return card;
   });
-  const pro=config.plans?.pro;
-  if(pro && Number.isSafeInteger(pro.amountCents) && Number.isSafeInteger(pro.credits) && pro.credits>0) {
+  if (proAvailable) {
     const card=document.createElement('li'), title=document.createElement('h4'), price=document.createElement('strong'),
       description=document.createElement('p'), action=document.createElement('button');
     title.textContent='Confenge Pro';price.className='ts-credit-total';price.textContent=brl(pro.amountCents)+' / mês';
-    description.textContent=pro.credits+' exportações por ciclo pago. '+(pro.savingPercent>0?'Economize '+pro.savingPercent+'% frente ao crédito unitário. ':'')+'Renovação automática, sem fidelidade. Cancelamento pela conta.';
+    const saving = (packs.some(pack => pack.credits === 1)
+      && Number.isInteger(pro.savingPercent) && pro.savingPercent > 0 && pro.savingPercent <= 100)
+      ? 'Economize '+pro.savingPercent+'% frente ao crédito unitário. ' : '';
+    description.textContent=pro.credits+' exportações por ciclo pago. '+saving+'Renovação automática, sem fidelidade. Cancelamento pela conta.';
     action.type='button';action.className='ts-credit-choose';action.textContent='Conhecer Confenge Pro';
     action.addEventListener('click',()=>openWallet());
     card.append(title,price,description,action);nodes.unshift(card);
   }
   pricing.replaceChildren(...nodes); pricing.hidden = false;
-  if (pricingStatus) pricingStatus.textContent = config.plans?.pro ? (config.purchasesEnabled?'Confenge Free: comece sem cartão. Escolha créditos avulsos ou uma assinatura mensal.':'Confenge Free: comece sem cartão. A assinatura mensal está disponível; compras avulsas estão temporariamente pausadas.') : 'Pacotes de créditos avulsos. O preço abaixo é o total da compra.';
+  if (pricingStatus) pricingStatus.textContent = proAvailable
+    ? (packs.length ? 'Escolha créditos avulsos ou uma assinatura mensal. A conta gratuita não exige cartão.' : 'A assinatura mensal está disponível. As opções avulsas não puderam ser exibidas agora.')
+    : 'Pacotes de créditos avulsos. O preço abaixo é o total da compra.';
   if (pricingNote) pricingNote.hidden = false;
   // A view is observed only when the prices enter the viewport. No search text,
   // account identity, input file or payment identifier enters public analytics.

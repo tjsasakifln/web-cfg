@@ -289,7 +289,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     if (chosen) {
       const benefits = el('ul'); benefits.className = 'tool-credits__auth-benefits';
       for (const benefit of [
-      'Créditos avulsos não vencem e não exigem assinatura. O Confenge Pro é opcional.',
+      'Créditos avulsos não vencem e não exigem assinatura.',
       'O saldo vale em todas as ferramentas com exportação por créditos.',
       'Cada conta verificada tem 2 exportações de cortesia por mês, compartilhadas entre as ferramentas.',
     ]) benefits.append(el('li', benefit));
@@ -304,7 +304,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
           ? 'Use o Google para entrar em poucos cliques ou escolha o acesso por e-mail.'
           : 'Use a mesma conta em todas as ferramentas. Você tem 2 exportações de cortesia por mês após confirmar seu e-mail.')));
     if (pendingExport) {
-      const pending = el('p', 'Seu resultado está pronto nesta página. Após entrar, você poderá concluir a exportação.');
+      const pending = el('p', 'Seu resultado fica nesta página. Após entrar com o e-mail confirmado, volte para confirmar a emissão. Entrar não consome crédito.');
       pending.className = 'tool-credits__auth-pending';
       panel.append(pending);
     }

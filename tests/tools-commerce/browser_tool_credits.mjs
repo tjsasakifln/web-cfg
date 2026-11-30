@@ -878,6 +878,8 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
     window.hybridResult={format:'csv',content:'hybrid fixture result',deliver:()=>{window.hybridDelivered++;}};
     await window.hybridWallet.deliverLocal(window.hybridResult);
   });
+  assert.match(await hybridPage.$eval('dialog[open] .tool-credits__auth-pending',node=>node.textContent),
+    /resultado fica nesta página.*Entrar não consome crédito/);
   await activateVisibleControl(hybridPage,'dialog[open] .tool-credits__provider--google');
   await hybridPage.waitForSelector('dialog[open] [data-resume-export]:not([disabled])');
   assert.equal(attempts.length,beforeHybrid);
