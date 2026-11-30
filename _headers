@@ -56,6 +56,30 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Type: text/plain; charset=utf-8
 
+# The linked dependency notices below must stay publicly readable, but they
+# are not standalone search landing pages. Keep crawling allowed so the header
+# can be seen by search engines, and leave the tool pages themselves unchanged.
+/assets/science-tools/THIRD_PARTY_NOTICES.txt
+  X-Robots-Tag: noindex
+
+/ferramentas/converter-shp-geojson/vendor/LICENSE-mapshaper-0.8.7.txt
+  X-Robots-Tag: noindex
+
+/ferramentas/converter-shp-geojson/vendor/LICENSE-parsedbf-2.0.0.txt
+  X-Robots-Tag: noindex
+
+/ferramentas/converter-shp-geojson/vendor/LICENSE-shpjs-6.2.0.txt
+  X-Robots-Tag: noindex
+
+/ferramentas/editor-svg/vendor/NOTICE.txt
+  X-Robots-Tag: noindex
+
+/ferramentas/organizar-pranchas-pdf/vendor/pdf-lib/NOTICE.txt
+  X-Robots-Tag: noindex
+
+/ferramentas/quantitativos-dxf/vendor/SOURCE.txt
+  X-Robots-Tag: noindex
+
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate

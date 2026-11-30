@@ -495,6 +495,37 @@ test("FreeCAD isolation headers survive the renderer on documents and binary/scr
   }
 });
 
+test("only selected dependency notices emit noindex, not their tool pages or sibling assets", () => {
+  const headers = parseHeaders(readFileSync(resolve(ROOT, "_headers"), "utf8"));
+  const rendered = renderHeaders({ headers });
+  const name = "$confenge_header_x_robots_tag";
+  for (const path of [
+    "/assets/science-tools/THIRD_PARTY_NOTICES.txt",
+    "/ferramentas/converter-shp-geojson/vendor/LICENSE-mapshaper-0.8.7.txt",
+    "/ferramentas/converter-shp-geojson/vendor/LICENSE-parsedbf-2.0.0.txt",
+    "/ferramentas/converter-shp-geojson/vendor/LICENSE-shpjs-6.2.0.txt",
+    "/ferramentas/editor-svg/vendor/NOTICE.txt",
+    "/ferramentas/organizar-pranchas-pdf/vendor/pdf-lib/NOTICE.txt",
+    "/ferramentas/quantitativos-dxf/vendor/SOURCE.txt",
+  ]) {
+    assert.ok(readFileSync(resolve(ROOT, `.${path}`)).length > 0, path);
+    assert.equal(renderedHeaderValue(rendered, name, path, "text/plain; charset=utf-8"), "noindex", path);
+    assert.equal(renderedHeaderValue(rendered, name, `${path}?probe=1`, "text/plain"), "noindex", path);
+  }
+  for (const [path, type] of [
+    ["/", "text/html"],
+    ["/ferramentas/converter-shp-geojson/", "text/html"],
+    ["/ferramentas/editor-svg/", "text/html"],
+    ["/ferramentas/organizar-pranchas-pdf/", "text/html"],
+    ["/ferramentas/quantitativos-dxf/", "text/html"],
+    ["/ferramentas/conforto-termico/", "text/html"],
+    ["/ferramentas/editor-svg/app.mjs", "application/javascript"],
+    ["/sitemap-index.xml", "application/xml"],
+  ]) {
+    assert.doesNotMatch(renderedHeaderValue(rendered, name, path, type), /\bnoindex\b/i, path);
+  }
+});
+
 test("published FreeCAD cache composes exact selectors and binds both manifests", (t) => {
   const { root, pin, headers } = publishedFreecadFixture(t);
   const original = structuredClone(headers);
