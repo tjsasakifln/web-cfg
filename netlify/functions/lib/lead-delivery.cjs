@@ -16,11 +16,11 @@ const {
   specializedQaWireTechnicalContextSha256,
 } = require("./inbound-handoff.cjs");
 
-const NATIVE_ADAPTIVE_OPS_EMAIL = "native_adaptive_ops_email_v1";
+const NATIVE_OPS_EMAIL = "native_ops_email_v1";
 
-function nativeAdaptiveOpsEmailConfigured(env = process.env) {
+function nativeOpsEmailConfigured(env = process.env) {
   return (
-    env.LEAD_NATIVE_ADAPTIVE_OPS_EMAIL === "1" &&
+    env.LEAD_NATIVE_OPS_EMAIL === "1" &&
     !String(env.CONFENGE_INBOUND_WEBHOOK_URL || "").trim() &&
     !String(env.CONFENGE_INBOUND_WEBHOOK_SECRET || "").trim() &&
     /^[a-z0-9._+-]+@confenge\.com\.br$/i.test(String(env.LEAD_NOTIFY_EMAIL || "").trim()) &&
@@ -28,10 +28,10 @@ function nativeAdaptiveOpsEmailConfigured(env = process.env) {
   );
 }
 
-function nativeAdaptiveOpsEmailEnabled(record, env = process.env) {
+function nativeOpsEmailEnabled(record, env = process.env) {
   return Boolean(
-    record?.adaptive_intake === true &&
-    nativeAdaptiveOpsEmailConfigured(env) &&
+    record?.source === "CONFENGE_WEB" &&
+    nativeOpsEmailConfigured(env) &&
     /^[a-z0-9][a-z0-9._:-]{7,159}$/i.test(String(record.lead_id || "")) &&
     isCommercialReal(record) &&
     hasExplicitConsent(record)
@@ -435,16 +435,15 @@ const RESEND_IDEMPOTENCY_ERRORS = Object.freeze({
  * LEAD_FROM_EMAIL inside the 24 h window therefore surfaces as
  * reason=payload_mismatch, not as a silent second e-mail.
  */
-async function deliverResendEmail(record, { nativeAdaptiveOps = false, env = process.env } = {}) {
+async function deliverResendEmail(record, { env = process.env } = {}) {
   const skip = skipNonReal(record, "email");
   if (skip) return skip;
-  if (nativeAdaptiveOps && (
-    record.ops_alert_mode !== NATIVE_ADAPTIVE_OPS_EMAIL || !nativeAdaptiveOpsEmailEnabled(record, env)
-  )) {
-    return { channel: "email", status: "skipped", reason: "native_adaptive_ops_disabled" };
+  const nativeOps = record.ops_alert_mode === NATIVE_OPS_EMAIL;
+  if (nativeOps && !nativeOpsEmailEnabled(record, env)) {
+    return { channel: "email", status: "skipped", reason: "native_ops_disabled" };
   }
-  const apiKey = env.RESEND_API_KEY;
-  const to = nativeAdaptiveOps
+  const apiKey = nativeOps ? String(env.RESEND_API_KEY || "").trim() : env.RESEND_API_KEY;
+  const to = nativeOps
     ? String(env.LEAD_NOTIFY_EMAIL).trim()
     : env.LEAD_NOTIFY_EMAIL || env.OPS_EMAIL || "tiago.sasaki@confenge.com.br";
   const from =
@@ -455,10 +454,10 @@ async function deliverResendEmail(record, { nativeAdaptiveOps = false, env = pro
 
   // The native operator alert is intentionally not a forwarded form. Never
   // include visitor data or a Reply-To, even on provider retry.
-  const subject = (nativeAdaptiveOps
+  const subject = (nativeOps
     ? `Novo pedido no formulário CONFENGE · ${record.lead_id}`
     : `Lead CONFENGE [${record.jornada}] ${record.estagio} · ${record.lead_id}`).slice(0, 120);
-  const text = nativeAdaptiveOps
+  const text = nativeOps
     ? `Um pedido foi registrado pelo site CONFENGE.\nProtocolo: ${record.lead_id}\nAbra a fila autenticada para consultar: https://confenge.com.br/ops/`
     : [
     `Protocolo: ${record.lead_id}`,
@@ -501,7 +500,7 @@ async function deliverResendEmail(record, { nativeAdaptiveOps = false, env = pro
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: nativeAdaptiveOps ? undefined : record.email || undefined,
+        reply_to: nativeOps ? undefined : record.email || undefined,
         subject,
         text,
       }),
@@ -720,9 +719,11 @@ function parseIso(value) {
 function classifyEmailRetry(record, now = new Date(), env = process.env) {
   if (!record || !record.lead_id) return { class: "ignore", reason: "no_lead_id" };
   if (!isCommercialReal(record)) return { class: "ignore", reason: "non_real" };
-  if (record.adaptive_intake === true && (
-    record.ops_alert_mode !== NATIVE_ADAPTIVE_OPS_EMAIL || !nativeAdaptiveOpsEmailEnabled(record, env)
-  )) return { class: "ignore", reason: "adaptive" };
+  const nativeOps = record.ops_alert_mode === NATIVE_OPS_EMAIL;
+  if (nativeOps && !nativeOpsEmailEnabled(record, env)) {
+    return { class: "ignore", reason: "native_ops_disabled" };
+  }
+  if (record.adaptive_intake === true && !nativeOps) return { class: "ignore", reason: "adaptive" };
   const email = (record.delivery && record.delivery.email) || {};
   const status = email.status || "pending";
   if (!EMAIL_RETRYABLE_STATUSES.has(status)) return { class: "ignore", reason: `status_${status}` };
@@ -835,10 +836,7 @@ async function reconcileEmailDeliveries(store, { now = new Date(), limit = 20, e
     }
 
     summary.attempted += 1;
-    const result = await deliverResendEmail(claimed, {
-      nativeAdaptiveOps: claimed.adaptive_intake === true,
-      env,
-    });
+    const result = await deliverResendEmail(claimed, { env });
     safeLog("info", "email_retry_attempt", {
       lead_id: leadId,
       status: result.status,
@@ -905,9 +903,9 @@ async function reconcileEmailDeliveries(store, { now = new Date(), limit = 20, e
 }
 
 module.exports = {
-  NATIVE_ADAPTIVE_OPS_EMAIL,
-  nativeAdaptiveOpsEmailConfigured,
-  nativeAdaptiveOpsEmailEnabled,
+  NATIVE_OPS_EMAIL,
+  nativeOpsEmailConfigured,
+  nativeOpsEmailEnabled,
   verifyTurnstile,
   deliverOpsWebhook,
   deliverNtfyAuth,

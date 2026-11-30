@@ -33,8 +33,8 @@ const {
   verifyTurnstile,
   deliverAll,
   deliverResendEmail,
-  NATIVE_ADAPTIVE_OPS_EMAIL,
-  nativeAdaptiveOpsEmailEnabled,
+  NATIVE_OPS_EMAIL,
+  nativeOpsEmailEnabled,
   deliverQaEmail,
   deliveryTimeoutMs,
 } = require("./lib/lead-delivery.cjs");
@@ -914,10 +914,10 @@ exports.handler = async (event) => {
   }
   record.retention = retentionPolicy();
   record.handoff = initialHandoff(process.env, record);
-  if (nativeAdaptiveOpsEmailEnabled(record)) {
+  if (nativeOpsEmailEnabled(record)) {
     // Stamp before the durable write so the existing bounded retry mechanism
-    // can recover a new alert without opting older adaptive requests into it.
-    record.ops_alert_mode = NATIVE_ADAPTIVE_OPS_EMAIL;
+    // can recover the exact alert without changing how older records were sent.
+    record.ops_alert_mode = NATIVE_OPS_EMAIL;
   }
   // Persist-only probe: the operator asked for a durable record and nothing
   // else. The row is born terminal (SKIPPED, next_attempt_at null) before it
@@ -1172,8 +1172,8 @@ exports.handler = async (event) => {
   const deliveryTask = async () => {
     try {
       if (record.adaptive_intake === true) {
-        const email = record.ops_alert_mode === NATIVE_ADAPTIVE_OPS_EMAIL
-          ? await deliverResendEmail(record, { nativeAdaptiveOps: true })
+        const email = record.ops_alert_mode === NATIVE_OPS_EMAIL
+          ? await deliverResendEmail(record)
           : { status: "skipped_adaptive" };
         return { notify: { status: "skipped_adaptive" }, email };
       }

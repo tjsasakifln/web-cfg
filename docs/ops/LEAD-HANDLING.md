@@ -36,17 +36,20 @@ Os formulários continuam persistindo. A fila de referência é a aba
 `GET /api/web/ops?action=leads&kind=real`. Concilie pedidos antigos nessa
 fila e nos canais diretos. Não faça replay automático do histórico.
 
-Com `LEAD_NATIVE_ADAPTIVE_OPS_EMAIL=1`, sem URL Warmbly e com
+Com `LEAD_NATIVE_OPS_EMAIL=1`, sem URL Warmbly e com
 `LEAD_NOTIFY_EMAIL` configurado para uma caixa única `@confenge.com.br`,
-o formulário adaptativo emite um aviso por Resend para cada novo pedido real
-com consentimento, depois de gravá-lo. O aviso só leva o protocolo opaco
+o formulário público emite um aviso por Resend para cada novo pedido real
+com consentimento, depois de gravá-lo. A configuração também cobre o
+formulário adaptativo quando autorizado. Não muda as regras de admissão
+nem libera um fluxo retido pela Governança. O aviso só leva o protocolo opaco
 e o link da fila. Não leva os campos do visitante nem `Reply-To`. Não envia
 para o visitante, não altera cadência ou classificação. Probes, contatos
-sintéticos e registros anteriores à ativação ficam fora. Falha no e-mail não
-reverte a captura. A conciliação existente usa o mesmo payload e chave de
-idempotência para tentativas elegíveis. Sem Warmbly, o runtime exige a
-configuração nativa completa. Para reverter, restaure a configuração
-anterior em vez de remover só a flag.
+sintéticos e registros anteriores à ativação ficam fora do novo modo. Falha
+no e-mail não reverte a captura. A conciliação existente reaproveita o mesmo
+corpo e a mesma chave de idempotência. Não faça replay do histórico.
+Sem Warmbly, o runtime exige a configuração nativa completa. Se precisar
+reverter para uma release anterior a este modo, restaure a configuração
+anterior primeiro. Remover só a flag não permite reiniciar o runtime.
 
 ## Rotina de atendimento com Warmbly (registro 2026-09-18)
 

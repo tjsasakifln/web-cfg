@@ -433,9 +433,9 @@ describe("MV-03 config and persisted lead", () => {
     assert.match(stored.delivery.notify.status, /^skipped(?:_adaptive)?$/);
   });
 
-  test("alerts the internal operator only after persisting a new real adaptive request", async (t) => {
+  test("uses one private operator alert after persisting real standard and authorized adaptive requests", async (t) => {
     const vars = {
-      LEAD_NATIVE_ADAPTIVE_OPS_EMAIL: "1",
+      LEAD_NATIVE_OPS_EMAIL: "1",
       LEAD_NOTIFY_EMAIL: "ops@confenge.com.br",
       RESEND_API_KEY: "re_test_not_a_credential",
       LEAD_PROBE_SECRET: "native-ops-unit-probe-fixture-at-least-32",
@@ -456,10 +456,12 @@ describe("MV-03 config and persisted lead", () => {
       const id = envelope.subject.split(" · ").at(-1);
       const durable = await store.get(id);
       assert.equal(durable.record_kind, "real");
-      assert.equal(durable.ops_alert_mode, "native_adaptive_ops_email_v1");
+      assert.equal(durable.source, "CONFENGE_WEB");
+      assert.equal(durable.adaptive_intake, providerCalls === 0);
+      assert.equal(durable.ops_alert_mode, "native_ops_email_v1");
       assert.deepEqual(envelope.to, ["ops@confenge.com.br"]);
       assert.equal(envelope.reply_to, undefined);
-      assert.doesNotMatch(init.body, /Ana da Costa|48992345678|candidato|private_project/);
+      assert.doesNotMatch(init.body, /Ana da Costa|Rita Freitas|48992345678|contato@empresa-ficticia\.com\.br|descrição reservada|candidato|private_project/);
       assert.match(envelope.text, /https:\/\/confenge\.com\.br\/ops\//);
       assert.equal(init.headers["Idempotency-Key"], `lead-email/${id}`);
       providerCalls += 1;
@@ -480,6 +482,19 @@ describe("MV-03 config and persisted lead", () => {
     assert.doesNotMatch(first.body, /provider-ops-notice-fixture|ops@|Ana da Costa/);
     assert.equal(JSON.parse((await leadModule.handler(realEvent)).body).idempotent, true);
 
+    const standard = event({
+      idempotency_key: "native-ops-standard-form-fixture-001",
+      nome: "Rita Freitas",
+      email: "contato@empresa-ficticia.com.br",
+      mensagem: "descrição reservada",
+      consentimento: true,
+    });
+    standard.headers["user-agent"] = "Mozilla/5.0";
+    const standardResponse = await leadModule.handler(standard);
+    assert.equal(standardResponse.statusCode, 201);
+    assert.equal(JSON.parse(standardResponse.body).email_status, "ok");
+    assert.equal(JSON.parse((await leadModule.handler(standard)).body).idempotent, true);
+
     const probeEvent = event(base({
       idempotency_key: "native-ops-form-fixture-002",
       nome: "Pessoa Sintética",
@@ -491,7 +506,7 @@ describe("MV-03 config and persisted lead", () => {
     const probe = await store.get(JSON.parse(synthetic.body).lead_id);
     assert.equal(probe.record_kind, "synthetic");
     assert.equal(probe.ops_alert_mode, undefined);
-    assert.equal(providerCalls, 1);
+    assert.equal(providerCalls, 2);
   });
 
   test("rejects reuse of an adaptive idempotency key with different admission material", async () => {
