@@ -46,6 +46,11 @@ Search Console e a carteira quando disponíveis. Uma amostra pequena não
 sustenta concluir ganho ou ausência de demanda. Sem gerar variações de URL por
 palavra-chave, disciplina ou local.
 
+O censo de fontes passou a incluir as três páginas. As medições apontaram
+a mesma fonte local, com 41,25 KB gzip por rota e nenhum novo arquivo de
+fonte. A atualização do baseline registrou somente essas URLs, sem mudar
+os limites nem a evidência histórica de deslocamento de layout.
+
 Reverter pelo fluxo canônico da Netcup com a release anterior ou pelo revert
 desta alteração. O commit não muda credenciais, coleta de dados, preços,
 créditos de ferramentas, pedidos ou exportações.
