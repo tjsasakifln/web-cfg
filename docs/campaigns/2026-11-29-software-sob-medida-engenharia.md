@@ -56,6 +56,26 @@ a mesma fonte local, com 41,25 KB gzip por rota e nenhum novo arquivo de
 fonte. A atualização do baseline registrou somente essas URLs, sem mudar
 os limites nem a evidência histórica de deslocamento de layout.
 
+## Revisão adversarial do PR #935
+
+A busca das ferramentas continua antes do convite. Na biblioteca de
+planilhas, o convite deixou o fim dos 45 modelos e agora é visível antes
+deles. O guia de planilhas inclui um exemplo de como estimar o tempo poupado
+sem confundir a estimativa com uma promessa. O canal de consulta oferece um
+rascunho editável e não envia nenhuma mensagem.
+
+As contraprovas em navegador conferem que a âncora não registra acesso a
+formulário, que os guias identificam o serviço de destino e que WhatsApp
+e e-mail não produzem eventos de lead nem expõem o texto da mensagem. O
+Lighthouse passa a medir a oferta e um representante dos dois guias, sem
+mudar nenhum limiar.
+
+A recaptura usa os 17 blobs protegidos do commit
+`249355c84905d5d135839b43b53e8fe4d2fd6554`. Os dois sitemaps recebem
+somente as três URLs desta entrega. O módulo de analytics e seu bundle
+recebem a rota canônica; os outros 13 blobs e o histórico do checkpoint
+permanecem intactos.
+
 Reverter pelo fluxo canônico da Netcup com a release anterior ou pelo revert
-desta alteração. O commit não muda credenciais, coleta de dados, preços,
-créditos de ferramentas, pedidos ou exportações.
+desta alteração. A entrega não muda credenciais, preços, créditos, pedidos,
+exportações nem coleta entradas das ferramentas ou dados da mensagem.
