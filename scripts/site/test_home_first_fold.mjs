@@ -142,7 +142,7 @@ function inspectPanel() {
     problems.push("technical_scope_missing");
   }
   const decisionPaths = [
-    ["home-decisao-elaborar", "/projetos/"],
+    ["home-hero-project-scope", "/projetos/"],
     ["home-decisao-conferir", "/servicos/#servico-orcamento"],
     ["home-decisao-inspecionar", "/inspecao-diagnostico-edificacoes/"],
   ];
