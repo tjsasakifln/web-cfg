@@ -10,7 +10,7 @@ const route = '/ferramentas/gerador-etp/';
 const workerAssets = '/ferramentas/medir-planta-pdf/workbench/app/assets/';
 const staticPaths = new Set([
   route + 'etp.mjs', route + 'etp.css', route + 'etp-attachments.mjs', route + 'etp-rules.mjs', route + 'etp-sheet.mjs', route + 'etp-ui-data.mjs',
-  '/styles.css', '/script.js', '/assets/js/tool-referral.mjs', '/assets/js/tool-credits.mjs',
+  '/styles.css', '/script.js', '/assets/js/tool-referral.mjs', '/assets/js/tool-credits.mjs', '/assets/js/tool-offers.mjs',
   '/assets/logo-confenge-500-f8a83f6d.png', '/assets/tool-showcase/gerador-etp.jpg',
   workerAssets + 'pdfTile.worker-Dv28ODaG.js', workerAssets + 'pdf.worker.min-yatZIOMy.mjs',
 ]);

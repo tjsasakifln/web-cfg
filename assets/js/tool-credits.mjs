@@ -1,4 +1,5 @@
 import { referralFirstTouch, validReferral } from './tool-referral.mjs';
+import { monthlyProOffer } from './tool-offers.mjs';
 
 const ENDPOINT = '/api/web/tool-credits';
 const ORDER_KEY = 'confenge-tool-orders-v1';
@@ -512,7 +513,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     summary.append(el('p', (account?.paid || 0) + ' créditos comprados, sem vencimento.'));
     host.append(summary);
     note(host, notice);
-    const pro = config.plans?.pro;
+    const pro = monthlyProOffer(config);
     if (pro || account?.subscription) {
       const section = el('section'); section.append(el('h3', 'Confenge Pro'));
       const user = auth.currentUser;

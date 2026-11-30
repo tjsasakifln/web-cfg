@@ -151,8 +151,8 @@ def export_terms(tool_id: str | None = None, *, public_intro: bool = False) -> s
     fallback = ('Simule e confira resultados sem pagar. Cada conta verificada tem 2 exportações de cortesia por mês; '
                 'as seguintes usam 1 crédito. As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.'
                 if public_intro else '')
-    access_href = '#precos-exportacao' if public_intro else '/ferramentas/#meus-creditos'
-    access_label = 'Ver créditos e preços' if public_intro else 'Minha conta e créditos'
+    access_href = '#como-funciona' if public_intro else '/ferramentas/#meus-creditos'
+    access_label = 'Como funcionam os créditos' if public_intro else 'Minha conta e créditos'
     return ('<p class="tool-export-terms" data-tool-export-terms' + visibility + '>'
             + scope +
             '<span data-tool-export-copy>' + fallback + '</span> '
@@ -249,7 +249,7 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
             f'<meta property="og:updated_time" content="{escape(updated)}"/>',
         ))
     css = f"{CSS}\n{HUB_CSS}" if path == HUB else ROUTE_CSS.get(path, CSS)
-    js = JS.replace("showcase.mjs", "showcase.mjs?v=growth20261119") if path == HUB else JS
+    js = JS.replace("showcase.mjs", "showcase.mjs?v=credits20261130") if path == HUB else JS
     tags += [meta_tags(path, title, desc, key), css, js]
     return marker(head + "</head>", "head", "\n".join(tags), "</head>") + rest
 
@@ -359,8 +359,9 @@ def catalogue(html: str, data: dict) -> str:
 <li><strong>3. Exporte novamente com créditos</strong><p>Cada exportação de resultado após a cortesia usa 1 crédito do mesmo saldo. Os projetos editáveis identificados como gratuitos continuam livres. Créditos avulsos não vencem. Você só precisa de saldo quando quiser emitir outro arquivo por créditos.</p></li>
 </ol>
 <p><a href="/conteudos/ferramentas-gratis-creditos-indicacao/">Como usar as ferramentas grátis e ganhar créditos por indicação</a></p>
-<div class="ts-pricing-heading" id="precos-exportacao"><div><h3>Quanto custa exportar depois da cortesia?</h3><p>Confira os valores disponíveis antes de entrar. Para exportar só de vez em quando, créditos avulsos não exigem assinatura.</p></div><a href="/termos-de-uso/#creditos-ferramentas">Condições de uso dos créditos</a></div>
+<div class="ts-pricing-heading" id="precos-exportacao"><div><h3>Quanto custa exportar depois da cortesia?</h3><p>Para exportar só de vez em quando, créditos avulsos não exigem assinatura.</p></div><a href="/termos-de-uso/#creditos-ferramentas">Condições de uso dos créditos</a></div>
 <p class="ts-pricing-status" data-credit-pricing-status role="status">As opções de compra aparecem aqui quando estão disponíveis. Você pode continuar usando as ferramentas sem comprar.</p>
+<noscript><p>Ative o JavaScript para consultar preços disponíveis e abrir a carteira. As condições de uso dos créditos podem ser lidas sem JavaScript.</p></noscript>
 <ul class="ts-credit-grid" data-credit-packages aria-label="Opções de créditos para exportação" hidden></ul>
 <p class="ts-pricing-note" data-credit-pricing-note hidden>Confira a forma de pagamento e o total antes de confirmar. Os créditos são liberados após a confirmação do pagamento.</p>
 <div class="ts-how-questions">

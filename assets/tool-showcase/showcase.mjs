@@ -1,4 +1,5 @@
 import { referralFirstTouch } from '/assets/js/tool-referral.mjs';
+import { monthlyProOffer } from '/assets/js/tool-offers.mjs';
 
 // Personal codes exist only in the verified-account flow. Public sharing
 // always uses the authored tool URL (never location.href or form values).
@@ -32,6 +33,7 @@ const pricing = document.querySelector('[data-credit-packages]');
 const pricingStatus = document.querySelector('[data-credit-pricing-status]');
 const pricingNote = document.querySelector('[data-credit-pricing-note]');
 const publicIntro = document.querySelector('[data-public-export-intro]');
+const pricingLink = publicIntro?.querySelector('[data-tool-export-wallet]');
 const oneTimePackages = config => {
   const candidates = (config?.purchasesEnabled === true && Array.isArray(config.packages) ? config.packages : []).filter(pack =>
     pack && /^creditos-(1|3|5|10|25|50)$/.test(pack.id) &&
@@ -40,16 +42,16 @@ const oneTimePackages = config => {
   ).sort((a, b) => a.credits - b.credits);
   return new Set(candidates.map(pack => pack.id)).size === candidates.length ? candidates : [];
 };
-const monthlyOffer = config => {
-  const pro = config?.plans?.pro;
-  return pro?.currency === 'BRL' && pro.frequency === 1 && pro.frequencyType === 'months'
-    && pro.autoRenew === true && Number.isSafeInteger(pro.amountCents) && pro.amountCents > 0
-    && Number.isSafeInteger(pro.credits) && pro.credits > 0 ? pro : null;
+const updatePricingLink = hasPrices => {
+  if (!pricingLink) return;
+  pricingLink.href = hasPrices ? '#precos-exportacao' : '#como-funciona';
+  pricingLink.textContent = hasPrices ? 'Ver créditos e preços' : 'Como funcionam os créditos';
 };
 const pricingUnavailable = (message) => {
   if (pricing) { pricing.replaceChildren(); pricing.hidden = true; }
   if (pricingStatus) pricingStatus.textContent = message;
   if (pricingNote) pricingNote.hidden = true;
+  updatePricingLink(false);
 };
 const renderPricing = config => {
   if (!pricing) return;
@@ -59,14 +61,14 @@ const renderPricing = config => {
     pricingUnavailable('A conta de créditos está temporariamente indisponível. Continue experimentando as ferramentas e tente novamente mais tarde.');
     return;
   }
-  if ((config.purchasesEnabled !== true && !config.plans?.pro) || config.exportsPaused === true) {
+  const pro = monthlyProOffer(config);
+  if ((config.purchasesEnabled !== true && !pro) || config.exportsPaused === true) {
     pricingUnavailable(config.exportsPaused === true
       ? 'As exportações estão temporariamente pausadas. Você pode continuar experimentando as ferramentas.'
       : 'Novas compras estão temporariamente indisponíveis. Consulte sua conta para ver o saldo e as exportações disponíveis.');
     return;
   }
   const packs = oneTimePackages(config);
-  const pro = monthlyOffer(config);
   if (!packs.length && !pro) {
     pricingUnavailable('Não foi possível consultar os preços agora. Tente novamente ou verifique as opções na sua conta.');
     return;
@@ -117,6 +119,7 @@ const renderPricing = config => {
     ? (packs.length ? 'Escolha créditos avulsos ou uma assinatura mensal. A conta gratuita não exige cartão.' : 'A assinatura mensal está disponível. As opções avulsas não puderam ser exibidas agora.')
     : 'Pacotes de créditos avulsos. O preço abaixo é o total da compra.';
   if (pricingNote) pricingNote.hidden = false;
+  updatePricingLink(true);
   // A view is observed only when the prices enter the viewport. No search text,
   // account identity, input file or payment identifier enters public analytics.
   if ('IntersectionObserver' in window) {
@@ -161,7 +164,7 @@ if (walletButton || referralEntries.length || exportTerms.length) {
             + (publicIntro ? ' As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.' : '')
             + (config.purchasesEnabled === true
               ? (price ? ` Crédito avulso: ${price}. Há pacotes na carteira.` : '')
-              : (monthlyOffer(config) ? ' Compras avulsas estão temporariamente indisponíveis.'
+              : (monthlyProOffer(config) ? ' Compras avulsas estão temporariamente indisponíveis.'
                 : ' Novas compras estão temporariamente indisponíveis.'));
         for (const notice of exportTerms) {
           notice.querySelector('[data-tool-export-copy]').textContent = copy;
@@ -213,7 +216,6 @@ if (walletButton || referralEntries.length || exportTerms.length) {
       if (publicIntro && !sharedEnabled) {
         publicIntro.querySelector('[data-tool-export-copy]').textContent =
           'Experimente as ferramentas gratuitamente. A emissão por créditos está temporariamente indisponível.';
-        publicIntro.querySelector('[data-tool-export-wallet]').hidden = true;
       }
       if (walletButton && sharedEnabled) {
         walletButton.hidden = false;
@@ -239,7 +241,6 @@ if (walletButton || referralEntries.length || exportTerms.length) {
       if (publicIntro) {
         publicIntro.querySelector('[data-tool-export-copy]').textContent =
           'Experimente as ferramentas gratuitamente. Não foi possível consultar a disponibilidade de exportação agora.';
-        publicIntro.querySelector('[data-tool-export-wallet]').hidden = true;
       }
     });
 }
