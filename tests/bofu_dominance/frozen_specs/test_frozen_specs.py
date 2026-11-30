@@ -270,7 +270,7 @@ def test_recapture_provenance_snapshot_matches_baseline_bytes_with_or_without_gi
             pinned_hashes[rel] = hashlib.sha256(content).hexdigest()
             if pinned_hashes[rel] == expected:
                 continue
-            assert rel in {"sitemap.txt", "sitemap-index.xml"}, rel
+            assert rel in {"sitemap.xml", "sitemap.txt", "sitemap-index.xml"}, rel
             assert content_sha256(ROOT / rel) == expected, rel
         else:
             # The historical pin may be unreachable after a squash/archive export.
@@ -284,8 +284,9 @@ def test_recapture_provenance_snapshot_matches_baseline_bytes_with_or_without_gi
             if pinned_hashes[rel] != expected
         }
         if recaptured:
-            # Only generated sitemap children may be recaptured; a single changed child is valid.
-            assert recaptured.issubset({"sitemap.txt", "sitemap-index.xml"}), recaptured
+            # Only generated sitemap artifacts may be recaptured.
+            recapturable_sitemaps = {"sitemap.xml", "sitemap.txt", "sitemap-index.xml"}
+            assert recaptured.issubset(recapturable_sitemaps), recaptured
             archive = payload.get("recapture_history") or []
             assert any(
                 all(
@@ -302,6 +303,27 @@ def test_recapture_provenance_snapshot_matches_baseline_bytes_with_or_without_gi
             assert "https://confenge.com.br/ferramentas/planilhas/" in (
                 ROOT / "sitemap.txt"
             ).read_text(encoding="utf-8")
+            if "sitemap.xml" in recaptured:
+                sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+                expected_routes = (
+                    "https://confenge.com.br/inspecao-diagnostico-edificacoes/",
+                    "https://confenge.com.br/projetos/estruturas/",
+                    "https://confenge.com.br/revisao-tecnica-projetos-engenharia/",
+                )
+                for canonical in expected_routes:
+                    entries = re.findall(
+                        rf"<url>\s*<loc>{re.escape(canonical)}</loc>[\s\S]*?</url>",
+                        sitemap,
+                    )
+                    assert len(entries) == 1, canonical
+                    assert "<lastmod>2026-11-30</lastmod>" in entries[0], canonical
+                sitemap_index = (ROOT / "sitemap-index.xml").read_text(encoding="utf-8")
+                main_entry = re.findall(
+                    r"<sitemap>\s*<loc>https://confenge.com.br/sitemap.xml</loc>[\s\S]*?</sitemap>",
+                    sitemap_index,
+                )
+                assert len(main_entry) == 1
+                assert "<lastmod>2026-11-30</lastmod>" in main_entry[0]
 
 
 def test_forbidden_drift_reads_committed_baseline(tmp_path):
