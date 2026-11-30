@@ -854,12 +854,28 @@ def test_raster_title_covers_are_og_only_outside_frozen_bofu_routes():
                 f"{relative}: coverless route must reuse the one-column article hero"
             )
 
+    neutral_social_card_routes = frozenset({
+        "conteudos/orcamento-incompleto-edital-obra-publica/index.html",
+        "conteudos/fiscal-mandou-executar-sem-aditivo/index.html",
+        "conteudos/defesa-processo-sancionador-contrato-publico/index.html",
+    })
+    candidate_routes = {path.relative_to(ROOT).as_posix() for path in candidates}
+    for relative in neutral_social_card_routes:
+        html = (ROOT / relative).read_text(encoding="utf-8")
+        assert _meta_properties(html).get("og:image") == (
+            "https://confenge.com.br/assets/og-confenge.jpg"
+        ), relative
+    assert candidate_routes.isdisjoint(neutral_social_card_routes)
+
     representative = {
         ROOT / "conteudos" / "documentos-reequilibrio-obra-publica" / "index.html",
         ROOT / "acompanhamento-contratos-obras" / "index.html",
     }
     assert representative <= set(candidates)
-    assert len(candidates) == 128, f"expected the 128 audited routes, got {len(candidates)}"
+    assert len(candidates) + len(neutral_social_card_routes) == 128, (
+        "expected 128 audited routes split between title covers and the three "
+        f"neutral #941 cards, got {len(candidates)} + {len(neutral_social_card_routes)}"
+    )
     assert frozen_candidates == frozen_bofu - {"diagnostico-b2g-360/index.html"}
 
 
