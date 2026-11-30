@@ -77,3 +77,14 @@ def test_evidence_and_other_purchase_routes_stay_distinct():
     assert 'href="/casos/demonstrativo-projeto-privado/#revisao"' in review
     assert 'href="/quantitativos-orcamento-obras/"' in review
     assert 'href="/compatibilizacao-projetos-engenharia/"' in read("/projetos/")[1]
+
+def test_sitemap_index_carries_latest_service_refresh():
+    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    index = ElementTree.parse(ROOT / "sitemap-index.xml")
+    main_members = [entry for entry in index.findall("sm:sitemap", namespace)
+                    if entry.findtext("sm:loc", namespaces=namespace) == "https://confenge.com.br/sitemap.xml"]
+    assert len(main_members) == 1
+    child = ElementTree.parse(ROOT / "sitemap.xml")
+    child_dates = [date.fromisoformat(node.text) for node in child.findall("sm:url/sm:lastmod", namespace)]
+    assert child_dates
+    assert main_members[0].findtext("sm:lastmod", namespaces=namespace) == max(child_dates).isoformat()
