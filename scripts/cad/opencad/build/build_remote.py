@@ -32,7 +32,7 @@ PART_SIZE = 48 * 1024 * 1024
 HOSTING_FILES = (
     "cad/index.html", "cad/editor.css", "cad/editor.js", "cad/host-protocol.mjs",
     "cad/editor/frame.htm", "cad/editor/frame.css", "cad/editor/start.js",
-    "assets/js/tool-credits.mjs", "assets/js/tool-referral.mjs",
+    "assets/js/tool-credits.mjs", "assets/js/tool-referral.mjs", "assets/js/tool-offers.mjs",
     "assets/css/tool-credits.css", "assets/logo-confenge-white.png",
     "runtime/tools-commerce/exports.cjs", "scripts/cad/publicar.py", "_headers",
 )

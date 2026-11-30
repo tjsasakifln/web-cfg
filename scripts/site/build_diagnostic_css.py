@@ -24,7 +24,7 @@ REVIEWED_RUNTIME_SOURCES = frozenset({
     "ferramentas/diagnostico-defesa-margem/index.html", "script.js",
     "js/modules/analytics.js", "js/modules/nav.js", "js/modules/offer-fit.js",
     "js/modules/form.js", "assets/js/tool-persist.js", "assets/js/tools-common.js",
-    "assets/js/diagnose-margin.js", "assets/js/tool-referral.mjs",
+    "assets/js/diagnose-margin.js", "assets/js/tool-referral.mjs", "assets/js/tool-offers.mjs",
     "assets/js/tool-credits.mjs", "assets/tool-showcase/showcase.mjs",
     "assets/marketplace/discovery.js", "assets/portal/public-nav.js",
     "scripts/tools-commerce/firebase-auth-entry.mjs",
