@@ -1,8 +1,11 @@
+from datetime import date
 from pathlib import Path
 import re
+from xml.etree import ElementTree
 
 import pytest
 
+from scripts.organic.sitemap_graph import substantial_lastmod_from_html
 from scripts.site.search_metadata import inspect_search_head
 
 
@@ -43,6 +46,14 @@ def test_acquisition_entries_keep_distinct_search_and_intake(
     assert title in head["title"]
     assert delivery in body.split("</section>", 1)[0]
     assert not head["noindex"] and not head["problems"]
+    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+    entries = [entry for entry in sitemap.findall("sm:url", namespace)
+               if entry.findtext("sm:loc", namespaces=namespace) == head["canonical"]]
+    assert len(entries) == 1
+    substantive_change = substantial_lastmod_from_html(document, as_of=date.today())
+    assert substantive_change is not None
+    assert entries[0].findtext("sm:lastmod", namespaces=namespace) == substantive_change
     assert f'href="{route}"' in read(source)[1]
     assert tagged_link(body, hero_cta)["href"] == local_destination
     if local_destination.startswith("#"):
@@ -55,7 +66,11 @@ def test_acquisition_entries_keep_distinct_search_and_intake(
 
 
 def test_evidence_and_other_purchase_routes_stay_distinct():
-    _, inspection = read("/inspecao-diagnostico-edificacoes/")
+    inspection_route = "/inspecao-diagnostico-edificacoes/"
+    document, inspection = read(inspection_route)
+    head = inspect_search_head(document, inspection_route)
+    assert "documentação do construído (as-built)" in head["description"]
+    assert 'id="documentacao-as-built"' in inspection
     _, review = read("/revisao-tecnica-projetos-engenharia/")
     assert 'href="/inspecao-diagnostico-edificacoes/#criterios-de-inspecao"' in inspection
     assert "Em uma janela fictícia" in inspection and "A origem ainda não foi confirmada" in inspection

@@ -896,10 +896,10 @@
       "route": "inspecao-diagnostico-edificacoes",
       "journey": "obra",
       "contact_id": "contato-inspecao",
-      "description": "Solicite proposta de inspeção predial para fissuras, infiltrações, recebimento ou reforma. Receba relatório de inspeção ou laudo técnico conforme o escopo.",
+      "description": "Solicite inspeção predial ou laudo técnico para fissuras, infiltrações, recebimento e reforma. A proposta pode incluir documentação do construído (as-built).",
       "sharing": {
         "title": "Inspeção predial e laudo técnico | CONFENGE",
-        "description": "Solicite proposta de inspeção predial para fissuras, infiltrações, recebimento ou reforma. Receba relatório de inspeção ou laudo técnico conforme o escopo."
+        "description": "Solicite inspeção predial ou laudo técnico para fissuras, infiltrações, recebimento e reforma. A proposta pode incluir documentação do construído (as-built)."
       },
       "hero": {
         "eyebrow": "Vistoria e diagnóstico de edificações",
