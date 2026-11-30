@@ -43,6 +43,8 @@ https://confenge.com.br/conteudos/administracao-local-orcamento-obra-publica/
 https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/
 https://confenge.com.br/conteudos/atraso-obra-culpa-administracao/
 https://confenge.com.br/conteudos/atraso-pagamento-contrato-publico-suspender/
+https://confenge.com.br/conteudos/automacao-cad-bim/
+https://confenge.com.br/conteudos/automatizar-planilhas-de-engenharia/
 https://confenge.com.br/conteudos/bdi-diferenciado-obra-publica/
 https://confenge.com.br/conteudos/bdi-obra-publica/
 https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/
@@ -250,6 +252,7 @@ https://confenge.com.br/revisao-tecnica-projetos-engenharia/
 https://confenge.com.br/seguranca-trabalho-apoio-tecnico/
 https://confenge.com.br/servicos/
 https://confenge.com.br/servicos-obras-publicas/
+https://confenge.com.br/servicos/software-sob-medida-engenharia/
 https://confenge.com.br/terceirizacao-documentacao-sst/
 https://confenge.com.br/terceirizacao-projetos-engenharia/
 https://confenge.com.br/termos-de-uso/

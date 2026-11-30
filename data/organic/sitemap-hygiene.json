@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 256,
-  "static_url_count": 256,
+  "url_count": 259,
+  "static_url_count": 259,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 256,
+  "unique_paths": 259,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -57,6 +57,8 @@
     "https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/",
     "https://confenge.com.br/conteudos/atraso-obra-culpa-administracao/",
     "https://confenge.com.br/conteudos/atraso-pagamento-contrato-publico-suspender/",
+    "https://confenge.com.br/conteudos/automacao-cad-bim/",
+    "https://confenge.com.br/conteudos/automatizar-planilhas-de-engenharia/",
     "https://confenge.com.br/conteudos/bdi-diferenciado-obra-publica/",
     "https://confenge.com.br/conteudos/bdi-obra-publica/",
     "https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/",
@@ -204,6 +206,7 @@
     "https://confenge.com.br/seguranca-trabalho-apoio-tecnico/",
     "https://confenge.com.br/servicos/",
     "https://confenge.com.br/servicos-obras-publicas/",
+    "https://confenge.com.br/servicos/software-sob-medida-engenharia/",
     "https://confenge.com.br/terceirizacao-documentacao-sst/",
     "https://confenge.com.br/terceirizacao-projetos-engenharia/",
     "https://confenge.com.br/termos-de-uso/",
@@ -272,7 +275,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 194,
+    "core": 197,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

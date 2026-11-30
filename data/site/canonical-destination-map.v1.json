@@ -203,6 +203,11 @@
       "path": "/inteligencia/pesquisa-sob-encomenda/",
       "intent_family": "contratar_pesquisa_institucional",
       "offer_id": null
+    },
+    "engineering-software-custom": {
+      "path": "/servicos/software-sob-medida-engenharia/",
+      "intent_family": "automatizar_rotina_engenharia",
+      "offer_id": null
     }
   },
   "shared_offer_ids": {

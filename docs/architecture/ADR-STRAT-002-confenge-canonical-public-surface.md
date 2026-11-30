@@ -10,6 +10,16 @@
 
 ## Application prepared on 2026-11-08: self-service tool exports
 
+## Aplicação autorizada em 2026-11-29: software sob medida para engenharia
+
+O fundador solicitou publicar a oferta de desenvolvimento de software para
+escritórios e profissionais de engenharia, inclusive para uso individual.
+A aplicação de [ADR-STRAT-004](ADR-STRAT-004-commercial-constitution-and-finite-portfolio.md)
+vincula a oferta e os dois guias à intenção de automatizar uma rotina. O catálogo
+e ferramentas pertinentes apontam para a oferta sem se tornarem etapas
+obrigatórias. Publicação no domínio e fluxo Netcup existentes, com reversão pela
+release anterior. Sem mudar o modelo comercial das ferramentas públicas.
+
 ## Aplicação autorizada em 2026-11-12: projeto residencial por disciplina
 
 O fundador autorizou preço por área e prazo de 15 a 90 dias, pagamento pelo

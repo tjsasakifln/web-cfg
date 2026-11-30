@@ -1,6 +1,6 @@
 {
   "schema_version": "public-family-registry-v1",
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-29",
   "owner_issue": 300,
   "fail_closed": true,
   "purpose": "Declaração versionada das famílias públicas indexáveis de confenge.com.br. O gate de conversão é fail-closed: toda rota indexável varrida por _conversion_files() precisa pertencer a uma família declarada aqui, e a ação terminal declarada é conferida contra o HTML renderizado. Rota indexável sem família reprova o CI.",
@@ -213,6 +213,99 @@
         ],
         "declared_at": "2026-09-05",
         "owner_issue": 582
+      }
+    },
+    {
+      "id": "software-sob-medida-engenharia",
+      "visitor_job": "Entender o que pode ser desenvolvido para uma rotina própria de engenharia e consultar a CONFENGE sobre a viabilidade e o escopo.",
+      "profile": "commercial_content",
+      "terminal_action": "whatsapp",
+      "match": {
+        "routes": [
+          "/servicos/software-sob-medida-engenharia/"
+        ]
+      },
+      "intent_family": "automatizar_rotina_engenharia",
+      "canonical_service_family": "engineering_software_custom_development",
+      "nucleus_id": "building_engineering_documentation",
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-29",
+      "owner_issue": 61,
+      "debt": [],
+      "index_evidence": {
+        "substrate": "first_party_publication",
+        "not_applicable": [
+          "official_live",
+          "citable_source"
+        ],
+        "reason": "Oferta de primeira parte com método e aplicações possíveis, ou orientação própria com um exemplo explicitamente demonstrativo. Não representa dado de terceiros nem caso de cliente.",
+        "authority": [
+          "docs/architecture/ADR-STRAT-002-confenge-canonical-public-surface.md",
+          "docs/architecture/ADR-STRAT-004-commercial-constitution-and-finite-portfolio.md",
+          "data/corporate/intent-family-matrix.v1.json"
+        ],
+        "declared_at": "2026-11-29",
+        "owner_issue": 61
+      },
+      "value_first_header_cta": {
+        "mode": "local_fragment_before_contact",
+        "label": "Conversar sobre software",
+        "href": "#consulta-software",
+        "desktop_cta_id": "engineering-software-header",
+        "mobile_cta_id": "engineering-software-mobile",
+        "journey": "outro",
+        "tema": "Software sob encomenda para engenharia"
+      }
+    },
+    {
+      "id": "guias-automacao-engenharia",
+      "visitor_job": "Escolher como lidar com uma rotina repetida em planilhas ou CAD e BIM, conhecer ferramentas prontas e descrever uma necessidade que exige regras próprias.",
+      "profile": "commercial_content",
+      "terminal_action": "whatsapp",
+      "match": {
+        "routes": [
+          "/conteudos/automatizar-planilhas-de-engenharia/",
+          "/conteudos/automacao-cad-bim/"
+        ]
+      },
+      "intent_family": "automatizar_rotina_engenharia",
+      "canonical_service_family": "engineering_software_custom_development",
+      "nucleus_id": "building_engineering_documentation",
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-11-29",
+      "owner_issue": 61,
+      "debt": [],
+      "index_evidence": {
+        "substrate": "first_party_publication",
+        "not_applicable": [
+          "official_live",
+          "citable_source"
+        ],
+        "reason": "Oferta de primeira parte com método e aplicações possíveis, ou orientação própria com um exemplo explicitamente demonstrativo. Não representa dado de terceiros nem caso de cliente.",
+        "authority": [
+          "docs/architecture/ADR-STRAT-002-confenge-canonical-public-surface.md",
+          "docs/architecture/ADR-STRAT-004-commercial-constitution-and-finite-portfolio.md",
+          "data/corporate/intent-family-matrix.v1.json"
+        ],
+        "declared_at": "2026-11-29",
+        "owner_issue": 61
+      },
+      "value_first_header_cta": {
+        "mode": "local_fragment_before_contact",
+        "label": "Conversar sobre software",
+        "href": "#consulta-software",
+        "desktop_cta_id": "engineering-software-guide-header",
+        "mobile_cta_id": "engineering-software-guide-mobile",
+        "journey": "outro",
+        "tema": "Software sob encomenda para engenharia"
       }
     },
     {

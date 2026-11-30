@@ -24,8 +24,8 @@ def test_committed_commercial_contracts_are_consistent() -> None:
     counts = validate_commercial_contracts()
     assert counts == {
         "nuclei": 5,
-        "service_families": 10,
-        "intent_families": 19,
+        "service_families": 11,
+        "intent_families": 20,
         "modeled_offers": 18,
     }
 

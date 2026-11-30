@@ -16,7 +16,7 @@ from pathlib import Path
 from scripts.bofu_dominance.frozen_specs.constants import PILLARS
 from scripts.site.public_ia import active_header_href
 from scripts.site.navigation_discovery import render_navigation, sync_discovery_bar
-from scripts.site.shell_nav import FROZEN_SHELL_FILES, value_first_cta_contract
+from scripts.site.shell_nav import FROZEN_SHELL_FILES, declared_value_first_cta
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -221,24 +221,9 @@ def _public_path(relative_path: str) -> str:
 
 
 def _value_first_cta_anchor(relative_path: str, *, kind: str) -> str | None:
-    spec = value_first_cta_contract(_public_path(relative_path))
-    if spec is None:
-        return None
-    label = str(spec.get("label") or "")
-    href = str(spec.get("href") or "")
-    if spec.get("mode") != "local_fragment_before_contact" or not re.fullmatch(
-        r"#[A-Za-z][\w:.-]*", href
-    ) or not label:
-        raise ValueError(f"{relative_path}: invalid value-first CTA contract")
-    classes = (
-        "button button-primary header-cta"
-        if kind == "desktop"
-        else "button button-primary"
-    )
-    return (
-        f'<a class="{classes}" data-value-first-cta="true" '
-        f'href="{escape(href, quote=True)}">{escape(label)}</a>'
-    )
+    # The source shell validates the fragment target. The artifact pass must
+    # use the same renderer so the contact link keeps its measurement identity.
+    return declared_value_first_cta(None, _public_path(relative_path), mobile=kind == "mobile")
 
 
 _PILLAR_CAPTURE_ID_RE = re.compile(
