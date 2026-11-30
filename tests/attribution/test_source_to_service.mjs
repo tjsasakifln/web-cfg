@@ -254,6 +254,19 @@ async function postCollect(events) {
 // --- Named HTML journeys ---
 const journeys = [
   ...[
+    ["automatizar-planilhas-de-engenharia", "planilhas"],
+    ["automacao-cad-bim", "cad-bim"],
+  ].map(([slug, guide]) => ({
+    name: `software_guide_${guide}`,
+    html: `conteudos/${slug}/index.html`,
+    pathname: `/conteudos/${slug}/`,
+    pick: (a) => a["data-cta-id"] === `engineering-software-${guide}-service`,
+    expectDest: "/servicos/software-sob-medida-engenharia/",
+    expectService: "engineering-software-custom",
+    expectAsset: slug,
+    expectFamily: "editorial",
+  })),
+  ...[
     ["memorial-de-calculo", "/revisao-tecnica-projetos-engenharia/", "revisao-tecnica-projetos-engenharia"],
     ["propriedades-de-secoes", "/projetos/estruturas/", "engineering-projects-structures"],
     ["secao-de-concreto-armado", "/projeto-estrutural-concreto-armado/", "structural-project-concrete"],

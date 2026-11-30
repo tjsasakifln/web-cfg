@@ -16,12 +16,15 @@ manual até haver consulta.
 - `/conteudos/automacao-cad-bim/` trata de arquivos em lote, exceções e
   conferência de propriedades. Não duplica os guias operacionais de formato.
 - Os três textos usam exemplos demonstrativos e apontam para ferramentas
-  prontas. Serviços e Biblioteca ligam as páginas novas. O catálogo oferece
-  acesso logo após os atalhos, e CAD, BIM, planilhas, orçamento e vigas
-  têm convites contextuais, sem mudar a execução das ferramentas.
+  prontas. Serviços e Biblioteca ligam as páginas novas. No catálogo e na
+  biblioteca de planilhas, o convite aparece depois da busca e antes dos
+  resultados. CAD, BIM, orçamento e vigas têm convites contextuais, sem
+  mudar a execução das ferramentas.
 - Usar os canais institucionais de WhatsApp e e-mail. A mensagem identifica
-  a oferta e a página. Não solicitar arquivo nem cobrar pelo contato. O
-  visitante decide enviar a mensagem em seu aplicativo.
+  a oferta e a página e ajuda a descrever tarefa, frequência, saída e uso.
+  O endereço de e-mail também é legível sem um aplicativo configurado.
+  Não solicitar arquivo nem cobrar pelo contato. O visitante decide enviar
+  a mensagem em seu aplicativo.
 
 ## Responsabilidade, medição e reversão
 
@@ -30,8 +33,10 @@ conteúdo e a descoberta em HTML. Não grava conversa externa, não envia
 mensagens e não cria origem comercial paralela. A carteira, a proposta e os
 resultados pertencem ao fluxo comercial existente.
 
-Os cliques usam identificadores estáticos por ponto de entrada. Abertura de
-WhatsApp ou e-mail não comprova envio, recebimento ou persistência. Não
+Os cliques usam identificadores estáticos por ponto de entrada. A visita
+ao bloco de consulta é navegação por âncora. A transição do guia identifica
+o destino canônico do serviço, sem contar contato. Abertura de WhatsApp ou
+e-mail não comprova envio, recebimento ou persistência. Não
 registrar conteúdo de mensagem, arquivo, fórmula ou dados pessoais nas
 medições do site. Na carteira, contar separadamente consultas recebidas,
 oportunidades com rotina e entrega definidas, propostas, contratos e valores

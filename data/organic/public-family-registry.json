@@ -254,7 +254,7 @@
       "value_first_header_cta": {
         "mode": "local_fragment_before_contact",
         "label": "Conversar sobre software",
-        "href": "#contato-software",
+        "href": "#consulta-software",
         "desktop_cta_id": "engineering-software-header",
         "mobile_cta_id": "engineering-software-mobile",
         "journey": "outro",
@@ -301,7 +301,7 @@
       "value_first_header_cta": {
         "mode": "local_fragment_before_contact",
         "label": "Conversar sobre software",
-        "href": "#contato-software",
+        "href": "#consulta-software",
         "desktop_cta_id": "engineering-software-guide-header",
         "mobile_cta_id": "engineering-software-guide-mobile",
         "journey": "outro",

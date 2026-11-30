@@ -37,16 +37,12 @@
 .es-faq summary { font-weight: 650; cursor: pointer; }
 .es-faq p { margin: .5rem 0 0; }
 .es-contact { scroll-margin-top: 7rem; }
-.es-contact .es-email { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.es-contact .es-email { color: inherit; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .18em; }
 @media (max-width: 760px) {
   .es-hero-grid, .es-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Service discovery is separate from the catalogue filters and tool controls. */
-.ts-software { background: #f0f8f5; border-block: 1px solid var(--ts-line); }
-.ts-software-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .625rem 2rem; padding-block: 1.125rem; }
-.ts-software h2 { color: var(--ts-ink); font-size: clamp(1.125rem, 2.1vw, 1.4rem); margin: 0; }
-.ts-software p { color: var(--ts-muted); margin: .25rem 0 0; max-width: 65ch; }
-.ts-software a, .tool-software-note a { color: var(--ts-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* A secondary path after tool search or workspace controls. */
+.tool-software-note a { color: var(--ts-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .tool-software-note { margin-block: 1.25rem; }
 .tool-software-note p { border-inline-start: 3px solid var(--ts-link); margin: 0; padding: .5rem 0 .5rem .9rem; }

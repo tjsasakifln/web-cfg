@@ -352,19 +352,15 @@ def catalogue(html: str, data: dict) -> str:
 </div>
 <nav class="ts-quickstart" aria-label="Comece por uma tarefa"><p>Para usar no dia a dia</p><ul>{quickstarts}</ul></nav>
 </div></header>
-<section class="ts-software" aria-labelledby="ts-software-title">
-<div class="container ts-software-inner">
-<div><h2 id="ts-software-title">Precisa de uma ferramenta que siga suas regras?</h2>
-<p>Desenvolvemos software de engenharia para o seu jeito de calcular, conferir e entregar. Para uso individual ou para a equipe do escritório.</p></div>
-<a href="{SOFTWARE}" data-navigation-link="true" {cta_attrs('tool-catalog-engineering-software', 'related_resources')}>Conhecer o desenvolvimento sob encomenda</a>
-</div>
-</section>
 <section class="ts-browser" aria-labelledby="ts-browser-title"><div class="container">
 <div class="ts-browser-heading"><div><p class="ts-browser-kicker">Seu ponto de partida</p><h2 id="ts-browser-title">O que você precisa fazer?</h2></div>
 <div class="ts-search" data-tool-search hidden><label for="ts-query">Buscar no catálogo</label><div class="ts-search-field"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="ts-query" placeholder="Ex.: planilha, orçamento, viga, IFC" autocomplete="off" maxlength="120"><kbd aria-hidden="true">/</kbd><button type="button" data-search-clear hidden>Limpar</button></div><label class="ts-format-label" for="ts-format">Formato de arquivo<select id="ts-format"><option value="">Todos os formatos</option>{formats}</select></label></div></div>
 <nav class="ts-jumps" aria-label="Grupos de ferramentas">{jumps}</nav>
 </div></section>
 <div class="container"><p class="ts-search-status" role="status" data-search-status></p></div>
+<aside class="container tool-software-note" aria-label="Software sob encomenda">
+<p>Não encontrou uma ferramenta para o seu jeito de calcular, conferir ou entregar? <a href="{SOFTWARE}" data-navigation-link="true" {cta_attrs('tool-catalog-engineering-software', 'related_resources')}>Conheça o software sob encomenda</a>.</p>
+</aside>
 {section_html}
 <section class="container ts-how" id="como-funciona" aria-labelledby="ts-how-title">
 <p class="ts-browser-kicker">Do primeiro resultado às próximas entregas</p>

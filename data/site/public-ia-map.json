@@ -779,6 +779,11 @@
   ],
   "parents": [
     {
+      "prefix": "/servicos/software-sob-medida-engenharia/",
+      "parent": "/servicos/",
+      "exact": true
+    },
+    {
       "prefix": "/projetos-prontos/",
       "parent": "/projetos/",
       "exact": true

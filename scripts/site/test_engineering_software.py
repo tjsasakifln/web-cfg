@@ -17,6 +17,7 @@ SERVICE = "/servicos/software-sob-medida-engenharia/"
 SHEETS = "/conteudos/automatizar-planilhas-de-engenharia/"
 CAD_BIM = "/conteudos/automacao-cad-bim/"
 ROUTES = (SERVICE, SHEETS, CAD_BIM)
+CONSULTATION = "#consulta-software"
 
 
 class Page(HTMLParser):
@@ -25,6 +26,9 @@ class Page(HTMLParser):
         self.main = False
         self.main_links = []
         self.header_contact = []
+        self.main_ids = []
+        self.main_forms = 0
+        self.active_link = None
         self.meta = {}
         self.canonical = []
         self.feed((ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8"))
@@ -33,8 +37,14 @@ class Page(HTMLParser):
         a = dict(attrs)
         if tag == "main":
             self.main = True
+        if self.main and "id" in a:
+            self.main_ids.append(a["id"])
+        if self.main and tag == "form":
+            self.main_forms += 1
         if self.main and tag == "a":
+            a["visible_label"] = ""
             self.main_links.append(a)
+            self.active_link = a
         if tag == "a" and a.get("data-value-first-cta") == "true":
             self.header_contact.append(a.get("href"))
         if tag == "meta" and "name" in a:
@@ -43,8 +53,14 @@ class Page(HTMLParser):
             self.canonical.append(a["href"])
 
     def handle_endtag(self, tag):
+        if tag == "a":
+            self.active_link = None
         if tag == "main":
             self.main = False
+
+    def handle_data(self, data):
+        if self.active_link is not None:
+            self.active_link["visible_label"] += data
 
     @property
     def destinations(self):
@@ -67,7 +83,9 @@ def test_pages_are_discoverable_and_contact_is_contextual(route, tools):
     page = Page(route)
     url = SITE + route
     assert page.canonical == [url]
-    assert page.header_contact == ["#contato-software", "#contato-software"]
+    assert page.header_contact == [CONSULTATION, CONSULTATION]
+    assert page.main_ids.count(CONSULTATION[1:]) == 1
+    assert page.main_forms == 0
     assert "noindex" not in page.meta.get("robots", "").lower()
     sitemap = ET.parse(ROOT / "sitemap.xml")
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -86,8 +104,13 @@ def test_pages_are_discoverable_and_contact_is_contextual(route, tools):
         assert link.get("data-cta-id")
         assert link["href"].split("?", 1)[0] == base
         query = parse_qs(target.query)
-        assert url in query["text" if event == "whatsapp_click" else "body"][0]
-        assert "engenharia" in (query.get("text") or query["subject"])[0].lower()
+        message = query["text" if event == "whatsapp_click" else "body"][0]
+        assert message.endswith(f"Página: {url}")
+        assert "engenharia" in message.lower()
+        assert {"Tarefa e frequência:", "Resultado esperado:", "Uso individual ou em equipe:"} <= set(message.splitlines())
+        if event == "email_click":
+            assert query["subject"] == ["Consulta sobre software para engenharia"]
+            assert link["visible_label"] == contact["email"]
 
 
 def test_existing_entry_points_keep_tool_and_guide_navigation():
@@ -110,6 +133,19 @@ def test_existing_entry_points_keep_tool_and_guide_navigation():
         assert directory.urls.count(SITE + guide) == 1
         assert [item["disposition"] for item in policy if item["path"] == guide] == ["manter"]
     assert {SHEETS, CAD_BIM} <= Page(SERVICE).destinations
+    assert "/servicos/" in Page(SERVICE).destinations
+
+
+@pytest.mark.parametrize(
+    ("path", "search_marker", "cta_id", "first_result_marker"),
+    [
+        ("ferramentas/index.html", 'id="ts-query"', "tool-catalog-engineering-software", 'class="ts-card"'),
+        ("ferramentas/planilhas/index.html", 'id="ps-search"', "tool-planilhas-engineering-software", 'class="ps-catalog-item"'),
+    ],
+)
+def test_discovery_follows_search_but_is_not_buried_after_results(path, search_marker, cta_id, first_result_marker):
+    source = (ROOT / path).read_text(encoding="utf-8")
+    assert source.index(search_marker) < source.index(f'data-cta-id="{cta_id}"') < source.index(first_result_marker)
 
 
 def test_consultation_uses_existing_commercial_ownership():
