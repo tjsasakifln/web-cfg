@@ -304,7 +304,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
           ? 'Use o Google para entrar em poucos cliques ou escolha o acesso por e-mail.'
           : 'Use a mesma conta em todas as ferramentas. Você tem 2 exportações de cortesia por mês após confirmar seu e-mail.')));
     if (pendingExport) {
-      const pending = el('p', 'Seu resultado fica nesta página. Após entrar com o e-mail confirmado, volte para confirmar a emissão. Entrar não consome crédito.');
+      const pending = el('p', 'Seu resultado está pronto e fica nesta página. Depois de entrar com o e-mail confirmado, confirme a emissão. Entrar não consome crédito.');
       pending.className = 'tool-credits__auth-pending';
       panel.append(pending);
     }

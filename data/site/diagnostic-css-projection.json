@@ -17,7 +17,7 @@
     "assets/js/tools-common.js": "0beda7447f392abcfb2e70086700b3a7e66c87e132139c33e8c9ddfaf8253763",
     "assets/js/diagnose-margin.js": "8adfbbf78cbe6fd205a0b34a5b921d933badc18fb3d714cc69c6c3e35153dd82",
     "assets/js/tool-referral.mjs": "71df9a0804914f8eb1756827f0630a0a2c0f8cffe9ced4fb71384937b79dbb1d",
-    "assets/js/tool-credits.mjs": "00a780897d47fcf0af3d68c248e9dea0e3bcabc8cc311cd4c7c81ff132316d03",
+    "assets/js/tool-credits.mjs": "45e0fc6df1b7b3a3546949a3a194d95b90e3864c7a8d8912955ffbae096e44ff",
     "assets/tool-showcase/showcase.mjs": "3dd96de27ed27e349dd2cc3898b60f16a73c919e7c16b54f9c36e07670337731",
     "scripts/tools-commerce/firebase-auth-entry.mjs": "d9503c8f0844d07b7ed57b1b8ad8b76351a6df9704527d94fc3314de8ea5f092",
     "scripts/tools-commerce/bundle-firebase-auth.mjs": "0b31a46d6b81e1e3512785a4127513a1fa5e6078b7ea58e160841f777d738111",
