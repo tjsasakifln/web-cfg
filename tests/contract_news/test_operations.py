@@ -9,6 +9,7 @@ import importlib.util
 import io
 import json
 import os
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -510,3 +511,37 @@ class OperationsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HostStorageTests(unittest.TestCase):
+    """A stale radar must be traceable to the shared filesystem floor."""
+
+    def report(self, free: int) -> dict:
+        usage = type("Usage", (), {"free": free})()
+        with patch.object(ops.shutil, "disk_usage", return_value=usage):
+            return ops.host_storage(Path("/unused"))
+
+    def test_classifies_free_space_against_the_crawler_floor(self):
+        gib = 1024**3
+        self.assertEqual(self.report(49 * gib)["status"], "below_crawler_floor")
+        self.assertEqual(self.report(60 * gib)["status"], "low")
+        self.assertEqual(self.report(100 * gib), {
+            "status": "ok", "free_bytes": 100 * gib, "crawler_floor_bytes": 50 * gib,
+        })
+
+    def test_unmeasurable_storage_never_breaks_the_report(self):
+        with patch.object(ops.shutil, "disk_usage", side_effect=OSError):
+            self.assertEqual(ops.host_storage(Path("/unused")), {"status": "unmeasured"})
+
+    def test_error_result_carries_host_storage(self):
+        argv = ["run.py", "--expected-release", WEB_SHA, "--bundle", "/nonexistent",
+                "--bundle-sha256", "0" * 64]
+        output = io.StringIO()
+        with patch.object(sys, "argv", argv), \
+                patch.object(ops, "run", side_effect=ops.RunError("stale_or_invalid_radar_clock")), \
+                patch.object(ops, "host_storage", return_value={"status": "below_crawler_floor"}), \
+                patch("sys.stdout", output):
+            self.assertEqual(ops.main(), 1)
+        value = json.loads(output.getvalue())
+        self.assertEqual(value["code"], "stale_or_invalid_radar_clock")
+        self.assertEqual(value["host_storage"], {"status": "below_crawler_floor"})
