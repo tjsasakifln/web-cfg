@@ -673,14 +673,16 @@ test("production home acceptance requires institutional scope, attributed paths 
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
   assert.deepEqual(evaluateHomeAcquisition(html), {
     headingScope: true, executionScope: true, amplitudeScope: true, processScope: true, deliveryProof: true,
-    discoveryPaths: true, proposalPath: true,
+    discoveryPaths: true, decisionPaths: true, proposalPath: true,
   });
   for (const [old, replacement, field] of [
     ["necessidades públicas e privadas", "projetos privados", "headingScope"],
-    ["Projetos e serviços de", "Atuação para", "headingScope"],
+    ["Empresa de engenharia para necessidades", "Empresa para necessidades", "headingScope"],
+    ["Projetos, laudos e <span>revisão técnica.", "Projetos, soluções e <span>inovação.", "headingScope"],
+    ['<h1 id="hero-title">', '<h1 id="hero-title" hidden>', "headingScope"],
     ["A CONFENGE elabora e coordena projetos", "A CONFENGE apresenta serviços", "executionScope"],
-    ["Desenvolvemos projetos, planilhas e laudos", "Desenvolvemos documentos técnicos", "executionScope"],
-    ["para apoiar a contratação e a execução do empreendimento.", "ao longo do trabalho.", "executionScope"],
+    ["Entregamos pranchas, laudos e planilhas", "Entregamos documentos técnicos", "executionScope"],
+    ["decidir o que contratar, corrigir ou executar.", "apoiar as suas necessidades.", "executionScope"],
     ["Conduzir e integrar", "Conduzir", "processScope"],
     ["critérios de medição explícitos", "informações disponíveis", "deliveryProof"],
     ["com quantidades vinculadas aos desenhos", "com referências disponíveis", "deliveryProof"],
@@ -689,6 +691,11 @@ test("production home acceptance requires institutional scope, attributed paths 
     ['data-cta-id="home-service-projects"', 'data-cta-id="outro"', "discoveryPaths"],
     ['href="/inspecao-diagnostico-edificacoes/"', 'href="/x/"', "discoveryPaths"],
     ['data-cta-position="home_services"', 'data-cta-position="outro"', "discoveryPaths"],
+    ['data-cta-id="home-decisao-conferir"', 'data-cta-id="outro"', "decisionPaths"],
+    ['href="/servicos/#servico-orcamento"', 'href="/quantitativos-orcamento-obras/"', "decisionPaths"],
+    ['data-cta-id="home-decisao-inspecionar"', 'hidden data-cta-id="home-decisao-inspecionar"', "decisionPaths"],
+    ['Pranchas, memórias de cálculo e especificações para a fase contratada.', 'Documentos conforme necessário.', "decisionPaths"],
+    ['data-cta-id="home-decisao-ver-entregas"', 'data-cta-id="outro"', "decisionPaths"],
     ['href="#contato"', 'href="/triagem-tecnica/"', "proposalPath"],
     ['data-receipt-required="true"', 'data-receipt-required="false"', "proposalPath"],
     ['data-ajax="true"', 'data-ajax="false"', "proposalPath"],

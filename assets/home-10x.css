@@ -465,7 +465,6 @@ body[data-content-cluster="home"] .home-scope__criteria dt{color:#071a31;font-we
 body[data-content-cluster="home"] .home-scope__criteria dt a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding-block:.25rem;color:inherit;text-underline-offset:.18em}
 body[data-content-cluster="home"] .home-scope__criteria dt a .icon{flex:none;width:1.05rem;height:1.05rem;color:#2d6f2d}
 body[data-content-cluster="home"] .home-scope__criteria dt a:hover{color:#245d28}
-body[data-content-cluster="home"] .home-scope__criteria dt a:focus-visible{outline:2px solid #2d6f2d;outline-offset:3px}
 body[data-content-cluster="home"] .home-scope__criteria dd{margin:0;color:#41576a;font-size:1rem}
 body[data-content-cluster="home"] .home-scope__criteria div:last-child{padding-bottom:0}
 body[data-content-cluster="home"] .home-opening__figure figcaption{margin:0;padding:.65rem 1rem;background:#fff;border:1px solid #cbd5dc;border-top:0;color:#41576a;font-size:.95rem;line-height:1.4}

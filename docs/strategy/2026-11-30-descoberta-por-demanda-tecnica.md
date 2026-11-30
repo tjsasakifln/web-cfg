@@ -24,8 +24,9 @@ criados preços, prazos comerciais, páginas duplicadas ou novos campos.
 
 ## O que observar após publicar
 
-- Verificar primeiro os três destinos, a evidência, a solicitação de proposta,
-  o recibo durável e o atendimento. Manter o teste sintético fora da fila.
+- No D0, registrar o SHA servido e verificar os três destinos, a evidência e a
+  solicitação de proposta no celular e no desktop. Verificar recibo e atendimento
+  apenas pelo caminho de QA identificado, sem alertar nem contar como pedido real.
 - Em 14 dias, revisar Google Search Console por URL e consulta relevante.
   Separar intenção de usar ferramenta da de contratar uma entrega. Não medir
   somente impressões totais.
