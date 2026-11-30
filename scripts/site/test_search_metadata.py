@@ -83,6 +83,15 @@ def test_recovered_commercial_guides_are_discoverable_and_keep_context(slug, ser
     assert head.canonicals == [canonical]
     assert not meta_robots_noindex(html)
 
+    card = sm.policy()["default_image"]["url"]
+    alt = "CONFENGE: projetos e serviços de engenharia para obras públicas e privadas"
+    assert head.metas["og:image"] == head.metas["twitter:image"] == [card]
+    assert head.metas["og:image:alt"] == head.metas["twitter:image:alt"] == [alt]
+    article = next(node for node in graphs(html) if node.get("@type") == "Article")
+    assert article["image"] == card
+    assert f"/assets/conteudos/{slug}.jpg" not in html
+    assert sm._social_asset_problem(sm.ROOT, card) is None
+
     xml_entries = parse_urlset_entries((sm.ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     assert sum(loc == canonical for loc, _ in xml_entries) == 1
     assert (sm.ROOT / "sitemap.txt").read_text(encoding="utf-8").splitlines().count(canonical) == 1

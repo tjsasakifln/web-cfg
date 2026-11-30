@@ -241,6 +241,33 @@ test("production readiness fails closed on an invalid inbound handoff secret", (
   assert.equal(readiness.ok, false);
 });
 
+test("native inbound readiness requires an explicitly configured internal alert with no retired credentials", () => {
+  const base = isolatedTestEnv({
+    NODE_ENV: "production",
+    RUNTIME_PROFILE: "netcup-production",
+    RUNTIME_PORT: "18100",
+    CONFENGE_INBOUND_WEBHOOK_URL: "",
+    CONFENGE_INBOUND_WEBHOOK_SECRET: "",
+    LEAD_NATIVE_OPS_EMAIL: "1",
+    LEAD_NOTIFY_EMAIL: "ops@confenge.com.br",
+    RESEND_API_KEY: "re_native_fixture",
+  });
+  const registry = { definitions: [{}], loadedCount: 1, errors: [] };
+  const inbound = (env) => evaluateReadiness(
+    loadRuntimeConfig({ env, nodeVersion: "v22.23.2" }),
+    registry,
+    { deep: false },
+  ).checks.find(({ name }) => name === "inbound_handoff_config");
+  assert.deepEqual(inbound(base), { name: "inbound_handoff_config", ok: true, code: "ok" });
+  for (const override of [
+    { LEAD_NATIVE_OPS_EMAIL: "0" },
+    { LEAD_NOTIFY_EMAIL: "external@example.com" },
+    { RESEND_API_KEY: "" },
+    { CONFENGE_INBOUND_WEBHOOK_SECRET: "retired-fixture" },
+    { CONFENGE_INBOUND_WEBHOOK_URL: "https://not-confenge.example/webhook" },
+  ]) assert.equal(inbound({ ...base, ...override }).ok, false);
+});
+
 test("runtime logs never echo PII embedded in an unmatched URL path", async (t) => {
   const fixture = await startFixtureRuntime();
   t.after(() => fixture.runtime.shutdown("test"));

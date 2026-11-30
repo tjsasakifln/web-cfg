@@ -141,6 +141,22 @@ function inspectPanel() {
       || scopeRows.some((row) => !row.querySelector("dt")?.textContent.trim() || !row.querySelector("dd")?.textContent.trim())) {
     problems.push("technical_scope_missing");
   }
+  const decisionPaths = [
+    ["home-hero-project-scope", "/projetos/"],
+    ["home-decisao-conferir", "/servicos/#servico-orcamento"],
+    ["home-decisao-inspecionar", "/inspecao-diagnostico-edificacoes/"],
+  ];
+  const decisions = scopeRows.map((row) => row.querySelector("dt a"));
+  for (const [index, [id, route]] of decisionPaths.entries()) {
+    const link = decisions[index];
+    if (!link || link.getAttribute("href") !== route || link.dataset.ctaId !== id
+      || link.dataset.eventName !== "cta_click" || link.getBoundingClientRect().height < 44) {
+      problems.push("decision_route_missing_or_small:" + id);
+    }
+  }
+  if (!figure.querySelector('a[href="/entregas/#service-deliveries-title"]')) {
+    problems.push("delivery_evidence_missing");
+  }
   if (sheet.querySelector("img") || /banheiro|6,84|10 cm|exemplo demonstrativo/i.test(sheet.textContent)) problems.push("elementary_example_as_commercial_proof");
   const scopeLink = figure.querySelector('a[href="/projetos/"]');
   if (!scopeLink || scopeLink.getBoundingClientRect().height < 44) problems.push("scope_link_missing_or_small");

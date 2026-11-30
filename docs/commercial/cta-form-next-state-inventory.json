@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 300
+    "expected_declared_ctas": 303
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 42,
-    "declared_ctas": 300,
+    "declared_ctas": 303,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -4396,8 +4396,53 @@
           "href": "/projetos/",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "Conhecer os projetos",
-          "useful_next_state": "Abre o destino declarado por “Conhecer os projetos” para continuar a decisão.",
+          "current_label": "Elaborar ou completar um projeto",
+          "useful_next_state": "Abre o destino declarado por “Elaborar ou completar um projeto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-decisao-conferir",
+          "position": "hero_scope",
+          "href": "/servicos/#servico-orcamento",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Conferir projetos ou custos",
+          "useful_next_state": "Abre o destino declarado por “Conferir projetos ou custos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-decisao-inspecionar",
+          "position": "hero_scope",
+          "href": "/inspecao-diagnostico-edificacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Inspecionar ou solicitar um laudo",
+          "useful_next_state": "Abre o destino declarado por “Inspecionar ou solicitar um laudo” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-decisao-ver-entregas",
+          "position": "hero_scope",
+          "href": "/entregas/#service-deliveries-title",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Ver exemplos de entregas técnicas",
+          "useful_next_state": "Abre o destino declarado por “Ver exemplos de entregas técnicas” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",

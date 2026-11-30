@@ -212,7 +212,7 @@ try {
   }
   await loadWithCommerce('/ferramentas/calculadora-de-beiral/');
   assert.equal(await page.$eval('[data-referral-entry]', el => el.hidden), true);
-  commerceConfig = { enabled: true, purchasesEnabled: true, sharedExportsEnabled: true,
+  commerceConfig = { enabled: true, purchasesEnabled: true, sharedExportsEnabled: true, exportsPaused: false,
     tools: ['modela-memoria'], packages: [{ id: 'creditos-1', credits: 1, amountCents: 1490 },
       { id: 'creditos-5', credits: 5, amountCents: 5990 }] };
   mockCommerce = true;
@@ -227,6 +227,10 @@ try {
   await page.waitForSelector('[data-credit-packages]:not([hidden])');
   assert.equal(await page.$$eval('[data-credit-packages] li', nodes => nodes.length), 2);
   assert.match(await page.$eval('[data-credit-packages]', el => el.textContent), /R\$\s*59,90/);
+  assert.doesNotMatch(await page.$eval('#como-funciona', el => el.textContent),
+    /Confenge Pro|assinatura mensal/i, 'one-time buyers must only see what can actually be bought');
+  assert.equal(await page.$eval('[data-public-export-intro] a', el => el.getAttribute('href')), '#precos-exportacao');
+  assert.equal(await page.$eval('#precos-exportacao h3', el => el.textContent), 'Quanto custa exportar depois da cortesia?');
   const packageButton = '[data-package-id="creditos-5"]';
   await page.$eval(packageButton, el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await paint();
@@ -287,6 +291,31 @@ try {
   await loadWithCommerce('/ferramentas/');
   assert.equal(await page.$eval('[data-credit-packages]', el => el.hidden), true,
     'an inconsistent package must not create a purchase CTA');
+  const { publicPlans } = require('../../runtime/tools-commerce/subscription-policy.cjs');
+  const pro = publicPlans({ visible: true }, [{ id: 'creditos-1', credits: 1, amountCents: 1490 }]);
+  const beforePlans = commerceConfig;
+  commerceConfig = { ...beforePlans, purchasesEnabled: false, packages: [], plans: pro };
+  await loadWithCommerce('/ferramentas/');
+  await page.waitForSelector('[data-credit-packages]:not([hidden])');
+  assert.equal(await page.$$eval('[data-credit-packages] li', nodes => nodes.length), 1);
+  assert.match(await page.$eval('[data-credit-packages]', el => el.textContent), /Confenge Pro/);
+  assert.doesNotMatch(await page.$eval('[data-credit-packages]', el => el.textContent), /Economize/);
+  assert.equal(await page.$('[data-package-id]'), null);
+  assert.match(await page.$eval('[data-credit-pricing-status]', el => el.textContent), /assinatura mensal está disponível/);
+  const single = { id: 'creditos-1', credits: 1, amountCents: 1490 };
+  for (const invalid of [{ amountCents: 0 }, { frequencyType: 'days' }, { termsHash: '' }, { termsUrl: '/privacidade/' }]) {
+    commerceConfig = { ...beforePlans, packages: [single], plans: { ...pro, pro: { ...pro.pro, ...invalid } } };
+    await loadWithCommerce('/ferramentas/');
+    assert.equal(await page.$$eval('[data-package-id]', nodes => nodes.length), 1,
+      'an invalid subscription must not hide a valid one-time package');
+    assert.doesNotMatch(await page.$eval('#como-funciona', el => el.textContent), /Confenge Pro|assinatura mensal/i);
+  }
+  commerceConfig = { ...beforePlans, exportsPaused: true, plans: pro };
+  await loadWithCommerce('/ferramentas/');
+  assert.equal(await page.$eval('[data-credit-packages]', el => el.hidden), true);
+  assert.doesNotMatch(await page.$eval('#como-funciona', el => el.textContent), /Confenge Pro|assinatura mensal/i);
+  assert.equal(await page.$eval('[data-public-export-intro] a', el => el.getAttribute('href')), '#como-funciona');
+  commerceConfig = beforePlans;
   commerceConfig = { ...commerceConfig, packages: [{ id: 'creditos-1', credits: 1, amountCents: 1990 }] };
   await loadWithCommerce('/ferramentas/conversor-utm-sirgas-2000/');
   assert.match(await page.$eval('[data-tool-export-terms]', el => el.textContent), /R\$\s*19,90/,
@@ -573,6 +602,12 @@ try {
   assert.match(await page.$eval('[data-public-export-intro]', el => el.textContent),
     /2 exportações de cortesia por mês/,
     'material free-use conditions must be visible and indexable without scripting');
+  assert.doesNotMatch(await page.$eval('#como-funciona', el => el.textContent), /Confenge Pro/i,
+    'the HTML fallback cannot promise a subscription before the runtime returns an offer');
+  assert.equal(await page.$eval('[data-public-export-intro] a', el => el.getAttribute('href')), '#como-funciona');
+  assert.match(await page.$eval('[data-public-export-intro] a', el => el.textContent), /Como funcionam os créditos/);
+  assert.match(await page.$eval('#como-funciona noscript', el => el.textContent), /Ative o JavaScript para consultar preços/);
+  assert.equal(await page.$eval('[data-credit-packages]', el => el.hidden), true);
   assert.equal(await page.$eval('[data-tool-search]', el => el.hidden), true);
   assert.equal(await page.$$eval('.tool-share-social a[href]', nodes => nodes.length), 2);
   console.log('Browser catalogue: desktop/mobile menu, no-JS, axe, search, referral and share fallback OK.');

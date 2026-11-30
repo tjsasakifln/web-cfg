@@ -72,6 +72,33 @@ observadas com exportações e compras confirmadas. Uma amostra pequena não
 autoriza concluir ausência de demanda. Priorizar a etapa em que houver perda
 observada antes de expandir o catálogo ou produzir mais conteúdo.
 
+### Revisão de disponibilidade e primeira exportação, 30/11/2026
+
+`EXECUTE_NOW` para alinhar a vitrine à oferta que o runtime publica. `VALIDATE`
+para ativação pós-cadastro e receita de exportação. A compra avulsa não exige
+assinatura e o comprador pode ver os preços antes de entrar. A vitrine só
+apresenta o plano mensal quando uma oferta válida estiver disponível. O
+resultado preparado continua na mesma página depois do acesso à carteira.
+Nenhuma ação de login cria pedido nem confirma a emissão automaticamente.
+
+São aplicáveis ADR-STRAT-002, ADR-STRAT-004 e ADR-TOOLS-001. Não mudam preço,
+formato, franquia, compra autorizada, condições, cadastro, conciliação, reserva
+ou estado comercial do Pro. Não se cria checkout nem novo caminho de cobrança.
+Em falha da consulta, pausas e ausência de oferta, a vitrine não vende o que
+não consegue confirmar. Qualquer oferta continua vindo do contrato de preços
+do runtime, não de uma cópia estática.
+
+Em **D+14** após publicar, reproduzir login, retorno à mesma tarefa e primeira
+emissão de cortesia em duas ferramentas no ambiente isolado. Ler eventos
+agregados de preço visto, acesso exigido, carteira e entrega, sem tratar um
+evento como uma pessoa. Em **D+28**, cruzar o intervalo de uso com as compras,
+emissões pagas e reversões do registro operacional. Caixa recebido exige
+conciliação e dedução de custos, tarifas e tributos. Um pedido técnico que
+nasce na ferramenta é medido separadamente. Sem primeira emissão útil, testar
+a barreira da primeira exportação antes de ampliar mídia, assinatura ou
+catálogo. Volume e custos privados ficam no controle existente. Nenhum gasto
+ou teste de compra em produção é necessário para esta mudança.
+
 ## Validação e recuperação
 
 As verificações incluem oferta visível sem JavaScript, preços vindos do

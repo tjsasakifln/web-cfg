@@ -32,6 +32,9 @@ const { rateLimit } = require("./lib/lead-rate-limit.cjs");
 const {
   verifyTurnstile,
   deliverAll,
+  deliverResendEmail,
+  NATIVE_OPS_EMAIL,
+  nativeOpsEmailEnabled,
   deliverQaEmail,
   deliveryTimeoutMs,
 } = require("./lib/lead-delivery.cjs");
@@ -911,6 +914,11 @@ exports.handler = async (event) => {
   }
   record.retention = retentionPolicy();
   record.handoff = initialHandoff(process.env, record);
+  if (nativeOpsEmailEnabled(record)) {
+    // Stamp before the durable write so the existing bounded retry mechanism
+    // can recover the exact alert without changing how older records were sent.
+    record.ops_alert_mode = NATIVE_OPS_EMAIL;
+  }
   // Persist-only probe: the operator asked for a durable record and nothing
   // else. The row is born terminal (SKIPPED, next_attempt_at null) before it
   // touches the store, so no crash window, restart or scheduled drain can ever
@@ -1162,13 +1170,13 @@ exports.handler = async (event) => {
 
   // Delivery after persist — failures update status, never drop the lead
   const deliveryTask = async () => {
-    if (record.adaptive_intake === true) {
-      return {
-        notify: { status: "skipped_adaptive" },
-        email: { status: "skipped_adaptive" },
-      };
-    }
     try {
+      if (record.adaptive_intake === true) {
+        const email = record.ops_alert_mode === NATIVE_OPS_EMAIL
+          ? await deliverResendEmail(record)
+          : { status: "skipped_adaptive" };
+        return { notify: { status: "skipped_adaptive" }, email };
+      }
       return await deliverAll(record);
     } catch (err) {
       safeLog("error", "delivery_unexpected", {

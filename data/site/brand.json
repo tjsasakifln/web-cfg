@@ -25,17 +25,17 @@
   },
   "hero": {
     "eyebrow": "Empresa de engenharia para necessidades públicas e privadas",
-    "h1": "Projetos e serviços de engenharia.",
-    "h1_html": "Projetos e serviços de <span>engenharia.</span>",
-    "subheadline": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Desenvolvemos projetos, planilhas e laudos com critérios técnicos, detalhamento e compatibilização para apoiar a contratação e a execução do empreendimento.",
+    "h1": "Projetos, laudos e revisão técnica.",
+    "h1_html": "Projetos, laudos e <span>revisão técnica.</span>",
+    "subheadline": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Entregamos pranchas, laudos e planilhas com memória para você decidir o que contratar, corrigir ou executar.",
     "cta_primary": "Solicitar proposta",
     "cta_secondary": "Ver serviços",
     "cta_secondary_wa": "Olá, CONFENGE. Quero conversar sobre um projeto ou serviço de engenharia e solicitar uma proposta.",
     "microcopy": "Projetos · Orçamento · Inspeção e perícia · Avaliação e SST · Obras públicas",
-    "meta_title": "CONFENGE | Projetos e serviços de engenharia",
-    "meta_description": "Projetos de engenharia, orçamento, inspeção, perícia, avaliação e segurança do trabalho. Entregas documentais no Brasil e vistorias na Grande Florianópolis.",
-    "og_title": "CONFENGE | Projetos e serviços de engenharia",
-    "og_description": "Projetos de engenharia, orçamento, inspeção, perícia, avaliação e segurança do trabalho. Entregas documentais no Brasil e vistorias na Grande Florianópolis."
+    "meta_title": "Projetos de engenharia, laudos e revisão técnica | CONFENGE",
+    "meta_description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços para obras públicas e privadas e vistorias na Grande Florianópolis.",
+    "og_title": "Projetos de engenharia, laudos e revisão técnica | CONFENGE",
+    "og_description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços para obras públicas e privadas e vistorias na Grande Florianópolis."
   },
   "journeys": [
     {

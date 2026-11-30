@@ -25,7 +25,33 @@ Handoff (campo `handoff.status`, independente do status de captura): `PENDING` �
 
 Closed-loop measurement (raw lead is not a qualified opportunity): [CLOSED-LOOP.md](../revops/CLOSED-LOOP.md).
 
-## Rotina mínima de atendimento (2026-09-18)
+## Operação nativa sem Warmbly
+
+Em uma release que já suporta operação nativa, troque a URL e o segredo
+Warmbly no EnvironmentFile pela flag abaixo. Faça a ativação sob supervisão
+com o EnvironmentFile anterior disponível para reversão. Aguarde a validação
+de armazenamento e o `/ready` antes de decidir por outro reinício.
+Os formulários continuam persistindo. A fila de referência é a aba
+**Leads reais** de [Ops](https://confenge.com.br/ops/), ou a API autenticada
+`GET /api/web/ops?action=leads&kind=real`. Concilie pedidos antigos nessa
+fila e nos canais diretos. Não faça replay automático do histórico.
+
+Com `LEAD_NATIVE_OPS_EMAIL=1`, sem URL Warmbly e com
+`LEAD_NOTIFY_EMAIL` configurado para uma caixa única `@confenge.com.br`,
+o formulário público emite um aviso por Resend para cada novo pedido real
+com consentimento, depois de gravá-lo. A configuração também cobre o
+formulário adaptativo quando autorizado. Não muda as regras de admissão
+nem libera um fluxo retido pela Governança. O aviso só leva o protocolo opaco
+e o link da fila. Não leva os campos do visitante nem `Reply-To`. Não envia
+para o visitante, não altera cadência ou classificação. Probes, contatos
+sintéticos e registros anteriores à ativação ficam fora do novo modo. Falha
+no e-mail não reverte a captura. A conciliação existente reaproveita o mesmo
+corpo e a mesma chave de idempotência. Não faça replay do histórico.
+Sem Warmbly, o runtime exige a configuração nativa completa. Se precisar
+reverter para uma release anterior a este modo, restaure a configuração
+anterior primeiro. Remover só a flag não permite reiniciar o runtime.
+
+## Rotina de atendimento com Warmbly (registro 2026-09-18)
 
 Enquanto não houver segundo canal push, o atendimento de um lead real tem três
 peças, nesta ordem:

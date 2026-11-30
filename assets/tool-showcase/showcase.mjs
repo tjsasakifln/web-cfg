@@ -1,4 +1,5 @@
 import { referralFirstTouch } from '/assets/js/tool-referral.mjs';
+import { monthlyProOffer } from '/assets/js/tool-offers.mjs';
 
 // Personal codes exist only in the verified-account flow. Public sharing
 // always uses the authored tool URL (never location.href or form values).
@@ -32,10 +33,25 @@ const pricing = document.querySelector('[data-credit-packages]');
 const pricingStatus = document.querySelector('[data-credit-pricing-status]');
 const pricingNote = document.querySelector('[data-credit-pricing-note]');
 const publicIntro = document.querySelector('[data-public-export-intro]');
+const pricingLink = publicIntro?.querySelector('[data-tool-export-wallet]');
+const oneTimePackages = config => {
+  const candidates = (config?.purchasesEnabled === true && Array.isArray(config.packages) ? config.packages : []).filter(pack =>
+    pack && /^creditos-(1|3|5|10|25|50)$/.test(pack.id) &&
+    Number.isSafeInteger(pack.credits) && pack.credits > 0 &&
+    pack.id === `creditos-${pack.credits}` && Number.isSafeInteger(pack.amountCents) && pack.amountCents > 0
+  ).sort((a, b) => a.credits - b.credits);
+  return new Set(candidates.map(pack => pack.id)).size === candidates.length ? candidates : [];
+};
+const updatePricingLink = hasPrices => {
+  if (!pricingLink) return;
+  pricingLink.href = hasPrices ? '#precos-exportacao' : '#como-funciona';
+  pricingLink.textContent = hasPrices ? 'Ver créditos e preços' : 'Como funcionam os créditos';
+};
 const pricingUnavailable = (message) => {
   if (pricing) { pricing.replaceChildren(); pricing.hidden = true; }
   if (pricingStatus) pricingStatus.textContent = message;
   if (pricingNote) pricingNote.hidden = true;
+  updatePricingLink(false);
 };
 const renderPricing = config => {
   if (!pricing) return;
@@ -45,23 +61,20 @@ const renderPricing = config => {
     pricingUnavailable('A conta de créditos está temporariamente indisponível. Continue experimentando as ferramentas e tente novamente mais tarde.');
     return;
   }
-  if ((config.purchasesEnabled !== true && !config.plans?.pro) || config.exportsPaused === true) {
+  const pro = monthlyProOffer(config);
+  if ((config.purchasesEnabled !== true && !pro) || config.exportsPaused === true) {
     pricingUnavailable(config.exportsPaused === true
       ? 'As exportações estão temporariamente pausadas. Você pode continuar experimentando as ferramentas.'
       : 'Novas compras estão temporariamente indisponíveis. Consulte sua conta para ver o saldo e as exportações disponíveis.');
     return;
   }
-  const packs = (Array.isArray(config.packages) ? config.packages : []).filter(pack =>
-    /^creditos-(1|3|5|10|25|50)$/.test(pack.id) &&
-    Number.isSafeInteger(pack.credits) && pack.credits > 0 &&
-    pack.id === `creditos-${pack.credits}` && Number.isSafeInteger(pack.amountCents) && pack.amountCents > 0
-  ).sort((a, b) => a.credits - b.credits);
-  if (!packs.length || new Set(packs.map(pack => pack.id)).size !== packs.length) {
-    pricingUnavailable('Não foi possível consultar os preços agora. Tente novamente ou confira os pacotes na sua conta.');
+  const packs = oneTimePackages(config);
+  if (!packs.length && !pro) {
+    pricingUnavailable('Não foi possível consultar os preços agora. Tente novamente ou verifique as opções na sua conta.');
     return;
   }
   const brl = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value / 100);
-  const nodes = (config.purchasesEnabled===true?packs:[]).map(pack => {
+  const nodes = packs.map(pack => {
     const card = document.createElement('li');
     const heading = document.createElement('h4');
     heading.textContent = `${pack.credits} ${pack.credits === 1 ? 'crédito' : 'créditos'}`;
@@ -89,19 +102,24 @@ const renderPricing = config => {
     card.append(heading, total, unit, action);
     return card;
   });
-  const pro=config.plans?.pro;
-  if(pro && Number.isSafeInteger(pro.amountCents) && Number.isSafeInteger(pro.credits) && pro.credits>0) {
+  if (pro) {
     const card=document.createElement('li'), title=document.createElement('h4'), price=document.createElement('strong'),
       description=document.createElement('p'), action=document.createElement('button');
     title.textContent='Confenge Pro';price.className='ts-credit-total';price.textContent=brl(pro.amountCents)+' / mês';
-    description.textContent=pro.credits+' exportações por ciclo pago. '+(pro.savingPercent>0?'Economize '+pro.savingPercent+'% frente ao crédito unitário. ':'')+'Renovação automática, sem fidelidade. Cancelamento pela conta.';
+    const saving = (packs.some(pack => pack.credits === 1)
+      && Number.isInteger(pro.savingPercent) && pro.savingPercent > 0 && pro.savingPercent <= 100)
+      ? 'Economize '+pro.savingPercent+'% frente ao crédito unitário. ' : '';
+    description.textContent=pro.credits+' exportações por ciclo pago. '+saving+'Renovação automática, sem fidelidade. Cancelamento pela conta.';
     action.type='button';action.className='ts-credit-choose';action.textContent='Conhecer Confenge Pro';
     action.addEventListener('click',()=>openWallet());
     card.append(title,price,description,action);nodes.unshift(card);
   }
   pricing.replaceChildren(...nodes); pricing.hidden = false;
-  if (pricingStatus) pricingStatus.textContent = config.plans?.pro ? (config.purchasesEnabled?'Confenge Free: comece sem cartão. Escolha créditos avulsos ou uma assinatura mensal.':'Confenge Free: comece sem cartão. A assinatura mensal está disponível; compras avulsas estão temporariamente pausadas.') : 'Pacotes de créditos avulsos. O preço abaixo é o total da compra.';
+  if (pricingStatus) pricingStatus.textContent = pro
+    ? (packs.length ? 'Escolha créditos avulsos ou uma assinatura mensal. A conta gratuita não exige cartão.' : 'A assinatura mensal está disponível. As opções avulsas não puderam ser exibidas agora.')
+    : 'Pacotes de créditos avulsos. O preço abaixo é o total da compra.';
   if (pricingNote) pricingNote.hidden = false;
+  updatePricingLink(true);
   // A view is observed only when the prices enter the viewport. No search text,
   // account identity, input file or payment identifier enters public analytics.
   if ('IntersectionObserver' in window) {
@@ -136,8 +154,7 @@ if (walletButton || referralEntries.length || exportTerms.length) {
       const modelaEnabled = isModela && config?.enabled === true
         && Array.isArray(config.tools) && config.tools.includes('modela-memoria');
       if (sharedEnabled || modelaEnabled) {
-        const single = config.packages?.find(pack => pack.credits === 1
-          && Number.isSafeInteger(pack.amountCents) && pack.amountCents > 0);
+        const single = oneTimePackages(config).find(pack => pack.credits === 1);
         const price = single && new Intl.NumberFormat('pt-BR', {
           style: 'currency', currency: 'BRL',
         }).format(single.amountCents / 100);
@@ -147,26 +164,29 @@ if (walletButton || referralEntries.length || exportTerms.length) {
             + (publicIntro ? ' As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.' : '')
             + (config.purchasesEnabled === true
               ? (price ? ` Crédito avulso: ${price}. Há pacotes na carteira.` : '')
-              : ' Novas compras estão temporariamente indisponíveis.');
+              : (monthlyProOffer(config) ? ' Compras avulsas estão temporariamente indisponíveis.'
+                : ' Novas compras estão temporariamente indisponíveis.'));
         for (const notice of exportTerms) {
           notice.querySelector('[data-tool-export-copy]').textContent = copy;
           notice.hidden = false;
-          const access = notice.querySelector('[data-tool-export-wallet]');
-          access.href = '/ferramentas/#meus-creditos';
-          access.textContent = 'Minha conta e créditos';
-          access.target = '_blank';
-          access.rel = 'noopener';
-          access.addEventListener('click', async event => {
-            // Isolated BIM pages use the existing central account handoff.
-            if (globalThis.crossOriginIsolated === true) return;
-            event.preventDefault();
-            if (isModela) { document.getElementById('tool-credits').click(); return; }
-            if (!await openWallet()) {
-              let status = notice.querySelector('[role="status"]');
-              if (!status) { status = document.createElement('span'); status.setAttribute('role', 'status'); notice.append(status); }
-              status.textContent = ' A conta de créditos está indisponível. Tente novamente.';
-            }
-          });
+          if (notice !== publicIntro) {
+            const access = notice.querySelector('[data-tool-export-wallet]');
+            access.href = '/ferramentas/#meus-creditos';
+            access.textContent = 'Minha conta e créditos';
+            access.target = '_blank';
+            access.rel = 'noopener';
+            access.addEventListener('click', async event => {
+              // Isolated BIM pages use the existing central account handoff.
+              if (globalThis.crossOriginIsolated === true) return;
+              event.preventDefault();
+              if (isModela) { document.getElementById('tool-credits').click(); return; }
+              if (!await openWallet()) {
+                let status = notice.querySelector('[role="status"]');
+                if (!status) { status = document.createElement('span'); status.setAttribute('role', 'status'); notice.append(status); }
+                status.textContent = ' A conta de créditos está indisponível. Tente novamente.';
+              }
+            });
+          }
           if (config.purchasesEnabled === true && config.exportsPaused !== true) {
             const offer = document.createElement('span');
             offer.className = 'tool-referral-summary';
@@ -196,7 +216,6 @@ if (walletButton || referralEntries.length || exportTerms.length) {
       if (publicIntro && !sharedEnabled) {
         publicIntro.querySelector('[data-tool-export-copy]').textContent =
           'Experimente as ferramentas gratuitamente. A emissão por créditos está temporariamente indisponível.';
-        publicIntro.querySelector('[data-tool-export-wallet]').hidden = true;
       }
       if (walletButton && sharedEnabled) {
         walletButton.hidden = false;
@@ -222,7 +241,6 @@ if (walletButton || referralEntries.length || exportTerms.length) {
       if (publicIntro) {
         publicIntro.querySelector('[data-tool-export-copy]').textContent =
           'Experimente as ferramentas gratuitamente. Não foi possível consultar a disponibilidade de exportação agora.';
-        publicIntro.querySelector('[data-tool-export-wallet]').hidden = true;
       }
     });
 }

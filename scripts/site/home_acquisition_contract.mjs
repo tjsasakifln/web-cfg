@@ -8,6 +8,12 @@ const DISCOVERY = [
   ["home-service-sst", "/seguranca-trabalho-apoio-tecnico/", "home_services"],
   ["home-service-public-works", "/servicos-obras-publicas/", "home_services"],
 ];
+const DECISION_PATHS = [
+  ["home-hero-project-scope", "/projetos/", /projet/, /pranchas/, /memórias/, /fase/],
+  ["home-decisao-conferir", "/servicos/#servico-orcamento", /conferir/, /revisão/, /compatibilização/, /orçamento/],
+  ["home-decisao-inspecionar", "/inspecao-diagnostico-edificacoes/", /laudo/, /condição/, /edificação/, /recebimento/],
+];
+const PANEL_PROOF = ["home-decisao-ver-entregas", "/entregas/#service-deliveries-title", "hero_scope"];
 const INSTITUTIONAL_NEEDS = [
   /\bprojetos\b/, /\borçamento\b/, /\binspeção\b/, /\bperícia\b/, /\bavaliação\b/,
   /\b(?:segurança do trabalho|sst)\b/, /\bobras públicas\b/,
@@ -44,9 +50,16 @@ const attributedPath = (anchors, id, href, position) => {
 export function evaluateHomeAcquisition(html) {
   html = visibleMarkup(html);
   const opening = html.match(/<section\b[^>]*class="[^"]*\bhome-opening\b[^"]*"[^>]*>[\s\S]*?<\/section>/i)?.[0] || "";
-  const heading = text(opening.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0] || "");
-  const lead = text(opening.match(/<p\b[^>]*class="[^"]*\bhero-lead\b[^"]*"[^>]*>[\s\S]*?<\/p>/i)?.[0] || "");
-  const openingText = text(opening);
+  const headingMarkup = opening.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0] || "";
+  const heading = exposed(headingMarkup) ? text(headingMarkup) : "";
+  const leadMarkup = opening.match(/<p\b[^>]*class="[^"]*\bhero-lead\b[^"]*"[^>]*>[\s\S]*?<\/p>/i)?.[0] || "";
+  const lead = exposed(leadMarkup) ? text(leadMarkup) : "";
+  const eyebrow = opening.match(/<p\b[^>]*class="[^"]*\bhero-eyebrow\b[^"]*"[^>]*>[\s\S]*?<\/p>/i)?.[0] || "";
+  const category = exposed(eyebrow) ? text(eyebrow) : "";
+  const panel = opening.match(/<figure\b[^>]*class="[^"]*\bhome-opening__figure\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i)?.[0] || "";
+  const criteria = panel.match(/<dl\b[^>]*class="[^"]*\bhome-scope__criteria\b[^"]*"[^>]*>[\s\S]*?<\/dl>/i)?.[0] || "";
+  const rows = [...criteria.matchAll(/<div\b[^>]*>\s*<dt\b[^>]*>[\s\S]*?<\/dt>\s*<dd\b[^>]*>[\s\S]*?<\/dd>\s*<\/div>/gi)].map((match) => match[0]);
+  const caption = panel.match(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption>/i)?.[0] || "";
   const scope = opening.match(/<ul\b[^>]*class="[^"]*\bhome-opening__scope\b[^"]*"[^>]*>[\s\S]*?<\/ul>/i)?.[0] || "";
   const scopeText = [...scope.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/gi)]
     .map((match) => match[0]).filter(exposed).map(text).join(" ");
@@ -55,6 +68,17 @@ export function evaluateHomeAcquisition(html) {
   const deliveryCards = [...deliverySection.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)].map((match) => match[0]);
   const anchors = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map((match) => match[0]);
   const discoveryPaths = DISCOVERY.every(([id, href, position]) => attributedPath(anchors, id, href, position));
+  const decisionPaths = exposed(panel) && exposed(criteria) && rows.length === DECISION_PATHS.length
+    && DECISION_PATHS.every(([id, href, need, ...materials], index) => {
+      const row = rows[index];
+      const title = row.match(/<dt\b[^>]*>[\s\S]*?<\/dt>/i)?.[0] || "";
+      const detail = row.match(/<dd\b[^>]*>[\s\S]*?<\/dd>/i)?.[0] || "";
+      return exposed(row) && exposed(title) && exposed(detail) && need.test(text(title))
+        && materials.every((material) => material.test(text(detail)))
+        && attributedPath(anchors, id, href, "hero_scope")
+        && attributedPath([...title.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map((match) => match[0]), id, href, "hero_scope");
+    }) && exposed(caption) && attributedPath(anchors, ...PANEL_PROOF)
+    && attributedPath([...caption.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map((match) => match[0]), ...PANEL_PROOF);
   // These are contracted service contents, not claims of completed client work.
   // Each distinct card must explain criteria, artifacts and their intended use,
   // and retain its own attributed destination on the public site.
@@ -80,8 +104,8 @@ export function evaluateHomeAcquisition(html) {
   const form = forms.length === 1 ? forms[0] : "";
   const primaryTag = primary[0] ? openingTag(primary[0]) : "";
   return {
-    headingScope: ["projetos", "serviços", "engenharia"].every((term) => heading.includes(term))
-      && openingText.includes("necessidades públicas e privadas"),
+    headingScope: ["projetos", "laudos", "revisão técnica"].every((term) => heading.includes(term))
+      && category.includes("empresa de engenharia") && category.includes("necessidades públicas e privadas"),
     executionScope: lead.includes("elabora e coordena projetos")
       && ["projetos", "planilhas", "laudos"].every((term) => lead.includes(term))
       && /\b(?:construir|contratar|contratação|decidir|decisão|execução)\b/.test(lead),
@@ -90,6 +114,7 @@ export function evaluateHomeAcquisition(html) {
       .every((term) => process.includes(term)),
     deliveryProof,
     discoveryPaths,
+    decisionPaths,
     proposalPath: primary.length === 1 && text(primary[0]).includes("solicitar proposta")
       && attribute(primaryTag, "href") === "#contato" && attribute(primaryTag, "data-event-name") === "cta_click"
       && !/@|\+?\d{10,}/.test(primaryTag) && attribute(form, "method").toUpperCase() === "POST"
