@@ -239,9 +239,9 @@
       "journey": "projeto",
       "contact_id": "contato-revisao",
       "hero": {
-        "eyebrow": "Segunda leitura antes de contratar ou executar",
+        "eyebrow": "Conferência de projeto recebido",
         "title": "Revisão técnica de projetos de engenharia",
-        "lead": "Recebeu um projeto e precisa decidir se pode contratar ou executar com ele? A CONFENGE confere a disciplina e mostra o que corrigir antes de seguir.",
+        "lead": "Recebeu um projeto e precisa decidir se ele pode seguir para contratação ou execução? A CONFENGE confere as peças e separa o que pode avançar, o que precisa de correção e o que ainda depende de resposta.",
         "value": "Você recebe um relatório com a prancha, a revisão, a evidência e a prioridade de cada achado. A proposta também pode incluir a devolutiva aos autores e a conferência das correções.",
         "cta": "Solicitar revisão do meu projeto",
         "first_contact": "Conte a cidade, a fase da obra, a disciplina e quando você precisa decidir. Não é preciso anexar o projeto para começar.",
@@ -364,6 +364,12 @@
             "Como contratar a revisão técnica",
             "Veja quais documentos, critérios e ciclos ajudam a dimensionar uma revisão verificável.",
             "/conteudos/como-contratar-revisao-tecnica-projeto/"
+          ],
+          [
+            "Quantitativos e orçamento",
+            "Se a decisão é conferir quantidades, composições ou custos antes de contratar, veja o escopo próprio para essa análise.",
+            "/quantitativos-orcamento-obras/",
+            "Conferir quantitativos e orçamento"
           ]
         ]
       },
@@ -386,9 +392,9 @@
           ]
         ]
       },
-      "description": "Confira um projeto de engenharia antes de contratar ou executar. Receba relatório com achados por prancha e revisão, prioridades e orientação para os ajustes.",
-      "last_material_change": "2026-11-28",
-      "last_material_change_label": "28 de novembro de 2026",
+      "description": "Solicite a conferência de projetos antes de contratar, executar ou aprovar uma alteração. Receba um relatório com achados por prancha, revisão e prioridade.",
+      "last_material_change": "2026-11-30",
+      "last_material_change_label": "30 de novembro de 2026",
       "faq": {
         "kicker": "Dúvidas de contratação",
         "title": "O que ajuda a definir a proposta",
@@ -890,17 +896,17 @@
       "route": "inspecao-diagnostico-edificacoes",
       "journey": "obra",
       "contact_id": "contato-inspecao",
-      "description": "Inspeção e diagnóstico de edificações para fissuras, infiltrações, recebimento, reforma, manutenção e documentação do construído (as-built), com proposta definida para a decisão.",
+      "description": "Solicite proposta de inspeção predial para fissuras, infiltrações, recebimento ou reforma. Receba relatório de inspeção ou laudo técnico conforme o escopo.",
       "sharing": {
-        "title": "Inspeção e diagnóstico de edificações | CONFENGE",
-        "description": "Inspeção e diagnóstico de edificações para fissuras, infiltrações, recebimento, reforma, manutenção e documentação do construído (as-built), com proposta definida para a decisão."
+        "title": "Inspeção predial e laudo técnico | CONFENGE",
+        "description": "Solicite proposta de inspeção predial para fissuras, infiltrações, recebimento ou reforma. Receba relatório de inspeção ou laudo técnico conforme o escopo."
       },
       "hero": {
-        "eyebrow": "Condição registrada, causa investigada, providência orientada",
-        "title": "Inspeção e diagnóstico de edificações",
-        "lead": "A CONFENGE examina manifestações, sistemas e documentos da edificação para registrar a condição observada, investigar causas compatíveis com as evidências e orientar a decisão seguinte.",
-        "value": "O trabalho atende condomínios, proprietários, empresas, construtoras e equipes técnicas em recebimento, manutenção, reforma, reparo, documentação do construído ou discussão técnica. A proposta combina as etapas necessárias e define objeto, visita, acessos, exames e produto final.",
-        "cta": "Solicitar proposta de inspeção e diagnóstico",
+        "eyebrow": "Vistoria e diagnóstico de edificações",
+        "title": "Inspeção predial e laudo técnico",
+        "lead": "Fissuras, infiltrações ou dúvidas antes de receber ou reformar um imóvel? A CONFENGE inspeciona a edificação e registra as evidências e as prioridades em relatório ou laudo, conforme a finalidade.",
+        "value": "Para começar, informe o município, o tipo de imóvel e a decisão que precisa tomar. A proposta define áreas, acesso, visita e o documento a entregar.",
+        "cta": "Solicitar proposta de inspeção",
         "signal_title": "Da observação ao encaminhamento",
         "signals": [
           [
@@ -919,7 +925,11 @@
             "Providência",
             "Prioridades, monitoramento, manutenção, projeto de reparo ou aprofundamento indicado."
           ]
-        ]
+        ],
+        "proof_link": {
+          "href": "/inspecao-diagnostico-edificacoes/#criterios-de-inspecao",
+          "label": "Ver exemplo ilustrativo de um registro de inspeção"
+        }
       },
       "situations_intro": {
         "kicker": "Situações atendidas",
@@ -963,7 +973,7 @@
       "competencies": {
         "kicker": "Aplicações",
         "title": "Inspeção para compreender a edificação e apoiar uma decisão concreta.",
-        "intro": "O escopo é definido pela pergunta técnica e pelo sistema examinado, com o nível de investigação compatível com a evidência necessária.",
+        "intro": "Atendemos condomínios, proprietários, empresas, construtoras e equipes técnicas. O escopo depende da pergunta, do sistema examinado e das evidências necessárias.",
         "items": [
           [
             "Manifestações e desempenho",
@@ -1144,6 +1154,11 @@
             "title": "Prioridades de intervenção",
             "analysis": "Os achados são relacionados ao uso da edificação e às medidas de acompanhamento, manutenção ou intervenção pertinentes.",
             "delivery": "Relatório com orientações, prioridades e encaminhamento para projeto de intervenção quando necessário."
+          },
+          {
+            "title": "Exemplo ilustrativo de registro de inspeção",
+            "analysis": "Em uma janela fictícia, o registro localiza a mancha de umidade na parede sob o peitoril e indica quando apareceu. A origem ainda não foi confirmada.",
+            "delivery": "Croqui ou foto identificada, observação registrada e indicação do que precisa ser verificado antes de recomendar uma intervenção."
           }
         ]
       },
@@ -1159,7 +1174,9 @@
             "Conhecer a assistência técnica em perícias"
           ]
         ]
-      }
+      },
+      "last_material_change": "2026-11-30",
+      "last_material_change_label": "30 de novembro de 2026"
     },
     {
       "route": "assistencia-tecnica-pericial-engenharia",
