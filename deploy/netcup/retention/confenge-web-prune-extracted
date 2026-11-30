@@ -1,0 +1,134 @@
+#!/usr/bin/python3
+"""Reclaim only extracted CONFENGE web releases that have intact local bundles."""
+import argparse
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import sys
+
+sys.path.insert(0, "/opt/confenge-web/lib")
+import release_control as control
+
+def eligible_archive(root, sha):
+    directory = root / "incoming" / sha
+    archive, manifest, checksum = control.incoming_paths(root, sha)
+    try:
+        if directory.is_symlink() or not directory.is_dir():
+            return None
+        if any(p.is_symlink() or not p.is_file() for p in (archive, manifest, checksum)):
+            return None
+        if manifest.stat().st_size > 65536 or checksum.stat().st_size > 1024:
+            return None
+        meta = json.loads(manifest.read_bytes())
+        artifact = meta["artifact"]
+        fields = checksum.read_text().split()
+        digest = artifact["sha256"]
+        if (meta["commit"] == sha and isinstance(digest, str)
+                and re.fullmatch(r"[0-9a-f]{64}", digest)
+                and fields == [digest, archive.name]
+                and artifact["filename"] == archive.name
+                and artifact["size_bytes"] == archive.stat().st_size > 0):
+            return archive, digest
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+def removable_tree(path):
+    """Do not partially prune historical trees with operator-owned content."""
+    def raise_walk_error(exc):
+        raise exc
+
+    try:
+        for directory, _, _ in os.walk(path, followlinks=False, onerror=raise_walk_error):
+            if not os.access(directory, os.R_OK | os.W_OK | os.X_OK):
+                return False
+    except OSError:
+        return False
+    return True
+
+def arrival_order(root, release):
+    """Use the envelope timestamp, unaffected by staging or pruning a tree."""
+    for manifest in (root / "incoming" / release.name / "release-manifest.json",
+                     release / "metadata" / "release-manifest.json"):
+        try:
+            if not manifest.is_symlink() and manifest.is_file():
+                return manifest.stat().st_mtime_ns, release.name
+        except OSError:
+            continue
+    return release.stat().st_mtime_ns, release.name
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true")
+    args = parser.parse_args()
+    root = control.release_root()
+    with control.deploy_lock(root):
+        current = control.read_release_link(root, "current")
+        rollback = control.read_release_link(root, "rollback")
+        if not current:
+            raise control.ReleaseError("current release required for pruning")
+        releases = root / "releases"
+        if releases.is_symlink() or (root / "incoming").is_symlink():
+            raise control.ReleaseError("invalid release storage paths")
+        entries = []
+        for path in releases.iterdir():
+            if not control.FULL_SHA.fullmatch(path.name):
+                continue  # staging paths belong to the deploy controller
+            if not path.is_dir() or path.is_symlink():
+                raise control.ReleaseError("invalid release directory: " + path.name)
+            if path.name not in {current, rollback}:
+                entries.append(path)
+        entries.sort(key=lambda p: arrival_order(root, p), reverse=True)
+        eligible = []
+        skipped = []
+        protected_trees = []
+        for p in entries[5:]:
+            reference = eligible_archive(root, p.name) if p.stat().st_uid == os.getuid() else None
+            if reference is None:
+                skipped.append(p.name)
+            elif removable_tree(p):
+                eligible.append((p, *reference))
+            else:
+                protected_trees.append(p.name)
+        print(json.dumps({"mode": "apply" if args.apply else "plan",
+                          "current": current, "rollback": rollback,
+                          "keep_recent": [p.name for p in entries[:5]],
+                          "candidates": len(eligible), "without_verified_envelope": skipped,
+                          "protected_trees": protected_trees,
+                          "free_before": shutil.disk_usage(root).free}), flush=True)
+        if not args.apply:
+            return
+        removed, bad_digest, failures = [], [], []
+        for p, archive, digest in eligible:
+            try:
+                with archive.open("rb") as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                        bad_digest.append(p.name)
+                        continue
+                shutil.rmtree(p)
+                removed.append(p.name)
+                if len(removed) % 10 == 0:
+                    print(json.dumps({"removed_count": len(removed),
+                                      "free_bytes": shutil.disk_usage(root).free}), flush=True)
+            except OSError as exc:
+                failures.append(p.name)
+                print(f"could not prune {p.name}: {exc}", file=sys.stderr, flush=True)
+        control.append_evidence(root, "EXTRACTED_RELEASES_PRUNED", current, rollback_sha=rollback,
+                                keep_previous=5, removed=removed, unmatched=skipped,
+                                protected_trees=protected_trees, bad_digest=bad_digest, failed=failures)
+        print(json.dumps({"removed_count": len(removed), "bad_digest": bad_digest,
+                          "failed": failures, "free_after": shutil.disk_usage(root).free}), flush=True)
+        if bad_digest or failures:
+            raise SystemExit(1)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except control.ReleaseError as exc:
+        if str(exc) == "deploy lock busy; another host operation is active":
+            print("deployment active; pruning deferred")
+        else:
+            raise

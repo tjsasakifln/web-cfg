@@ -285,6 +285,10 @@ def catalogue(html: str, data: dict) -> str:
         group["id"]: [entry for entry in entries if entry["group"] == group["id"]]
         for group in data["groups"]
     }
+    # Budget work reads in the order of the job: sheet, rate, then takeoffs.
+    budget_order = ["orcamento-de-obras", "calculadora-bdi", "medir-planta", "quantitativos-dxf", "ifc-excel"]
+    group_entries.get("orcamento", []).sort(
+        key=lambda item: budget_order.index(item["id"]) if item["id"] in budget_order else len(budget_order))
     # Keep ready-to-use tools above the advanced CAD example models.
     group_entries["calculo"].sort(key=lambda item: (
         item["id"] != "planilhas-engenharia",
@@ -374,12 +378,14 @@ def catalogue(html: str, data: dict) -> str:
 <li><a href="/bim/guias/quantitativos-ifc-para-excel/" {cta_attrs('tool-guide-ifc-excel', 'tool_catalog')}><strong>Quantitativos IFC para Excel</strong><span>Entenda comprimentos, áreas e volumes antes de levar o modelo à planilha.</span></a></li>
 <li><a href="/bim/guias/pdf-escaneado-para-dwg/" {cta_attrs('tool-guide-pdf-dwg', 'tool_catalog')}><strong>PDF escaneado para DWG</strong><span>Prepare a imagem, ajuste a escala e confira o desenho convertido.</span></a></li>
 <li><a href="/cad/guias/escala-e-unidade-do-dwg/" {cta_attrs('tool-guide-dwg-scale', 'tool_catalog')}><strong>Escala e unidade do DWG</strong><span>Confira as medidas antes de editar ou aproveitar um desenho recebido.</span></a></li>
+<li><a href="/bim/guias/dwg-para-ifc-paredes/" {cta_attrs('tool-guide-dwg-ifc', 'tool_catalog')}><strong>DWG em paredes IFC</strong><span>Escolha os eixos, confira as unidades e atribua altura e espessura às paredes.</span></a></li>
+<li><a href="/bim/guias/medir-distancia-area-foto/" {cta_attrs('tool-guide-medir-foto', 'tool_catalog')}><strong>Medir em uma foto de obra</strong><span>Use uma medida conhecida no mesmo plano e confira distâncias e áreas.</span></a></li>
 </ul>
 </section>
 <div class="container ts-end" id="metodo">
 <h2>Da ferramenta à decisão</h2>
-<p data-tool-decision>Comece pela tarefa que você tem em mãos. Algumas ferramentas oferecem arquivos de exemplo. Nas de contratos, o resultado distingue fato, cálculo, inferência e o que ainda é desconhecido. A prontidão de obra privada é opcional e não é etapa obrigatória para solicitar um serviço.</p>
-<p>Para seguir com o caso, conheça a <a href="/avaliacao-imoveis-urbanos/">avaliação profissional de imóveis</a>, a <a href="/compatibilizacao-projetos-engenharia/">compatibilização de projetos</a>, o <a href="/quantitativos-orcamento-obras/">levantamento de quantitativos e orçamento</a> ou a <a href="/servicos-obras-publicas/">engenharia de contratos de obras públicas</a>.</p>
+<p data-tool-decision>Comece pela tarefa que você tem em mãos e use um arquivo de exemplo quando houver. Nas ferramentas de contratos, o resultado separa fato, cálculo, inferência e o que ainda é desconhecido. Quando o caso pede uma entrega completa, cada grupo leva ao serviço correspondente: medição e orçamento, revisão e compatibilização, projetos de cada disciplina ou contratos de obras públicas. Usar uma ferramenta não é etapa obrigatória para pedir um serviço.</p>
+<p>Para seguir com o caso, conheça o <a href="/quantitativos-orcamento-obras/">levantamento de quantitativos e orçamento</a>, a <a href="/revisao-tecnica-projetos-engenharia/">revisão técnica de projetos</a>, a <a href="/compatibilizacao-projetos-engenharia/">compatibilização de projetos</a>, os <a href="/projetos/">projetos de engenharia por disciplina</a>, a <a href="/avaliacao-imoveis-urbanos/">avaliação profissional de imóveis</a> ou a <a href="/servicos-obras-publicas/">engenharia de contratos de obras públicas</a>.</p>
 <p>Responsável técnico: <a href="/especialista/tiago-jun-sasaki/">Engº Tiago Sasaki</a> · <a href="/triagem-tecnica/#corrigir-o-site">Encontrou um erro?</a></p>
 <a href="/diagnostico-b2g-expansao/" data-cta-id="ferramentas-hub-diagnostico-expansao" data-cta-position="hub_tools" data-route-family="ferramentas" data-asset-id="ferramentas-hub" data-asset-family="tool" data-journey="operacao">Conhecer o Diagnóstico de Expansão no Mercado Público</a>
 </div>

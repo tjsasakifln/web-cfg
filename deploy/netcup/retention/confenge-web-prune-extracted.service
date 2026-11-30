@@ -1,0 +1,18 @@
+[Unit]
+Description=Prune verified, extracted CONFENGE web releases
+ConditionPathIsSymbolicLink=/opt/confenge-web/current
+
+[Service]
+Type=oneshot
+User=confenge-deploy
+Group=confenge-web
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/local/libexec/confenge-web-prune-extracted --apply
+UMask=0027
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/confenge-web/releases /opt/confenge-web/locks /opt/confenge-web/evidence
+TimeoutStartSec=30min

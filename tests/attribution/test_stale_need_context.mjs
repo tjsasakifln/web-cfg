@@ -193,13 +193,14 @@ const firstTouch = JSON.stringify({
 }
 
 {
-  // Exercise the generated clean service CTA and its data-* listener across
+  // Exercise the generated clean service CTA that leaves for the form (the
+  // hero and header open the on-page contact section) and its data-* listener across
   // Google -> article -> service -> home. Current service attribution must
   // coexist with the article's first-touch origin, never overwrite it.
   const projectHtml = fs.readFileSync(path.join(root, "projeto-eletrico/index.html"), "utf8");
-  const projectTag = projectHtml.match(/<a\b(?=[^>]*data-cta-id="electrical-project-hero")[^>]*>/i)?.[0] || "";
+  const projectTag = projectHtml.match(/<a\b(?=[^>]*data-cta-id="electrical-project-final")[^>]*>/i)?.[0] || "";
   const projectAttrs = attrsOf(projectTag);
-  assert.ok(projectAttrs.href, "generated project hero CTA missing");
+  assert.ok(projectAttrs.href, "generated project form CTA missing");
   const href = projectAttrs.href.replace(/&amp;/g, "&");
   const destination = new URL(href, "https://confenge.com.br");
   assert.equal(destination.pathname, "/");

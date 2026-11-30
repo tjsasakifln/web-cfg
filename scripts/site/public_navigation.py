@@ -241,11 +241,67 @@ def _value_first_cta_anchor(relative_path: str, *, kind: str) -> str | None:
     )
 
 
+_PILLAR_CAPTURE_ID_RE = re.compile(
+    r'<(?:section|form)\b[^>]*\sid\s*=\s*["\']captura-pilar["\']', re.IGNORECASE,
+)
+
+
+def _pillar_capture_cta_anchor(page_html: str, *, kind: str) -> str | None:
+    """Header CTA for a page that carries its own capture form.
+
+    CONVERSAO-20261128 (P1-2): the generic header CTA sent the visitor of a
+    B2G pillar to /triagem-tecnica/, a page without a form, leaving the form
+    of the pillar (and its context) behind. When the page has the capture
+    section and its hero names the action that leads there, the header repeats
+    that same label and destination, so the label says what the click does.
+    """
+    if not page_html or not _PILLAR_CAPTURE_ID_RE.search(page_html):
+        return None
+    label = ""
+    for anchor in _ANCHOR_RE.findall(page_html):
+        opening = anchor.split(">", 1)[0]
+        if _attribute(opening, "href") != "#captura-pilar":
+            continue
+        if "button-primary" not in _attribute(opening, "class").split():
+            continue
+        # The legacy pillar hero uses its CTA ID alone. Its inline action
+        # may share the same ID, so a declared non-hero position takes precedence.
+        position = _attribute(opening, "data-cta-position")
+        if position not in {"pillar_hero", "offer_hero"} and (
+            position or _attribute(opening, "data-cta-id") != "pillar_hero"
+        ):
+            continue
+        label = _anchor_text(anchor)
+        if label:
+            break
+    if not label:
+        return None
+    classes = (
+        "button button-primary header-cta"
+        if kind == "desktop"
+        else "button button-primary"
+    )
+    position = "header_cta" if kind == "desktop" else "mobile_nav"
+    return (
+        f'<a class="{classes}" data-cta-position="{position}" '
+        f'data-event-name="cta_click" data-value-first-cta="true" '
+        f'href="#captura-pilar">{escape(label)}</a>'
+    )
+
+
+def _page_cta_anchor(relative_path: str, page_html: str, *, kind: str) -> str | None:
+    return (
+        _value_first_cta_anchor(relative_path, kind=kind)
+        or _pillar_capture_cta_anchor(page_html, kind=kind)
+    )
+
+
 def _canonicalize_nav_block(
     inner: str,
     *,
     opening: str,
     relative_path: str,
+    page_html: str = "",
 ) -> str:
     anchors = [match.group(0) for match in _ANCHOR_RE.finditer(inner)]
     residual = _ANCHOR_RE.sub("", inner)
@@ -282,14 +338,14 @@ def _canonicalize_nav_block(
     )]
     if kind == "mobile":
         rendered.append(
-            _value_first_cta_anchor(relative_path, kind="mobile")
+            _page_cta_anchor(relative_path, page_html, kind="mobile")
             or _canonical_cta_anchor(kind="mobile")
         )
     return "\n" + "\n".join(rendered) + "\n"
 
 
 def _validate_canonical_block(
-    inner: str, *, opening: str, relative_path: str
+    inner: str, *, opening: str, relative_path: str, page_html: str = ""
 ) -> None:
     anchors = [match.group(0) for match in _ANCHOR_RE.finditer(inner)]
     navigation = [anchor for anchor in anchors if _attribute(anchor, "data-nav-primary") == "true"]
@@ -310,7 +366,7 @@ def _validate_canonical_block(
 
     utility = [anchor for anchor in anchors if _is_button(anchor)]
     if _nav_kind(opening) == "mobile":
-        value_first = _value_first_cta_anchor(relative_path, kind="mobile")
+        value_first = _page_cta_anchor(relative_path, page_html, kind="mobile")
         expected = (
             (_anchor_text(value_first), _attribute(value_first, "href"))
             if value_first
@@ -329,7 +385,9 @@ def _validate_canonical_block(
         raise ValueError(f"{relative_path}: desktop nav contains a utility CTA")
 
 
-def _canonicalize_header_cta(anchor: str, *, relative_path: str) -> str:
+def _canonicalize_header_cta(
+    anchor: str, *, relative_path: str, page_html: str = ""
+) -> str:
     """Preserve versioned offer actions; normalize the generic shell CTA."""
 
     value_first = _value_first_cta_anchor(relative_path, kind="desktop")
@@ -341,7 +399,9 @@ def _canonicalize_header_cta(anchor: str, *, relative_path: str) -> str:
         and _attribute(anchor, "data-offer-id")
     ):
         return anchor
-    return _canonical_cta_anchor(kind="desktop")
+    return _pillar_capture_cta_anchor(
+        page_html, kind="desktop"
+    ) or _canonical_cta_anchor(kind="desktop")
 
 
 def _promote_sheet_header(html: str, relative_path: str) -> str:
@@ -421,6 +481,7 @@ def promote_public_navigation(
                 block.group(2),
                 opening=block.group(1),
                 relative_path=normalized_path,
+                page_html=html,
             )
         )
         pieces.append(block.group(3))
@@ -437,7 +498,7 @@ def promote_public_navigation(
     if header_ctas:
         result = _HEADER_CTA_RE.sub(
             lambda match: _canonicalize_header_cta(
-                match.group(0), relative_path=normalized_path
+                match.group(0), relative_path=normalized_path, page_html=html
             ),
             result,
             count=1,
@@ -451,6 +512,7 @@ def promote_public_navigation(
             block.group(2),
             opening=block.group(1),
             relative_path=normalized_path,
+            page_html=result,
         )
     return result
 

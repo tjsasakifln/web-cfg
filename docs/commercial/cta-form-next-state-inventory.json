@@ -6508,13 +6508,13 @@
           ]
         },
         {
-          "cta_id": "diagnosticar-contrato",
+          "cta_id": "pillar-medicao-demonstrativo",
           "position": "",
-          "href": "/ferramentas/diagnostico-defesa-margem/",
-          "stage": "calculate",
+          "href": "/casos/medicao-glosa-demonstrativo/",
+          "stage": "inspect",
           "commitment": "low",
-          "current_label": "Diagnosticar contrato",
-          "useful_next_state": "Abre a ferramenta pública para calcular ou inspecionar a situação antes do contato.",
+          "current_label": "Ver o dossiê demonstrativo de medição com glosa",
+          "useful_next_state": "Abre o demonstrativo sintético para inspecionar formato, método e limites.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",

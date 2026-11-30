@@ -1,7 +1,7 @@
 format: frozen_patch_v1
 slug: auditoria-orcamento-licitacao
 path: auditoria-orcamento-licitacao/index.html
-content_sha256: 6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a
+content_sha256: ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1
 earliest_safe_action_at: 2026-09-16
 corresponding_issue: 128
 html_mutation_authorized: false

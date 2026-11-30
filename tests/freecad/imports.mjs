@@ -2,38 +2,75 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+export const autosaveNotice = 'O navegador não conseguiu guardar a cópia automática. Use “Salvar cópia FCStd grátis” para manter seu trabalho.';
+
+export function installImportCapture(persistenceWarning) {
+  const status = document.querySelector('#status');
+  const tokens = status.classList;
+  const originalToggle = tokens.toggle;
+  const toggleDescriptor = Object.getOwnPropertyDescriptor(tokens, 'toggle');
+  const originalAppend = window.append;
+  const capture = {
+    log: [], statuses: [], autosaveWarnings: [],
+    outcome() {
+      let started = false, opened = false;
+      for (const entry of capture.statuses) {
+        if (entry.error && entry.text === persistenceWarning) continue;
+        if (entry.error) return entry;
+        if (entry.text === 'Abrindo o modelo neste dispositivo…') started = true;
+        if (started && entry.text.startsWith('Modelo aberto.')) opened = entry;
+      }
+      return opened;
+    },
+    disconnect() {
+      if (toggleDescriptor) Object.defineProperty(tokens, 'toggle', toggleDescriptor);
+      else delete tokens.toggle;
+      window.append = originalAppend;
+    },
+  };
+  // The shell writes status text and then toggles this element's error token.
+  // Capture each completed write synchronously. A MutationObserver snapshot
+  // could lose the success if persistence overwrites it before its callback.
+  tokens.toggle = function (token, ...args) {
+    const result = originalToggle.call(this, token, ...args);
+    if (token === 'error') {
+      const entry = { text: status.textContent, error: tokens.contains('error') };
+      capture.statuses.push(entry);
+      if (capture.statuses.length > 50) capture.statuses.shift();
+      if (entry.error && entry.text === persistenceWarning) {
+        capture.autosaveWarnings.push(entry);
+        if (capture.autosaveWarnings.length > 50) capture.autosaveWarnings.shift();
+      }
+    }
+    return result;
+  };
+  // Preserve native importer exceptions even when the renderer floods its log.
+  window.append = function (value, kind) {
+    const text = String(value);
+    if (!text.startsWith('[FCWEB-SW]')) {
+      capture.log.push({ kind: String(kind || ''), text: text.slice(0, 4000) });
+      if (capture.log.length > 200) capture.log.shift();
+    }
+    return originalAppend.call(this, value, kind);
+  };
+  window.__freecadImportCapture = capture;
+}
+
 export async function qualifyImports({ page, python, reports, record }) {
   const results = {}, failures = [], fixtureErrors = new Map();
   const resetCapture = () => page.evaluate(() => {
     window.__freecadImportCapture.log = [];
     window.__freecadImportCapture.statuses = [];
+    window.__freecadImportCapture.autosaveWarnings = [];
   });
   const readCapture = () => page.evaluate(() => ({
     log: window.__freecadImportCapture.log,
     statuses: window.__freecadImportCapture.statuses,
+    autosaveWarnings: window.__freecadImportCapture.autosaveWarnings,
     status: document.querySelector('#status').textContent,
     pythonBusy: Boolean(window.__fcPyBusy),
   }));
-  // Preserve the actual native output for each importer, including exceptions.
-  // The runtime's bounded help log is otherwise flooded by renderer messages.
-  await page.evaluate(() => {
-    const capture = { originalAppend: window.append, log: [], statuses: [] };
-    window.__freecadImportCapture = capture;
-    window.append = function (value, kind) {
-      const text = String(value);
-      if (!text.startsWith('[FCWEB-SW]')) {
-        capture.log.push({ kind: String(kind || ''), text: text.slice(0, 4000) });
-        if (capture.log.length > 200) capture.log.shift();
-      }
-      return capture.originalAppend.call(this, value, kind);
-    };
-    capture.observer = new MutationObserver(() => {
-      const status = document.querySelector('#status');
-      capture.statuses.push({ text: status.textContent, error: status.classList.contains('error') });
-      if (capture.statuses.length > 50) capture.statuses.shift();
-    });
-    capture.observer.observe(document.querySelector('#status'), { childList: true, characterData: true, subtree: true, attributes: true });
-  });
+  await page.evaluate(installImportCapture, autosaveNotice);
 
   const inspectModel = extension => python(`import FreeCAD as App
 document=App.ActiveDocument
@@ -117,14 +154,16 @@ proof={'encoded':encoded,'document':obj.Document.Name,'object':obj.Name,'sourceV
         const chooser = page.waitForFileChooser();
         await page.click('#open');
         await (await chooser).accept([join(reports, 'example.' + extension)]);
-        await page.waitForFunction(() => {
-          const status = document.querySelector('#status');
-          return window.__freecadImportCapture.statuses.length > 0 && !window.__fcPyBusy
-            && (status.textContent.startsWith('Modelo aberto.') || status.classList.contains('error'));
-        }, { timeout: 90000 });
-        result.status = await page.$eval('#status', element => element.textContent);
+        const completed = await page.waitForFunction(
+          () => !window.__fcPyBusy && window.__freecadImportCapture.outcome(), { timeout: 90000 },
+        );
+        const outcome = await completed.jsonValue();
+        await completed.dispose();
+        result.status = outcome.text;
         result.stage = 'inspect';
         const model = result.model = await inspectModel(extension);
+        const finalOutcome = await page.evaluate(() => window.__freecadImportCapture.outcome());
+        assert.equal(finalOutcome?.error, false, `opening ${extension} reported: ${finalOutcome?.text ?? 'no terminal import status'}`);
         assert.match(result.status, /^Modelo aberto\./, `opening ${extension} must finish without an importer error`);
         result.stage = 'geometry';
         assert.ok(model.geometry > 0, `${extension} must produce actual geometry`);
@@ -157,9 +196,7 @@ proof={'encoded':encoded,'document':obj.Document.Name,'object':obj.Name,'sourceV
     return { results, failures };
   } finally {
     await page.evaluate(() => {
-      const capture = window.__freecadImportCapture;
-      capture.observer.disconnect();
-      window.append = capture.originalAppend;
+      window.__freecadImportCapture.disconnect();
       delete window.__freecadImportCapture;
     }).catch(() => {});
   }

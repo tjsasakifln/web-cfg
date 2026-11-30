@@ -146,6 +146,22 @@ def _proposal_href() -> str:
     return "/#contato"
 
 
+# The header and mobile menu open the on-page contact section, with every
+# channel. The hero and the contextual call after the deliverables open the
+# request form directly, as the event contract expects for project CTAs.
+LOCAL_PROPOSAL_HREF = "#contato-projetos"
+LOCAL_PROPOSAL_LABEL = "Solicitar proposta"
+FORM_PROPOSAL_LABEL = "Preencher a solicitação de proposta"
+
+
+def _local_proposal_cta(page: dict[str, Any], *, position: str, css: str) -> str:
+    return (
+        f'<a class="{css}" href="{_proposal_href()}" data-event-name="project_cta_click" '
+        f'{_contact_attrs(page)} data-cta-id="{esc(page["id"])}-{position}" '
+        f'data-cta-position="{position}">{LOCAL_PROPOSAL_LABEL} {_icon("arrow")}</a>'
+    )
+
+
 def _whatsapp_href(page: dict[str, Any]) -> str:
     message = (
         "Olá. Quero solicitar uma proposta para " + _contact_context(page)
@@ -314,7 +330,7 @@ def _render_section(key: str, page: dict[str, Any]) -> str:
     if key == "scope":
         return f'''<section class="pp-section" id="escopo" aria-labelledby="scope-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('scope_kicker', 'Atuação técnica'))}</p><h2 id="scope-title">{esc(page['scope_title'])}</h2><p>{esc(page['scope_intro'])}</p></header><div class="pp-scope-grid">{_scope_groups(page)}</div></div></section>'''
     if key == "deliverables":
-        return f'''<section class="pp-section pp-section--ink" id="entregaveis" aria-labelledby="deliverables-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('deliverables_kicker', 'Documentação e resultados'))}</p><h2 id="deliverables-title">{esc(page.get('deliverables_title', 'Entregas que sustentam a próxima decisão.'))}</h2><p>{esc(page.get('deliverables_intro', 'A proposta relaciona entregáveis, formatos, revisões e finalidade de uso para que o pacote técnico seja compreendido e contratado com clareza.'))}</p></header><ol class="pp-deliverables">{_deliverables(page)}</ol></div></section>'''
+        return f'''<section class="pp-section pp-section--ink" id="entregaveis" aria-labelledby="deliverables-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('deliverables_kicker', 'Documentação e resultados'))}</p><h2 id="deliverables-title">{esc(page.get('deliverables_title', 'Entregas que sustentam a próxima decisão.'))}</h2><p>{esc(page.get('deliverables_intro', 'A proposta relaciona entregáveis, formatos, revisões e finalidade de uso para que o pacote técnico seja compreendido e contratado com clareza.'))}</p></header><ol class="pp-deliverables">{_deliverables(page)}</ol><div class="pp-actions">{_local_proposal_cta(page, position="after-deliverables", css="pp-button pp-button--light")}</div></div></section>'''
     if key == "interfaces":
         return f'''<section class="pp-section pp-section--soft" id="coordenacao" aria-labelledby="interfaces-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('interfaces_kicker', 'Integração'))}</p><h2 id="interfaces-title">{esc(page['interfaces_title'])}</h2><p>{esc(page['interfaces_intro'])}</p></header><div class="pp-interface-grid">{_interfaces(page)}</div></div></section>'''
     if key == "technical_review":
@@ -372,7 +388,7 @@ def _contact_section(page: dict[str, Any]) -> str:
         "mailto:tiago.sasaki@confenge.com.br?subject=" + email_subject
         + "&amp;body=" + email_body
     )
-    return f'''<section class="pp-section pp-section--cta" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container pp-cta"><div><p class="pp-kicker">Solicite uma proposta</p><h2 id="proposal-title">{esc(page.get('proposal_title', 'Conte o que precisa projetar ou decidir.'))}</h2><p>{esc(page.get('proposal_body', 'Envie a finalidade, a fase, o local e as referências que já possui. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.'))}</p></div><div class="pp-cta__actions"><a class="pp-button pp-button--light" href="{_proposal_href()}" data-event-name="project_cta_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-final" data-cta-position="final">Solicitar proposta {_icon('arrow')}</a><a class="pp-whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-whatsapp" data-cta-position="final">Conversar pelo WhatsApp</a><div class="pp-direct"><a href="{email}" data-event-name="email_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-email" data-cta-position="final">Enviar por e-mail</a><a href="tel:+5548988344559" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-phone" data-cta-position="final">Ligar: (48) 98834-4559</a></div></div></div></section>'''
+    return f'''<section class="pp-section pp-section--cta" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container pp-cta"><div><p class="pp-kicker">Solicite uma proposta</p><h2 id="proposal-title">{esc(page.get('proposal_title', 'Conte o que precisa projetar ou decidir.'))}</h2><p>{esc(page.get('proposal_body', 'Envie a finalidade, a fase, o local e as referências que já possui. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.'))}</p></div><div class="pp-cta__actions"><a class="pp-button pp-button--light" href="{_proposal_href()}" data-event-name="project_cta_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-final" data-cta-position="final">{FORM_PROPOSAL_LABEL} {_icon('arrow')}</a><a class="pp-whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-whatsapp" data-cta-position="final">Conversar pelo WhatsApp</a><div class="pp-direct"><a href="{email}" data-event-name="email_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-email" data-cta-position="final">Enviar por e-mail</a><a href="tel:+5548988344559" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-phone" data-cta-position="final">Ligar: (48) 98834-4559</a></div></div></div></section>'''
 
 
 def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
@@ -411,7 +427,7 @@ def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
 <div class="pp-container pp-hero__grid"><div class="pp-hero__copy">
 <p class="pp-eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
 <p class="pp-lead">{esc(page['lead'])}</p>
-<div class="pp-actions"><a class="pp-button" href="{_proposal_href()}" data-event-name="project_cta_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero" data-cta-position="hero">Solicitar proposta {_icon('arrow')}</a><a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div></div>
+<div class="pp-actions">{_local_proposal_cta(page, position="hero", css="pp-button")}<a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div></div>
 {_technical_panel(page['technical_panel'])}
 <div class="pp-hero__support">
 <p class="pp-summary">{esc(page['summary'])}</p>

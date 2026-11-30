@@ -169,28 +169,56 @@ test('news integration preserves the approved shared bundle and uses the existin
   const switchedPillar = 'medicoes-glosas-obras-publicas';
   const switchedPath = `${switchedPillar}/index.html`;
   const original = beforeIfc.pillars[switchedPillar];
-  const latest = frozen.pillars[switchedPillar];
-  const expectedPillars = { ...beforeIfc.pillars };
-  if (latest !== original) {
-    const regulated = JSON.parse(readFileSync(new URL('data/organic/single-commercial-route.v1.json', root), 'utf8'));
-    const gate = regulated.surfaces.find(row => row.file === switchedPath);
-    assert.equal(gate?.role, 'canonical_destination');
-    assert.equal(gate?.mutation_state, 'EDITORIAL_AUTHORIZED');
-    assert.match(gate.expected_sha256_recapture_reason, /^PR #918:/);
-    assert.ok(gate.expected_sha256_recapture_history?.some(entry => entry.expected_sha256 === original),
-      'the earlier measurement digest must remain in the commercial history');
-    assert.equal(gate.expected_sha256_previous, original);
-    assert.equal(gate.expected_sha256, latest);
-    const capture = [...history, frozen].find(entry =>
-      entry.pillars?.[switchedPillar] === latest &&
-      entry.recapture_reason?.startsWith('PR #918:'));
-    assert.ok(capture, 'missing isolated BOFU provenance for the reviewed measurement update');
-    assert.deepEqual(capture.pillars, { ...expectedPillars, [switchedPillar]: latest });
-    assert.equal(createHash('sha256').update(readFileSync(new URL(switchedPath, root))).digest('hex'),
-      latest, 'the measurement page must match its isolated recapture');
-    expectedPillars[switchedPillar] = latest;
+  const checkpoints = [...history, frozen];
+  const measurement = checkpoints.find(entry => entry.recapture_reason?.startsWith('PR #918:'));
+  assert.ok(measurement, 'missing isolated BOFU provenance for the reviewed measurement update');
+  const reviewedMeasurement = measurement.pillars[switchedPillar];
+  assert.notEqual(reviewedMeasurement, original);
+  const expectedPillars = { ...beforeIfc.pillars, [switchedPillar]: reviewedMeasurement };
+  assert.deepEqual(measurement.pillars, expectedPillars);
+
+  const regulated = JSON.parse(readFileSync(new URL('data/organic/single-commercial-route.v1.json', root), 'utf8'));
+  const gate = regulated.surfaces.find(row => row.file === switchedPath);
+  assert.equal(gate?.role, 'canonical_destination');
+  assert.equal(gate?.mutation_state, 'EDITORIAL_AUTHORIZED');
+  const measurementHistory = [...gate.expected_sha256_recapture_history, gate];
+  assert.ok(measurementHistory.some(entry => entry.expected_sha256 === original));
+  assert.ok(measurementHistory.some(entry => entry.expected_sha256 === reviewedMeasurement &&
+    entry.expected_sha256_previous === original && entry.expected_sha256_recapture_reason?.startsWith('PR #918:')),
+  'the prior reviewed measurement and predecessor must remain in the commercial history');
+
+  // The inbound reconciliation is an explicit review of four pillars, not a
+  // general exception for a digest with any non-empty recapture reason.
+  const inboundIndex = checkpoints.findIndex(entry => entry.recapture_evidence?.kind === 'inbound-20261128-reconciliation');
+  if (inboundIndex !== -1) {
+    assert.ok(inboundIndex > 0);
+    const inbound = checkpoints[inboundIndex];
+    const evidence = inbound.recapture_evidence;
+    const inboundPillars = [
+      'auditoria-orcamento-licitacao', 'diagnostico-pre-licitacao',
+      'medicoes-glosas-obras-publicas', 'reequilibrio-obras-publicas',
+    ];
+    assert.deepEqual(evidence.origin_pull_requests, [926, 927]);
+    assert.equal(evidence.human_review_claimed, false);
+    assert.equal(evidence.source_commit, inbound.baseline_commit);
+    assert.equal(inbound.previous_baseline_commit, checkpoints[inboundIndex - 1].baseline_commit);
+    assert.deepEqual(checkpoints[inboundIndex - 1].pillars, expectedPillars);
+    for (const pillar of inboundPillars) {
+      const path = `${pillar}/index.html`;
+      const digest = inbound.pillars[pillar];
+      assert.notEqual(digest, expectedPillars[pillar]);
+      assert.deepEqual(evidence.changed_protected_hashes[path], { previous: expectedPillars[pillar], current: digest });
+      assert.equal(inbound.forbidden[path], digest);
+      expectedPillars[pillar] = digest;
+    }
+    assert.deepEqual(inbound.pillars, expectedPillars, 'only the four reviewed pillars may change');
+    assert.equal(gate.expected_sha256_previous, reviewedMeasurement);
   }
-  assert.deepEqual(frozen.pillars, expectedPillars, 'the remaining frozen pillars must not drift');
+  assert.equal(gate.expected_sha256, expectedPillars[switchedPillar]);
+  assert.deepEqual(frozen.pillars, expectedPillars, 'no unreviewed pillar may drift');
+  for (const [pillar, digest] of Object.entries(expectedPillars)) {
+    assert.equal(createHash('sha256').update(readFileSync(new URL(`${pillar}/index.html`, root))).digest('hex'), digest);
+  }
   assert.match(markup, /<script defer src="\/script\.js"><\/script><script defer src="\/assets\/js\/contract-news\.js"><\/script>/);
   assert.match(markup, /href="\/acompanhamento-contratos-obras\/" data-cta-id="news-contract-support" data-news-service-link="true"/);
   assert.match(contentPolicy(), /script-src 'self'/);

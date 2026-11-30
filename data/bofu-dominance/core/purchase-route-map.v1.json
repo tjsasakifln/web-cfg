@@ -635,7 +635,9 @@
       "source_of_truth": "/servicos/#servico-diagnostico",
       "requested_alias": null,
       "supporting_urls": [
-        "/servicos/"
+        "/servicos/",
+        "/inspecao-diagnostico-edificacoes/",
+        "/conteudos/laudo-de-reforma/"
       ],
       "required_proof": "Pergunta distinta da âncora de /servicos/; não criar slug novo enquanto o hub já atende a mesma compra.",
       "terminal_contact": {
