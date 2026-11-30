@@ -9,6 +9,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
+from scripts.site.public_navigation import promote_public_navigation
 from scripts.site.sync_content_directory_schema import DirectoryParser
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,17 +22,18 @@ CONSULTATION = "#consulta-software"
 
 
 class Page(HTMLParser):
-    def __init__(self, route):
+    def __init__(self, route, *, html=None):
         super().__init__(convert_charrefs=True)
         self.main = False
         self.main_links = []
         self.header_contact = []
+        self.header_ctas = []
         self.main_ids = []
         self.main_forms = 0
         self.active_link = None
         self.meta = {}
         self.canonical = []
-        self.feed((ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8"))
+        self.feed(html if html is not None else (ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -47,6 +49,7 @@ class Page(HTMLParser):
             self.active_link = a
         if tag == "a" and a.get("data-value-first-cta") == "true":
             self.header_contact.append(a.get("href"))
+            self.header_ctas.append(a)
         if tag == "meta" and "name" in a:
             self.meta[a["name"]] = a.get("content", "")
         if tag == "link" and a.get("rel") == "canonical":
@@ -146,6 +149,20 @@ def test_existing_entry_points_keep_tool_and_guide_navigation():
 def test_discovery_follows_search_but_is_not_buried_after_results(path, search_marker, cta_id, first_result_marker):
     source = (ROOT / path).read_text(encoding="utf-8")
     assert source.index(search_marker) < source.index(f'data-cta-id="{cta_id}"') < source.index(first_result_marker)
+
+
+@pytest.mark.parametrize("route", ROUTES)
+def test_artifact_navigation_preserves_the_contact_cta_identity(route):
+    relative = route.strip("/") + "/index.html"
+    text = (ROOT / relative).read_text(encoding="utf-8")
+    rendered = promote_public_navigation(text, relative_path=relative)
+    page = Page(route, html=rendered)
+    assert page.header_ctas == Page(route, html=text).header_ctas
+    prefix = "engineering-software" if route == SERVICE else "engineering-software-guide"
+    assert [
+        (link["data-cta-id"], link["data-event-name"], link["href"])
+        for link in page.header_ctas
+    ] == [(f"{prefix}-{device}", "cta_click", CONSULTATION) for device in ("header", "mobile")]
 
 
 def test_consultation_uses_existing_commercial_ownership():

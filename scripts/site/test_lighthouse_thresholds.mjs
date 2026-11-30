@@ -382,10 +382,20 @@ const measuredPages = interfaceCoverage.lighthouse.pages.filter((path) => !seoEx
 const historicalSeoExempt = new Set(committedSummary.coverage.seo_exempt_pages || []);
 const historicalMeasuredPages = measuredPages.filter((path) =>
   (committedSummary.coverage.pages || []).includes(path) && !historicalSeoExempt.has(path));
+const engineeringSoftwareMeasuredPages = [
+  "/servicos/software-sob-medida-engenharia/",
+  "/conteudos/automatizar-planilhas-de-engenharia/",
+];
 assert.deepEqual(
   measuredPages.filter((path) => !historicalMeasuredPages.includes(path)),
-  ["/profissionais/", "/ferramentas/analises-de-obra/", "/ferramentas/converter-shp-geojson/", "/ferramentas/medir-planta-pdf/workbench/"],
-  "CI must measure the new workbenches, the geospatial converter and the newly indexable marketplace after the historical matrix",
+  [
+    "/profissionais/",
+    ...engineeringSoftwareMeasuredPages,
+    "/ferramentas/analises-de-obra/",
+    "/ferramentas/converter-shp-geojson/",
+    "/ferramentas/medir-planta-pdf/workbench/",
+  ],
+  "CI must measure the engineering software families and the previously added routes outside the historical matrix",
 );
 const expectedRows = historicalMeasuredPages.flatMap((path) =>
   CRITICAL_MONEY_PATHS.has(path)
@@ -482,6 +492,11 @@ if (process.env.LH_REQUIRE_RAW_EVIDENCE === "1") {
   assert(marketplaceRow, "the newly indexable marketplace must have real Lighthouse evidence");
   assert(marketplaceRow.seo >= interfaceCoverage.lighthouse.thresholds.seo,
     `the newly indexable marketplace must pass the SEO gate live: seo ${marketplaceRow.seo}`);
+  for (const path of engineeringSoftwareMeasuredPages) {
+    const row = measuredSummary.results.find((entry) => entry.path === path && entry.run === 1);
+    assert(row, `${path} must have fresh Lighthouse evidence`);
+    assert(row.seo >= interfaceCoverage.lighthouse.thresholds.seo, `${path} must pass the SEO gate live`);
+  }
 }
 for (const row of process.env.LH_REQUIRE_RAW_EVIDENCE === "1" ? measuredSummary.results : []) {
   assert.equal(row.status, undefined, `committed Lighthouse evidence contains an error for ${row.path}`);
