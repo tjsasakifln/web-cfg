@@ -101,7 +101,7 @@
     ]);
   }
   const state = { family: "", tab: "decidir" };
-  async function render(host, { api, operationError }) {
+  async function render(host, { api, operationError, headers: requestHeaders = {} }) {
     host.classList.add("extra-intel");
     const source = el("div", { class: "extra-source" }, el("strong", { text: "Fonte dos dados · CONFENGE" }));
     const outlet = el("div", { class: "extra-panel" });
@@ -157,7 +157,7 @@
         const params = spec();
         params.set("tab", tab);
         params.set("revision", item.revision);
-        const response = await fetch("/api/portal/intelligence.csv?" + params, { credentials: "same-origin" });
+        const response = await fetch("/api/portal/intelligence.csv?" + params, { credentials: "same-origin", headers: requestHeaders });
         if (!head.isConnected || item !== data) return;
         if (response.status === 409) {
           await load();

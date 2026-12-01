@@ -251,6 +251,66 @@ verificação e hashes de links ficam no SQLite persistente do portal.
 O cadastro é aditivo. Voltar a um release anterior preserva a nova senha
 porque a autenticação continua usando a mesma tabela de contas.
 
+### Recuperar o acesso à Intranet
+
+O usuário `admincfg` entra em `/portal-interno/`. A recuperação não usa
+o formulário ou o e-mail de recuperação dos clientes. No host, um operador
+autorizado roda, com o usuário do serviço e o Node do runtime:
+
+```sh
+node /opt/confenge-web/current/runtime/portal/issue-admin-reset.mjs /var/lib/confenge-web/portal
+```
+
+Compartilhe o link retornado somente com o responsável pela conta. O link
+vence em 60 minutos, vale uma vez e substitui um link anterior. A senha
+só muda quando o responsável escolhe uma nova na Intranet. A conclusão
+ativa `admincfg` caso ainda não exista, revoga apenas as sessões
+administrativas e usa a mesma tabela de credenciais legível no rollback.
+A emissão e a conclusão são registradas sem guardar o link ou a senha.
+
+## Clientes da Área do Cliente e arquivos no Google Drive
+
+A Intranet (`/portal-interno/#clientes`) cadastra clientes sem novo deploy:
+nome, usuário, e-mail e a pasta do Google Drive de cada cliente. O cadastro
+envia um convite de uso único (7 dias) para o cliente criar a própria senha
+em `/area-do-cliente/#convite=…`. Clientes, convites, sessões e o registro de
+atividade ficam no SQLite persistente do portal (`$CONFENGE_STORAGE_DIR/portal`).
+
+Cada cliente vê somente a pasta vinculada a ele e as subpastas dela. O
+servidor confere, a cada listagem, prévia ou download, que o item pertence à
+pasta do cliente, subindo a cadeia de pastas-pai no Drive. O cliente não recebe
+acesso ao Drive: o portal lê as pastas com uma conta de serviço própria, com
+escopo `drive.readonly`. Documentos, planilhas e apresentações do Google são
+exportados (DOCX, XLSX, PPTX para baixar; PDF para visualizar). PDF, imagens e
+texto abrem no navegador; os demais tipos só são baixados.
+
+O administrador abre o portal de qualquer cliente pelo botão Ver portal
+(`/area-do-cliente/?ver=<id>`), com a própria sessão da Intranet. Essa
+visualização é somente leitura: o servidor recusa qualquer escrita
+(`read_only_view`) e não marca mensagens como lidas. Visualizações, prévias e
+downloads entram no registro de atividade do cliente.
+
+Configuração única no servidor:
+
+1. Crie uma conta de serviço no Google Cloud, ative a Google Drive API no
+   projeto e gere uma chave JSON.
+2. Grave a chave fora do release, por exemplo
+   `/etc/confenge-web/portal-drive.json`, dono `root`, grupo `confenge-web`,
+   modo `0640`.
+3. Defina `PORTAL_DRIVE_CREDENTIALS_FILE` em `/etc/confenge-web/runtime.env`
+   e reinicie `confenge-web-runtime`.
+4. Compartilhe a pasta-mãe dos clientes no Drive com o e-mail da conta de
+   serviço, como Leitor. A Intranet mostra esse e-mail e lista as subpastas
+   para escolha no cadastro.
+
+Sem a variável, o portal continua funcionando e a Intranet indica que o Drive
+não está conectado. A primeira conta de cliente (EXTRA) é migrada
+automaticamente, com senha, e-mail de recuperação, solicitações e documentos;
+a tabela antiga de contas continua recebendo a senha dessa conta para que um
+rollback ao release anterior preserve o acesso. Se a EXTRA já foi configurada,
+mas ainda não entrou, os documentos importados ficam ligados à conta
+pendente, que pode ser conferida na Intranet sem ativá-la.
+
 ## Environment variables
 
 Portable process:
@@ -293,7 +353,8 @@ Existing handler requirements used by portable production:
 Optional business integrations keep their existing names and semantics,
 including CONFENGE_INBOUND_WEBHOOK_URL, CONFENGE_INBOUND_WEBHOOK_SECRET,
 CONFENGE_INBOUND_ALLOWED_HOSTS, notification settings, NURTURE_STORE_DIR,
-RESEND_FROM and the currently flag-off Asaas variables. See .env.example and
+RESEND_FROM, PORTAL_DRIVE_CREDENTIALS_FILE (path to the customer-portal
+Drive service-account key) and the currently flag-off Asaas variables. See .env.example and
 docs/ops/ENV-VARS.md. No environment value is copied into runtime identity or
 adapter logs.
 
