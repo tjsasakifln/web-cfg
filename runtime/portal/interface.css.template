@@ -392,3 +392,40 @@ textarea { min-height: 110px; resize: vertical; }
   .extra-data tr:first-child { border-inline-start: 3px solid var(--extra-action); background: var(--green-100); }
   .extra-data tr:first-child td:first-child { border: 0; }
 }
+
+/* Customer files from Google Drive, client management and read-only view. */
+.view-as-banner { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid #aa925a; border-radius: 8px; background: #fffdf6; color: var(--dark); }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.35rem; margin-bottom: 0.7rem; font-weight: 680; }
+.breadcrumb .button--text { min-height: 44px; padding: 0 0.15rem; }
+.breadcrumb [aria-current] { padding: 0 0.15rem; }
+.breadcrumb__sep { color: var(--muted); }
+.drive-list .file-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.file-icon { flex: 0 0 auto; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 6px; background: var(--mint); color: var(--green); font-weight: 800; }
+.folder-row { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.folder-row:hover { background: var(--soft); }
+.folder-row:hover strong { text-decoration: underline; text-underline-offset: 0.16em; }
+.file-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; flex: 0 0 auto; }
+.drive-status { margin-bottom: 0.85rem; }
+.drive-status h2 { font-size: 1rem; }
+.drive-status p { margin-top: 0.35rem; color: var(--muted); }
+.drive-account { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
+.drive-account code { padding: 0.4rem 0.55rem; border-radius: 6px; background: var(--soft); overflow-wrap: anywhere; font-size: 0.88rem; }
+.client-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.client-card { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; padding: 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.client-card--disabled { opacity: 0.78; }
+.client-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.client-card h2 { font-size: 1.05rem; overflow-wrap: anywhere; }
+.client-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.8rem; margin: 0; }
+.client-card dt { color: var(--muted); font-size: 0.75rem; font-weight: 690; }
+.client-card dd { margin: 0; font-size: 0.88rem; overflow-wrap: anywhere; }
+.client-card .actions { margin-top: auto; }
+@media (max-width: 800px) {
+  .client-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .drive-list .file-row { grid-template-columns: auto minmax(0, 1fr); }
+  .drive-list .file-actions { grid-column: 2; justify-content: flex-start; }
+  .client-card dl { grid-template-columns: minmax(0, 1fr); }
+}
+.drive-card { margin-bottom: 0.85rem; }
+.card-title { font-size: 1rem; margin-bottom: 0.6rem; }

@@ -118,7 +118,7 @@ test("customer portal supports first access, a full request, opportunity and doc
   assert.match(await help.getAttribute("href"), /^https:\/\/wa\.me\//);
   const firstAccess = page.getByText("Primeiro acesso", { exact: true });
   await firstAccess.click();
-  await waitFor(page.getByText("Entre com a senha temporária que você recebeu.", { exact: false }));
+  await waitFor(page.getByText("Abra o link do convite enviado ao seu e-mail", { exact: false }));
   await firstAccess.click();
   await snap("portal-login-mobile");
   await audit();
@@ -420,7 +420,7 @@ test("login, recovery and workspace share the CONFENGE masthead and fit compact 
   const firstAccess = page.locator(".access-guide details");
   assert.equal(await firstAccess.getAttribute("open"), null);
   await page.getByText("Primeiro acesso", { exact: true }).click();
-  await waitFor(page.getByText("Entre com a senha temporária", { exact: false }));
+  await waitFor(page.getByText("Abra o link do convite", { exact: false }));
   await page.getByRole("button", { name: "Esqueci minha senha" }).click();
   await waitFor(page.getByRole("heading", { name: "Recuperar acesso" }));
   await expectBrand();

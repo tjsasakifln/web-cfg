@@ -22,6 +22,12 @@
   };
   let session = null;
   let dashboard = null;
+  // An administrator opens a customer's portal from the Intranet, read-only.
+  const viewAsId = !isAdminPath ? new URLSearchParams(location.search).get("ver") : null;
+  let viewAs = null;
+  const viewHeaders = () => viewAs ? { "X-Portal-View-As": viewAs } : {};
+  const viewQuery = () => viewAs ? "?ver=" + encodeURIComponent(viewAs) : "";
+  const acts = () => !isAdminPath && !viewAs;
 
   const el = (tag, attrs = {}, children = []) => {
     const node = document.createElement(tag);
@@ -74,6 +80,20 @@
       not_found: "O item solicitado não está disponível.",
       ticket_not_found: "A solicitação não está disponível.",
       document_not_found: "O documento não está disponível.",
+      read_only_view: "Na visualização pela Intranet o portal é somente leitura.",
+      drive_unavailable: "Os arquivos estão temporariamente indisponíveis. Tente novamente em instantes.",
+      drive_misconfigured: "A integração com o Google Drive precisa ser revisada.",
+      drive_not_found: "Este arquivo ou pasta não está mais disponível.",
+      drive_unsupported: "Este tipo de arquivo só pode ser baixado.",
+      drive_folder_missing: "A pasta de arquivos ainda está sendo preparada pela CONFENGE.",
+      drive_folder_inaccessible: "A pasta não foi encontrada ou não está compartilhada com a conta de serviço do portal.",
+      invalid_drive_folder: "Cole o link de uma pasta do Google Drive ou escolha uma pasta da lista.",
+      invalid_username: "Use de 3 a 40 caracteres: letras, números, ponto, hífen ou sublinhado.",
+      username_taken: "Este usuário já existe. Escolha outro.",
+      client_not_found: "Cliente não encontrado.",
+      client_required: "Escolha o cliente que receberá o documento.",
+      client_already_active: "Este cliente já criou a senha.",
+      invalid_recovery_link: "O link não é mais válido.",
     })[error?.body?.error] ||
     (error instanceof TypeError || error?.name === "TimeoutError"
       ? "Não foi possível conectar. Verifique sua conexão e tente novamente."
@@ -96,6 +116,7 @@
         ...(typeof options.body === "string"
           ? { "Content-Type": "application/json" }
           : {}),
+        ...viewHeaders(),
         ...options.headers,
       },
     });
@@ -153,10 +174,15 @@
   const clientStatus = (value) => !isAdminPath && value === "aguardando_cliente"
     ? "Aguardando sua resposta"
     : statuses[value] || value;
-  const taskDefinitions = [
-    ["tickets", "Solicitações", "Envie um pedido e acompanhe as respostas da CONFENGE.", "↗"],
-    ["documents", "Documentos", "Encontre e baixe propostas e arquivos compartilhados.", "↓"],
-    ["control", "Oportunidades", "Consulte o Controle Global e peça uma proposta para uma oportunidade.", "≡"],
+  const taskDefinitions = () => isAdminPath ? [
+    ["clients", "Clientes", "Cadastre clientes, vincule a pasta do Drive e veja o portal de cada um.", "◎"],
+    ["tickets", "Solicitações", "Responda os pedidos dos clientes.", "↗"],
+    ["documents", "Documentos", "Disponibilize arquivos vinculados a solicitações.", "↓"],
+  ] : [
+    ["tickets", "Solicitações", viewAs ? "Pedidos enviados à CONFENGE e respostas da equipe." : "Envie um pedido e acompanhe as respostas da CONFENGE.", "↗"],
+    ["documents", "Documentos", "Visualize e baixe os arquivos do seu atendimento.", "↓"],
+    ...(dashboard.client?.features?.control
+      ? [["control", "Oportunidades", "Consulte o Controle Global e peça uma proposta para uma oportunidade.", "≡"]] : []),
   ];
   let app = null;
   let view = "overview";
@@ -164,7 +190,14 @@
   let entryNavigation = 0;
   let openingTicket = false;
   let activeDialog = null;
-  const filters = { tickets: {}, documents: {}, control: {} };
+  const filters = { tickets: {}, documents: {}, control: {}, files: {}, clients: {} };
+  const fmtSize = (bytes) => bytes == null ? "" : bytes < 1024 * 1024
+    ? Math.max(1, Math.ceil(bytes / 1024)) + " KB" : (bytes / 1024 / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " MB";
+  const fileKind = (item) => ({
+    "application/pdf": "PDF", "application/zip": "ZIP", "image/png": "Imagem", "image/jpeg": "Imagem",
+    "application/vnd.google-apps.document": "Documento Google", "application/vnd.google-apps.spreadsheet": "Planilha Google",
+    "application/vnd.google-apps.presentation": "Apresentação Google",
+  })[item.mimeType] || item.name.split(".").at(-1)?.toUpperCase().slice(0, 6) || "Arquivo";
 
   function login(message = "", usernameValue = "", focus = false) {
     entryHeader.hidden = false;
@@ -219,30 +252,30 @@
           paragraph(isAdminPath ? "Portal interno" : "Portal de atendimento", "eyebrow"),
           heading,
           paragraph(isAdminPath
-            ? "Gerencie os atendimentos e disponibilize documentos."
+            ? "Gerencie clientes, atendimentos e documentos."
             : "Seu acesso aos serviços e à inteligência da CONFENGE."),
         ]),
         !isAdminPath ? el("dl", { class: "login-topics" }, [
           el("div", {}, [
-            el("dt", { text: "Atendimento" }),
-            el("dd", { text: "Solicitações, respostas e arquivos compartilhados em um só lugar." }),
+            el("dt", { text: "Arquivos do seu projeto" }),
+            el("dd", { text: "Visualize e baixe os documentos que a CONFENGE disponibiliza para você." }),
           ]),
           el("div", {}, [
-            el("dt", { text: "Inteligência de mercado" }),
-            el("dd", { text: "Oportunidades e referências documentadas para preparar propostas." }),
+            el("dt", { text: "Atendimento" }),
+            el("dd", { text: "Solicitações e respostas da equipe em um só lugar." }),
           ]),
         ]) : null,
       ]),
       el("div", { class: "login__content" }, el("section", { class: "login-card", "aria-labelledby": "login-heading" }, [
         el("h2", { id: "login-heading", text: "Entre na sua conta" }),
-        paragraph("Use o usuário e a senha fornecidos pela CONFENGE.", "login-lead"),
+        paragraph(isAdminPath ? "Use o usuário e a senha da administração." : "Use seu usuário e a senha que você criou.", "login-lead"),
         form,
         el("div", { class: "access-guide" }, [
           el("details", {}, [
             el("summary", { text: "Primeiro acesso" }),
             paragraph(isAdminPath
               ? "Entre com a senha temporária e o código de ativação. Na sequência, escolha uma nova senha."
-              : "Entre com a senha temporária que você recebeu. Na próxima tela, crie sua senha definitiva."),
+              : "Abra o link do convite enviado ao seu e-mail e crie sua senha. Se você recebeu uma senha temporária, entre com ela e crie sua senha definitiva na próxima tela."),
           ]),
           el("div", { class: "access-help" }, [
             el("strong", { text: "Precisa de ajuda para entrar?" }),
@@ -306,13 +339,23 @@
     next.focus();
   }
 
-  const sections = [
-    ["overview", "Início", ""],
-    ["tickets", "Solicitações", "solicitacoes"],
-    ["documents", "Documentos", "documentos"],
-    ["control", isAdminPath ? "Controle Global" : "Oportunidades", "oportunidades"],
-    ...(!isAdminPath ? [["intelligence", "Inteligência", "inteligencia"]] : []),
-  ];
+  let sections = [["overview", "Início", ""]];
+  function sectionsFor(data) {
+    const features = data?.client?.features || {};
+    return isAdminPath ? [
+      ["overview", "Início", ""],
+      ["clients", "Clientes", "clientes"],
+      ["tickets", "Solicitações", "solicitacoes"],
+      ["documents", "Documentos", "documentos"],
+      ["control", "Controle Global", "oportunidades"],
+    ] : [
+      ["overview", "Início", ""],
+      ["tickets", "Solicitações", "solicitacoes"],
+      ["documents", "Documentos", "documentos"],
+      ...(features.control ? [["control", "Oportunidades", "oportunidades"]] : []),
+      ...(features.intelligence ? [["intelligence", "Inteligência", "inteligencia"]] : []),
+    ];
+  }
   const currentView = () => sections.find(([, , hash]) => "#" + hash === location.hash)?.[0] || "overview";
   function shell() {
     const nav = el("nav", { class: "nav", "aria-label": "Navegação do portal" });
@@ -343,13 +386,16 @@
         el("a", { class: "portal-wordmark", href: "/" }, el("img", {
           src: "/assets/logo-confenge-white-500-1677038e.png", alt: "CONFENGE", width: "172", height: "44",
         })),
-        el("div", { class: "account", text: isAdminPath ? "Administração" : session.username }),
-        el("a", { class: "masthead-help", href: supportHref, "aria-label": "Ajuda com o portal", text: "Ajuda" }),
-        signOut,
+        el("div", { class: "account", text: isAdminPath ? "Administração" : session.name || session.username }),
+        viewAs ? null : el("a", { class: "masthead-help", href: supportHref, "aria-label": "Ajuda com o portal", text: "Ajuda" }),
+        viewAs ? link("Voltar à Intranet", "/portal-interno/#clientes", "button button--line") : signOut,
       ]),
       nav,
     ]);
-    const content = el("div", { class: "content" });
+    const content = el("div", { class: "content" }, viewAs ? el("p", { class: "view-as-banner", role: "note" }, [
+      el("strong", { text: "Visualizando como " + (session.name || session.username) }),
+      " — esta é a tela que o cliente vê, em modo somente leitura.",
+    ]) : null);
     const layout = el("div", { class: "app" }, [masthead, content]);
     entryHeader.hidden = true;
     root.replaceChildren(layout);
@@ -363,7 +409,8 @@
     }, [
       el("div", { class: "ticket__main" }, [
         el("strong", { text: title }),
-        el("span", { text: `${labels[ticket.category] || ticket.category} · ${fmtDate(ticket.updatedAt)}` }),
+        el("span", { text: [isAdminPath ? ticket.clientName : null, labels[ticket.category] || ticket.category,
+          fmtDate(ticket.updatedAt)].filter(Boolean).join(" · ") }),
       ]),
       el("div", { class: "ticket__signals" }, [
         el("span", { class: `badge badge--${ticket.status}`, text: clientStatus(ticket.status) }),
@@ -374,13 +421,14 @@
   function documentRow(doc) {
     const heading = doc.title || doc.name;
     const type = doc.name?.split(".").at(-1)?.toUpperCase();
-    const details = [type, doc.size ? Math.ceil(doc.size / 1024) + " KB" : "", fmtDate(doc.createdAt)].filter(Boolean).join(" · ");
+    const details = [isAdminPath ? doc.clientName : null, type, doc.size ? Math.ceil(doc.size / 1024) + " KB" : "",
+      fmtDate(doc.createdAt)].filter(Boolean).join(" · ");
     const entry = el("div", { class: "file-row" });
     const download = button("Baixar", "button--line", async () => {
       const owner = session;
       busy(download, true, "Baixando…");
       try {
-        const response = await fetch(`/api/portal/documents/${encodeURIComponent(doc.id)}`, { credentials: "same-origin" });
+        const response = await fetch(`/api/portal/documents/${encodeURIComponent(doc.id)}`, { credentials: "same-origin", headers: viewHeaders() });
         if (!response.ok) {
           const error = new Error();
           error.status = response.status;
@@ -477,23 +525,31 @@
   function renderOverview(host) {
     const tickets = dashboard.tickets || [];
     const docs = dashboard.documents || [];
+    const clients = dashboard.clients || [];
     const pending = tickets.filter((t) => t.status === "aguardando_cliente").length;
     const unread = tickets.filter((t) => t.unread).length;
     const open = tickets.filter((t) => t.status !== "concluido").length;
     const action = isAdminPath
-      ? button("Ver solicitações", "button--line", () => showView("tickets"))
-      : button("Nova solicitação", "button--primary", () => requestDialog());
+      ? button("Novo cliente", "button--primary", () => clientDialog())
+      : acts() ? button("Nova solicitação", "button--primary", () => requestDialog()) : null;
+    const counts = {
+      clients: clients.length === 1 ? "1 cliente" : clients.length + " clientes",
+      tickets: open ? open + " em andamento" : "Nenhuma em andamento",
+      documents: isAdminPath || !dashboard.client?.files ? docs.length + (docs.length === 1 ? " arquivo disponível" : " arquivos disponíveis")
+        : "Pasta do atendimento" + (docs.length ? " e " + docs.length + (docs.length === 1 ? " arquivo" : " arquivos") : ""),
+      control: dashboard.control ? dashboard.control.rows.length + (dashboard.control.rows.length === 1 ? " oportunidade" : " oportunidades") : "Nenhuma lista publicada",
+    };
     host.append(...[
       el("section", { class: "welcome" }, [
         el("div", {}, [
           paragraph(isAdminPath ? "Painel de atendimento" : "Atendimento CONFENGE", "eyebrow"),
-          el("h1", { text: title, tabindex: "-1" }),
-          paragraph(isAdminPath ? "Acompanhe atendimentos, mensagens e documentos."
-            : "Envie pedidos à equipe, acompanhe as respostas e encontre os arquivos compartilhados com você."),
+          el("h1", { text: isAdminPath ? title : dashboard.client?.name || title, tabindex: "-1" }),
+          paragraph(isAdminPath ? "Cadastre clientes, acompanhe atendimentos e veja o portal de cada cliente."
+            : "Consulte os arquivos do seu atendimento, envie pedidos à equipe e acompanhe as respostas."),
         ]),
         action,
       ]),
-      !isAdminPath && dashboard.recovery?.available && !dashboard.recovery.email
+      acts() && dashboard.recovery?.available && !dashboard.recovery.email
         ? el("section", { class: "recovery-reminder" }, [
             el("div", {}, [el("h2", { text: "Proteja seu acesso" }),
               paragraph("Confirme um e-mail agora para redefinir sua senha sem falar com o suporte.")]),
@@ -502,7 +558,8 @@
       !isAdminPath && (pending || unread)
         ? el("section", { class: "attention" }, [
             el("h2", { text: "Para acompanhar" }),
-            pending ? button(pending === 1 ? "1 solicitação aguarda sua resposta" : pending + " solicitações aguardam sua resposta", "button--line", () => {
+            pending ? button(pending === 1 ? "1 solicitação aguarda " + (viewAs ? "resposta do cliente" : "sua resposta")
+              : pending + " solicitações aguardam " + (viewAs ? "resposta do cliente" : "sua resposta"), "button--line", () => {
               Object.assign(filters.tickets, { query: "", category: "", status: "aguardando_cliente", unread: false });
               showView("tickets");
             }) : null,
@@ -512,28 +569,33 @@
             }) : null,
           ]) : null,
       el("section", { class: "quickstart", "aria-labelledby": "portal-tasks" }, [
-        el("h2", { id: "portal-tasks", text: "O que você quer fazer?" }),
-        el("div", { class: "task-grid" }, taskDefinitions.map(([id, label, description, icon]) => {
-          const count = id === "tickets" ? (open ? open + " em andamento" : "Nenhuma em andamento")
-            : id === "documents" ? docs.length + (docs.length === 1 ? " arquivo disponível" : " arquivos disponíveis")
-            : dashboard.control ? dashboard.control.rows.length + (dashboard.control.rows.length === 1 ? " oportunidade" : " oportunidades") : "Nenhuma lista publicada";
+        el("h2", { id: "portal-tasks", text: isAdminPath ? "Atalhos" : "O que você quer fazer?" }),
+        el("div", { class: "task-grid" }, taskDefinitions().map(([id, label, description, icon]) => {
           const task = link("", "#" + sections.find(([section]) => id === section)[2], "task-card");
           task.append(el("span", { class: "task-icon", text: icon, "aria-hidden": "true" }),
             el("strong", { text: label }), el("span", { text: description }),
-            el("small", { text: count }));
+            el("small", { text: counts[id] }));
           return task;
         })),
       ]),
       el("div", { class: "split grid" }, [
-        section("Solicitações recentes", "Abra uma solicitação para ler a conversa e responder.",
+        section("Solicitações recentes", "Abra uma solicitação para ler a conversa" + (acts() || isAdminPath ? " e responder." : "."),
           tickets.slice(0, 4).map((t) => ticketItem(t, (trigger) => openTicket(t.id, trigger))),
-          !tickets.length && !isAdminPath ? button("Criar primeira solicitação", "button--line", () => requestDialog())
+          !tickets.length && acts() ? button("Criar primeira solicitação", "button--line", () => requestDialog())
             : tickets.length ? button("Ver todas", "button--line", () => showView("tickets")) : null,
           "Nenhuma solicitação ainda. Os pedidos enviados aparecem aqui."),
-        section("Documentos recentes", "Propostas e arquivos compartilhados pela CONFENGE.",
-          docs.slice(0, 4).map(documentRow),
-          docs.length ? button("Ver todos", "button--line", () => showView("documents")) : null,
-          "Ainda não há documentos compartilhados."),
+        isAdminPath
+          ? section("Clientes", "Clientes cadastrados no portal.",
+            clients.slice(0, 5).map((client) => el("div", { class: "file-row" }, [
+              el("div", { class: "file-info" }, [el("strong", { text: client.name }), el("span", { text: clientState(client) })]),
+              link("Ver portal", "/area-do-cliente/?ver=" + encodeURIComponent(client.id), "button button--line"),
+            ])),
+            button("Gerenciar clientes", "button--line", () => showView("clients")),
+            "Nenhum cliente cadastrado. Selecione Novo cliente para começar.")
+          : section("Documentos", "Arquivos do seu atendimento, organizados pela CONFENGE.",
+            docs.slice(0, 4).map(documentRow),
+            docs.length || dashboard.client?.files ? button(dashboard.client?.files ? "Abrir documentos" : "Ver todos", "button--line", () => showView("documents")) : null,
+            dashboard.client?.files ? "Abra Documentos para visualizar e baixar os arquivos da sua pasta." : "Ainda não há documentos compartilhados."),
       ]),
     ].filter(Boolean));
     if (isAdminPath) host.append(adminTools());
@@ -615,7 +677,7 @@
             text: "Ver referência (nova aba)",
           }) : null,
           isAdminPath ? button("Disponibilizar arquivo", "button--soft", () => uploadDialog({ opportunityId: row.id }))
-            : button("Pedir proposta", "button--soft", () => requestDialog(row)),
+            : acts() ? button("Pedir proposta", "button--soft", () => requestDialog(row)) : null,
         ]),
       ])));
       const setPage = (target) => {
@@ -655,10 +717,10 @@
     const tickets = dashboard.tickets || [];
     const state = filters.tickets;
     host.append(pageHeading("Solicitações", "Abra um pedido para acompanhar o andamento, responder à equipe e consultar os documentos relacionados.",
-      !isAdminPath ? button("Nova solicitação", "button--primary", () => requestDialog()) : null));
+      acts() ? button("Nova solicitação", "button--primary", () => requestDialog()) : null));
     if (!tickets.length) {
       host.append(section("Nenhuma solicitação ainda", "Os pedidos enviados ficam organizados aqui.",
-        [], null, isAdminPath ? "Acompanhe por aqui as solicitações recebidas." : "Selecione Nova solicitação para contar à CONFENGE o que você precisa."));
+        [], null, !acts() ? "As solicitações recebidas aparecem aqui." : "Selecione Nova solicitação para contar à CONFENGE o que você precisa."));
       return;
     }
     const filter = (name, all, values, defaultValue) => {
@@ -707,12 +769,16 @@
   function renderDocuments(host) {
     const docs = dashboard.documents || [];
     const state = filters.documents;
-    host.append(pageHeading("Documentos", "Consulte e baixe os arquivos disponibilizados pela CONFENGE.",
-      isAdminPath ? button("Disponibilizar documento", "button--primary", uploadDialog) : null));
+    const drive = !isAdminPath && dashboard.client?.files;
+    host.append(pageHeading("Documentos", drive ? "Visualize e baixe os arquivos do seu atendimento."
+      : "Consulte e baixe os arquivos disponibilizados pela CONFENGE.",
+    isAdminPath ? button("Disponibilizar documento", "button--primary", uploadDialog) : null));
+    if (drive) driveBrowser(host);
     if (!docs.length) {
+      if (drive) return;
       host.append(section("Nenhum documento compartilhado", "Propostas e arquivos aparecerão aqui quando forem disponibilizados.",
         [], null, "Se precisar de um arquivo, abra uma solicitação."));
-      if (!isAdminPath) host.append(button("Solicitar um documento", "button--line", () => requestDialog({}, "documentos")));
+      if (acts()) host.append(button("Solicitar um documento", "button--line", () => requestDialog({}, "documentos")));
       return;
     }
     const query = searchBox("document-search", "Buscar documentos", "Título ou nome do arquivo", state.query);
@@ -728,11 +794,311 @@
     };
     query.addEventListener("input", render);
     host.append(el("section", { class: "card" }, [
+      drive ? el("h2", { class: "card-title", text: "Documentos das solicitações" }) : null,
       el("div", { class: "toolbar" }, [field("Buscar", query),
         button("Limpar busca", "button--line", () => { query.value = ""; render(); query.focus(); })]),
       count, list,
     ]));
     render();
+  }
+
+  function driveBrowser(host) {
+    const state = filters.files;
+    state.stack ||= [{ id: null, name: "Pasta do atendimento" }];
+    const trail = el("nav", { class: "breadcrumb", "aria-label": "Pastas" });
+    const query = searchBox("file-search", "Buscar nesta pasta", "Nome do arquivo", state.query);
+    const count = summaryLine();
+    const list = el("div", { class: "doc-list drive-list" });
+    let items = [];
+    let loading = 0;
+    const fileUrl = (item, action) => `/api/portal/files/${encodeURIComponent(item.id)}/${action}${viewQuery()}`;
+    const row = (item) => {
+      if (item.folder) {
+        const open = el("button", { class: "file-row folder-row", type: "button", onclick: () => {
+          state.stack.push({ id: item.id, name: item.name });
+          state.query = query.value = "";
+          load(true);
+        } }, [
+          el("span", { class: "file-icon", "aria-hidden": "true", text: "▸" }),
+          el("div", { class: "file-info" }, [el("strong", { text: item.name }), el("span", { text: "Pasta" })]),
+        ]);
+        return open;
+      }
+      const details = [fileKind(item), fmtSize(item.size), item.modifiedAt ? "Atualizado em " + fmtDate(item.modifiedAt) : ""]
+        .filter(Boolean).join(" · ");
+      const actions = el("div", { class: "file-actions" }, [
+        item.previewable ? el("a", { class: "button button--soft", href: fileUrl(item, "view"), target: "_blank",
+          rel: "noopener", text: "Visualizar", "aria-label": "Visualizar " + item.name + " (nova aba)" }) : null,
+        item.downloadable ? el("a", { class: "button button--line", href: fileUrl(item, "download"),
+          text: "Baixar", "aria-label": "Baixar " + item.name }) : null,
+      ]);
+      return el("div", { class: "file-row" }, [
+        el("span", { class: "file-icon", "aria-hidden": "true", text: "▤" }),
+        el("div", { class: "file-info" }, [el("strong", { text: item.name }), el("span", { text: details })]),
+        actions,
+      ]);
+    };
+    const render = () => {
+      state.query = query.value;
+      const term = normalize(query.value);
+      const matches = items.filter((item) => normalize(item.name).includes(term));
+      const files = matches.filter((item) => !item.folder).length;
+      const folders = matches.length - files;
+      count.textContent = !items.length ? "Esta pasta está vazia."
+        : [folders ? folders + (folders === 1 ? " pasta" : " pastas") : "", files ? files + (files === 1 ? " arquivo" : " arquivos") : ""]
+          .filter(Boolean).join(" e ") || "Nenhum item corresponde à busca.";
+      list.replaceChildren(...matches.map(row));
+    };
+    const drawTrail = () => {
+      trail.replaceChildren(...state.stack.flatMap((step, index) => {
+        const last = index === state.stack.length - 1;
+        const crumb = last ? el("span", { "aria-current": "page", text: step.name })
+          : button(step.name, "button--text", () => { state.stack.length = index + 1; state.query = query.value = ""; load(true); });
+        return index ? [el("span", { class: "breadcrumb__sep", "aria-hidden": "true", text: "/" }), crumb] : [crumb];
+      }));
+    };
+    async function load(focus = false) {
+      const revision = ++loading;
+      const owner = session;
+      const current = state.stack.at(-1);
+      drawTrail();
+      count.textContent = "Carregando arquivos…";
+      list.replaceChildren();
+      try {
+        const data = await api("/files" + (current.id ? "?folder=" + encodeURIComponent(current.id) : ""));
+        if (revision !== loading || owner !== session || !list.isConnected) return;
+        items = data.items;
+        render();
+        if (focus) count.focus();
+      } catch (error) {
+        if (revision !== loading || !list.isConnected) return;
+        if (error.status === 404 && state.stack.length > 1) {
+          state.stack = [state.stack[0]];
+          return load(focus);
+        }
+        count.textContent = "";
+        operationError(error, list.closest(".card"));
+      }
+    }
+    count.tabIndex = -1;
+    query.addEventListener("input", render);
+    host.append(el("section", { class: "card drive-card", "aria-label": "Pasta do atendimento" }, [
+      trail,
+      el("div", { class: "toolbar" }, [field("Buscar nesta pasta", query),
+        button("Limpar busca na pasta", "button--line", () => { query.value = ""; render(); query.focus(); })]),
+      count, list,
+    ]));
+    load();
+  }
+
+  function clientState(client) {
+    if (client.disabled) return "Desativado";
+    if (!client.activated) {
+      return client.pendingInvite ? "Convite enviado em " + fmtDate(client.pendingInvite.createdAt) + " · aguardando o cliente criar a senha"
+        : "Convite pendente";
+    }
+    return client.lastLoginAt ? "Ativo · último acesso em " + fmtDate(client.lastLoginAt) : "Ativo";
+  }
+  const inviteNotice = {
+    sent: (client) => "Convite enviado para " + client.email + ".",
+    failed: () => "O convite não foi enviado. Use Reenviar convite em instantes.",
+    cooldown: () => "Um convite acabou de ser enviado. Aguarde alguns segundos para reenviar.",
+    unavailable: () => "O envio de convites por e-mail não está ativo neste ambiente.",
+    skipped: () => "",
+  };
+
+  function renderClients(host) {
+    const clients = dashboard.clients || [];
+    const drive = dashboard.drive || {};
+    const state = filters.clients;
+    host.append(pageHeading("Clientes", "Cadastre clientes, vincule a pasta do Google Drive e veja o portal como cada cliente vê.",
+      button("Novo cliente", "button--primary", () => clientDialog())));
+    const account = drive.serviceAccount;
+    const copy = account ? button("Copiar e-mail", "button--line", async () => {
+      try {
+        await navigator.clipboard.writeText(account);
+        copy.textContent = "E-mail copiado";
+      } catch {
+        copy.textContent = "Selecione e copie o e-mail";
+      }
+    }) : null;
+    host.append(el("section", { class: "card drive-status" }, drive.configured ? [
+      el("h2", { text: "Google Drive conectado" }),
+      paragraph("Cada cliente vê somente a pasta vinculada a ele. Compartilhe a pasta-mãe dos clientes (ou a pasta de cada cliente) com a conta do portal, como Leitor:"),
+      el("div", { class: "drive-account" }, [el("code", { text: account }), copy]),
+      paragraph("O cliente não recebe acesso ao Drive: ele vê e baixa os arquivos apenas por este portal.", "form-note"),
+    ] : [
+      el("h2", { text: "Google Drive ainda não conectado" }),
+      paragraph("Os clientes podem ser cadastrados normalmente. A pasta de cada um passa a aparecer no portal quando a conta de serviço do Drive estiver configurada no servidor."),
+    ]));
+    if (dashboard.invites === false) {
+      host.append(paragraph("O envio de convites por e-mail não está ativo neste ambiente.", "next-step"));
+    }
+    const query = searchBox("client-search", "Buscar clientes", "Nome, usuário ou e-mail", state.query);
+    const count = summaryLine();
+    const list = el("div", { class: "client-list" });
+    const card = (client) => {
+      const actions = el("div", { class: "actions" }, [
+        !client.disabled ? el("a", { class: "button button--soft", href: "/area-do-cliente/?ver=" + encodeURIComponent(client.id),
+          target: "_blank", rel: "noopener", text: "Ver portal", "aria-label": "Ver o portal de " + client.name + " (nova aba)" }) : null,
+        button("Editar", "button--line", () => clientDialog(client)),
+        !client.activated && !client.disabled ? button("Reenviar convite", "button--line", (event) => resendInvite(client, event.currentTarget)) : null,
+        button("Atividade", "button--line", () => activityDialog(client)),
+        button(client.disabled ? "Reativar" : "Desativar", "button--line", (event) => toggleClient(client, event.currentTarget)),
+      ]);
+      return el("article", { class: "client-card" + (client.disabled ? " client-card--disabled" : "") }, [
+        el("div", { class: "client-card__head" }, [
+          el("h2", { text: client.name }),
+          el("span", { class: "badge " + (client.disabled ? "badge--concluido" : client.activated ? "badge--aberto" : "badge--aguardando_cliente"),
+            text: client.disabled ? "Desativado" : client.activated ? "Ativo" : "Convite pendente" }),
+        ]),
+        el("dl", {}, [
+          el("div", {}, [el("dt", { text: "Usuário" }), el("dd", { text: client.username })]),
+          el("div", {}, [el("dt", { text: "E-mail" }), el("dd", { text: client.email || "Não informado" })]),
+          el("div", {}, [el("dt", { text: "Pasta no Drive" }), el("dd", {}, client.driveFolderId
+            ? el("a", { href: client.driveFolderUrl, target: "_blank", rel: "noopener noreferrer", text: client.driveFolderName || "Abrir pasta" })
+            : "Nenhuma pasta vinculada")]),
+          el("div", {}, [el("dt", { text: "Situação" }), el("dd", { text: clientState(client) })]),
+        ]),
+        actions,
+      ]);
+    };
+    const render = () => {
+      state.query = query.value;
+      const term = normalize(query.value);
+      const matches = clients.filter((client) => [client.name, client.username, client.email].some((value) => normalize(value).includes(term)));
+      count.textContent = matches.length === 1 ? "1 cliente" : matches.length + " clientes";
+      list.replaceChildren(...(matches.length ? matches.map(card)
+        : [paragraph(clients.length ? "Nenhum cliente corresponde à busca." : "Nenhum cliente cadastrado. Selecione Novo cliente para começar.", "empty")]));
+    };
+    query.addEventListener("input", render);
+    host.append(el("section", { class: "card" }, [
+      el("div", { class: "toolbar" }, [field("Buscar", query),
+        button("Limpar busca", "button--line", () => { query.value = ""; render(); query.focus(); })]),
+      count, list,
+    ]));
+    render();
+  }
+  async function refreshClients(message) {
+    if (await refreshDashboard()) {
+      renderView(view);
+      if (message) notify(message);
+    }
+  }
+  async function resendInvite(client, trigger) {
+    busy(trigger, true, "Enviando…");
+    try {
+      const result = await api("/clients/" + encodeURIComponent(client.id) + "/invite", { method: "POST" });
+      await refreshClients(inviteNotice[result.invite](result.client));
+    } catch (error) {
+      operationError(error);
+    } finally {
+      if (trigger.isConnected) busy(trigger, false);
+    }
+  }
+  async function toggleClient(client, trigger) {
+    const disabling = !client.disabled;
+    if (disabling && !window.confirm(`Desativar ${client.name}? O cliente perde o acesso ao portal até ser reativado.`)) return;
+    busy(trigger, true, disabling ? "Desativando…" : "Reativando…");
+    try {
+      await api("/clients/" + encodeURIComponent(client.id), { method: "PATCH", body: JSON.stringify({ disabled: disabling }) });
+      await refreshClients(disabling ? client.name + " foi desativado." : client.name + " foi reativado.");
+    } catch (error) {
+      operationError(error);
+    } finally {
+      if (trigger.isConnected) busy(trigger, false);
+    }
+  }
+  const activityLabels = {
+    client_created: "Cliente cadastrado", client_updated: "Cadastro atualizado", client_disabled: "Acesso desativado",
+    client_enabled: "Acesso reativado", invite_sent: "Convite enviado", invite_failed: "Falha no envio do convite",
+    invite_accepted: "Cliente criou a senha", portal_viewed: "Portal visualizado pela CONFENGE",
+    file_viewed: "Arquivo visualizado", file_downloaded: "Arquivo baixado", document_downloaded: "Documento baixado",
+  };
+  async function activityDialog(client) {
+    try {
+      const { activity } = await api("/clients/" + encodeURIComponent(client.id));
+      dialog({
+        title: el("h2", { text: "Atividade · " + client.name }),
+        body: el("div", { class: "item-list" }, activity.length ? activity.map((event) => el("div", { class: "file-row" }, [
+          el("div", { class: "file-info" }, [
+            el("strong", { text: (activityLabels[event.action] || event.action) + (event.detail?.file ? " · " + event.detail.file : "") }),
+            el("span", { text: (event.actor === "admin" ? "CONFENGE" : "Cliente") + " · " + fmtDate(event.at) }),
+          ]),
+        ])) : paragraph("Nenhuma atividade registrada.", "empty")),
+      });
+    } catch (error) {
+      operationError(error);
+    }
+  }
+  function clientDialog(client = null) {
+    const editing = Boolean(client);
+    const name = el("input", { required: "", maxlength: "120", value: client?.name || "", autocomplete: "organization" });
+    const username = el("input", { required: "", maxlength: "40", pattern: "[A-Za-z0-9][A-Za-z0-9._\\-]{2,39}",
+      value: client?.username || "", autocapitalize: "none", spellcheck: "false", "aria-describedby": "client-username-note" });
+    if (editing) username.disabled = true;
+    const email = el("input", { type: "email", required: "", maxlength: "254", value: client?.email || "", autocapitalize: "none", spellcheck: "false" });
+    const folderChoice = el("select", {}, [el("option", { value: "", text: dashboard.drive?.configured ? "Carregando pastas…" : "Drive não conectado" })]);
+    folderChoice.disabled = true;
+    const folderLink = el("input", { maxlength: "300", placeholder: "https://drive.google.com/drive/folders/…", spellcheck: "false" });
+    const submit = button(editing ? "Salvar alterações" : "Cadastrar e enviar convite", "button--primary", undefined, "submit");
+    const form = el("form", {}, [
+      field("Nome do cliente", name),
+      field("Usuário de acesso", username, el("p", { id: "client-username-note", class: "form-note",
+        text: editing ? "O usuário não muda depois do cadastro." : "De 3 a 40 caracteres, sem espaços. O cliente usa este usuário para entrar." })),
+      field("E-mail do cliente", email, el("p", { class: "form-note",
+        text: editing ? "Ao trocar o e-mail, o cliente precisa confirmá-lo de novo para recuperar a senha." : "O convite para criar a senha é enviado para este endereço." })),
+      field("Pasta do Google Drive", folderChoice, el("p", { class: "form-note",
+        text: client?.driveFolderId ? "Atual: " + (client.driveFolderName || client.driveFolderId) : "Escolha uma pasta compartilhada com o portal ou cole o link abaixo." })),
+      field("Ou cole o link da pasta", folderLink),
+      el("div", { class: "actions" }, [submit, button("Cancelar", "button--line", () => close())]),
+    ]);
+    const close = dialog({ title: el("h2", { text: editing ? "Editar cliente" : "Novo cliente" }), body: form });
+    if (dashboard.drive?.configured) {
+      api("/drive/folders").then(({ folders }) => {
+        if (!form.isConnected) return;
+        folderChoice.replaceChildren(
+          el("option", { value: "", text: client?.driveFolderId ? "Manter a pasta atual" : "Selecione a pasta do cliente" }),
+          ...folders.map((folder) => {
+            const option = el("option", { value: folder.id,
+              text: (folder.parent ? folder.parent + " / " : "") + folder.name + (folder.linkedTo ? " — vinculada a " + folder.linkedTo : "") });
+            if (folder.linkedTo && folder.id !== client?.driveFolderId) option.disabled = true;
+            return option;
+          }),
+        );
+        folderChoice.disabled = false;
+      }).catch(() => {
+        if (!form.isConnected) return;
+        folderChoice.replaceChildren(el("option", { value: "", text: "Não foi possível listar as pastas. Cole o link abaixo." }));
+      });
+    }
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      clearFlash(form);
+      const folder = folderLink.value.trim() || folderChoice.value;
+      const payload = editing ? {
+        ...(name.value.trim() !== client.name ? { name: name.value.trim() } : {}),
+        ...(email.value.trim() !== (client.email || "") ? { email: email.value.trim() } : {}),
+        ...(folder && folder !== client.driveFolderId ? { folder } : {}),
+      } : { name: name.value.trim(), username: username.value.trim(), email: email.value.trim(), folder };
+      if (editing && !Object.keys(payload).length) return close();
+      busy(submit, true, editing ? "Salvando…" : "Cadastrando…");
+      try {
+        const result = await api(editing ? "/clients/" + encodeURIComponent(client.id) : "/clients", {
+          method: editing ? "PATCH" : "POST", body: JSON.stringify(payload),
+        });
+        close();
+        filters.clients = {};
+        if (view !== "clients") showView("clients");
+        await refreshClients(editing ? "Cadastro de " + result.client.name + " atualizado."
+          : [result.client.name + " cadastrado.", inviteNotice[result.invite](result.client)].filter(Boolean).join(" "));
+      } catch (error) {
+        operationError(error, form.isConnected ? form : undefined);
+      } finally {
+        busy(submit, false);
+      }
+    });
   }
 
   function adminTools() {
@@ -809,10 +1175,10 @@
       updateContext();
       const body = el("div", {}, [
         statusLabel,
-        !isAdminPath && ticket.status === "aguardando_cliente"
+        acts() && ticket.status === "aguardando_cliente"
           ? paragraph("A equipe aguarda sua resposta. Leia a conversa e escreva no campo abaixo.", "next-step") : null,
         isAdminPath ? statusEditor(ticket, updateContext) : null,
-        el("h3", { text: "Conversa" }), history, fileList, form,
+        el("h3", { text: "Conversa" }), history, fileList, viewAs ? null : form,
       ]);
       const close = dialog({ title: el("h2", { text: ticket.subject }), body, onClose: () => {
         if (session !== owner || view !== launchView || !app) return;
@@ -950,7 +1316,13 @@
       undefined,
       "submit",
     );
+    const clientChoice = !ticketId && !opportunityId ? el("select", { required: "" }, [
+      el("option", { value: "", text: "Selecione o cliente" }),
+      ...(dashboard.clients || []).filter((client) => !client.disabled)
+        .map((client) => el("option", { value: client.id, text: client.name })),
+    ]) : null;
     const form = el("form", {}, [
+      clientChoice ? field("Cliente", clientChoice) : null,
       field("Arquivo (até 20 MB)", file),
       field("Título", name),
       send,
@@ -964,6 +1336,7 @@
       const selected = file.files[0];
       if (!selected || send.disabled) return;
       if (selected.size > 20 * 1024 * 1024) return flash("O arquivo deve ter até 20 MB.", form);
+      if (clientChoice && !clientChoice.value) return flash("Escolha o cliente que receberá o documento.", form);
       send.disabled = true;
       try {
         await api("/documents", {
@@ -979,6 +1352,7 @@
             ...(opportunityId
               ? { "x-portal-opportunity": encodeURIComponent(opportunityId) }
               : {}),
+            ...(clientChoice ? { "x-portal-client": encodeURIComponent(clientChoice.value) } : {}),
           },
         });
         close();
@@ -1147,6 +1521,58 @@
       }
     });
   }
+  async function startInvite(token) {
+    const launch = entryNavigation;
+    entryState("Abrindo seu convite", "Conferindo o link enviado pela CONFENGE.");
+    let invite;
+    try {
+      invite = await api("/invite", { method: "POST", body: JSON.stringify({ token }) });
+    } catch (error) {
+      if (launch !== entryNavigation) return;
+      if (error.status === 410) {
+        return entryState("O convite não é mais válido",
+          "O link já foi usado ou expirou. Se você já criou sua senha, entre com seu usuário. Se não, peça um novo convite à CONFENGE.",
+          "Ir para o login", () => login("", "", true));
+      }
+      return entryState("Não foi possível abrir o convite", errorMessage(error), "Tentar novamente", () => startInvite(token));
+    }
+    if (launch !== entryNavigation) return;
+    const next = el("input", {
+      id: "portal-invite-password", type: "password", name: "newPassword",
+      required: "", minlength: "14", maxlength: "256", autocomplete: "new-password",
+    });
+    const confirmation = el("input", {
+      id: "portal-invite-confirm", type: "password", name: "confirmPassword",
+      required: "", minlength: "14", maxlength: "256", autocomplete: "new-password",
+    });
+    const submit = button("Criar senha e entrar", "button--primary", undefined, "submit");
+    const form = el("form", { method: "post", action: "/api/portal/invite/accept" }, [
+      el("input", { type: "text", hidden: "", name: "username", autocomplete: "username", value: invite.username }),
+      el("p", { class: "next-step" }, ["Seu usuário: ", el("strong", { text: invite.username })]),
+      passwordField(next, "Crie sua senha", el("p", { class: "form-note", text: "Use pelo menos 14 caracteres." })),
+      passwordField(confirmation, "Confirme a senha"), submit,
+    ]);
+    recoveryPage("Olá, " + invite.name, "Crie sua senha para acessar a Área do Cliente da CONFENGE.", form);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      clearFlash(form);
+      if (next.value.trim().length < 14) return flash("Use pelo menos 14 caracteres na senha.", form);
+      if (next.value !== confirmation.value) return flash("As duas senhas precisam ser iguais.", form);
+      busy(submit, true, "Criando senha…");
+      try {
+        session = await api("/invite/accept", { method: "POST", body: JSON.stringify({ token, newPassword: next.value }) });
+      } catch (error) {
+        if (error.status === 410) {
+          return entryState("O convite não é mais válido", "Peça um novo convite à CONFENGE.", "Ir para o login", () => login("", "", true));
+        }
+        flash(errorMessage(error), form);
+      } finally {
+        busy(submit, false);
+      }
+      if (session) await enterDashboard();
+    });
+  }
   function startEmailConfirmation(token) {
     const confirm = button("Confirmar meu e-mail", "button--primary", async () => {
       if (confirm.disabled) return;
@@ -1168,7 +1594,7 @@
   }
   function takeRecoveryLink() {
     if (isAdminPath) return false;
-    const match = /^#(confirmar-email|redefinir-senha)=(.*)$/.exec(location.hash);
+    const match = /^#(confirmar-email|redefinir-senha|convite)=(.*)$/.exec(location.hash);
     if (!match) return false;
     history.replaceState(null, "", location.pathname);
     entryNavigation++;
@@ -1179,6 +1605,7 @@
     dashboardRefresh++;
     Object.keys(filters).forEach((key) => { filters[key] = {}; });
     if (match[1] === "confirmar-email") startEmailConfirmation(match[2]);
+    else if (match[1] === "convite") startInvite(match[2]);
     else startPasswordReset(match[2]);
     return true;
   }
@@ -1186,7 +1613,18 @@
   function notify(message) {
     if (app) app.feedback.textContent = message;
   }
+  function viewAsEnded(error) {
+    viewAs = null;
+    session = null;
+    dashboard = null;
+    app = null;
+    entryState(error?.status === 404 ? "Cliente não encontrado" : "Entre na Intranet para visualizar este portal",
+      error?.status === 404 ? "Volte à lista de clientes da Intranet e abra o portal novamente."
+        : "A visualização do portal do cliente é aberta a partir da Intranet, com a sua sessão de administração.",
+      "Ir para a Intranet", () => location.assign("/portal-interno/#clientes"));
+  }
   function endSession(message) {
+    if (viewAs || viewAsId) return viewAsEnded({ status: 401 });
     session = null;
     dashboard = null;
     dashboardRefresh++;
@@ -1211,6 +1649,7 @@
   async function load() {
     if (!await refreshDashboard()) return;
     if (!app) {
+      sections = sectionsFor(dashboard);
       app = shell();
       app.feedback = el("p", { class: "app-feedback", role: "status" });
       app.notices = el("div", { class: "notice-region" }, app.feedback);
@@ -1229,7 +1668,7 @@
           busy(refresh, false);
         }
       });
-      app.recoveryButton = !isAdminPath ? button("E-mail de recuperação", "button--line refresh-button", openRecoverySettings) : null;
+      app.recoveryButton = acts() ? button("E-mail de recuperação", "button--line refresh-button", openRecoverySettings) : null;
       app.content.append(el("div", { class: "workspace-tools" }, [
         app.recoveryButton, refresh,
       ]), app.notices, app.outlet);
@@ -1253,8 +1692,9 @@
     if (id === "control") renderControl(app.outlet);
     if (id === "tickets") renderTickets(app.outlet);
     if (id === "documents") renderDocuments(app.outlet);
+    if (id === "clients") renderClients(app.outlet);
     if (id === "intelligence" && window.ConfengeExtraIntelligence) {
-      window.ConfengeExtraIntelligence.render(app.outlet, { api, operationError });
+      window.ConfengeExtraIntelligence.render(app.outlet, { api, operationError, headers: viewHeaders() });
     }
     if (focus) app.outlet.querySelector("h1")?.focus();
   }
@@ -1302,8 +1742,16 @@
   async function start() {
     const launch = ++entryNavigation;
     try {
-      const identity = await api("/session");
+      let identity = await api("/session");
       if (launch !== entryNavigation) return;
+      if (identity.role === "admin" && viewAsId && !viewAs) {
+        viewAs = viewAsId;
+        identity = await api("/session");
+        if (launch !== entryNavigation) return;
+        document.title = "Visualizando " + (identity.name || identity.username) + " | CONFENGE";
+      } else if (viewAsId && identity.role === "client") {
+        history.replaceState(null, "", location.pathname + location.hash);
+      }
       if (identity.role !== requestedRole) {
         const alternate = identity.role === "admin" ? "/portal-interno/" : "/area-do-cliente/";
         const switchRole = async () => {
@@ -1324,6 +1772,7 @@
       await enterDashboard();
     } catch (error) {
       if (launch !== entryNavigation) return;
+      if (viewAsId && (error.status === 401 || error.status === 404)) return viewAsEnded(error);
       if (error.status === 401) return login();
       entryState("Não foi possível verificar seu acesso", errorMessage(error), "Tentar novamente", start);
     }

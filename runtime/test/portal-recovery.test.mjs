@@ -63,10 +63,10 @@ test("recovery requires a confirmed address, sends generic public responses, exp
   const verifyToken = tokenFor(delivery[0]);
   const db = new DatabaseSync(join(directory, "portal.sqlite"), { readOnly: true });
   try {
-    const record = db.prepare("SELECT token_hash FROM recovery_links").get();
+    const record = db.prepare("SELECT token_hash FROM client_links").get();
     assert.equal(record.token_hash, digest(verifyToken));
     assert.notEqual(record.token_hash, verifyToken);
-    const columns = db.prepare("PRAGMA table_info(recovery_links)").all().map((column) => column.name);
+    const columns = db.prepare("PRAGMA table_info(client_links)").all().map((column) => column.name);
     assert.ok(columns.every((name) => !/password|credential/.test(name)));
   } finally { db.close(); }
   assert.equal((await call("/recovery/reset", { token: verifyToken, newPassword: another })).status, 410);
