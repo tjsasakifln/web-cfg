@@ -29,6 +29,11 @@ MAX_FACTS = 3 * 1024 * 1024
 DEFAULT_STATE = Path("/var/lib/confenge-web/contract-news")
 WORK_PREFIX = ".publication-work-"
 ABANDONED_WORK_SECONDS = 3600  # Longer than the production job's 35-minute limit.
+# The producer's crawler shares this filesystem and refuses to write below 50 GiB
+# free; the radar then goes stale and publication stops (2026-11-23..25).
+STORAGE_PATH = Path("/var/lib/postgresql")
+CRAWLER_FLOOR_BYTES = 50 * 1024**3
+HEADROOM_ALARM_BYTES = 64 * 1024**3
 
 
 class RunError(ValueError):
@@ -336,6 +341,17 @@ def run(args: argparse.Namespace) -> dict:
         return result
 
 
+def host_storage(path: Path = STORAGE_PATH) -> dict:
+    """Byte counts only, so a stale radar can be traced to its usual cause."""
+    try:
+        free = shutil.disk_usage(path).free
+    except OSError:
+        return {"status": "unmeasured"}
+    status = ("below_crawler_floor" if free < CRAWLER_FLOOR_BYTES
+              else "low" if free < HEADROOM_ALARM_BYTES else "ok")
+    return {"status": status, "free_bytes": free, "crawler_floor_bytes": CRAWLER_FLOOR_BYTES}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected-release", required=True)
@@ -350,11 +366,13 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = run(args)
+        result["host_storage"] = host_storage()
         print(json.dumps(result, sort_keys=True))
         return 0
     except (RunError, OSError, ValueError, tarfile.TarError, subprocess.TimeoutExpired) as exc:
         code = str(exc) if isinstance(exc, RunError) else "news_operation_failed"
-        print(json.dumps({"status": "error", "code": code, "published_verified": False}))
+        print(json.dumps({"status": "error", "code": code, "published_verified": False,
+                          "host_storage": host_storage()}, sort_keys=True))
         return 1
     finally:
         if args.key_file is not None:
