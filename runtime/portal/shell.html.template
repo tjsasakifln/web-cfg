@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/api/portal/interface.css?v=3">
   <link rel="preload" href="/assets/archivo-var-latin-b19be0f7.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="/assets/portal/intelligence.js?v=2"></script>
-  <script defer src="/assets/portal/portal.js?v=6"></script>
+  <script defer src="/assets/portal/portal.js?v=7"></script>
 </head>
 <body>
   <a class="skip-link" href="#portal-main">Ir para o conteúdo</a>

@@ -1,6 +1,7 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { isPasswordHash } from "./security.mjs";
 
 const require = createRequire(import.meta.url);
 const ticketFields = `t.id, t.category, t.status, t.subject, t.opportunity_id AS opportunityId,
@@ -22,6 +23,15 @@ const parseClient = (row) => row && {
   features: JSON.parse(row.features || "{}"),
 };
 
+export function readPortalSetup(directory) {
+  if (!directory) return {};
+  try { return JSON.parse(readFileSync(join(directory, "setup.json"), "utf8")) ?? {}; }
+  catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  }
+}
+
 export function openPortalStore(directory) {
   const { DatabaseSync } = require("node:sqlite");
   mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -37,6 +47,9 @@ export function openPortalStore(directory) {
       token TEXT PRIMARY KEY, role TEXT NOT NULL REFERENCES accounts(role), expires_at INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at);
+    CREATE TABLE IF NOT EXISTS admin_reset (
+      id INTEGER PRIMARY KEY CHECK(id = 1), token_hash TEXT NOT NULL, expires_at INTEGER NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS tickets (
       id TEXT PRIMARY KEY, category TEXT NOT NULL, status TEXT NOT NULL, subject TEXT NOT NULL,
       opportunity_id TEXT, updated_at TEXT NOT NULL,
@@ -120,22 +133,31 @@ export function openPortalStore(directory) {
       CREATE INDEX IF NOT EXISTS documents_client ON documents(client_id, created_at)`);
     if (one("SELECT value FROM settings WHERE key = 'schema'")?.value >= "2") return;
     const legacy = one("SELECT password FROM accounts WHERE role = 'client'");
-    if (legacy && !one("SELECT id FROM clients WHERE id = ?", legacyClientId)) {
+    // The previous portal could import documents before the customer's first
+    // login. Scope those records even if only the bootstrap was configured.
+    let legacyConfigured = Boolean(legacy);
+    if (!legacyConfigured) {
+      try { legacyConfigured = isPasswordHash(readPortalSetup(directory).client); }
+      catch { /* An unreadable setup must not open customer access. */ }
+    }
+    if (legacyConfigured && !one("SELECT id FROM clients WHERE id = ?", legacyClientId)) {
       const recovery = one("SELECT email, verified_at FROM recovery_addresses WHERE role = 'client'");
       const now = new Date().toISOString();
       write(`INSERT INTO clients (id, username, name, email, email_verified_at, password, features, created_at, updated_at)
         VALUES (?, 'EXTRA', 'EXTRA', ?, ?, ?, ?, ?, ?)`, legacyClientId, recovery?.email ?? null,
-      recovery?.verified_at ?? null, legacy.password, JSON.stringify(legacyFeatures), now, now);
+      recovery?.verified_at ?? null, legacy?.password ?? null, JSON.stringify(legacyFeatures), now, now);
     }
     if (legacy) {
       write(`INSERT OR IGNORE INTO portal_sessions (token, role, client_id, expires_at)
         SELECT token, role, CASE role WHEN 'client' THEN ? END, expires_at FROM sessions WHERE expires_at > ?`,
       legacyClientId, Date.now());
-      write("UPDATE tickets SET client_id = ? WHERE client_id IS NULL", legacyClientId);
-      write("UPDATE documents SET client_id = ? WHERE client_id IS NULL", legacyClientId);
     } else {
       write(`INSERT OR IGNORE INTO portal_sessions (token, role, client_id, expires_at)
         SELECT token, role, NULL, expires_at FROM sessions WHERE role = 'admin' AND expires_at > ?`, Date.now());
+    }
+    if (legacyConfigured) {
+      write("UPDATE tickets SET client_id = ? WHERE client_id IS NULL", legacyClientId);
+      write("UPDATE documents SET client_id = ? WHERE client_id IS NULL", legacyClientId);
     }
     write("INSERT INTO settings (key, value) VALUES ('schema', '2') ON CONFLICT DO UPDATE SET value = excluded.value");
   });
@@ -161,6 +183,9 @@ export function openPortalStore(directory) {
   }
 
   const clientPassword = (clientId) => one("SELECT password FROM clients WHERE id = ?", clientId)?.password ?? null;
+  const validAdminReset = (tokenHash, now) => Boolean(one(
+    "SELECT id FROM admin_reset WHERE id = 1 AND token_hash = ? AND expires_at > ?", tokenHash, now,
+  ));
 
   return {
     close: () => db.close(),
@@ -178,15 +203,39 @@ export function openPortalStore(directory) {
         return true;
       });
     },
+    issueAdminReset(tokenHash, now, expires) {
+      return transaction(() => {
+        write(`INSERT INTO admin_reset (id, token_hash, expires_at) VALUES (1, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET token_hash = excluded.token_hash, expires_at = excluded.expires_at`, tokenHash, expires);
+        write("INSERT INTO audit_events (at, actor, action) VALUES (?, 'operator', 'admin_reset_issued')", new Date(now).toISOString());
+      });
+    },
+    validAdminReset,
+    consumeAdminReset(tokenHash, newHash, now) {
+      return transaction(() => {
+        if (!validAdminReset(tokenHash, now)) return false;
+        write(`INSERT INTO accounts (role, password) VALUES ('admin', ?)
+          ON CONFLICT(role) DO UPDATE SET password = excluded.password`, newHash);
+        // Revoke sessions in both schemas so a rollback cannot revive them.
+        write("DELETE FROM portal_sessions WHERE role = 'admin'");
+        write("DELETE FROM sessions WHERE role = 'admin'");
+        write("DELETE FROM admin_reset WHERE id = 1");
+        write("INSERT INTO audit_events (at, actor, action) VALUES (?, 'admin', 'admin_reset_completed')", new Date(now).toISOString());
+        return true;
+      });
+    },
     // initial is set when the first client logs in with the setup password.
     clientLogin({ clientId, currentHash, newHash, initial, token, now, expires }) {
       return transaction(() => {
         if (initial) {
-          if (one("SELECT id FROM clients WHERE id = ?", clientId)) return false;
-          const stamp = new Date(now).toISOString();
-          write(`INSERT INTO clients (id, username, name, password, features, created_at, updated_at)
-            VALUES (?, ?, ?, NULL, ?, ?, ?)`, clientId, initial.username, initial.name,
-          JSON.stringify(initial.features), stamp, stamp);
+          const pending = one("SELECT password, disabled_at, features FROM clients WHERE id = ?", clientId);
+          if (pending && (pending.disabled_at || pending.password !== null || JSON.parse(pending.features).intelligence !== true)) return false;
+          if (!pending) {
+            const stamp = new Date(now).toISOString();
+            write(`INSERT INTO clients (id, username, name, password, features, created_at, updated_at)
+              VALUES (?, ?, ?, NULL, ?, ?, ?)`, clientId, initial.username, initial.name,
+            JSON.stringify(initial.features), stamp, stamp);
+          }
         } else {
           const client = one("SELECT password, disabled_at FROM clients WHERE id = ?", clientId);
           if (!client || client.disabled_at || client.password !== currentHash) return false;

@@ -1,9 +1,8 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { legacyClientId, legacyFeatures, openPortalStore } from "./store.mjs";
+import { legacyClientId, legacyFeatures, openPortalStore, readPortalSetup } from "./store.mjs";
 import { intelligenceCsv } from "./intelligence.mjs";
 import { DriveError, driveFolderId, isDriveId } from "./drive.mjs";
 import {
@@ -230,14 +229,7 @@ export function createPortal({
     if (!directory) fail(503, "portal_unavailable");
     return store ||= openPortalStore(directory);
   };
-  const getSetup = () => {
-    if (!directory) return {};
-    try { return JSON.parse(readFileSync(join(directory, "setup.json"), "utf8")); }
-    catch (error) {
-      if (error.code === "ENOENT") return {};
-      throw error;
-    }
-  };
+  const getSetup = () => readPortalSetup(directory);
   const needDrive = () => {
     if (!drive?.configured) fail(503, "drive_unavailable");
     return drive;
@@ -305,8 +297,10 @@ export function createPortal({
       }
 
       const credential = db.clientCredential(name);
-      // Before the first login, the migrated customer uses the setup password.
-      const setupHash = !credential && name.toLowerCase() === legacyClientUsername.toLowerCase()
+      // Only the configured, not yet activated legacy customer can bootstrap.
+      const legacyPending = !credential || (credential.id === legacyClientId && credential.password === null
+        && !credential.disabledAt && db.client(legacyClientId)?.features.intelligence === true);
+      const setupHash = legacyPending && name.toLowerCase() === legacyClientUsername.toLowerCase()
         ? getSetup().client : null;
       const initial = isPasswordHash(setupHash);
       const stored = credential?.disabledAt ? null : credential?.password || (initial ? setupHash : null);
@@ -393,6 +387,16 @@ export function createPortal({
   function linkToken(value) {
     if (typeof value !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(value)) fail(410, "invalid_recovery_link");
     return digest(value);
+  }
+  async function redeemAdminReset(req, res, db, now) {
+    gateRecovery(req, now);
+    const { token, newPassword } = await readJson(req, 4096);
+    const tokenHash = linkToken(token);
+    if (!db.validAdminReset(tokenHash, now)) fail(410, "invalid_recovery_link");
+    newPasswordFor(newPassword);
+    const newHash = await hashJob(() => passwordHash(newPassword));
+    if (!db.consumeAdminReset(tokenHash, newHash, clock())) fail(410, "invalid_recovery_link");
+    return send(res, 200, { ok: true });
   }
   async function redeemLink(req, res, db, purpose, now) {
     const { token, newPassword } = await readJson(req, 4096);
@@ -789,6 +793,7 @@ export function createPortal({
         if (op === "/recovery/request") return await requestRecovery(req, res, db, now);
         if (op === "/recovery/confirm") return await redeemLink(req, res, db, "verify", now);
         if (op === "/recovery/reset") return await redeemLink(req, res, db, "reset", now);
+        if (op === "/recovery/admin/reset") return await redeemAdminReset(req, res, db, now);
         if (op === "/invite") return await inviteDetails(req, res, db, now);
         if (op === "/invite/accept") return await redeemLink(req, res, db, "invite", now);
       }

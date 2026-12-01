@@ -196,3 +196,56 @@ test("the single-client database migrates into the first client without losing s
   assert.equal((await call("/files", { cookie })).status, 404);
   assert.equal((await call("/login", { method: "POST", json: { role: "client", username: "extra", password: "Legacy client password" } })).status, 200);
 });
+
+test("preloaded documents and control stay scoped to the legacy customer before its first login", async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "cfg-pending-extra-"));
+  const initial = "Fixture temporary access";
+  const activationCode = "Fixture first admin access";
+  const id = "00000000-0000-0000-0000-000000000020";
+  const content = Buffer.from("%PDF-1.7\nFixture legacy document\n");
+  const legacy = new DatabaseSync(join(directory, "portal.sqlite"));
+  legacy.exec(`
+    CREATE TABLE documents (
+      id TEXT PRIMARY KEY, filename TEXT NOT NULL, title TEXT NOT NULL, ticket_id TEXT, opportunity_id TEXT,
+      created_at TEXT NOT NULL, size INTEGER NOT NULL, checksum TEXT NOT NULL, content BLOB NOT NULL
+    );
+    CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+  `);
+  legacy.prepare("INSERT INTO documents VALUES (?, 'Legado.pdf', 'Documento importado', NULL, NULL, ?, ?, ?, ?)")
+    .run(id, new Date().toISOString(), content.length, "fixture-checksum", content);
+  const control = { rows: [{ id: "fixture", object: "Opportunity fixture" }] };
+  legacy.prepare("INSERT INTO settings VALUES ('control', ?)").run(JSON.stringify(control));
+  legacy.close();
+
+  const hash = await passwordHash(initial);
+  const { call, cookieFor } = await harness(t, { directory, setup: {
+    client: hash, admin: hash, adminActivation: digest(activationCode),
+  } });
+  const admin = cookieFor(await call("/login", { method: "POST", json: {
+    role: "admin", username: "admincfg", password: initial, activationCode, newPassword: "Fixture active admin password",
+  } }));
+  const pending = (await (await call("/clients", { cookie: admin })).json()).clients[0];
+  assert.equal(pending.id, "extra");
+  assert.equal(pending.activated, false);
+  const headers = { "X-Portal-View-As": "extra" };
+  const view = await (await call("/dashboard", { cookie: admin, headers })).json();
+  assert.deepEqual(view.documents.map(({ id }) => id), [id]);
+  assert.deepEqual(view.control, control);
+  assert.equal((await call("/documents/" + id, { cookie: admin, headers })).status, 200);
+  assert.equal((await call("/dashboard?ver=extra")).status, 401);
+
+  const signin = (password, newPassword) => call("/login", { method: "POST", json: {
+    role: "client", username: "EXTRA", password, newPassword,
+  } });
+  await call("/clients/extra", { method: "PATCH", cookie: admin, json: { disabled: true } });
+  assert.equal((await signin(initial)).status, 401);
+  await call("/clients/extra", { method: "PATCH", cookie: admin, json: { disabled: false } });
+  assert.equal((await signin(initial)).status, 409);
+  const active = await signin(initial, "Fixture active client password");
+  assert.equal(active.status, 200);
+  const client = cookieFor(active);
+  const dashboard = await (await call("/dashboard", { cookie: client })).json();
+  assert.deepEqual(dashboard.documents, view.documents);
+  assert.deepEqual(dashboard.control, view.control);
+  assert.equal((await signin(initial)).status, 401);
+});

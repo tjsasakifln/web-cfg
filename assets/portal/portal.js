@@ -895,7 +895,7 @@
     if (client.disabled) return "Desativado";
     if (!client.activated) {
       return client.pendingInvite ? "Convite enviado em " + fmtDate(client.pendingInvite.createdAt) + " · aguardando o cliente criar a senha"
-        : "Convite pendente";
+        : client.email ? "Convite pendente" : "Aguardando primeiro acesso";
     }
     return client.lastLoginAt ? "Ativo · último acesso em " + fmtDate(client.lastLoginAt) : "Ativo";
   }
@@ -942,7 +942,7 @@
         !client.disabled ? el("a", { class: "button button--soft", href: "/area-do-cliente/?ver=" + encodeURIComponent(client.id),
           target: "_blank", rel: "noopener", text: "Ver portal", "aria-label": "Ver o portal de " + client.name + " (nova aba)" }) : null,
         button("Editar", "button--line", () => clientDialog(client)),
-        !client.activated && !client.disabled ? button("Reenviar convite", "button--line", (event) => resendInvite(client, event.currentTarget)) : null,
+        !client.activated && !client.disabled && client.email ? button("Reenviar convite", "button--line", (event) => resendInvite(client, event.currentTarget)) : null,
         button("Atividade", "button--line", () => activityDialog(client)),
         button(client.disabled ? "Reativar" : "Desativar", "button--line", (event) => toggleClient(client, event.currentTarget)),
       ]);
@@ -950,7 +950,7 @@
         el("div", { class: "client-card__head" }, [
           el("h2", { text: client.name }),
           el("span", { class: "badge " + (client.disabled ? "badge--concluido" : client.activated ? "badge--aberto" : "badge--aguardando_cliente"),
-            text: client.disabled ? "Desativado" : client.activated ? "Ativo" : "Convite pendente" }),
+            text: client.disabled ? "Desativado" : client.activated ? "Ativo" : client.email ? "Convite pendente" : "Primeiro acesso pendente" }),
         ]),
         el("dl", {}, [
           el("div", {}, [el("dt", { text: "Usuário" }), el("dd", { text: client.username })]),
@@ -1408,7 +1408,7 @@
     entryHeader.hidden = false;
     const title = el("h1", { text: heading, tabindex: "-1" });
     root.replaceChildren(el("section", { class: "startup recovery-page" }, [
-      paragraph("Área do Cliente · CONFENGE", "eyebrow"), title, paragraph(description), form,
+      paragraph(isAdminPath ? "Intranet · CONFENGE" : "Área do Cliente · CONFENGE", "eyebrow"), title, paragraph(description), form,
       el("div", { class: "startup-links" }, [
         button("Voltar ao login", "button--line", () => login("", "", true)),
         link("Ainda precisa de ajuda?", supportHref),
@@ -1488,7 +1488,7 @@
       }
     });
   }
-  function startPasswordReset(token) {
+  function startPasswordReset(token, admin = false) {
     const next = el("input", {
       id: "portal-reset-password", type: "password", name: "newPassword",
       required: "", minlength: "14", maxlength: "256", autocomplete: "new-password",
@@ -1498,10 +1498,13 @@
       required: "", minlength: "14", maxlength: "256", autocomplete: "new-password",
     });
     const submit = button("Salvar nova senha", "button--primary", undefined, "submit");
-    const form = el("form", { method: "post", action: "/api/portal/recovery/reset" }, [
+    const operation = admin ? "admin/reset" : "reset";
+    const form = el("form", { method: "post", action: "/api/portal/recovery/" + operation }, [
       passwordField(next, "Nova senha"), passwordField(confirmation, "Confirme a nova senha"), submit,
     ]);
-    recoveryPage("Redefinir senha", "Crie uma senha com pelo menos 14 caracteres. As sessões abertas serão encerradas.", form);
+    recoveryPage(admin ? "Redefinir senha da Intranet" : "Redefinir senha",
+      admin ? "Crie uma senha de pelo menos 14 caracteres para admincfg. As sessões da Intranet serão encerradas."
+        : "Crie uma senha com pelo menos 14 caracteres. As sessões abertas serão encerradas.", form);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (submit.disabled) return;
@@ -1510,11 +1513,12 @@
       if (next.value !== confirmation.value) return flash("As duas senhas precisam ser iguais.", form);
       busy(submit, true, "Salvando…");
       try {
-        await recoveryPost("reset", { token, newPassword: next.value });
-        entryState("Senha atualizada", "Entre com a nova senha para continuar.", "Entrar", () => login("", "", true));
+        await recoveryPost(operation, { token, newPassword: next.value });
+        entryState("Senha atualizada", "Entre com a nova senha para continuar.", "Entrar", () => login("", admin ? "admincfg" : "", true));
       } catch (error) {
         if (error.status === 410) {
-          entryState("O link não é mais válido", "Peça um novo link para redefinir sua senha.", "Pedir novo link", () => recoveryRequest());
+          entryState("O link não é mais válido", "Peça um novo link para redefinir sua senha.",
+            admin ? "Voltar ao login" : "Pedir novo link", admin ? start : () => recoveryRequest());
         } else flash(errorMessage(error), form);
       } finally {
         busy(submit, false);
@@ -1593,8 +1597,8 @@
     recoveryPage("Confirmar e-mail de recuperação", "Confirme este endereço para poder criar uma nova senha se perder o acesso.", confirm);
   }
   function takeRecoveryLink() {
-    if (isAdminPath) return false;
-    const match = /^#(confirmar-email|redefinir-senha|convite)=(.*)$/.exec(location.hash);
+    const pattern = isAdminPath ? /^#(redefinir-admin)=(.*)$/ : /^#(confirmar-email|redefinir-senha|convite)=(.*)$/;
+    const match = pattern.exec(location.hash);
     if (!match) return false;
     history.replaceState(null, "", location.pathname);
     entryNavigation++;
@@ -1606,7 +1610,7 @@
     Object.keys(filters).forEach((key) => { filters[key] = {}; });
     if (match[1] === "confirmar-email") startEmailConfirmation(match[2]);
     else if (match[1] === "convite") startInvite(match[2]);
-    else startPasswordReset(match[2]);
+    else startPasswordReset(match[2], isAdminPath);
     return true;
   }
 

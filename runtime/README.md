@@ -251,6 +251,23 @@ verificação e hashes de links ficam no SQLite persistente do portal.
 O cadastro é aditivo. Voltar a um release anterior preserva a nova senha
 porque a autenticação continua usando a mesma tabela de contas.
 
+### Recuperar o acesso à Intranet
+
+O usuário `admincfg` entra em `/portal-interno/`. A recuperação não usa
+o formulário ou o e-mail de recuperação dos clientes. No host, um operador
+autorizado roda, com o usuário do serviço e o Node do runtime:
+
+```sh
+node /opt/confenge-web/current/runtime/portal/issue-admin-reset.mjs /var/lib/confenge-web/portal
+```
+
+Compartilhe o link retornado somente com o responsável pela conta. O link
+vence em 60 minutos, vale uma vez e substitui um link anterior. A senha
+só muda quando o responsável escolhe uma nova na Intranet. A conclusão
+ativa `admincfg` caso ainda não exista, revoga apenas as sessões
+administrativas e usa a mesma tabela de credenciais legível no rollback.
+A emissão e a conclusão são registradas sem guardar o link ou a senha.
+
 ## Clientes da Área do Cliente e arquivos no Google Drive
 
 A Intranet (`/portal-interno/#clientes`) cadastra clientes sem novo deploy:
@@ -290,7 +307,9 @@ Sem a variável, o portal continua funcionando e a Intranet indica que o Drive
 não está conectado. A primeira conta de cliente (EXTRA) é migrada
 automaticamente, com senha, e-mail de recuperação, solicitações e documentos;
 a tabela antiga de contas continua recebendo a senha dessa conta para que um
-rollback ao release anterior preserve o acesso.
+rollback ao release anterior preserve o acesso. Se a EXTRA já foi configurada,
+mas ainda não entrou, os documentos importados ficam ligados à conta
+pendente, que pode ser conferida na Intranet sem ativá-la.
 
 ## Environment variables
 

@@ -6,7 +6,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { intelligenceView } from "../portal/intelligence.mjs";
 import { createPortal } from "../portal/server.mjs";
-import { digest, passwordHash } from "../portal/security.mjs";
+import { digest, passwordHash, randomToken } from "../portal/security.mjs";
+import { openPortalStore } from "../portal/store.mjs";
 
 const fixtureInitial = "Fixture temporary password";
 const fixturePassword = "Fixture definitive password";
@@ -71,8 +72,31 @@ async function setup(t, { readIntelligence } = {}) {
       body: json ? JSON.stringify(json) : body,
     });
   const pageFor = (options = {}) => browser.newPage({ viewport: { width: 390, height: 844 }, ...options });
-  return { origin, call, pageFor, mail };
+  return { directory, origin, call, pageFor, mail };
 }
+
+test("an owner recovery link opens the Intranet and activates admincfg with a private password", { timeout: 60_000 }, async (t) => {
+  const { directory, origin, pageFor } = await setup(t);
+  const store = openPortalStore(directory);
+  const token = randomToken();
+  const now = Date.now();
+  store.issueAdminReset(digest(token), now, now + 60_000);
+  store.close();
+
+  const page = await pageFor();
+  await page.goto(origin + "/portal-interno/#redefinir-admin=" + token);
+  await waitFor(page.getByRole("heading", { name: "Redefinir senha da Intranet" }));
+  assert.equal(new URL(page.url()).hash, "");
+  await page.getByLabel("Nova senha", { exact: true }).fill(fixturePassword);
+  await page.getByLabel("Confirme a nova senha", { exact: true }).fill(fixturePassword);
+  await page.getByRole("button", { name: "Salvar nova senha" }).click();
+  await waitFor(page.getByRole("heading", { name: "Senha atualizada" }));
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  assert.equal(await page.getByLabel("Usuário").inputValue(), "admincfg");
+  await page.getByLabel("Senha", { exact: true }).fill(fixturePassword);
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await waitFor(page.getByRole("navigation", { name: "Navegação do portal" }).getByRole("link", { name: "Clientes" }));
+});
 
 test("customer portal supports first access, a full request, opportunity and document workflows on mobile", { timeout: 60_000 }, async (t) => {
   const { origin, call, pageFor } = await setup(t);
