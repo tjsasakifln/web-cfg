@@ -102,6 +102,14 @@ try {
   const csv = offExport.csv;
   assert.match(csv, /"'  =formula <img src=x onerror=alert\(1\)>"/, "CSV escapes leading-space formula"); assert.match(csv, /"https:\/\/pncp\.gov\.br\/app\/contratos\/46068425000133\/2026\/9335"/);
   assert.match(await page.$eval("#radar-export-note", (e) => e.textContent), /Consulta e rankings são livres.*1 crédito.*2 exportações de cortesia por mês/i);
+  // Usage steps carry the tool name only: never the search, the entity or a record.
+  const usage = () => page.evaluate(() => window.dataLayer.filter((e) => /^tool_(view|start|complete|download)$/.test(e.event)));
+  const first = await usage();
+  const count = (events, name) => events.filter((e) => e.event === name).length;
+  assert.deepEqual(["tool_view", "tool_start", "tool_download"].map((name) => count(first, name)), [1, 1, 1]);
+  assert.ok(count(first, "tool_complete") >= 1);
+  assert.ok(first.every((e) => e.tool === "radar-mercado-publico"));
+  assert.doesNotMatch(JSON.stringify(first), /limpeza|formula|pncp|46068425000133/i);
   const walletPage = await browser.newPage();
   await walletPage.evaluateOnNewDocument(() => {
     window.__radarWalletEnabled = true;
@@ -126,9 +134,12 @@ try {
   mkdirSync(join(root, "build/reports/market-radar"), { recursive: true }); await page.screenshot({ path: join(root, "build/reports/market-radar/desktop-1280.png"), fullPage: true });
   await page.setViewport({ width: 375, height: 820 }); geometry = await targetGeometry(); assert.equal(geometry.overflow, true); assert.ok(geometry.heights.length > 0 && geometry.heights.every((height) => height >= 43), `mobile dynamic targets: ${geometry.heights.join(",")}`); await page.screenshot({ path: join(root, "build/reports/market-radar/mobile-375.png"), fullPage: true }); await page.setViewport({ width: 1280, height: 900 });
   const submit = async (q) => { await page.$eval("#radar-q", (e, value) => { e.value = value; }, q); await page.$eval("#market-radar-form", (e) => e.requestSubmit()); };
+  const completedBeforeFailures = await page.evaluate(() => window.dataLayer.filter((e) => e.event === "tool_complete").length);
   await submit("old"); await submit("new"); await page.waitForFunction(() => document.querySelector("#radar-result-title").textContent.includes("new")); await new Promise((resolve) => setTimeout(resolve, 150)); assert.match(await page.$eval("#radar-result-title", (e) => e.textContent), /new/, "late response cannot replace newer result");
   await submit("failure"); await page.waitForFunction(() => document.querySelector("#radar-status").textContent.includes("Não foi possível")); assert.equal(await page.$eval("#radar-results", (e) => e.hidden), true, "503 not empty result");
   await submit("timeout"); await page.waitForFunction(() => document.querySelector("#radar-status").textContent.includes("demorou demais")); assert.equal(await page.$eval("#radar-results", (e) => e.hidden), true, "timeout terminal state");
   await submit("stale"); await page.waitForFunction(() => document.querySelector("#radar-status").textContent.includes("atrasada")); assert.equal(await page.$eval("#radar-results", (e) => e.hidden), true, "stale fails closed");
+  assert.equal(await page.evaluate(() => window.dataLayer.filter((e) => e.event === "tool_complete").length), completedBeforeFailures + 1,
+    "only the successful 'new' query completes; failure, timeout and stale do not");
   console.log("market-radar browser checks passed");
 } finally { await browser.close(); server.closeAllConnections?.(); await new Promise((resolve) => server.close(resolve)); }

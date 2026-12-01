@@ -11,6 +11,11 @@ const amount = value => Number.isFinite(value) ? reais.format(value)+(byId('unit
 const grade = value => ({1:'I',2:'II',3:'III'}[value] ?? (value===0 ? 'Sem enquadramento' : 'Pendente'));
 const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const engine = async () => state.engine ??= await import('./engine/client.mjs');
+let started = false;
+// The tool name is the only property: never the sample, a column, a value or a result.
+const measure = name => { try { window.confengeTrack?.(name, {tool:'modela-memoria'}); } catch {} };
+const measureStart = () => { if (!started) { started = true; measure('tool_start'); } };
+measure('tool_view');
 const draft = tabDraft('confenge.modela.regressao.v1', () => ({version:state.draftVersion, settings:projectSettings()}), () => state.loading || state.running,
   (text, error) => status('draft-status', text, error));
 
@@ -88,6 +93,7 @@ function resetSample() {
   byId('unit').value='BRL';status('sample-status','CSV ou XLSX de até 8 MB.');
 }
 async function loadSample(statusId, message, read, apply) {
+  measureStart();
   const request=++state.request;
   state.loading=true;draft.refreshGuard();
   status(statusId,message);
@@ -234,6 +240,7 @@ byId('model-form').onsubmit=async event=>{
   invalidate();const rev=state.revision;
   const selected=[...byId('features').querySelectorAll('input:checked')].map(input=>input.value);
   if(!selected.length){status('run-status','Marque pelo menos uma variável explicativa.',true);return;}
+  measureStart();
   const subject=Object.fromEntries([...byId('subject').querySelectorAll('input')].map(x=>[x.name,x.valueAsNumber]));
   const params={rows:state.dataset.rows,target:byId('target').value,features:selected,subject,unit:byId('unit').value,targetScale:byId('target-scale').value,logFeatures:logFeatures()};
   state.running=true;byId('run').disabled=true;byId('cancel').hidden=false;
@@ -244,6 +251,7 @@ byId('model-form').onsubmit=async event=>{
     const result=await worker.calculate(params);if(rev!==state.revision)return;
     if(!Number.isFinite(result.point))throw new Error((result.issues||[]).join(' ')||'O modelo não produziu estimativa. Revise a amostra e as variáveis.');
     state.analysis=result;state.tested=params;renderResult(result);status('run-status','Cálculo concluído.');
+    measure('tool_complete');
     byId('resultado').hidden=false;byId('resultado').querySelector('h2').focus({preventScroll:true});byId('resultado').scrollIntoView({block:'start'});
   } catch(error) {if(rev===state.revision)status('run-status',error.message||'Falha no cálculo. Revise a amostra e tente novamente.',true);}
   finally{if(rev===state.revision){state.running=false;byId('run').disabled=false;byId('cancel').hidden=true;draft.refreshGuard();}}
@@ -305,6 +313,7 @@ const exportAttempts = new WeakMap();
 function saveMemory(blob) {
   const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='modela-pro-memoria.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
+  measure('tool_download');
 }
 async function exportIdFor(analysis, payload) {
   if(exportAttempts.has(analysis))return exportAttempts.get(analysis);

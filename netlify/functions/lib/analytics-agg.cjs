@@ -115,8 +115,12 @@ function aggregateEvents(events, opts) {
         const dimensions = admitted.event.props;
         const key = `${day}|${dimensions.tool_id}`;
         if (!toolCommerce.has(key)) toolCommerce.set(key, { day, tool_id: dimensions.tool_id, steps: {} });
-        const steps = toolCommerce.get(key).steps;
-        steps[dimensions.step] = (steps[dimensions.step] || 0) + 1;
+        const row = toolCommerce.get(key);
+        row.steps[dimensions.step] = (row.steps[dimensions.step] || 0) + 1;
+        if (dimensions.step === "export_failed" && dimensions.failure_reason) {
+          row.failure_reasons ||= {};
+          row.failure_reasons[dimensions.failure_reason] = (row.failure_reasons[dimensions.failure_reason] || 0) + 1;
+        }
       }
     }
 
