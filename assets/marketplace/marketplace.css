@@ -119,3 +119,26 @@
 .market-guide .market-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .market-guide a:not(.button){color:var(--green-700,#2d6f2d);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:720px){.market-guide .market-steps{grid-template-columns:1fr}}
+
+.market-demand{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:start;gap:var(--space-12);margin-top:var(--space-8);padding-block:var(--space-8);border-block:1px solid var(--rule);scroll-margin-top:var(--space-12)}
+.market-demand h2{font-size:var(--text-h2);margin-bottom:var(--space-4)}
+.market-demand-guide{margin-top:var(--space-4)}
+.market-demand-form{padding:var(--space-6);gap:var(--space-3)}
+.market-demand>#formulario-contato{order:0}
+.market-demand-form legend{padding:0;margin-bottom:var(--space-3);font-weight:700;color:var(--ink)}
+.market-demand-form .form-hint{margin:0}
+.market-demand-form .form-status.is-error{border-left-color:#b42318;color:#8d2018}
+.market-demand-form .form-status.is-ok{border-left-color:var(--green-700)}
+.no-js .market-demand-form>:not(noscript){display:none}
+.market-profile-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);list-style:none;padding:0;max-width:52rem}
+.market-profile-progress li{padding-block:var(--space-2);border-top:3px solid var(--rule);color:var(--muted);font-size:var(--text-small)}
+.market-profile-progress [data-complete=true]{border-color:var(--green-700)}
+.market-profile-progress [aria-current=step]{border-color:var(--ink);color:var(--ink);font-weight:700}
+.market-profile-sharing{max-width:52rem;padding:var(--space-4);margin-block:var(--space-4);background:var(--soft)}
+.market-profile-sharing label{margin-top:var(--space-3)}
+.market-profile-extras{border:1px solid var(--line);padding:0 var(--space-4)}
+.market-profile-extras summary{cursor:pointer;min-height:44px;padding-block:var(--space-3);color:var(--ink);font-weight:650}
+.market-profile-extras[open]{padding-bottom:var(--space-4)}
+.market-profile-extras .market-form-pair{margin-bottom:var(--space-3)}
+@media(max-width:900px){.market-demand{grid-template-columns:1fr;gap:var(--space-6)}}
+@media(max-width:620px){.market-demand-form{padding:var(--space-4)}.market-profile-progress{gap:var(--space-2)}}

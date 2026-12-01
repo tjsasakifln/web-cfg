@@ -9,6 +9,10 @@ valor, comissão e prazo, aceite de uma revisão específica, pagamento,
 entrega, aceite da entrega e uma avaliação de 1 a 5. Perfil preenchido não é
 aprovação profissional. O operador revisa o registro e as atribuições antes
 de publicar; editar o perfil retira essa aprovação até nova conferência.
+É possível revisar e publicar com pagamentos desabilitados. Para localizar
+os perfis enviados, use `npm run review:queue` com acesso privado à base.
+Ele retorna apenas a contagem pendente, IDs internos e data de envio, sem
+alterar nenhum perfil. No container, siga o [runbook de operação](../../docs/marketplace/operations.md#3-migrar-e-preparar-os-registros-técnicos).
 
 ## Estado de entrega
 
