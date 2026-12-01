@@ -6621,7 +6621,7 @@
           "pre_form_value": "Descreva a sua necessidade. Você recebe um protocolo após o registro da solicitação.",
           "pre_form_value_visible": true,
           "field_purpose": {
-            "visible_text": "Para começar, informe o tipo e a descrição da demanda, seu nome e um canal de retorno.",
+            "visible_text": "Descreva a demanda e informe seu nome e um canal de retorno. Se souber, escolha o tipo de serviço.",
             "visible": true,
             "required": [
               "estagio",

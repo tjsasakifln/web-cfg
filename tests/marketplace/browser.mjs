@@ -283,7 +283,8 @@ try {
   // Move like a keyboard visitor before resetting scroll for audit screenshots.
   await page.keyboard.press('Tab');
   const intake = '#formulario-contato';
-  assert.match(await page.$eval(`${intake} textarea`, node => node.placeholder), /garagem infiltra/);
+  assert.equal(await page.$eval(`${intake} select`, node => node.value), 'ainda não sei qual serviço');
+  assert.match(await page.$eval(`${intake} textarea`, node => node.placeholder), /O que precisa avançar/);
   const formFollowsExplanation = () => page.evaluate(() => document.querySelector('#formulario-contato').getBoundingClientRect().top
     >= document.querySelector('#market-demand-title').getBoundingClientRect().bottom);
   await page.setViewport({ width: 390, height: 844 });

@@ -195,7 +195,7 @@
       <p class="market-demand-guide">Veja também <a href="/conteudos/como-contratar-engenheiro/" data-event-name="cta_click" data-cta-id="profissionais-guia-contratar" data-cta-position="client_section">o que conferir antes de contratar um engenheiro</a>.</p>
     </div>
     <form id="formulario-contato" class="contact-form market-form market-demand-form card" name="diagnostico-confenge" method="post" action="/api/web/lead" aria-labelledby="market-demand-title" novalidate data-capture-form data-ajax="true" data-success-inline="true" data-cta-id="marketplace-demand-submit" data-form-contract="next-state/v1" data-next-state-profile="marketplace_triage" data-runtime-profile="shared_lead_form_v1" data-receipt-required="true"><p class="form-hint" data-form-value>Descreva a sua necessidade. Você recebe um protocolo após o registro da solicitação.</p>
-<p class="form-hint" data-field-purpose>Para começar, informe o tipo e a descrição da demanda, seu nome e um canal de retorno.</p>
+<p class="form-hint" data-field-purpose>Descreva a demanda e informe seu nome e um canal de retorno. Se souber, escolha o tipo de serviço.</p>
 <noscript><p class="form-hint form-nojs-note">Sem JavaScript, este formulário não envia. Use o <a href="https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Vim%20pela%20p%C3%A1gina%20Profissionais%20e%20quero%20descrever%20uma%20demanda%20de%20engenharia.">WhatsApp</a> ou o <a href="mailto:tiago.sasaki@confenge.com.br">e-mail</a> ao lado.</p></noscript>
 <input type="hidden" name="form-name" value="diagnostico-confenge">
       <input type="hidden" name="origem" value="/profissionais/">
@@ -208,14 +208,13 @@
         <legend>Dados da demanda</legend>
         <label for="estagio">Que tipo de ajuda você procura?
           <select id="estagio" name="estagio" required>
-            <option value="" selected disabled>Selecione</option>
+            <option value="ainda não sei qual serviço" data-journey="outro" selected>Ainda não sei, preciso de orientação</option>
             <option value="projeto, revisão ou compatibilização" data-journey="projeto">Projeto, revisão ou compatibilização</option>
             <option value="quantitativos ou orçamento" data-journey="orcamento">Quantitativos ou orçamento</option>
             <option value="obra ou imóvel para inspecionar ou documentar" data-journey="obra">Vistoria, inspeção ou documentação</option>
             <option value="avaliação de imóvel" data-journey="avaliacao">Avaliação de imóvel</option>
             <option value="perícia, assistência técnica ou avaliação" data-journey="pericia">Perícia ou assistência técnica</option>
             <option value="segurança do trabalho" data-journey="sst">Segurança do trabalho</option>
-            <option value="ainda não sei qual serviço" data-journey="outro">Ainda não sei, preciso de orientação</option>
           </select>
         </label>
         <label for="mensagem">O que você precisa resolver?<textarea id="mensagem" name="mensagem" rows="4" minlength="10" maxlength="2000" aria-describedby="market-demand-brief-hint" placeholder="Ex.: a garagem infiltra quando chove. Preciso entender a causa antes do reparo." required></textarea></label>

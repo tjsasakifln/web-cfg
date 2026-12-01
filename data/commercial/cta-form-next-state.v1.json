@@ -172,7 +172,7 @@
       "next_useful_state": "O protocolo confirma o recebimento privado da demanda pela CONFENGE, que usa o contato informado para alinhar o próximo passo. Nenhum prestador é acionado automaticamente.",
       "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação no formulário",
       "pre_form_value": "Descreva a sua necessidade. Você recebe um protocolo após o registro da solicitação.",
-      "field_purpose": "Para começar, informe o tipo e a descrição da demanda, seu nome e um canal de retorno.",
+      "field_purpose": "Descreva a demanda e informe seu nome e um canal de retorno. Se souber, escolha o tipo de serviço.",
       "format_hint": "",
       "boundary": "O envio não gera cobrança ou compromisso de contratação."
     },

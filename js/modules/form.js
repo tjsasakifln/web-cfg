@@ -93,7 +93,7 @@
         }
         if (mensagemEl) {
           const placeholder = (fit && fit.placeholder)
-            || (b2gQualificationEl && ladder ? B2G_MENSAGEM_PLACEHOLDER : defaultMensagemPlaceholder);
+            || (ladder ? B2G_MENSAGEM_PLACEHOLDER : defaultMensagemPlaceholder);
           mensagemEl.setAttribute('placeholder', placeholder || defaultMensagemPlaceholder);
         }
         // A dica da escada continua sendo escrita apenas quando o visitante

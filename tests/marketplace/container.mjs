@@ -95,6 +95,9 @@ async function main() {
   assert.match(process.env.GITHUB_RUN_ATTEMPT || '', /^\d+$/);
   assert.ok(!process.env.DOCKER_HOST || process.env.DOCKER_HOST === 'unix:///var/run/docker.sock', 'Remote Docker is forbidden');
   assert.ok(!process.env.DOCKER_CONTEXT || process.env.DOCKER_CONTEXT === 'default', 'A remote Docker context is forbidden');
+  const publishesImage = process.env.GITHUB_EVENT_NAME === 'push' && process.env.GITHUB_REF === 'refs/heads/main';
+  const revision = process.env.GITHUB_SHA || '';
+  if (publishesImage) assert.match(revision, /^[a-f0-9]{40}$/);
   const suffix = `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}-${randomBytes(6).toString('hex')}`;
   const project = `confenge-marketplace-ci-${suffix}`;
   assert.match(project, /^confenge-marketplace-ci-\d+-\d+-[a-f0-9]{12}$/);
@@ -114,6 +117,10 @@ async function main() {
   console.log(`Disposable Compose project: ${project}`);
   try {
     await run('Checking Docker Compose', 'docker', ['compose', 'version', '--short'], { env });
+    if (publishesImage) {
+      const head = (await run('Confirming the exact main commit', 'git', ['rev-parse', 'HEAD'], { env, quiet: true })).trim();
+      assert.equal(head, revision);
+    }
     // The production generator still requires a registry digest. This explicit
     // non-resolving CI placeholder is never used as an image: only this process
     // overrides MARKETPLACE_IMAGE with the unique locally built tag above.
@@ -137,7 +144,8 @@ async function main() {
     assert.equal(redis.hostname, 'redis'); assert.ok(redis.password);
     await compose('Validating the production Compose without printing configuration', ['config', '--quiet']);
     composeConfigured = true;
-    await run('Building the actual pruned production image', 'docker', ['build', '--pull', '--progress=plain', '--tag', image, '--file', join(root, 'apps/engineering-marketplace/Dockerfile'), join(root, 'apps/engineering-marketplace')], { env, timeout: 900000 });
+    const provenance = publishesImage ? ['--label', `org.opencontainers.image.revision=${revision}`] : [];
+    await run('Building the actual pruned production image', 'docker', ['build', '--pull', '--progress=plain', '--tag', image, ...provenance, '--file', join(root, 'apps/engineering-marketplace/Dockerfile'), join(root, 'apps/engineering-marketplace')], { env, timeout: 900000 });
     await compose('Starting isolated PostgreSQL and Redis', ['up', '-d', '--wait', '--wait-timeout', '150', 'postgres', 'redis'], { timeout: 240000 });
     await compose('Migrating with the compiled production CLI', ['run', '--rm', '-T', '--no-deps', 'tools', 'db:migrate'], { timeout: 300000 });
     const first = parseSetup(await compose('Seeding compiled production infrastructure', ['run', '--rm', '-T', '--no-deps', 'tools', 'exec', './src/scripts/setup.js'], { timeout: 240000 }));
@@ -200,6 +208,11 @@ const url = 'http://127.0.0.1:9000/store/engineering/config';
 })().catch(() => { console.error('Private configuration verification failed.'); process.exitCode = 1; });
 ` });
     console.log('Production container checks passed: compiled/pruned image, migrations, idempotent seed, restricted API/worker, PostgreSQL/Redis and authenticated database readiness. No payment provider was configured.');
+    if (publishesImage) {
+      // The workflow exports this exact tested image after the disposable tag
+      // and Compose project are removed. No test database or env is saved.
+      await run('Keeping the tested image for release', 'docker', ['image', 'tag', image, `confenge-engineering-marketplace:release-${revision}`], { env });
+    }
   } catch (error) {
     failure = error;
   } finally {
@@ -217,7 +230,7 @@ const url = 'http://127.0.0.1:9000/store/engineering/config';
       try { await compose('Removing only the disposable CI project and its volumes', ['down', '--volumes', '--remove-orphans', '--timeout', '20'], { timeout: 120000 }); }
       catch (error) { failure ||= error; }
     }
-    try { await run('Removing the local CI image', 'docker', ['image', 'rm', '--force', image], { env, quiet: true, timeout: 30000 }); }
+    try { await run('Removing the disposable image tag', 'docker', ['image', 'rm', image], { env, quiet: true, timeout: 30000 }); }
     catch { /* A failed build may never have created this exclusive image. */ }
     await rm(directory, { recursive: true, force: true });
   }
