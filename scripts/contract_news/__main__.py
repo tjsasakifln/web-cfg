@@ -1,4 +1,4 @@
-"""python3 -m scripts.contract_news {generate,check}."""
+"""python3 -m scripts.contract_news {generate,check,source-state,release-reserve}."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from .core import MAX_INPUT_BYTES, NewsError, editorial_scope
-from .pipeline import Settings, check_publication, generate, read_json, source_state
+from .pipeline import Settings, check_publication, generate, read_json, release_reserve, source_state
 
 
 def main() -> int:
@@ -25,6 +25,15 @@ def main() -> int:
     create.add_argument("--max-calls-per-day", type=int, default=12)
     create.add_argument("--max-attempts-per-record", type=int, default=1)
     create.add_argument("--timeout", type=int, default=120)
+    for command in (create, reserve := commands.add_parser("release-reserve")):
+        # Contingencies for days without a new story (ADR-NEWS-001, 30/11/2026).
+        command.add_argument("--reserve-max", type=int, default=3)
+        command.add_argument("--release-from-hour", type=int, default=18)
+    create.add_argument("--repairs-per-attempt", type=int, default=1)
+    create.add_argument("--transient-retries", type=int, default=1)
+    reserve.add_argument("--state-dir", type=Path, default=Path("/var/lib/confenge-web/contract-news/private"))
+    reserve.add_argument("--output-dir", type=Path, default=Path("/var/lib/confenge-web/contract-news/public"))
+    reserve.add_argument("--force", action="store_true", help="release even before --release-from-hour")
     check = commands.add_parser("check")
     check.add_argument("--input", required=True, type=Path)
     state = commands.add_parser("source-state")
@@ -38,6 +47,13 @@ def main() -> int:
             result = source_state(args.state_dir)
             if args.include_editorial_scope:
                 result["editorial_scope"] = editorial_scope()
+        elif args.command == "release-reserve":
+            settings = Settings(
+                state_dir=args.state_dir, output_dir=args.output_dir,
+                enabled=os.environ.get("CONFENGE_NEWS_ENABLED") == "1",
+                reserve_max=args.reserve_max, release_from_hour=args.release_from_hour,
+            )
+            result = release_reserve(settings, force=args.force)
         else:
             settings = Settings(
                 state_dir=args.state_dir, output_dir=args.output_dir,
@@ -46,6 +62,8 @@ def main() -> int:
                 max_calls_per_day=args.max_calls_per_day,
                 max_attempts_per_record=args.max_attempts_per_record,
                 timeout=args.timeout, model=os.environ.get("CONFENGE_NEWS_MODEL") or None,
+                repairs_per_attempt=args.repairs_per_attempt, transient_retries=args.transient_retries,
+                reserve_max=args.reserve_max, release_from_hour=args.release_from_hour,
             )
             result = generate(read_json(args.input, MAX_INPUT_BYTES), settings,
                               api_key=os.environ.get("OPENAI_API_KEY", ""), dry_run=args.dry_run)
