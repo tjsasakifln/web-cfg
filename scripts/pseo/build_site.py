@@ -412,6 +412,10 @@ _MENU_LOAD_RECOVERY = f"<script>{MENU_LOAD_RECOVERY_BODY}</script>"
 _MAIN_SCRIPT_SRC_RE = re.compile(
     r'(?is)(<script\b[^>]*\bsrc=["\'])/script\.js(?:\?[^"\']*)?(["\'])'
 )
+_MARKETPLACE_MODULE = "/assets/marketplace/marketplace.mjs"
+_MARKETPLACE_MODULE_SRC_RE = re.compile(
+    r'(?is)(<script\b[^>]*\bsrc=["\'])' + re.escape(_MARKETPLACE_MODULE) + r'(?:\?[^"\']*)?(["\'])'
+)
 
 
 def _has_behaviour_script(html: str) -> bool:
@@ -644,6 +648,25 @@ def fingerprint_main_script(public_root: Path) -> dict[str, str | int]:
         "files": files,
         "references": references,
     }
+
+
+def fingerprint_marketplace_module(public_root: Path) -> str | None:
+    """Prevent a newly loaded marketplace page from using the cached old module."""
+    page = public_root / "profissionais/index.html"
+    if not page.is_file():
+        return None
+    module = public_root / _MARKETPLACE_MODULE.lstrip("/")
+    fingerprint = hashlib.sha256(module.read_bytes()).hexdigest()[:16]
+    src = f"{_MARKETPLACE_MODULE}?v={fingerprint}"
+    html = page.read_text(encoding="utf-8")
+    rewritten, count = _MARKETPLACE_MODULE_SRC_RE.subn(
+        lambda match: f"{match.group(1)}{src}{match.group(2)}", html
+    )
+    if count != 1:
+        raise RuntimeError(f"marketplace_module_reference_count:{count}")
+    if rewritten != html:
+        page.write_text(rewritten, encoding="utf-8")
+    return src
 
 
 def is_lead_capture_html(html: str) -> bool:
@@ -926,6 +949,12 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:  # noqa: BLE001
         errors.append(f"main_script_fingerprint_failed:{exc}")
 
+    marketplace_module_src: str | None = None
+    try:
+        marketplace_module_src = fingerprint_marketplace_module(ROOT / PUBLIC_DIR_NAME)
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"marketplace_module_fingerprint_failed:{exc}")
+
     # Minify the PUBLIC copies of the tool scripts (_site/assets/js/*.js only;
     # source assets/js/ stays readable and untouched) before the publish tree
     # is hashed below. Fail-closed like the em-dash scrub: an unminified
@@ -1058,6 +1087,7 @@ def main(argv: list[str] | None = None) -> int:
         "prototype_isolation": prototype_isolation,
         "turnstile": turnstile_config,
         "main_script_fingerprint": main_script_fingerprint,
+        "marketplace_module_src": marketplace_module_src,
         "responsive_html": responsive_html,
         "search_metadata": search_metadata,
         "article_word_counts": {"final_metadata_updated": len(final_word_counts)},

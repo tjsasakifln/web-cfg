@@ -209,8 +209,10 @@ function setSession(session) {
   state.profileLoaded = false;
   $('#market-request-list').replaceChildren();
   $('#market-profile-form').reset(); $('#market-profile-form > fieldset').disabled = true;
-  $('#market-profile-extras').open = false;
-  $('#market-profile-progress').hidden = true;
+  // A previous page can briefly outlive a release in a visitor's cache.
+  const extras = $('#market-profile-extras'), progress = $('#market-profile-progress');
+  if (extras) extras.open = false;
+  if (progress) progress.hidden = true;
   setProfileShareLink(); status($('#market-profile-visibility'));
   $('#market-password').value = '';
   $('#market-account-name').textContent = ''; $('#market-account-email').textContent = '';
@@ -393,7 +395,8 @@ function populateProfile(provider) {
   const form = $('#market-profile-form'), profile = provider.profile || {};
   for (const key of ['name','description','website_url','phone']) form.elements.namedItem(key).value = provider[key] || '';
   for (const key of ['city','uf','registration','registration_board','portfolio_url']) form.elements.namedItem(key).value = profile[key] || (key === 'registration_board' ? 'CREA' : '');
-  $('#market-profile-extras').open = Boolean(provider.website_url || provider.phone || profile.portfolio_url);
+  const extras = $('#market-profile-extras');
+  if (extras) extras.open = Boolean(provider.website_url || provider.phone || profile.portfolio_url);
   for (const key of ['modalities','specialties']) for (const input of form.querySelectorAll(`input[name="${key}"]`)) input.checked = Array.isArray(profile[key]) && profile[key].includes(input.value);
   form.elements.namedItem('consent').checked = false;
   showProfileVisibility(provider);
@@ -402,20 +405,23 @@ function showProfileVisibility(provider) {
   const submitted = Boolean(provider.profile?.registration && provider.profile?.specialties?.length);
   const published = submitted && provider.verified === true && provider.status === 'open';
   const progress = $('#market-profile-progress');
-  for (const [index, step] of Array.from(progress.children).entries()) {
-    step.dataset.complete = String(index === 0 || (index === 1 && submitted) || published);
-    if (!published && index === (submitted ? 2 : 1)) step.setAttribute('aria-current', 'step');
-    else step.removeAttribute('aria-current');
+  if (progress) {
+    for (const [index, step] of Array.from(progress.children).entries()) {
+      step.dataset.complete = String(index === 0 || (index === 1 && submitted) || published);
+      if (!published && index === (submitted ? 2 : 1)) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    }
+    progress.hidden = false;
   }
-  progress.hidden = false;
   status($('#market-profile-visibility'), published ? 'Seu perfil está publicado na busca.'
     : submitted ? 'Perfil em revisão. Ele aparece na busca depois da aprovação.'
       : 'Preencha os dados profissionais abaixo e envie o perfil para revisão.');
   setProfileShareLink(published ? provider.id : null);
 }
 function setProfileShareLink(id) {
-  const href = id && PUBLIC_PROFILE_ID.test(id) ? `/profissionais/${PROFILE_HASH}${id}` : '';
   const link = $('#market-profile-public-link');
+  if (!link) return;
+  const href = id && PUBLIC_PROFILE_ID.test(id) ? `/profissionais/${PROFILE_HASH}${id}` : '';
   if (href) link.setAttribute('href', href); else link.removeAttribute('href');
   $('#market-profile-sharing').hidden = !href;
   const fallback = $('#market-profile-copy-fallback');
@@ -626,8 +632,8 @@ $('#market-back-search').addEventListener('click', () => {
   if (window.location.hash.startsWith(PROFILE_HASH)) history.replaceState(history.state, '', window.location.pathname + window.location.search);
   ($('#market-search-form').hidden ? $('#market-tab-search') : $('#market-query')).focus();
 });
-$('#market-profile-extras').addEventListener('invalid', () => { $('#market-profile-extras').open = true; }, true);
-$('#market-profile-copy').addEventListener('click', async () => {
+$('#market-profile-extras')?.addEventListener('invalid', event => { event.currentTarget.open = true; }, true);
+$('#market-profile-copy')?.addEventListener('click', async () => {
   const link = $('#market-profile-public-link');
   const href = link.getAttribute('href');
   if (!href) return;
