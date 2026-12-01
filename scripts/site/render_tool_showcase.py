@@ -396,11 +396,23 @@ def catalogue(html: str, data: dict) -> str:
 </ul>
 </section>
 <div class="container ts-end" id="metodo">
-<h2>Da ferramenta à decisão</h2>
-<p data-tool-decision>Comece pela tarefa que você tem em mãos e use um arquivo de exemplo quando houver. Nas ferramentas de contratos, o resultado separa fato, cálculo, inferência e o que ainda é desconhecido. Quando o caso pede uma entrega completa, cada grupo leva ao serviço correspondente: medição e orçamento, revisão e compatibilização, projetos de cada disciplina ou contratos de obras públicas. Usar uma ferramenta não é etapa obrigatória para pedir um serviço.</p>
-<p>Para seguir com o caso, conheça o <a href="/quantitativos-orcamento-obras/">levantamento de quantitativos e orçamento</a>, a <a href="/revisao-tecnica-projetos-engenharia/">revisão técnica de projetos</a>, a <a href="/compatibilizacao-projetos-engenharia/">compatibilização de projetos</a>, os <a href="/projetos/">projetos de engenharia por disciplina</a>, a <a href="/avaliacao-imoveis-urbanos/">avaliação profissional de imóveis</a> ou a <a href="/servicos-obras-publicas/">engenharia de contratos de obras públicas</a>.</p>
+<h2>Do resultado na tela à entrega de engenharia</h2>
+<p data-tool-decision>Comece pela tarefa que você tem em mãos e use um arquivo de exemplo quando houver. Nas ferramentas de contratos, o resultado separa fato, cálculo, inferência e o que ainda é desconhecido. Usar uma ferramenta não é etapa obrigatória para pedir um serviço.</p>
+<div>
+<p>Quando o resultado precisa virar trabalho de engenharia, a CONFENGE conduz do levantamento à entrega técnica:</p>
+<ul>
+<li><a href="/quantitativos-orcamento-obras/">Levantamento de quantitativos e orçamento</a> com memória de cálculo.</li>
+<li><a href="/revisao-tecnica-projetos-engenharia/">Revisão técnica de projetos</a> com os achados localizados por documento e revisão.</li>
+<li><a href="/compatibilizacao-projetos-engenharia/">Compatibilização de projetos</a> com as interferências registradas e os ajustes conduzidos com os autores.</li>
+<li><a href="/projetos/">Projetos de engenharia por disciplina</a>.</li>
+<li><a href="/avaliacao-imoveis-urbanos/">Avaliação profissional de imóveis</a>, em laudo ou análise preliminar conforme a finalidade.</li>
+<li><a href="/servicos-obras-publicas/">Engenharia de contratos de obras públicas</a>.</li>
+</ul>
+<p>Conte o que precisa resolver, o local, o prazo e o que já tem, mesmo incompleto. A conversa inicial serve para preparar a proposta, com os trabalhos, as entregas, o prazo e os honorários.</p>
+</div>
+<a href="/triagem-tecnica/">Solicitar proposta</a>
 <p>Responsável técnico: <a href="/especialista/tiago-jun-sasaki/">Engº Tiago Sasaki</a> · <a href="/triagem-tecnica/#corrigir-o-site">Encontrou um erro?</a></p>
-<a href="/diagnostico-b2g-expansao/" data-cta-id="ferramentas-hub-diagnostico-expansao" data-cta-position="hub_tools" data-route-family="ferramentas" data-asset-id="ferramentas-hub" data-asset-family="tool" data-journey="operacao">Conhecer o Diagnóstico de Expansão no Mercado Público</a>
+<p><a href="/diagnostico-b2g-expansao/" data-cta-id="ferramentas-hub-diagnostico-expansao" data-cta-position="hub_tools" data-route-family="ferramentas" data-asset-id="ferramentas-hub" data-asset-family="tool" data-journey="operacao">Conhecer o Diagnóstico de Expansão no Mercado Público</a></p>
 </div>
 {share_panel(HUB, 'Ferramentas de engenharia online', 'catalogo', [])}
 </main>'''

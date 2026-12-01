@@ -96,7 +96,7 @@
         ]
       },
       "scope_title": "Estruturas, instalações, infraestrutura e coordenação.",
-      "scope_intro": "O escopo combina as disciplinas necessárias ao empreendimento, com responsabilidade e critérios de entrega definidos para cada frente.",
+      "scope_intro": "Veja qual frente o seu empreendimento pede: estrutura, instalações, implantação e redes ou a integração entre disciplinas. A proposta combina as frentes necessárias, com responsabilidade e critérios de entrega definidos para cada uma.",
       "scope_groups": [
         {
           "label": "Prática",
@@ -280,7 +280,10 @@
           "title": "Terceirização de projetos de engenharia"
         }
       ],
-      "service_type": "Elaboração e coordenação de projetos de engenharia"
+      "service_type": "Elaboração e coordenação de projetos de engenharia",
+      "deliverables_title": "O que você recebe e como usar.",
+      "deliverables_intro": "Cada documento é emitido para um uso: decidir o sistema, aprovar, orçar, contratar ou executar. A proposta fixa a fase, os formatos e as revisões.",
+      "proposal_body": "Diga a finalidade ou o que quer construir ou adaptar, o local, a fase e os documentos que já tem. Você não precisa saber quais disciplinas contratar: a proposta define disciplinas, entregas e condições."
     },
     {
       "id": "structures",
@@ -1314,7 +1317,7 @@
           }
         ]
       },
-      "proposal_title": "Converse com a CONFENGE sobre a sua necessidade de engenharia.",
+      "proposal_title": "Conte o que precisa projetar, orçar, inspecionar ou resolver.",
       "technical_panel": {
         "label": "CONFENGE",
         "title": "Engenharia organizada para cada contratação.",
@@ -1334,13 +1337,13 @@
           }
         ]
       },
-      "scope_title": "Especialidades coordenadas para cada objeto.",
-      "scope_intro": "A empresa reúne diferentes especialidades por contratação, com atribuições, interfaces e responsabilidades definidas para o objeto.",
+      "scope_title": "O que você pode contratar com a CONFENGE.",
+      "scope_intro": "A CONFENGE elabora projetos, orçamentos, avaliações e documentação de segurança do trabalho, realiza inspeções, presta assistência técnica em perícias e apoia licitações e contratos de obras públicas.",
       "scope_groups": [
         {
-          "label": "Posicionamento",
+          "label": "Áreas",
           "title": "Engenharia, Perícias e Inteligência Técnica",
-          "body": "Uma única marca pública acolhe projetos, avaliações técnicas, documentação e demandas ligadas a obras públicas e privadas.",
+          "body": "Projetos, avaliações técnicas, documentação e demandas ligadas a obras públicas e privadas, atendidos por uma única empresa.",
           "items": [
             "Projetos e coordenação",
             "Perícias e assistência técnica",
@@ -1348,9 +1351,9 @@
           ]
         },
         {
-          "label": "Organização",
-          "title": "Equipe estruturada conforme o objeto",
-          "body": "Especialistas são mobilizados segundo disciplinas, complexidade e exigências profissionais do objeto.",
+          "label": "Quem trabalha no seu caso",
+          "title": "Profissionais definidos pelo objeto",
+          "body": "Disciplinas, complexidade e exigências profissionais definem a equipe.",
           "items": [
             "Responsáveis identificados",
             "Interfaces conduzidas",
@@ -1358,9 +1361,9 @@
           ]
         },
         {
-          "label": "Relação",
-          "title": "Clareza de contratação",
-          "body": "A proposta registra objeto, entregas, dependências e responsáveis.",
+          "label": "Antes de contratar",
+          "title": "O que a proposta deixa por escrito",
+          "body": "Objeto, entregas, dependências e responsáveis.",
           "items": [
             "Escopo verificável",
             "Revisões controladas",
@@ -1370,19 +1373,19 @@
       ],
       "deliverables": [
         {
-          "title": "Leitura do objeto",
-          "body": "A demanda é analisada antes de selecionar disciplinas, profissionais e método.",
-          "use": "formar uma proposta que responda à situação real"
+          "title": "Proposta definida a partir da sua situação",
+          "body": "A proposta traz o trabalho, as entregas, o prazo e os honorários.",
+          "use": "contratar sabendo o que será feito"
         },
         {
-          "title": "Estrutura de trabalho",
+          "title": "Condução com responsáveis e marcos",
           "body": "Responsáveis, interfaces, entregas e marcos são definidos para a contratação específica.",
-          "use": "dar ao contratante uma coordenação clara, com papéis e interfaces explicitados"
+          "use": "acompanhar o trabalho e saber quem responde por cada parte"
         },
         {
-          "title": "Conclusão técnica documentada",
-          "body": "O resultado toma a forma adequada: projeto, relatório, memória, matriz, parecer técnico ou outro entregável nomeado.",
-          "use": "sustentar a decisão para a qual o trabalho foi contratado"
+          "title": "Documento técnico para o seu uso",
+          "body": "Pranchas, memórias, planilhas, relatório, laudo ou parecer, conforme o contratado.",
+          "use": "construir, contratar, intervir ou fundamentar uma posição técnica"
         }
       ],
       "interfaces_title": "Um ponto de coordenação para reunir decisões e entregas.",
@@ -1453,7 +1456,10 @@
           "label": "Institucional",
           "title": "Imprensa e pesquisa"
         }
-      ]
+      ],
+      "deliverables_title": "O que você recebe em cada contratação.",
+      "deliverables_intro": "Você sabe o que será feito, quem responde e como usar o resultado.",
+      "proposal_body": "Envie a finalidade, a fase, o local e as referências que já possui, mesmo incompletas. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta."
     },
     {
       "id": "project-outsourcing",
@@ -1552,12 +1558,12 @@
         },
         {
           "title": "Capacidade e prioridade",
-          "body": "A cadência é revista com base na fila real e nos marcos, sem promessa ilimitada de alocação."
+          "body": "A cadência é revista a cada ciclo, com base na fila real e nos marcos."
         }
       ],
       "technical_review": {
         "title": "Uma contratação que se integra à produção do escritório.",
-        "body": "A produção externa precisa acompanhar os padrões técnicos e o fluxo de decisão da equipe contratante. O alinhamento inicial define o trabalho e evita referências concorrentes durante as revisões.",
+        "body": "Uma disciplina produzida fora do padrão da sua equipe tende a voltar como retrabalho. Por isso, nomenclatura, versão de referência e quem aprova cada revisão são definidos no alinhamento inicial, antes do desenvolvimento.",
         "label": "Critérios para a produção contratada",
         "rows": [
           {
@@ -1580,11 +1586,13 @@
       "requirements": [
         "Estimativa de volume, cadência, disciplinas, padrões internos e ferramentas desejadas."
       ],
+      "proposal_title": "Conte quais disciplinas e que volume precisa produzir.",
+      "proposal_body": "Envie as disciplinas, o volume, o prazo desejado e o padrão de entrega da sua equipe, mesmo incompletos. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.",
       "market_intelligence_bridge": {
-        "before_link": "Para escolher empresas com objetos contratuais compatíveis com a sua capacidade técnica, o ",
+        "before_link": "Para encontrar clientes e parceiros com contratos compatíveis com a sua capacidade técnica, em uma seleção documental por disciplina e território, veja o ",
         "link_label": "mapeamento de clientes e parceiros",
         "href": "/inteligencia/orgaos/",
-        "after_link": " entrega uma seleção documental por disciplina e território. Para produzir uma obrigação de projeto já definida, solicite a terceirização técnica nesta página."
+        "after_link": "."
       },
       "questions": [
         {

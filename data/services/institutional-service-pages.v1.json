@@ -708,7 +708,7 @@
         "items": [
           [
             "Banco de quantitativos",
-            "Código, disciplina, elemento, localização, origem, revisão, critério, unidade, expressão e quantidade."
+            "Código, disciplina, elemento, localização, origem, revisão, critério, unidade, expressão e quantidade, para localizar a origem de uma diferença."
           ],
           [
             "Memória de medição",
@@ -716,11 +716,11 @@
           ],
           [
             "Planilha orçamentária",
-            "Serviços, composições, insumos, preços, encargos, BDI, fontes e data-base no nível contratado."
+            "Serviços, composições, insumos, preços, encargos, BDI, fontes e data-base no nível contratado, para ver quais itens formam o total."
           ],
           [
             "Relatório de revisão ou equalização",
-            "Divergências, lacunas, escopos comparados e recomendações para decisão."
+            "Divergências, lacunas e escopos comparados, com recomendações sobre o que ajustar ou esclarecer antes de decidir."
           ]
         ]
       },
@@ -799,7 +799,7 @@
       },
       "contact": {
         "title": "Solicite uma proposta de quantitativos ou orçamento.",
-        "intro": "Diga se precisa elaborar o orçamento, revisar uma planilha ou comparar propostas. Informe o município, o tipo de obra e os documentos disponíveis. Se o projeto ainda é preliminar, uma planilha existente ou um resumo do escopo já permite iniciar a conversa.",
+        "intro": "Diga se precisa elaborar o orçamento, revisar uma planilha ou comparar propostas. Informe o município, o tipo de obra e os documentos disponíveis. Se o projeto ainda é preliminar, uma planilha existente ou um resumo do escopo já permite iniciar a conversa. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, base de preços e formato de entrega.",
         "boundary": "Referências não sigilosas podem ser compartilhadas por WhatsApp ou e-mail. Arquivos controlados, planilhas sensíveis ou documentos de contratação seguem pelo canal adequado ao projeto. O tratamento dos dados segue a Política de Privacidade.",
         "prep": [
           [
@@ -859,7 +859,7 @@
         ],
         "kicker": "Consistência do orçamento",
         "title": "Uma base técnica comum para comparar, contratar e controlar.",
-        "intro": "Construtora, empresa de engenharia, escritório de projeto e contratante público precisam relacionar o custo ao escopo efetivamente previsto. A organização considera as disciplinas, as frentes de execução e a finalidade da contratação.",
+        "intro": "Duas propostas com totais diferentes podem estar orçando escopos diferentes: um item entra em uma e falta na outra, ou muda a unidade e o critério de medição. Para construtora, empresa de engenharia, escritório de projeto ou contratante público, o trabalho liga cada quantidade ao projeto, à revisão e ao critério de medição, por disciplina e frente de execução, conforme a finalidade da contratação.",
         "items": [
           {
             "title": "Quantidades vinculadas ao projeto",
@@ -1577,7 +1577,7 @@
       "faq": {
         "kicker": "Dúvidas de contratação",
         "title": "Antes de solicitar a proposta",
-        "intro": "Respostas para delimitar a necessidade, sem antecipar uma conclusão sobre um imóvel não examinado.",
+        "intro": "Finalidade, vistoria, custo, prazo e validade do laudo. Você pode pedir a proposta mesmo com informações parciais.",
         "items": [
           [
             "Posso pedir um laudo de avaliação de imóvel para inventário ou partilha?",
@@ -1615,8 +1615,8 @@
         "engagement"
       ],
       "contact": {
-        "title": "Solicite uma proposta para o seu caso.",
-        "intro": "Informe o objeto, a finalidade, o município e o prazo desejado. A conversa inicial identifica o escopo e as informações necessárias, sem exigir o envio imediato de documentos.",
+        "title": "Solicite a proposta de avaliação do seu imóvel.",
+        "intro": "Informe o objeto, a finalidade, o município e o prazo desejado. A conversa inicial identifica o escopo e as informações necessárias, sem exigir o envio imediato de documentos. Com essas informações, a proposta indica o que precisa ser levantado.",
         "boundary": "Materiais sigilosos são recebidos por canal reservado, após a verificação de conflito e as permissões pertinentes. O tratamento de dados segue a Política de Privacidade.",
         "prep": [
           [
@@ -1903,6 +1903,7 @@
         }
       ],
       "process": {
+        "cta": "Contar a situação do condomínio",
         "kicker": "Como contratar",
         "title": "A proposta nasce da decisão, dos acessos e das entregas necessárias.",
         "intro": "Não é preciso chegar com o serviço nomeado nem com todos os documentos. O primeiro contato preserva o contexto e permite delimitar o trabalho antes do recebimento de material sensível.",
@@ -1921,7 +1922,7 @@
           ],
           [
             "Condução e entrega",
-            "Registros de campo e documentos são analisados; conclusões, pendências e encaminhamentos chegam em formato adequado à decisão do condomínio."
+            "Registros de campo e documentos são analisados. Você recebe as entregas nomeadas na proposta. Na inspeção, o relatório localiza as manifestações, reúne fotografias e medidas e aponta prioridades e o que ainda precisa ser verificado. Na disputa, quesitos e manifestação ligam cada ponto ao documento ou à constatação. Na reforma ou manutenção, a documentação registra o que existe e o que deve ser corrigido ou desenvolvido."
           ],
           [
             "Responsabilidade técnica",
@@ -1947,12 +1948,12 @@
             "Quando há disputa, a inspeção e a documentação técnica podem alimentar quesitos, diligência e manifestação da parte dentro do escopo acordado."
           ],
           [
-            "Governança da decisão",
+            "Quem decide e quem recebe",
             "A proposta registra interlocutores e entregas para síndico, conselho, administradora, advogado e responsáveis técnicos, conforme o caso, sem presumir quem pode aprovar sozinho."
           ]
         ]
       },
-      "coverage": "A prioridade comercial desta frente é a Grande Florianópolis. A conversa inicial e a leitura documental podem ocorrer a distância. Quando o trabalho depende de campo, o município, os acessos, a logística, a disponibilidade de visita e as formalidades profissionais são confirmados na proposta antes do aceite técnico. O atendimento presencial ocorre no local do cliente, mediante agendamento.",
+      "coverage": "A conversa inicial e a leitura documental podem ocorrer a distância. Quando o trabalho depende de campo, o município, os acessos, a logística, a disponibilidade de visita e as formalidades profissionais são confirmados na proposta antes do aceite técnico. O atendimento presencial ocorre no local do cliente, mediante agendamento.",
       "samples": [
         {
           "title": "Inspeção, diagnóstico e intervenção",
@@ -1988,7 +1989,7 @@
           ],
           [
             "Como são definidos prazo e honorários?",
-            "A proposta considera áreas e sistemas, quantidade de visitas, documentos, exames, disciplinas, reuniões, urgência informada e produtos finais. Nenhum prazo ou preço é presumido antes desse recorte."
+            "A proposta considera áreas e sistemas, quantidade de visitas, documentos, exames, disciplinas, reuniões, urgência informada e produtos finais. Prazo e honorários são apresentados na proposta, depois desse levantamento."
           ],
           [
             "O que o condomínio recebe?",
@@ -1996,7 +1997,7 @@
           ],
           [
             "O síndico pode contratar sozinho?",
-            "A página não define essa competência. Convenção, regimento, assembleia, conselho, administradora, contrato e situação jurídica podem exigir participantes diferentes. A proposta registra os interlocutores e a finalidade informados pelo condomínio."
+            "Depende da lei, da convenção, das deliberações do condomínio e do que será contratado. Regimento, assembleia, conselho, administradora, contrato e situação jurídica podem exigir participantes diferentes. A proposta registra os interlocutores e a finalidade informados pelo condomínio."
           ],
           [
             "Como funciona quando já existe advogado?",
