@@ -274,6 +274,21 @@ jobs:
           fi
           echo "recovery_target=$recovery_target" >> "$GITHUB_OUTPUT"
           upload="/opt/confenge-web/incoming/.upload-$RELEASE_SHA-$CI_RUN_ID-$CI_RUN_ATTEMPT"
+          # The release filesystem is shared with PostgreSQL and the extra-cli
+          # crawler (50 GiB floor). Admit the upload only with headroom above
+          # that floor, pruning old bundles once if needed; never let a deploy
+          # be what stops the crawler and, through the radar, the news.
+          bundle_bytes="$(stat -c %s "dist/netcup/$RELEASE_SHA/confenge-web-$RELEASE_SHA.tar.gz")"
+          set +e
+          headroom="$(ssh "${ssh_options[@]}" "$target" "python3 - --bundle-bytes $bundle_bytes" < deploy/netcup/host_headroom.py)"
+          headroom_status=$?
+          set -e
+          printf '%s\n' "$headroom"
+          { echo '### Host headroom'; echo; echo '```json'; printf '%s\n' "$headroom"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$headroom_status" -ne 0 ]; then
+            echo "::error title=Host headroom::NETCUP_RELEASE_BLOCKED: free space would fall near the 50 GiB crawler floor; free disk on the host before retrying" >&2
+            exit 1
+          fi
           ssh "${ssh_options[@]}" "$target" "install -d -m 0750 '$upload'"
           rsync -a --delay-updates --chmod=F640,D750 \
             -e "ssh -p $NETCUP_DEPLOY_PORT -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/netcup-ssh/known_hosts -i $RUNNER_TEMP/netcup-ssh/id_ed25519" \

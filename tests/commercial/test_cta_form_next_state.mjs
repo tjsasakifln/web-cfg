@@ -21,7 +21,7 @@ assert.equal(report.coverage.manual_route_allowlist, false);
 // componente compartilhado (shared_lead_form_v1), encerrando o debito
 // route-exact que expiraria em 2026-09-30. A contagem e escrituracao; cada
 // formulario continua verificado pelo contrato next-state/v1 abaixo.
-assert.equal(report.coverage.active_capture_routes, 42);
+assert.equal(report.coverage.active_capture_routes, 43);
 assert.equal(report.coverage.declared_ctas, report.contract.expected_declared_ctas, `declared CTAs: ${report.coverage.declared_ctas}`);
 assert.equal(report.coverage.problems.length, 0, JSON.stringify(report.coverage.problems));
 
@@ -114,7 +114,10 @@ const forms = report.surfaces.flatMap((surface) => surface.forms.map((form) => (
   route: surface.route,
   ...form,
 })));
-assert.equal(forms.length, 42); // inclui consulta residencial autorizada em 2026-11-12
+assert.equal(forms.length, 43); // inclui /profissionais/ com a triagem independente do diretório
+const marketplaceForm = forms.find(form => form.route === "/profissionais/");
+assert.equal(marketplaceForm?.profile, "marketplace_triage");
+assert.equal(marketplaceForm?.cta_id, "marketplace-demand-submit");
 for (const form of forms) {
   assert.equal(form.form_contract, "next-state/v1", `${form.route}: form contract`);
   assert.ok(report.contract.allowed_stages.includes(form.stage), `${form.route}: ${form.stage}`);

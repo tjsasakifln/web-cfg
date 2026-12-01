@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from .core import (
-    EDITORIAL_VERSION, MAX_INPUT_BYTES, MAX_SNAPSHOT_BYTES, POINTER_SCHEMA, PUBLICATION_SCHEMA,
+    EDITORIAL_TIMEZONE, EDITORIAL_VERSION, MAX_INPUT_BYTES, MAX_SNAPSHOT_BYTES, POINTER_SCHEMA, PUBLICATION_SCHEMA,
     NewsError, classify, editorial_day, fingerprint, iso, json_bytes, public_facts, slug_for, timestamp,
     validate_analysis, validate_draft, validate_input, validate_publication,
     validate_research, validate_review, within_editorial_window,
@@ -28,6 +28,26 @@ from .editorial import editorial_ready
 LEDGER_SCHEMA = "confenge.contract-news-ledger/v1"
 EDITORIAL_STAGES = ("research", "analyze", "generate", "review")
 CALLS_PER_ARTICLE = len(EDITORIAL_STAGES)
+# A rejected draft is rewritten once from the same research and analysis.
+CALLS_PER_REPAIR = 2
+# Approved stories held for days when supply, inference or scheduling fail.
+RESERVE_MAX_AGE = timedelta(days=5)
+NON_VERDICT_PREFIXES = ("openai_", "daily_", "publication_disabled", "render_gate")
+TRANSIENT_ERRORS = frozenset({"openai_agents_timeout", "openai_transport_error", "openai_agents_session_failed",
+                              "openai_invalid_json", "openai_missing_structured_text"})
+REPAIR_GUIDANCE = {
+    "missing_source_attribution": "Atribua os fatos ao PNCP de forma explícita no texto, citando o portal pelo nome.",
+    "uncontrolled_numeric_or_markup_claim": "Remova ou corrija números e datas que não aparecem nas fontes; "
+                                            "reproduza valores e datas exatamente como estão nos documentos.",
+    "unsupported_editorial_punctuation": "Não use travessões; reescreva com vírgulas, pontos ou parênteses.",
+    "unsafe_editorial_markup": "Retire URLs, HTML, Markdown e marcadores; use apenas texto corrido.",
+    "raw_uppercase_editorial": "Escreva nomes e objetos em caixa normal, sem trechos inteiros em maiúsculas.",
+    "editorial_depth_out_of_bounds": "Ajuste a extensão total do texto para ficar entre 320 e 1.200 palavras.",
+    "repeated_editorial_paragraph": "Cada parágrafo deve trazer conteúdo próprio; elimine repetições.",
+    "editorial_lacks_added_value": "Inclua seções de contexto e análise técnica apoiadas em documentos além do contrato.",
+    "invalid_paragraph_count": "Escreva de dois a quatro parágrafos factuais.",
+    "editorial_review_rejected": "Corrija cada problema apontado pela revisão editorial em review_issues.",
+}
 
 
 @dataclass(frozen=True)
@@ -41,10 +61,18 @@ class Settings:
     max_attempts_per_record: int = 1
     timeout: int = 120
     model: str | None = None
+    # Contingencies (off in the library, on in the production CLI):
+    repairs_per_attempt: int = 0      # rewrite a rejected draft from the same research
+    transient_retries: int = 0        # retry a stage once after a transient API failure
+    reserve_max: int = 0              # approved stories held back for days without supply
+    release_from_hour: int = 18       # Sao Paulo hour from which the reserve may cover the day
 
     def validate(self) -> None:
         for value, maximum in ((self.max_per_run, 2), (self.max_per_day, 6), (self.max_calls_per_day, 12), (self.max_attempts_per_record, 2), (self.timeout, 120)):
             if type(value) is not int or not 1 <= value <= maximum:
+                raise NewsError("invalid_operational_limit")
+        for value, maximum in ((self.repairs_per_attempt, 1), (self.transient_retries, 1), (self.reserve_max, 4), (self.release_from_hour, 23)):
+            if type(value) is not int or not 0 <= value <= maximum:
                 raise NewsError("invalid_operational_limit")
         state, public = self.state_dir.resolve(), self.output_dir.resolve()
         if state == public or public in state.parents or state in public.parents:
@@ -90,7 +118,7 @@ def _save_ledger(settings: Settings, ledger: dict) -> None:
 
 
 def _new_ledger(now: datetime) -> dict:
-    return {"schema": LEDGER_SCHEMA, "changed_at": iso(now), "articles": {}, "attempts": {}, "budget": {}}
+    return {"schema": LEDGER_SCHEMA, "changed_at": iso(now), "articles": {}, "attempts": {}, "budget": {}, "reserve": {}}
 
 
 def _attempt_key(fact_fingerprint: str) -> str:
@@ -136,6 +164,18 @@ def _load_ledger(settings: Settings, now: datetime) -> dict:
         if "last_document_checked_at" in row:
             timestamp(row["last_document_checked_at"], "last_document_checked_at")
     validate_publication(_snapshot(ledger))
+    # Ledgers written before the reserve existed have none.
+    reserve = ledger.setdefault("reserve", {})
+    if not isinstance(reserve, dict):
+        raise NewsError("invalid_ledger_reserve")
+    for key, row in reserve.items():
+        if (not isinstance(row, dict) or row.get("article", {}).get("id") != key or key in ledger["articles"]
+                or row.get("fingerprint") != fingerprint(row["article"]["facts"])):
+            raise NewsError("invalid_ledger_reserve")
+        timestamp(row.get("approved_at"), "reserve_approved_at")
+    if reserve:
+        validate_publication({"schema": PUBLICATION_SCHEMA, "generated_at": ledger["changed_at"],
+                              "articles": [row["article"] for row in reserve.values()]})
     return ledger
 
 
@@ -263,6 +303,93 @@ def _reserve_call(settings: Settings, ledger: dict, at: datetime) -> None:
     _save_ledger(settings, ledger)
 
 
+def _published_today(ledger: dict, now: datetime) -> bool:
+    today = editorial_day(now)
+    return any(editorial_day(timestamp(row["article"]["published_at"])) == today
+               for row in ledger["articles"].values())
+
+
+def _call_stage(settings: Settings, ledger: dict, clock: Any, client: Any, stage: str, *args: Any) -> dict:
+    """Reserve one call per paid request; retry once only after a transient failure."""
+    for retry in range(settings.transient_retries + 1):
+        _reserve_call(settings, ledger, clock())
+        try:
+            return client.call(stage, *args)
+        except NewsError as exc:
+            code = str(exc)
+            transient = code in TRANSIENT_ERRORS or code == "openai_http_429" or code.startswith("openai_http_5")
+            budget = _day_budget(ledger, clock())
+            if not transient or retry == settings.transient_retries or budget["calls"] >= settings.max_calls_per_day:
+                raise
+    raise NewsError("unreachable_stage_retry")  # pragma: no cover
+
+
+def _revision(draft: Any, code: str, review: Any) -> dict:
+    issues = review.get("issues") if isinstance(review, dict) else None
+    return {
+        "origin": "confenge_validation",
+        "violation": code,
+        "guidance": REPAIR_GUIDANCE.get(code, "Corrija o rascunho para cumprir as regras editoriais e de fonte."),
+        "review_issues": [str(issue)[:500] for issue in issues[:8]] if isinstance(issues, list) else [],
+        "previous_draft": draft,
+    }
+
+
+def _release_from_reserve(settings: Settings, ledger: dict, now: datetime, *, force: bool = False) -> dict:
+    """Cover a civil day without a new story with the oldest valid reserved story."""
+    reserve = ledger.setdefault("reserve", {})
+    dropped = []
+    for key, row in list(reserve.items()):
+        approved = timestamp(row["approved_at"])
+        if (now - approved > RESERVE_MAX_AGE or _needs_editorial_refresh(row)
+                or not within_editorial_window(row["article"]["facts"], now)):
+            dropped.append(key)
+            del reserve[key]
+    report = {"reserve_size": len(reserve), "reserve_dropped": len(dropped)}
+    if _published_today(ledger, now):
+        return {**report, "reserve_status": "target_met"}
+    if not force and now.astimezone(EDITORIAL_TIMEZONE).hour < settings.release_from_hour:
+        return {**report, "reserve_status": "waiting"}
+    if not reserve:
+        return {**report, "reserve_status": "empty"}
+    key = min(reserve, key=lambda identity: (reserve[identity]["approved_at"], identity))
+    row = reserve.pop(key)
+    row["article"]["published_at"] = row["article"]["modified_at"] = iso(now)
+    row.pop("approved_at", None)
+    prospective = copy.deepcopy(ledger)
+    prospective["articles"][key] = row
+    prospective["changed_at"] = iso(now)
+    validate_publication(_snapshot(prospective))
+    ledger["articles"][key] = row
+    ledger["changed_at"] = prospective["changed_at"]
+    return {**report, "reserve_size": len(reserve), "reserve_status": "released"}
+
+
+def release_reserve(settings: Settings, *, now: datetime | None = None, force: bool = False) -> dict:
+    """Publication without the producer or the API: the day's last line of defence."""
+    settings.validate()
+    now = now or datetime.now(timezone.utc)
+    if _stopped(settings):
+        return {"status": "disabled", "published": 0}
+    if not (settings.state_dir / "ledger.json").exists():
+        return {"status": "empty", "published": 0, "daily_target_met": False}
+    lock_fd = os.open(settings.state_dir / ".lock", os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        try:
+            fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return {"status": "locked", "published": 0}
+        ledger = _load_ledger(settings, now)
+        report = _release_from_reserve(settings, ledger, now, force=force)
+        _save_ledger(settings, ledger)
+        pointer = promote(settings, ledger) if report["reserve_status"] == "released" else None
+        return {"status": "published" if pointer else "unchanged", "published": int(bool(pointer)),
+                "daily_target_met": _published_today(ledger, now), "editorial_day": editorial_day(now).isoformat(),
+                "snapshot_sha256": pointer["sha256"] if pointer else None, **report}
+    finally:
+        os.close(lock_fd)
+
+
 def generate(document: Any, settings: Settings, *, api_key: str = "", client: Any = None, now: datetime | None = None, dry_run: bool = False, clock: Any = None) -> dict:
     """One bounded execution. Tests inject a client; the CLI always uses OpenAI."""
     settings.validate()
@@ -291,7 +418,7 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
         ledger = _load_ledger(settings, now)
         budget = _day_budget(ledger, now)
         initial_calls = sum(row["calls"] for row in ledger["budget"].values())
-        processed = published = new_published = unchanged = 0
+        processed = published = new_published = unchanged = reserved = 0
         rejections = list(input_rejections)
         client = client or AgentsClient(api_key, model=settings.model, timeout=settings.timeout, state_dir=settings.state_dir)
         today = editorial_day(now)
@@ -341,6 +468,13 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
             if existing and existing["fingerprint"] == fp and not _needs_editorial_refresh(existing):
                 unchanged += 1
                 continue
+            held = ledger["reserve"].get(fact["id"])
+            if held is not None:
+                if held["fingerprint"] == fp and not _needs_editorial_refresh(held):
+                    unchanged += 1
+                    continue
+                # The facts changed after approval: the held text is no longer exact.
+                del ledger["reserve"][fact["id"]]
             if not editorial_ready(fact):
                 rejections.append("insufficient_source_context")
                 continue
@@ -361,19 +495,35 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
                 "count": attempt["count"] + 1, "at": iso(now), "status": "started",
                 "fingerprint": fp, "editorial_version": EDITORIAL_VERSION,
             }
-            _reserve_call(settings, ledger, clock())
+            stage = lambda name, *args: _call_stage(settings, ledger, clock, client, name, *args)
             try:
-                research = validate_research(client.call("research", fact), fact)
-                _reserve_call(settings, ledger, clock())
-                analysis = validate_analysis(client.call("analyze", fact, research), research)
-                _reserve_call(settings, ledger, clock())
-                draft = client.call("generate", fact, {"research": research, "analysis": analysis})
-                rendered = validate_draft(draft, fact)
-                _reserve_call(settings, ledger, clock())
-                validate_review(client.call("review", fact, {
-                    "article": rendered, "subject": draft["subject"],
-                    "research": research, "analysis": analysis,
-                }))
+                research = validate_research(stage("research", fact), fact)
+                analysis = validate_analysis(stage("analyze", fact, research), research)
+                context = {"research": research, "analysis": analysis}
+                repairs = 0
+                while True:
+                    draft = stage("generate", fact, context)
+                    review = None
+                    try:
+                        rendered = validate_draft(draft, fact)
+                        review = stage("review", fact, {
+                            "article": rendered, "subject": draft["subject"],
+                            "research": research, "analysis": analysis,
+                        })
+                        validate_review(review)
+                        break
+                    except NewsError as exc:
+                        code = str(exc)
+                        # Only a verdict on the text is repaired; transport and
+                        # budget failures keep their meaning.
+                        verdict = review is not None or not code.startswith(NON_VERDICT_PREFIXES)
+                        spare = _day_budget(ledger, clock())["calls"] + CALLS_PER_REPAIR <= settings.max_calls_per_day
+                        if not verdict or repairs >= settings.repairs_per_attempt or not spare:
+                            raise
+                        repairs += 1
+                        ledger["attempts"][attempt_key]["repaired_from"] = code
+                        context = {"research": research, "analysis": analysis,
+                                   "revision": _revision(draft, code, review)}
                 approved_at = clock()
                 budget = _day_budget(ledger, approved_at)
                 if budget["publications"] >= settings.max_per_day:
@@ -392,10 +542,18 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
                 }
                 prospective["changed_at"] = iso(approved_at)
                 validate_publication(_snapshot(prospective))
-                ledger["articles"][fact["id"]] = prospective["articles"][fact["id"]]
-                ledger["changed_at"] = prospective["changed_at"]
                 ledger["attempts"][attempt_key]["status"] = "accepted"
                 budget["publications"] += 1
+                if (existing is None and settings.reserve_max and _published_today(ledger, approved_at)
+                        and len(ledger["reserve"]) < settings.reserve_max):
+                    # The day already has its new story: keep this one for a day
+                    # whose source, inference or schedule fails.
+                    ledger["reserve"][fact["id"]] = {**prospective["articles"][fact["id"]], "approved_at": iso(approved_at)}
+                    reserved += 1
+                    _save_ledger(settings, ledger)
+                    continue
+                ledger["articles"][fact["id"]] = prospective["articles"][fact["id"]]
+                ledger["changed_at"] = prospective["changed_at"]
                 published += 1
                 if existing is None:
                     new_published += 1
@@ -406,6 +564,11 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
                 ledger["attempts"][attempt_key].update(status="rejected", error=code)
                 _save_ledger(settings, ledger)
                 rejections.append(code)
+        reserve_report = {}
+        if settings.reserve_max and not _stopped(settings):
+            reserve_report = _release_from_reserve(settings, ledger, clock())
+            if reserve_report["reserve_status"] == "released":
+                published += 1
         _save_ledger(settings, ledger)
         # Accepted data may need promotion after a previous process was interrupted.
         pointer = None
@@ -415,6 +578,7 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
         published_today = bool(pointer) and any(editorial_day(timestamp(row["article"]["published_at"])) == report_day
                                                for row in ledger["articles"].values())
         return {
+            **reserve_report, "reserved": reserved,
             "status": "published" if published else "unchanged",
             "published": published, "new_published": new_published, "total_articles": len(ledger["articles"]),
             "editorial_day": report_day.isoformat(), "daily_target_met": published_today,
@@ -446,8 +610,12 @@ def source_state(state_dir: Path) -> dict:
     def documents_checked(identity: str) -> datetime:
         value = rows[identity].get("last_document_checked_at")
         return timestamp(value) if value else datetime.min.replace(tzinfo=timezone.utc)
+    # Held stories are known to the producer like published ones, so they are
+    # not offered again as new while they wait in the reserve.
+    reserve = ledger.get("reserve", {})
+    held = sorted(reserve) if isinstance(reserve, dict) else []
     return {
-        "published_ids": sorted(rows),
+        "published_ids": sorted({*rows, *held}),
         "recheck_ids": sorted(rows, key=lambda identity: (
             not _needs_editorial_refresh(rows[identity]), documents_checked(identity), checked(identity), identity,
         ))[:5],

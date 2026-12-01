@@ -1,0 +1,23 @@
+[Unit]
+Description=CONFENGE contract news: cover a day without a new story from the reserve
+Documentation=file:///opt/confenge-web/current/ops/contract-news/run.py
+ConditionPathIsSymbolicLink=/opt/confenge-web/current
+
+[Service]
+Type=oneshot
+User=confenge-deploy
+Group=confenge-web
+Environment=PYTHONDONTWRITEBYTECODE=1
+# No producer, API key or GitHub: only the held stories, the render gate and
+# the same kill switches (private/STOP, CONFENGE_NEWS_ENABLED=0). Exit 75 means
+# the Sao Paulo day ends without a new story even after the reserve was tried.
+ExecStart=/usr/bin/python3 /opt/confenge-web/current/ops/contract-news/run.py --reserve-only
+SuccessExitStatus=0
+UMask=0022
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/confenge-web/contract-news
+TimeoutStartSec=5min

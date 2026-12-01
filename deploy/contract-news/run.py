@@ -29,6 +29,13 @@ MAX_FACTS = 3 * 1024 * 1024
 DEFAULT_STATE = Path("/var/lib/confenge-web/contract-news")
 WORK_PREFIX = ".publication-work-"
 ABANDONED_WORK_SECONDS = 3600  # Longer than the production job's 35-minute limit.
+# The producer's crawler shares this filesystem and refuses to write below 50 GiB
+# free; the radar then goes stale and publication stops (2026-11-23..25).
+STORAGE_PATH = Path("/var/lib/postgresql")
+CRAWLER_FLOOR_BYTES = 50 * 1024**3
+HEADROOM_ALARM_BYTES = 64 * 1024**3
+# A day that ends without a new story after the reserve was tried.
+EXIT_CADENCE_ALARM = 75
 
 
 class RunError(ValueError):
@@ -336,11 +343,59 @@ def run(args: argparse.Namespace) -> dict:
         return result
 
 
+def current_release_sha(current: Path) -> str:
+    if not current.is_symlink():
+        raise RunError("invalid_release_identity")
+    return current.resolve(strict=True).name
+
+
+def release_reserve(args: argparse.Namespace) -> dict:
+    """Publish a held story without the producer, the API key or GitHub.
+
+    Used when a scheduled run fails upstream and by the host timer that ends
+    each day. Same kill switches and render gate as a normal publication.
+    """
+    sha = args.expected_release or current_release_sha(args.current)
+    release = approved_release(args.current, sha)
+    settings = runtime_settings(args.runtime_env)
+    private, public = args.state / "private", args.state / "public"
+    if (args.enabled != "1" or settings.get("CONFENGE_NEWS_ENABLED") == "0"
+            or (private / "STOP").exists()):
+        return {"status": "disabled", "published": 0}
+    if any(path.is_symlink() for path in (args.state, private, public)):
+        raise RunError("unsafe_news_directory")
+    if not (private / "ledger.json").is_file():
+        return {"status": "empty", "published": 0, "daily_target_met": False}
+    env = {"PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"), "LANG": "C.UTF-8",
+           "TZ": "America/Sao_Paulo", "PYTHONDONTWRITEBYTECODE": "1", "CONFENGE_NEWS_ENABLED": "1",
+           "CONFENGE_NEWS_RELEASE_LINK": str(args.current), "CONFENGE_NEWS_RELEASE_SHA": sha}
+    if settings.get("CONFENGE_NEWS_NODE"):
+        env["CONFENGE_NEWS_NODE"] = settings["CONFENGE_NEWS_NODE"]
+    return process_json([sys.executable, "-S", "-m", "scripts.contract_news", "release-reserve",
+                         "--state-dir", str(private), "--output-dir", str(public)], release, env, 120)
+
+
+RESERVE_FIELDS = ("status", "published", "daily_target_met", "reserve_status", "reserve_size", "reserve_dropped", "code")
+
+
+def host_storage(path: Path = STORAGE_PATH) -> dict:
+    """Byte counts only, so a stale radar can be traced to its usual cause."""
+    try:
+        free = shutil.disk_usage(path).free
+    except OSError:
+        return {"status": "unmeasured"}
+    status = ("below_crawler_floor" if free < CRAWLER_FLOOR_BYTES
+              else "low" if free < HEADROOM_ALARM_BYTES else "ok")
+    return {"status": status, "free_bytes": free, "crawler_floor_bytes": CRAWLER_FLOOR_BYTES}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--expected-release", required=True)
-    parser.add_argument("--bundle", type=Path, required=True)
-    parser.add_argument("--bundle-sha256", required=True)
+    parser.add_argument("--expected-release")
+    parser.add_argument("--bundle", type=Path)
+    parser.add_argument("--bundle-sha256")
+    parser.add_argument("--reserve-only", action="store_true",
+                        help="only cover the day from the reserve (host timer); no producer or API")
     parser.add_argument("--enabled", choices=("0", "1"), default="1")
     parser.add_argument("--key-file", type=Path)
     parser.add_argument("--current", type=Path, default=Path("/opt/confenge-web/current"))
@@ -348,13 +403,38 @@ def main() -> int:
     parser.add_argument("--runtime-env", type=Path, default=Path("/etc/confenge-web/runtime.env"))
     parser.add_argument("--radar-pointer", type=Path, default=Path("/var/lib/confenge-market-radar/current.json"))
     args = parser.parse_args()
+    if not args.reserve_only and not (args.expected_release and args.bundle and args.bundle_sha256):
+        parser.error("--expected-release, --bundle and --bundle-sha256 are required")
+    if args.reserve_only:
+        try:
+            result = release_reserve(args)
+        except (RunError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
+            code = str(exc) if isinstance(exc, RunError) else "news_operation_failed"
+            result = {"status": "error", "code": code}
+        result = {key: result[key] for key in RESERVE_FIELDS if key in result}
+        result["host_storage"] = host_storage()
+        print(json.dumps(result, sort_keys=True))
+        if result["status"] == "error":
+            return 1
+        # The timer runs late in the day: still no new story is a cadence breach.
+        return EXIT_CADENCE_ALARM if result.get("daily_target_met") is False and result["status"] != "disabled" else 0
     try:
         result = run(args)
+        result["host_storage"] = host_storage()
         print(json.dumps(result, sort_keys=True))
         return 0
     except (RunError, OSError, ValueError, tarfile.TarError, subprocess.TimeoutExpired) as exc:
         code = str(exc) if isinstance(exc, RunError) else "news_operation_failed"
-        print(json.dumps({"status": "error", "code": code, "published_verified": False}))
+        error = {"status": "error", "code": code, "published_verified": False, "host_storage": host_storage()}
+        # Upstream failed (stale radar, export, API key...): the reserve may still
+        # cover the day. It needs none of what just failed.
+        if args.enabled == "1":
+            try:
+                reserve = release_reserve(args)
+            except (RunError, OSError, ValueError, subprocess.TimeoutExpired) as reserve_exc:
+                reserve = {"status": "error", "code": str(reserve_exc) if isinstance(reserve_exc, RunError) else "news_operation_failed"}
+            error["reserve"] = {key: reserve[key] for key in RESERVE_FIELDS if key in reserve}
+        print(json.dumps(error, sort_keys=True))
         return 1
     finally:
         if args.key_file is not None:
