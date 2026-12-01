@@ -30,7 +30,7 @@
     "@mercurjs/stripe-connector-plugin": "2.4.1",
     "@mercurjs/types": "2.4.1",
     "express": "4.22.3",
-    "http-proxy-middleware": "3.0.7",
+    "http-proxy-middleware": "3.0.11",
     "stripe": "19.1.0",
     "zod": "4.6.6"
   },
