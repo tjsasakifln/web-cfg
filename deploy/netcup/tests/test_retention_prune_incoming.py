@@ -26,6 +26,9 @@ RETENTION = Path(__file__).resolve().parents[1] / "retention"
 SCRIPT = RETENTION / "confenge-web-prune-incoming"
 PAYLOAD_BYTES = 64 * 1024
 FLOOR = 10 * 1024**3
+GIB = 1024**3
+TARGET = 100 * GIB
+ALARM = 64 * GIB
 
 
 def sha(label: str) -> str:
@@ -133,9 +136,15 @@ class Host:
 
     def run(self, capsys: pytest.CaptureFixture[str], *args: str) -> list[dict]:
         self.initial_used = None
+        self.exit_code = 0
         self.monkeypatch.setattr(sys, "argv", ["confenge-web-prune-incoming", *args])
         capsys.readouterr()
-        self.script.main()
+        try:
+            self.script.main()
+        except SystemExit as exc:
+            if exc.code != self.script.EXIT_HEADROOM_ALARM:
+                raise
+            self.exit_code = exc.code
         return [json.loads(line) for line in capsys.readouterr().out.splitlines()]
 
     def present(self) -> set[str]:
@@ -164,11 +173,12 @@ def populate(host: Host, count: int) -> list[str]:
 
 def test_nothing_is_removed_while_free_space_meets_the_target(host: Host, capsys) -> None:
     names = populate(host, 30)
-    host.free_at_start = 60 * 1024**3
+    host.free_at_start = TARGET
 
     plan, = host.run(capsys, "--apply")
 
-    assert plan["target_free_bytes"] == 60 * 1024**3
+    assert host.exit_code == 0
+    assert plan["target_free_bytes"] == TARGET
     assert plan["planned"] == []
     assert host.present() == set(names)
     assert host.evidence() == []
@@ -177,13 +187,13 @@ def test_nothing_is_removed_while_free_space_meets_the_target(host: Host, capsys
 def test_removes_oldest_first_and_stops_at_the_target(host: Host, capsys) -> None:
     names = populate(host, 30)
     size = host.bundle_size()
-    host.free_at_start = 60 * 1024**3 - 3 * size + 1
+    host.free_at_start = TARGET - 3 * size + 1
 
     plan, result = host.run(capsys, "--apply")
 
     assert plan["planned"] == names[:3]
     assert result["removed_count"] == 3
-    assert result["free_after"] >= 60 * 1024**3
+    assert result["free_after"] >= TARGET
     assert host.present() == set(names[3:])
     record, = host.evidence()
     assert record["event"] == "INCOMING_BUNDLES_PRUNED"
@@ -195,7 +205,7 @@ def test_removes_oldest_first_and_stops_at_the_target(host: Host, capsys) -> Non
 def test_rechecks_free_space_before_each_removal(host: Host, capsys) -> None:
     names = populate(host, 30)
     size = host.bundle_size()
-    host.free_at_start = 60 * 1024**3 - 3 * size + 1
+    host.free_at_start = TARGET - 3 * size + 1
     real_rmtree = host.script.shutil.rmtree
 
     def rmtree_then_space_freed_elsewhere(path, *args, **kwargs):
@@ -218,7 +228,7 @@ def test_order_follows_manifest_arrival_not_name_or_directory_mtime(host: Host, 
         host.bundle(name)
     host.link("current", arrival[-1])
     size = host.bundle_size()
-    host.free_at_start = 60 * 1024**3 - 2 * size + 1
+    host.free_at_start = TARGET - 2 * size + 1
 
     plan, _ = host.run(capsys, "--apply")
 
@@ -230,8 +240,10 @@ def test_plan_mode_reports_without_removing(host: Host, capsys) -> None:
     names = populate(host, 25)
     host.free_at_start = 1
 
-    plan, = host.run(capsys)
+    plan, alarm = host.run(capsys)
 
+    assert host.exit_code == 0  # a dry run reports the alarm without failing
+    assert alarm["alarm"] == "host_storage_headroom_low"
     assert plan["mode"] == "plan"
     assert plan["planned"] == names[:5]
     assert host.present() == set(names)
@@ -256,7 +268,7 @@ def test_protected_bundles_survive_an_unreachable_target(host: Host, capsys) -> 
     linked.symlink_to(host.incoming / names[3])
     host.free_at_start = 0
 
-    plan, result, warning = host.run(capsys, "--apply", "--target-free-bytes", str(10**18))
+    plan, result, warning, alarm = host.run(capsys, "--apply", "--target-free-bytes", str(10**18))
 
     newest = set(names[-20:])
     kept = {current, rollback, extracted, foreign, *newest}
@@ -264,6 +276,8 @@ def test_protected_bundles_survive_an_unreachable_target(host: Host, capsys) -> 
     assert plan["planned"] == expected_removed
     assert result["removed_count"] == len(expected_removed)
     assert warning["warning"] == "target not reached; nothing else eligible"
+    assert alarm["alarm"] == "host_storage_headroom_low"
+    assert host.exit_code == 75
     assert host.present() == kept | {upload.name, stray.name, linked.name}
     assert (upload / "partial.tar.gz").is_file()
     assert (host.releases / extracted).is_dir()
@@ -274,7 +288,7 @@ def test_keep_newest_is_configurable(host: Host, capsys) -> None:
     names = populate(host, 10)
     host.free_at_start = 0
 
-    plan, _, _ = host.run(capsys, "--apply", "--keep-newest", "3")
+    plan, _, _, _ = host.run(capsys, "--apply", "--keep-newest", "3")
 
     assert plan["planned"] == names[:7]
     assert host.present() == set(names[7:])
@@ -311,7 +325,43 @@ def test_refuses_incoming_outside_the_database_filesystem(host: Host, capsys) ->
         host.run(capsys, "--apply")
 
 
-@pytest.mark.parametrize("args", [["--keep-newest", "0"], ["--target-free-bytes", "0"]])
+def test_default_target_keeps_headroom_above_the_crawler_floor(host: Host) -> None:
+    assert host.script.CRAWLER_FLOOR == 50 * GIB
+    assert host.script.DEFAULT_TARGET == TARGET
+    assert host.script.CRAWLER_FLOOR < host.script.DEFAULT_ALARM == ALARM < TARGET
+
+
+def test_alarm_fails_the_unit_when_pruning_cannot_restore_headroom(host: Host, capsys) -> None:
+    names = populate(host, 25)
+    size = host.bundle_size()
+    host.free_at_start = ALARM - 10 * size  # five eligible bundles cannot close the gap
+
+    plan, result, warning, alarm = host.run(capsys, "--apply")
+
+    assert result["removed_count"] == 5
+    assert host.present() == set(names[5:])
+    assert warning["shortfall_bytes"] > 0
+    assert alarm == {
+        "alarm": "host_storage_headroom_low", "free_bytes": ALARM - 5 * size,
+        "alarm_below_bytes": ALARM, "crawler_floor_bytes": 50 * GIB,
+    }
+    assert host.exit_code == 75
+
+
+def test_no_alarm_while_free_space_is_between_alarm_and_target(host: Host, capsys) -> None:
+    populate(host, 20)  # every bundle is among the newest: nothing eligible
+    host.free_at_start = ALARM
+
+    lines = host.run(capsys, "--apply")
+
+    assert host.exit_code == 0
+    assert all("alarm" not in line for line in lines)
+
+
+@pytest.mark.parametrize("args", [
+    ["--keep-newest", "0"], ["--target-free-bytes", "0"],
+    ["--alarm-below-bytes", str(50 * GIB)], ["--target-free-bytes", str(60 * GIB)],
+])
 def test_rejects_non_positive_limits(host: Host, capsys, args: list[str]) -> None:
     populate(host, 25)
     with pytest.raises(SystemExit):

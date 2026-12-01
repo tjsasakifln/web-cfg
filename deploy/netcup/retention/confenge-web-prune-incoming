@@ -8,6 +8,13 @@ as the filesystem that holds PostgreSQL has at least --target-free-bytes free.
 Never removed: the bundles of `current`, `rollback`, every release still
 extracted under releases/ (prune-extracted needs them), the --keep-newest most
 recent bundles, staging uploads and anything not owned by this user.
+
+The filesystem is shared with the extra-cli contract crawler, which refuses to
+write below 50 GiB free. When that happens the market radar goes stale and the
+public contract news stop (2026-11-23..25). The default target keeps 50 GiB of
+headroom above that floor; when free space stays below --alarm-below-bytes
+after pruning (something other than web bundles is consuming the disk), an
+--apply run exits 75 so the unit fails visibly before the crawler stops.
 """
 import argparse
 import json
@@ -20,8 +27,12 @@ sys.path.insert(0, "/opt/confenge-web/lib")
 import release_control as control
 
 SPACE_PATH = Path("/var/lib/postgresql")
-DEFAULT_TARGET = 60 * 1024**3
+GIB = 1024**3
+CRAWLER_FLOOR = 50 * GIB  # extra-cli storage-retention low_free
+DEFAULT_TARGET = 100 * GIB
+DEFAULT_ALARM = 64 * GIB  # the crawler floor plus about one day of growth
 DEFAULT_KEEP_NEWEST = 20
+EXIT_HEADROOM_ALARM = 75
 
 
 def arrival(directory):
@@ -43,10 +54,24 @@ def main():
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--target-free-bytes", type=int, default=DEFAULT_TARGET)
     parser.add_argument("--keep-newest", type=int, default=DEFAULT_KEEP_NEWEST)
+    parser.add_argument("--alarm-below-bytes", type=int, default=DEFAULT_ALARM)
     args = parser.parse_args()
     if args.target_free_bytes <= 0 or args.keep_newest < 1:
         raise SystemExit("target and keep-newest must be positive")
+    if not CRAWLER_FLOOR < args.alarm_below_bytes <= args.target_free_bytes:
+        raise SystemExit("alarm must lie above the crawler floor and not above the target")
+    prune(args)
+    after = free_bytes()
+    if after < args.alarm_below_bytes:
+        print(json.dumps({
+            "alarm": "host_storage_headroom_low", "free_bytes": after,
+            "alarm_below_bytes": args.alarm_below_bytes, "crawler_floor_bytes": CRAWLER_FLOOR,
+        }), flush=True)
+        if args.apply:
+            raise SystemExit(EXIT_HEADROOM_ALARM)
 
+
+def prune(args):
     root = control.release_root()
     incoming = root / "incoming"
     releases = root / "releases"

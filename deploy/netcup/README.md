@@ -433,7 +433,10 @@ and the next run retries), and append evidence to `deploy.ndjson`.
 `tests/test_retention_prune_incoming.py`):
 
 - It does nothing while the PostgreSQL filesystem has at least
-  `--target-free-bytes` free (default 60 GiB). Below that it removes bundles
+  `--target-free-bytes` free (default 100 GiB: the 50 GiB crawler floor plus
+  about 15 deploys of ~3.3 GB, bundle plus extracted tree). The value was a
+  host-only drop-in (`60-confenge-headroom.conf`) until 2026-11-30; it is now
+  the versioned default and the drop-in is removed. Below that it removes bundles
   from the oldest to the newest, by `release-manifest.json` arrival time. It
   checks free space again before each removal and stops as soon as the target
   is met.
@@ -441,9 +444,28 @@ and the next run retries), and append evidence to `deploy.ndjson`.
   extracted under `releases/` (`prune-extracted` needs those to verify its
   deletions), the `--keep-newest` most recent bundles (default 20), `.upload-*`
   staging uploads, symlinks, or anything not owned by `confenge-deploy`.
-- If nothing else is eligible it logs a `shortfall_bytes` warning and exits 0.
-  Free space then has to come from somewhere else.
+- If nothing else is eligible it logs a `shortfall_bytes` warning. Free space
+  then has to come from somewhere else.
+- After pruning, if free space is still below `--alarm-below-bytes` (default
+  64 GiB, the crawler floor plus about one day of growth), it prints
+  `{"alarm": "host_storage_headroom_low", ...}` and an `--apply` run exits 75,
+  so the unit shows in `systemctl --failed` before the crawler stops. The cause
+  is then outside the web bundles (PostgreSQL, extra-cli data, Docker).
 - It refuses to run when `incoming/` is not on the PostgreSQL filesystem.
+
+Two further signals reach GitHub, where failures are notified:
+
+- **Deploy admission.** Before uploading, `netcup-release` streams
+  `deploy/netcup/host_headroom.py` over the pinned SSH session. The upload is
+  admitted only if free space stays at least 64 GiB + 3 × bundle size. If not,
+  it runs `confenge-web-prune-incoming` once with that target; if space is still
+  short the release stops with `NETCUP_RELEASE_BLOCKED` before sending a byte.
+  A web deploy can therefore no longer be what pushes the crawler below its floor.
+- **News diagnosis.** `deploy/contract-news/run.py` adds `host_storage`
+  (`ok`, `low`, `below_crawler_floor`, byte counts only) to every result, also
+  on error. The `Contract news publication` workflow annotates `low` as a
+  warning and `below_crawler_floor` as an error, so `stale_or_invalid_radar_clock`
+  is traced to its usual cause without logging in to the host.
 
 Retention therefore keeps every rollback target that is still extracted. A
 release whose tree and bundle are both gone has to be rebuilt from its commit.
