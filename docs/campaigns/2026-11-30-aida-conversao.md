@@ -29,6 +29,9 @@ AIDA, e a revisão começa pelas páginas mais visitadas. Padrão em
 
 O restante do site não foi revisado nesta rodada.
 
+`/profissionais/` foi reformulada pela #945 antes da integração. Desta campanha
+resta nela apenas o link para o cadastro; a nova versão não recebeu nota AIDA.
+
 ## O que ficou fora e por quê
 
 - Aprovação por hash ou corpo congelado, inclusive
