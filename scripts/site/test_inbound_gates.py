@@ -537,9 +537,29 @@ def test_priced_offer_profile_is_derived_from_the_published_price():
     model_routes = {route for route in priced if route.startswith("/casos/modelo-")}
     assert len(model_routes) == len(actions) == len(offers) == 8, sorted(priced)
     assert "/entregas/" in priced, sorted(priced)
+    from scripts.site.inbound_gates import (
+        _has_contextual_direct_contact,
+        _main_html,
+        load_family_registry,
+    )
+
+    terminal_action = {
+        route: family.get("terminal_action")
+        for family in load_family_registry().get("families") or []
+        for route in (family.get("match") or {}).get("routes") or []
+    }
     for route, signal in priced.items():
         html = (ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert signal == "displayed_price", route
+        if (
+            terminal_action.get(route) == "capture_form_or_whatsapp"
+            and 'action="/.netlify/functions/lead"' not in html
+        ):
+            # Founder 2026-09-09: a price alone does not require a form. A
+            # route-exact family that declares the direct channel must carry a
+            # working contextual contact, the same rule gate_conversion applies.
+            assert _has_contextual_direct_contact(_main_html(html), route), route
+            continue
         # Persisted capture, not only an attributed link out of the page.
         assert 'action="/.netlify/functions/lead"' in html, route
         assert 'name="consentimento"' in html, route
