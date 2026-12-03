@@ -1694,9 +1694,9 @@
     "cta": "",
     "commercial_service": "contract-defense",
     "similarity_notes": "",
-    "disposition": "REDIRECT_301",
+    "disposition": "RETAIN_NOINDEX",
     "journey": "contrato",
-    "notes": "301! to /conteudos/servico-executado-sem-termo-aditivo/ (founder 2026-11-29, item 6); source kept noindex behind the forced redirect, as /conteudos/desconto-da-proposta-em-item-novo-aditivo/",
+    "notes": "noindex; excluded from hub/sitemap/feed after remediation; machine residue allowed offline until rewrite wave",
     "path": "conteudos/fiscal-mandou-executar-sem-aditivo/index.html"
   },
   {

@@ -166,7 +166,7 @@
     "meta_description": "Mapeie capacidade, mercado, acervo, carteira de oportunidades e riscos da operação em obras públicas. Plano executivo de 90 dias para prioridades e ações para implantação.",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "canonical": "https://confenge.com.br/diagnostico-b2g-360/",
-    "og_title": "Diagnóstico da Operação em Obras Públicas | CONFENGE",
+    "og_title": "Mapeie onde a frente pública perde tempo, margem e controle.",
     "og_url": "https://confenge.com.br/diagnostico-b2g-360/",
     "h1": "Diagnóstico da Operação em Obras Públicas",
     "schema_types": [
@@ -276,8 +276,8 @@
       "whatsapp_present": true,
       "form_count": 1
     },
-    "content_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-    "bytes": 29838,
+    "content_sha256": "c2807e0ded418cb445d1d2d927e214ccec6d082ab1cc05301886e75640d07c5a",
+    "bytes": 29043,
     "noindex": false
   }
 }
