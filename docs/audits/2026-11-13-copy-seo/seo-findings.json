@@ -18,6 +18,12 @@
         "title": "CONFENGE | Projetos e serviços de engenharia",
         "description": "Projetos de engenharia, orçamento, inspeção, perícia, avaliação e segurança do trabalho. Entregas documentais no Brasil e vistorias na Grande Florianópolis."
       },
+      "current_expectation": {
+        "title": "Projetos de engenharia, laudos e revisão técnica | CONFENGE",
+        "description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços para obras públicas e privadas e vistorias na Grande Florianópolis.",
+        "revision_date": "2026-11-30",
+        "reason": "A revisão de descoberta explicita três decisões de contratação na abertura. O snippet acompanha o conteúdo visível sem excluir outras frentes do catálogo."
+      },
       "correction": "Atualizar apenas o título e/ou a descrição na fonte proprietária e projetá-los para as prévias.",
       "acceptance": "Título e descrição correspondem ao conteúdo e aos valores revisados; canonical, corpo, preços, condições e indexabilidade preservados.",
       "validation": "scripts/site/test_search_metadata.py e verificação do HTML publicado",

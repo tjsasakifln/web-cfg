@@ -322,20 +322,20 @@ test("campaign closes complete family coverage without claiming commercial resul
   assert.equal(new Set(matrix.rows.map((row) => row.intent_family)).size, 13);
   // This evidence is a dated SST campaign snapshot (2026-09-26), not a
   // promise that every family added to the living corporate contract is SST
-  // coverage. Market-intelligence research was added later for the separate
-  // October campaign and is explicitly identified by its service family.
-  const marketResearchFamilies = intentContract.intent_families.filter(
-    (row) => row.canonical_service_family === "market_intelligence_research",
-  );
+  // coverage. Later campaigns declare their own service families.
+  const laterCampaigns = new Map([
+    ["market_intelligence_research", 6],
+    ["engineering_software_custom_development", 1],
+  ]);
   const sstCampaignFamilies = intentContract.intent_families.filter(
-    (row) => row.canonical_service_family !== "market_intelligence_research",
+    (row) => !laterCampaigns.has(row.canonical_service_family),
   );
-  assert.equal(intentContract.intent_families.length, 19);
-  assert.equal(marketResearchFamilies.length, 6);
   assert.equal(sstCampaignFamilies.length, 13);
-  assert.ok(marketResearchFamilies.every((row) => !matrix.rows.some(
-    (covered) => covered.intent_family === row.intent_family,
-  )));
+  for (const [serviceFamily, count] of laterCampaigns) {
+    const intents = intentContract.intent_families.filter((row) => row.canonical_service_family === serviceFamily);
+    assert.equal(intents.length, count, serviceFamily);
+    assert.ok(intents.every((row) => !matrix.rows.some((covered) => covered.intent_family === row.intent_family)));
+  }
   const expected = new Map(
     sstCampaignFamilies.map((row) => [row.intent_family, row]),
   );

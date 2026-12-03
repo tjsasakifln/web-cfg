@@ -1,7 +1,7 @@
 {
   "schema_version": "interface-coverage-policy-v2",
   "issue": 293,
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-11-29",
   "purpose": "Derive axe coverage from visible money/capture risk and Lighthouse coverage from the canonical public-family-registry. Package families use real artifact representatives; the official-live opportunity overlay has an exact runtime owner contract and mandatory SHA-bound post-stage Lighthouse evidence, never a virtual fixture representative.",
   "axe": {
     "viewports": [
@@ -75,6 +75,16 @@
         "family_id": "servicos-corporativos",
         "route": "/servicos/",
         "reason": "single-route corporate services hub and primary multivertical decision path"
+      },
+      {
+        "family_id": "software-sob-medida-engenharia",
+        "route": "/servicos/software-sob-medida-engenharia/",
+        "reason": "Oferta canônica de desenvolvimento de software com exemplo, etapas de entrega e canais diretos de consulta."
+      },
+      {
+        "family_id": "guias-automacao-engenharia",
+        "route": "/conteudos/automatizar-planilhas-de-engenharia/",
+        "reason": "Guia mais extenso do mesmo template de automação, com decisão, exemplo, ferramentas e transição para o serviço."
       },
       {
         "family_id": "private-engineering-quantities-budget",

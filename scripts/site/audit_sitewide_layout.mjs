@@ -432,6 +432,12 @@ async function auditWorker() {
         const clippedText = [...document.querySelectorAll("h1,h2,h3,p:not(.honeypot),li,dd,strong")]
           .filter((element) => {
             const style = getComputedStyle(element);
+            // The current mobile breadcrumb is still available to assistive
+            // technology, but this exact 1px clipped box paints no text.
+            if (element.matches(".breadcrumbs li[aria-current='page']")
+                && style.position === "absolute" && style.width === "1px"
+                && style.height === "1px" && style.overflow === "hidden"
+                && style.clipPath === "inset(50%)") return false;
             const visible = style.display !== "none" && style.visibility !== "hidden";
             const clips = ["hidden", "clip"].includes(style.overflowX);
             return visible && clips && element.scrollWidth > element.clientWidth + 1;

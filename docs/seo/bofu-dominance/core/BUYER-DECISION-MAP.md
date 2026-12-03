@@ -85,8 +85,8 @@ The two URL gaps are deliberately absent from this controllable queue: `bid-read
 | `data/bofu-dominance/core/intent-registry.v2.json` | `6abc9fe2d63d88a675121c2a854ca15c4d687c65e3defa59e87d2b7fcfa61a69` |
 | `data/organic/bofu-intent-matrix.json` | `ac9967b053deef92e83a4ca738655d13b1428ce91d1a51814004fa53d9a7eec3` |
 | `data/organic/demand-map.json` | `ad85b6fdb44871ac5d47b9acd2941598ea0fba31932d5419534803709860a2b4` |
-| `data/organic/content-service-map.json` | `7f3840a5092fc2b9636899d850d9d68660d377636bce36d63a7a60f6b345d4ef` |
-| `data/organic/public-family-registry.json` | `8e8adedd1a82acece57798f7091a7bbdef85165481c7b18bd67ad3faeafe1ac3` |
+| `data/organic/content-service-map.json` | `d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5` |
+| `data/organic/public-family-registry.json` | `bf404bfea8f3ea192e5dbd2c4264a181ae00717916335274647cd4bf26e04cf8` |
 | `data/bofu-dominance/frozen-specs/query-ownership.json` | `fe4948670e8b1e01fc96cb29e21686e6a78389a3df713044375f79941627c6a2` |
 | `data/organic/medicoes-glosas-query-ownership.v1.json` | `a521178797d43acd716050cfa65f5b6ee936e989a0e84fe01fb895b4af5956d9` |
 | `data/bofu-dominance/core/gsc-live-overlay.v1.json` | `c9ff7ee00fa58fc4e7756a2c1e733c3ff6269272cf6b58a5c378386476470f14` |

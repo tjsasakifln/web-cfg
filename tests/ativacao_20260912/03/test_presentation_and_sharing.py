@@ -31,7 +31,7 @@ CANONICAL_HOST = "https://confenge.com.br"
 OG_IMAGE = f"{CANONICAL_HOST}/assets/og-confenge.jpg"
 ROUTES = {
     "quantitativos-orcamento-obras": ("Quantitativos e orçamento de obras | CONFENGE", "orçamento"),
-    "revisao-tecnica-projetos-engenharia": ("Revisão técnica de projetos de engenharia | CONFENGE", "projeto"),
+    "revisao-tecnica-projetos-engenharia": ("Revisão técnica de projetos antes da obra | CONFENGE", "projeto"),
     "compatibilizacao-projetos-engenharia": ("Compatibilização de projetos de engenharia | CONFENGE", "interferências"),
     "projetos-complementares-engenharia": ("Projetos complementares de engenharia | CONFENGE", "projetos estruturais"),
 }

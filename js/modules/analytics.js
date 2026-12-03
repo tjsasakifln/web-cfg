@@ -36,6 +36,7 @@
     '/ferramentas/diagnostico-defesa-margem/': 'diagnostico-defesa-margem',
     // Rotas de servico privado (G04-03): sem elas, hub -> servico saia UNKNOWN_SERVICE.
     '/quantitativos-orcamento-obras/': 'quantitativos-orcamento-obras',
+    '/servicos/software-sob-medida-engenharia/': 'engineering-software-custom',
     '/compatibilizacao-projetos-engenharia/': 'compatibilizacao-projetos-engenharia',
     '/projetos-complementares-engenharia/': 'projetos-complementares-engenharia',
     '/revisao-tecnica-projetos-engenharia/': 'revisao-tecnica-projetos-engenharia',

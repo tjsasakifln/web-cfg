@@ -31,6 +31,34 @@ const { reconcileEmailDeliveries, classifyEmailRetry, emailIdempotencyKey, EMAIL
   require(deliveryPath);
 const { MemoryStore } = require(storePath);
 
+test("only opted-in real web leads can reuse the native email payload", () => {
+  const { NATIVE_OPS_EMAIL } = require(deliveryPath);
+  const now = new Date();
+  const env = {
+    LEAD_NATIVE_OPS_EMAIL: "1",
+    LEAD_NOTIFY_EMAIL: "ops@confenge.com.br",
+    RESEND_API_KEY: "re_test_native_fixture",
+  };
+  const optedIn = realRecord({
+    lead_id: "lead-native-ops-fixture",
+    adaptive_intake: true,
+    ops_alert_mode: NATIVE_OPS_EMAIL,
+  });
+  assert.equal(classifyEmailRetry(optedIn, now, env).class, "retry");
+  assert.equal(classifyEmailRetry({ ...optedIn, adaptive_intake: false }, now, env).class, "retry");
+  for (const [record, override] of [
+    [optedIn, { LEAD_NATIVE_OPS_EMAIL: "0" }],
+    [optedIn, { CONFENGE_INBOUND_WEBHOOK_URL: "https://api.example.com/hook" }],
+    [optedIn, { LEAD_NOTIFY_EMAIL: "outside@example.com" }],
+    [{ ...optedIn, consentimento: false }, {}],
+    [{ ...optedIn, source: "OTHER_SOURCE" }, {}],
+    [{ ...optedIn, ops_alert_mode: undefined }, {}],
+    [{ ...optedIn, record_kind: "synthetic" }, {}],
+  ]) {
+    assert.equal(classifyEmailRetry(record, now, { ...env, ...override }).class, "ignore");
+  }
+});
+
 const PII = {
   email: "pessoa.privada@construtora.com.br",
   phone: "48999990000",
@@ -42,6 +70,7 @@ function realRecord(overrides = {}) {
   return {
     lead_id: overrides.lead_id || `lead-${Math.random().toString(36).slice(2, 14)}`,
     record_kind: "real",
+    source: "CONFENGE_WEB",
     received_at: received,
     status: "persisted",
     jornada: "operacao",
@@ -234,6 +263,41 @@ test("reconcileEmailDeliveries", async (t) => {
     const stored = await store.get(rec.lead_id);
     assert.strictEqual(stored.delivery.email.provider_id, "resend-msg-1");
     assert.strictEqual(stored.delivery.email.attempts, 2);
+  });
+
+  await t.test("native standard and adaptive retries use the original private payload and provider key", async () => {
+    const { deliverResendEmail, NATIVE_OPS_EMAIL } = require(deliveryPath);
+    const store = new MemoryStore();
+    const env = {
+      LEAD_NATIVE_OPS_EMAIL: "1",
+      LEAD_NOTIFY_EMAIL: "ops@confenge.com.br",
+      RESEND_API_KEY: "re_test_native_fixture",
+    };
+    const records = [false, true].map((adaptive_intake) => realRecord({
+      lead_id: adaptive_intake ? "lead-native-adaptive-retry" : "lead-native-standard-retry",
+      adaptive_intake,
+      ops_alert_mode: NATIVE_OPS_EMAIL,
+    }));
+    const mock = resendMock();
+    for (const rec of records) {
+      await store.put(rec);
+      await withResend(mock, async () => {
+        // Simulate a send that reached the provider before the receipt was written.
+        assert.equal((await deliverResendEmail(rec, { env })).status, "ok");
+      });
+    }
+    const result = await withResend(mock, () => reconcileEmailDeliveries(store, { env }));
+    assert.equal(result.delivered, 2);
+    assert.equal(mock.stats.sends, 2, "reconciliation must not send a second message per record");
+    assert.equal(mock.stats.replays, 2);
+    for (const rec of records) {
+      const key = emailIdempotencyKey(rec);
+      const sent = mock.byKey.get(key);
+      assertNoPii(sent.body, "native provider body");
+      assert.equal(JSON.parse(sent.body).reply_to, undefined);
+      assert.match(JSON.parse(sent.body).text, /https:\/\/confenge\.com\.br\/ops\//);
+      assert.equal((await store.get(rec.lead_id)).delivery.email.provider_id, sent.id);
+    }
   });
 
   await t.test("outside 24 h, exhausted and payload_mismatch rows are counted, not sent", async () => {

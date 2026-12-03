@@ -246,6 +246,7 @@ ok(
   "home must represent public/private institutional engineering, seven needs, and the transversal process and delivery proof",
 );
 ok("corporate_paths_match_contract", homeContract.discoveryPaths, "seven attributed engineering service destinations required");
+ok("home_decision_paths_match_contract", homeContract.decisionPaths, "three attributed decision destinations and a separate delivery proof path required");
 ok("home_proposal_reaches_persisted_intake", homeContract.proposalPath, "hero proposal must reach the shared receipt-dependent form");
 const blocks = (home.body.match(/data-section-archetype="/g) || []).length;
 ok("narrative_blocks_within_range", blocks >= 5 && blocks <= 8, `archetypes=${blocks}`);

@@ -39,7 +39,7 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - name: Resolve the release serving production
@@ -175,9 +175,12 @@ jobs:
           fi
           # Only fixed paths, full SHAs, numeric run IDs and a 0/1 switch enter
           # this command. The credential itself is never an argument or log.
+          set +e
           ssh -F "$config" "$target" \
             "python3 /opt/confenge-web/current/ops/contract-news/run.py --expected-release '$NEWS_RELEASE_SHA' --bundle '$upload/producer.tar.gz' --bundle-sha256 '$digest' --enabled '$NEWS_ENABLED' $key_arg" \
             | tee "$RUNNER_TEMP/contract-news-result.json"
+          publish_status="${PIPESTATUS[0]}"
+          set -e
           {
             echo '### Contract news publication'
             echo
@@ -188,14 +191,43 @@ jobs:
           python3 - <<'PY'
           import json, os
           from pathlib import Path
-          value = json.loads((Path(os.environ['RUNNER_TEMP']) / 'contract-news-result.json').read_text())
-          if value.get('status') not in {'disabled', 'locked'}:
+          try:
+              value = json.loads((Path(os.environ['RUNNER_TEMP']) / 'contract-news-result.json').read_text())
+          except ValueError:
+              raise SystemExit(0)  # no result line; the publisher's exit status decides
+          storage = value.get('host_storage') or {}
+          if storage.get('status') in {'below_crawler_floor', 'low'}:
+              level = 'error' if storage['status'] == 'below_crawler_floor' else 'warning'
+              print(f"::{level} title=Host storage headroom::{storage['free_bytes'] / 1024**3:.1f} GiB free; "
+                    'the extra-cli crawler stops below 50 GiB, which stalls the radar and the news.')
+          if value.get('status') not in {'disabled', 'locked', 'error'}:
               with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
                   print('verify=true', file=output)
-          if value.get('status') not in {'disabled', 'locked', 'waiting_for_release'} and value.get('daily_target_met') is False:
-              print('::warning title=Contract news cadence::No new story published yet for the current Sao Paulo day '
-                    f"(attempted={value.get('attempted')}, rejections={value.get('rejections')}).")
+          reserve = value.get('reserve') or value
+          if reserve.get('reserve_status') == 'released':
+              print('::notice title=Contract news reserve::A held story covered the day '
+                    f"(reserve left={reserve.get('reserve_size')}).")
+          met = reserve.get('daily_target_met', value.get('daily_target_met'))
+          if value.get('status') not in {'disabled', 'locked', 'waiting_for_release'} and met is False:
+              from datetime import datetime
+              from zoneinfo import ZoneInfo
+              late = datetime.now(ZoneInfo('America/Sao_Paulo')).hour >= 22
+              level = 'error' if late else 'warning'
+              print(f'::{level} title=Contract news cadence::No new story published yet for the current Sao Paulo day '
+                    f"(attempted={value.get('attempted')}, rejections={value.get('rejections')}, "
+                    f"reserve={reserve.get('reserve_status')}, reserve_size={reserve.get('reserve_size')}).")
+              if late:
+                  # The last run of the day: the reserve and the host timer could not cover it.
+                  Path(os.environ['RUNNER_TEMP'], 'cadence-breach').touch()
           PY
+          exit "$publish_status"
       - name: Verify public archive and article metadata
         if: steps.release.outputs.ready == 'true' && steps.publisher.outputs.verify == 'true'
         run: python3 deploy/contract-news/verify_public.py --base https://confenge.com.br
+      - name: Fail a Sao Paulo day that ends without a new story
+        if: always() && steps.release.outputs.ready == 'true'
+        run: |
+          if [ -f "$RUNNER_TEMP/cadence-breach" ]; then
+            echo '::error title=Contract news cadence::The day ends without a new story after repair, retry and reserve.'
+            exit 1
+          fi

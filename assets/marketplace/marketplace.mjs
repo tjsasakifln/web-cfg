@@ -1,6 +1,8 @@
 const API = '/api/web/engineering-marketplace';
 const TERMS_VERSION = 'marketplace-engenharia-v1';
 const PAGE_SIZE = 12;
+const PROFILE_HASH = '#perfil=';
+const PUBLIC_PROFILE_ID = /^sel_[a-zA-Z0-9]{1,116}$/;
 // This subset matches apps/engineering-marketplace/config/intents.json,
 // derived from CONFENGE_PUBLIC_INTENT_MATRIX/1.0.0. It is not a separate
 // catalogue or an automatic promise of professional scope.
@@ -43,7 +45,7 @@ const ERRORS = {
 const $ = selector => document.querySelector(selector);
 const state = { enabled: false, paymentsEnabled: false, commissionBps: null, authMode: 'login', session: { authenticated: false },
   epoch: 0, activeTab: 'search', query: '', offset: 0, searchSequence: 0, requestSequence: 0,
-  profileSequence: 0, searchController: null, provider: null, pendingRequest: false, profileLoaded: false };
+  profileSequence: 0, providerSequence: 0, searchController: null, provider: null, pendingRequest: false, profileLoaded: false };
 
 class ApiError extends Error {
   constructor(code, status) { super(ERRORS[code] || 'Não foi possível concluir a ação. Tente novamente.'); this.code = code; this.status = status; }
@@ -167,22 +169,21 @@ function modalityLabel(profile = {}) {
 function empty(container, title, message, withContact = true) {
   const box = node('div', null, 'market-empty card');
   if (title) box.append(node('h3', title)); box.append(node('p', message));
-  if (withContact) { const paragraph = node('p'); const link = node('a', 'Converse com a CONFENGE sobre o seu projeto'); link.href = '/triagem-tecnica/'; paragraph.append(link); box.append(paragraph); }
+  if (withContact) { const paragraph = node('p'); const link = node('a', 'Descreva sua demanda à CONFENGE'); link.href = '#contratar'; paragraph.append(link); box.append(paragraph); }
   container.append(box);
 }
 function startProviderRegistration() {
   if (!state.session.authenticated) { $('#market-auth-form input[value=provider]').checked = true; configureAuth('register'); }
   openTab('account', true);
+  if (state.session.role === 'customer') notice('Para criar um perfil profissional, saia da conta de cliente e abra o cadastro profissional.', 'info');
 }
-// An empty catalog must not end the visit: route the demand to the CONFENGE
-// intake and invite professionals to publish a profile.
 function emptyCatalog(container) {
   const box = node('div', null, 'market-empty market-empty--catalog card');
-  box.append(node('h3', 'Conte o que precisa resolver'),
-    node('p', 'Descreva o serviço, o local e o prazo. A CONFENGE organiza o escopo e reúne os profissionais habilitados para o seu projeto, com escopo, prazo e valor definidos na proposta.'));
+  box.append(node('h3', 'Primeiros perfis em preparação'),
+    node('p', 'Você já pode descrever sua demanda. A solicitação fica com a equipe CONFENGE e não depende de haver um perfil disponível na busca.'));
   const actions = node('div', null, 'market-actions');
-  const intake = node('a', 'Descrever meu projeto', 'button button-primary');
-  intake.href = '/triagem-tecnica/';
+  const intake = node('a', 'Descrever minha demanda', 'button button-primary');
+  intake.href = '#contratar';
   Object.assign(intake.dataset, { eventName: 'cta_click', ctaId: 'marketplace-empty-intake', ctaPosition: 'marketplace_empty_catalog' });
   const join = button('Sou profissional e quero me cadastrar', startProviderRegistration);
   Object.assign(join.dataset, { eventName: 'cta_click', ctaId: 'marketplace-empty-provider-signup', ctaPosition: 'marketplace_empty_catalog' });
@@ -208,6 +209,11 @@ function setSession(session) {
   state.profileLoaded = false;
   $('#market-request-list').replaceChildren();
   $('#market-profile-form').reset(); $('#market-profile-form > fieldset').disabled = true;
+  // A previous page can briefly outlive a release in a visitor's cache.
+  const extras = $('#market-profile-extras'), progress = $('#market-profile-progress');
+  if (extras) extras.open = false;
+  if (progress) progress.hidden = true;
+  setProfileShareLink(); status($('#market-profile-visibility'));
   $('#market-password').value = '';
   $('#market-account-name').textContent = ''; $('#market-account-email').textContent = '';
   status($('#market-requests-status')); status($('#market-profile-load-status'));
@@ -246,7 +252,10 @@ function configureAuth(mode = state.authMode) {
   state.authMode = mode; const register = mode === 'register';
   const provider = $('#market-auth-form input[name=role]:checked').value === 'provider';
   $('#market-mode-login').setAttribute('aria-pressed', String(!register)); $('#market-mode-register').setAttribute('aria-pressed', String(register));
-  $('#market-auth-heading').textContent = register ? 'Crie sua conta' : 'Entre para continuar';
+  $('#market-auth-heading').textContent = register ? (provider ? 'Crie sua conta profissional' : 'Crie sua conta') : 'Entre para continuar';
+  $('#market-auth-intro').textContent = register && provider
+    ? 'Etapa 1 de 3. Depois da conta, complete o perfil e envie para revisão. Recebimentos podem ser configurados depois.'
+    : provider ? 'Acompanhe a revisão do seu perfil, os pedidos e as propostas.' : 'Acompanhe seus pedidos, propostas e entregas.';
   $('#market-auth-submit').textContent = register ? 'Criar conta' : 'Entrar';
   $('#market-register-fields').hidden = !register;
   for (const input of $('#market-register-fields').querySelectorAll('input')) { const active = register && (input.name !== 'name' || provider); input.disabled = !active; input.required = active; }
@@ -297,16 +306,37 @@ function renderProviderCard(provider) {
   card.append(details, actions); $('#market-provider-list').append(card);
 }
 async function showProvider(id, trigger) {
-  await busy(trigger, async () => {
+  const show = async () => {
+    const sequence = ++state.providerSequence;
     status($('#market-search-status'), 'Abrindo perfil…');
     try {
       const data = await api('provider', { params: { id } });
+      if (sequence !== state.providerSequence || state.activeTab !== 'search') return;
       if (!data.provider || data.provider.id !== id) throw new ApiError('INVALID_UPSTREAM_RESPONSE', 502);
       state.provider = data.provider; renderProviderDetail(data.provider);
       $('#market-search-view').hidden = true; $('#market-provider-view').hidden = false; $('#market-request-entry').hidden = true;
       status($('#market-search-status')); $('#market-provider-name').focus();
-    } catch (error) { status($('#market-search-status'), errorMessage(error), 'error'); }
-  });
+    } catch (error) {
+      if (sequence !== state.providerSequence || state.activeTab !== 'search') return;
+      status($('#market-search-status'), !trigger && error.code === 'NOT_FOUND' ? 'Este perfil não está disponível para consulta.' : errorMessage(error), 'error');
+    }
+  };
+  if (trigger) await busy(trigger, show); else await show();
+}
+function resetProviderView() {
+  state.providerSequence += 1; state.provider = null; state.pendingRequest = false;
+  $('#market-provider-detail').replaceChildren();
+  $('#market-provider-view').hidden = true; $('#market-search-view').hidden = false;
+  $('#market-request-form').reset();
+}
+function isRegistrationLink(hash) { return hash === '#cadastro-profissional' || hash === '#market-provider-entry'; }
+function followProfileLink(hash) {
+  if (!hash.startsWith(PROFILE_HASH)) return false;
+  const id = hash.slice(PROFILE_HASH.length);
+  resetProviderView(); openTab('search');
+  if (!PUBLIC_PROFILE_ID.test(id)) status($('#market-search-status'), 'Este link de perfil não é válido.', 'error');
+  else void showProvider(id);
+  return true;
 }
 function renderProviderDetail(provider) {
   const detail = $('#market-provider-detail'); detail.replaceChildren();
@@ -365,12 +395,38 @@ function populateProfile(provider) {
   const form = $('#market-profile-form'), profile = provider.profile || {};
   for (const key of ['name','description','website_url','phone']) form.elements.namedItem(key).value = provider[key] || '';
   for (const key of ['city','uf','registration','registration_board','portfolio_url']) form.elements.namedItem(key).value = profile[key] || (key === 'registration_board' ? 'CREA' : '');
+  const extras = $('#market-profile-extras');
+  if (extras) extras.open = Boolean(provider.website_url || provider.phone || profile.portfolio_url);
   for (const key of ['modalities','specialties']) for (const input of form.querySelectorAll(`input[name="${key}"]`)) input.checked = Array.isArray(profile[key]) && profile[key].includes(input.value);
   form.elements.namedItem('consent').checked = false;
   showProfileVisibility(provider);
 }
 function showProfileVisibility(provider) {
-  status($('#market-profile-visibility'), provider.verified === true ? 'Seu perfil está disponível para consulta na busca.' : provider.verified === false ? 'Seu perfil está aguardando a conferência dos dados profissionais para aparecer na busca.' : 'A publicação do perfil depende da conferência dos dados profissionais.');
+  const submitted = Boolean(provider.profile?.registration && provider.profile?.specialties?.length);
+  const published = submitted && provider.verified === true && provider.status === 'open';
+  const progress = $('#market-profile-progress');
+  if (progress) {
+    for (const [index, step] of Array.from(progress.children).entries()) {
+      step.dataset.complete = String(index === 0 || (index === 1 && submitted) || published);
+      if (!published && index === (submitted ? 2 : 1)) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    }
+    progress.hidden = false;
+  }
+  status($('#market-profile-visibility'), published ? 'Seu perfil está publicado na busca.'
+    : submitted ? 'Perfil em revisão. Ele aparece na busca depois da aprovação.'
+      : 'Preencha os dados profissionais abaixo e envie o perfil para revisão.');
+  setProfileShareLink(published ? provider.id : null);
+}
+function setProfileShareLink(id) {
+  const link = $('#market-profile-public-link');
+  if (!link) return;
+  const href = id && PUBLIC_PROFILE_ID.test(id) ? `/profissionais/${PROFILE_HASH}${id}` : '';
+  if (href) link.setAttribute('href', href); else link.removeAttribute('href');
+  $('#market-profile-sharing').hidden = !href;
+  const fallback = $('#market-profile-copy-fallback');
+  fallback.hidden = true; fallback.querySelector('input').value = '';
+  status($('#market-profile-share-status'));
 }
 async function loadRequests() {
   const epoch = state.epoch, sequence = ++state.requestSequence;
@@ -527,19 +583,22 @@ async function bootstrap() {
     $('#market-provider-entry').disabled = false; $('#market-availability').hidden = true; $('#market-workbench').hidden = false;
     try { setSession(await api('session')); }
     catch (error) { setSession({ authenticated: false }); if (error.code !== 'AUTH_REQUIRED') notice('Não foi possível consultar sua conta. Você pode tentar entrar novamente.', 'error'); }
-    await loadProviders(0); openTab(state.activeTab);
     const params = new URLSearchParams(window.location.search);
     const result = params.get('payment');
     const checkoutReturn = window.location.hash === '#contratacoes' && params.has('session_id');
+    if (isRegistrationLink(window.location.hash) && !checkoutReturn && !['return','success','cancel'].includes(result)) {
+      startProviderRegistration(); void loadProviders(0); return;
+    }
+    await loadProviders(0);
     if (checkoutReturn || result === 'return' || result === 'success') { notice('Você voltou do pagamento. Consulte a situação atual da contratação.'); openTab('requests'); }
     else if (result === 'cancel') { notice('O pagamento não foi concluído nesta visita. Confira a contratação antes de tentar novamente.', 'info'); openTab('requests'); }
     else if (window.location.hash === '#contratacoes') openTab('requests');
     else if (window.location.hash === '#minha-conta') openTab('account');
-    else if (window.location.hash === '#cadastro-profissional') startProviderRegistration();
+    else if (!followProfileLink(window.location.hash)) openTab(state.activeTab);
     // Returning from a payment provider never changes the service/payment state.
   } catch {
     state.enabled = false; state.paymentsEnabled = false; state.commissionBps = null; $('#market-provider-entry').disabled = true; $('#market-workbench').hidden = true;
-    $('#market-availability-message').textContent = 'O cadastro e as contratações ainda não estão disponíveis nesta página. Para conversar sobre o seu projeto, solicite atendimento à equipe CONFENGE.';
+    $('#market-availability-message').textContent = 'O cadastro e a busca de perfis estão indisponíveis. Você ainda pode enviar sua demanda à CONFENGE.';
     $('#market-unavailable-actions').hidden = false;
   } finally { $('#market-retry').disabled = false; }
 }
@@ -559,14 +618,36 @@ $('.market-tabs').addEventListener('keydown', event => {
 for (const trigger of document.querySelectorAll('[data-market-open]')) trigger.addEventListener('click', () => openTab(trigger.dataset.marketOpen, true));
 $('#market-provider-entry').addEventListener('click', startProviderRegistration);
 window.addEventListener('hashchange', () => {
-  if (state.enabled && window.location.hash === '#cadastro-profissional') startProviderRegistration();
+  if (!state.enabled) return;
+  if (isRegistrationLink(window.location.hash)) startProviderRegistration();
+  else followProfileLink(window.location.hash);
 });
 $('#market-mode-login').addEventListener('click', () => configureAuth('login'));
 $('#market-mode-register').addEventListener('click', () => configureAuth('register'));
 for (const role of document.querySelectorAll('#market-auth-form input[name=role]')) role.addEventListener('change', () => configureAuth());
 $('#market-retry').addEventListener('click', () => void bootstrap());
 $('#market-search-form').addEventListener('submit', event => { event.preventDefault(); if (state.enabled) void loadProviders(0); });
-$('#market-back-search').addEventListener('click', () => { $('#market-provider-view').hidden = true; $('#market-search-view').hidden = false; state.pendingRequest = false; $('#market-query').focus(); });
+$('#market-back-search').addEventListener('click', () => {
+  resetProviderView();
+  if (window.location.hash.startsWith(PROFILE_HASH)) history.replaceState(history.state, '', window.location.pathname + window.location.search);
+  ($('#market-search-form').hidden ? $('#market-tab-search') : $('#market-query')).focus();
+});
+$('#market-profile-extras')?.addEventListener('invalid', event => { event.currentTarget.open = true; }, true);
+$('#market-profile-copy')?.addEventListener('click', async () => {
+  const link = $('#market-profile-public-link');
+  const href = link.getAttribute('href');
+  if (!href) return;
+  try {
+    await navigator.clipboard.writeText(link.href);
+    if (href === link.getAttribute('href')) status($('#market-profile-share-status'), 'Link copiado.', 'success');
+  } catch {
+    if (href !== link.getAttribute('href')) return;
+    const fallback = $('#market-profile-copy-fallback');
+    const field = fallback.querySelector('input'); field.value = link.href; fallback.hidden = false;
+    field.focus(); field.select();
+    status($('#market-profile-share-status'), 'Copie o endereço selecionado.');
+  }
+});
 $('#market-request-start').addEventListener('click', startRequest);
 $('#market-request-login').addEventListener('click', () => { if (!state.session.authenticated) { $('#market-auth-form input[value=customer]').checked = true; configureAuth(); } openTab('account', true); });
 $('#market-refresh-requests').addEventListener('click', event => void busy(event.currentTarget, loadRequests));
@@ -576,14 +657,15 @@ $('#market-logout').addEventListener('click', event => {
 });
 wireForm($('#market-auth-form'), async (values, output) => {
   const body = { role: textValue(values, 'role'), email: textValue(values, 'email'), password: String(values.get('password') || '') };
+  const startsProfile = state.authMode === 'register' && body.role === 'provider';
   if (state.authMode === 'register') Object.assign(body, { first_name: textValue(values, 'first_name'), last_name: textValue(values, 'last_name'), ...(body.role === 'provider' ? { name: textValue(values, 'name') } : {}), consent: values.get('consent') === 'on', terms_version: TERMS_VERSION });
   let data;
   try { data = await api(state.authMode, { method: 'POST', body }); }
   catch (error) { if (error.code === 'AUTH_REQUIRED') throw new FormError('Não foi possível confirmar o acesso. Confira o tipo de conta, o e-mail e a senha.'); throw error; }
   if (!data.authenticated) throw new ApiError('INVALID_UPSTREAM_RESPONSE', 502);
-  setSession(data); status(output); notice('Acesso confirmado.');
+  setSession(data); status(output); notice(startsProfile && data.seller ? 'Conta pronta. Confira o próximo passo do seu perfil abaixo.' : 'Acesso confirmado.');
   if (state.pendingRequest && data.role === 'customer') { openTab('search'); startRequest(); }
-  else openTab('account');
+  else { openTab('account'); if (startsProfile && data.seller) $('#market-profile-title').focus(); }
 });
 wireForm($('#market-seller-select-form'), async (values, output) => { const session = await api('select-seller', { method: 'POST', body: { seller_id: textValue(values, 'seller_id') } }); setSession(session); status(output, 'Perfil selecionado.', 'success'); await loadProfile(); });
 wireForm($('#market-profile-form'), async (values, output) => {
@@ -596,10 +678,10 @@ wireForm($('#market-profile-form'), async (values, output) => {
   const data = await api('vendor-profile', { method: 'POST', body: { name: textValue(values, 'name'), description: textValue(values, 'description'), phone: textValue(values, 'phone'), website_url: textValue(values, 'website_url'),
     profile: { city: textValue(values, 'city'), uf: textValue(values, 'uf'), registration: textValue(values, 'registration'), registration_board: textValue(values, 'registration_board'), modalities, specialties, portfolio_url: textValue(values, 'portfolio_url') }, consent: values.get('consent') === 'on', terms_version: TERMS_VERSION } });
   if (epoch !== state.epoch) return;
-  if (!data.provider) throw new ApiError('INVALID_UPSTREAM_RESPONSE', 502);
+  if (!data.provider || data.provider.id !== state.session.seller?.id) throw new ApiError('INVALID_UPSTREAM_RESPONSE', 502);
   state.session.seller = data.provider; $('#market-account-name').textContent = data.provider.name;
   showProfileVisibility(data.provider);
-  status(output, 'Perfil salvo. A publicação segue a conferência dos dados profissionais.', 'success');
+  status(output, 'Perfil enviado para revisão. Acompanhe a publicação em Minha conta.', 'success');
 });
 wireForm($('#market-request-form'), async (values, output) => {
   if (!state.provider || state.session.role !== 'customer') throw new ApiError('ACTION_FORBIDDEN', 403);

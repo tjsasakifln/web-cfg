@@ -149,13 +149,17 @@ await checkAsync("minifySource: malformed modules fail closed", async () => {
   await assert.rejects(minifySource("broken.mjs", "export const = ;\n"));
 });
 
-await checkAsync("publication: only the two explicit modules join existing JS candidates", async () => {
+await checkAsync("publication: only the declared modules join existing JS candidates", async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "minify-public-modules-test-"));
   const source = "export function describe(value) {\n  const label = 'contrato';\n  return label + value;\n}\n";
   const paths = [...PUBLIC_MODULE_PATHS, "assets/js/unrelated.mjs", "assets/js/fixture.js"];
   const originals = new Map();
   try {
-    assert.deepEqual(PUBLIC_MODULE_PATHS, ["assets/tool-showcase/showcase.mjs", "assets/js/tool-referral.mjs"]);
+    assert.deepEqual(PUBLIC_MODULE_PATHS, [
+      "assets/tool-showcase/showcase.mjs",
+      "assets/js/tool-referral.mjs",
+      "assets/js/tool-offers.mjs",
+    ]);
     for (const rel of paths) {
       const text = rel.endsWith(".js") ? IIFE_SOURCE : source;
       originals.set(rel, text);
@@ -172,11 +176,30 @@ await checkAsync("publication: only the two explicit modules join existing JS ca
       assert.equal(fs.readFileSync(path.join(root, "_site", rel), "utf8"), await minifySource(rel, source));
     }
     assert.equal(fs.readFileSync(path.join(root, "_site/assets/js/unrelated.mjs"), "utf8"), source);
-    fs.rmSync(path.join(root, "_site", PUBLIC_MODULE_PATHS[0]));
+    fs.rmSync(path.join(root, "_site", "assets/js/tool-offers.mjs"));
     assert.equal(await run({ check: true, root }), 2, "a missing declared public module must fail closed");
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+await checkAsync("tool offers: compact public ESM keeps the fail-closed Pro policy", async () => {
+  const name = "assets/js/tool-offers.mjs";
+  const source = fs.readFileSync(new URL("../../" + name, import.meta.url), "utf8");
+  const compact = await minifySource(name, source);
+  assert.ok(Buffer.byteLength(source) - Buffer.byteLength(compact) >= 100,
+    "minify the real module to recover headroom on tools that import it");
+  const { monthlyProOffer } = await import(`data:text/javascript;base64,${Buffer.from(compact).toString("base64")}`);
+  const pro = {
+    currency: "BRL", frequency: 1, frequencyType: "months", autoRenew: true,
+    creditValidity: "paid-cycle", amountCents: 1, credits: 1,
+    id: "confenge-pro-monthly-v1", termsVersion: "ferramentas-pro-v1",
+    termsHash: "0".repeat(64), termsUrl: "/termos-de-uso/#assinatura-ferramentas",
+  };
+  const config = { enabled: true, sharedExportsEnabled: true, exportsPaused: false, plans: { pro } };
+  assert.equal(monthlyProOffer(config), pro);
+  assert.equal(monthlyProOffer({ ...config, exportsPaused: true }), null);
+  assert.equal(monthlyProOffer({ ...config, plans: { pro: { ...pro, termsHash: "" } } }), null);
 });
 
 if (failures > 0) {

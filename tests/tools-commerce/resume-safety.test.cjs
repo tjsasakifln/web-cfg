@@ -8,8 +8,10 @@ const { test } = require('node:test');
 const root = resolve(__dirname, '../..');
 // Execute the actual module body. Only browser imports are replaced with
 // deterministic collaborators; the authorization and recovery code is unchanged.
-const source = readFileSync(resolve(root, 'assets/js/tool-credits.mjs'), 'utf8')
+const offers = readFileSync(resolve(root, 'assets/js/tool-offers.mjs'), 'utf8').replace(/^export /gm, '');
+const source = offers + '\n' + readFileSync(resolve(root, 'assets/js/tool-credits.mjs'), 'utf8')
   .replace(/^import .*tool-referral\.mjs';/m, 'const referralFirstTouch = () => undefined; const validReferral = () => false;')
+  .replace(/^import .*tool-offers\.mjs';/m, '')
   .replace("await import('/assets/tools-commerce/firebase-auth.mjs')", '__firebase')
   .replace(/^export /gm, '')
   + '\nglobalThis.walletModule = {createToolCredits, printToolResultSnapshot};';

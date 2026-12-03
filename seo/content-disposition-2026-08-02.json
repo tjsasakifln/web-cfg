@@ -2,8 +2,8 @@
   "generated": "2026-08-02T12:02:43Z",
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
-    "noindex": 73,
-    "manter": 59,
+    "noindex": 70,
+    "manter": 64,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -690,17 +690,18 @@
     {
       "slug": "defesa-processo-sancionador-contrato-publico",
       "path": "/conteudos/defesa-processo-sancionador-contrato-publico/",
-      "title": "Defesa prévia em processo sancionador: 8 erros que enfraquecem a empresa",
-      "words": 1839,
-      "answer_still_generic": true,
+      "title": "Defesa prévia em obra pública: prova técnica | CONFENGE",
+      "words": 752,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-11-29",
+      "reclassification": "Conteúdo genérico substituído por orientação, exemplo ilustrativo e fonte oficial para esta intenção. Rota confirmada no relatório noindex e no HTML publicado. Próximo passo vinculado ao serviço correspondente."
     },
     {
       "slug": "demolicao-nao-prevista-obra-publica",
@@ -943,17 +944,18 @@
     {
       "slug": "fiscal-mandou-executar-sem-aditivo",
       "path": "/conteudos/fiscal-mandou-executar-sem-aditivo/",
-      "title": "O fiscal mandou executar, mas não formalizou: o que a construtora deve fazer?",
-      "words": 1880,
-      "answer_still_generic": true,
+      "title": "Serviço extra sem aditivo: como registrar | CONFENGE",
+      "words": 716,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-11-29",
+      "reclassification": "Conteúdo genérico substituído por orientação, exemplo ilustrativo e fonte oficial para esta intenção. Rota confirmada no relatório noindex e no HTML publicado. Próximo passo vinculado ao serviço correspondente."
     },
     {
       "slug": "fiscal-nao-assina-medicao-obra-publica",
@@ -1301,17 +1303,18 @@
     {
       "slug": "orcamento-incompleto-edital-obra-publica",
       "path": "/conteudos/orcamento-incompleto-edital-obra-publica/",
-      "title": "Edital com orçamento incompleto: participar, pedir esclarecimento ou impugnar?",
-      "words": 1782,
-      "answer_still_generic": true,
+      "title": "Edital de obra com orçamento incompleto | CONFENGE",
+      "words": 875,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-11-29",
+      "reclassification": "Conteúdo genérico substituído por orientação, exemplo ilustrativo e fonte oficial para esta intenção. Rota confirmada no relatório noindex e no HTML publicado. Próximo passo vinculado ao serviço correspondente."
     },
     {
       "slug": "orcamento-sigiloso-licitacao-obra",
@@ -2013,6 +2016,20 @@
       "slug": "ferramentas-gratis-creditos-indicacao",
       "path": "/conteudos/ferramentas-gratis-creditos-indicacao/",
       "title": "Como usar as ferramentas grátis e ganhar créditos por indicação",
+      "classification": "guia_pratico",
+      "disposition": "manter"
+    },
+    {
+      "slug": "automatizar-planilhas-de-engenharia",
+      "path": "/conteudos/automatizar-planilhas-de-engenharia/",
+      "title": "Quando automatizar uma planilha de engenharia?",
+      "classification": "guia_pratico",
+      "disposition": "manter"
+    },
+    {
+      "slug": "automacao-cad-bim",
+      "path": "/conteudos/automacao-cad-bim/",
+      "title": "Como planejar uma automação CAD ou BIM",
       "classification": "guia_pratico",
       "disposition": "manter"
     }

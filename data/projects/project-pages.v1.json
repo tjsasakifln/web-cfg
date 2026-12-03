@@ -236,8 +236,8 @@
         },
         {
           "route": "/projetos/estruturas/",
-          "label": "Especialidade",
-          "title": "Projetos estruturais"
+          "label": "Para projetar a estrutura",
+          "title": "Projeto estrutural, cálculo e fundações"
         },
         {
           "route": "/projetos/instalacoes/",
@@ -284,18 +284,18 @@
     },
     {
       "id": "structures",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-11-30",
       "route": "/projetos/estruturas/",
       "parent": "/projetos/",
       "breadcrumb": "Estruturas",
-      "title": "Projetos estruturais e fundações",
-      "description": "Projetos estruturais em concreto, aço e outros sistemas: concepção, cálculo, fundações, desenhos e detalhamento para edificações e indústria.",
+      "title": "Projeto estrutural e fundações para obras",
+      "description": "Solicite proposta de projeto estrutural em concreto ou aço. Fundações, memória de cálculo e detalhamento são definidos conforme a fase da obra.",
       "eyebrow": "Prática de estruturas",
-      "h1": "Projetos estruturais com cálculo, desenhos e detalhamento.",
-      "lead": "A CONFENGE desenvolve a concepção, o cálculo e o detalhamento da estrutura, considerando uso, arquitetura, fundações e instalações. As entregas permitem conferir a solução, levantar quantidades e orientar a execução na fase contratada.",
+      "h1": "Projeto estrutural para obra nova ou intervenção",
+      "lead": "A CONFENGE dimensiona estruturas e fundações. Conforme a fase contratada, você recebe memória de cálculo, plantas e detalhes para orçar e orientar a execução.",
       "summary": "A prática abrange sistemas em concreto armado ou protendido, aço, pré-moldados, alvenaria estrutural e soluções combinadas, além de fundações, contenções, reforços e estruturas especiais quando pertinentes ao objeto.",
       "cta": "Solicitar proposta",
-      "hero_note": "Conte o tipo de obra e a fase do projeto. Arquitetura, sondagem e informações de cargas ajudam a definir a proposta; envie o que já estiver disponível.",
+      "hero_note": "Para a proposta, informe o município, o tipo de obra e a fase. Se já tiver arquitetura, sondagem ou informações de cargas, indique o que está disponível.",
       "technical_panel": {
         "label": "Desenvolvimento estrutural",
         "title": "Concepção, desempenho e execução.",
@@ -434,7 +434,9 @@
           "title": "Coordenação multidisciplinar"
         }
       ],
-      "service_type": "Projeto estrutural"
+      "service_type": "Projeto estrutural",
+      "proposal_title": "Solicite uma proposta para a estrutura da sua obra.",
+      "proposal_body": "Informe o município, o tipo de obra, a fase e o prazo. A proposta especifica as peças do projeto estrutural, os insumos necessários e as interfaces com as demais disciplinas."
     },
     {
       "id": "installations",

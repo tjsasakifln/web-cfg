@@ -495,6 +495,41 @@ test("FreeCAD isolation headers survive the renderer on documents and binary/scr
   }
 });
 
+test("only selected dependency notices emit noindex, not their tool pages or sibling assets", () => {
+  const headers = parseHeaders(readFileSync(resolve(ROOT, "_headers"), "utf8"));
+  const rendered = renderHeaders({ headers });
+  const name = "$confenge_header_x_robots_tag";
+  for (const path of [
+    "/assets/science-tools/THIRD_PARTY_NOTICES.txt",
+    "/ferramentas/converter-shp-geojson/vendor/LICENSE-mapshaper-0.8.7.txt",
+    "/ferramentas/converter-shp-geojson/vendor/LICENSE-parsedbf-2.0.0.txt",
+    "/ferramentas/converter-shp-geojson/vendor/LICENSE-shpjs-6.2.0.txt",
+    "/ferramentas/editor-svg/vendor/NOTICE.txt",
+    "/ferramentas/organizar-pranchas-pdf/vendor/pdf-lib/NOTICE.txt",
+    "/ferramentas/quantitativos-dxf/vendor/SOURCE.txt",
+  ]) {
+    assert.ok(readFileSync(resolve(ROOT, `.${path}`)).length > 0, path);
+    assert.equal(renderedHeaderValue(rendered, name, path, "text/plain; charset=utf-8"), "noindex", path);
+    assert.equal(renderedHeaderValue(rendered, name, `${path}?probe=1`, "text/plain"), "noindex", path);
+  }
+  for (const [path, type] of [
+    ["/", "text/html"],
+    ["/ferramentas/converter-shp-geojson/", "text/html"],
+    ["/ferramentas/editor-svg/", "text/html"],
+    ["/ferramentas/organizar-pranchas-pdf/", "text/html"],
+    ["/ferramentas/quantitativos-dxf/", "text/html"],
+    ["/ferramentas/conforto-termico/", "text/html"],
+    ["/ferramentas/editor-svg/editor.mjs", "application/javascript"],
+    ["/ferramentas/editor-svg/vendor/LICENSE-MIT.txt", "text/plain"],
+    ["/sitemap-index.xml", "application/xml"],
+  ]) {
+    const file = resolve(ROOT, `.${path}${path.endsWith("/") ? "index.html" : ""}`);
+    assert.ok(readFileSync(file).length > 0, path);
+    assert.doesNotMatch(renderedHeaderValue(rendered, name, path, type), /\bnoindex\b/i, path);
+    assert.doesNotMatch(renderedHeaderValue(rendered, name, `${path}?probe=1`, type), /\bnoindex\b/i, path);
+  }
+});
+
 test("published FreeCAD cache composes exact selectors and binds both manifests", (t) => {
   const { root, pin, headers } = publishedFreecadFixture(t);
   const original = structuredClone(headers);
@@ -673,14 +708,16 @@ test("production home acceptance requires institutional scope, attributed paths 
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
   assert.deepEqual(evaluateHomeAcquisition(html), {
     headingScope: true, executionScope: true, amplitudeScope: true, processScope: true, deliveryProof: true,
-    discoveryPaths: true, proposalPath: true,
+    discoveryPaths: true, decisionPaths: true, proposalPath: true,
   });
   for (const [old, replacement, field] of [
     ["necessidades públicas e privadas", "projetos privados", "headingScope"],
-    ["Projetos e serviços de", "Atuação para", "headingScope"],
+    ["Empresa de engenharia para necessidades", "Empresa para necessidades", "headingScope"],
+    ["Projetos, laudos e <span>revisão técnica.", "Projetos, soluções e <span>inovação.", "headingScope"],
+    ['<h1 id="hero-title">', '<h1 id="hero-title" hidden>', "headingScope"],
     ["A CONFENGE elabora e coordena projetos", "A CONFENGE apresenta serviços", "executionScope"],
-    ["Desenvolvemos projetos, planilhas e laudos", "Desenvolvemos documentos técnicos", "executionScope"],
-    ["para apoiar a contratação e a execução do empreendimento.", "ao longo do trabalho.", "executionScope"],
+    ["Entregamos pranchas, laudos e planilhas", "Entregamos documentos técnicos", "executionScope"],
+    ["decidir o que contratar, corrigir ou executar.", "apoiar as suas necessidades.", "executionScope"],
     ["Conduzir e integrar", "Conduzir", "processScope"],
     ["critérios de medição explícitos", "informações disponíveis", "deliveryProof"],
     ["com quantidades vinculadas aos desenhos", "com referências disponíveis", "deliveryProof"],
@@ -689,6 +726,11 @@ test("production home acceptance requires institutional scope, attributed paths 
     ['data-cta-id="home-service-projects"', 'data-cta-id="outro"', "discoveryPaths"],
     ['href="/inspecao-diagnostico-edificacoes/"', 'href="/x/"', "discoveryPaths"],
     ['data-cta-position="home_services"', 'data-cta-position="outro"', "discoveryPaths"],
+    ['data-cta-id="home-decisao-conferir"', 'data-cta-id="outro"', "decisionPaths"],
+    ['href="/servicos/#servico-orcamento"', 'href="/quantitativos-orcamento-obras/"', "decisionPaths"],
+    ['data-cta-id="home-decisao-inspecionar"', 'hidden data-cta-id="home-decisao-inspecionar"', "decisionPaths"],
+    ['Pranchas, memórias de cálculo e especificações para a fase contratada.', 'Documentos conforme necessário.', "decisionPaths"],
+    ['data-cta-id="home-decisao-ver-entregas"', 'data-cta-id="outro"', "decisionPaths"],
     ['href="#contato"', 'href="/triagem-tecnica/"', "proposalPath"],
     ['data-receipt-required="true"', 'data-receipt-required="false"', "proposalPath"],
     ['data-ajax="true"', 'data-ajax="false"', "proposalPath"],

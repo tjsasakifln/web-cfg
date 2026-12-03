@@ -27,6 +27,8 @@ if (requestedBase && requestedBaseUrl.href !== `${productionBase}/`) {
 }
 const productionMode = Boolean(requestedBase);
 const viewports = [[360, 800], [390, 844], [768, 900], [1440, 1000]];
+const softwareRoute = "/servicos/software-sob-medida-engenharia/";
+const softwareConsultation = `${softwareRoute}#consulta-software`;
 // R03: the institutional home gives seven comparable need-based entries.
 // Project disciplines remain one further click into their specialist hub.
 // Preserve the direct route checks independently of this navigation change.
@@ -61,6 +63,7 @@ const journeys = [
   ["definir_oportunidades_acompanhamento", "/inteligencia/acompanhamento/", "servicos-complementares", "/inteligencia/"],
   ["pesquisar_precos_documentos", "/inteligencia/precos/", "servicos-complementares", "/inteligencia/"],
   ["contratar_pesquisa_institucional", "/inteligencia/pesquisa-sob-encomenda/", "servicos-complementares", "/inteligencia/"],
+  ["automatizar_rotina_engenharia", softwareConsultation, "servicos-complementares", "/servicos/", softwareRoute],
 ].map(([id, direct, homeContainer, homeHref, secondHref]) => ({ id, direct, homeContainer, homeHref, secondHref, homeSelector: `a[href="${homeHref}"]` }));
 // Test coverage binds to the existing authority, including its fallback.
 // This is a scenario map, not another route or offer taxonomy.
@@ -85,6 +88,7 @@ const familyScenarios = {
   definir_oportunidades_acompanhamento: "definir_oportunidades_acompanhamento",
   pesquisar_precos_documentos: "pesquisar_precos_documentos",
   contratar_pesquisa_institucional: "contratar_pesquisa_institucional",
+  automatizar_rotina_engenharia: "automatizar_rotina_engenharia",
 };
 if (officialFamilies.some(family => !journeys.some(row => row.id === familyScenarios[family])) || Object.keys(familyScenarios).some(family => !officialFamilies.includes(family))) {
   throw new Error("Contact journeys must cover every official family and the context fallback");
@@ -470,6 +474,10 @@ try {
         } finally { await followPage.close(); }
       }
       required("journey_direct_next_step", nextStepReached, JSON.stringify(data), context);
+      if (journey.direct === softwareConsultation) {
+        required("journey_software_direct_consultation", data.channels.whatsapp && data.channels.email
+          && !data.activeForm && !data.formLink && !data.triageLink, JSON.stringify(data), context);
+      }
       if (adaptiveWithheld && ["/triagem-tecnica/#obra-imovel", "/triagem-tecnica/#pericia-avaliacao", "/triagem-tecnica/#sst", "/triagem-tecnica/", "/quantitativos-orcamento-obras/", "/inspecao-diagnostico-edificacoes/", "/assistencia-tecnica-pericial-engenharia/", "/seguranca-trabalho-apoio-tecnico/"].includes(journey.direct)) {
         required("journey_withheld_has_three_direct_channels", Object.values(data.channels).every(Boolean) && !data.activeForm, JSON.stringify(data), context);
       }
@@ -526,7 +534,9 @@ try {
         ? 'main a[data-hub-link="servicos-sst-labor-assistance"]'
         : journey.id === "edital"
           ? `#situacao-edital + li article.corporate-service-row a[href="${journey.secondHref}"]`
-          : `main a[href="${journey.secondHref}"]`;
+          : journey.direct === softwareConsultation
+            ? `main #servico-software a[href="${softwareRoute}"]`
+            : `main a[href="${journey.secondHref}"]`;
       const secondLink = await page.$(secondSelector);
       if (journey.id === "edital") {
         const bidderRole = secondLink && await secondLink.evaluate(anchor =>
@@ -589,7 +599,7 @@ try {
               && formHandoff.href === "/#contato"
               && formHandoff.journey === "pericia"
               && formHandoff.family === "assistencia-tecnica-pericia-trabalhista"
-              && formHandoff.theme === "Assistência técnica em perícias de insalubridade e periculosidade",
+              && formHandoff.theme === "Assistência técnica trabalhista em SST",
             JSON.stringify(formHandoff),
             { journey: journey.id, route: journey.secondHref },
           );
@@ -598,7 +608,7 @@ try {
           await page.waitForFunction(expected => location.pathname === expected.pathname && location.hash === expected.hash, {}, { pathname: "/", hash: "#contato" });
           await page.waitForFunction(() => document.querySelector("#formulario-contato")?.dataset.formReady === "true");
           const context = await page.evaluate(() => { const f = document.querySelector("#formulario-contato"); const v = name => f.querySelector(`[name="${name}"]`)?.value || ""; return { journey: v("jornada"), theme: v("tema"), firstOrigin: v("origem"), sourceFamily: v("source_origin_route_family"), routeFamily: v("route_family"), asset: v("asset_id"), consent: f.querySelector('[name="consentimento"]')?.checked || false }; });
-          required("journey_labor_sst_contact_preserves_specific_context", context.journey === "pericia" && context.theme === "Assistência técnica em perícias de insalubridade e periculosidade" && context.sourceFamily === "assistencia-tecnica-pericia-trabalhista" && context.routeFamily === "home" && context.asset === "home-institutional" && !context.consent, JSON.stringify(context), { journey: journey.id, route: "/#contato" });
+          required("journey_labor_sst_contact_preserves_specific_context", context.journey === "pericia" && context.theme === "Assistência técnica trabalhista em SST" && context.sourceFamily === "assistencia-tecnica-pericia-trabalhista" && context.routeFamily === "home" && context.asset === "home-institutional" && !context.consent, JSON.stringify(context), { journey: journey.id, route: "/#contato" });
         }
       }
     }
@@ -761,15 +771,19 @@ try {
       required("confirmation_receipt_state", response?.status() === 200 && status.success === expected && status.receiptVisible === expected && (expected || !/recebemos|recebido|enviado com sucesso/i.test(status.title)), JSON.stringify({ state, ...status }), { route });
     }
   }
-  // Essential contact content must survive without JavaScript.  This checks the
-  // shared contact route plus the two routes whose adaptive form is withheld.
+  // Essential contact content must survive without JavaScript, including the
+  // direct consultation route that does not depend on a form.
   const noJs = await browser.newPage(); await noJs.setJavaScriptEnabled(false);
   await blockExternal(noJs);
-  for (const route of ["/triagem-tecnica/", "/quantitativos-orcamento-obras/", "/servicos/"]) {
+  for (const route of ["/triagem-tecnica/", "/quantitativos-orcamento-obras/", "/servicos/", softwareConsultation]) {
     const response = await noJs.goto(routeUrl(route, "js-off"), { waitUntil: "domcontentloaded" });
-    const data = await facts(noJs);
+    const data = await facts(noJs, new URL(route, base).hash);
     const status = response?.status();
     required("journey_js_off_essential_content", hasEssentialContactResponse(status, data), JSON.stringify({ status, ...data }), { route });
+    if (route === softwareConsultation) {
+      required("journey_software_js_off_direct_channels", data.channels.whatsapp && data.channels.email && !data.activeForm,
+        JSON.stringify(data), { route });
+    }
   }
   if (server) {
     const mutationsBefore = report.requestSafety.mutation_attempted;

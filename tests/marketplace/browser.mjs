@@ -11,7 +11,7 @@ const root = process.cwd();
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const axeViewports = JSON.parse(readFileSync(join(root, 'data/quality/interface-coverage-policy.json'), 'utf8')).axe.viewports;
-const axeStates = ['unavailable', 'registration', 'request', 'profile', 'quote', 'review'];
+const axeStates = ['unavailable', 'demand', 'registration', 'request', 'profile', 'quote', 'review'];
 const expectedAxeAudits = axeStates.flatMap(stateName => axeViewports.map(viewport => `${stateName}/${viewport.id}`)).sort();
 const axeAudits = [];
 // Keep the same rules and blocking impacts as scripts/site/audit_axe.mjs.
@@ -27,6 +27,7 @@ const report = join(root, 'build/reports/marketplace');
 mkdirSync(report, { recursive: true });
 const terms = 'marketplace-engenharia-v1';
 const calls = [];
+const leadCalls = [];
 const runtimeErrors = [];
 const navigationAttempts = [];
 let enabled = false;
@@ -38,6 +39,8 @@ let checkoutUrl = 'https://untrusted.example.invalid/pay';
 let checkoutError = '';
 let delayRequests = false;
 let catalogEmpty = false;
+let profileVisibility = 'published';
+let leadResponse = { status: 200, data: { ok: true } };
 const provider = {
   id: 'sel_frontendtest', name: 'Perfil de teste <img src=x onerror=alert(1)>',
   description: 'Perfil exclusivo de teste de navegador, usado para verificar a apresentação segura dos dados.',
@@ -45,6 +48,7 @@ const provider = {
   profile: { city: 'Florianópolis', uf: 'SC', registration_board: 'CREA', registration: 'TESTE123',
     modalities: ['remoto'], specialties: [canonicalIntents[0]], portfolio_url: 'https://example.invalid/portfolio' },
 };
+const originalProvider = structuredClone(provider);
 function account(role) {
   return role === 'provider'
     ? { authenticated: true, role, seller: { id: provider.id, name: provider.name }, sellers: [{ id: provider.id, name: provider.name }] }
@@ -61,20 +65,25 @@ async function api(req, res, url) {
     const q = url.searchParams.get('q');
     if (q === 'failure') return json(res, 503, { error: 'MARKETPLACE_UNAVAILABLE' });
     if (q === 'old') await new Promise(resolve => setTimeout(resolve, 150));
-    if (catalogEmpty && !q) return json(res, 200, { providers: [], count: 0, limit: 12, offset: 0 });
+    if (profileVisibility !== 'published' || (catalogEmpty && !q)) return json(res, 200, { providers: [], count: 0, limit: 12, offset: 0 });
     return json(res, 200, { providers: q === 'empty' ? [] : [{ ...provider, name: q === 'current' ? 'Consulta mais recente' : q === 'old' ? 'Consulta ultrapassada' : provider.name }], count: q === 'empty' ? 0 : 1, limit: 12, offset: 0 });
   }
-  if (op === 'provider') return json(res, 200, { provider });
+  if (op === 'provider') return profileVisibility === 'published' && url.searchParams.get('id') === provider.id
+    ? json(res, 200, { provider }) : json(res, 404, { error: 'NOT_FOUND' });
   if (op === 'register' || op === 'login') {
-    if (op === 'register') { assert.equal(body.consent, true); assert.equal(body.terms_version, terms); assert.ok(body.password.length >= 12); }
+    if (op === 'register') {
+      assert.equal(body.consent, true); assert.equal(body.terms_version, terms); assert.ok(body.password.length >= 12);
+      if (body.role === 'provider') profileVisibility = 'missing';
+    }
     session = account(body.role); return json(res, op === 'register' ? 201 : 200, session);
   }
   if (op === 'logout') { session = { authenticated: false }; return json(res, 200, { authenticated: false }); }
   if (!session.authenticated) return json(res, 401, { error: 'AUTH_REQUIRED' });
   if (op === 'vendor-profile') {
     assert.equal(session.role, 'provider');
-    if (req.method === 'POST') Object.assign(provider, domain.validateProfile(body));
-    return json(res, 200, { provider });
+    if (req.method === 'POST') { Object.assign(provider, domain.validateProfile(body)); profileVisibility = 'pending'; }
+    const profile = profileVisibility === 'missing' ? { id: provider.id, name: provider.name } : provider;
+    return json(res, 200, { provider: { ...profile, verified: profileVisibility === 'published', status: profileVisibility === 'published' ? 'open' : 'pending_approval' } });
   }
   if (op === 'request') {
     assert.equal(session.role, 'customer');
@@ -102,15 +111,30 @@ async function api(req, res, url) {
   return json(res, 404, { error: 'NOT_FOUND' });
 }
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const firstDemandIds = /id="(market-profile-(?:extras|progress|copy(?:-fallback)?|public-link|sharing|share-status))"/g;
+async function receiveLead(req, res) {
+  let raw = ''; for await (const chunk of req) raw += chunk;
+  assert.equal(req.method, 'POST');
+  leadCalls.push({ payload: JSON.parse(raw), idempotencyKey: req.headers['idempotency-key'] });
+  return json(res, leadResponse.status, leadResponse.data);
+}
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/api/web/engineering-marketplace') {
     void api(req, res, url).catch(error => { runtimeErrors.push(error.message); json(res, 500, { error: 'INVALID_REQUEST' }); }); return;
   }
+  if (url.pathname === '/api/web/lead') {
+    void receiveLead(req, res).catch(error => { runtimeErrors.push(error.message); json(res, 500, { ok: false }); }); return;
+  }
   if (url.pathname.startsWith('/api/')) return json(res, 200, { enabled: false });
   const path = resolve(root, `.${decodeURIComponent(url.pathname)}`, url.pathname.endsWith('/') ? 'index.html' : '');
   if (!path.startsWith(root + sep) || !existsSync(path) || !statSync(path).isFile()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }); res.end(readFileSync(path));
+  res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' });
+  if (url.pathname === '/profissionais/' && url.searchParams.has('legacy-markup')) {
+    // Model an older cached page without the new profile widgets.
+    return res.end(readFileSync(path, 'utf8').replace(firstDemandIds, 'id="legacy-$1"'));
+  }
+  res.end(readFileSync(path));
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -235,7 +259,7 @@ try {
   await visible('#market-unavailable-actions');
   assert.equal(await page.$eval('#market-workbench', node => node.hidden), true);
   assert.equal(await page.$eval('meta[name=robots]', node => node.content), 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
-  assert.equal(await page.$eval('#market-unavailable-actions a', node => node.getAttribute('href')), '/triagem-tecnica/');
+  assert.equal(await page.$eval('#market-unavailable-actions a', node => node.getAttribute('href')), '#contratar');
   assert.equal(count('providers'), 0, 'Disabled service does not pretend to search');
   const registrationPath = '/profissionais/#cadastro-profissional';
   for (const menu of ['.desktop-nav', '.mobile-nav']) {
@@ -247,6 +271,60 @@ try {
   await capture('unavailable-desktop.png');
   await auditAccessibility('unavailable', '#market-unavailable-actions');
 
+  const noScript = await browser.newPage();
+  try {
+    await noScript.setJavaScriptEnabled(false);
+    await noScript.goto(`${url}#contratar`);
+    await noScript.waitForSelector('#contratar .form-nojs-note', { visible: true });
+    assert.equal(await noScript.$eval('#formulario-contato fieldset', node => getComputedStyle(node).display), 'none');
+    assert.equal(await noScript.$eval('#contratar .market-actions a', link => new URL(link.href).hostname), 'wa.me');
+  } finally { await noScript.close(); }
+
+  await page.click('#market-unavailable-actions a');
+  assert.equal(new URL(page.url()).hash, '#contratar');
+  await page.waitForFunction(() => {
+    const top = document.querySelector('#contratar').getBoundingClientRect().top;
+    return scrollY > 0 && top >= 0 && top < innerHeight / 2;
+  });
+  // Move like a keyboard visitor before resetting scroll for audit screenshots.
+  await page.keyboard.press('Tab');
+  const intake = '#formulario-contato';
+  assert.equal(await page.$eval(`${intake} select`, node => node.value), 'ainda não sei qual serviço');
+  assert.match(await page.$eval(`${intake} textarea`, node => node.placeholder), /O que precisa avançar/);
+  const formFollowsExplanation = () => page.evaluate(() => document.querySelector('#formulario-contato').getBoundingClientRect().top
+    >= document.querySelector('#market-demand-title').getBoundingClientRect().bottom);
+  await page.setViewport({ width: 390, height: 844 });
+  assert.equal(await formFollowsExplanation(), true, 'Mobile shows the intake explanation before its fields');
+  await page.setViewport({ width: 1280, height: 900 });
+  await auditAccessibility('demand', intake);
+  const brief = 'Precisamos de uma vistoria em Florianópolis, SC, por causa de infiltração.';
+  await page.select(`${intake} select[name=estagio]`, 'obra ou imóvel para inspecionar ou documentar');
+  await fill(`${intake} textarea[name=mensagem]`, brief);
+  await fill(`${intake} input[name=nome]`, 'Solicitante do teste');
+  await fill(`${intake} input[name=email]`, 'demanda@example.invalid');
+  await submit(intake);
+  assert.equal(leadCalls.length, 0, 'Demand requires explicit request consent');
+  await checked(`${intake} input[name=consentimento]`); await submit(intake);
+  await page.waitForFunction(() => document.querySelector('#form-status').classList.contains('is-error'));
+  assert.equal(leadCalls.length, 1);
+  assert.doesNotMatch(await page.$eval('#form-status', element => element.textContent), /foi registrada|Protocolo:/i);
+  assert.equal(await page.$eval(`${intake} textarea`, element => element.value), brief, 'An unconfirmed request keeps the brief for retry');
+  await visible('#form-status [data-wa-fallback]');
+  leadResponse = { status: 201, data: { ok: true, lead_id: 'lead-marketplace-test-001' } };
+  await submit(intake);
+  await page.waitForFunction(() => document.querySelector('#form-status').textContent.includes('lead-marketplace-test-001'));
+  assert.equal(leadCalls.length, 2);
+  const [first, retry] = leadCalls;
+  assert.ok(first.idempotencyKey);
+  assert.equal(retry.idempotencyKey, first.idempotencyKey, 'An unchanged retry uses the same idempotency key');
+  assert.equal(retry.payload.asset_id, 'engineering-marketplace');
+  assert.equal(retry.payload.cta_id, 'marketplace-demand-submit');
+  assert.equal(retry.payload.route_family, 'marketplace-engenharia');
+  assert.equal(retry.payload.jornada, 'obra');
+  assert.equal(retry.payload.seller_id, undefined);
+  assert.deepEqual(calls.map(call => call.op), ['config'], 'Demand capture works without any marketplace account or catalog call');
+  assert.doesNotMatch(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])), /demanda@example\.invalid|Solicitante do teste|infiltração/);
+
   enabled = true; await page.click('#market-retry'); await visible('.market-provider-card');
   await page.goto(`${origin}${registrationPath}`, { waitUntil: 'networkidle0' });
   await visible('#market-auth-form');
@@ -256,13 +334,54 @@ try {
   // An empty catalog routes demand to the intake and recruits professionals instead of ending the visit.
   catalogEmpty = true; await page.reload({ waitUntil: 'networkidle0' }); await visible('.market-empty--catalog');
   assert.equal(await page.$eval('#market-search-form', node => node.hidden), true, 'Empty catalog hides a search that cannot return results');
-  assert.equal(await page.$eval('.market-empty--catalog a.button-primary', node => node.getAttribute('href')), '/triagem-tecnica/');
+  assert.equal(await page.$eval('.market-empty--catalog a.button-primary', node => node.getAttribute('href')), '#contratar');
   assert.equal(await page.$eval('.market-empty--catalog a.button-primary', node => node.dataset.ctaId), 'marketplace-empty-intake');
+  await page.click('.market-empty--catalog a.button-primary');
+  assert.equal(new URL(page.url()).hash, '#contratar');
+  await visible(intake);
   await page.click('.market-empty--catalog button');
   assert.equal(await page.$eval('#market-tab-account', node => node.getAttribute('aria-selected')), 'true', 'Empty catalog invites professionals to register');
   assert.equal(await page.$eval('#market-auth-form input[value=provider]', node => node.checked), true);
   assert.equal(await page.$eval('#market-mode-register', node => node.getAttribute('aria-pressed')), 'true');
-  catalogEmpty = false; await page.reload({ waitUntil: 'networkidle0' }); await visible('.market-provider-card');
+  await fill('#market-auth-form input[name=first_name]', 'Engenheira'); await fill('#market-auth-form input[name=last_name]', 'Teste');
+  await fill('#market-auth-form input[name=name]', 'Perfil para revisão');
+  await fill('#market-auth-form input[name=email]', 'nova-profissional@example.invalid'); await fill('#market-password', 'browser-test-password');
+  await checked('#market-auth-form input[name=consent]'); await submit('#market-auth-form');
+  await visible('#market-profile-progress');
+  assert.equal(latest('register').body.role, 'provider');
+  assert.equal(await page.$eval('#market-profile-progress [aria-current=step]', node => node.textContent), 'Enviar perfil');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'market-profile-title');
+  assert.equal(await page.$eval('#market-profile-extras', node => node.open), false);
+  assert.equal(await page.$eval('#market-profile-sharing', node => node.hidden), true);
+  await fill('#market-profile-form input[name=name]', 'Perfil para revisão');
+  await fill('#market-profile-form textarea[name=description]', 'Faço revisão de projetos e entrego o registro de ajustes e o memorial.');
+  await fill('#market-profile-form input[name=city]', 'Florianópolis');
+  await page.select('#market-profile-uf', 'SC');
+  await fill('#market-profile-form input[name=registration]', 'TESTE123');
+  await checked('#market-profile-form input[name=modalities][value=remoto]');
+  await checked(`#market-profile-form input[name=specialties][value=${canonicalIntents[0]}]`);
+  await checked('#market-profile-form input[name=consent]'); await submit('#market-profile-form');
+  await page.waitForFunction(() => document.querySelector('#market-profile-visibility').textContent.includes('em revisão'));
+  assert.equal(await page.$eval('#market-profile-progress [aria-current=step]', node => node.textContent), 'Revisão e publicação');
+  assert.equal(await page.$eval('#market-profile-sharing', node => node.hidden), true, 'A pending profile does not offer a public link');
+  const shareHash = `#perfil=${provider.id}`;
+  await page.goto(`${url}${shareHash}`);
+  await page.waitForFunction(() => document.querySelector('#market-search-status').textContent.includes('não está disponível'));
+  assert.equal(await page.$eval('#market-provider-view', node => node.hidden), true, 'A pending profile is inaccessible by direct link');
+
+  // Simulate the independent operator approval and reread the real public projection.
+  profileVisibility = 'published'; catalogEmpty = false;
+  await page.goto(`${url}#minha-conta`); await page.reload({ waitUntil: 'domcontentloaded' });
+  await visible('#market-profile-sharing');
+  const shareLink = await page.$eval('#market-profile-public-link', link => link.href);
+  assert.equal(shareLink, `${url}${shareHash}`);
+  assert.equal(await page.$eval('#market-connect', node => node.disabled), true);
+  session = { authenticated: false }; await page.goto(shareLink); await page.reload({ waitUntil: 'networkidle0' });
+  await visible('#market-provider-name');
+  assert.equal(await page.$eval('#market-provider-name', node => node.textContent), 'Perfil para revisão');
+  assert.equal(await page.$eval('#market-provider-view a[href="#contratar"]', link => link.textContent), 'Enviar demanda à CONFENGE');
+  Object.assign(provider, structuredClone(originalProvider));
+  await page.goto(url, { waitUntil: 'networkidle0' }); await page.reload({ waitUntil: 'networkidle0' }); await visible('.market-provider-card');
   assert.equal(await page.$eval('#market-search-form', node => node.hidden), false, 'Search returns once profiles exist');
   assert.match(await page.$eval('.market-provider-card', node => node.textContent), /Ainda sem avaliações/);
   assert.equal(await page.$$eval('.market-provider-card img', nodes => nodes.length), 0, 'Provider text is not executable HTML');
@@ -289,7 +408,8 @@ try {
   await fill('#market-auth-form input[name=first_name]', 'Cliente'); await fill('#market-auth-form input[name=last_name]', 'Teste');
   await fill('#market-auth-form input[name=email]', 'cliente@example.invalid'); await fill('#market-password', 'browser-test-password');
   await auditAccessibility('registration', '#market-auth-form');
-  await submit('#market-auth-form'); assert.equal(count('register'), 0, 'Registration requires consent');
+  const registrationsBeforeConsent = count('register');
+  await submit('#market-auth-form'); assert.equal(count('register'), registrationsBeforeConsent, 'Registration requires consent');
   await checked('#market-auth-form input[name=consent]'); await submit('#market-auth-form'); await visible('#market-request-form');
   assert.equal(latest('register').body.consent, true); assert.equal(latest('register').body.terms_version, terms);
   assert.deepEqual(await page.$$eval('#market-request-intent option[value]:not([value=""])', nodes => nodes.map(node => node.value)), provider.profile.specialties, 'Only the selected professional specialties can receive requests');
@@ -308,12 +428,15 @@ try {
   assert.equal(await page.$eval('#market-password', node => node.value), '', 'Password cleared after authentication');
   await fill('#market-profile-form input[name=name]', 'Profissional de teste');
   await fill('#market-profile-form textarea[name=description]', 'Perfil exclusivo de teste para projetos e revisões técnicas de estruturas.');
+  const profileSaves = () => calls.filter(call => call.op === 'vendor-profile' && call.method === 'POST').length;
+  const savesBeforeUnsafeUrl = profileSaves();
   await fill('#market-profile-form input[name=website_url]', 'http://example.invalid');
   await checked('#market-profile-form input[name=consent]'); await submit('#market-profile-form');
   await page.waitForFunction(() => document.querySelector('#market-profile-form [data-form-status]').textContent.includes('https://'));
-  assert.equal(calls.filter(call => call.op === 'vendor-profile' && call.method === 'POST').length, 0);
+  assert.equal(profileSaves(), savesBeforeUnsafeUrl);
   await fill('#market-profile-form input[name=website_url]', 'https://example.invalid');
   await submit('#market-profile-form'); await page.waitForFunction(() => document.querySelector('#market-profile-form [data-form-status]').dataset.tone === 'success');
+  assert.equal(await page.$eval('#market-profile-sharing', node => node.hidden), true, 'An edit clears publication until reviewed again');
   assert.equal(latest('vendor-profile').body.consent, true); assert.deepEqual(latest('vendor-profile').body.profile.specialties, [canonicalIntents[0]]);
   await auditAccessibility('profile', '#market-profile-form');
   await geometry(390); await capture('provider-mobile.png'); await geometry(1280);
@@ -410,10 +533,22 @@ try {
   await tab('requests'); await visible('.market-request-card');
   assert.equal(await page.$$eval('[data-action=quote]', nodes => nodes.length), 0, 'Undefined commission cannot be silently accepted');
   assert.match(await page.$eval('#market-request-list', node => node.textContent), /definição das condições comerciais/);
+
+  const cachedPage = `${url}?legacy-markup`;
+  session = { authenticated: false };
+  await page.goto(`${cachedPage}#cadastro-profissional`, { waitUntil: 'domcontentloaded' });
+  await visible('#market-auth-form');
+  assert.equal(await page.$eval('#market-auth-heading', node => node.textContent), 'Crie sua conta profissional');
+  session = account('provider'); profileVisibility = 'published';
+  await page.goto(`${cachedPage}#minha-conta`, { waitUntil: 'domcontentloaded' });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !document.querySelector('#market-profile-form > fieldset').disabled);
+  assert.match(await page.$eval('#market-profile-visibility', node => node.textContent), /publicado/);
+
   assert.deepEqual(runtimeErrors, [], `No browser/server errors: ${runtimeErrors.join(', ')}`);
   assert.deepEqual(axeAudits.map(item => `${item.state}/${item.viewport}`).sort(), expectedAxeAudits,
     'Every required accessibility state is audited at every policy viewport');
-  console.log('Marketplace browser checks passed: unavailable state, canonical categories, XSS-safe rendering, forms and consent, exact BRL, quote revision, commission, payment gating, delivery/review, session clearing, responsive layout and six accessibility states at mobile/desktop widths.');
+  console.log('Marketplace browser checks passed: demand receipt without an account or catalog, professional review and private/public link states, canonical categories, safe rendering, proposal and payment gates, responsive layout and accessibility at mobile/desktop widths.');
 } catch (error) {
   await capture('failure.png').catch(() => {});
   throw error;

@@ -1,38 +1,38 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "542803ad1a470ba64b1da46e8e0badf3ddec98d0",
-  "recaptured_at": "2026-11-29T04:48:40Z",
-  "recapture_reason": "29/11/2026: integração das decisões do fundador (dec-eletrico, dec-reforma, dec-b2g) sobre a conversão e a PR #926. script.js passa ao bundle da conversão com o foco no primeiro campo pendente na ordem da página; sitemap.xml passa a trazer o lastmod de 29/11 de /projeto-eletrico/, revisado pela dec-eletrico (equipe coordenada em média tensão e subestação). Pilares, preços, termos e aprovações ficam como no checkpoint da dec-b2g.",
+  "baseline_commit": "895daace0a4a50c984d11b6e17616cd93e7f14c6",
+  "recaptured_at": "2026-12-01T00:18:41Z",
+  "recapture_reason": "PR #945: recaptura do sitemap.xml gerado. A única mudança em relação ao artefato revisado da #942 é o lastmod de /profissionais/, que passa de 2026-11-26 para 2026-11-30 em razão do novo formulário. Nenhuma URL, índice, robots ou outro hash protegido muda.",
   "html_mutation": false,
   "pillars": {
-    "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
-    "medicoes-glosas-obras-publicas": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-    "reequilibrio-obras-publicas": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+    "aditivos-obras-publicas": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+    "medicoes-glosas-obras-publicas": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+    "reequilibrio-obras-publicas": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
     "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
   },
   "forbidden": {
-    "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
-    "medicoes-glosas-obras-publicas/index.html": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-    "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+    "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+    "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+    "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-    "script.js": "894bd31197353e8359888182d8c0f32a0f12d58fa396342fc4e6b931e08a84a8",
+    "script.js": "3e07c6e2c5d8efe82804c51229f8eb87cb763306479c5a1c9083df2df79086bc",
     "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
     "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
-    "sitemap.xml": "887d5818fc8d63a2ec400d21af876caf3fc334c57426938640c63100731daeba",
-    "sitemap.txt": "a6d81206ea7407b0ced2cf5014963a429f65199d69945e2de6abe0a5764e77b0",
-    "sitemap-index.xml": "f5ba734abddd9fe75ea531d9e06221902984f83d500c5a0a77b859916aeccdd5",
-    "_redirects": "8b7eea2bff6a3fe29212aac7745bfe363b5b8775922b76918839745f5954a460",
-    "data/organic/content-service-map.json": "7f3840a5092fc2b9636899d850d9d68660d377636bce36d63a7a60f6b345d4ef",
-    "js/modules/analytics.js": "6b70077cbcfe7a7d2940cf4330af573a4bae4eb9392056dbd79e19acfa6c413d"
+    "sitemap.xml": "f6eb036df6a29b0d93fbee57b15c55f37a2b17b5d5e393e93f1e09a561fd9a1d",
+    "sitemap.txt": "854220334a316b2bc792a03f60ff06ca51cc1b51d63bc5b0e50249008787f6fc",
+    "sitemap-index.xml": "da7e3061629e70d12c7f96070822edd0ddaa6ec8519886ad35119acbbb6a2951",
+    "_redirects": "ca444b766920da64bb93f8750affa8c7eabbc0f057e0ec8b2eabc0cfbd6d1247",
+    "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+    "js/modules/analytics.js": "d1bafc4e27a5e622b5ac529594c8c4f5ffb985e98b3bb4a4cade0d3db15cdab6"
   },
-  "previous_baseline_commit": "8641a5688164fc631bf0e267b5c7bf631b282370",
+  "previous_baseline_commit": "2ba9138113e4736f3c61951754ca673ae061b9a9",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -2020,6 +2020,57 @@
       }
     },
     {
+      "baseline_commit": "4f2fcefb36e57526495af8f9ebf3800b403ecf04",
+      "recaptured_at": "2026-11-19T13:07:51Z",
+      "recapture_reason": "PR #848, aquisição e conversão das ferramentas autorizadas por Tiago em 19/11/2026. Recaptura restrita ao módulo de analytics, seu bundle gerado e aos dois sitemaps com datas dos conteúdos revistos. A medição acrescenta somente etapas internas de comércio com dimensões finitas; a lista de eventos para Google Analytics, formulários, navegação, preços e condições existentes continuam sob os mesmos controles. Os seis pilares, estilos globais, robots, redirects, sitemap.txt e mapa de serviços preservam seus bytes. Evidência obtida do commit alcançável 4f2fcefb36e57526495af8f9ebf3800b403ecf04 e comparada com a main 07b84328c8c0ef563fc2983679f8bc0c1fa1287e; histórico anterior preservado. Revisão independente por agentes e verificações de contratos, privacidade, módulos e navegador; sem declarar aprovação humana que não ocorreu.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas": "e8705fb9ca2611b9cc3d796793150be1168f3b49e87f1fb6d7b63d45a171cce8",
+        "reequilibrio-obras-publicas": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
+        "auditoria-orcamento-licitacao": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas/index.html": "e8705fb9ca2611b9cc3d796793150be1168f3b49e87f1fb6d7b63d45a171cce8",
+        "reequilibrio-obras-publicas/index.html": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
+        "auditoria-orcamento-licitacao/index.html": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19",
+        "script.js": "455c2332dbbb3adc5aeac2e0c6026abb3973c032987c3da36988c80b695abed7",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "aa58f365ca9d63bad59c6bd95349b3d027c95571ea061c349af9721ffbadd5a0",
+        "sitemap.xml": "8c956d1e374890bc5cd3872a833d47a5ecf780f77183d0a5aa2ab12d651df7e5",
+        "sitemap.txt": "1b12763148ea1a611784fc26d58b941fc388a607542f0327969942b71ff98612",
+        "sitemap-index.xml": "afa0f1f1c75f935c13ccb961e0037ad2c39464d1cfdd9939c393cdf880ec036a",
+        "_redirects": "dd28f5ddf379dad27bdde1f572c283a7b5b6fc19d9d99979d7cac2aa37e6c3cd",
+        "data/organic/content-service-map.json": "7f3840a5092fc2b9636899d850d9d68660d377636bce36d63a7a60f6b345d4ef",
+        "js/modules/analytics.js": "79e62426161f09b37c731f2bf7acd970dd0d2cf65057d17c9ac20791cf5ef820"
+      },
+      "previous_baseline_commit": "5acf551f34d17d284dccc870ec3ac8faf07d758f",
+      "recapture_evidence": {
+        "source_head_sha": "4f2fcefb36e57526495af8f9ebf3800b403ecf04",
+        "source_tree_sha": "bbacf30763993285d5e9423e8a916282cc2fa8eb",
+        "compared_from": "07b84328c8c0ef563fc2983679f8bc0c1fa1287e",
+        "pull_request": "https://github.com/tjsasakifln/web-cfg/pull/848",
+        "changed_protected_paths": [
+          "script.js",
+          "sitemap.xml",
+          "sitemap-index.xml",
+          "js/modules/analytics.js"
+        ],
+        "reviewed_sitemap_paths": [
+          "sitemap.xml",
+          "sitemap-index.xml"
+        ],
+        "human_review_claimed": false
+      }
+    },
+    {
       "baseline_commit": "472ee95884863254316ce099c8f240739fc0ec8e",
       "recaptured_at": "2026-11-19T17:09:06Z",
       "recapture_reason": "PR #849, seção automática de notícias de contratos públicos autorizada por Tiago em 19/11/2026. Recaptura restrita a robots.txt, que anuncia o sitemap do acervo, e sitemap.xml, que atualiza somente as duas datas materiais da política editorial e de seu histórico para 19/11/2026. Os 17 blobs protegidos foram conferidos no commit remoto 472ee95884863254316ce099c8f240739fc0ec8e e comparados com main 71c608ffad6e317573ab2a8312587ab6cb45dfe7. Os outros 15 hashes, os seis pilares, html_mutation=false e todas as autorizações históricas permanecem iguais. Histórico integral preservado. Evidência: docs/seo/bofu-dominance/CONTRACT-NEWS-CHECKPOINT-REVIEW-2026-11-19.md. Revisão técnica por agentes; nenhuma nova aprovação humana alegada.",
@@ -3889,6 +3940,261 @@
       "previous_baseline_commit": "f3278db70c6e52850746f39f5bfecdd6b3bb55ae"
     },
     {
+      "baseline_commit": "8c18e76e262907da6ffd20d4ff2853678d2df735",
+      "recaptured_at": "2026-11-29T04:37:57Z",
+      "recapture_reason": "29/11/2026: recaptura dos três mapas com três guias reescritos para intenção comercial própria e do vínculo exato do artigo de orçamento com a auditoria. Grafo validado sem remoções. Nenhum pilar, canônico, redirecionamento, robots.txt, termo ou aprovação hash-bound foi alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
+        "reequilibrio-obras-publicas": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
+        "auditoria-orcamento-licitacao": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas/index.html": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
+        "reequilibrio-obras-publicas/index.html": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
+        "auditoria-orcamento-licitacao/index.html": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19",
+        "script.js": "b20ff37bad972a5788360e5fd190b5a1f71400e8331741733c186c11a326165c",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
+        "sitemap.xml": "3f0a4730a015ae206e63a79388dab15475490c79ee79fccb6fd7b82bed76a2fc",
+        "sitemap.txt": "f8f41a87fb2a9909979acfbacfca43fbd18d8836efe7b6b806ad9d8d6a544174",
+        "sitemap-index.xml": "f5ba734abddd9fe75ea531d9e06221902984f83d500c5a0a77b859916aeccdd5",
+        "_redirects": "ca444b766920da64bb93f8750affa8c7eabbc0f057e0ec8b2eabc0cfbd6d1247",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "6b70077cbcfe7a7d2940cf4330af573a4bae4eb9392056dbd79e19acfa6c413d"
+      },
+      "previous_baseline_commit": "86d2346a07b7a44ec98d42b91f60efbad82cf749"
+    },
+    {
+      "baseline_commit": "224798a1a7931fc81f17cf6c77fbbf9afd3af0fc",
+      "recaptured_at": "2026-11-29T20:15:00Z",
+      "recapture_reason": "PRs #926 e #927: concilia quatro pilares revisados, o sitemap com os três guias da #928 preservados e o bundle compartilhado de navegação e formulários. Mantém o histórico publicado, os termos comerciais, a coleta analítica, as canônicas, robots.txt, o CSP e os destinos de contato autorizados.",
+      "html_mutation": true,
+      "pillars": {
+        "aditivos-obras-publicas": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "0947a374db58d447c0490717c359f219a90dd25c263abacd6ba4f717954cc8f3",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
+        "sitemap.xml": "80646be7985f4ac687263309900b30787d3c03a10ecf8efb8049d4f0cdf14a97",
+        "sitemap.txt": "f8f41a87fb2a9909979acfbacfca43fbd18d8836efe7b6b806ad9d8d6a544174",
+        "sitemap-index.xml": "f5ba734abddd9fe75ea531d9e06221902984f83d500c5a0a77b859916aeccdd5",
+        "_redirects": "ca444b766920da64bb93f8750affa8c7eabbc0f057e0ec8b2eabc0cfbd6d1247",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "6b70077cbcfe7a7d2940cf4330af573a4bae4eb9392056dbd79e19acfa6c413d"
+      },
+      "previous_baseline_commit": "8c18e76e262907da6ffd20d4ff2853678d2df735",
+      "recapture_evidence": {
+        "kind": "inbound-20261128-reconciliation",
+        "origin_pull_requests": [
+          926,
+          927
+        ],
+        "base_commit": "1c7c180d9dbe0793b2c02770721d5a014b264d6a",
+        "source_commit": "224798a1a7931fc81f17cf6c77fbbf9afd3af0fc",
+        "changed_protected_paths": [
+          "auditoria-orcamento-licitacao/index.html",
+          "diagnostico-pre-licitacao/index.html",
+          "medicoes-glosas-obras-publicas/index.html",
+          "reequilibrio-obras-publicas/index.html",
+          "script.js",
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "auditoria-orcamento-licitacao/index.html": {
+            "previous": "6d1b4df4b171d703e48ebed1b6c5911d25070933f211e47034b651746c151c5a",
+            "current": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1"
+          },
+          "diagnostico-pre-licitacao/index.html": {
+            "previous": "dca7f97bd3187d6ce7f725d2aa393308b8d255bedb7b01f9b3c2f21f74f80f19",
+            "current": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+          },
+          "medicoes-glosas-obras-publicas/index.html": {
+            "previous": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
+            "current": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5"
+          },
+          "reequilibrio-obras-publicas/index.html": {
+            "previous": "df7a531d53163ef6c36b09783c81533fe5fde9c80baa9f9aa79dc8b6084bccf4",
+            "current": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29"
+          },
+          "script.js": {
+            "previous": "b20ff37bad972a5788360e5fd190b5a1f71400e8331741733c186c11a326165c",
+            "current": "0947a374db58d447c0490717c359f219a90dd25c263abacd6ba4f717954cc8f3"
+          },
+          "sitemap.xml": {
+            "previous": "3f0a4730a015ae206e63a79388dab15475490c79ee79fccb6fd7b82bed76a2fc",
+            "current": "80646be7985f4ac687263309900b30787d3c03a10ecf8efb8049d4f0cdf14a97"
+          }
+        },
+        "human_review_claimed": false
+      }
+    },
+    {
+      "baseline_commit": "249355c84905d5d135839b43b53e8fe4d2fd6554",
+      "recaptured_at": "2026-11-30T01:49:37Z",
+      "recapture_reason": "PR #935: acrescenta somente as três URLs aprovadas nos sitemaps principais. O módulo de analytics e seu bundle registram a rota canônica de software na atribuição, com contraprovas que distinguem navegação, abertura de canal e lead. Pilares, ofertas, robots.txt, sitemap-index.xml e demais bytes protegidos permanecem intactos.",
+      "html_mutation": true,
+      "pillars": {
+        "aditivos-obras-publicas": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "3e07c6e2c5d8efe82804c51229f8eb87cb763306479c5a1c9083df2df79086bc",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
+        "sitemap.xml": "75b230097102d45cf297b49a12237f55dddec69de0038b23a64059c3033541fe",
+        "sitemap.txt": "854220334a316b2bc792a03f60ff06ca51cc1b51d63bc5b0e50249008787f6fc",
+        "sitemap-index.xml": "f5ba734abddd9fe75ea531d9e06221902984f83d500c5a0a77b859916aeccdd5",
+        "_redirects": "ca444b766920da64bb93f8750affa8c7eabbc0f057e0ec8b2eabc0cfbd6d1247",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "d1bafc4e27a5e622b5ac529594c8c4f5ffb985e98b3bb4a4cade0d3db15cdab6"
+      },
+      "previous_baseline_commit": "224798a1a7931fc81f17cf6c77fbbf9afd3af0fc"
+    },
+    {
+      "baseline_commit": "2ba9138113e4736f3c61951754ca673ae061b9a9",
+      "recaptured_at": "2026-11-30T06:28:59Z",
+      "recapture_reason": "PR #942: checkpoint dos bytes-fonte combinados após #935 e #939, antes da geração canônica do sitemap principal. Registra somente a inclusão de /inspecao-diagnostico-edificacoes/ e as datas revisadas de /projetos/estruturas/ e /revisao-tecnica-projetos-engenharia/, além da data correspondente no índice.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "3e07c6e2c5d8efe82804c51229f8eb87cb763306479c5a1c9083df2df79086bc",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
+        "sitemap.xml": "be5520316c91b12f588e69784c02c60ba697fbc2bfe5a46485bb63ff702dca0b",
+        "sitemap.txt": "854220334a316b2bc792a03f60ff06ca51cc1b51d63bc5b0e50249008787f6fc",
+        "sitemap-index.xml": "da7e3061629e70d12c7f96070822edd0ddaa6ec8519886ad35119acbbb6a2951",
+        "_redirects": "ca444b766920da64bb93f8750affa8c7eabbc0f057e0ec8b2eabc0cfbd6d1247",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "d1bafc4e27a5e622b5ac529594c8c4f5ffb985e98b3bb4a4cade0d3db15cdab6"
+      },
+      "previous_baseline_commit": "249355c84905d5d135839b43b53e8fe4d2fd6554",
+      "recapture_evidence": {
+        "kind": "pr-942-sitemap-source-checkpoint",
+        "origin_pull_requests": [
+          939
+        ],
+        "base_commit": "249355c84905d5d135839b43b53e8fe4d2fd6554",
+        "source_commit": "2ba9138113e4736f3c61951754ca673ae061b9a9",
+        "changed_protected_paths": [
+          "sitemap.xml",
+          "sitemap-index.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "75b230097102d45cf297b49a12237f55dddec69de0038b23a64059c3033541fe",
+            "current": "be5520316c91b12f588e69784c02c60ba697fbc2bfe5a46485bb63ff702dca0b"
+          },
+          "sitemap-index.xml": {
+            "previous": "f5ba734abddd9fe75ea531d9e06221902984f83d500c5a0a77b859916aeccdd5",
+            "current": "da7e3061629e70d12c7f96070822edd0ddaa6ec8519886ad35119acbbb6a2951"
+          }
+        },
+        "human_review_claimed": false
+      }
+    },
+    {
+      "baseline_commit": "2ba9138113e4736f3c61951754ca673ae061b9a9",
+      "recaptured_at": "2026-11-30T06:29:02Z",
+      "recapture_reason": "PR #942: recaptura canônica do sitemap.xml após a geração determinística do artefato público. O conteúdo gerado preserva as três URLs da #935 e registra as três páginas de serviço revisadas pela #939; o índice e os demais bytes protegidos permanecem iguais ao checkpoint-fonte.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+        "medicoes-glosas-obras-publicas/index.html": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+        "reequilibrio-obras-publicas/index.html": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "3e07c6e2c5d8efe82804c51229f8eb87cb763306479c5a1c9083df2df79086bc",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
+        "sitemap.xml": "db58b310ecc9a29a892d9400c55e6c938be1786aa5a77d5ca0d9ae551a05845f",
+        "sitemap.txt": "854220334a316b2bc792a03f60ff06ca51cc1b51d63bc5b0e50249008787f6fc",
+        "sitemap-index.xml": "da7e3061629e70d12c7f96070822edd0ddaa6ec8519886ad35119acbbb6a2951",
+        "_redirects": "ca444b766920da64bb93f8750affa8c7eabbc0f057e0ec8b2eabc0cfbd6d1247",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "d1bafc4e27a5e622b5ac529594c8c4f5ffb985e98b3bb4a4cade0d3db15cdab6"
+      },
+      "previous_baseline_commit": "2ba9138113e4736f3c61951754ca673ae061b9a9",
+      "recapture_evidence": {
+        "kind": "pr-942-generated-sitemap-reconciliation",
+        "origin_pull_requests": [
+          939
+        ],
+        "base_commit": "2ba9138113e4736f3c61951754ca673ae061b9a9",
+        "source_commit": "2ba9138113e4736f3c61951754ca673ae061b9a9",
+        "changed_protected_paths": [
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "be5520316c91b12f588e69784c02c60ba697fbc2bfe5a46485bb63ff702dca0b",
+            "current": "db58b310ecc9a29a892d9400c55e6c938be1786aa5a77d5ca0d9ae551a05845f"
+          }
+        },
+        "human_review_claimed": false
+      }
+    },
+    {
       "baseline_commit": "d3dcb027c34e835c57ea578599d1ebbaa204c174",
       "recaptured_at": "2026-11-29T02:52:49Z",
       "recapture_reason": "SEO B2G 28/11/2026 (EXECUTE_NOW do fundador): títulos e descrições na forma da tarefa, bibliotecas #guias com os artigos indexados das ondas 1 e 2, ponte para o Cálculo de Reajuste Contratual e limpeza de texto na medição; preços, prazos, formulários, eventos, canônicas e robots inalterados.",
@@ -4057,6 +4363,58 @@
         "js/modules/analytics.js": "6b70077cbcfe7a7d2940cf4330af573a4bae4eb9392056dbd79e19acfa6c413d"
       },
       "previous_baseline_commit": "d3dcb027c34e835c57ea578599d1ebbaa204c174"
+    },
+    {
+      "baseline_commit": "542803ad1a470ba64b1da46e8e0badf3ddec98d0",
+      "recaptured_at": "2026-11-29T04:48:40Z",
+      "recapture_reason": "29/11/2026: integração das decisões do fundador (dec-eletrico, dec-reforma, dec-b2g) sobre a conversão e a PR #926. script.js passa ao bundle da conversão com o foco no primeiro campo pendente na ordem da página; sitemap.xml passa a trazer o lastmod de 29/11 de /projeto-eletrico/, revisado pela dec-eletrico (equipe coordenada em média tensão e subestação). Pilares, preços, termos e aprovações ficam como no checkpoint da dec-b2g.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+        "reequilibrio-obras-publicas": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+        "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "894bd31197353e8359888182d8c0f32a0f12d58fa396342fc4e6b931e08a84a8",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
+        "sitemap.xml": "887d5818fc8d63a2ec400d21af876caf3fc334c57426938640c63100731daeba",
+        "sitemap.txt": "a6d81206ea7407b0ced2cf5014963a429f65199d69945e2de6abe0a5764e77b0",
+        "sitemap-index.xml": "f5ba734abddd9fe75ea531d9e06221902984f83d500c5a0a77b859916aeccdd5",
+        "_redirects": "8b7eea2bff6a3fe29212aac7745bfe363b5b8775922b76918839745f5954a460",
+        "data/organic/content-service-map.json": "7f3840a5092fc2b9636899d850d9d68660d377636bce36d63a7a60f6b345d4ef",
+        "js/modules/analytics.js": "6b70077cbcfe7a7d2940cf4330af573a4bae4eb9392056dbd79e19acfa6c413d"
+      },
+      "previous_baseline_commit": "8641a5688164fc631bf0e267b5c7bf631b282370"
     }
-  ]
+  ],
+  "recapture_evidence": {
+    "kind": "pr-945-marketplace-generated-lastmod",
+    "origin_pull_requests": [
+      945
+    ],
+    "base_commit": "e2d26e6d1b011df6b5622c31d8fa4d50e851d1f4",
+    "source_commit": "895daace0a4a50c984d11b6e17616cd93e7f14c6",
+    "changed_protected_paths": [
+      "sitemap.xml"
+    ],
+    "changed_protected_hashes": {
+      "sitemap.xml": {
+        "previous": "db58b310ecc9a29a892d9400c55e6c938be1786aa5a77d5ca0d9ae551a05845f",
+        "current": "f6eb036df6a29b0d93fbee57b15c55f37a2b17b5d5e393e93f1e09a561fd9a1d"
+      }
+    },
+    "human_review_claimed": false
+  }
 }

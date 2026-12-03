@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 300
+    "expected_declared_ctas": 312
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
-    "active_capture_routes": 42,
-    "declared_ctas": 300,
+    "active_capture_routes": 43,
+    "declared_ctas": 312,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -4415,8 +4415,53 @@
           "href": "/projetos/",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "Conhecer os projetos",
-          "useful_next_state": "Abre o destino declarado por “Conhecer os projetos” para continuar a decisão.",
+          "current_label": "Elaborar ou completar um projeto",
+          "useful_next_state": "Abre o destino declarado por “Elaborar ou completar um projeto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-decisao-conferir",
+          "position": "hero_scope",
+          "href": "/servicos/#servico-orcamento",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Conferir projetos ou custos",
+          "useful_next_state": "Abre o destino declarado por “Conferir projetos ou custos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-decisao-inspecionar",
+          "position": "hero_scope",
+          "href": "/inspecao-diagnostico-edificacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Inspecionar ou solicitar um laudo",
+          "useful_next_state": "Abre o destino declarado por “Inspecionar ou solicitar um laudo” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-decisao-ver-entregas",
+          "position": "hero_scope",
+          "href": "/entregas/#service-deliveries-title",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Ver exemplos de entregas técnicas",
+          "useful_next_state": "Abre o destino declarado por “Ver exemplos de entregas técnicas” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
@@ -6588,6 +6633,209 @@
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
             "no_direct_event_declared"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/profissionais/",
+      "file": "profissionais/index.html",
+      "family_id": "marketplace-engenharia",
+      "family_profile": "commercial_content",
+      "terminal_action": "capture_form_or_whatsapp",
+      "forms": [
+        {
+          "action": "/api/web/lead",
+          "cta_id": "marketplace-demand-submit",
+          "form_contract": "next-state/v1",
+          "profile": "marketplace_triage",
+          "runtime_profile": "shared_lead_form_v1",
+          "stage": "register_context",
+          "commitment": "medium",
+          "submit_label": "Registrar demanda",
+          "current_label": "Registrar demanda",
+          "useful_next_state": "O protocolo confirma o recebimento privado da demanda pela CONFENGE, que usa o contato informado para alinhar o próximo passo. Nenhum prestador é acionado automaticamente.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação no formulário",
+          "pre_form_value": "Descreva a sua necessidade. Você recebe um protocolo após o registro da solicitação.",
+          "pre_form_value_visible": true,
+          "field_purpose": {
+            "visible_text": "Descreva a demanda e informe seu nome e um canal de retorno. Se souber, escolha o tipo de serviço.",
+            "visible": true,
+            "required": [
+              "estagio",
+              "mensagem",
+              "nome",
+              "consentimento",
+              "email_or_whatsapp"
+            ],
+            "optional": [
+              "bot-field",
+              "telefone",
+              "email"
+            ]
+          },
+          "boundary": "O envio não gera cobrança ou compromisso de contratação. Dados usados apenas para este retorno; retenção de até 730 dias. A exclusão pode ser pedida pelos canais da Política de Privacidade , com o protocolo.",
+          "boundary_visible": true,
+          "privacy_link_visible": true,
+          "event_semantics": [
+            "lead_form_start",
+            "lead_form_submit",
+            "lead_form_success",
+            "lead_persisted"
+          ],
+          "runtime_states": {
+            "initial": "Formulário disponível com instruções, campos mínimos e limites visíveis.",
+            "validation_error": "Informe e-mail ou WhatsApp para retorno; valores preenchidos inválidos são recusados explicitamente.",
+            "turnstile_error": "Sem validação Turnstile, o servidor não grava o pedido e nenhum protocolo é emitido.",
+            "loading": "Enviando…",
+            "error": "Não foi possível registrar no servidor. Use o WhatsApp para não perder o contato — o protocolo só aparece após gravação confirmada.",
+            "success": "Após resposta persistida, exibe protocolo no próprio formulário quando data-success-inline=true; nos demais casos redireciona para a confirmação da jornada.",
+            "receipt": "lead_id ou receipt_id opaco, exibido como protocolo na confirmação."
+          },
+          "turnstile_ready": true,
+          "turnstile_token_forwarding": true,
+          "receipt_required": true,
+          "contact_constraints_ready": true,
+          "form_whatsapp_relationship": "parallel_talk_path",
+          "shared_runtime_selectors_ready": true,
+          "shared_runtime_journey_ready": true,
+          "standalone_runtime_ready": true
+        }
+      ],
+      "actions": [
+        {
+          "cta_id": "profissionais-como-funciona",
+          "position": "hero",
+          "href": "#guia-profissional",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Como funciona o cadastro",
+          "useful_next_state": "Abre o destino declarado por “Como funciona o cadastro” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-atalho-contratar",
+          "position": "hero_aside",
+          "href": "#contratar",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Descrever minha demanda",
+          "useful_next_state": "Abre o destino declarado por “Descrever minha demanda” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-demanda-indisponivel",
+          "position": "marketplace_unavailable",
+          "href": "#contratar",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Descrever minha demanda",
+          "useful_next_state": "Abre o destino declarado por “Descrever minha demanda” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-demanda-perfil",
+          "position": "marketplace_profile",
+          "href": "#contratar",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Enviar demanda à CONFENGE",
+          "useful_next_state": "Abre o destino declarado por “Enviar demanda à CONFENGE” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-whatsapp-contato",
+          "position": "client_section",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Vim%20pela%20p%C3%A1gina%20Profissionais%20e%20quero%20descrever%20uma%20demanda%20de%20engenharia.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar pelo WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-guia-contratar",
+          "position": "client_section",
+          "href": "/conteudos/como-contratar-engenheiro/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "o que conferir antes de contratar um engenheiro",
+          "useful_next_state": "Abre o destino declarado por “o que conferir antes de contratar um engenheiro” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-guia-cadastro",
+          "position": "guide",
+          "href": "/conteudos/cadastro-profissional-engenharia-confenge/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "guia de cadastro profissional",
+          "useful_next_state": "Abre o destino declarado por “guia de cadastro profissional” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-termos",
+          "position": "guide",
+          "href": "/termos-de-uso/#marketplace-engenharia",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "condições do marketplace",
+          "useful_next_state": "Abre o destino declarado por “condições do marketplace” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-privacidade",
+          "position": "guide",
+          "href": "/privacidade/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "política de privacidade",
+          "useful_next_state": "Abre o destino declarado por “política de privacidade” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
           ]
         }
       ]

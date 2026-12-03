@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,8 @@ import puppeteer, { PUPPETEER_REVISIONS } from 'puppeteer-core';
 const root = new URL('../../', import.meta.url);
 const source = await readFile(new URL('assets/js/tool-credits.mjs', root));
 const referral = await readFile(new URL('assets/js/tool-referral.mjs', root));
+const offers = await readFile(new URL('assets/js/tool-offers.mjs', root));
+const { publicPlans } = createRequire(import.meta.url)('../../runtime/tools-commerce/subscription-policy.cjs');
 const css = await readFile(new URL('assets/css/tool-credits.css', root));
 // This source browser gate runs before the public build. Use the production
 // policy generator, rather than a relaxed fixture CSP or a stale _site tree.
@@ -58,6 +61,7 @@ const server = createServer(async (req, res) => {
   if (url.pathname === '/assets/css/tool-credits.css') { res.setHeader('content-type', 'text/css'); res.setHeader('cache-control', 'no-store'); if (printStylesGate) await printStylesGate.released; return res.end(css); }
   if (url.pathname === '/assets/js/tool-credits.mjs') { res.setHeader('content-type', 'text/javascript'); return res.end(source); }
   if (url.pathname === '/assets/js/tool-referral.mjs') { res.setHeader('content-type', 'text/javascript'); return res.end(referral); }
+  if (url.pathname === '/assets/js/tool-offers.mjs') { res.setHeader('content-type', 'text/javascript'); return res.end(offers); }
   if (url.pathname === '/assets/tools-commerce/firebase-auth.mjs') { res.setHeader('content-type', 'text/javascript'); return res.end(firebase); }
   if (url.pathname !== '/api/web/tool-credits') { res.statusCode = 404; return res.end(); }
   calls.push(url.searchParams.get('op')); let body = ''; for await (const chunk of req) body += chunk;
@@ -878,6 +882,8 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
     window.hybridResult={format:'csv',content:'hybrid fixture result',deliver:()=>{window.hybridDelivered++;}};
     await window.hybridWallet.deliverLocal(window.hybridResult);
   });
+  assert.match(await hybridPage.$eval('dialog[open] .tool-credits__auth-pending',node=>node.textContent),
+    /resultado está pronto e fica nesta página.*Entrar não consome crédito/);
   await activateVisibleControl(hybridPage,'dialog[open] .tool-credits__provider--google');
   await hybridPage.waitForSelector('dialog[open] [data-resume-export]:not([disabled])');
   assert.equal(attempts.length,beforeHybrid);
@@ -911,6 +917,46 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   assert.equal(orderRequests.length,beforeSelection,'a public package choice must survive login without ordering');
   assert.equal(await selectionPage.$eval('input[type=checkbox]',node=>node.checked),false);
   await selectionPage.close();
+
+  // The public snapshot controls new subscriptions, not management of an existing one.
+  const publishedPlans = publicPlans({ visible: true }, sharedEnabledConfig.packages);
+  const originalOfferConfig = toolCreditsConfig, originalOfferAccount = fixtureAccount;
+  const beforeOfferChecks = calls.length;
+  try {
+    for (const [label, plans, paused, subscriber, canBuyPro] of [
+      ['absent', publicPlans({ visible: false }, []), false, false, false],
+      ['invalid price', { pro: { ...publishedPlans.pro, amountCents: 0 } }, false, false, false],
+      ['invalid cadence', { pro: { ...publishedPlans.pro, frequency: 2 } }, false, false, false],
+      ['missing terms', { pro: { ...publishedPlans.pro, termsHash: '' } }, false, false, false],
+      ['paused', publishedPlans, true, false, false],
+      ['paused subscriber', publishedPlans, true, true, false],
+      ['published', publishedPlans, false, false, true],
+    ]) {
+      toolCreditsConfig = { ...sharedEnabledConfig, plans, exportsPaused: paused, purchasesEnabled: !paused };
+      fixtureAccount = { ...originalOfferAccount, ...(subscriber ? { subscription: { status: 'authorized' } } : {}) };
+      const offerPage = await browser.newPage();
+      try {
+        await offerPage.goto(`http://127.0.0.1:${port}/`);
+        await offerPage.evaluate(async () => {
+          const { createToolCredits } = await import('/assets/js/tool-credits.mjs');
+          await createToolCredits({ toolId: 'modela-memoria', shared: true }).open();
+        });
+        await activateVisibleControl(offerPage, 'dialog[open] .tool-credits__provider--google');
+        await offerPage.waitForFunction(() => document.querySelector('dialog[open]')?.textContent.includes('Créditos de exportação'));
+        const buttons = await offerPage.$$eval('dialog[open] button', nodes => nodes.map(node => node.textContent));
+        assert.equal(buttons.includes('Contratar Confenge Pro'), canBuyPro, label);
+        assert.equal(buttons.includes('Consultar assinatura'), subscriber, label);
+        assert.equal(buttons.includes('Cancelar renovação'), subscriber, label);
+        assert.equal(Boolean(await offerPage.$('dialog[open] a[href="/termos-de-uso/#assinatura-ferramentas"]')), canBuyPro, label);
+        assert.equal(Boolean(await offerPage.$('dialog[open] .tool-credits__packs [data-package-id="one"]')), !paused, label);
+      } finally { await offerPage.close(); }
+    }
+    assert.equal(calls.slice(beforeOfferChecks).some(op => op === 'orders' || op === 'subscription'), false,
+      'rendering the offer after sign-in must not begin a purchase or a subscription');
+  } finally {
+    toolCreditsConfig = originalOfferConfig;
+    fixtureAccount = originalOfferAccount;
+  }
 
   const reportPage = await browser.newPage();
   await reportPage.goto(`http://127.0.0.1:${port}/`);

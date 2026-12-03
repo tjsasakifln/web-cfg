@@ -505,7 +505,8 @@ def test_home_five_second_clarity():
     assert "empresa de engenharia" in fold_lower
     assert "necessidades públicas e privadas" in fold_lower
     assert "elabora e coordena" in fold_lower
-    assert "entrega técnica" in fold_lower
+    assert all(term in fold_lower for term in ("pranchas", "laudos", "planilhas"))
+    assert "ver exemplos de entregas técnicas" in fold_lower
     for front in ("orçamento", "inspeção", "perícia", "avaliação", "obras públicas"):
         assert front in fold_lower
     assert re.search(r"segurança do trabalho|\bsst\b", fold_lower), "occupational safety scope missing"
@@ -525,8 +526,8 @@ def test_home_decision_fold_hierarchy():
     h1 = re.search(r'<h1\b[^>]*id="hero-title"[^>]*>([\s\S]*?)</h1>', hero_html)
     assert h1, "hero h1 missing"
     h1_text = re.sub(r"<[^>]+>", " ", h1.group(1)).lower()
-    assert "engenharia" in h1_text, h1_text
-    assert all(term in h1_text for term in ("projetos", "serviços", "engenharia")), h1_text
+    assert all(term in h1_text for term in ("projetos", "laudos", "revisão técnica")), h1_text
+    assert re.search(r'class="eyebrow hero-eyebrow"[^>]*>Empresa de engenharia para necessidades públicas e privadas</p>', hero_html)
     assert "data-evidence-selector" not in hero_html
     assert "hero-evidence" not in hero_html
     assert hero_html.count("button-primary") == 1
@@ -548,8 +549,15 @@ def test_home_decision_fold_hierarchy():
     assert len(terms) == len(definitions) == 3, "three engineering criteria are required"
     assert len(set(terms)) == 3 and all(value.strip() for value in definitions)
     text = re.sub(r"<[^>]+>", " ", panel_html).casefold()
-    for concept in ("concepção", "dimensionamento", "integração", "disciplinas", "detalhamento", "pranchas", "memoriais", "fase contratada"):
-        assert concept in text, f"missing scope substance: {concept}"
+    decisions = (
+        ("/projetos/", "projeto", ("pranchas", "memórias de cálculo", "fase contratada")),
+        ("/servicos/#servico-orcamento", "conferir", ("revisão", "compatibilização", "orçamento")),
+        ("/inspecao-diagnostico-edificacoes/", "laudo", ("condição da edificação", "reforma", "recebimento")),
+    )
+    for title, definition, (href, need, materials) in zip(terms, definitions, decisions):
+        assert f'href="{href}"' in title and need in title.casefold()
+        assert all(material in definition.casefold() for material in materials), definition
+    assert 'href="/entregas/#service-deliveries-title"' in panel_html
     assert not re.search(r"caso real|case de sucesso|portfólio|economia comprovada|exemplo demonstrativo|banheiro|6,84", text)
     assert "/casos/" not in panel_html and "home-quantitativo-r01.svg" not in panel_html
     assert 'href="/projetos/"' in panel_html
@@ -846,12 +854,28 @@ def test_raster_title_covers_are_og_only_outside_frozen_bofu_routes():
                 f"{relative}: coverless route must reuse the one-column article hero"
             )
 
+    neutral_social_card_routes = frozenset({
+        "conteudos/orcamento-incompleto-edital-obra-publica/index.html",
+        "conteudos/fiscal-mandou-executar-sem-aditivo/index.html",
+        "conteudos/defesa-processo-sancionador-contrato-publico/index.html",
+    })
+    candidate_routes = {path.relative_to(ROOT).as_posix() for path in candidates}
+    for relative in neutral_social_card_routes:
+        html = (ROOT / relative).read_text(encoding="utf-8")
+        assert _meta_properties(html).get("og:image") == (
+            "https://confenge.com.br/assets/og-confenge.jpg"
+        ), relative
+    assert candidate_routes.isdisjoint(neutral_social_card_routes)
+
     representative = {
         ROOT / "conteudos" / "documentos-reequilibrio-obra-publica" / "index.html",
         ROOT / "acompanhamento-contratos-obras" / "index.html",
     }
     assert representative <= set(candidates)
-    assert len(candidates) == 128, f"expected the 128 audited routes, got {len(candidates)}"
+    assert len(candidates) + len(neutral_social_card_routes) == 128, (
+        "expected 128 audited routes split between title covers and the three "
+        f"neutral #941 cards, got {len(candidates)} + {len(neutral_social_card_routes)}"
+    )
     assert frozen_candidates == frozen_bofu - {"diagnostico-b2g-360/index.html"}
 
 

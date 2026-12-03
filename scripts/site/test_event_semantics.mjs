@@ -366,6 +366,65 @@ for (const route of ["/quantitativos-orcamento-obras/", "/", "/conteudos/calculo
     && trans[0].destination_type === "service" && diff.added.length === 1, diff);
 }
 
+// Direct-contact software pages must not inflate the form or lead stages.
+const softwareService = "/servicos/software-sob-medida-engenharia/";
+const softwareFamily = "software-sob-medida-engenharia";
+const automationFamily = "guias-automacao-engenharia";
+for (const [route, variant, family] of [
+  [softwareService, "servico", softwareFamily],
+  ["/conteudos/automatizar-planilhas-de-engenharia/", "planilhas", automationFamily],
+  ["/conteudos/automacao-cad-bim/", "cad-bim", automationFamily],
+]) {
+  await open(page, route);
+  const prefix = route === softwareService ? "engineering-software" : "engineering-software-guide";
+  const localCtaIds = [`${prefix}-header`, `${prefix}-mobile`];
+  if (route === softwareService) localCtaIds.push("engineering-software-scope");
+  for (const ctaId of localCtaIds) {
+    const diff = await clickAndDiff(page, `a[data-cta-id="${ctaId}"]`);
+    const clicks = diff.added.filter((row) => row.cta_id === ctaId);
+    check("software_contact_anchor_is_navigation", route, diff.href === "#consulta-software"
+      && clicks.length === 1 && clicks[0].event === "cta_click" && clicks[0].destination_type === "anchor"
+      && !diff.added.some((row) => row.destination_type === "form" || /^lead_/.test(row.event)), { ctaId, events: diff.added });
+  }
+  for (const channel of ["whatsapp", "email"]) {
+    const ctaId = `engineering-software-${variant}-${channel}`;
+    const diff = await clickAndDiff(page, `a[data-cta-id="${ctaId}"]`);
+    const contacts = diff.added.filter((row) => row.cta_id === ctaId);
+    const outbound = diff.href ? new URL(diff.href) : null;
+    const draft = outbound?.searchParams.get(channel === "whatsapp" ? "text" : "body") || "";
+    const correctProtocol = channel === "email" ? outbound?.protocol === "mailto:"
+      : outbound?.origin === "https://wa.me"
+        && /^CFG-WA-[A-Z0-9]{8}$/.test(contacts[0]?.correlation_id || "")
+        && draft.endsWith(`Protocolo CONFENGE: ${contacts[0].correlation_id}`);
+    check("software_contact_is_one_channel_click_without_pii", route, contacts.length === 1
+      && contacts[0].event === `${channel}_click` && contacts[0].destination_type === channel
+      && contacts[0].route_family === family && contacts[0].source === "CONFENGE_WEB"
+      && draft.includes(`Página: https://confenge.com.br${route}`) && correctProtocol
+      && !diff.added.some((row) => /^(?:lead_|qualified_lead|handoff_)/.test(row.event))
+      && piiViolations(diff.added).length === 0, { ctaId, events: diff.added });
+  }
+  if (route !== softwareService) {
+    const ctaId = `engineering-software-${variant}-service`;
+    const diff = await clickAndDiff(page, `a[data-cta-id="${ctaId}"]`);
+    const transitions = diff.added.filter((row) => row.cta_id === ctaId);
+    check("software_guide_to_service_is_attributed", route, transitions.length === 1
+      && transitions[0].event === "content_to_service" && transitions[0].source_path === route
+      && transitions[0].source_asset_family === "editorial" && transitions[0].destination_type === "service"
+      && transitions[0].destination_service_id === "engineering-software-custom"
+      && transitions[0].destination_path === softwareService, diff);
+  }
+}
+for (const [route, ctaId] of [
+  ["/ferramentas/", "tool-catalog-engineering-software"],
+  ["/ferramentas/planilhas/", "tool-planilhas-engineering-software"],
+]) {
+  await open(page, route);
+  const diff = await clickAndDiff(page, `a[data-cta-id="${ctaId}"]`);
+  const clicks = diff.added.filter((row) => row.cta_id === ctaId);
+  check("software_tool_discovery_is_not_contact", route, clicks.length === 1 && clicks[0].event === "cta_click"
+    && clicks[0].destination_type === "route" && clicks[0].destination_path === softwareService, diff);
+}
+
 // (9) hub /servicos/ -> triage route link is cta_click route, never content_to_service UNKNOWN_SERVICE.
 {
   await open(page, "/servicos/");

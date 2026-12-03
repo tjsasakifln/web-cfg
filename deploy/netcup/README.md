@@ -409,4 +409,94 @@ smoke, atomic swap, nginx validation and live identity check as promotion. A
 failed rollback restores the link it found. `prune-releases --keep 5` preserves
 `current`, `rollback` and five additional newest releases; it never removes the
 current release during deploy. Incoming packages and persistent data are not
-pruned by this command. Lead recovery is documented in `docs/ops/ROLLBACK.md`.
+pruned by this command; the two host retention jobs below handle disk space.
+Lead recovery is documented in `docs/ops/ROLLBACK.md`.
+
+## Host retention jobs
+
+Every deploy leaves a verified three-file bundle (~1.1 GB) in
+`/opt/confenge-web/incoming/<FULL_SHA>` and an extracted tree in
+`/opt/confenge-web/releases/<FULL_SHA>`. Both live on the filesystem that also
+holds `/var/lib/postgresql`. Between 2026-11-23 and 2026-11-25 unpruned bundles
+pushed free space below the 50 GiB floor of the `extra-cli` contract crawler,
+and it stopped. Two root-owned jobs, kept in `retention/`, now keep that space
+in check. They run as `confenge-deploy`, take the same `deploy_lock` as stage,
+promote and rollback (a busy lock prints `deployment active; pruning deferred`
+and the next run retries), and append evidence to `deploy.ndjson`.
+
+| Job | Schedule | Removes | Evidence event |
+| --- | --- | --- | --- |
+| `confenge-web-prune-extracted` | daily 03:40 America/Sao_Paulo | extracted trees beyond `current`, `rollback` and the five newest, only when the bundle in `incoming/` is intact and its digest still matches, so the tree can be restaged | `EXTRACTED_RELEASES_PRUNED` |
+| `confenge-web-prune-incoming` | hourly | the oldest bundles, only while free space is below the target | `INCOMING_BUNDLES_PRUNED` |
+
+`confenge-web-prune-incoming` policy (tested in
+`tests/test_retention_prune_incoming.py`):
+
+- It does nothing while the PostgreSQL filesystem has at least
+  `--target-free-bytes` free (default 100 GiB: the 50 GiB crawler floor plus
+  about 15 deploys of ~3.3 GB, bundle plus extracted tree). The value was a
+  host-only drop-in (`60-confenge-headroom.conf`) until 2026-11-30; it is now
+  the versioned default and the drop-in is removed. Below that it removes bundles
+  from the oldest to the newest, by `release-manifest.json` arrival time. It
+  checks free space again before each removal and stops as soon as the target
+  is met.
+- It never removes the bundle of `current` or `rollback`, of any release still
+  extracted under `releases/` (`prune-extracted` needs those to verify its
+  deletions), the `--keep-newest` most recent bundles (default 20), `.upload-*`
+  staging uploads, symlinks, or anything not owned by `confenge-deploy`.
+- If nothing else is eligible it logs a `shortfall_bytes` warning. Free space
+  then has to come from somewhere else.
+- After pruning, if free space is still below `--alarm-below-bytes` (default
+  64 GiB, the crawler floor plus about one day of growth), it prints
+  `{"alarm": "host_storage_headroom_low", ...}` and an `--apply` run exits 75,
+  so the unit shows in `systemctl --failed` before the crawler stops. The cause
+  is then outside the web bundles (PostgreSQL, extra-cli data, Docker).
+- It refuses to run when `incoming/` is not on the PostgreSQL filesystem.
+
+Two further signals reach GitHub, where failures are notified:
+
+- **Deploy admission.** Before uploading, `netcup-release` streams
+  `deploy/netcup/host_headroom.py` over the pinned SSH session. The upload is
+  admitted only if free space stays at least 64 GiB + 3 × bundle size. If not,
+  it runs `confenge-web-prune-incoming` once with that target; if space is still
+  short the release stops with `NETCUP_RELEASE_BLOCKED` before sending a byte.
+  A web deploy can therefore no longer be what pushes the crawler below its floor.
+- **News diagnosis.** `deploy/contract-news/run.py` adds `host_storage`
+  (`ok`, `low`, `below_crawler_floor`, byte counts only) to every result, also
+  on error. The `Contract news publication` workflow annotates `low` as a
+  warning and `below_crawler_floor` as an error, so `stale_or_invalid_radar_clock`
+  is traced to its usual cause without logging in to the host.
+
+Retention therefore keeps every rollback target that is still extracted. A
+release whose tree and bundle are both gone has to be rebuilt from its commit.
+
+Installation (root, from a reviewed checkout; the scripts import
+`/opt/confenge-web/lib/release_control.py`, which must already be installed):
+
+```sh
+sudo install -o root -g root -m 0755 deploy/netcup/retention/confenge-web-prune-extracted /usr/local/libexec/confenge-web-prune-extracted
+sudo install -o root -g root -m 0755 deploy/netcup/retention/confenge-web-prune-incoming /usr/local/libexec/confenge-web-prune-incoming
+for unit in confenge-web-prune-extracted.service confenge-web-prune-extracted.timer \
+            confenge-web-prune-incoming.service confenge-web-prune-incoming.timer; do
+  sudo install -o root -g root -m 0644 "deploy/netcup/retention/$unit" "/etc/systemd/system/$unit"
+done
+sudo systemctl daemon-reload
+# Dry run first: prints the plan as JSON and removes nothing.
+sudo -u confenge-deploy /usr/local/libexec/confenge-web-prune-incoming
+sudo -u confenge-deploy /usr/local/libexec/confenge-web-prune-extracted
+sudo systemctl enable --now confenge-web-prune-extracted.timer confenge-web-prune-incoming.timer
+```
+
+The files in `retention/` are byte-identical to the versions installed on
+2026-11-25 (`prune-extracted`) and 2026-11-28 (`prune-incoming`). To detect
+drift, compare the two listings:
+
+```sh
+(cd deploy/netcup/retention && sha256sum confenge-web-prune-*)
+ssh netcup 'cd /usr/local/libexec && sha256sum confenge-web-prune-*; cd /etc/systemd/system && sha256sum confenge-web-prune-*'
+```
+
+To stop retention, run
+`sudo systemctl disable --now confenge-web-prune-incoming.timer confenge-web-prune-extracted.timer`.
+Nothing else depends on them. They are not part of the release package and a
+deploy does not install or change them.

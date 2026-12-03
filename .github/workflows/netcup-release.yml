@@ -97,15 +97,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 1
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "24"
           cache: npm
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Download the exact public artifact exported by site-ci
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-ci-public-${{ github.sha }}
           path: _site
@@ -172,7 +172,7 @@ jobs:
         with:
           subject-path: dist/netcup/${{ github.sha }}/confenge-web-${{ github.sha }}.tar.gz
       - name: Store release candidate independently of Netlify
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: netcup-release-${{ github.sha }}
           path: dist/netcup/${{ github.sha }}/
@@ -194,7 +194,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Download attested release bundle
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: netcup-release-${{ github.sha }}
           path: dist/netcup/${{ github.sha }}
@@ -274,6 +274,21 @@ jobs:
           fi
           echo "recovery_target=$recovery_target" >> "$GITHUB_OUTPUT"
           upload="/opt/confenge-web/incoming/.upload-$RELEASE_SHA-$CI_RUN_ID-$CI_RUN_ATTEMPT"
+          # The release filesystem is shared with PostgreSQL and the extra-cli
+          # crawler (50 GiB floor). Admit the upload only with headroom above
+          # that floor, pruning old bundles once if needed; never let a deploy
+          # be what stops the crawler and, through the radar, the news.
+          bundle_bytes="$(stat -c %s "dist/netcup/$RELEASE_SHA/confenge-web-$RELEASE_SHA.tar.gz")"
+          set +e
+          headroom="$(ssh "${ssh_options[@]}" "$target" "python3 - --bundle-bytes $bundle_bytes" < deploy/netcup/host_headroom.py)"
+          headroom_status=$?
+          set -e
+          printf '%s\n' "$headroom"
+          { echo '### Host headroom'; echo; echo '```json'; printf '%s\n' "$headroom"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$headroom_status" -ne 0 ]; then
+            echo "::error title=Host headroom::NETCUP_RELEASE_BLOCKED: free space would fall near the 50 GiB crawler floor; free disk on the host before retrying" >&2
+            exit 1
+          fi
           ssh "${ssh_options[@]}" "$target" "install -d -m 0750 '$upload'"
           rsync -a --delay-updates --chmod=F640,D750 \
             -e "ssh -p $NETCUP_DEPLOY_PORT -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/netcup-ssh/known_hosts -i $RUNNER_TEMP/netcup-ssh/id_ed25519" \
@@ -312,7 +327,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "24"
           cache: npm
@@ -322,17 +337,17 @@ jobs:
         id: browser_contract
         run: node scripts/site/resolve_chrome_version.mjs >> "$GITHUB_OUTPUT"
       - name: Download the exact gated public artifact
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-ci-public-${{ github.sha }}
           path: _site
       - name: Restore the route inventory from the same build
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-ci-routes-${{ github.sha }}
           path: seo
       - name: Download the attested release bundle
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: netcup-release-${{ github.sha }}
           path: dist/netcup/${{ github.sha }}
@@ -399,7 +414,7 @@ jobs:
             --residual="real edge network latency and RTT;Cloudflare edge caching and transforms;the production nginx contract and its headers;the Node runtime endpoints (/.well-known/runtime-info.json);the live-intelligence overlay published at stage"
       - name: Store the qualification
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: netcup-qualification-${{ github.sha }}
           # Keep the measured page reports as well as the summary so a
@@ -422,7 +437,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Download the same attested controller bundle
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: netcup-release-${{ github.sha }}
           path: dist/netcup/${{ github.sha }}
@@ -469,7 +484,7 @@ jobs:
             echo "NETCUP_PROMOTE_BLOCKED: pinned known_hosts has no entry for NETCUP_DEPLOY_HOST:NETCUP_DEPLOY_PORT" >&2
             exit 1
           }
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "24"
           cache: npm
@@ -479,12 +494,12 @@ jobs:
         id: browser_contract
         run: node scripts/site/resolve_chrome_version.mjs >> "$GITHUB_OUTPUT"
       - name: Download the same gated public artifact
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-ci-public-${{ github.sha }}
           path: _site
       - name: Restore the route inventory from the same build
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-ci-routes-${{ github.sha }}
           path: seo
@@ -494,7 +509,7 @@ jobs:
         with:
           chrome-version: ${{ steps.browser_contract.outputs.version }}
       - name: Download this candidate's qualification
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: netcup-qualification-${{ github.sha }}
           path: qualification
@@ -737,7 +752,7 @@ jobs:
           echo "NETCUP_EVIDENCE_COMPLETE"
       - name: Store mandatory post-promote evidence
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: netcup-runtime-acceptance-${{ github.sha }}-${{ github.run_attempt }}
           path: |
@@ -856,7 +871,7 @@ jobs:
           persist-credentials: false
       - name: Setup Node
         id: setup_node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "24"
           cache: npm
@@ -1034,7 +1049,7 @@ jobs:
           NODE
       - name: Preserve published project evidence
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: project-service-public-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/project-service-public/

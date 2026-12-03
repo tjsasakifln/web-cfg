@@ -15,7 +15,8 @@
     "seed": "node scripts/medusa.cjs exec ./src/scripts/setup.ts",
     "test": "node --test tests/*.test.cjs",
     "test:integration": "node tests/integration.mjs",
-    "review:provider": "node scripts/medusa.cjs exec ./src/scripts/review-provider.ts"
+    "review:provider": "node scripts/medusa.cjs exec ./src/scripts/review-provider.ts",
+    "review:queue": "node scripts/medusa.cjs exec ./src/scripts/review-queue.ts"
   },
   "dependencies": {
     "@medusajs/admin-sdk": "2.22.3",

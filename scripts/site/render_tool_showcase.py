@@ -16,6 +16,13 @@ from urllib.parse import urlencode, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 HOST = "https://confenge.com.br"
 HUB = "/ferramentas/"
+SOFTWARE = "/servicos/software-sob-medida-engenharia/"
+SOFTWARE_CONTEXT = {
+    "dwg": "Precisa adaptar camadas, padronizar pranchas ou processar desenhos em lote?",
+    "bim": "Precisa conferir seus próprios critérios em IFC ou extrair dados no padrão do escritório?",
+    "orcamento-de-obras": "Precisa reunir composições, validações e relatórios no padrão da sua empresa?",
+    "analise-de-viga-continua": "Precisa de uma ferramenta de cálculo com as verificações e a memória que você usa?",
+}
 TITLE = "Ferramentas grátis de engenharia: CAD, BIM e cálculos"
 DESCRIPTION = (
     "Abra DWG e modelos 3D, converta arquivos de mapas, calcule BDI e monte orçamentos online. "
@@ -249,7 +256,9 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
             f'<meta property="og:updated_time" content="{escape(updated)}"/>',
         ))
     css = f"{CSS}\n{HUB_CSS}" if path == HUB else ROUTE_CSS.get(path, CSS)
-    js = JS.replace("showcase.mjs", "showcase.mjs?v=growth20261119") if path == HUB else JS
+    if path == HUB or key in SOFTWARE_CONTEXT:
+        css += '\n<link rel="stylesheet" href="/assets/engineering-software.css"/>'
+    js = JS.replace("showcase.mjs", "showcase.mjs?v=credits20261130") if path == HUB else JS
     tags += [meta_tags(path, title, desc, key), css, js]
     return marker(head + "</head>", "head", "\n".join(tags), "</head>") + rest
 
@@ -349,6 +358,9 @@ def catalogue(html: str, data: dict) -> str:
 <nav class="ts-jumps" aria-label="Grupos de ferramentas">{jumps}</nav>
 </div></section>
 <div class="container"><p class="ts-search-status" role="status" data-search-status></p></div>
+<aside class="container tool-software-note" aria-label="Software sob encomenda">
+<p>Não encontrou uma ferramenta para o seu jeito de calcular, conferir ou entregar? <a href="{SOFTWARE}" data-navigation-link="true" {cta_attrs('tool-catalog-engineering-software', 'related_resources')}>Conheça o software sob encomenda</a>.</p>
+</aside>
 {section_html}
 <section class="container ts-how" id="como-funciona" aria-labelledby="ts-how-title">
 <p class="ts-browser-kicker">Do primeiro resultado às próximas entregas</p>
@@ -356,17 +368,18 @@ def catalogue(html: str, data: dict) -> str:
 <ol class="ts-how-steps">
 <li><strong>1. Use sempre que precisar</strong><p>Calcule, consulte e edite na tela sem pagar. No orçamento de obras, salve o projeto JSON grátis e reabra nesta ferramenta para continuar em outro dia.</p></li>
 <li><strong>2. Exporte pela primeira vez</strong><p>Entre e confirme seu e-mail para usar suas 2 exportações grátis por mês. As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.</p></li>
-<li><strong>3. Exporte novamente com créditos</strong><p>Cada exportação de resultado após a cortesia usa 1 crédito do mesmo saldo. Os projetos editáveis identificados como gratuitos continuam livres. Compre créditos avulsos só quando precisar, sem prazo de validade, ou assine o Confenge Pro: seis créditos por ciclo pago, sem acúmulo.</p></li>
+<li><strong>3. Exporte novamente com créditos</strong><p>Cada exportação de resultado após a cortesia usa 1 crédito do mesmo saldo. Os projetos editáveis identificados como gratuitos continuam livres. Créditos avulsos não vencem. Você só precisa de saldo quando quiser emitir outro arquivo por créditos.</p></li>
 </ol>
 <p><a href="/conteudos/ferramentas-gratis-creditos-indicacao/">Como usar as ferramentas grátis e ganhar créditos por indicação</a></p>
-<div class="ts-pricing-heading"><div><h3>Quanto custa continuar?</h3><p>Compre créditos avulsos, sem prazo de validade, ou assine o Confenge Pro. Os valores aparecem antes de você confirmar.</p></div><a href="/termos-de-uso/#creditos-ferramentas">Condições de uso dos créditos</a></div>
-<p class="ts-pricing-status" data-credit-pricing-status role="status">Consulte os pacotes avulsos e a assinatura Confenge Pro na sua conta. Os valores e os meios de pagamento são apresentados antes de confirmar a compra.</p>
-<ul class="ts-credit-grid" data-credit-packages aria-label="Pacotes de créditos para exportação" hidden></ul>
-<p class="ts-pricing-note" data-credit-pricing-note hidden>Confira a forma de pagamento e o total do pacote antes de confirmar a compra. O saldo é liberado após a confirmação do pagamento.</p>
+<div class="ts-pricing-heading" id="precos-exportacao"><div><h3>Quanto custa exportar depois da cortesia?</h3><p>Para exportar só de vez em quando, créditos avulsos não exigem assinatura.</p></div><a href="/termos-de-uso/#creditos-ferramentas">Condições de uso dos créditos</a></div>
+<p class="ts-pricing-status" data-credit-pricing-status role="status">As opções de compra aparecem aqui quando estão disponíveis. Você pode continuar usando as ferramentas sem comprar.</p>
+<noscript><p>Ative o JavaScript para consultar preços disponíveis e abrir a carteira. As condições de uso dos créditos podem ser lidas sem JavaScript.</p></noscript>
+<ul class="ts-credit-grid" data-credit-packages aria-label="Opções de créditos para exportação" hidden></ul>
+<p class="ts-pricing-note" data-credit-pricing-note hidden>Confira a forma de pagamento e o total antes de confirmar. Os créditos são liberados após a confirmação do pagamento.</p>
 <div class="ts-how-questions">
-<details><summary>“Ferramentas grátis” significa uso ilimitado?</summary><p>Você pode experimentar e consultar os resultados na tela sem pagar. Cada conta verificada tem 2 exportações grátis por mês. Novas exportações usam créditos avulsos ou os créditos do Confenge Pro. Formatos editáveis que a própria ferramenta identifica como gratuitos continuam livres.</p></details>
+<details><summary>“Ferramentas grátis” significa uso ilimitado?</summary><p>Você pode experimentar e consultar os resultados na tela sem pagar. Cada conta verificada tem 2 exportações grátis por mês. Novas exportações oficiais usam o saldo de créditos. Formatos editáveis que a ferramenta identifica como gratuitos continuam livres.</p></details>
 <details><summary>Preciso comprar antes de testar?</summary><p>Não. Comece pela ferramenta e confira o resultado. A conta com e-mail confirmado é necessária para a exportação por créditos, inclusive para as cortesias mensais.</p></details>
-<details><summary>Preciso assinar?</summary><p>Não. O Confenge Free não exige cartão e a assinatura Confenge Pro é opcional: seis créditos por ciclo pago, sem acúmulo e sem fidelidade. Os créditos avulsos continuam sem prazo de validade.</p></details>
+<details><summary>Preciso de assinatura para exportar?</summary><p>Não. A conta gratuita não exige cartão. Depois das exportações de cortesia, você pode usar créditos avulsos, que não vencem.</p></details>
 <details><summary>Recebo uma exportação grátis em cada ferramenta?</summary><p>Não. A conta tem 2 cortesias por mês para usar entre as ferramentas, sem acúmulo. Depois, o mesmo saldo de créditos serve para novas exportações nas ferramentas participantes.</p></details>
 <details><summary>Qual arquivo vou receber?</summary><p>Cada ferramenta informa os formatos disponíveis junto às ações de exportação. Escolha pela tarefa ou pelo filtro de formato do catálogo e confira o resultado antes de exportar.</p></details>
 </div>
@@ -458,6 +471,14 @@ def tool_page(html: str, item: dict, by_id: dict, updated: str) -> str:
         path, item["title"], key, [by_id[ref] for ref in page["related"]], fragment,
         paid_export=page.get("export_terms", True),
     )
+    if key in SOFTWARE_CONTEXT:
+        share = (
+            '<aside class="container tool-software-note" aria-label="Software sob encomenda">'
+            f'<p>{escape(SOFTWARE_CONTEXT[key])} '
+            f'<a href="{SOFTWARE}" data-navigation-link="true" '
+            f'{cta_attrs(f"tool-{key}-engineering-software", "related_resources")}>'
+            'Conhecer o desenvolvimento sob encomenda</a>.</p></aside>\n'
+        ) + share
     return marker(html, "share", share, "</main>")
 
 

@@ -396,11 +396,12 @@ def value_first_cta_contract(current: str | None) -> dict[str, str] | None:
 
 
 def declared_value_first_cta(
-    text: str,
+    text: str | None,
     current: str | None,
     *,
     mobile: bool,
 ) -> str | None:
+    """Render the declared CTA for both source and the artifact navigation pass."""
     spec = value_first_cta_contract(current)
     if spec is None:
         return None
@@ -419,7 +420,7 @@ def declared_value_first_cta(
     ):
         raise ValueError(f"{current}: incomplete value-first CTA analytics context")
     target = re.escape(href[1:])
-    if not re.search(rf'\bid=["\']{target}["\']', text):
+    if text is not None and not re.search(rf'\bid=["\']{target}["\']', text):
         raise ValueError(f"{current}: value-first CTA target is absent")
     classes = "button button-primary" + ("" if mobile else " header-cta")
     analytics = ""

@@ -99,7 +99,11 @@ def _visible(fragment: str) -> str:
 # solicitação" and urgency is identified as the visitor's desired deadline.
 # Reversing those two exact text substitutions reproduces the previous form
 # bytes and SHA above. Controls, validation, consent and receipt are unchanged.
-CAPTURE_FORM_SHA256 = "6a1da8aa89793e4768de80ff979e09c95d2a3c5f558f7bff493780712cba7576"
+# PRs #927/#934: use a generic phone placeholder rather than CONFENGE's
+# contact number. Reversing only that placeholder reproduces the prior
+# reviewed digest 6a1da8aa89793e4768de80ff979e09c95d2a3c5f558f7bff493780712cba7576.
+# No controls, contact destinations, validation, consent or receipt changed.
+CAPTURE_FORM_SHA256 = "8761e11db864291fb54721b293f541982f106e2419f0589418df29398013faaa"
 
 
 def _home() -> str:
@@ -129,8 +133,39 @@ def test_first_fold_answers_category_problem_result_trust_and_start() -> None:
     # The founder retired elementary calculations as commercial proof. The
     # opening now describes contracted work; it must not masquerade as a case.
     assert 'data-content-kind="service-scope"' in hero
-    for term in ("dimensionamento", "integração entre disciplinas", "detalhamento", "pranchas", "memoriais"):
-        assert term in text, term
+    criteria = re.search(
+        r'<dl\b[^>]*class="[^"]*\bhome-scope__criteria\b[^"]*"[^>]*>[\s\S]*?</dl>',
+        hero,
+        re.I,
+    )
+    assert criteria, "missing first-fold decision paths"
+    rows = re.findall(r"<div\b[^>]*>[\s\S]*?</div>", criteria.group(0), re.I)
+    expected = (
+        (
+            "home-hero-project-scope",
+            "/projetos/",
+            ("elaborar", "completar", "pranchas", "memórias de cálculo", "fase contratada"),
+        ),
+        (
+            "home-decisao-conferir",
+            "/servicos/#servico-orcamento",
+            ("conferir", "revisão", "compatibilização", "quantitativos", "orçamento"),
+        ),
+        (
+            "home-decisao-inspecionar",
+            "/inspecao-diagnostico-edificacoes/",
+            ("inspecionar", "laudo", "condição da edificação", "recebimento"),
+        ),
+    )
+    assert len(rows) == len(expected)
+    for row, (cta_id, href, terms) in zip(rows, expected, strict=True):
+        assert f'data-cta-id="{cta_id}"' in row
+        assert 'data-cta-position="hero_scope"' in row
+        assert f'href="{href}"' in row
+        row_text = _visible(row).casefold()
+        assert all(term in row_text for term in terms)
+    assert 'data-cta-id="home-decisao-ver-entregas"' in hero
+    assert 'href="/entregas/#service-deliveries-title"' in hero
     assert not DEMONSTRATIVE_LABEL.search(text)
     assert "/casos/" not in hero and "home-quantitativo-r01.svg" not in hero
     assert "Como conferir credenciais e limites" not in hero and "PNCP" not in hero

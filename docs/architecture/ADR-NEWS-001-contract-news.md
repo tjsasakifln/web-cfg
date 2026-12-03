@@ -129,3 +129,40 @@ valor: tema, órgão e UF menos publicados em 14 dias vêm primeiro, e uma contr
 nova precede a migração editorial até a meta diária ser cumprida. Sem mudança de
 contrato, fonte ou categoria; ampliar além de contratos do PNCP exige nova família
 em `data/organic/public-family-registry.json` e ADR próprio. Reversão: reverter o PR.
+
+## Contingências de 30/11/2026: uma notícia inédita por dia
+
+Decisão: EXECUTE_NOW (pedido do fundador em 30/11/2026: "garantir que vamos ter
+sempre notícias diariamente publicadas"). Frente: INBOUND ENGINE. Alavancas:
+distribuição, confiança e automação. Evidência: dias civis sem notícia inédita
+nos 30 dias seguintes e uso de reparo, retentativa e reserva nos resultados.
+Reversão: reverter o PR; no host, desligar `confenge-news-reserve.timer`.
+
+Entre 20 e 30/11, metade das tentativas foi reprovada por validação ou revisão,
+três reprovações esgotavam o teto diário de doze sessões, e qualquer falha da
+fonte (PNCP, coletor, radar com mais de 48 horas) ou do agendador deixava o dia
+sem notícia. Cada falha passa a ter uma contingência própria, dentro do mesmo
+teto de doze sessões e sem afrouxar nenhuma verificação:
+
+| Falha | Contingência |
+| --- | --- |
+| Rascunho reprovado pela validação determinística ou pela revisão | Uma nova redação a partir da mesma apuração e análise, com o código da violação, uma orientação fixa e os apontamentos da revisão. Custa duas sessões em vez de quatro; a segunda reprovação é final. Só ocorre se as duas sessões couberem no teto |
+| Falha transitória da API (5xx, 429, tempo esgotado, saída vazia) | A mesma etapa é repetida uma vez, consumindo outra sessão do teto. Erros permanentes (4xx) não são repetidos |
+| Fonte indisponível ou desatualizada, falha da API ou da redação o dia todo, falta de candidatas | Reserva: depois da primeira notícia inédita do dia, até três notícias aprovadas ficam guardadas em vez de publicadas. Se às 18h de São Paulo o dia não tiver notícia inédita, a mais antiga é publicada com a data e a hora da liberação |
+| Falha do GitHub Actions, de credencial ou do produtor | `confenge-news-reserve.timer` no host, às 21h40, libera a reserva sem produtor, sem chave da API e sem GitHub. Uma execução que falha na fonte também tenta a reserva |
+| Dia que termina sem notícia | O timer termina com código 75 (unidade falha à vista) e a execução das 22h55 falha o workflow com erro de cadência |
+
+A reserva não publica dado velho. Cada notícia guardada foi aprovada contra
+fatos verificados há menos de 26 horas, pelas mesmas quatro etapas e pelo
+mesmo gate de renderização. Ela expira cinco dias após a aprovação, sai
+quando a contratação deixa a janela editorial de 14 dias e é descartada se
+os fatos mudarem ou a versão editorial mudar. O produtor recebe os IDs
+guardados como conhecidos, para não oferecê-los de novo como inéditos. A
+liberação respeita `private/STOP`, `CONFENGE_NEWS_ENABLED=0` e a identidade
+do release atual. O texto liberado preserva as datas da fonte e da
+contratação; só `published_at` e `modified_at` registram a liberação.
+
+Fica fora desta decisão a causa das falhas de aquisição (PNCP fora do ar,
+coletor e radar), que pertence ao `extra-cli`. A reserva absorve até três
+dias dessas falhas; uma interrupção mais longa continua visível e exige a
+correção na origem.
