@@ -4482,7 +4482,54 @@
         "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
         "js/modules/analytics.js": "d1bafc4e27a5e622b5ac529594c8c4f5ffb985e98b3bb4a4cade0d3db15cdab6"
       },
-      "previous_baseline_commit": "895daace0a4a50c984d11b6e17616cd93e7f14c6"
+      "previous_baseline_commit": "895daace0a4a50c984d11b6e17616cd93e7f14c6",
+      "recapture_evidence": {
+        "kind": "founder-decisions-20261129-b2g-price",
+        "decision_record": "docs/seo/2026-11-29-decisoes-do-fundador.md",
+        "decision_items": [
+          4,
+          6
+        ],
+        "pull_request": "https://github.com/tjsasakifln/web-cfg/pull/952",
+        "base_commit": "895daace0a4a50c984d11b6e17616cd93e7f14c6",
+        "source_commit": "fefd654a21145272dfa7db705bf1d57bebaf691f",
+        "changed_protected_paths": [
+          "aditivos-obras-publicas/index.html",
+          "medicoes-glosas-obras-publicas/index.html",
+          "reequilibrio-obras-publicas/index.html",
+          "script.js",
+          "sitemap.xml",
+          "_redirects"
+        ],
+        "changed_protected_hashes": {
+          "aditivos-obras-publicas/index.html": {
+            "previous": "9757bbba7bbe1908b2283c47393f29e5bfbf4ffff8fc9ee097e2f83c4cc492eb",
+            "current": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7"
+          },
+          "medicoes-glosas-obras-publicas/index.html": {
+            "previous": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+            "current": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939"
+          },
+          "reequilibrio-obras-publicas/index.html": {
+            "previous": "863c9e0763db0503e0a271c180368b347536fffc8d6bd780a3beef2545499c29",
+            "current": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e"
+          },
+          "script.js": {
+            "previous": "3e07c6e2c5d8efe82804c51229f8eb87cb763306479c5a1c9083df2df79086bc",
+            "current": "d43871a0f3f6abc2f16de3e9056dae61c5954b122185c9b5a5392543d7c96bbe"
+          },
+          "sitemap.xml": {
+            "previous": "f6eb036df6a29b0d93fbee57b15c55f37a2b17b5d5e393e93f1e09a561fd9a1d",
+            "current": "a4196a0425c272c84f9c18200a06df7d0270e9217d7911ac9a2b7e40d673934f"
+          },
+          "_redirects": {
+            "previous": "ca444b766920da64bb93f8750affa8c7eabbc0f057e0ec8b2eabc0cfbd6d1247",
+            "current": "8b7eea2bff6a3fe29212aac7745bfe363b5b8775922b76918839745f5954a460"
+          }
+        },
+        "test_amendment_authorized_by": "Fundador, 03/12/2026, na revisão da PR #952",
+        "human_review_claimed": false
+      }
     }
   ]
 }
