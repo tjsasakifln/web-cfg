@@ -26,8 +26,8 @@ Mapear onde a operação B2G de obras perde tempo, margem e controle, e sair com
 | canonical | https://confenge.com.br/diagnostico-b2g-360/ |
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, WebPage, Service, Country, BreadcrumbList, ListItem |
-| og:title | Mapeie onde a frente pública perde tempo, margem e controle. |
-| content_sha256 | `c2807e0ded418cb445d1d2d927e214ccec6d082ab1cc05301886e75640d07c5a` |
+| og:title | Diagnóstico da Operação em Obras Públicas | CONFENGE |
+| content_sha256 | `7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494` |
 | hero CTA |  → `` |
 | when-not-to-hire | True |
 
