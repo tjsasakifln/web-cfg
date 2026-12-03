@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-03T12:27:24.003Z",
+  "measured_at": "2026-12-03T12:56:25.877Z",
   "measured_on": "2026-12-03",
-  "commit_sha": "531cc621cb06f88b208e9bce10423ee687911686",
+  "commit_sha": "b76c01f74efef415ef948995377eb2b9dd9afae3",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -47,7 +47,7 @@
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
-    "conteudos/laudo-de-reforma/index.html": "2f1b1b5d82a27f9e4555bb4b0f7d52924e608b9afdcaa75c6bdd168696b8f5b7",
+    "conteudos/laudo-de-reforma/index.html": "e709051fc4f0fcef6f966860db03bec82e8cea938acc921c9bef6a181219eeb4",
     "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
     "defesa-tecnica-contratos-publicos/index.html": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
@@ -325,7 +325,7 @@
     },
     {
       "route": "/conteudos/laudo-de-reforma/",
-      "html_sha256": "2f1b1b5d82a27f9e4555bb4b0f7d52924e608b9afdcaa75c6bdd168696b8f5b7",
+      "html_sha256": "e709051fc4f0fcef6f966860db03bec82e8cea938acc921c9bef6a181219eeb4",
       "measured_on": "2026-12-03",
       "viewports": {
         "1366x768": {
