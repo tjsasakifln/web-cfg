@@ -87,6 +87,11 @@
         "reason": "Guia mais extenso do mesmo template de automação, com decisão, exemplo, ferramentas e transição para o serviço."
       },
       {
+        "family_id": "laudo-de-reforma",
+        "route": "/conteudos/laudo-de-reforma/",
+        "reason": "Guia de rota única com preço de entrada publicado do plano de reforma, unidade-base, adicionais e contato direto contextual."
+      },
+      {
         "family_id": "private-engineering-quantities-budget",
         "route": "/quantitativos-orcamento-obras/",
         "reason": "single-route private quantities and budgeting journey with adaptive capture and direct fallback channels"
