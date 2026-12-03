@@ -5,6 +5,11 @@ on:
     # Sao Paulo: 02:55, 06:55, 10:55, 14:55, 18:55, 22:55.
     # The producer's existing Radar projection refreshes at :20 every 4 hours.
     - cron: '55 1,5,9,13,17,21 * * *'
+    # Sao Paulo: 00:40, 04:40, 08:40, 12:40, 16:40, 20:40. GitHub delivered only
+    # two or three of the six rounds above per day (2026-11-26..12-03), hours
+    # late. Twelve requests keep several real rounds a day; the ledger still
+    # bounds attempts, calls and publications, and an unchanged round is free.
+    - cron: '40 3,7,11,15,19,23 * * *'
   workflow_run:
     workflows: [netcup-release]
     types: [completed]
@@ -31,7 +36,7 @@ jobs:
         github.event.workflow_run.head_repository.full_name == github.repository))
     environment: netcup-production
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       NEWS_ENABLED: ${{ vars.CONFENGE_NEWS_ENABLED == '0' && '0' || '1' }}
     steps:
