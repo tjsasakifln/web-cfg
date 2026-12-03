@@ -49,7 +49,14 @@ assert.ok(!/checkout|comprar agora|pagar agora/i.test(text));
 // Contato contextual direto com a rota canônica.
 const wa = main.match(/href="(https:\/\/wa\.me\/5548988344559\?text=[^"]+)"/);
 assert.ok(wa, "whatsapp link");
-assert.ok(decodeURIComponent(wa[1]).includes("https://confenge.com.br/conteudos/laudo-de-reforma/"));
+const waUrls = (new URL(wa[1].replace(/&amp;/g, "&")).searchParams.get("text") || "").match(/https?:\/\/[^\s]+/g) || [];
+assert.ok(
+  waUrls.some((value) => {
+    const parsed = new URL(value.replace(/[.,;:!?)]+$/, ""));
+    return parsed.origin === "https://confenge.com.br" && parsed.pathname === "/conteudos/laudo-de-reforma/";
+  }),
+  "whatsapp text carries the canonical route",
+);
 
 // Área de vistoria declarada pela decisão de capacidade.
 assert.ok(text.includes("A vistoria presencial é feita no litoral catarinense, com agendamento."));
