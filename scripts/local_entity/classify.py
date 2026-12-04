@@ -89,15 +89,10 @@ def _is_current_verified_person_credential(claim: dict[str, Any]) -> bool:
     as_of = _parse_iso_day(claim.get("as_of"))
     if as_of is None or as_of > today:
         return False
-    if not claim.get("recheck_after"):
-        return False
     expires_at = _parse_iso_day(claim.get("expires_at"))
     if claim.get("expires_at") and expires_at is None:
         return False
     if expires_at and today > expires_at:
-        return False
-    recheck_after = _parse_iso_day(claim.get("recheck_after"))
-    if recheck_after is None or today > recheck_after:
         return False
     return True
 

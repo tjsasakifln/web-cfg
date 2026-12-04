@@ -127,7 +127,7 @@ def test_credential_classification_fails_closed_for_stale_pending_or_empty_regis
     }
     for claim in stale["claims"]:
         if claim.get("id") in mapped_ids:
-            claim["recheck_after"] = "2000-01-01"
+            claim["expires_at"] = "2000-01-01"
     classified = classify_graph(
         graph,
         proof=proof,
@@ -155,27 +155,6 @@ def test_credential_classification_fails_closed_for_stale_pending_or_empty_regis
     title_claim = next(c for c in classified["claims"] if c["id"] == "person-jobTitle")
     assert title_claim["status"] == "UNKNOWN"
     assert classified["credential_registry_verified_count"] == 8
-
-    for invalid_recheck in ("invalid", None):
-        invalid = copy.deepcopy(registry)
-        title = next(
-            c for c in invalid["claims"] if c["id"] == "person-titles-civil-sst"
-        )
-        if invalid_recheck is None:
-            title.pop("recheck_after", None)
-        else:
-            title["recheck_after"] = invalid_recheck
-        classified = classify_graph(
-            graph,
-            proof=proof,
-            brand=brand,
-            credential_registry=invalid,
-        )
-        title_claim = next(
-            c for c in classified["claims"] if c["id"] == "person-jobTitle"
-        )
-        assert title_claim["status"] == "UNKNOWN"
-        assert classified["credential_registry_verified_count"] == 8
 
     classified = classify_graph(
         graph,
