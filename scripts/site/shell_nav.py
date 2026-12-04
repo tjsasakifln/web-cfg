@@ -469,14 +469,15 @@ def _aligned_crumbs(
     return align_breadcrumb_trail(existing, trail)
 
 
-def _migrated_donor_routes() -> frozenset[str]:
-    """Routes whose canonical names a different page.
+def _migrated_donor_canonicals() -> dict[str, str]:
+    """Routes whose canonical names a different page, mapped to that canonical.
 
-    A consolidation donor keeps the breadcrumb its canonical owner defines, so
-    the editorial renderer owns that trail. Restamping it from the physical
-    path would fight that renderer on every build and desync the shell.
+    A consolidation donor keeps the breadcrumb and the active header branch its
+    canonical owner defines, so the editorial renderer owns both. Restamping
+    them from the physical path would fight that renderer on every build and
+    desync the shell.
     """
-    out: set[str] = set()
+    out: dict[str, str] = {}
     pages = ROOT / "data" / "editorial" / "pages"
     if not pages.is_dir():
         return frozenset()
@@ -488,11 +489,12 @@ def _migrated_donor_routes() -> frozenset[str]:
         url = str(doc.get("url") or "")
         canonical = str(doc.get("canonical_path") or "")
         if url and canonical and url.rstrip("/") != canonical.rstrip("/"):
-            out.add(url.rstrip("/") + "/")
-    return frozenset(out)
+            out[url.rstrip("/") + "/"] = canonical.rstrip("/") + "/"
+    return out
 
 
-MIGRATED_DONOR_ROUTES = _migrated_donor_routes()
+MIGRATED_DONOR_CANONICALS = _migrated_donor_canonicals()
+MIGRATED_DONOR_ROUTES = frozenset(MIGRATED_DONOR_CANONICALS)
 
 
 def sync_breadcrumbs(text: str, current: str | None) -> str:
@@ -531,8 +533,14 @@ def sync_text(text: str, brand: dict[str, Any], current: str | None) -> str:
         if current and current not in campaign_routes:
             return text
 
+    # A migrated donor highlights the branch of its canonical owner, exactly as
+    # the editorial renderer (page_shell syncs from canonical_path) writes it.
+    nav_current = (
+        MIGRATED_DONOR_CANONICALS.get(current.rstrip("/") + "/", current) if current else current
+    )
+
     if DESKTOP_NAV_RE.search(text):
-        text = _replace_nav(text, DESKTOP_NAV_RE, desktop_links(brand, current))
+        text = _replace_nav(text, DESKTOP_NAV_RE, desktop_links(brand, nav_current))
 
     declared_header = declared_value_first_cta(text, current, mobile=False)
     if HEADER_CTA_RE.search(text):
@@ -543,7 +551,7 @@ def sync_text(text: str, brand: dict[str, Any], current: str | None) -> str:
     mobile = MOBILE_NAV_RE.search(text)
     if mobile:
         utility = declared_value_first_cta(text, current, mobile=True) or mobile_cta(brand)
-        inner = f"{mobile_links(brand, current)}\n{utility}"
+        inner = f"{mobile_links(brand, nav_current)}\n{utility}"
         text = _replace_nav(text, MOBILE_NAV_RE, inner)
 
     text = sync_discovery_bar(text)
