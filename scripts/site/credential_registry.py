@@ -216,8 +216,6 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
                 not in FINAL_OFFICIAL_PERSONAL_CREDENTIAL_SOURCES
             ):
                 errors.append(f"credential_verified_source_invalid:{cid}")
-            if _parse_day(claim.get("recheck_after")) is None:
-                errors.append(f"credential_recheck_after_invalid:{cid}")
             if claim.get("expires_at") and _parse_day(claim.get("expires_at")) is None:
                 errors.append(f"credential_expires_at_invalid:{cid}")
     return errors
@@ -269,9 +267,6 @@ def _is_current_verified_personal_credential(
     as_of = _parse_day(claim.get("as_of"))
     if as_of is None or as_of > _today(now):
         return False
-    recheck = _parse_day(claim.get("recheck_after"))
-    if recheck is None or _today(now) > recheck:
-        return False
     expires_value = claim.get("expires_at")
     expires = _parse_day(expires_value)
     if expires_value and expires is None:
@@ -293,9 +288,6 @@ def is_projectable(claim: dict[str, Any], now: date | datetime | str | None = No
         return False
     expires = _parse_day(claim.get("expires_at"))
     if expires and _today(now) > expires:
-        return False
-    recheck = _parse_day(claim.get("recheck_after"))
-    if recheck and _today(now) > recheck:
         return False
     return True
 
