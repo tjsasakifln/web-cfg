@@ -12,6 +12,11 @@ import sys
 sys.path.insert(0, "/opt/confenge-web/lib")
 import release_control as control
 
+# Besides `current` and `rollback`. Each extracted tree holds about 2 GiB and an
+# older release is restaged from its bundle, which prune-incoming keeps.
+KEEP_RECENT = 3
+
+
 def eligible_archive(root, sha):
     directory = root / "incoming" / sha
     archive, manifest, checksum = control.incoming_paths(root, sha)
@@ -85,7 +90,7 @@ def main():
         eligible = []
         skipped = []
         protected_trees = []
-        for p in entries[5:]:
+        for p in entries[KEEP_RECENT:]:
             reference = eligible_archive(root, p.name) if p.stat().st_uid == os.getuid() else None
             if reference is None:
                 skipped.append(p.name)
@@ -95,7 +100,7 @@ def main():
                 protected_trees.append(p.name)
         print(json.dumps({"mode": "apply" if args.apply else "plan",
                           "current": current, "rollback": rollback,
-                          "keep_recent": [p.name for p in entries[:5]],
+                          "keep_recent": [p.name for p in entries[:KEEP_RECENT]],
                           "candidates": len(eligible), "without_verified_envelope": skipped,
                           "protected_trees": protected_trees,
                           "free_before": shutil.disk_usage(root).free}), flush=True)
@@ -117,7 +122,7 @@ def main():
                 failures.append(p.name)
                 print(f"could not prune {p.name}: {exc}", file=sys.stderr, flush=True)
         control.append_evidence(root, "EXTRACTED_RELEASES_PRUNED", current, rollback_sha=rollback,
-                                keep_previous=5, removed=removed, unmatched=skipped,
+                                keep_previous=KEEP_RECENT, removed=removed, unmatched=skipped,
                                 protected_trees=protected_trees, bad_digest=bad_digest, failed=failures)
         print(json.dumps({"removed_count": len(removed), "bad_digest": bad_digest,
                           "failed": failures, "free_after": shutil.disk_usage(root).free}), flush=True)

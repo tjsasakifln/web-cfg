@@ -152,6 +152,17 @@ teto de doze sessões e sem afrouxar nenhuma verificação:
 | Falha do GitHub Actions, de credencial ou do produtor | `confenge-news-reserve.timer` no host, às 21h40, libera a reserva sem produtor, sem chave da API e sem GitHub. Uma execução que falha na fonte também tenta a reserva |
 | Dia que termina sem notícia | O timer termina com código 75 (unidade falha à vista) e a execução das 22h55 falha o workflow com erro de cadência |
 
+Complemento de 03/12/2026 (EXECUTE_NOW, mesma frente e alavancas; evidência em
+14 dias: rodadas reais por dia e dias civis sem notícia inédita). Depois das
+contingências acima, 02/12 ficou sem notícia: o GitHub entregou uma única
+rodada agendada, ela terminou em `export_dependency_failed`, a reserva estava
+vazia e o timer do host não estava instalado. Três ajustes: o workflow passa a
+ser solicitado doze vezes por dia, sem alterar os tetos do ledger; uma falha do
+produtor sem causa duradoura é repetida uma vez na mesma rodada; a instalação
+do timer passa a constar em `docs/ops/CONTRACT-NEWS.md`. A oferta de
+contratações com documentos suficientes continua a cargo do produtor no
+`extra-cli`. Reversão: reverter o PR.
+
 A reserva não publica dado velho. Cada notícia guardada foi aprovada contra
 fatos verificados há menos de 26 horas, pelas mesmas quatro etapas e pelo
 mesmo gate de renderização. Ela expira cinco dias após a aprovação, sai
