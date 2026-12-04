@@ -480,7 +480,7 @@ def _migrated_donor_canonicals() -> dict[str, str]:
     out: dict[str, str] = {}
     pages = ROOT / "data" / "editorial" / "pages"
     if not pages.is_dir():
-        return frozenset()
+        return {}
     for record in sorted(pages.glob("*.json")):
         try:
             doc = json.loads(record.read_text(encoding="utf-8"))
