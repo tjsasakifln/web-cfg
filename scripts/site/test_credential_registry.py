@@ -98,8 +98,6 @@ def test_personal_credential_temporal_fields_fail_closed():
     registry = load_registry()
     for field, value in (
         ("as_of", "invalid"),
-        ("recheck_after", "invalid"),
-        ("recheck_after", None),
         ("expires_at", "invalid"),
     ):
         invalid = copy.deepcopy(registry)
@@ -301,12 +299,15 @@ def test_expired_claim_fails_closed_even_if_wording_remains_in_record():
         assert "88015-100" not in proj.visible_text
 
 
-def test_missed_recheck_fails_closed_without_waiting_for_expiry():
+def test_unchanged_claim_stays_projectable_without_periodic_recheck():
+    """Founder 2026-12-04: no calendar re-verification. The owner reports changes."""
     registry = load_registry()
+    assert not any("recheck_after" in c for c in registry["claims"])
     claim = copy.deepcopy(next(c for c in registry["claims"] if c["id"] == "org-cnpj"))
     claim["expires_at"] = None
-    claim["recheck_after"] = "2026-09-04"
-    assert is_projectable(claim, now="2026-09-04")
+    assert is_projectable(claim, now="2026-09-05")
+    assert is_projectable(claim, now="2036-09-05")
+    claim["expires_at"] = "2026-09-04"
     assert not is_projectable(claim, now="2026-09-05")
 
 
@@ -330,7 +331,6 @@ def test_registry_backed_crea_has_visible_schema_parity_and_unbacked_crea_fails(
     )
     proj = project(verified, "/confianca/", now="2026-10-04")
     assert "org-crea-pj" in proj.claim_ids
-    assert "org-crea-pj" not in project(verified, "/confianca/", now="2026-10-05").claim_ids
     assert "CREA-SC PJ 205402-8" in proj.visible_text
     cred = proj.schema_org.get("hasCredential") or {}
     if isinstance(cred, list):
