@@ -150,7 +150,7 @@ GUIDES = [
 <section id="abrir">
 <h2>Como abrir</h2>
 <ul>
-<li><strong>QGIS</strong>, gratuito: arraste o .shp para a janela ou use Camada › Adicionar camada vetorial. A tabela de atributos abre com o botão direito na camada.</li>
+<li><strong>QGIS</strong>, gratuito: arraste o .shp para a janela ou use Camada &gt; Adicionar camada vetorial. A tabela de atributos abre com o botão direito na camada.</li>
 <li><strong>No navegador</strong>: carregue o ZIP no conversor da CONFENGE para ver a geometria e converter para GeoJSON sem instalar nada.</li>
 <li><strong>Google Earth</strong>: aceita o shapefile em algumas versões, mas costuma ser mais simples converter para KML antes.</li>
 </ul>
@@ -262,7 +262,7 @@ GUIDES = [
 <h2>Como abrir</h2>
 <ul>
 <li><strong>No navegador</strong>: o visualizador STEP e IGES da CONFENGE abre o arquivo sem instalar nada, para girar, medir e conferir a peça.</li>
-<li><strong>FreeCAD</strong>, gratuito: Arquivo › Abrir, e o modelo vem como sólido editável.</li>
+<li><strong>FreeCAD</strong>, gratuito: Arquivo &gt; Abrir, e o modelo vem como sólido editável.</li>
 <li><strong>Programas de CAD mecânico</strong>, como SolidWorks, Inventor e Fusion, importam STEP diretamente.</li>
 </ul>
 </section>

@@ -562,7 +562,7 @@ GUIDES = [
         "slug": "termo-recebimento-provisorio-definitivo-obra",
         "bridge": "acompanhamento-contratos-obras",
         "theme": "Contratos de obras",
-        "stage": "depois",
+        "stage": "durante",
         "title": "Recebimento provisório e definitivo de obra na Lei 14.133",
         "h1": "Termo de recebimento provisório e definitivo de obra pela Lei 14.133",
         "description": "Quem assina o recebimento provisório e o definitivo de uma obra pública, o que cada termo comprova, onde estão os prazos e o que a construtora deve preparar para a entrega.",

@@ -91,7 +91,7 @@
 <h2>Fórmulas básicas</h2>
 <ul>
 <li>Retângulo de base b e altura h, em relação ao eixo que passa pelo seu centroide: I = b × h³ ÷ 12.</li>
-<li>Círculo de diâmetro d: I = π × d⁴ ÷ 64.</li>
+<li>Círculo de diâmetro d: I = 3,1416 × d<sup>4</sup> ÷ 64.</li>
 <li>Teorema dos eixos paralelos, ou de Steiner: I = I<sub>próprio</sub> + A × d², em que d é a distância entre o centroide da parte e o eixo de referência.</li>
 </ul>
 </section>
@@ -100,8 +100,8 @@
 <ol>
 <li>Divida a figura em retângulos ou outras formas simples.</li>
 <li>Calcule a área e a posição do centroide de cada parte em relação a uma base comum.</li>
-<li>Encontre o centroide da figura: ȳ = Σ(A × y) ÷ ΣA.</li>
-<li>Para cada parte, some o momento de inércia próprio e A × d², com d medido até ȳ.</li>
+<li>Encontre o centroide da figura: yc = soma(A × y) ÷ soma(A).</li>
+<li>Para cada parte, some o momento de inércia próprio e A × d², com d medido até yc.</li>
 <li>Some todas as parcelas. Furos entram com área e inércia negativas.</li>
 </ol>
 </section>
@@ -110,18 +110,18 @@
 <p>Mesa de 40 × 10 cm sobre alma de 10 × 30 cm. Altura total de 40 cm, medidas a partir da base da alma.</p>
 <div class="table-scroll"><table>
 <caption>Cálculo do momento de inércia da seção T</caption>
-<thead><tr><th scope="col">Parte</th><th scope="col">Área (cm²)</th><th scope="col">y (cm)</th><th scope="col">I próprio (cm⁴)</th><th scope="col">d (cm)</th><th scope="col">A × d² (cm⁴)</th></tr></thead>
+<thead><tr><th scope="col">Parte</th><th scope="col">Área (cm²)</th><th scope="col">y (cm)</th><th scope="col">I próprio (cm<sup>4</sup>)</th><th scope="col">d (cm)</th><th scope="col">A × d² (cm<sup>4</sup>)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Mesa 40 × 10</th><td>400</td><td>35</td><td>3.333</td><td>8,57</td><td>29.388</td></tr>
 <tr><th scope="row">Alma 10 × 30</th><td>300</td><td>15</td><td>22.500</td><td>11,43</td><td>39.184</td></tr>
-<tr><th scope="row">Total</th><td>700</td><td>ȳ = 26,43</td><td>25.833</td><td></td><td>68.572</td></tr>
+<tr><th scope="row">Total</th><td>700</td><td>yc = 26,43</td><td>25.833</td><td></td><td>68.572</td></tr>
 </tbody></table></div>
-<p>Centroide: ȳ = (400 × 35 + 300 × 15) ÷ 700 = 26,43 cm a partir da base. Momento de inércia: I = 25.833 + 68.572 = <strong>94.405 cm⁴</strong>.</p>
+<p>Centroide: yc = (400 × 35 + 300 × 15) ÷ 700 = 26,43 cm a partir da base. Momento de inércia: I = 25.833 + 68.572 = <strong>94.405 cm<sup>4</sup></strong>.</p>
 <p>Módulos resistentes: para a fibra superior, W = 94.405 ÷ (40 − 26,43) = 6.956 cm³; para a fibra inferior, W = 94.405 ÷ 26,43 = 3.572 cm³. A fibra mais distante do centroide, a inferior, é a que tem a maior tensão para o mesmo momento fletor.</p>
 </section>
 <section id="uso">
 <h2>Para que serve</h2>
-<p>O momento de inércia mede a rigidez da seção à flexão: entra no cálculo das flechas e, pelo módulo resistente, no das tensões, σ = M ÷ W. Ele explica por que uma viga de pé é muito mais rígida que deitada: a altura entra ao cubo. Nas vigas de concreto armado, a seção T aparece quando a laje colabora com a viga como mesa.</p>
+<p>O momento de inércia mede a rigidez da seção à flexão: entra no cálculo das flechas e, pelo módulo resistente, no das tensões, tensão = M ÷ W. Ele explica por que uma viga de pé é muito mais rígida que deitada: a altura entra ao cubo. Nas vigas de concreto armado, a seção T aparece quando a laje colabora com a viga como mesa.</p>
 </section>
 <p><a href="https://wa.me/?text=Momento%20de%20in%C3%A9rcia%20de%20figura%20composta%3A%20centroide%2C%20Steiner%20e%20exemplo%20da%20se%C3%A7%C3%A3o%20T%0Ahttps%3A%2F%2Fconfenge.com.br%2Fconteudos%2Fmomento-de-inercia-figura-composta%2F" data-event-name="cta_click" data-cta-id="guia-momento-de-inercia-figura-composta-compartilhar" data-cta-position="article_body">Compartilhar este guia no WhatsApp</a></p>
 <section class="article-tools" id="ferramentas-do-caso" data-article-tools="1"><h2>Ferramentas para este caso</h2><p>Confira o resultado e calcule as tensões nas <a href="/ferramentas/propriedades-de-secoes/" data-cta-position="article_tools" data-tool-link="propriedades-de-secoes">propriedades de seções e tensões elásticas</a> e <a href="/ferramentas/planilhas/secao-t/" data-cta-position="article_tools" data-tool-link="secao-t">use a planilha de centroide e inércia de seção T</a>.</p></section>

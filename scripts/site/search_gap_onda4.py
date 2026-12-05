@@ -92,10 +92,10 @@ GUIDES = [
         "stage": "antes",
         "title": "Calha de telhado: dimensionamento pela NBR 10844",
         "h1": "Dimensionamento de calha e condutor pela NBR 10844, com exemplo",
-        "description": "Calcule a vazão da calha do telhado: área de contribuição com a inclinação, intensidade de chuva e Q = I × A ÷ 60. Exemplo com números e o condutor vertical mínimo.",
+        "description": "Calcule a vazão da calha do telhado: área de contribuição com a inclinação, intensidade de chuva e Q = I × A ÷ 60. Exemplo com números e o diâmetro mínimo do condutor de descida.",
         "image": "/assets/og-confenge.jpg",
         "image_alt": "CONFENGE: guia de dimensionamento de calhas",
-        "search": "calha telhado dimensionamento nbr 10844 como calcular calha área de contribuição intensidade pluviométrica vazão condutor vertical 70 mm águas pluviais tamanho da calha",
+        "search": "calha telhado dimensionamento nbr 10844 como calcular calha área de contribuição intensidade pluviométrica vazão condutor de descida 70 mm águas pluviais tamanho da calha",
         "toc": [("area", "Área de contribuição"), ("vazao", "Vazão de projeto"), ("exemplo", "Exemplo"), ("calha", "Calha e condutores")],
         "body": """
 <section id="area">
@@ -113,13 +113,13 @@ GUIDES = [
 <li>A = (5 + 1,5 ÷ 2) × 10 = 57,5 m²</li>
 <li>Q = 150 × 57,5 ÷ 60 = <strong>143,75 L/min</strong></li>
 </ul>
-<p>Com essa vazão, a seção da calha é escolhida pela capacidade de escoamento, calculada pela fórmula de Manning com a declividade da calha, e os condutores verticais são dimensionados pelos ábacos da norma.</p>
+<p>Com essa vazão, a seção da calha é escolhida pela capacidade de escoamento, calculada pela fórmula de Manning com a declividade da calha, e os condutores de descida são dimensionados pelos ábacos da norma.</p>
 </section>
 <section id="calha">
 <h2>Calha e condutores</h2>
 <ul>
 <li>A declividade da calha deve ser uniforme e no mínimo a indicada na norma para o material, para não empoçar.</li>
-<li>O diâmetro interno mínimo do condutor vertical de seção circular é de 70 mm.</li>
+<li>O diâmetro interno mínimo do condutor de descida de seção circular é de 70 mm.</li>
 <li>Calhas longas pedem mais de uma saída. Distribuir os condutores reduz a seção da calha.</li>
 <li>Prefira saídas com funil e grelha para evitar entupimento por folhas.</li>
 <li>Os condutores horizontais e as caixas de areia completam o sistema até o destino da água: sarjeta, rede pública ou reservatório de aproveitamento.</li>
@@ -155,13 +155,13 @@ GUIDES = [
         "body": """
 <section id="formula">
 <h2>A fórmula da vazão</h2>
-<p>Vazão é o volume que passa por uma seção num intervalo de tempo: Q = V × A, em que V é a velocidade média da água e A é a área interna do tubo, π × D² ÷ 4. Com V em m/s e A em m², Q sai em m³/s. Multiplique por 1.000 para litros por segundo ou por 3.600 para m³/h.</p>
+<p>Vazão é o volume que passa por uma seção num intervalo de tempo: Q = V × A, em que V é a velocidade média da água e A é a área interna do tubo, 3,1416 × D² ÷ 4. Com V em m/s e A em m², Q sai em m³/s. Multiplique por 1.000 para litros por segundo ou por 3.600 para m³/h.</p>
 <p>Use sempre o diâmetro interno. Um tubo de PVC soldável de 25 mm, por exemplo, tem diâmetro interno próximo de 21,6 mm, e a diferença muda a área em mais de 25%.</p>
 </section>
 <section id="exemplo">
 <h2>Exemplos</h2>
 <ul>
-<li><strong>Vazão a partir da velocidade</strong>: tubo com 21,6 mm internos e velocidade de 2 m/s. A = π × 0,0216² ÷ 4 = 0,000366 m². Q = 2 × 0,000366 = 0,000733 m³/s = <strong>0,73 L/s</strong>, ou 2,6 m³/h.</li>
+<li><strong>Vazão a partir da velocidade</strong>: tubo com 21,6 mm internos e velocidade de 2 m/s. A = 3,1416 × 0,0216² ÷ 4 = 0,000366 m². Q = 2 × 0,000366 = 0,000733 m³/s = <strong>0,73 L/s</strong>, ou 2,6 m³/h.</li>
 <li><strong>Velocidade a partir da vazão</strong>: 1,0 L/s no mesmo tubo. V = 0,001 ÷ 0,000366 = 2,7 m/s. A NBR 5626 limita a velocidade da água fria em 3 m/s, para reduzir ruído e golpe de aríete.</li>
 </ul>
 </section>
@@ -272,12 +272,12 @@ GUIDES = [
         "body": """
 <section id="formula">
 <h2>A fórmula do método dos lúmens</h2>
-<p>N = (E × A) ÷ (Φ × FU × FM)</p>
+<p>N = (E × A) ÷ (F × FU × FM)</p>
 <ul>
 <li>N: número de luminárias.</li>
 <li>E: iluminância média desejada, em lux.</li>
 <li>A: área do ambiente, em m².</li>
-<li>Φ: fluxo luminoso de cada luminária, em lúmens, do catálogo do fabricante.</li>
+<li>F: fluxo luminoso de cada luminária, em lúmens, do catálogo do fabricante.</li>
 <li>FU: fator de utilização, que depende da luminária, das dimensões do ambiente e das refletâncias de teto, paredes e piso.</li>
 <li>FM: fator de manutenção, que considera a queda de fluxo com o tempo e a sujeira.</li>
 </ul>
@@ -290,7 +290,7 @@ GUIDES = [
 <h2>Exemplo: escritório de 6 × 5 m</h2>
 <ul>
 <li>E = 500 lux, A = 30 m²</li>
-<li>Luminária LED com Φ = 4.000 lm</li>
+<li>Luminária LED com F = 4.000 lm</li>
 <li>FU = 0,60, para ambiente de teto claro e luminária de distribuição direta</li>
 <li>FM = 0,80</li>
 <li>N = (500 × 30) ÷ (4.000 × 0,60 × 0,80) = 15.000 ÷ 1.920 = 7,8, ou seja, <strong>8 luminárias</strong></li>
@@ -396,7 +396,7 @@ GUIDES = [
 </section>
 <section id="ler">
 <h2>Como ler um ponto</h2>
-<p>Ar a 25 °C e 60% de umidade relativa: suba pela vertical de 25 °C até a curva de 60%. Desse ponto, siga na horizontal para a direita e leia a umidade absoluta, cerca de 12 g de vapor por kg de ar seco ao nível do mar. Siga a reta de bulbo úmido até a curva de saturação para ler a temperatura de bulbo úmido, perto de 19,5 °C.</p>
+<p>Ar a 25 °C e 60% de umidade relativa: suba pela linha de 25 °C até a curva de 60%. Desse ponto, siga na horizontal para a direita e leia a umidade absoluta, cerca de 12 g de vapor por kg de ar seco ao nível do mar. Siga a reta de bulbo úmido até a curva de saturação para ler a temperatura de bulbo úmido, perto de 19,5 °C.</p>
 </section>
 <section id="orvalho">
 <h2>Ponto de orvalho e condensação</h2>
@@ -442,17 +442,17 @@ GUIDES = [
 <h2>As fórmulas simplificadas</h2>
 <p>Desprezando a reatância, adequado para cabos de seção pequena:</p>
 <ul>
-<li>Monofásico ou bifásico: ΔV = 2 × ρ × L × I ÷ S</li>
-<li>Trifásico equilibrado: ΔV = √3 × ρ × L × I ÷ S</li>
+<li>Monofásico ou bifásico: Vq = 2 × r × L × I ÷ S</li>
+<li>Trifásico equilibrado: Vq = 1,732 × r × L × I ÷ S</li>
 </ul>
-<p>ρ é a resistividade do cobre, cerca de 0,0172 Ω·mm²/m a 20 °C e maior na temperatura de operação; L é o comprimento do circuito em metros; I é a corrente em ampères; S é a seção do condutor em mm². A queda percentual é ΔV dividido pela tensão do circuito.</p>
+<p>Vq é a queda de tensão em volts e r é a resistividade do cobre, cerca de 0,0172 ohm·mm²/m a 20 °C e maior na temperatura de operação; L é o comprimento do circuito em metros; I é a corrente em ampères; S é a seção do condutor em mm². A queda percentual é Vq dividido pela tensão do circuito.</p>
 </section>
 <section id="exemplo">
 <h2>Exemplo: chuveiro a 20 m do quadro</h2>
 <p>Chuveiro de 5.500 W em 220 V: I = 5.500 ÷ 220 = 25 A.</p>
 <ul>
-<li>Cabo de 4 mm²: ΔV = 2 × 0,0172 × 20 × 25 ÷ 4 = 4,3 V, ou 1,95%.</li>
-<li>Cabo de 6 mm²: ΔV = 2 × 0,0172 × 20 × 25 ÷ 6 = 2,9 V, ou 1,30%.</li>
+<li>Cabo de 4 mm²: Vq = 2 × 0,0172 × 20 × 25 ÷ 4 = 4,3 V, ou 1,95%.</li>
+<li>Cabo de 6 mm²: Vq = 2 × 0,0172 × 20 × 25 ÷ 6 = 2,9 V, ou 1,30%.</li>
 </ul>
 <p>Os dois atendem ao limite de 4% do circuito terminal, mas a queda total soma o trecho do medidor ao quadro. Lembre que a seção também precisa atender à capacidade de condução de corrente e à proteção do circuito: a queda de tensão é uma das verificações, não a única.</p>
 </section>

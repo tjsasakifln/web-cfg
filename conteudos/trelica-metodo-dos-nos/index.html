@@ -97,7 +97,7 @@
 <ol>
 <li>Calcule as reações de apoio com o equilíbrio da treliça inteira.</li>
 <li>Comece por um nó com no máximo duas barras de esforço desconhecido.</li>
-<li>Aplique ΣFx = 0 e ΣFy = 0 no nó, admitindo todas as barras tracionadas. Resultado negativo indica compressão.</li>
+<li>Aplique soma das forças em x = 0 e soma das forças em y = 0 no nó, admitindo todas as barras tracionadas. Resultado negativo indica compressão.</li>
 <li>Siga de nó em nó, sempre por um que tenha no máximo duas incógnitas.</li>
 </ol>
 </section>
@@ -106,8 +106,8 @@
 <p>Treliça triangular com apoio fixo em A (0; 0), apoio móvel em B (4 m; 0) e nó superior C (2 m; 1,5 m). Carga de 10 kN para baixo em C. As barras AC e BC medem 2,5 m.</p>
 <ul>
 <li><strong>Reações</strong>: por simetria, Ay = By = 5 kN. Não há carga horizontal, então Ax = 0.</li>
-<li><strong>Nó A, vertical</strong>: 5 + F<sub>AC</sub> × (1,5 ÷ 2,5) = 0, então F<sub>AC</sub> = −8,33 kN, <strong>compressão</strong>.</li>
-<li><strong>Nó A, horizontal</strong>: F<sub>AB</sub> + F<sub>AC</sub> × (2 ÷ 2,5) = 0, então F<sub>AB</sub> = +6,67 kN, <strong>tração</strong>.</li>
+<li><strong>Nó A, equilíbrio em y</strong>: 5 + F<sub>AC</sub> × (1,5 ÷ 2,5) = 0, então F<sub>AC</sub> = −8,33 kN, <strong>compressão</strong>.</li>
+<li><strong>Nó A, equilíbrio em x</strong>: F<sub>AB</sub> + F<sub>AC</sub> × (2 ÷ 2,5) = 0, então F<sub>AB</sub> = +6,67 kN, <strong>tração</strong>.</li>
 <li><strong>Por simetria</strong>, F<sub>BC</sub> = −8,33 kN.</li>
 <li><strong>Conferência no nó C</strong>: 2 × 8,33 × 0,6 = 10 kN, igual à carga aplicada.</li>
 </ul>

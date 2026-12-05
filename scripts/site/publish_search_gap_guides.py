@@ -42,7 +42,7 @@ GUIDES = [
         "body": f"""
 <section id="caminhos">
 <h2>Quem tem o arquivo nativo exporta o DWG direto</h2>
-<p>O IFC é o modelo de troca entre programas BIM. O DWG é o desenho de linhas que a obra, o fornecedor ou a prefeitura costumam pedir. Quando o autor do projeto ainda tem o arquivo nativo do Revit, do ArchiCAD ou de outro programa BIM, a forma mais fiel é pedir a exportação das vistas para DWG. No Revit, isso fica em <strong>Arquivo › Exportar › Formatos CAD › DWG</strong>. Cada vista sai com as convenções de representação, as cotas e os textos definidos no projeto.</p>
+<p>O IFC é o modelo de troca entre programas BIM. O DWG é o desenho de linhas que a obra, o fornecedor ou a prefeitura costumam pedir. Quando o autor do projeto ainda tem o arquivo nativo do Revit, do ArchiCAD ou de outro programa BIM, a forma mais fiel é pedir a exportação das vistas para DWG. No Revit, isso fica em <strong>Arquivo &gt; Exportar &gt; Formatos CAD &gt; DWG</strong>. Cada vista sai com as convenções de representação, as cotas e os textos definidos no projeto.</p>
 <p>Este guia é para o caso mais comum na obra: você recebeu só o IFC e precisa de uma planta ou de um corte em DWG para conferir medidas, posicionar uma instalação ou montar um croqui.</p>
 </section>
 <section id="navegador">
@@ -57,7 +57,7 @@ GUIDES = [
 </section>
 <section id="dwg">
 <h2>Converta o SVG para DXF e salve em DWG</h2>
-<p>Abra o SVG em um editor vetorial que grave DXF. No Inkscape, que é gratuito, use <strong>Arquivo › Salvar como</strong> e escolha o formato AutoCAD DXF R14, com unidade em milímetros. Depois, abra o DXF no {cta('/cad/', 'editor de DWG online', 'guia-ifc-dwg-editor-contexto')}, confira o desenho e use <strong>Salvar como</strong> para gravar em DWG, na versão de R14 a 2018 que o destinatário usa.</p>
+<p>Abra o SVG em um editor vetorial que grave DXF. No Inkscape, que é gratuito, use <strong>Arquivo &gt; Salvar como</strong> e escolha o formato AutoCAD DXF R14, com unidade em milímetros. Depois, abra o DXF no {cta('/cad/', 'editor de DWG online', 'guia-ifc-dwg-editor-contexto')}, confira o desenho e use <strong>Salvar como</strong> para gravar em DWG, na versão de R14 a 2018 que o destinatário usa.</p>
 <p>O resultado é a seção geométrica dos elementos cortados pelo plano. Projeções além do plano, hachuras, simbologia de portas e janelas, textos e cotas entre pontos escolhidos são acrescentados no editor CAD, com o desenho já em escala.</p>
 </section>
 <section id="conferir">
@@ -438,7 +438,11 @@ def main() -> int:
         body = page.read_text(encoding="utf-8")
         if sentence in body:
             continue
-        marker = '<section class="tool-share container"'
+        # Fora do bloco que render_tool_showcase.py reescreve: antes do marcador
+        # do painel de compartilhamento, ou antes do próprio painel.
+        marker = "<!-- tool-showcase:share -->"
+        if body.count(marker) != 1:
+            marker = '<section class="tool-share container"'
         if body.count(marker) != 1:
             raise SystemExit(f"{rel}: esperado um bloco tool-share para inserir o guia relacionado")
         block = f'<section class="container tool-related-guide" aria-label="Guia relacionado"><p>{sentence}</p></section>\n'

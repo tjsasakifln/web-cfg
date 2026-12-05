@@ -39,10 +39,10 @@ GUIDES = [
         "stage": "durante",
         "title": "Trinca na parede: tipos, causas e quando se preocupar",
         "h1": "Trinca na parede: como ler o desenho e saber quando se preocupar",
-        "description": "Trinca a 45° no canto da janela, horizontal no topo ou vertical junto ao pilar? Veja o que cada desenho indica, como monitorar e quando chamar um engenheiro.",
+        "description": "Trinca a 45° no canto da janela, horizontal no topo ou junto ao pilar? Veja o que cada desenho indica, como monitorar e quando chamar um engenheiro.",
         "image": IMG_VISTORIA,
         "image_alt": ALT_VISTORIA,
-        "search": "trinca na parede rachadura fissura causas tipos 45 graus janela horizontal vertical recalque fundação é perigoso como resolver monitorar selo de gesso fissurômetro",
+        "search": "trinca na parede rachadura fissura causas tipos 45 graus janela horizontal recalque fundação é perigoso como resolver monitorar selo de gesso fissurômetro",
         "toc": [("tamanho", "Fissura, trinca ou rachadura"), ("desenho", "O que o desenho indica"), ("alerta", "Sinais de alerta"), ("monitorar", "Como monitorar"), ("reparo", "Antes de reparar")],
         "body": """
 <section id="tamanho">
@@ -58,7 +58,7 @@ GUIDES = [
 <tbody>
 <tr><th scope="row">Inclinada a 45°</th><td>Cantos de janelas e portas</td><td>Concentração de tensões por falta ou insuficiência de verga e contraverga</td></tr>
 <tr><th scope="row">Horizontal</th><td>Topo da parede, junto à laje</td><td>Dilatação térmica da laje de cobertura, que empurra a alvenaria</td></tr>
-<tr><th scope="row">Vertical</th><td>Encontro de parede com pilar</td><td>Falta de amarração ou de tela entre alvenaria e estrutura</td></tr>
+<tr><th scope="row">De cima a baixo</th><td>Encontro de parede com pilar</td><td>Falta de amarração ou de tela entre alvenaria e estrutura</td></tr>
 <tr><th scope="row">Inclinada, em escada</th><td>Paredes térreas, rumo a um canto</td><td>Recalque diferencial da fundação: o lado mais baixo é o que afundou</td></tr>
 <tr><th scope="row">Mapeada, em rede</th><td>Só no reboco</td><td>Retração da argamassa, em geral sem efeito estrutural</td></tr>
 <tr><th scope="row">Horizontal na base</th><td>Junto ao piso, com umidade</td><td>Expansão por umidade ou movimentação do contrapiso</td></tr>
@@ -216,7 +216,7 @@ GUIDES = [
         "slug": "vicio-construtivo-prazos",
         "bridge": "inspecao-diagnostico-edificacoes",
         "theme": "Patologias e inspeção",
-        "stage": "depois",
+        "stage": "conflito",
         "title": "Vício construtivo: o que é e quais prazos valem",
         "h1": "Vício construtivo: o que é, prazos de garantia e como reclamar",
         "description": "Defeito no imóvel novo? Veja a diferença entre vício aparente e oculto, os prazos do CDC e do art. 618 do Código Civil, a garantia da NBR 15575 e como documentar.",
@@ -284,10 +284,10 @@ GUIDES = [
         "body": """
 <section id="causas">
 <h2>Por que o piso estufa ou solta</h2>
-<p>O desplacamento acontece quando as tensões entre a placa, a argamassa e a base superam a aderência. As causas mais comuns são:</p>
+<p>O desplacamento acontece quando as tensões entre a placa, a argamassa e a base superam a resistência da colagem. As causas mais comuns são:</p>
 <ul>
 <li><strong>Falta de juntas de movimentação</strong>: grandes áreas assentadas sem juntas, especialmente expostas ao sol, dilatam e empurram as placas para cima. É o caso típico do piso que estufa de uma vez numa tarde quente.</li>
-<li><strong>Argamassa aplicada fora do tempo</strong>: a argamassa colante tem tempo em aberto. Espalhada em área grande demais, ela forma película antes da placa ser assentada, e a aderência fica falha.</li>
+<li><strong>Argamassa aplicada fora do tempo</strong>: a argamassa colante tem tempo em aberto. Espalhada em área grande demais, ela forma película antes da placa ser assentada, e a colagem fica falha.</li>
 <li><strong>Preenchimento incompleto</strong>: placas grandes assentadas sem dupla colagem, com argamassa só na base ou só na placa, ficam com vazios no verso.</li>
 <li><strong>Base inadequada</strong>: contrapiso fraco, empoeirado, úmido ou ainda em retração.</li>
 <li><strong>Junta de assentamento estreita ou rejunte rígido</strong>, que não absorve a movimentação.</li>
@@ -297,7 +297,7 @@ GUIDES = [
 <section id="teste">
 <h2>O teste de percussão mostra a área afetada</h2>
 <p>Bata levemente em cada placa com um martelo de borracha ou com o cabo de uma chave de fenda. Som maciço indica placa aderida. Som oco ou cavo indica placa descolada, mesmo que ela ainda pareça firme. Marque com fita crepe as placas ocas e fotografe o mapa: ele mostra se o problema está concentrado numa faixa, junto às paredes ou espalhado pela área toda.</p>
-<p>Vale olhar também o verso de uma placa solta. Se a argamassa ficou presa no contrapiso e a placa saiu lisa, a falha é de aderência na placa. Se a argamassa saiu junto com a placa, a falha está na base.</p>
+<p>Vale olhar também o verso de uma placa solta. Se a argamassa ficou presa no contrapiso e a placa saiu lisa, a falha é de colagem na placa. Se a argamassa saiu junto com a placa, a falha está na base.</p>
 </section>
 <section id="reparo">
 <h2>Como reparar sem repetir o problema</h2>
@@ -341,7 +341,7 @@ GUIDES = [
 <tr><th scope="row">Umidade</th><td>Manchas, mofo, pintura descascando</td><td>Ascensão do solo, chuva, vazamento, condensação</td></tr>
 <tr><th scope="row">Corrosão de armaduras</th><td>Manchas de ferrugem, concreto estufado ou desplacado</td><td>Cobrimento pequeno, carbonatação, cloretos em ambiente marinho</td></tr>
 <tr><th scope="row">Eflorescência</th><td>Depósito branco na superfície</td><td>Água que dissolve sais da alvenaria ou do concreto e evapora na face</td></tr>
-<tr><th scope="row">Desplacamento</th><td>Cerâmica ou reboco soltando, som oco</td><td>Falta de juntas, aderência falha, base inadequada</td></tr>
+<tr><th scope="row">Desplacamento</th><td>Cerâmica ou reboco soltando, som oco</td><td>Falta de juntas, colagem falha, base inadequada</td></tr>
 <tr><th scope="row">Recalque</th><td>Trincas inclinadas, portas emperradas, piso desnivelado</td><td>Solo compressível, fundação subdimensionada, vazamento sob a fundação</td></tr>
 </tbody></table></div>
 <p>Em cidades litorâneas como Florianópolis, a corrosão por cloretos merece atenção especial em fachadas, sacadas e estruturas expostas à névoa salina.</p>

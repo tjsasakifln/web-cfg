@@ -48,8 +48,8 @@ GUIDES = [
 </section>
 <section id="empuxo">
 <h2>Cálculo do empuxo pelo método de Rankine</h2>
-<p>Para solo arenoso sem coesão, com terrapleno horizontal e paramento vertical liso, o coeficiente de empuxo ativo é Ka = tan²(45° − φ/2), em que φ é o ângulo de atrito do solo. O empuxo por metro de muro é Ea = ½ × Ka × γ × H².</p>
-<p><strong>Exemplo</strong>: muro de 3 m, solo com φ = 30° e peso específico γ = 18 kN/m³.</p>
+<p>Para solo arenoso sem coesão, com terrapleno horizontal e paramento vertical liso, o coeficiente de empuxo ativo é Ka = tan²(45° − fi/2), em que fi é o ângulo de atrito do solo. O empuxo por metro de muro é Ea = ½ × Ka × gama × H², em que gama é o peso específico do solo.</p>
+<p><strong>Exemplo</strong>: muro de 3 m, solo com fi = 30° e peso específico gama = 18 kN/m³.</p>
 <ul>
 <li>Ka = tan²(30°) = 0,333</li>
 <li>Ea = 0,5 × 0,333 × 18 × 3² = 27,0 kN por metro de muro, aplicado a H/3 = 1,0 m da base.</li>
@@ -124,7 +124,7 @@ GUIDES = [
 </section>
 <section id="exemplo">
 <h2>Exemplo de montagem do cálculo</h2>
-<p>Estaca de 30 cm de diâmetro e 10 m de comprimento. Área da ponta = π × 0,30² ÷ 4 = 0,0707 m². Perímetro = π × 0,30 = 0,942 m.</p>
+<p>Estaca de 30 cm de diâmetro e 10 m de comprimento. Área da ponta = 3,1416 × 0,30² ÷ 4 = 0,0707 m². Perímetro = 3,1416 × 0,30 = 0,942 m.</p>
 <ul>
 <li>Se o método indicar resistência de ponta de 3.000 kPa na cota de apoio: Rp = 0,0707 × 3.000 = 212 kN.</li>
 <li>Se a soma do atrito ao longo do fuste for 40 kPa médios em 10 m: Rl = 0,942 × 10 × 40 = 377 kN.</li>
@@ -134,7 +134,7 @@ GUIDES = [
 </section>
 <section id="seguranca">
 <h2>Da capacidade à carga admissível</h2>
-<p>A NBR 6122 adota fator de segurança global igual a 2 para capacidades obtidas por métodos semiempíricos, que pode ser reduzido quando há provas de carga, nas condições previstas na norma. No exemplo, a carga admissível geotécnica seria 589 ÷ 2 ≈ 295 kN, cerca de 29 toneladas-força. É comum comparar dois métodos e adotar o resultado mais conservador quando eles divergem muito.</p>
+<p>A NBR 6122 adota fator de segurança global igual a 2 para capacidades obtidas por métodos semiempíricos, que pode ser reduzido quando há provas de carga, nas condições previstas na norma. No exemplo, a carga admissível geotécnica seria 589 ÷ 2 = 294,5 kN, arredondados para 295 kN, cerca de 29 toneladas-força. É comum comparar dois métodos e adotar o resultado mais conservador quando eles divergem muito.</p>
 </section>
 """,
         "tools": tools_box(
@@ -173,7 +173,7 @@ GUIDES = [
 <ol>
 <li>Calcule as reações de apoio com o equilíbrio da treliça inteira.</li>
 <li>Comece por um nó com no máximo duas barras de esforço desconhecido.</li>
-<li>Aplique ΣFx = 0 e ΣFy = 0 no nó, admitindo todas as barras tracionadas. Resultado negativo indica compressão.</li>
+<li>Aplique soma das forças em x = 0 e soma das forças em y = 0 no nó, admitindo todas as barras tracionadas. Resultado negativo indica compressão.</li>
 <li>Siga de nó em nó, sempre por um que tenha no máximo duas incógnitas.</li>
 </ol>
 </section>
@@ -182,8 +182,8 @@ GUIDES = [
 <p>Treliça triangular com apoio fixo em A (0; 0), apoio móvel em B (4 m; 0) e nó superior C (2 m; 1,5 m). Carga de 10 kN para baixo em C. As barras AC e BC medem 2,5 m.</p>
 <ul>
 <li><strong>Reações</strong>: por simetria, Ay = By = 5 kN. Não há carga horizontal, então Ax = 0.</li>
-<li><strong>Nó A, vertical</strong>: 5 + F<sub>AC</sub> × (1,5 ÷ 2,5) = 0, então F<sub>AC</sub> = −8,33 kN, <strong>compressão</strong>.</li>
-<li><strong>Nó A, horizontal</strong>: F<sub>AB</sub> + F<sub>AC</sub> × (2 ÷ 2,5) = 0, então F<sub>AB</sub> = +6,67 kN, <strong>tração</strong>.</li>
+<li><strong>Nó A, equilíbrio em y</strong>: 5 + F<sub>AC</sub> × (1,5 ÷ 2,5) = 0, então F<sub>AC</sub> = −8,33 kN, <strong>compressão</strong>.</li>
+<li><strong>Nó A, equilíbrio em x</strong>: F<sub>AB</sub> + F<sub>AC</sub> × (2 ÷ 2,5) = 0, então F<sub>AB</sub> = +6,67 kN, <strong>tração</strong>.</li>
 <li><strong>Por simetria</strong>, F<sub>BC</sub> = −8,33 kN.</li>
 <li><strong>Conferência no nó C</strong>: 2 × 8,33 × 0,6 = 10 kN, igual à carga aplicada.</li>
 </ul>
@@ -224,7 +224,7 @@ GUIDES = [
 <h2>Fórmulas básicas</h2>
 <ul>
 <li>Retângulo de base b e altura h, em relação ao eixo que passa pelo seu centroide: I = b × h³ ÷ 12.</li>
-<li>Círculo de diâmetro d: I = π × d⁴ ÷ 64.</li>
+<li>Círculo de diâmetro d: I = 3,1416 × d<sup>4</sup> ÷ 64.</li>
 <li>Teorema dos eixos paralelos, ou de Steiner: I = I<sub>próprio</sub> + A × d², em que d é a distância entre o centroide da parte e o eixo de referência.</li>
 </ul>
 </section>
@@ -233,8 +233,8 @@ GUIDES = [
 <ol>
 <li>Divida a figura em retângulos ou outras formas simples.</li>
 <li>Calcule a área e a posição do centroide de cada parte em relação a uma base comum.</li>
-<li>Encontre o centroide da figura: ȳ = Σ(A × y) ÷ ΣA.</li>
-<li>Para cada parte, some o momento de inércia próprio e A × d², com d medido até ȳ.</li>
+<li>Encontre o centroide da figura: yc = soma(A × y) ÷ soma(A).</li>
+<li>Para cada parte, some o momento de inércia próprio e A × d², com d medido até yc.</li>
 <li>Some todas as parcelas. Furos entram com área e inércia negativas.</li>
 </ol>
 </section>
@@ -243,18 +243,18 @@ GUIDES = [
 <p>Mesa de 40 × 10 cm sobre alma de 10 × 30 cm. Altura total de 40 cm, medidas a partir da base da alma.</p>
 <div class="table-scroll"><table>
 <caption>Cálculo do momento de inércia da seção T</caption>
-<thead><tr><th scope="col">Parte</th><th scope="col">Área (cm²)</th><th scope="col">y (cm)</th><th scope="col">I próprio (cm⁴)</th><th scope="col">d (cm)</th><th scope="col">A × d² (cm⁴)</th></tr></thead>
+<thead><tr><th scope="col">Parte</th><th scope="col">Área (cm²)</th><th scope="col">y (cm)</th><th scope="col">I próprio (cm<sup>4</sup>)</th><th scope="col">d (cm)</th><th scope="col">A × d² (cm<sup>4</sup>)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Mesa 40 × 10</th><td>400</td><td>35</td><td>3.333</td><td>8,57</td><td>29.388</td></tr>
 <tr><th scope="row">Alma 10 × 30</th><td>300</td><td>15</td><td>22.500</td><td>11,43</td><td>39.184</td></tr>
-<tr><th scope="row">Total</th><td>700</td><td>ȳ = 26,43</td><td>25.833</td><td></td><td>68.572</td></tr>
+<tr><th scope="row">Total</th><td>700</td><td>yc = 26,43</td><td>25.833</td><td></td><td>68.572</td></tr>
 </tbody></table></div>
-<p>Centroide: ȳ = (400 × 35 + 300 × 15) ÷ 700 = 26,43 cm a partir da base. Momento de inércia: I = 25.833 + 68.572 = <strong>94.405 cm⁴</strong>.</p>
+<p>Centroide: yc = (400 × 35 + 300 × 15) ÷ 700 = 26,43 cm a partir da base. Momento de inércia: I = 25.833 + 68.572 = <strong>94.405 cm<sup>4</sup></strong>.</p>
 <p>Módulos resistentes: para a fibra superior, W = 94.405 ÷ (40 − 26,43) = 6.956 cm³; para a fibra inferior, W = 94.405 ÷ 26,43 = 3.572 cm³. A fibra mais distante do centroide, a inferior, é a que tem a maior tensão para o mesmo momento fletor.</p>
 </section>
 <section id="uso">
 <h2>Para que serve</h2>
-<p>O momento de inércia mede a rigidez da seção à flexão: entra no cálculo das flechas e, pelo módulo resistente, no das tensões, σ = M ÷ W. Ele explica por que uma viga de pé é muito mais rígida que deitada: a altura entra ao cubo. Nas vigas de concreto armado, a seção T aparece quando a laje colabora com a viga como mesa.</p>
+<p>O momento de inércia mede a rigidez da seção à flexão: entra no cálculo das flechas e, pelo módulo resistente, no das tensões, tensão = M ÷ W. Ele explica por que uma viga de pé é muito mais rígida que deitada: a altura entra ao cubo. Nas vigas de concreto armado, a seção T aparece quando a laje colabora com a viga como mesa.</p>
 </section>
 """,
         "tools": tools_box(
@@ -289,7 +289,7 @@ GUIDES = [
 </section>
 <section id="peso">
 <h2>Peso das barras por bitola</h2>
-<p>A massa por metro de uma barra é a área da seção vezes a massa específica do aço, 7.850 kg/m³. Na prática: kg/m ≈ 0,00617 × d², com d em milímetros.</p>
+<p>A massa por metro de uma barra é a área da seção vezes a massa específica do aço, 7.850 kg/m³. Na prática: kg/m = 0,00617 × d², aproximadamente, com d em milímetros.</p>
 <div class="table-scroll"><table>
 <caption>Massa nominal por metro das bitolas usuais</caption>
 <thead><tr><th scope="col">Bitola (mm)</th><th scope="col">kg/m</th><th scope="col">Barra de 12 m (kg)</th></tr></thead>
@@ -416,7 +416,7 @@ GUIDES = [
 <li><strong>Viga</strong>: largura × altura × comprimento. Desconte a espessura da laje quando a viga e a laje são concretadas juntas, para não contar o mesmo concreto duas vezes.</li>
 <li><strong>Pilar</strong>: seção × altura. Pilar de 20 × 30 cm com 2,8 m: 0,2 × 0,3 × 2,8 = 0,168 m³.</li>
 <li><strong>Sapata</strong>: base retangular mais o tronco de pirâmide, quando houver. Sapata de 1,0 × 1,0 × 0,4 m: 0,40 m³.</li>
-<li><strong>Estaca</strong>: π × d² ÷ 4 × comprimento. Estaca de 30 cm com 8 m: 0,0707 × 8 = 0,57 m³.</li>
+<li><strong>Estaca</strong>: 3,1416 × d² ÷ 4 × comprimento. Estaca de 30 cm com 8 m: 0,0707 × 8 = 0,57 m³.</li>
 </ul>
 </section>
 <section id="exemplo">
