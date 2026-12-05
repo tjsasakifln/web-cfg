@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url>
  <loc>https://confenge.com.br/</loc>
- <lastmod>2026-11-13</lastmod>
+ <lastmod>2026-11-30</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/acompanhamento-contratos-obras/</loc>
@@ -154,6 +154,22 @@
  <lastmod>2026-08-29</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/apr-analise-preliminar-de-risco/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/arquivo-dxf-o-que-e/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/arquivo-step-como-abrir/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/art-crea-o-que-e/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/</loc>
  <lastmod>2026-09-19</lastmod>
  </url>
@@ -178,24 +194,52 @@
  <lastmod>2026-08-29</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/bdi-obra-privada/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/bdi-obra-publica/</loc>
  <lastmod>2026-11-26</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/boletim-medicao-obra-privada/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/btu-ar-condicionado-por-m2/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/</loc>
  <lastmod>2026-11-22</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/calculo-luminotecnico/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/calculo-reequilibrio-economico-financeiro/</loc>
  <lastmod>2026-11-26</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/calha-telhado-dimensionamento/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/caminho-critico-cronograma-exemplo/</loc>
  <lastmod>2026-11-22</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/capacidade-carga-estaca/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/capacidade-tecnica-operacional-profissional-licitacao/</loc>
  <lastmod>2026-11-26</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/carta-psicrometrica-como-ler/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/chuva-prorrogacao-prazo-obra-publica/</loc>
@@ -219,6 +263,10 @@
  <loc>https://confenge.com.br/conteudos/comparar-propostas-execucao-obra/</loc>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/composicao-custo-unitario/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/composicao-propria-preco-obra-publica/</loc>
  <lastmod>2026-11-27</lastmod>
  </url>
@@ -231,12 +279,28 @@
  <lastmod>2026-11-26</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/coordenadas-utm-o-que-sao/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/corte-e-aterro-calculo/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/cotacao-mercado-orcamento-obra-publica/</loc>
  <lastmod>2026-11-27</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-privada/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-publica/</loc>
  <lastmod>2026-11-27</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/cub-custo-unitario-basico/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/curva-abc-orcamento-obra/</loc>
@@ -245,6 +309,10 @@
  <url>
  <loc>https://confenge.com.br/conteudos/data-base-orcamento-reajuste-obra-publica/</loc>
  <lastmod>2026-08-29</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/declividade-terreno-calculo/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/defesa-processo-sancionador-contrato-publico/</loc>
@@ -257,6 +325,10 @@
  <url>
  <loc>https://confenge.com.br/conteudos/diario-de-obra-pleito-contrato-publico/</loc>
  <lastmod>2026-11-27</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/dimensionamento-caixa-dagua/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/divergencia-quantitativo-medicao-as-built/</loc>
@@ -282,8 +354,20 @@
  <lastmod>2026-09-19</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/formula-de-manning-exemplo/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/garantia-proposta-licitacao-obra/</loc>
  <lastmod>2026-11-27</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/geojson-o-que-e/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/georreferenciamento-de-imovel/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/</loc>
@@ -294,12 +378,32 @@
  <lastmod>2026-09-19</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/ifc-para-dwg/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/</loc>
  <lastmod>2026-11-26</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/infiltracao-apartamento-vizinho/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/inspecao-predial-nbr-16747/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/laudo-de-reforma/</loc>
  <lastmod>2026-11-29</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/laudo-de-vistoria-imovel/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/laudo-tecnico-engenharia/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/limite-aditivo-25-50-obra-publica/</loc>
@@ -322,6 +426,14 @@
  <lastmod>2026-08-29</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/momento-de-inercia-figura-composta/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/muro-de-arrimo-calculo/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/</loc>
  <lastmod>2026-11-29</lastmod>
  </url>
@@ -332,6 +444,26 @@
  <url>
  <loc>https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/</loc>
  <lastmod>2026-09-19</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/patologias-construcao-civil/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/pericia-engenharia-condominio/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/pgr-construcao-civil-nr-18/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/piso-ceramico-soltando/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/planilha-orcamentaria-obra/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/</loc>
@@ -351,6 +483,18 @@
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/quando-compatibilizar-projetos/</loc>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/quanto-custa-construir-casa/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/queda-de-tensao-calculo/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/radier-o-que-e/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/reajuste-repactuacao-reequilibrio-diferenca/</loc>
@@ -383,6 +527,10 @@
  <lastmod>2026-11-26</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/shapefile-como-abrir/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/sinapi-desonerado-nao-desonerado/</loc>
  <lastmod>2026-11-18</lastmod>
  </url>
@@ -391,8 +539,52 @@
  <lastmod>2026-08-29</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/tabela-sinapi-como-consultar/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/taxa-de-aco-concreto-armado/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/termo-de-referencia-projeto-basico-obra/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/termo-recebimento-provisorio-definitivo-obra/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/trelica-metodo-dos-nos/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/tributos-bdi-obra-publica/</loc>
  <lastmod>2026-11-27</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/trinca-na-parede/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/umidade-na-parede/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/vazao-tubulacao-calculo/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/vicio-construtivo-prazos/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/vistoria-entrega-chaves-checklist/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/volume-de-concreto-calculo/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/defesa-margem-contratos-publicos/</loc>
@@ -660,7 +852,7 @@
  </url>
  <url>
  <loc>https://confenge.com.br/profissionais/</loc>
- <lastmod>2026-11-26</lastmod>
+ <lastmod>2026-11-30</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/projeto-eletrico/</loc>
