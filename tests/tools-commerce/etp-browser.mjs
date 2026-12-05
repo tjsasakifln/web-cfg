@@ -34,7 +34,7 @@ const files = documents.renderEtp({
   sources: [], scopeNote: 'Minuta para teste em navegador.',
 });
 const payloads = [];
-let enabled = true, emittedId;
+let enabled = true, emittedId, refusePrepare = false;
 
 const mime = {
   '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png',
@@ -58,7 +58,8 @@ const server = createServer(async (req, res) => {
     payloads.push([op, body]);
     if (op === 'account') return send(res, { paid: 1 });
     if (op === 'etp-interview') return send(res, { questions: [{ id: 'IV', question: 'Qual é a unidade?', why: 'A quantidade precisa de unidade.' }], gaps: [] });
-    if (op === 'etp-prepare') return send(res, { quote: { token: 'fixture-quote', bucket: 'paid' } });
+    if (op === 'etp-prepare') return refusePrepare ? send(res, { error: 'ETP_BUDGET_PAUSED' }, 'application/json', 503)
+      : send(res, { quote: { token: 'fixture-quote', bucket: 'paid' } });
     if (op === 'etp-generate') { emittedId = body.requestId; return send(res, { status: 'working' }, 'application/json', 202); }
     // Recovery comes from the account, not the tab: a new tab with no stored id still finds the issuance.
     if (op === 'etp-recent') return send(res, { items: emittedId ? [{ requestId: emittedId, status: 'ready', expiresAt: Date.now() + 60_000 }] : [] });
@@ -252,6 +253,11 @@ try {
   await field('IV-text').fill('São necessárias 3 unidades no período anual.');
   assert.match(await q('#etp-inciso-IV .etp-chip').textContent(), /Pronto/);
   await q('button[data-go="2"]').first().click();
+  refusePrepare = true;
+  await q('#etp-prepare').click();
+  await page.waitForFunction(() => /limite de processamento/.test(document.getElementById('etp-status').textContent)
+    && !document.getElementById('etp-form').hasAttribute('aria-busy'));
+  refusePrepare = false;
   await q('#etp-prepare').click();
   await q('#etp-generate').waitFor();
   assert.match(await q('#etp-quote').textContent(), /Um crédito/);
@@ -273,6 +279,16 @@ try {
   assert.equal(docx.suggestedFilename(), 'estudo-tecnico-preliminar.docx');
   assert.equal(pdf.suggestedFilename(), 'estudo-tecnico-preliminar.pdf');
   assert.equal(payloads.filter(([op]) => op === 'etp-generate').length, 1);
+  // One view, start, completion and delivery; one download per file; the refusal keeps its category.
+  const measured = () => page.evaluate(() => (window.dataLayer || []).filter(entry => /^tool_/.test(entry.event)));
+  const events = await measured();
+  const steps = events.map(entry => entry.event === 'tool_commerce_step'
+    ? [entry.step, entry.failure_reason].filter(Boolean).join(':') : entry.event);
+  const total = name => steps.filter(step => step === name).length;
+  assert.deepEqual(['tool_view', 'tool_start', 'tool_complete', 'tool_download', 'export_delivered', 'export_failed:server_error']
+    .map(total), [1, 1, 1, 2, 1, 1], steps.join(' '));
+  assert.ok(events.every(entry => (entry.tool || entry.tool_id) === 'gerador-etp'));
+  assert.doesNotMatch(JSON.stringify(events), /Órgão Fictício|trecho autorizado|aquisição de equipamentos|equipamento|etp-test-verified|fixture-/i);
   const stored = await page.evaluate(() => Object.fromEntries(Object.entries(sessionStorage)));
   assert.deepEqual(Object.fromEntries(Object.entries(stored).filter(([key]) => key.startsWith('confenge.etp.'))), { 'confenge.etp.emissao.v1': emittedId });
   assert.doesNotMatch(JSON.stringify(stored), /Órgão Fictício|trecho autorizado|aquisição de equipamentos/i);
@@ -284,6 +300,8 @@ try {
   await q('#etp-resume').click();
   await q('#etp-downloads').waitFor();
   assert.equal(payloads.filter(([op]) => op === 'etp-generate').length, 1);
+  // Recovering an earlier issuance is a visit, not a new completion or delivery.
+  assert.deepEqual((await measured()).filter(entry => entry.event === 'tool_complete' || entry.step === 'export_delivered'), []);
   assert.deepEqual(errors, []);
   console.log('ETP: metadados, experiência móvel, verificação local, tabela de itens, leitura local de PDF/DOCX, sigilo, entrevista no item, download e recuperação validados com API simulada.');
 } finally {
