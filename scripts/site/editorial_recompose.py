@@ -89,7 +89,7 @@ TOC_SHORT_LABELS = {
     "triagem-quantitativos": "Falar com a CONFENGE",
     "o-que-enviar-no-primeiro-contato": "O que enviar",
     "enviar-contexto-revisao": "Enviar o contexto",
-    "tres-compras-tres-entregas-uma-proposta": "Três compras, uma proposta",
+    "tres-compras-tres-entregas-uma-proposta": "Três etapas, uma proposta",
     "continuar-compra-revisao": "Continuar pela revisão",
     "quando-e-preciso-elaborar-de-novo": "Quando elaborar de novo",
     "exemplo-de-insumos-parciais": "Insumos parciais",

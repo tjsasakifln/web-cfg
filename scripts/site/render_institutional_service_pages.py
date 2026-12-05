@@ -557,6 +557,11 @@ def render_condominium_hub(hub: dict, template: str) -> str:
         for index, item in enumerate(hub["situations"], 1)
     )
     process = render_deliverables(hub["process"], "como-contratar")
+    if label := hub["process"].get("cta"):
+        process = process.removesuffix("</div></section>") + (
+            f'<p class="deliverables-cta"><a class="button button-secondary" '
+            f'href="#contato-condominios">{esc(label)}</a></p>\n</div></section>'
+        )
     continuity = render_grid(hub["continuity"], "continuidade-tecnica", soft=True)
     samples = render_hub_links(hub["samples"])
     sample_section = f'''<section aria-labelledby="amostras-title" class="sec" id="amostras-demonstrativas"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Conteúdo técnico</span><h2 class="t-editorial" id="amostras-title">Critérios e entregas para as decisões do condomínio.</h2><p>Conheça o trabalho desenvolvido em cada frente, os documentos entregues e como eles apoiam a intervenção ou a análise técnica de uma disputa.</p></header><div class="grid-2">{samples}</div></div></section>'''
@@ -568,7 +573,7 @@ def render_condominium_hub(hub: dict, template: str) -> str:
 <section aria-labelledby="situacoes-title" class="sec sec--soft" id="situacoes-condominio"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Três situações de entrada</span><h2 class="t-editorial" id="situacoes-title">Comece pelo que precisa ser decidido no condomínio.</h2><p>O tipo de documento e a participação de síndico, conselho, administradora, advogado ou outros responsáveis dependem da situação. A proposta reúne as atividades necessárias sem obrigar uma sequência artificial de compras.</p></header><ol class="list-ruled">{situations}</ol></div></section>
 {process}
 {continuity}
-<section aria-labelledby="cobertura-title" class="sec" id="atendimento"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Base e atendimento</span><h2 class="t-editorial" id="cobertura-title">Prioridade comercial na Grande Florianópolis, com escopo confirmado antes da visita.</h2><p>{esc(hub['coverage'])}</p></header></div></section>
+<section aria-labelledby="cobertura-title" class="sec" id="atendimento"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Base e atendimento</span><h2 class="t-editorial" id="cobertura-title">Atendimento prioritário na Grande Florianópolis, com escopo confirmado antes da visita.</h2><p>{esc(hub['coverage'])}</p></header></div></section>
 {sample_section}
 {render_faq(hub['faq'])}
 {render_condominium_contact(hub)}
