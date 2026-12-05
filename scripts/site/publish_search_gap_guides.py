@@ -22,15 +22,8 @@ TEMPLATE = ROOT / "conteudos" / "caminho-critico-cronograma-exemplo" / "index.ht
 SITE = "https://confenge.com.br"
 PUBLISHED = "2026-12-05"
 PUBLISHED_LABEL = "5 de dezembro de 2026"
-WHATSAPP = "https://wa.me/5548988344559"
-
-
-def cta(href: str, label: str, cta_id: str, primary: bool = False) -> str:
-    cls = ' class="button button-primary"' if primary else ""
-    return (
-        f'<a{cls} href="{href}" data-event-name="cta_click" data-cta-id="{cta_id}" '
-        f'data-cta-position="article_body">{label}</a>'
-    )
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from search_gap_common import WHATSAPP, cta  # noqa: E402
 
 
 GUIDES = [
@@ -253,6 +246,11 @@ GUIDES = [
 ]
 
 
+from search_gap_ondas import ONDAS  # noqa: E402
+
+GUIDES += ONDAS
+
+
 def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
@@ -383,6 +381,8 @@ def main() -> int:
     added = 0
     for g in GUIDES:
         if f'href="/conteudos/{g["slug"]}/"' in text:
+            card = re.compile(r'<article class="content-directory-item"[^\n]*?href="/conteudos/' + re.escape(g["slug"]) + r'/"[^\n]*?</article>')
+            text = card.sub(lambda _m: directory_card(g), text, count=1)
             continue
         text = text.replace('<div class="content-directory" id="diretorio" data-content-directory>\n',
                             '<div class="content-directory" id="diretorio" data-content-directory>\n' + directory_card(g) + "\n", 1)

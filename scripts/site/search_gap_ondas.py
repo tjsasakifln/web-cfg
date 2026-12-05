@@ -1,0 +1,11 @@
+"""Agrega as ondas de guias de lacunas de busca publicadas pelo gerador."""
+
+from __future__ import annotations
+
+from search_gap_onda1 import GUIDES as ONDA1
+from search_gap_onda2 import GUIDES as ONDA2
+from search_gap_onda3 import GUIDES as ONDA3
+from search_gap_onda4 import GUIDES as ONDA4
+from search_gap_onda5 import GUIDES as ONDA5
+
+ONDAS = [*ONDA1, *ONDA2, *ONDA3, *ONDA4, *ONDA5]
