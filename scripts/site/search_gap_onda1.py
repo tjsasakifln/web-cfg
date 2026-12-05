@@ -447,7 +447,7 @@ GUIDES = [
         "image": IMG_VISTORIA,
         "image_alt": ALT_VISTORIA,
         "search": "laudo de vistoria de imóvel locação entrada saída como contestar vistoria cautelar de vizinhança obra vizinha compra de imóvel modelo o que deve conter fotos",
-        "toc": [("usos", "Os três usos"), ("conteudo", "O que precisa conter"), ("contestar", "Como contestar"), ("cautelar", "Vistoria cautelar")],
+        "toc": [("usos", "Os três usos"), ("o-que-contem", "O que precisa conter"), ("contestar", "Como contestar"), ("cautelar", "Vistoria cautelar")],
         "body": """
 <section id="usos">
 <h2>Os três usos mais comuns do laudo de vistoria</h2>
@@ -457,7 +457,7 @@ GUIDES = [
 <li><strong>Vizinhança de obra</strong>: antes de uma escavação ou demolição, a vistoria cautelar registra o estado dos imóveis vizinhos.</li>
 </ul>
 </section>
-<section id="conteudo">
+<section id="o-que-contem">
 <h2>O que um bom laudo de vistoria precisa conter</h2>
 <ol>
 <li>Identificação do imóvel, das partes, da data e de quem vistoriou.</li>

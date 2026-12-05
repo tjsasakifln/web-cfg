@@ -353,6 +353,47 @@ def directory_card(g: dict) -> str:
     )
 
 
+def _find_item_list(node):
+    if isinstance(node, dict):
+        if node.get("@type") == "ItemList" and "itemListElement" in node:
+            return node
+        for value in node.values():
+            found = _find_item_list(value)
+            if found is not None:
+                return found
+    elif isinstance(node, list):
+        for value in node:
+            found = _find_item_list(value)
+            if found is not None:
+                return found
+    return None
+
+
+def sync_item_list(text: str) -> str:
+    """Inclui cada guia no ItemList do hub e mantém numberOfItems igual ao total.
+
+    `scripts/editorial/truth.py` compara numberOfItems com as rotas indexáveis
+    de /conteudos/."""
+    pattern = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+    for m in pattern.finditer(text):
+        if '"ItemList"' not in m.group(1):
+            continue
+        data = json.loads(m.group(1))
+        item_list = _find_item_list(data)
+        if item_list is None:
+            continue
+        items = item_list["itemListElement"]
+        urls = {i.get("url") for i in items}
+        for g in GUIDES:
+            url = f"{SITE}/conteudos/{g['slug']}/"
+            if url not in urls:
+                items.append({"@type": "ListItem", "position": len(items) + 1, "url": url})
+                urls.add(url)
+        item_list["numberOfItems"] = len(items)
+        rendered = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        return text[: m.start(1)] + rendered + text[m.end(1):]
+    raise SystemExit("conteudos/index.html: ItemList não encontrado")
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="falha se algum guia publicado divergir do gerador")
@@ -387,6 +428,7 @@ def main() -> int:
         text = text.replace('<div class="content-directory" id="diretorio" data-content-directory>\n',
                             '<div class="content-directory" id="diretorio" data-content-directory>\n' + directory_card(g) + "\n", 1)
         added += 1
+    text = sync_item_list(text)
     count = text.count("data-content-item ")
     text = re.sub(r"\d+ análises encontradas", f"{count} análises encontradas", text, count=1)
     index.write_text(text, encoding="utf-8")

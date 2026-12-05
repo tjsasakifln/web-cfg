@@ -521,13 +521,13 @@ GUIDES = [
         "image": IMG_OG,
         "image_alt": "CONFENGE: guia de PGR na construção civil",
         "search": "pgr construção civil nr 18 pcmat substituído pgr obra quem pode elaborar profissional legalmente habilitado 7 metros 10 trabalhadores projeto área de vivência proteção coletiva",
-        "toc": [("mudanca", "Do PCMAT ao PGR"), ("conteudo", "O que o PGR da obra contém"), ("quem", "Quem pode elaborar"), ("atualizar", "Manter atualizado")],
+        "toc": [("mudanca", "Do PCMAT ao PGR"), ("o-que-contem", "O que o PGR da obra contém"), ("quem", "Quem pode elaborar"), ("atualizar", "Manter atualizado")],
         "body": """
 <section id="mudanca">
 <h2>Do PCMAT ao PGR</h2>
 <p>Com a revisão da NR-18, o Programa de Gerenciamento de Riscos passou a ser o documento de SST do canteiro de obras, no lugar do antigo PCMAT. O PGR da obra segue a estrutura geral da NR-01, com inventário de riscos e plano de ação, e acrescenta os documentos específicos que a NR-18 exige para a construção.</p>
 </section>
-<section id="conteudo">
+<section id="o-que-contem">
 <h2>O que o PGR da obra precisa conter</h2>
 <p>Além do inventário de riscos e do plano de ação da NR-01, a NR-18 pede:</p>
 <ul>
@@ -622,13 +622,13 @@ GUIDES = [
         "image": IMG_ETP,
         "image_alt": ALT_ETP,
         "search": "termo de referência obras lei 14133 projeto básico diferença serviço comum de engenharia etp estudo técnico preliminar anteprojeto o que contém modelo",
-        "toc": [("diferenca", "A diferença"), ("conteudo", "O que cada um contém"), ("etp", "Onde entra o ETP"), ("erros", "Erros comuns")],
+        "toc": [("diferenca", "A diferença"), ("o-que-contem", "O que cada um contém"), ("etp", "Onde entra o ETP"), ("erros", "Erros comuns")],
         "body": """
 <section id="diferenca">
 <h2>Projeto básico para obras, termo de referência para bens e serviços</h2>
 <p>A Lei 14.133/2021 define o <strong>termo de referência</strong> como o documento necessário para a contratação de bens e serviços (art. 6º, XXIII) e o <strong>projeto básico</strong> como o conjunto de elementos necessários para caracterizar a obra ou o serviço de engenharia (art. 6º, XXV). Na contratação integrada, o ponto de partida é o anteprojeto. Para serviços comuns de engenharia, muitos órgãos usam o termo de referência, conforme o regulamento de cada ente. O que não pode faltar, em qualquer caso, é a definição precisa do objeto.</p>
 </section>
-<section id="conteudo">
+<section id="o-que-contem">
 <h2>O que cada um contém</h2>
 <div class="table-scroll"><table>
 <caption>Conteúdo resumido dos dois documentos</caption>
