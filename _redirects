@@ -130,6 +130,13 @@ https://confenge.netlify.app/*  https://confenge.com.br/:splat  301!
 # same consulta with a near-equivalent H1; 301 preserves equity, no chain/loop.
 /lei-14133-obras/limite-25-50-aditivo-obra/  /conteudos/limite-aditivo-25-50-obra-publica/  301!
 /conteudos/desconto-da-proposta-em-item-novo-aditivo/  /lei-14133-obras/preco-item-novo-desconto-proposta/  301!
+# Founder 2026-11-29 (DEC-B2G, item 6 "redirecionar"): each noindex duplicate
+# moves to the URL that owns the same query; one hop, no chain, no home target.
+/guias-contratos-obras/contestar-glosa-medicao/  /medicoes-glosas-obras-publicas/  301!
+/guias-contratos-obras/responder-notificacao-atraso/  /conteudos/resposta-notificacao-atraso-obra-publica/  301!
+/guias-contratos-obras/documentos-pedido-reequilibrio/  /conteudos/documentos-reequilibrio-obra-publica/  301!
+/lei-14133-obras/reequilibrio-reajuste-repactuacao/  /conteudos/reajuste-repactuacao-reequilibrio-diferenca/  301!
+/lei-14133-obras/servico-executado-sem-termo-aditivo/  /conteudos/servico-executado-sem-termo-aditivo/  301!
 
 # --- Intranet gateway (302 only; not a page, not a 200 proxy, not 301) ---
 # Temporary hop to Control Center. Do not duplicate in netlify.toml.

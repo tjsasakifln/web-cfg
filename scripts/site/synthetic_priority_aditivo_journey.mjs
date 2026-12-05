@@ -177,6 +177,12 @@ export async function capturePriorityAditivoJourney(baseArg, expectedShaArg) {
       let parsed;
       try { parsed = new URL(request.url()); } catch { parsed = null; }
       const sameOrigin = parsed?.origin === parsedBase.origin;
+      // Browser-internal resources (the native date-picker icon is a data:
+      // URL) never reach the network and are not an external request.
+      if (parsed && (parsed.protocol === "data:" || parsed.protocol === "blob:")) {
+        request.continue().catch(() => {});
+        return;
+      }
       if (!["GET", "HEAD"].includes(method)) {
         if (sameOrigin && parsed?.pathname === "/api/web/collect") analyticsAttempts += 1;
         else mutationAttempts.push(method);

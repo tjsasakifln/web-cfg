@@ -145,7 +145,9 @@ class TestProjectPages(unittest.TestCase):
                         page = (ROOT / target.path.strip("/") / "index.html").read_text(encoding="utf-8")
                         rendered_page = self.rendered.get(target.path, page)
                         self.assertIn(f'id="{target.fragment}"', rendered_page, path)
-                self.assertIn('"dateModified":"2026-11-28"', source)
+                modified = next(page for page in self.pages if page["route"] == route)["modified_at"]
+                self.assertGreaterEqual(modified, "2026-11-28")
+                self.assertIn(f'"dateModified":"{modified}"', source)
                 self.assertNotIn("—", questions)
                 self.assertNotIn("–", questions)
         # The house offer keeps its own published price: discipline pages link to it, never repeat it.
@@ -164,7 +166,17 @@ class TestProjectPages(unittest.TestCase):
                 self.assertIn("Referências normativas", self.rendered[route])
         electrical = self.rendered["/projeto-eletrico/"]
         self.assertNotIn("média ou alta tensão", electrical)
-        self.assertIn("profissional de engenharia elétrica responsável identificado na proposta", electrical)
+        team = (
+            "Média tensão, entrada de energia e subestação são conduzidas por equipe de engenharia "
+            "coordenada pela CONFENGE, com o engenheiro eletricista responsável e a ART da atividade "
+            "identificados na proposta."
+        )
+        electrical_page = next(page for page in self.pages if page["route"] == "/projeto-eletrico/")
+        self.assertIn(team, electrical_page["summary"])
+        art = next(q for q in electrical_page["questions"] if q["question"] == "Quem assina o projeto e emite a ART?")
+        self.assertIn(team, art["answer"])
+        self.assertNotIn("Entradas e subestações quando aplicáveis", electrical)
+        self.assertIn("com engenheiro eletricista e ART identificados na proposta", electrical)
 
     def test_semantics_capture_and_schema(self) -> None:
         for page in self.pages:

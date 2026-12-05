@@ -6,6 +6,7 @@ import { createContractNews } from "../contract-news/server.mjs";
 import { createPortal, isPortalRoute } from "../portal/server.mjs";
 import { createIntelligenceReader } from "../portal/intelligence.mjs";
 import { createRecoveryMailer } from "../portal/recovery-mail.mjs";
+import { createDrive } from "../portal/drive.mjs";
 import { createHttpAdapter, writeJson } from "./adapter.mjs";
 import {
   evaluateReadiness,
@@ -61,6 +62,8 @@ export function createPortableRuntime({
     origin: config.production ? undefined : config.env.PORTAL_ORIGIN,
     deliverRecovery: config.production ? createRecoveryMailer(config.env) : null,
     readIntelligence: createIntelligenceReader(config.env.EXTRA_PORTAL_INTELLIGENCE_PATH),
+    // Service-account key kept outside the release; see runtime/README.md.
+    drive: createDrive({ credentials: config.env.PORTAL_DRIVE_CREDENTIALS_FILE, logger }),
     logger,
   });
   const server = http.createServer((req, res) => {

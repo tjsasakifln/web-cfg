@@ -954,7 +954,7 @@
         {
           "id": "reforma-condominio",
           "title": "Reforma em condomínio e manutenção",
-          "text": "A análise pode reunir condição existente, interferências, prioridades e documentação técnica para que síndico, conselho, administradora e responsáveis decidam a intervenção com o mesmo recorte.",
+          "text": "A análise pode reunir condição existente, interferências, prioridades e documentação técnica para que síndico, conselho, administradora e responsáveis decidam a intervenção com o mesmo recorte. A vistoria presencial de reforma é feita no litoral catarinense; fora dele, a proposta confirma visita, logística e registro profissional antes do aceite técnico.",
           "message": "Olá, CONFENGE. Preciso avaliar tecnicamente uma reforma ou manutenção em condomínio.",
           "cta": "Conversar sobre reforma ou manutenção",
           "guide": {
@@ -1510,7 +1510,7 @@
           ],
           [
             "Responsabilidade e apresentação",
-            "Identificação do responsável técnico habilitado, com ART quando aplicável ao ato. Formato, destinatário e exigências específicas, como as do cartório, do banco ou do processo, entram na proposta."
+            "Tiago Sasaki, Engenheiro Civil com registro profissional ativo no CREA, identifica-se no documento como responsável técnico, com ART quando aplicável ao ato. Formato, destinatário e exigências específicas, como as do cartório, do banco ou do processo, entram na proposta."
           ]
         ]
       },
@@ -1736,7 +1736,7 @@
           [
             "Responsabilidade",
             [
-              "A liderança técnica da CONFENGE conduz a assistência, com formação e registro profissional publicados na ",
+              "A liderança técnica da CONFENGE conduz a assistência, com registro profissional ativo no CREA e formação publicada na ",
               {
                 "label": "página do especialista",
                 "href": "/especialista/tiago-jun-sasaki/"

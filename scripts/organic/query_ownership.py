@@ -346,6 +346,11 @@ def validate_query_ownership(
         if status == "RETAIN_NOINDEX" and "noindex" not in robots:
             bad("index_state_mismatch", route, f"status={status} robots={robots}")
         expected_canonical = f"https://confenge.com.br{route}"
+        # A manual 301 consolidation keeps a noindex shell that canonicals to
+        # the declared target; every other route must stay self-canonical.
+        target_path = (row.get("manual_transition") or {}).get("target_path")
+        if status in {"CONSOLIDATE", "REDIRECT"} and isinstance(target_path, str) and target_path.startswith("/"):
+            expected_canonical = f"https://confenge.com.br{target_path}"
         if _canonical(html) != expected_canonical:
             bad("self_canonical_mismatch", route, f"expected={expected_canonical} actual={_canonical(html)}")
 

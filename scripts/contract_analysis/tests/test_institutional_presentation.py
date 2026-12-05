@@ -11,7 +11,14 @@ def test_presentation_preserves_the_complete_factual_main_and_metadata():
     raw_digest = hashlib.sha256(LEGACY_CANARY_SNAPSHOT.read_bytes()).hexdigest()
     current = project_approved_snapshot(original)
     main = lambda text: re.search(r'<main\b.*?</main>', text, re.S).group(0)
-    assert main(current).replace('Ol%C3%A1%2C%20CONFENGE.', 'Ol%C3%A1%2C%20Tiago.') == main(original)
+    # DEC-B2G-20261129: only hrefs listed as exact 301 migrations in the legacy
+    # inventory may move; anchors and every other byte of the main stay.
+    from scripts.editorial.render import _legacy_redirect_destinations
+
+    transported = main(original)
+    for source, destination in _legacy_redirect_destinations().items():
+        transported = transported.replace(f'href="{source}"', f'href="{destination}"')
+    assert main(current).replace('Ol%C3%A1%2C%20CONFENGE.', 'Ol%C3%A1%2C%20Tiago.') == transported
     for pattern in (r'<script[^>]*application/ld\+json.*?</script>', r'<link[^>]*canonical[^>]*>', r'<meta[^>]*robots[^>]*>'):
         assert re.findall(pattern, current, re.S) == re.findall(pattern, original, re.S)
     assert 'Biblioteca e provas' not in current

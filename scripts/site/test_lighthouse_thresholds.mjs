@@ -392,6 +392,7 @@ assert.deepEqual(
     "/profissionais/",
     ...engineeringSoftwareMeasuredPages,
     "/ferramentas/analises-de-obra/",
+    "/conteudos/laudo-de-reforma/",
     "/ferramentas/converter-shp-geojson/",
     "/ferramentas/medir-planta-pdf/workbench/",
   ],

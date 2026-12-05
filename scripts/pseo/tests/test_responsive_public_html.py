@@ -1,9 +1,13 @@
+import hashlib
 from pathlib import Path
+
+import pytest
 
 from scripts.pseo.build_site import (
     atomize_visible_currency,
     ensure_progressive_enhancement_marker,
     fingerprint_main_script,
+    fingerprint_marketplace_module,
     mark_visible_opaque_tokens,
     normalize_responsive_public_html,
 )
@@ -147,3 +151,23 @@ def test_main_script_fingerprint_changes_with_bundle_bytes(tmp_path: Path) -> No
 
     assert first["fingerprint"] != second["fingerprint"]
     assert second["src"] in page.read_text(encoding="utf-8")
+
+
+def test_marketplace_module_follows_its_published_contents(tmp_path: Path) -> None:
+    assert fingerprint_marketplace_module(tmp_path) is None
+    page = tmp_path / "profissionais/index.html"
+    page.parent.mkdir()
+    module = tmp_path / "assets/marketplace/marketplace.mjs"
+    module.parent.mkdir(parents=True)
+    page.write_text('<script type="module" src="/assets/marketplace/marketplace.mjs?v=stale"></script>')
+
+    for contents in (b"release-a", b"release-b"):
+        module.write_bytes(contents)
+        src = f"/assets/marketplace/marketplace.mjs?v={hashlib.sha256(contents).hexdigest()[:16]}"
+        assert fingerprint_marketplace_module(tmp_path) == src
+        assert page.read_text() == f'<script type="module" src="{src}"></script>'
+        assert fingerprint_marketplace_module(tmp_path) == src
+
+    page.write_text("<main></main>")
+    with pytest.raises(RuntimeError, match="marketplace_module_reference_count:0"):
+        fingerprint_marketplace_module(tmp_path)
