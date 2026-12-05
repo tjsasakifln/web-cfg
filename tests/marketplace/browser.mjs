@@ -111,6 +111,7 @@ async function api(req, res, url) {
   return json(res, 404, { error: 'NOT_FOUND' });
 }
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const firstDemandIds = /id="(market-profile-(?:extras|progress|copy(?:-fallback)?|public-link|sharing|share-status))"/g;
 async function receiveLead(req, res) {
   let raw = ''; for await (const chunk of req) raw += chunk;
   assert.equal(req.method, 'POST');
@@ -128,7 +129,12 @@ const server = createServer((req, res) => {
   if (url.pathname.startsWith('/api/')) return json(res, 200, { enabled: false });
   const path = resolve(root, `.${decodeURIComponent(url.pathname)}`, url.pathname.endsWith('/') ? 'index.html' : '');
   if (!path.startsWith(root + sep) || !existsSync(path) || !statSync(path).isFile()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }); res.end(readFileSync(path));
+  res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' });
+  if (url.pathname === '/profissionais/' && url.searchParams.has('legacy-markup')) {
+    // Model an older cached page without the new profile widgets.
+    return res.end(readFileSync(path, 'utf8').replace(firstDemandIds, 'id="legacy-$1"'));
+  }
+  res.end(readFileSync(path));
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -527,6 +533,18 @@ try {
   await tab('requests'); await visible('.market-request-card');
   assert.equal(await page.$$eval('[data-action=quote]', nodes => nodes.length), 0, 'Undefined commission cannot be silently accepted');
   assert.match(await page.$eval('#market-request-list', node => node.textContent), /definição das condições comerciais/);
+
+  const cachedPage = `${url}?legacy-markup`;
+  session = { authenticated: false };
+  await page.goto(`${cachedPage}#cadastro-profissional`, { waitUntil: 'domcontentloaded' });
+  await visible('#market-auth-form');
+  assert.equal(await page.$eval('#market-auth-heading', node => node.textContent), 'Crie sua conta profissional');
+  session = account('provider'); profileVisibility = 'published';
+  await page.goto(`${cachedPage}#minha-conta`, { waitUntil: 'domcontentloaded' });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !document.querySelector('#market-profile-form > fieldset').disabled);
+  assert.match(await page.$eval('#market-profile-visibility', node => node.textContent), /publicado/);
+
   assert.deepEqual(runtimeErrors, [], `No browser/server errors: ${runtimeErrors.join(', ')}`);
   assert.deepEqual(axeAudits.map(item => `${item.state}/${item.viewport}`).sort(), expectedAxeAudits,
     'Every required accessibility state is audited at every policy viewport');

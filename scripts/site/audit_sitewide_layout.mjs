@@ -568,9 +568,13 @@ async function auditWorker() {
         // not be invented on hub/faq/detail. Service pillars retain their
         // explicit frozen/debt handling in inbound_gates.py; an existing
         // capture form is still checked here for rendered integrity.
+        // A family that declares capture_form_or_whatsapp closes by a direct
+        // contextual channel (founder 2026-09-09: a price alone does not
+        // require a form); gate_conversion validates that channel.
         requireCaptureForm: contract.hasCapture
           || (contract.family?.profile === "priced_offer"
-            && contract.family?.classification !== "PILOT_STAGING"),
+            && contract.family?.classification !== "PILOT_STAGING"
+            && contract.family?.terminal_action !== "capture_form_or_whatsapp"),
         authorityGatedCapture: contract.authorityGatedCapture,
       });
       issues.push(...truthful.map((detail) => ({ code: "layout_truth", detail })));

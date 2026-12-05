@@ -79,6 +79,7 @@
     "test:real-proof-registry": "node tests/commercial/test_real_proof_registry.mjs",
     "test:corporate-taxonomy": "python3 -m pytest tests/corporate_taxonomy -q",
     "test:multivertical-catalog": "node tests/offers/test_multivertical_catalog.mjs",
+    "test:renovation-price": "node tests/commercial/test_renovation_plan_public_price.mjs",
     "pretest:commercial-contracts": "npm run test:cta-form-next-state && npm run test:corporate-taxonomy && npm run test:multivertical-catalog",
     "test:commercial-contracts": "npm run test:deliverables-registry && npm run test:offer-naming && npm run test:page-contract-pre-edital && npm run test:pricing-policy && npm run test:integrity-promotion-gate && npm run test:page-contract-eight && npm run test:first-fold-contract && npm run test:market-fit-protocol && npm run test:real-proof-registry && npm run test:page-contract-licitacao && npm run test:page-contract-contratos && npm run test:page-contract-operacao && npm run test:task-doors && npm run test:page-contract-complementares && npm run test:page-contract-execucao && npm run test:page-contract-disputas && npm run test:page-contract-ciclo && npm run test:copy-contract && npm run test:value-first-copy && npm run test:page-contract-integridade && npm run test:commercial-contract-consistency && npm run test:public-offer-truth && npm run test:offer-fit",
     "test:page-contract-licitacao": "node tests/commercial/test_page_contract_licitacao.mjs",
