@@ -25,7 +25,21 @@ utilidade própria, exemplo numérico ou checklist, e a ponte comercial
 3. **Expansão no estilo AnswerThePublic**: 50 temas × 48 modificadores
    (como, o que é, quando, qual, quanto custa, por que, onde, quem faz, para,
    com, sem, ou, vs, exemplo, modelo, grátis, online, NBR e a–z).
-   Resultado na seção "Cobertura" abaixo.
+   2.350 consultas, 9.186 sugestões, 6.904 únicas depois de normalizar.
+
+## Cobertura medida (expansão estilo AnswerThePublic)
+
+| | Antes (263 páginas) | Depois (+44 guias) |
+|---|---|---|
+| Sugestões com pelo menos metade dos termos numa página | 1.656 (24%) | 4.992 (72%) |
+| Sugestões com todos os termos numa página | 134 | 697 |
+
+O que sobra sem página é, em sua maior parte, fora do escopo (reservatório
+de água de carro, aparelhos de ar-condicionado por marca, cursos de AutoCAD,
+treliça de jardim). Os grupos técnicos que restam e formam a próxima onda:
+**traço de concreto** (cerca de 170 sugestões: traço por fck, para piso,
+contrapiso e laje) e **projeto de fundação** (cerca de 60: como ler, o que
+contém, quem faz).
 4. **Triagem**: descartadas consultas fora do escopo (glosa hospitalar,
    bimatoprosta, valor venal, cubagem de frete, aditivo de locação) e as já
    atendidas por página existente (laudo de reforma e NBR 16280, editor de
