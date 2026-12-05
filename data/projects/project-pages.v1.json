@@ -2127,7 +2127,7 @@
     },
     {
       "id": "electrical-project",
-      "modified_at": "2026-11-28",
+      "modified_at": "2026-11-29",
       "route": "/projeto-eletrico/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto elétrico",
@@ -2136,7 +2136,7 @@
       "eyebrow": "Projeto de instalações",
       "h1": "Projeto elétrico: demanda, distribuição e proteção.",
       "lead": "A CONFENGE elabora projetos elétricos para edificações, instalações industriais e infraestrutura. O desenvolvimento reúne estudo das demandas, distribuição, proteção e documentação para implantação dos sistemas contratados.",
-      "summary": "O escopo pode envolver entrada de energia, distribuição em baixa tensão, iluminação, emergência, SPDA, aterramento e interfaces com telecomunicações e automação. Média tensão e subestação entram quando o objeto exige, com o profissional de engenharia elétrica responsável identificado na proposta.",
+      "summary": "O escopo pode envolver distribuição em baixa tensão, iluminação, emergência, SPDA, aterramento e interfaces com telecomunicações e automação. Média tensão, entrada de energia e subestação são conduzidas por equipe de engenharia coordenada pela CONFENGE, com o engenheiro eletricista responsável e a ART da atividade identificados na proposta.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso e a área do empreendimento, o município e a fase desejada. Plantas e cargas conhecidas ajudam a preparar a proposta.",
       "technical_panel": {
@@ -2166,7 +2166,7 @@
           "title": "Origem e distribuição",
           "body": "Ponto de entrega, transformação, geração, distribuição e quadros definidos conforme cargas e critérios de continuidade.",
           "items": [
-            "Entradas e subestações quando aplicáveis",
+            "Entrada de energia, média tensão e subestação por equipe coordenada pela CONFENGE, com engenheiro eletricista e ART identificados na proposta",
             "Alimentadores, quadros e circuitos",
             "Geração de emergência e fontes especiais"
           ]
@@ -2283,7 +2283,7 @@
         },
         {
           "question": "Quem assina o projeto e emite a ART?",
-          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. Média tensão, entrada de energia e subestação são conduzidas por equipe de engenharia coordenada pela CONFENGE, com o engenheiro eletricista responsável e a ART da atividade identificados na proposta. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
           "links": [
             {
               "href": "/especialista/tiago-jun-sasaki/",

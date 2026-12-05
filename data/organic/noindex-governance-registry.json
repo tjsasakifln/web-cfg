@@ -172,14 +172,14 @@
       "reason_code": "pending_named_human_approval",
       "owner_issue": 245,
       "review_at": "2026-10-31",
-      "note": "Rotas /guias-contratos-obras/contestar-glosa-medicao/, /documentos-pedido-reequilibrio/, /responder-notificacao-atraso/ estão em data/editorial/EDITORIAL-REGISTRY.json com status EDITORIAL_REVIEWED. Aguardam aprovação humana via scripts/editorial/approve_cli.py com revisor nomeado. Ver histórico EDITORIAL_REVIEWED → HUMAN_APPROVED em cada página."
+      "note": "Atualização 2026-11-29 (fundador, item 6: \"redirecionar\"): /guias-contratos-obras/contestar-glosa-medicao/, /documentos-pedido-reequilibrio/ e /responder-notificacao-atraso/ passaram a MIGRATED com 301! para a URL dona da mesma consulta (data/organic/legacy-url-inventory.json); o shell noindex fica só como fonte editorial atrás do redirect. Anterior: Rotas /guias-contratos-obras/contestar-glosa-medicao/, /documentos-pedido-reequilibrio/, /responder-notificacao-atraso/ estão em data/editorial/EDITORIAL-REGISTRY.json com status EDITORIAL_REVIEWED. Aguardam aprovação humana via scripts/editorial/approve_cli.py com revisor nomeado. Ver histórico EDITORIAL_REVIEWED → HUMAN_APPROVED em cada página."
     },
     {
       "family_id": "lei-14133-obras",
       "reason_code": "pending_named_human_approval",
       "owner_issue": 245,
       "review_at": "2026-10-31",
-      "note": "Múltiplas rotas /lei-14133-obras/* estão em data/editorial/EDITORIAL-REGISTRY.json com status EDITORIAL_REVIEWED ou MIGRATED. Aguardam aprovação humana via scripts/editorial/approve_cli.py. Rotas indexáveis em /lei-14133-obras/ (raiz) e /lei-14133-obras/preco-item-novo-desconto-proposta/ (INDEXABLE). Demais rotas noindex até aprovação."
+      "note": "Atualização 2026-11-29 (fundador, item 6: \"redirecionar\"): /lei-14133-obras/reequilibrio-reajuste-repactuacao/ e /servico-executado-sem-termo-aditivo/ passaram a MIGRATED com 301! para a URL dona (data/organic/legacy-url-inventory.json), como já ocorria com /limite-25-50-aditivo-obra/. Anterior: Múltiplas rotas /lei-14133-obras/* estão em data/editorial/EDITORIAL-REGISTRY.json com status EDITORIAL_REVIEWED ou MIGRATED. Aguardam aprovação humana via scripts/editorial/approve_cli.py. Rotas indexáveis em /lei-14133-obras/ (raiz) e /lei-14133-obras/preco-item-novo-desconto-proposta/ (INDEXABLE). Demais rotas noindex até aprovação."
     },
     {
       "family_id": "nurture",

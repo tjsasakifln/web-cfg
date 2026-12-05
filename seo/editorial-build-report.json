@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated_at": "2026-10-14T04:26:29Z",
+  "generated_at": "2026-11-29T03:55:02Z",
   "page_defs": 12,
   "indexable_count": 2,
   "indexable_urls": [
@@ -21,21 +21,21 @@
     {
       "page_id": "guia-docs-reequilibrio",
       "url": "/guias-contratos-obras/documentos-pedido-reequilibrio/",
-      "status": "EDITORIAL_REVIEWED",
+      "status": "MIGRATED",
       "gate_ok": true,
       "issues": []
     },
     {
       "page_id": "guia-glosa",
       "url": "/guias-contratos-obras/contestar-glosa-medicao/",
-      "status": "EDITORIAL_REVIEWED",
+      "status": "MIGRATED",
       "gate_ok": true,
       "issues": []
     },
     {
       "page_id": "guia-notificacao-atraso",
       "url": "/guias-contratos-obras/responder-notificacao-atraso/",
-      "status": "EDITORIAL_REVIEWED",
+      "status": "MIGRATED",
       "gate_ok": true,
       "issues": []
     },
@@ -86,14 +86,14 @@
     {
       "page_id": "lei-reequilibrio-reajuste",
       "url": "/lei-14133-obras/reequilibrio-reajuste-repactuacao/",
-      "status": "EDITORIAL_REVIEWED",
+      "status": "MIGRATED",
       "gate_ok": true,
       "issues": []
     },
     {
       "page_id": "lei-servico-sem-aditivo",
       "url": "/lei-14133-obras/servico-executado-sem-termo-aditivo/",
-      "status": "EDITORIAL_REVIEWED",
+      "status": "MIGRATED",
       "gate_ok": true,
       "issues": []
     }
@@ -106,20 +106,20 @@
   "sitemap_issues": [],
   "awaiting_human_approval": [],
   "editorial_backlog_awaiting_human": [
-    "/guias-contratos-obras/documentos-pedido-reequilibrio/",
-    "/guias-contratos-obras/contestar-glosa-medicao/",
-    "/guias-contratos-obras/responder-notificacao-atraso/",
     "/lei-14133-obras/art-124-alteracao-contratual-obra/",
     "/lei-14133-obras/atraso-imputavel-administracao/",
-    "/lei-14133-obras/parcela-incontroversa-medicao-pagamento/",
-    "/lei-14133-obras/reequilibrio-reajuste-repactuacao/",
-    "/lei-14133-obras/servico-executado-sem-termo-aditivo/"
+    "/lei-14133-obras/parcela-incontroversa-medicao-pagamento/"
   ],
   "rejected": [
     "/jurisprudencia-contratos-obras/tcu-sumula-260-art-obras/"
   ],
   "migrated": [
-    "/lei-14133-obras/limite-25-50-aditivo-obra/"
+    "/guias-contratos-obras/documentos-pedido-reequilibrio/",
+    "/guias-contratos-obras/contestar-glosa-medicao/",
+    "/guias-contratos-obras/responder-notificacao-atraso/",
+    "/lei-14133-obras/limite-25-50-aditivo-obra/",
+    "/lei-14133-obras/reequilibrio-reajuste-repactuacao/",
+    "/lei-14133-obras/servico-executado-sem-termo-aditivo/"
   ],
   "terminal_hint": "PARTIAL_INDEXABLE",
   "fail_closed_intelligence_publishable": true,

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import { renderIndex, contentPolicy } from '../contract-news/render.mjs';
@@ -212,7 +212,41 @@ test('news integration preserves the approved shared bundle and uses the existin
       expectedPillars[pillar] = digest;
     }
     assert.deepEqual(inbound.pillars, expectedPillars, 'only the four reviewed pillars may change');
-    assert.equal(gate.expected_sha256_previous, reviewedMeasurement);
+    assert.ok(measurementHistory.some(entry => entry.expected_sha256 === expectedPillars[switchedPillar] &&
+      entry.expected_sha256_previous === reviewedMeasurement),
+    'the inbound measurement digest must keep its reviewed predecessor in the commercial history');
+  }
+
+  // Founder decision of 2026-11-29, item 4 ("sim"): the price and deadline
+  // already published for D18, D19 and D22 are shown on their own pillars.
+  // The founder authorized this amendment on 2026-12-03 for exactly these
+  // three pillars; the other three stay frozen at their reviewed digests.
+  const founderIndex = checkpoints.findIndex(entry =>
+    entry.recapture_evidence?.kind === 'founder-decisions-20261129-b2g-price');
+  assert.ok(founderIndex > 0, 'missing provenance for the founder decision that prices three pillars');
+  {
+    const founder = checkpoints[founderIndex];
+    const evidence = founder.recapture_evidence;
+    const pricedPillars = [
+      'aditivos-obras-publicas', 'medicoes-glosas-obras-publicas', 'reequilibrio-obras-publicas',
+    ];
+    const inboundMeasurement = expectedPillars[switchedPillar];
+    assert.equal(evidence.decision_record, 'docs/seo/2026-11-29-decisoes-do-fundador.md');
+    assert.ok(existsSync(new URL(evidence.decision_record, root)));
+    assert.equal(evidence.human_review_claimed, false);
+    assert.equal(evidence.source_commit, founder.baseline_commit);
+    assert.equal(founder.previous_baseline_commit, checkpoints[founderIndex - 1].baseline_commit);
+    assert.deepEqual(checkpoints[founderIndex - 1].pillars, expectedPillars);
+    for (const pillar of pricedPillars) {
+      const path = `${pillar}/index.html`;
+      const digest = founder.pillars[pillar];
+      assert.notEqual(digest, expectedPillars[pillar]);
+      assert.deepEqual(evidence.changed_protected_hashes[path], { previous: expectedPillars[pillar], current: digest });
+      assert.equal(founder.forbidden[path], digest);
+      expectedPillars[pillar] = digest;
+    }
+    assert.deepEqual(founder.pillars, expectedPillars, 'only the three priced pillars may change');
+    assert.equal(gate.expected_sha256_previous, inboundMeasurement);
   }
   assert.equal(gate.expected_sha256, expectedPillars[switchedPillar]);
   assert.deepEqual(frozen.pillars, expectedPillars, 'no unreviewed pillar may drift');
