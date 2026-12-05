@@ -862,7 +862,7 @@ def page_empreitada(html: str) -> str:
     html = set_head(
         html,
         title="Empreitada por preço global ou unitário: exemplo | CONFENGE",
-        description="Na empreitada global, o preço é certo e total. Na unitária, paga-se o preço contratado por unidade executada e aceita. Veja o risco de quantitativo.",
+        description="Exemplo: 640 m² no contrato, 768 m² no campo. O que muda na empreitada global e na unitária? Veja a conta, as peças do edital e os erros de regime.",
         h1="Empreitada por preço global ou unitário: diferenças e riscos",
         lead="A empreitada por preço unitário remunera unidades determinadas; a empreitada por preço global contrata o objeto por preço certo e total. A diferença muda a medição, a leitura do projeto e o risco de quantitativos da construtora.",
         faqs=faqs,
