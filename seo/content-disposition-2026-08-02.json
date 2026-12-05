@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 64,
+    "manter": 68,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2032,6 +2032,38 @@
       "title": "Como planejar uma automação CAD ou BIM",
       "classification": "guia_pratico",
       "disposition": "manter"
+    },
+    {
+      "slug": "ifc-para-dwg",
+      "path": "/conteudos/ifc-para-dwg/",
+      "title": "IFC para DWG: planta e corte a partir do modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console sem página própria; usa as ferramentas de plantas e cortes IFC e o editor de DWG."
+    },
+    {
+      "slug": "cronograma-fisico-financeiro-obra-privada",
+      "path": "/conteudos/cronograma-fisico-financeiro-obra-privada/",
+      "title": "Cronograma físico-financeiro de obra privada: exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console; a página de obra pública não atendia a obra privada."
+    },
+    {
+      "slug": "boletim-medicao-obra-privada",
+      "path": "/conteudos/boletim-medicao-obra-privada/",
+      "title": "Boletim de medição de obra privada: modelo e conta",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console; dono da intenção privada no contrato de medições."
+    },
+    {
+      "slug": "pericia-engenharia-condominio",
+      "path": "/conteudos/pericia-engenharia-condominio/",
+      "title": "Perícia de engenharia em condomínio: como funciona",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console sem página que tratasse perícia em condomínio."
     }
   ],
   "notes": [

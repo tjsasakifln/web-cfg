@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url>
  <loc>https://confenge.com.br/</loc>
- <lastmod>2026-11-13</lastmod>
+ <lastmod>2026-11-30</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/acompanhamento-contratos-obras/</loc>
@@ -182,6 +182,10 @@
  <lastmod>2026-11-26</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/boletim-medicao-obra-privada/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/</loc>
  <lastmod>2026-11-22</lastmod>
  </url>
@@ -233,6 +237,10 @@
  <url>
  <loc>https://confenge.com.br/conteudos/cotacao-mercado-orcamento-obra-publica/</loc>
  <lastmod>2026-11-27</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-privada/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-publica/</loc>
@@ -294,6 +302,10 @@
  <lastmod>2026-09-19</lastmod>
  </url>
  <url>
+ <loc>https://confenge.com.br/conteudos/ifc-para-dwg/</loc>
+ <lastmod>2026-12-05</lastmod>
+ </url>
+ <url>
  <loc>https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/</loc>
  <lastmod>2026-11-26</lastmod>
  </url>
@@ -332,6 +344,10 @@
  <url>
  <loc>https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/</loc>
  <lastmod>2026-09-19</lastmod>
+ </url>
+ <url>
+ <loc>https://confenge.com.br/conteudos/pericia-engenharia-condominio/</loc>
+ <lastmod>2026-12-05</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/</loc>
@@ -660,7 +676,7 @@
  </url>
  <url>
  <loc>https://confenge.com.br/profissionais/</loc>
- <lastmod>2026-11-26</lastmod>
+ <lastmod>2026-11-30</lastmod>
  </url>
  <url>
  <loc>https://confenge.com.br/projeto-eletrico/</loc>

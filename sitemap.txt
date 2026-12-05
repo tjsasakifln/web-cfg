@@ -47,6 +47,7 @@ https://confenge.com.br/conteudos/automacao-cad-bim/
 https://confenge.com.br/conteudos/automatizar-planilhas-de-engenharia/
 https://confenge.com.br/conteudos/bdi-diferenciado-obra-publica/
 https://confenge.com.br/conteudos/bdi-obra-publica/
+https://confenge.com.br/conteudos/boletim-medicao-obra-privada/
 https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/
 https://confenge.com.br/conteudos/calculo-reequilibrio-economico-financeiro/
 https://confenge.com.br/conteudos/caminho-critico-cronograma-exemplo/
@@ -61,6 +62,7 @@ https://confenge.com.br/conteudos/composicao-propria-preco-obra-publica/
 https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/
 https://confenge.com.br/conteudos/contratacao-integrada-semi-integrada-obra/
 https://confenge.com.br/conteudos/cotacao-mercado-orcamento-obra-publica/
+https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-privada/
 https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-publica/
 https://confenge.com.br/conteudos/curva-abc-orcamento-obra/
 https://confenge.com.br/conteudos/data-base-orcamento-reajuste-obra-publica/
@@ -76,6 +78,7 @@ https://confenge.com.br/conteudos/fiscal-nao-assina-medicao-obra-publica/
 https://confenge.com.br/conteudos/garantia-proposta-licitacao-obra/
 https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/
 https://confenge.com.br/conteudos/glosa-por-qualidade-obra-publica/
+https://confenge.com.br/conteudos/ifc-para-dwg/
 https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/
 https://confenge.com.br/conteudos/laudo-de-reforma/
 https://confenge.com.br/conteudos/limite-aditivo-25-50-obra-publica/
@@ -86,6 +89,7 @@ https://confenge.com.br/conteudos/mobilizacao-desmobilizacao-orcamento-obra/
 https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/
 https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/
 https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/
+https://confenge.com.br/conteudos/pericia-engenharia-condominio/
 https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/
 https://confenge.com.br/conteudos/projeto-basico-incompleto-obra-publica/
 https://confenge.com.br/conteudos/prorrogacao-prazo-obra-publica-documentos/
