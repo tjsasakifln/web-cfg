@@ -42,6 +42,27 @@ Os títulos e o corpo das páginas não mudam, para isolar o efeito da descriç�
 3. **P2, posição 13–45 com demanda:** curva ABC (101 impressões, posição 16,5), cronograma físico-financeiro, projeto de estrutura metálica e capacidade técnica. Para subir, melhorar a página existente: resposta, exemplo e links internos do cluster. Não criar página nova.
 4. **P3, intenção divergente, não perseguir:** "geoportal florianópolis" (78 impressões, 0 cliques). Quem busca isso quer o geoportal da prefeitura, e a ferramenta compara malhas do IBGE.
 
+## Mapa consulta → página (GSC 05/09–03/12/2026)
+
+Pergunta: que consultas ainda não têm uma página que responda? Resposta: quase todas já têm. As consultas que trazem impressões caem em páginas existentes, e o que limita os cliques é o CTR ou a posição.
+
+| Tema das consultas | Impressões | Posição | Página que já responde | Ação |
+| --- | ---: | ---: | --- | --- |
+| desonerado / SINAPI | 600 | 7,4 | /conteudos/sinapi-desonerado-nao-desonerado/ | Snippet (P0) |
+| abrir / editar DWG online, IFC para DWG | 261 | 8,5 | /cad/ e /ferramentas/plantas-cortes-ifc/ | Página existe; lacuna só em "IFC para DWG" |
+| geoportal florianópolis | 78 | 7,1 | nenhuma (busca a prefeitura) | Não perseguir |
+| empreitada global / unitária | 57 | 22,8 | /conteudos/empreitada-preco-global-preco-unitario/ | Snippet (P0) e posição |
+| projeto estrutural / metálica | 40 | 24,8 | /projeto-estrutural-concreto-armado/, /projeto-estrutura-metalica/ | Posição |
+| terceirização SST / projetos | 33 | 25,1 | /terceirizacao-documentacao-sst/, /terceirizacao-projetos-engenharia/ | Posição |
+| perícia de engenharia em condomínio | 30 | 39,8 | nenhuma específica (/engenharia-condominios/ não trata perícia) | **Lacuna** |
+| curva ABC | 28 | 45,1 | /conteudos/curva-abc-orcamento-obra/ | Posição |
+| AVCB | 27 | 4,0 | produto aposentado (410, REJECT no demand engine) | Não reabrir |
+| glosa | 27 | 7,1 | /medicoes-glosas-obras-publicas/ | Snippet (P1) |
+| medição / boletim de medição (obra privada) | 14 | 33,6 | só a versão de obra pública | **Lacuna** |
+| cronograma físico-financeiro (geral) | 15 | 57,5 | só a versão de obra pública | **Lacuna** |
+
+As lacunas somam cerca de 60 impressões em 90 dias, contra cerca de 1.100 nas páginas que já existem. Página nova só entra pela família declarada em `data/organic/public-family-registry.json` e pelos gates de conversão.
+
 ## Observação de dados
 
 `data/bofu-dominance/core/gsc-live-overlay.v1.json` e `data/organic/demand-control-queue.json` têm dados de 2026-08-17/19. A leitura viva está no coletor do Antares (`search-console-confenge.sh consultar`). Decisões de CTR devem usar dado fresco.
