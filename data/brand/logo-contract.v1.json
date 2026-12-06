@@ -131,13 +131,13 @@
     "state": "LEGACY_RASTER_RETAINED",
     "header_primary": "/assets/logo-confenge-500-f8a83f6d.png",
     "footer_primary": "/assets/logo-confenge-white-500-1677038e.png",
-    "source_html_files_scanned": 392,
-    "logo_image_occurrences": 743,
-    "header_lockup_occurrences": 354,
-    "footer_lockup_occurrences": 360,
+    "source_html_files_scanned": 393,
+    "logo_image_occurrences": 745,
+    "header_lockup_occurrences": 355,
+    "footer_lockup_occurrences": 361,
     "legacy_asset_occurrences": {
-      "/assets/logo-confenge-500-f8a83f6d.png": 383,
-      "/assets/logo-confenge-white-500-1677038e.png": 360
+      "/assets/logo-confenge-500-f8a83f6d.png": 384,
+      "/assets/logo-confenge-white-500-1677038e.png": 361
     },
     "intrinsic_ratio": "50:13",
     "header_black_on_white": "NON_COMPLIANT",

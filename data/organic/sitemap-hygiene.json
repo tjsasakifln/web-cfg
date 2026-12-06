@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 261,
-  "static_url_count": 261,
+  "url_count": 262,
+  "static_url_count": 262,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 261,
+  "unique_paths": 262,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -98,6 +98,7 @@
     "https://confenge.com.br/conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/",
     "https://confenge.com.br/conteudos/medicao-por-evento-obra-publica/",
     "https://confenge.com.br/conteudos/mobilizacao-desmobilizacao-orcamento-obra/",
+    "https://confenge.com.br/conteudos/modelo-memorial-descritivo-obra/",
     "https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/",
     "https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/",
     "https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/",
@@ -277,7 +278,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 199,
+    "core": 200,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

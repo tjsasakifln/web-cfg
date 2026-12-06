@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 66,
+    "manter": 67,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2048,6 +2048,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "A consulta pede uma memória de quantidades editável sem preços. Entrega o XLSX e um exemplo, sem duplicar o guia de documentos ou a ferramenta de orçamento."
+    },
+    {
+      "slug": "modelo-memorial-descritivo-obra",
+      "path": "/conteudos/modelo-memorial-descritivo-obra/",
+      "title": "Modelo de memorial descritivo de obra residencial em Word",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "A consulta pede um DOCX de escopo. O memorial de cálculo existente documenta fórmulas, não inclusões, exclusões e conferência do serviço."
     }
   ],
   "notes": [
