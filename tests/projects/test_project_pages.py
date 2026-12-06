@@ -77,7 +77,7 @@ class TestProjectPages(unittest.TestCase):
 
     def test_contract_has_expected_unique_routes(self) -> None:
         routes = [page["route"] for page in self.pages]
-        self.assertEqual(13, len(routes))
+        self.assertEqual(18, len(routes))
         self.assertEqual(len(routes), len(set(routes)))
         self.assertIn("/projetos/", routes)
         self.assertIn("/projetos/estruturas/", routes)

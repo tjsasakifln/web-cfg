@@ -59,6 +59,11 @@
     '/projeto-estrutura-metalica/': 'structural-project-steel',
     '/projeto-eletrico/': 'installation-project-electrical',
     '/projeto-hidrossanitario/': 'installation-project-hydrosanitary',
+    '/projeto-de-fundacoes/': 'structural-project-foundations',
+    '/reforco-estrutural/': 'structural-project-strengthening',
+    '/laudo-estrutural/': 'structural-report-existing',
+    '/projeto-prevencao-incendio/': 'installation-project-fire-protection',
+    '/projeto-spda/': 'installation-project-lightning-protection',
   };
   const ORIGIN_PREFIXES = {
     '/conteudos/': 'editorial',

@@ -1,8 +1,27 @@
 {
-  "ok": true,
-  "issues": [],
-  "url_count": 259,
-  "static_url_count": 259,
+  "ok": false,
+  "issues": [
+    {
+      "severity": "high",
+      "code": "lastmod_without_substantial_signal",
+      "url": "https://confenge.com.br/",
+      "detail": {
+        "lastmod": "2026-11-13",
+        "html_signal": "2026-11-30"
+      }
+    },
+    {
+      "severity": "high",
+      "code": "lastmod_without_substantial_signal",
+      "url": "https://confenge.com.br/profissionais/",
+      "detail": {
+        "lastmod": "2026-11-26",
+        "html_signal": "2026-11-30"
+      }
+    }
+  ],
+  "url_count": 264,
+  "static_url_count": 264,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +31,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 259,
+  "unique_paths": 264,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -190,6 +209,11 @@
     "https://confenge.com.br/projeto-estrutura-metalica/",
     "https://confenge.com.br/projeto-estrutural-concreto-armado/",
     "https://confenge.com.br/projeto-hidrossanitario/",
+    "https://confenge.com.br/projeto-de-fundacoes/",
+    "https://confenge.com.br/reforco-estrutural/",
+    "https://confenge.com.br/laudo-estrutural/",
+    "https://confenge.com.br/projeto-prevencao-incendio/",
+    "https://confenge.com.br/projeto-spda/",
     "https://confenge.com.br/projetos/",
     "https://confenge.com.br/projetos-complementares-engenharia/",
     "https://confenge.com.br/projetos-prontos/",
@@ -275,7 +299,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 197,
+    "core": 202,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,
