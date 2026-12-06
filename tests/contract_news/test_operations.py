@@ -325,6 +325,50 @@ class OperationsTests(unittest.TestCase):
         self.assertFalse(producer["cwd"].exists())
         self.assertNotIn(KEY, json.dumps(result))
 
+    def failing_producer(self, codes):
+        """A worker whose producer export fails with each code in turn, then succeeds."""
+        pending = list(codes)
+
+        def worker(command, cwd, env, timeout):
+            result = self.fake_worker(command, cwd, env, timeout)
+            if "scripts.public_exports.contract_news" in command and pending:
+                raise ops.RunError(pending.pop(0))
+            return result
+        return worker
+
+    def test_transient_producer_failure_is_retried_once_in_the_same_round(self):
+        for code in sorted(ops.PRODUCER_RETRY_CODES):
+            with self.subTest(code=code):
+                self.workers.clear()
+                self.key_file.write_text(KEY)
+                self.key_file.chmod(0o600)
+                with patch.object(ops, "process_json", side_effect=self.failing_producer([code])), \
+                        patch.object(ops.time, "sleep") as pause:
+                    result = ops.run(self.args)
+                pause.assert_called_once_with(ops.PRODUCER_RETRY_PAUSE_SECONDS)
+                exports = [w for w in self.workers if "scripts.public_exports.contract_news" in w["command"]]
+                self.assertEqual(len(exports), 2)
+                self.assertEqual(exports[0]["command"], exports[1]["command"])
+                self.assertTrue(result["producer_retried"])
+                self.assertEqual(result["status"], "unchanged")
+
+    def test_second_producer_failure_and_lasting_causes_end_the_round(self):
+        for codes, exports_expected in ((["export_dependency_failed"] * 2, 2),
+                                        (["stale_or_invalid_radar_clock"], 1)):
+            with self.subTest(codes=codes):
+                self.workers.clear()
+                with patch.object(ops, "process_json", side_effect=self.failing_producer(codes)), \
+                        patch.object(ops.time, "sleep"), self.assertRaisesRegex(ops.RunError, codes[-1]):
+                    ops.run(self.args)
+                exports = [w for w in self.workers if "scripts.public_exports.contract_news" in w["command"]]
+                self.assertEqual(len(exports), exports_expected)
+                self.assertFalse(any("generate" in w["command"] for w in self.workers))
+                self.assertEqual(list((self.args.state / "private").glob(ops.WORK_PREFIX + "*")), [])
+
+    def test_a_round_without_retry_does_not_report_one(self):
+        with patch.object(ops, "process_json", side_effect=self.fake_worker):
+            self.assertNotIn("producer_retried", ops.run(self.args))
+
     def test_release_change_after_facts_stops_before_openai(self):
         def switch_release(command, cwd, env, timeout):
             result = self.fake_worker(command, cwd, env, timeout)

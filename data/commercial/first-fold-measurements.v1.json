@@ -1,15 +1,15 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-03T12:56:25.877Z",
-  "measured_on": "2026-12-03",
-  "commit_sha": "b76c01f74efef415ef948995377eb2b9dd9afae3",
+  "measured_at": "2026-12-06T03:03:28.658Z",
+  "measured_on": "2026-12-06",
+  "commit_sha": "692f9eef4855d5b9d62385adb3a721e2a967e1c6",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "dba5082501d6d59d7741427206d3d0a6de3ce50154c39eaefe9f6194261d4117",
     "@control/scripts/site/measure_first_fold.mjs": "640885fc9f7a7ddfde0fc691e6689c951625ee35cba7d46f2c0360ace9d4a696",
-    "acompanhamento-contratos-obras/index.html": "80bf550e4957d33ca1696845a9774c74a2958d2bf445cce831749de33f5b6f7b",
+    "acompanhamento-contratos-obras/index.html": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
     "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
@@ -21,16 +21,16 @@
     "assets/home-10x.css": "7136dc7166683384f42eba0214fdf6817b7220768af6bf2a7d2c0eac4d4183d7",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/ready-project-services.mjs": "c56c9e336fbfbc4c6f36c7781b88eeb29abb14f1781454b13004ac7d1f0bcefb",
-    "assets/project-practices.css": "b6a3bf960cb7880cd4b3f2d4e53c08ba866e13201cdd3cdc7861f99874ef653a",
+    "assets/project-practices.css": "df55d9f88330c7bb34b665cb1f213bf699f7bbe2225b7653a1910d8bdee7bbf9",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-wide.svg": "c500e4c6b5fdfb13f8748b1d0d65e925d0277d115034f2c60d2bf5b6b63ac361",
     "assets/ready-projects.css": "9df6a685f8576279ecace667ec0a961e2dda4e098529824952100bc28f526d40",
     "assets/report-capture.css": "669b93f113f417ba6a8175d9d0ab0dd846a19e991245ad9f2f1ebea48d8c0552",
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
-    "atrasos-prorrogacao-obras-publicas/index.html": "9a5f216c0dc2b67ca2f4c7c3f407d96721dfeac6b94351a3a8c53e9415c87b0f",
+    "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "bid-room-licitacoes-obras/index.html": "a638204bb4f77eca440698cc929aa2132d1b0a74a47c2005d1c18eda288f46a3",
+    "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
     "casos/modelo-base-quantitativa-canonica/index.html": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
@@ -48,21 +48,21 @@
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
     "conteudos/laudo-de-reforma/index.html": "e709051fc4f0fcef6f966860db03bec82e8cea938acc921c9bef6a181219eeb4",
-    "defesa-margem-contratos-publicos/index.html": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
-    "defesa-tecnica-contratos-publicos/index.html": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
+    "defesa-margem-contratos-publicos/index.html": "f14cad8a429d2e132210ba1d8f4f2d09b35b9f43df791d70915451678a76e8be",
+    "defesa-tecnica-contratos-publicos/index.html": "6cb61a11618f9e1df87d89327fb1565fca99710dc3d71eef4f19c09aca8a1f8b",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-b2g-expansao/index.html": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
     "diretoria-b2g/index.html": "6fd6bbe227edfda6423413d4c9e9c8ce75b0186451147972c9ef0bdee9c77d2d",
     "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "481fab77c374119b027c990377051dd039c174faeb74534a7a8c4c08b7b7991b",
+    "index.html": "8f2c42a37ffc68e953506344550014bc512fc3fb80ce8bf9cc5d6c04f467aeeb",
     "medicoes-glosas-obras-publicas/index.html": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
     "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
-    "projetos-prontos/index.html": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
+    "projetos-prontos/index.html": "02e47c74c2f46d1463882de5c90137e75c756eb863828be41c3196525030ee6c",
     "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
-    "script.js": "d43871a0f3f6abc2f16de3e9056dae61c5954b122185c9b5a5392543d7c96bbe",
-    "servicos-obras-publicas/index.html": "cf768ac58dc25f7996bbbea20bfce0874723890ae23d2cb896433bef5b41e228",
+    "script.js": "66be798f5089d582ed4642cfa3f50a40a1201a749064b8c4c5fc58be4a9ef479",
+    "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
@@ -119,8 +119,8 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "481fab77c374119b027c990377051dd039c174faeb74534a7a8c4c08b7b7991b",
-      "measured_on": "2026-12-03",
+      "html_sha256": "8f2c42a37ffc68e953506344550014bc512fc3fb80ce8bf9cc5d6c04f467aeeb",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -326,7 +326,7 @@
     {
       "route": "/conteudos/laudo-de-reforma/",
       "html_sha256": "e709051fc4f0fcef6f966860db03bec82e8cea938acc921c9bef6a181219eeb4",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -513,8 +513,8 @@
     },
     {
       "route": "/projetos-prontos/",
-      "html_sha256": "0532feca48667ca461798af656f15f566b86aba26373f3ab0b51540a7bddc811",
-      "measured_on": "2026-12-03",
+      "html_sha256": "02e47c74c2f46d1463882de5c90137e75c756eb863828be41c3196525030ee6c",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -703,7 +703,7 @@
     {
       "route": "/entregas/",
       "html_sha256": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -900,8 +900,8 @@
     },
     {
       "route": "/servicos-obras-publicas/",
-      "html_sha256": "cf768ac58dc25f7996bbbea20bfce0874723890ae23d2cb896433bef5b41e228",
-      "measured_on": "2026-12-03",
+      "html_sha256": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1094,7 +1094,7 @@
     {
       "route": "/problemas-que-resolvemos/",
       "html_sha256": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1284,7 +1284,7 @@
     {
       "route": "/diagnostico-b2g-expansao/",
       "html_sha256": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1486,7 +1486,7 @@
     {
       "route": "/diagnostico-pre-licitacao/",
       "html_sha256": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1694,7 +1694,7 @@
     {
       "route": "/auditoria-orcamento-licitacao/",
       "html_sha256": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1902,8 +1902,8 @@
     },
     {
       "route": "/bid-room-licitacoes-obras/",
-      "html_sha256": "a638204bb4f77eca440698cc929aa2132d1b0a74a47c2005d1c18eda288f46a3",
-      "measured_on": "2026-12-03",
+      "html_sha256": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2102,8 +2102,8 @@
     },
     {
       "route": "/defesa-margem-contratos-publicos/",
-      "html_sha256": "ab4b023fb99a9f596a71bbc702384900a325f90f2ff78ba418c28cd474aefc96",
-      "measured_on": "2026-12-03",
+      "html_sha256": "f14cad8a429d2e132210ba1d8f4f2d09b35b9f43df791d70915451678a76e8be",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2304,7 +2304,7 @@
     {
       "route": "/medicoes-glosas-obras-publicas/",
       "html_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2508,7 +2508,7 @@
     {
       "route": "/aditivos-obras-publicas/",
       "html_sha256": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2713,8 +2713,8 @@
     },
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
-      "html_sha256": "9a5f216c0dc2b67ca2f4c7c3f407d96721dfeac6b94351a3a8c53e9415c87b0f",
-      "measured_on": "2026-12-03",
+      "html_sha256": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2918,7 +2918,7 @@
     {
       "route": "/reequilibrio-obras-publicas/",
       "html_sha256": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3125,8 +3125,8 @@
     },
     {
       "route": "/defesa-tecnica-contratos-publicos/",
-      "html_sha256": "f5a5c11398a5289ad1cd5dfcb4c6bf7b5ad435234cdb726db61c0e860c78b608",
-      "measured_on": "2026-12-03",
+      "html_sha256": "6cb61a11618f9e1df87d89327fb1565fca99710dc3d71eef4f19c09aca8a1f8b",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3327,7 +3327,7 @@
     {
       "route": "/diagnostico-b2g-360/",
       "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3539,8 +3539,8 @@
     },
     {
       "route": "/acompanhamento-contratos-obras/",
-      "html_sha256": "80bf550e4957d33ca1696845a9774c74a2958d2bf445cce831749de33f5b6f7b",
-      "measured_on": "2026-12-03",
+      "html_sha256": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3743,7 +3743,7 @@
     {
       "route": "/diretoria-b2g/",
       "html_sha256": "6fd6bbe227edfda6423413d4c9e9c8ce75b0186451147972c9ef0bdee9c77d2d",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3936,7 +3936,7 @@
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
       "html_sha256": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4138,7 +4138,7 @@
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
       "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4340,7 +4340,7 @@
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
       "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4544,7 +4544,7 @@
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
       "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4748,7 +4748,7 @@
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
       "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4953,7 +4953,7 @@
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
       "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5153,7 +5153,7 @@
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
       "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5359,7 +5359,7 @@
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
       "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
-      "measured_on": "2026-12-03",
+      "measured_on": "2026-12-06",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",

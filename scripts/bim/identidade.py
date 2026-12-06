@@ -31,8 +31,9 @@ SCOPE = "@scope (:root) to (.site-header, .nav-discovery-region, .site-footer, .
 def apply_bim_shell(site: Path) -> None:
     web = site / "bim/web"
     lab = site / "bim/fotogrametria"
-    # The local file tools need the public menu, without commercial tracking or
+    # The local file tools need the public menu, without the commercial bundle or
     # the site-wide anchor handler. Their engines use native hashchange events.
+    # Finite first-party usage steps come from assets/js/tool-credits.mjs.
     nav = (Path(__file__).resolve().parents[2] / "js/modules/nav.js").read_text(encoding="utf-8")
     menu = re.search(r"^ *// BEGIN SHARED SITE MENU[^\n]*\n(.*?)^ *// END SHARED SITE MENU$", nav, re.M | re.S)
     if menu is None:

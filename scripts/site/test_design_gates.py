@@ -1700,7 +1700,9 @@ def test_project_criteria_are_distinct_semantic_and_on_brand():
         (ROOT / "data" / "projects" / "project-pages.v1.json").read_text(encoding="utf-8")
     )
     pages = source["pages"]
-    assert len(pages) == 13
+    assert len(pages) == len({page["route"] for page in pages}) == 18, (
+        "project design census must cover the thirteen existing routes and the five published service specifications"
+    )
     for field in ("technical_panel", "technical_review"):
         records = [
             tuple((row["label"], row["value"]) for row in page[field]["rows"])

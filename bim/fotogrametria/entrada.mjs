@@ -1,3 +1,7 @@
+// The laboratory loads the wallet only when a result is exported. Loading it here records the
+// visit and the first action on a page that keeps the site bundle out. Failure never blocks it.
+import('/assets/js/tool-credits.mjs').catch(() => {});
+
 const entrada = document.getElementById('entrada');
 const botao = document.getElementById('abrir');
 const estado = document.getElementById('estado');

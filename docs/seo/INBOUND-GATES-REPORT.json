@@ -5,7 +5,7 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "scanned": 126,
+        "scanned": 264,
         "pages_with_hits": 0,
         "error_count": 0
       }
@@ -14,14 +14,14 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "sitemap_locs": 126
+        "sitemap_locs": 264
       }
     },
     "brand_shell": {
       "ok": true,
       "findings": [],
       "stats": {
-        "scanned": 37,
+        "scanned": 71,
         "org_description": "Engenharia, perícias e inteligência técnica: projetos de estruturas, instalações",
         "footer": "Engenharia, perícias e inteligência técnica para empreendimentos privados e públ"
       }
@@ -29,6 +29,27 @@
     "conversion": {
       "ok": true,
       "findings": [
+        {
+          "gate": "conversion",
+          "path": "cad/aplicativos/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "cad/guias/escala-e-unidade-do-dwg/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "cad/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
         {
           "gate": "conversion",
           "path": "casos/modelo-relatorio-inteligencia-licitacoes/index.html",
@@ -52,7 +73,28 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/cadastro-profissional-engenharia-confenge/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/caminho-critico-cronograma-exemplo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/como-contratar-compatibilizacao-projetos/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/como-contratar-engenheiro/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
@@ -66,7 +108,28 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/ferramentas-gratis-creditos-indicacao/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/laudo-de-reforma/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/planilha-orcamento-reforma-passo-a-passo/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
@@ -94,21 +157,77 @@
         },
         {
           "gate": "conversion",
-          "path": "metodologia-inteligencia/index.html",
-          "reason": "terminal_action_debt",
-          "excerpt": "/metodologia-inteligencia/ required=capture_form_or_whatsapp issue=#61 expires_at=2026-10-31",
+          "path": "ferramentas/comparador-geometrico-ifc/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
           "severity": "warn"
         },
         {
           "gate": "conversion",
-          "path": "metodologia-inteligencia/index.html",
+          "path": "ferramentas/converter-shp-geojson/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/criador-tour-360/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/federacao-bcf/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/georreferenciador-ifc/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/inventario-ifc/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/plantas-cortes-ifc/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/relatorio-fotografico-vistoria/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/visualizador-nuvem-pontos/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "ferramentas/visualizador-step-iges/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
         }
       ],
       "stats": {
-        "scanned": 126,
+        "scanned": 264,
         "onpage_capture_scanned": 5,
         "journeys": [
           "contrato",
@@ -117,16 +236,16 @@
         ],
         "profiles": {
           "service_pillar": 13,
-          "priced_offer": 10,
-          "commercial_content": 96,
-          "trust_or_legal": 7
+          "priced_offer": 12,
+          "commercial_content": 231,
+          "trust_or_legal": 8
         },
         "main_cta": {
-          "covered": 119,
-          "total": 119,
+          "covered": 256,
+          "total": 256,
           "coverage": 1.0,
-          "exempt": 7,
-          "public_scanned": 126
+          "exempt": 8,
+          "public_scanned": 264
         },
         "on_page_capture": {
           "covered": 13,
@@ -134,13 +253,13 @@
           "coverage": 1.0
         },
         "priced_offer_capture": {
-          "covered": 10,
-          "total": 10,
+          "covered": 12,
+          "total": 12,
           "coverage": 1.0
         },
         "capture_route_channels": {
-          "covered": 41,
-          "total": 41,
+          "covered": 43,
+          "total": 43,
           "coverage": 1.0,
           "exemptions": [
             {
@@ -158,28 +277,18 @@
         "family_registry": {
           "path": "data/organic/public-family-registry.json",
           "schema_version": "public-family-registry-v1",
-          "families": 55,
+          "families": 73,
           "fail_closed": true,
           "undeclared_routes": 0
         },
         "terminal_action": {
-          "covered": 118,
-          "total": 119,
-          "coverage": 0.9916,
-          "exempt_trust_or_legal": 7,
-          "registered_debt": 1
+          "covered": 256,
+          "total": 256,
+          "coverage": 1.0,
+          "exempt_trust_or_legal": 8,
+          "registered_debt": 0
         },
         "exemptions": [
-          {
-            "route": "/metodologia-inteligencia/",
-            "family": "metodologia-inteligencia",
-            "kind": "debt",
-            "reason": "Página de método publicada antes deste gate existir: hoje encerra sem captura e sem WhatsApp no <main>. #74 foi superseded; o épico operacional #61 mantém este débito nominal até a data de expiração, sem reativar a iniciativa histórica.",
-            "owner_issue": 61,
-            "expires_at": "2026-10-31",
-            "required_terminal_action": "capture_form_or_whatsapp",
-            "expired": false
-          },
           {
             "route": "/confianca/",
             "family": "legal-and-trust",
@@ -229,6 +338,14 @@
             "expires_at": null
           },
           {
+            "route": "/projetos-prontos/condicoes/",
+            "family": "ready_projects_terms",
+            "kind": "trust_or_legal",
+            "reason": "Documento de condições da oferta residencial, sem formulário de contratação ou preço independente; a seleção e a compra acontecem na página da oferta.",
+            "owner_issue": 61,
+            "expires_at": null
+          },
+          {
             "route": "/termos-de-uso/",
             "family": "legal-and-trust",
             "kind": "trust_or_legal",
@@ -242,7 +359,7 @@
           "warn_before_date": false
         },
         "errors": 0,
-        "warnings": 11
+        "warnings": 28
       }
     },
     "legacy_entity": {
@@ -257,8 +374,8 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "pages": 30,
-        "pairs": 435,
+        "pages": 64,
+        "pairs": 2016,
         "threshold": 0.55
       }
     },
@@ -269,7 +386,7 @@
           "gate": "semantic_query_ownership",
           "path": "broad_glosa_historical_content_winner",
           "reason": "declared_query_conflict_controlled",
-          "excerpt": "Keep both supporting routes noindex under the current human/freeze windows; do not 301 them to the pillar.",
+          "excerpt": "Keep the supporting article noindex under the current human/freeze windows. Update 2026-11-29: the checklist no longer competes; founder item 6 moved it to a 301 for the pillar.",
           "severity": "warn"
         },
         {
@@ -307,9 +424,9 @@
         "discovered_routes": 19,
         "classified_routes": 19,
         "coverage": 1.0,
-        "indexable": 8,
-        "retain_noindex": 11,
-        "intents": 8,
+        "indexable": 10,
+        "retain_noindex": 8,
+        "intents": 10,
         "declared_conflicts": 5,
         "overlaps": [
           "aditivos",
@@ -358,9 +475,9 @@
       "findings": [
         {
           "gate": "archetype_editorial_ready",
-          "path": "triagem-tecnica/index.html",
-          "reason": "archetype_substantive_failed",
-          "excerpt": "family=triagem-tecnica 1/1 sampled pages fail: /triagem-tecnica/: 292 words",
+          "path": "ferramentas/radar-mercado-publico/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=radar-mercado-publico 1/1 sampled pages fail: /ferramentas/radar-mercado-publico/: 2 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -381,7 +498,7 @@
           "gate": "archetype_editorial_ready",
           "path": "index.html",
           "reason": "archetype_cta_subordinate_failed",
-          "excerpt": "family=home 1/1 sampled pages fail: /: CTA blocks are 45% of the visible text",
+          "excerpt": "family=home 1/1 sampled pages fail: /: CTA blocks are 46% of the visible text",
           "severity": "warn"
         },
         {
@@ -393,9 +510,37 @@
         },
         {
           "gate": "archetype_editorial_ready",
+          "path": "servicos/software-sob-medida-engenharia/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=software-sob-medida-engenharia 1/1 sampled pages fail: /servicos/software-sob-medida-engenharia/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "servicos/software-sob-medida-engenharia/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=software-sob-medida-engenharia 1/1 sampled pages fail: /servicos/software-sob-medida-engenharia/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "conteudos/automacao-cad-bim/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=guias-automacao-engenharia 2/2 sampled pages fail: /conteudos/automacao-cad-bim/: 0 concrete specifics (min 3); /conteudos/automatizar-planilhas-de-engenharia/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
           "path": "conteudos/comparar-propostas-execucao-obra/index.html",
           "reason": "archetype_specific_value_failed",
           "excerpt": "family=private-engineering-quantities-budget 1/4 sampled pages fail: /quantitativos-orcamento-obras/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "conteudos/comparar-propostas-execucao-obra/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=private-engineering-quantities-budget 1/4 sampled pages fail: /conteudos/comparar-propostas-execucao-obra/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
           "severity": "warn"
         },
         {
@@ -444,21 +589,28 @@
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_public_safe_failed",
-          "excerpt": "family=editorial-library 3/6 sampled pages fail: machine pattern faq_doc_caso_de; machine pattern faq_doc_caso_de",
+          "excerpt": "family=editorial-library 1/6 sampled pages fail: machine pattern faq_doc_caso_de",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "conteudos/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=editorial-library 2/6 sampled pages fail: /conteudos/como-contratar-engenheiro/: 1 concrete specifics (min 3); /conteudos/recuperar-contrato-obra-publica-problematico/: 2 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_caveats_preserved_failed",
-          "excerpt": "family=editorial-library 1/6 sampled pages fail: /conteudos/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "excerpt": "family=editorial-library 2/6 sampled pages fail: /conteudos/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried; /conteudos/gestao-contrato-obra-publica-indicadores/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_named_gate_verdict_failed",
-          "excerpt": "family=editorial-library 3/6 sampled pages fail: seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite; seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite",
+          "excerpt": "family=editorial-library 1/6 sampled pages fail: seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite",
           "severity": "warn"
         },
         {
@@ -486,7 +638,7 @@
           "gate": "archetype_editorial_ready",
           "path": "guias-contratos-obras/index.html",
           "reason": "archetype_named_gate_verdict_failed",
-          "excerpt": "family=guias-contratos-obras 3/5 sampled pages fail: data/editorial/EDITORIAL-REGISTRY.json = EDITORIAL_REVIEWED (awaiting named human approval); data/editorial/EDITORIAL-REGISTRY.json = EDITORIAL_REVIEWED (awaiting named human approval)",
+          "excerpt": "family=guias-contratos-obras 3/5 sampled pages fail: data/editorial/EDITORIAL-REGISTRY.json = MIGRATED (awaiting named human approval); data/editorial/EDITORIAL-REGISTRY.json = MIGRATED (awaiting named human approval)",
           "severity": "warn"
         },
         {
@@ -494,20 +646,6 @@
           "path": "lei-14133-obras/index.html",
           "reason": "archetype_answer_first_failed",
           "excerpt": "family=lei-14133-obras 1/6 sampled pages fail: /lei-14133-obras/reequilibrio-reajuste-repactuacao/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
-          "severity": "warn"
-        },
-        {
-          "gate": "archetype_editorial_ready",
-          "path": "lei-14133-obras/index.html",
-          "reason": "archetype_substantive_failed",
-          "excerpt": "family=lei-14133-obras 1/6 sampled pages fail: /lei-14133-obras/: 289 words",
-          "severity": "warn"
-        },
-        {
-          "gate": "archetype_editorial_ready",
-          "path": "lei-14133-obras/index.html",
-          "reason": "archetype_caveats_preserved_failed",
-          "excerpt": "family=lei-14133-obras 1/6 sampled pages fail: /lei-14133-obras/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
           "severity": "warn"
         },
         {
@@ -589,9 +727,23 @@
         },
         {
           "gate": "archetype_editorial_ready",
-          "path": "ferramentas/index.html",
+          "path": "ferramentas/analises-de-obra/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=analises-de-obra-workbench 1/1 sampled pages fail: /ferramentas/analises-de-obra/: 275 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/analises-de-obra/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=ferramentas-hub 1/1 sampled pages fail: /ferramentas/: 2 concrete specifics (min 3)",
+          "excerpt": "family=analises-de-obra-workbench 1/1 sampled pages fail: /ferramentas/analises-de-obra/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/analise-de-viga-continua/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=ferramentas 6/6 sampled pages fail: /ferramentas/analise-de-viga-continua/: 1 concrete specifics (min 3); /ferramentas/energia-solar-fotovoltaica/: 1 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -605,7 +757,7 @@
           "gate": "archetype_editorial_ready",
           "path": "analise-cnpj/r/index.html",
           "reason": "archetype_cta_subordinate_failed",
-          "excerpt": "family=live-intelligence-cnpj-result 1/1 sampled pages fail: /analise-cnpj/r/: CTA blocks are 37% of the visible text",
+          "excerpt": "family=live-intelligence-cnpj-result 1/1 sampled pages fail: /analise-cnpj/r/: CTA blocks are 36% of the visible text",
           "severity": "warn"
         },
         {
@@ -640,7 +792,7 @@
           "gate": "archetype_editorial_ready",
           "path": "inteligencia/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=inteligencia-mercado 6/6 sampled pages fail: /inteligencia/: 1 concrete specifics (min 3); /inteligencia/acompanhamento/: 1 concrete specifics (min 3)",
+          "excerpt": "family=inteligencia-mercado 6/6 sampled pages fail: /inteligencia/: 2 concrete specifics (min 3); /inteligencia/acompanhamento/: 2 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -668,7 +820,7 @@
           "gate": "archetype_editorial_ready",
           "path": "assets/data-desk/valor-tipico-contratos-pavimentacao-sc/v1/index.html",
           "reason": "archetype_substantive_failed",
-          "excerpt": "family=data-desk-citation-kit 1/1 sampled pages fail: /assets/data-desk/valor-tipico-contratos-pavimentacao-sc/v1/: 256 words",
+          "excerpt": "family=data-desk-citation-kit 1/1 sampled pages fail: /assets/data-desk/valor-tipico-contratos-pavimentacao-sc/v1/: 243 words",
           "severity": "warn"
         },
         {
@@ -696,7 +848,7 @@
           "gate": "archetype_editorial_ready",
           "path": "compatibilizacao-projetos-engenharia/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=engineering-projects-coordination-clash 1/1 sampled pages fail: /compatibilizacao-projetos-engenharia/: 0 concrete specifics (min 3)",
+          "excerpt": "family=engineering-projects-coordination-clash 1/1 sampled pages fail: /compatibilizacao-projetos-engenharia/: 1 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -710,7 +862,7 @@
           "gate": "archetype_editorial_ready",
           "path": "revisao-tecnica-projetos-engenharia/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=private-engineering-project-review 1/1 sampled pages fail: /revisao-tecnica-projetos-engenharia/: 0 concrete specifics (min 3)",
+          "excerpt": "family=private-engineering-project-review 1/1 sampled pages fail: /revisao-tecnica-projetos-engenharia/: 1 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -724,7 +876,14 @@
           "gate": "archetype_editorial_ready",
           "path": "projetos-complementares-engenharia/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=complementary-engineering-elaboration 1/1 sampled pages fail: /projetos-complementares-engenharia/: 0 concrete specifics (min 3)",
+          "excerpt": "family=complementary-engineering-elaboration 1/1 sampled pages fail: /projetos-complementares-engenharia/: 1 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "projetos-complementares-engenharia/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=complementary-engineering-elaboration 1/1 sampled pages fail: /projetos-complementares-engenharia/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
           "severity": "warn"
         },
         {
@@ -745,14 +904,14 @@
           "gate": "archetype_editorial_ready",
           "path": "inspecao-diagnostico-edificacoes/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=inspecao-diagnostico-edificacoes 1/1 sampled pages fail: /inspecao-diagnostico-edificacoes/: 0 concrete specifics (min 3)",
+          "excerpt": "family=inspecao-diagnostico-edificacoes 1/1 sampled pages fail: /inspecao-diagnostico-edificacoes/: 1 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
-          "path": "assistencia-tecnica-pericial-engenharia/index.html",
-          "reason": "archetype_specific_value_failed",
-          "excerpt": "family=assistencia-tecnica-pericial-engenharia 1/1 sampled pages fail: /assistencia-tecnica-pericial-engenharia/: 0 concrete specifics (min 3)",
+          "path": "seguranca-trabalho-apoio-tecnico/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=seguranca-trabalho-apoio-tecnico 1/1 sampled pages fail: /seguranca-trabalho-apoio-tecnico/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
           "severity": "warn"
         },
         {
@@ -786,6 +945,13 @@
         {
           "gate": "archetype_editorial_ready",
           "path": "terceirizacao-documentacao-sst/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=terceirizacao-documentacao-sst 1/1 sampled pages fail: /terceirizacao-documentacao-sst/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "terceirizacao-documentacao-sst/index.html",
           "reason": "archetype_specific_value_failed",
           "excerpt": "family=terceirizacao-documentacao-sst 1/1 sampled pages fail: /terceirizacao-documentacao-sst/: 1 concrete specifics (min 3)",
           "severity": "warn"
@@ -793,8 +959,29 @@
         {
           "gate": "archetype_editorial_ready",
           "path": "como-trabalhamos/index.html",
+          "reason": "archetype_public_safe_failed",
+          "excerpt": "family=engineering-projects-commercial-architecture 1/6 sampled pages fail: abandoned entity in visible copy: 'AVCB'",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "como-trabalhamos/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=engineering-projects-commercial-architecture 6/6 sampled pages fail: /como-trabalhamos/: 0 concrete specifics (min 3); /empresa/: 0 concrete specifics (min 3)",
+          "excerpt": "family=engineering-projects-commercial-architecture 6/6 sampled pages fail: /como-trabalhamos/: 0 concrete specifics (min 3); /laudo-estrutural/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "como-trabalhamos/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=engineering-projects-commercial-architecture 2/6 sampled pages fail: /laudo-estrutural/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried; /projeto-prevencao-incendio/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "avaliacao-imoveis-urbanos/inferencia/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=modela-pro 1/1 sampled pages fail: /avaliacao-imoveis-urbanos/inferencia/: 0 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -806,28 +993,199 @@
         },
         {
           "gate": "archetype_editorial_ready",
-          "path": "assistencia-tecnica-pericia-trabalhista/index.html",
+          "path": "ferramentas/converter-shp-geojson/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=ferramentas-modelos-mapas-vistoria 2/6 sampled pages fail: /ferramentas/converter-shp-geojson/: first 3 paragraphs are shorter than 120 chars or open with a CTA; /ferramentas/criador-tour-360/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/converter-shp-geojson/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=ferramentas-modelos-mapas-vistoria 4/6 sampled pages fail: /ferramentas/criador-tour-360/: 290 words; /ferramentas/diagrama-fluxo-de-obra/: 213 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/converter-shp-geojson/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=assistencia-tecnica-pericia-trabalhista 1/1 sampled pages fail: /assistencia-tecnica-pericia-trabalhista/: 1 concrete specifics (min 3)",
+          "excerpt": "family=ferramentas-modelos-mapas-vistoria 6/6 sampled pages fail: /ferramentas/converter-shp-geojson/: 2 concrete specifics (min 3); /ferramentas/criador-tour-360/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/converter-shp-geojson/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=ferramentas-modelos-mapas-vistoria 1/6 sampled pages fail: /ferramentas/converter-shp-geojson/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/diagrama-fluxo-de-obra/runtime/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=ferramentas-aec-runtime 4/6 sampled pages fail: /ferramentas/diagrama-fluxo-de-obra/runtime/: no <p> in <main>; opening is 24 chars; /ferramentas/geoportal/runtime/: no <p> in <main>; opening is 0 chars",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/diagrama-fluxo-de-obra/runtime/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=ferramentas-aec-runtime 6/6 sampled pages fail: /ferramentas/diagrama-fluxo-de-obra/runtime/: 3 words; /ferramentas/geoportal/runtime/: 0 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "ferramentas/diagrama-fluxo-de-obra/runtime/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=ferramentas-aec-runtime 6/6 sampled pages fail: /ferramentas/diagrama-fluxo-de-obra/runtime/: 0 concrete specifics (min 3); /ferramentas/geoportal/runtime/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "bim/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=ferramentas-e-guias-bim 1/6 sampled pages fail: /cad/aplicativos/: 2 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "bim/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=ferramentas-e-guias-bim 2/6 sampled pages fail: /bim/guias/pdf-escaneado-para-dwg/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried; /cad/aplicativos/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "bim/web/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=bim-aplicativos 2/6 sampled pages fail: /bim/web/: first 3 paragraphs are shorter than 120 chars or open with a CTA; /bim/web/cad.html: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "bim/web/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=bim-aplicativos 4/6 sampled pages fail: /bim/web/cad.html: 158 words; /bim/web/comparar.html: 249 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "bim/web/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=bim-aplicativos 6/6 sampled pages fail: /bim/web/: 0 concrete specifics (min 3); /bim/web/cad.html: 1 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "bim/fotogrametria/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=bim-laboratorio-fotos 1/1 sampled pages fail: /bim/fotogrametria/: 87 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "bim/fotogrametria/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=bim-laboratorio-fotos 1/1 sampled pages fail: /bim/fotogrametria/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "projetos-prontos/condicoes/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=ready_projects_terms 1/1 sampled pages fail: /projetos-prontos/condicoes/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "projetos-prontos/pedidos/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=ready_projects_orders 1/1 sampled pages fail: /projetos-prontos/pedidos/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "projetos-prontos/pedidos/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=ready_projects_orders 1/1 sampled pages fail: /projetos-prontos/pedidos/: 104 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "cad/freecad/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=cad-freecad-aplicativo 1/1 sampled pages fail: /cad/freecad/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "cad/freecad/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=cad-freecad-aplicativo 1/1 sampled pages fail: /cad/freecad/: 116 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "cad/freecad/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=cad-freecad-aplicativo 1/1 sampled pages fail: /cad/freecad/: 0 concrete specifics (min 3)",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "cad/freecad/creditos.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=cad-freecad-fontes-licencas 1/1 sampled pages fail: /cad/freecad/creditos.html: 204 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "noticias/contratos-publicos/index.html",
+          "reason": "archetype_substantive_failed",
+          "excerpt": "family=noticias-contratos-publicos 1/1 sampled pages fail: /noticias/contratos-publicos/: 109 words",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "noticias/contratos-publicos/index.html",
+          "reason": "archetype_specific_value_failed",
+          "excerpt": "family=noticias-contratos-publicos 1/1 sampled pages fail: /noticias/contratos-publicos/: 0 concrete specifics (min 3)",
           "severity": "warn"
         }
       ],
       "stats": {
         "schema": "indexation-evidence-v1",
-        "families": 55,
-        "archetype_ready": 10,
-        "archetype_not_ready": 45,
+        "families": 73,
+        "archetype_ready": 15,
+        "archetype_not_ready": 58,
         "materially_rejected": [],
         "materially_rejected_blocking": [],
         "materially_rejected_debt_tracked": [],
         "verdicts": {
+          "marketplace-engenharia": {
+            "ready": true,
+            "sample": [
+              "/profissionais/"
+            ],
+            "blocking": [],
+            "material": []
+          },
+          "radar-mercado-publico": {
+            "ready": false,
+            "sample": [
+              "/ferramentas/radar-mercado-publico/"
+            ],
+            "blocking": [
+              "specific_value"
+            ],
+            "material": []
+          },
           "triagem-tecnica": {
             "ready": false,
             "sample": [
               "/triagem-tecnica/"
             ],
             "blocking": [
-              "substantive",
               "specific_value"
             ],
             "material": []
@@ -861,6 +1219,28 @@
             ],
             "material": []
           },
+          "software-sob-medida-engenharia": {
+            "ready": false,
+            "sample": [
+              "/servicos/software-sob-medida-engenharia/"
+            ],
+            "blocking": [
+              "specific_value",
+              "caveats_preserved"
+            ],
+            "material": []
+          },
+          "guias-automacao-engenharia": {
+            "ready": false,
+            "sample": [
+              "/conteudos/automacao-cad-bim/",
+              "/conteudos/automatizar-planilhas-de-engenharia/"
+            ],
+            "blocking": [
+              "specific_value"
+            ],
+            "material": []
+          },
           "private-engineering-quantities-budget": {
             "ready": false,
             "sample": [
@@ -870,7 +1250,8 @@
               "/quantitativos-orcamento-obras/"
             ],
             "blocking": [
-              "specific_value"
+              "specific_value",
+              "caveats_preserved"
             ],
             "material": []
           },
@@ -940,14 +1321,15 @@
             "ready": false,
             "sample": [
               "/conteudos/",
-              "/conteudos/como-provar-atraso-obra-publica/",
-              "/conteudos/demolicao-nao-prevista-obra-publica/",
-              "/conteudos/glosa-por-qualidade-obra-publica/",
-              "/conteudos/ordem-paralisacao-obra-publica-custos/",
-              "/conteudos/recurso-inabilitacao-tecnica-licitacao/"
+              "/conteudos/como-contratar-engenheiro/",
+              "/conteudos/defesa-processo-sancionador-contrato-publico/",
+              "/conteudos/gestao-contrato-obra-publica-indicadores/",
+              "/conteudos/orcamento-sigiloso-licitacao-obra/",
+              "/conteudos/recuperar-contrato-obra-publica-problematico/"
             ],
             "blocking": [
               "public_safe",
+              "specific_value",
               "caveats_preserved",
               "named_gate_verdict"
             ],
@@ -982,8 +1364,6 @@
             ],
             "blocking": [
               "answer_first",
-              "substantive",
-              "caveats_preserved",
               "named_gate_verdict"
             ],
             "material": []
@@ -1097,24 +1477,37 @@
             "material": []
           },
           "ferramentas-hub": {
-            "ready": false,
+            "ready": true,
             "sample": [
               "/ferramentas/"
             ],
+            "blocking": [],
+            "material": []
+          },
+          "analises-de-obra-workbench": {
+            "ready": false,
+            "sample": [
+              "/ferramentas/analises-de-obra/"
+            ],
             "blocking": [
+              "substantive",
               "specific_value"
             ],
             "material": []
           },
           "ferramentas": {
-            "ready": true,
+            "ready": false,
             "sample": [
-              "/ferramentas/checklist-reequilibrio/",
-              "/ferramentas/diagnostico-defesa-margem/",
-              "/ferramentas/limite-acrescimos-supressoes/",
-              "/ferramentas/matriz-atraso-obra/"
+              "/ferramentas/analise-de-viga-continua/",
+              "/ferramentas/energia-solar-fotovoltaica/",
+              "/ferramentas/planilhas/aco-armaduras/",
+              "/ferramentas/planilhas/energia-payback-simples/",
+              "/ferramentas/planilhas/obra-reajuste-indice/",
+              "/ferramentas/planilhas/topografia-declividade/"
             ],
-            "blocking": [],
+            "blocking": [
+              "specific_value"
+            ],
             "material": []
           },
           "live-intelligence-cnpj-tool": {
@@ -1307,7 +1700,8 @@
               "/projetos-complementares-engenharia/"
             ],
             "blocking": [
-              "specific_value"
+              "specific_value",
+              "caveats_preserved"
             ],
             "material": []
           },
@@ -1319,6 +1713,14 @@
             "blocking": [
               "specific_value"
             ],
+            "material": []
+          },
+          "laudo-de-reforma": {
+            "ready": true,
+            "sample": [
+              "/conteudos/laudo-de-reforma/"
+            ],
+            "blocking": [],
             "material": []
           },
           "engenharia-condominios": {
@@ -1342,13 +1744,11 @@
             "material": []
           },
           "assistencia-tecnica-pericial-engenharia": {
-            "ready": false,
+            "ready": true,
             "sample": [
               "/assistencia-tecnica-pericial-engenharia/"
             ],
-            "blocking": [
-              "specific_value"
-            ],
+            "blocking": [],
             "material": []
           },
           "seguranca-trabalho-apoio-tecnico": {
@@ -1357,6 +1757,7 @@
               "/seguranca-trabalho-apoio-tecnico/"
             ],
             "blocking": [
+              "answer_first",
               "specific_value"
             ],
             "material": []
@@ -1397,6 +1798,7 @@
               "/terceirizacao-documentacao-sst/"
             ],
             "blocking": [
+              "answer_first",
               "specific_value"
             ],
             "material": []
@@ -1405,11 +1807,23 @@
             "ready": false,
             "sample": [
               "/como-trabalhamos/",
-              "/empresa/",
+              "/laudo-estrutural/",
               "/projeto-estrutura-metalica/",
-              "/projeto-hidrossanitario/",
+              "/projeto-prevencao-incendio/",
               "/projetos/coordenacao-multidisciplinar/",
-              "/projetos/infraestrutura/"
+              "/projetos/instalacoes/"
+            ],
+            "blocking": [
+              "public_safe",
+              "specific_value",
+              "caveats_preserved"
+            ],
+            "material": []
+          },
+          "modela-pro": {
+            "ready": false,
+            "sample": [
+              "/avaliacao-imoveis-urbanos/inferencia/"
             ],
             "blocking": [
               "specific_value"
@@ -1427,11 +1841,150 @@
             "material": []
           },
           "assistencia-tecnica-pericia-trabalhista": {
-            "ready": false,
+            "ready": true,
             "sample": [
               "/assistencia-tecnica-pericia-trabalhista/"
             ],
+            "blocking": [],
+            "material": []
+          },
+          "ferramentas-modelos-mapas-vistoria": {
+            "ready": false,
+            "sample": [
+              "/ferramentas/converter-shp-geojson/",
+              "/ferramentas/criador-tour-360/",
+              "/ferramentas/diagrama-fluxo-de-obra/",
+              "/ferramentas/geoportal/",
+              "/ferramentas/organizar-pranchas-pdf/",
+              "/ferramentas/visualizador-nuvem-pontos/"
+            ],
             "blocking": [
+              "answer_first",
+              "substantive",
+              "specific_value",
+              "caveats_preserved"
+            ],
+            "material": []
+          },
+          "ferramentas-aec-runtime": {
+            "ready": false,
+            "sample": [
+              "/ferramentas/diagrama-fluxo-de-obra/runtime/",
+              "/ferramentas/geoportal/runtime/",
+              "/ferramentas/geoportal/runtime/views/florianopolis/",
+              "/ferramentas/geoportal/runtime/views/sao-jose/",
+              "/ferramentas/medir-planta-pdf/workbench/",
+              "/ferramentas/modelador-parametrico-3d/ambiente-leve/"
+            ],
+            "blocking": [
+              "answer_first",
+              "substantive",
+              "specific_value"
+            ],
+            "material": []
+          },
+          "ferramentas-e-guias-bim": {
+            "ready": false,
+            "sample": [
+              "/bim/",
+              "/bim/guias/dwg-para-ifc-paredes/",
+              "/bim/guias/pdf-escaneado-para-dwg/",
+              "/bim/guias/quantitativos-ifc-para-excel/",
+              "/cad/aplicativos/",
+              "/cad/guias/escala-e-unidade-do-dwg/"
+            ],
+            "blocking": [
+              "specific_value",
+              "caveats_preserved"
+            ],
+            "material": []
+          },
+          "bim-aplicativos": {
+            "ready": false,
+            "sample": [
+              "/bim/web/",
+              "/bim/web/cad.html",
+              "/bim/web/comparar.html",
+              "/bim/web/fotogrametria.html",
+              "/bim/web/modelagem.html",
+              "/bim/web/regua.html"
+            ],
+            "blocking": [
+              "answer_first",
+              "substantive",
+              "specific_value"
+            ],
+            "material": []
+          },
+          "bim-laboratorio-fotos": {
+            "ready": false,
+            "sample": [
+              "/bim/fotogrametria/"
+            ],
+            "blocking": [
+              "substantive",
+              "specific_value"
+            ],
+            "material": []
+          },
+          "ready_projects": {
+            "ready": true,
+            "sample": [
+              "/projetos-prontos/"
+            ],
+            "blocking": [],
+            "material": []
+          },
+          "ready_projects_terms": {
+            "ready": false,
+            "sample": [
+              "/projetos-prontos/condicoes/"
+            ],
+            "blocking": [
+              "caveats_preserved"
+            ],
+            "material": []
+          },
+          "ready_projects_orders": {
+            "ready": false,
+            "sample": [
+              "/projetos-prontos/pedidos/"
+            ],
+            "blocking": [
+              "answer_first",
+              "substantive"
+            ],
+            "material": []
+          },
+          "cad-freecad-aplicativo": {
+            "ready": false,
+            "sample": [
+              "/cad/freecad/"
+            ],
+            "blocking": [
+              "answer_first",
+              "substantive",
+              "specific_value"
+            ],
+            "material": []
+          },
+          "cad-freecad-fontes-licencas": {
+            "ready": false,
+            "sample": [
+              "/cad/freecad/creditos.html"
+            ],
+            "blocking": [
+              "substantive"
+            ],
+            "material": []
+          },
+          "noticias-contratos-publicos": {
+            "ready": false,
+            "sample": [
+              "/noticias/contratos-publicos/"
+            ],
+            "blocking": [
+              "substantive",
               "specific_value"
             ],
             "material": []
@@ -1442,13 +1995,6 @@
     "instance_index_ready": {
       "ok": true,
       "findings": [
-        {
-          "gate": "instance_index_ready",
-          "path": "index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/ blocking=freshness,citable_source",
-          "severity": "warn"
-        },
         {
           "gate": "instance_index_ready",
           "path": "analises-contratos-publicos/index.html",
@@ -1465,9 +2011,9 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "assistencia-tecnica-pericial-engenharia/index.html",
+          "path": "avaliacao-imoveis-urbanos/inferencia/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/assistencia-tecnica-pericial-engenharia/ blocking=freshness",
+          "excerpt": "/avaliacao-imoveis-urbanos/inferencia/ blocking=freshness",
           "severity": "warn"
         },
         {
@@ -1475,13 +2021,6 @@
           "path": "comercial/termos-diagnostico-b2g/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/comercial/termos-diagnostico-b2g/ blocking=freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "compatibilizacao-projetos-engenharia/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/compatibilizacao-projetos-engenharia/ blocking=freshness",
           "severity": "warn"
         },
         {
@@ -1496,6 +2035,27 @@
           "path": "conteudos/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/cadastro-profissional-engenharia-confenge/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/cadastro-profissional-engenharia-confenge/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/caminho-critico-cronograma-exemplo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/caminho-critico-cronograma-exemplo/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/como-contratar-engenheiro/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/como-contratar-engenheiro/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -1517,6 +2077,13 @@
           "path": "conteudos/documentos-para-levantamento-quantitativos/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/documentos-para-levantamento-quantitativos/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/ferramentas-gratis-creditos-indicacao/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/ferramentas-gratis-creditos-indicacao/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -1549,6 +2116,489 @@
         },
         {
           "gate": "instance_index_ready",
+          "path": "ferramentas/comparador-cronogramas/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/comparador-cronogramas/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/comparador-geometrico-ifc/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/comparador-geometrico-ifc/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/converter-shp-geojson/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/converter-shp-geojson/ blocking=freshness,citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/criador-tour-360/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/criador-tour-360/ blocking=freshness,citable_source,archetype_completeness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/croqui-de-obra/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/croqui-de-obra/ blocking=freshness,citable_source,archetype_completeness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/diagrama-fluxo-de-obra/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/diagrama-fluxo-de-obra/ blocking=freshness,citable_source,archetype_completeness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/editor-ifc/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/editor-ifc/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/editor-svg/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/editor-svg/ blocking=freshness,citable_source,archetype_completeness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/epanet-inp/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/epanet-inp/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/federacao-bcf/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/federacao-bcf/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/geoportal/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/geoportal/ blocking=citable_source,archetype_completeness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/georreferenciador-ifc/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/georreferenciador-ifc/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/gerador-etp/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/gerador-etp/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/inventario-ifc/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/inventario-ifc/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/medir-planta-pdf/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/medir-planta-pdf/ blocking=freshness,citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/organizar-pranchas-pdf/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/organizar-pranchas-pdf/ blocking=freshness,citable_source,archetype_completeness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/aco-armaduras/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/aco-armaduras/ blocking=freshness,record_specific_content",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/aquecimento-agua-potencia/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/aquecimento-agua-potencia/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/aterro-compactado/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/aterro-compactado/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/canal-retangular/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/canal-retangular/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/concreto-volume/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/concreto-volume/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/corte-aterro-secoes/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/corte-aterro-secoes/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/drenagem-metodo-racional/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/drenagem-metodo-racional/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/eletrica-correcao-fator-potencia/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/eletrica-correcao-fator-potencia/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/eletrica-corrente-trifasica/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/eletrica-corrente-trifasica/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/eletrica-curto-teorico/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/eletrica-curto-teorico/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/eletrica-potencia-motor/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/eletrica-potencia-motor/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/eletrica-queda-tensao-monofasica/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/eletrica-queda-tensao-monofasica/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/eletrica-queda-tensao-trifasica/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/eletrica-queda-tensao-trifasica/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/energia-payback-simples/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/energia-payback-simples/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/escada-geometria/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/escada-geometria/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/esgoto-vazao-contribuicao/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/esgoto-vazao-contribuicao/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/fotovoltaico-dimensionamento/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/fotovoltaico-dimensionamento/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/fotovoltaico-geracao/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/fotovoltaico-geracao/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/galeria-manning/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/galeria-manning/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/hvac-carga-estimativa/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/hvac-carga-estimativa/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/hvac-vazao-ar-sensivel/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/hvac-vazao-ar-sensivel/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/iluminacao-metodo-lumens/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/iluminacao-metodo-lumens/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/laje-faixa/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/laje-faixa/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/muro-empuxo-ativo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/muro-empuxo-ativo/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/obra-indice-produtividade/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/obra-indice-produtividade/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/obra-lucro-contribuicao/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/obra-lucro-contribuicao/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/obra-reajuste-indice/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/obra-reajuste-indice/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/obra-valor-agregado/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/obra-valor-agregado/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/pavimento-asfalto/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/pavimento-asfalto/ blocking=freshness,record_specific_content",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/perda-darcy-weisbach/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/perda-darcy-weisbach/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/perda-hazen-williams/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/perda-hazen-williams/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/perda-singular/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/perda-singular/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/pilar-tensao-media/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/pilar-tensao-media/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/potencia-bombeamento/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/potencia-bombeamento/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/pressao-hidrostatica/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/pressao-hidrostatica/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/reservatorio-consumo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/reservatorio-consumo/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/sapata-pressao/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/sapata-pressao/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/secao-retangular/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/secao-retangular/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/secao-t/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/secao-t/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/topografia-declividade/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/topografia-declividade/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/transmitancia-multicamadas/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/transmitancia-multicamadas/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/velocidade-tubulacao/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/velocidade-tubulacao/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/viabilidade-valor-presente/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/viabilidade-valor-presente/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/viga-bi-apoiada/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/viga-bi-apoiada/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/planilhas/viga-carga-pontual/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/planilhas/viga-carga-pontual/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/plantas-cortes-ifc/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/plantas-cortes-ifc/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/quantitativos-dxf/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/quantitativos-dxf/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/radar-mercado-publico/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/radar-mercado-publico/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/radier-solo-elastico/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/radier-solo-elastico/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/relatorio-fotografico-vistoria/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/relatorio-fotografico-vistoria/ blocking=freshness,citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/visualizador-nuvem-pontos/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/visualizador-nuvem-pontos/ blocking=official_live,freshness,citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "ferramentas/visualizador-step-iges/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/ferramentas/visualizador-step-iges/ blocking=freshness,citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
           "path": "guias-contratos-obras/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/guias-contratos-obras/ blocking=freshness,archetype_completeness",
@@ -1563,27 +2613,6 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "inspecao-diagnostico-edificacoes/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/inspecao-diagnostico-edificacoes/ blocking=freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "inteligencia/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/inteligencia/ blocking=freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "inteligencia/acompanhamento/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/inteligencia/acompanhamento/ blocking=freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
           "path": "inteligencia/concorrencia/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/inteligencia/concorrencia/ blocking=freshness",
@@ -1591,23 +2620,9 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "inteligencia/mercados/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/inteligencia/mercados/ blocking=freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
           "path": "inteligencia/orgaos/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/inteligencia/orgaos/ blocking=freshness,record_specific_content",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "inteligencia/pesquisa-sob-encomenda/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/inteligencia/pesquisa-sob-encomenda/ blocking=freshness",
           "severity": "warn"
         },
         {
@@ -1621,7 +2636,7 @@
           "gate": "instance_index_ready",
           "path": "lei-14133-obras/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/lei-14133-obras/ blocking=freshness,archetype_completeness",
+          "excerpt": "/lei-14133-obras/ blocking=freshness",
           "severity": "warn"
         },
         {
@@ -1654,9 +2669,9 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "projetos-complementares-engenharia/index.html",
+          "path": "projeto-prevencao-incendio/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/projetos-complementares-engenharia/ blocking=freshness",
+          "excerpt": "/projeto-prevencao-incendio/ blocking=public_safe",
           "severity": "warn"
         },
         {
@@ -1682,13 +2697,6 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "revisao-tecnica-projetos-engenharia/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/revisao-tecnica-projetos-engenharia/ blocking=freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
           "path": "servicos-obras-publicas/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/servicos-obras-publicas/ blocking=freshness",
@@ -1705,31 +2713,32 @@
           "gate": "instance_index_ready",
           "path": "triagem-tecnica/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/triagem-tecnica/ blocking=citable_source,archetype_completeness",
+          "excerpt": "/triagem-tecnica/ blocking=citable_source",
           "severity": "warn"
         }
       ],
       "stats": {
         "schema": "indexation-evidence-v1",
-        "scanned": 256,
-        "noindex": 130,
-        "instance_index_ready": 88,
+        "scanned": 395,
+        "noindex": 131,
+        "instance_index_ready": 161,
         "index_ready_but_noindex": [],
-        "indexable_without_evidence": 38,
+        "indexable_without_evidence": 103,
         "indexable_publication_holds": [],
         "noindex_without_reason": [],
         "candidate_noindex_pending_family_activation": [],
         "blocking_subgates": {
-          "named_gate_verdict": 108,
-          "public_safe": 98,
-          "freshness": 51,
-          "citable_source": 20,
-          "archetype_completeness": 17,
-          "self_canonical": 12,
+          "freshness": 137,
+          "named_gate_verdict": 82,
+          "public_safe": 72,
+          "citable_source": 61,
+          "archetype_completeness": 45,
+          "self_canonical": 28,
+          "record_specific_content": 17,
           "no_cannibalization": 11,
-          "record_specific_content": 5,
-          "not_redirect_source": 2,
-          "official_live": 1
+          "not_redirect_source": 7,
+          "materially_distinct_grain": 6,
+          "official_live": 2
         }
       }
     }

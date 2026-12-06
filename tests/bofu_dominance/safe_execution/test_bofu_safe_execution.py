@@ -34,9 +34,12 @@ PAGES = (
     "acompanhamento-contratos-obras",
 )
 
+# A frase de tarefa é o trecho comum a título, H1 e WebPage.name. Desde 05/12/2026
+# os títulos têm até 60 caracteres; o detalhe de cada tarefa segue no H1 e é
+# cobrado pelos termos de fronteira na primeira dobra.
 JOB = {
     "defesa-margem-contratos-publicos": {
-        "phrase": "detecção, documentação, cálculo e decisão",
+        "phrase": "Defesa de margem em contratos públicos",
         "frontier": ("detecção", "documentação", "cálculo", "decisão"),
     },
     "atrasos-prorrogacao-obras-publicas": {
@@ -44,11 +47,11 @@ JOB = {
         "frontier": ("causa", "responsabilidade", "caminho crítico", "registro contemporâneo"),
     },
     "defesa-tecnica-contratos-publicos": {
-        "phrase": "notificação, multa e sanção",
+        "phrase": "multa e sanção",
         "frontier": ("notificação", "multa", "sanção"),
     },
     "acompanhamento-contratos-obras": {
-        "phrase": "rotina preventiva",
+        "phrase": "Acompanhamento de contratos de obras públicas",
         "frontier": ("rotina preventiva", "recorrente"),
     },
 }

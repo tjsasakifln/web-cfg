@@ -145,12 +145,12 @@ def test_project_page_index_wraps_before_labels_can_leave_the_viewport() -> None
         in tablet_rules
     )
 
-    # The thirteen editorial project pages declare a section index. The two
+    # The eighteen editorial project pages declare a section index. The two
     # ready-project catalogue/conditions pages share the visual sheet but do
     # not declare that editorial component, so use the owning page contract.
     project_contract = json.loads((ROOT / "data/projects/project-pages.v1.json").read_text(encoding="utf-8"))
     project_pages = [ROOT / row["route"].strip("/") / "index.html" for row in project_contract["pages"]]
-    assert len(project_pages) == 13
+    assert len(project_pages) == len(set(project_pages)) == 18
     for path in project_pages:
         html = path.read_text(encoding="utf-8")
         match = re.search(

@@ -1,7 +1,12 @@
+import saxes from '../../ferramentas/editor-svg/vendor/saxes-6.0.0.browser.mjs';
+
 const KML_NS = 'http://www.opengis.net/kml/2.2';
-const children = (node, tag) => Array.from(node?.children ?? []).filter(x => x.localName === tag);
+const KML_NAMESPACES = new Set(['', KML_NS, 'http://earth.google.com/kml/2.0', 'http://earth.google.com/kml/2.1']);
+const GX_NS = 'http://www.google.com/kml/ext/2.2';
+const children = (node, tag) => (node?.elements ?? []).filter(x => x.localName === tag && x.namespace === node.namespace);
 const first = (node, tag) => children(node, tag)[0];
-const textOf = (node, tag) => first(node, tag)?.textContent?.trim() || '';
+const textValue = node => node?.content.map(part => typeof part === 'string' ? part : textValue(part)).join('') ?? '';
+const textOf = (node, tag) => textValue(first(node, tag)).trim();
 const scalar = (value) => typeof value === 'number' || typeof value === 'boolean' || typeof value === 'string';
 const xmlEscape = (text) => String(text).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);
 const coordinateFormat = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
@@ -13,11 +18,50 @@ function position(src) {
   return src.slice(0,2);
 }
 
-export function parseKml(source, parser = new DOMParser()) {
-  if (typeof source !== 'string' || /<!\s*(DOCTYPE|ENTITY)/i.test(source)) throw new Error('O KML contém uma declaração XML não suportada.');
-  const doc = parser.parseFromString(source, 'text/xml');
-  if (doc.documentElement?.localName !== 'kml' || doc.getElementsByTagNameNS('*','parsererror').length) throw new Error('Não foi possível ler o XML como KML.');
-  if (doc.getElementsByTagNameNS('*','NetworkLink').length) throw new Error('Remova os links externos (NetworkLink) e salve as feições no arquivo.');
+function readPlacemarks(source) {
+  const invalid = () => { throw new Error('Não foi possível ler o XML como KML.'); };
+  if (typeof source !== 'string') invalid();
+  if (source.length > 5 * 1024 * 1024) throw new RangeError('Escolha um arquivo KML com até 5 MiB.');
+
+  // Interpret XML as data only. No browser DOM nodes are created or attached.
+  const parser = new saxes.SaxesParser({ xmlns: true });
+  const stack = [];
+  const marks = [];
+  let namespace;
+  let count = 0;
+  parser.on('error', invalid);
+  parser.on('doctype', () => { throw new Error('O KML contém uma declaração XML não suportada.'); });
+  parser.on('opentag', ({ local, uri, attributes }) => {
+    if (++count > 100000 || stack.length >= 128) throw new RangeError('O KML tem uma estrutura XML grande demais.');
+    if (!stack.length) {
+      if (local !== 'kml' || !KML_NAMESPACES.has(uri)) invalid();
+      namespace = uri;
+    }
+    if (local === 'NetworkLink') throw new Error('Remova os links externos (NetworkLink) e salve as feições no arquivo.');
+
+    const node = { localName: local, namespace: uri, name: attributes.name?.value, elements: [], content: [] };
+    const parent = stack.at(-1);
+    if (parent) {
+      parent.elements.push(node);
+      parent.content.push(node);
+    }
+    if (local === 'Placemark' && uri === namespace) {
+      marks.push(node);
+      if (marks.length > 2500) throw new RangeError('O KML deve conter de 1 a 2.500 marcas (Placemark).');
+    }
+    stack.push(node);
+  });
+  parser.on('closetag', () => { stack.pop(); });
+  const addText = value => { stack.at(-1)?.content.push(value); };
+  parser.on('text', addText);
+  parser.on('cdata', addText);
+  parser.write(source).close();
+  if (!marks.length) throw new RangeError('O KML deve conter de 1 a 2.500 marcas (Placemark).');
+  return marks;
+}
+
+export function parseKml(source) {
+  const marks = readPlacemarks(source);
   let vertices = 0;
   const coords = (node) => {
     const text = textOf(node, 'coordinates');
@@ -34,10 +78,10 @@ export function parseKml(source, parser = new DOMParser()) {
     if (c.length < 4 || !samePoint(c[0],c.at(-1))) throw new Error('Feche os anéis do polígono no arquivo de origem.');
     return c;
   }
-  const nodes = Array.from(doc.getElementsByTagNameNS('*','Placemark'));
-  if (!nodes.length || nodes.length>2500) throw new RangeError('O KML deve conter de 1 a 2.500 marcas (Placemark).');
-  const features = nodes.map(placemark => {
-    const geometries = Array.from(placemark.children).filter(x=>['Point','LineString','Polygon','MultiGeometry','Model','Track','MultiTrack'].includes(x.localName));
+  const features = marks.map(placemark => {
+    const geometries = placemark.elements.filter(x=>
+      (x.namespace === placemark.namespace && ['Point','LineString','Polygon','MultiGeometry','Model','Track','MultiTrack'].includes(x.localName)) ||
+      (x.namespace === GX_NS && ['Track','MultiTrack'].includes(x.localName)));
     if (geometries.length !== 1) throw new Error('Use uma geometria de ponto, linha ou polígono por marca.');
     const [node] = geometries;
     let geometry;
@@ -61,9 +105,9 @@ export function parseKml(source, parser = new DOMParser()) {
     }
     const ex=first(placemark,'ExtendedData');
     for(const item of [...children(ex,'Data'),...children(ex,'SchemaData').flatMap(c=>children(c,'SimpleData'))]){
-      const key=item.getAttribute('name');
+      const key=item.name;
       if(key && key.length<=128 && !Object.hasOwn(props,key) && !['__proto__','prototype','constructor'].includes(key)){
-        props[key] = item.localName==='Data' ? textOf(item,'value') : item.textContent.trim();
+        props[key] = item.localName==='Data' ? textOf(item,'value') : textValue(item).trim();
       }
     }
     return {type:'Feature',properties:props,geometry};

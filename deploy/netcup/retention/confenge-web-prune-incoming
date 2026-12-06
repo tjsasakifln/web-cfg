@@ -1,9 +1,16 @@
 #!/usr/bin/python3
-"""Remove the oldest CONFENGE web release bundles only while free space is low.
+"""Bound the CONFENGE web release bundles kept on the host.
 
-Each deploy leaves a verified bundle in /opt/confenge-web/incoming/<sha>. They
-are rollback sources, so this job deletes as few as possible: it stops as soon
-as the filesystem that holds PostgreSQL has at least --target-free-bytes free.
+Each deploy leaves a verified bundle of about 1 GiB in
+/opt/confenge-web/incoming/<sha>. Only the releases still extracted under
+releases/ are rollback targets, so older bundles are dead weight. Two rules:
+
+- Surplus: bundles older than the --max-bundles most recent are always removed,
+  whatever the free space (2026-12-03: 35 bundles held 30 GiB while the
+  watermark alone was never reached).
+- Watermark: between --keep-newest and --max-bundles, the oldest are removed
+  only while the filesystem that holds PostgreSQL has less than
+  --target-free-bytes free, and removal stops as soon as the target is met.
 
 Never removed: the bundles of `current`, `rollback`, every release still
 extracted under releases/ (prune-extracted needs them), the --keep-newest most
@@ -31,7 +38,8 @@ GIB = 1024**3
 CRAWLER_FLOOR = 50 * GIB  # extra-cli storage-retention low_free
 DEFAULT_TARGET = 100 * GIB
 DEFAULT_ALARM = 64 * GIB  # the crawler floor plus about one day of growth
-DEFAULT_KEEP_NEWEST = 20
+DEFAULT_KEEP_NEWEST = 5
+DEFAULT_MAX_BUNDLES = 10
 EXIT_HEADROOM_ALARM = 75
 
 
@@ -54,10 +62,17 @@ def main():
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--target-free-bytes", type=int, default=DEFAULT_TARGET)
     parser.add_argument("--keep-newest", type=int, default=DEFAULT_KEEP_NEWEST)
+    parser.add_argument("--max-bundles", type=int, default=None,
+                        help="bundles kept while space allows (default: the larger of "
+                             f"{DEFAULT_MAX_BUNDLES} and --keep-newest)")
     parser.add_argument("--alarm-below-bytes", type=int, default=DEFAULT_ALARM)
     args = parser.parse_args()
     if args.target_free_bytes <= 0 or args.keep_newest < 1:
         raise SystemExit("target and keep-newest must be positive")
+    if args.max_bundles is None:
+        args.max_bundles = max(DEFAULT_MAX_BUNDLES, args.keep_newest)
+    if args.max_bundles < args.keep_newest:
+        raise SystemExit("max-bundles must not be below keep-newest")
     if not CRAWLER_FLOOR < args.alarm_below_bytes <= args.target_free_bytes:
         raise SystemExit("alarm must lie above the crawler floor and not above the target")
     prune(args)
@@ -97,6 +112,7 @@ def prune(args):
             bundles.append(path)
         bundles.sort(key=arrival, reverse=True)
         newest = {p.name for p in bundles[: args.keep_newest]}
+        retained = {p.name for p in bundles[: args.max_bundles]}
         candidates = [
             p for p in reversed(bundles)  # oldest first
             if p.name not in protected and p.name not in newest
@@ -105,26 +121,28 @@ def prune(args):
 
         before = free_bytes()
         plan, projected = [], before
-        for path in candidates:
-            if projected >= args.target_free_bytes:
+        for path in candidates:  # surplus bundles are the oldest, so they come first
+            surplus = path.name not in retained
+            if not surplus and projected >= args.target_free_bytes:
                 break
             size = sum(f.stat().st_blocks * 512 for f in path.iterdir() if f.is_file() and not f.is_symlink())
-            plan.append((path, size))
+            plan.append((path, size, surplus))
             projected += size
 
         print(json.dumps({
             "mode": "apply" if args.apply else "plan",
             "free_before": before, "target_free_bytes": args.target_free_bytes,
             "bundles": len(bundles), "protected": len(protected | newest),
-            "eligible": len(candidates), "planned": [p.name for p, _ in plan],
-            "planned_bytes": sum(s for _, s in plan), "projected_free": projected,
+            "eligible": len(candidates), "planned": [p.name for p, _, _ in plan],
+            "surplus": sum(1 for _, _, surplus in plan if surplus), "max_bundles": args.max_bundles,
+            "planned_bytes": sum(s for _, s, _ in plan), "projected_free": projected,
         }), flush=True)
         if not args.apply or not plan:
             return
 
         removed, failures = [], []
-        for path, _ in plan:
-            if free_bytes() >= args.target_free_bytes:
+        for path, _, surplus in plan:
+            if not surplus and free_bytes() >= args.target_free_bytes:
                 break
             try:
                 shutil.rmtree(path)
@@ -136,6 +154,7 @@ def prune(args):
         control.append_evidence(
             root, "INCOMING_BUNDLES_PRUNED", current, rollback_sha=rollback,
             target_free_bytes=args.target_free_bytes, keep_newest=args.keep_newest,
+            max_bundles=args.max_bundles,
             free_before=before, free_after=after, removed=removed, failed=failures,
         )
         print(json.dumps({"removed_count": len(removed), "failed": failures,
