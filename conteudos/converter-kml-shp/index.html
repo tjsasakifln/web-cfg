@@ -93,12 +93,12 @@
 <section id="converter" data-conversor-kml class="local-converter">
 <h2>Converta a camada e baixe o resultado</h2>
 <p>O processamento é local. Escolha um KML 2D de até 5 MiB ou um ZIP de Shapefile de até 10 MiB. A ferramenta não abre arquivos KMZ nem segue links externos de um KML.</p>
-<form data-converter-form>
-<label>Conversão<select name="operacao"><option value="kml-shp">KML para SHP</option><option value="shp-kml">SHP para KML</option><option value="kml-geojson">KML para GeoJSON</option></select></label>
-<label>Arquivo para converter<input name="arquivo" type="file" data-leitura-local accept=".kml" required></label>
-<div class="local-converter-buttons"><button type="submit" class="button button-primary" disabled data-event-name="cta_click" data-cta-position="article_body" data-cta-id="converter-kml-shp-converter">Converter arquivo</button>
+<div class="local-converter-controls">
+<label>Conversão<select data-converter-mode><option value="kml-shp">KML para SHP</option><option value="shp-kml">SHP para KML</option><option value="kml-geojson">KML para GeoJSON</option></select></label>
+<label>Arquivo para converter<input type="file" data-leitura-local data-converter-file accept=".kml"></label>
+<div class="local-converter-buttons"><button type="button" class="button button-primary" disabled data-converter-run data-event-name="cta_click" data-cta-position="article_body" data-cta-id="converter-kml-shp-converter">Converter arquivo</button>
 <button type="button" class="button button-secondary" disabled data-converter-example>Converter um exemplo</button></div>
-</form>
+</div>
 <p data-converter-status role="status" aria-live="polite"></p>
 <p><a class="button button-secondary" data-converter-download download hidden data-event-name="cta_click" data-cta-position="article_body" data-cta-id="converter-kml-shp-baixar">Baixar resultado</a></p>
 <noscript><p>Ative o JavaScript para converter o arquivo no navegador.</p></noscript>

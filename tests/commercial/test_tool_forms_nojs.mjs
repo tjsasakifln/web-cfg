@@ -51,7 +51,6 @@ const expectedRoutes = new Set([
   "/avaliacao-imoveis-urbanos/inferencia/",
   "/conflitos/",
   "/conteudos/calculadora-de-tijolos-por-m2/",
-  "/conteudos/converter-kml-shp/",
   "/conteudos/sinapi-desonerado-nao-desonerado/",
   "/ferramentas/analises-de-obra/",
   "/ferramentas/caminho-critico-obra/",
