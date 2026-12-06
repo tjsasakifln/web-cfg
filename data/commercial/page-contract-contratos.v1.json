@@ -11,20 +11,19 @@
   },
   "public_implementation": {
     "renderer": "scripts/commercial/render_contract_defense_products.mjs",
-    "route_pages": 3,
+    "route_pages": 6,
     "active_route_items": [
       17,
-      20,
-      23
-    ],
-    "held_protected_route_items": [
       18,
       19,
-      22
+      20,
+      22,
+      23
     ],
-    "held_state": "LEGACY_RENDERER_EXCLUDED",
+    "held_protected_route_items": [],
+    "held_state": "FOUNDER_AUTHORIZED_PILLAR_DISPLAY",
     "held_by_contract": "data/bofu-dominance/frozen-specs/unlock-plan.v1.json",
-    "held_note": "Os hashes inteiros permanecem como evidência histórica. A campanha institucional de 2026-10 autorizou manutenção editorial e de contato, mas estes três pilares continuam excluídos deste renderer legado.",
+    "held_note": "Os hashes inteiros permanecem como evidência histórica. Em 29/11/2026 o fundador autorizou exibir nos próprios pilares de medição (18), aditivo (19) e reequilíbrio (22) o preço e o prazo já publicados no hub; os três saem da exclusão do renderer legado, sem checkout e sem mudança de preço.",
     "earliest_safe_action_at": "2026-09-16",
     "hub_route": "/servicos-obras-publicas/",
     "hub_includes_unrouted_item_21": true,
@@ -45,7 +44,23 @@
       "margin",
       "outcome"
     ],
-    "first_sale_evidence": "NOT_STARTED"
+    "first_sale_evidence": "NOT_STARTED",
+    "founder_pillar_price_display_authorization": {
+      "decided_at": "2026-11-29",
+      "authority": "founder",
+      "quote_pt_br": "item 4: sim",
+      "question_pt_br": "Exibir nos próprios pilares o preço já autorizado de medição D18 (R$ 4.900, 5 dias úteis), aditivo D19 (R$ 5.900, 7 dias úteis) e reequilíbrio D22 (R$ 7.900, 10 dias úteis).",
+      "items": [
+        18,
+        19,
+        22
+      ],
+      "does_not_authorize": [
+        "checkout",
+        "price change",
+        "margin validation"
+      ]
+    }
   },
   "public_proof_ownership": {
     "owner_issue": 60,

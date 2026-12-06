@@ -382,14 +382,18 @@ assert("at_least_one_route_declared", routed >= 1, routed);
  * ------------------------------------------------------------------------- */
 assert("public_version_is_two", doc.version === 2, doc.version);
 const implementation = doc.public_implementation || {};
-const ACTIVE_ITEMS = [17, 20, 23];
-const HELD_ITEMS = [18, 19, 22];
+// DEC-B2G-20261129: o fundador autorizou ("item 4: sim") exibir nos pilares de
+// medicao, aditivo e reequilibrio o preco ja publicado; nenhum pilar segue retido.
+const ACTIVE_ITEMS = [17, 18, 19, 20, 22, 23];
+const HELD_ITEMS = [];
 assert(
   "public_implementation_declared",
-  implementation.route_pages === 3 &&
+  implementation.route_pages === 6 &&
     JSON.stringify(implementation.active_route_items) === JSON.stringify(ACTIVE_ITEMS) &&
     JSON.stringify(implementation.held_protected_route_items) === JSON.stringify(HELD_ITEMS) &&
-    implementation.held_state === "LEGACY_RENDERER_EXCLUDED" &&
+    implementation.held_state === "FOUNDER_AUTHORIZED_PILLAR_DISPLAY" &&
+    implementation.founder_pillar_price_display_authorization?.decided_at === "2026-11-29" &&
+    JSON.stringify(implementation.founder_pillar_price_display_authorization?.items) === JSON.stringify([18, 19, 22]) &&
     typeof implementation.held_note === "string" &&
     implementation.hub_route === "/servicos-obras-publicas/" &&
     implementation.hub_includes_unrouted_item_21 === true && implementation.checkout_enabled === false &&

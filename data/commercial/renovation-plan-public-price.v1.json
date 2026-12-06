@@ -1,0 +1,57 @@
+{
+  "schema": "confenge.route-public-price/1.0",
+  "offer_id": "renovation_plan_condo_review",
+  "nucleus_id": "building_engineering_documentation",
+  "route": "/conteudos/laudo-de-reforma/",
+  "anchor": "#preco",
+  "price_gate_state": "PUBLICATION_AUTHORIZED",
+  "capabilities": [
+    "manual_proposal",
+    "public_display"
+  ],
+  "public_display_authorized": true,
+  "checkout_authorized": false,
+  "buyable": false,
+  "margin_validated": false,
+  "founder_decision": {
+    "decision_id": "FD-20261129-REFORMA-PRECO",
+    "decided_at": "2026-11-29",
+    "quote_pt_br": "preço na mediana dos concorrentes",
+    "record": "docs/seo/2026-11-29-decisoes-do-fundador.md"
+  },
+  "benchmark": {
+    "method": "Mediana dos valores de entrada publicados por concorrentes para laudo ou plano de reforma de apartamento com ART, observados em 29/11/2026. Faixa publicada entra pelo piso. Ver o documento de pesquisa.",
+    "research": "docs/seo/2026-11-29-preco-laudo-reforma.md",
+    "observed_entry_values_cents": [9999, 19900, 19990, 19990, 25000, 28000, 75000, 90000, 100000],
+    "median_cents": 25000,
+    "is_market_truth": false
+  },
+  "published_price": {
+    "label_pt_br": "a partir de R$ 250",
+    "amount_cents": 25000,
+    "currency": "BRL",
+    "unit_base_pt_br": "Plano de reforma de uma unidade (apartamento ou sala) com a intervenção descrita pelo proprietário: análise a distância de plantas, fotos e regras do condomínio, plano de reforma conforme a NBR 16280:2024 e ART da atividade de engenharia.",
+    "excludes_pt_br": [
+      "taxa de registro da ART, conforme a tabela do sistema Confea/Crea"
+    ],
+    "additions_pt_br": [
+      "vistoria presencial e deslocamento",
+      "avaliação estrutural com laudo, para retirada de parede ou aumento de carga",
+      "projetos e cálculos que a intervenção exigir",
+      "ambientes e sistemas além do recorte inicial",
+      "assistência durante a obra e termo de encerramento",
+      "urgência, quando tecnicamente segura e com agenda confirmada, com acréscimo de 50%"
+    ],
+    "proposal_condition_pt_br": "O envio da demanda não inicia cobrança. A contratação começa com a proposta aceita."
+  },
+  "field_area": {
+    "in_person_pt_br": "litoral catarinense",
+    "outside_rule_pt_br": "Fora do litoral catarinense, a proposta confirma visita, logística e registro profissional antes do aceite técnico.",
+    "decision_id": "FD-20261129-REFORMA-CAPACIDADE"
+  },
+  "display_surfaces": [
+    "/conteudos/laudo-de-reforma/"
+  ],
+  "catalog_note": "O price_model de data/offers/multivertical/catalog.v2.json permanece sem valor público por contrato do catálogo (modeling_is_not_publishing). Esta projeção de rota é a autoridade da exibição pública; checkout continua negado.",
+  "rollback": "Remover a seção #preco e as frases de preço do artigo, marcar public_display_authorized=false aqui e rodar os testes de preço da rota."
+}

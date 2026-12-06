@@ -304,11 +304,12 @@
     },
     {
       "path": "/guias-contratos-obras/contestar-glosa-medicao/",
-      "status": "RETAIN_NOINDEX",
+      "status": "REDIRECT",
       "intent_roles": [{"intent_id": "commercial_medicao_glosa_pagamento", "role": "SUPPORTING"}],
       "semantic_bridge": {"mode": "SUPPORTING_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Checklist supports the decision but is not directly assigned to a paid offer."},
-      "decision": "Retain current noindex while the broad service owns the commercial query.",
-      "rollback": "Revert only a later URL-exact decision; preserve checklist evidence."
+      "manual_transition": {"owner_issue": "DEC-B2G-20261129", "target_path": "/medicoes-glosas-obras-publicas/", "decision_evidence": "Founder 2026-11-29, item 6: \"redirecionar\"; _redirects and data/organic/legacy-url-inventory.json", "rollback": "Remove the _redirects line and the legacy inventory row, take guia-glosa out of MIGRATED_IDS and restore RETAIN_NOINDEX here."},
+      "decision": "301! to the pillar that owns the broad glosa query (founder 2026-11-29, item 6); the noindex shell canonicals to the pillar.",
+      "rollback": "Remove the _redirects line and the legacy inventory row, take guia-glosa out of MIGRATED_IDS and restore RETAIN_NOINDEX here."
     },
     {
       "path": "/inteligencia/cenarios/medicao-glosa-contratos-recorrentes/",
@@ -374,12 +375,11 @@
       "intent_id": "commercial_medicao_glosa_pagamento",
       "owner_path": "/medicoes-glosas-obras-publicas/",
       "competing_routes": [
-        "/conteudos/glosa-de-medicao-obra-publica/",
-        "/guias-contratos-obras/contestar-glosa-medicao/"
+        "/conteudos/glosa-de-medicao-obra-publica/"
       ],
       "state": "CONTROLLED_BY_CURRENT_NOINDEX",
       "evidence": "Historical page had 8 impressions, 1 click and position 4.0; service had 8 impressions, 0 clicks and position 7.88 in seo/gsc-2026-08-09.",
-      "resolution": "Keep both supporting routes noindex under the current human/freeze windows; do not 301 them to the pillar.",
+      "resolution": "Keep the supporting article noindex under the current human/freeze windows. Update 2026-11-29: the checklist no longer competes; founder item 6 moved it to a 301 for the pillar.",
       "rollback": "If a later URL-exact experiment underperforms, restore its prior status without changing sibling routes."
     },
     {
