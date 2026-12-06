@@ -1,0 +1,7 @@
+.material-calc form { display: grid; gap: 1rem; }
+.material-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .875rem; }
+.material-calc label { display: grid; align-content: start; gap: .375rem; font-weight: 600; }
+.material-calc input { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid #71859a; background: #fff; color: #041631; padding: .63rem .72rem; font: inherit; }
+.material-calc button { justify-self: start; }
+.material-result { border-inline-start: .2rem solid #153c61; color: #041631; background: #edf4fb; padding: .75rem 1rem; }
+.material-result:empty { display: none; }

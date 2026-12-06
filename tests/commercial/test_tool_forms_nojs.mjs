@@ -50,6 +50,7 @@ const expectedRoutes = new Set([
   "/analise-cnpj/",
   "/avaliacao-imoveis-urbanos/inferencia/",
   "/conflitos/",
+  "/conteudos/calculadora-de-tijolos-por-m2/",
   "/conteudos/sinapi-desonerado-nao-desonerado/",
   "/ferramentas/analises-de-obra/",
   "/ferramentas/caminho-critico-obra/",
