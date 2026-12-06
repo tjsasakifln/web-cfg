@@ -817,7 +817,9 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     let prepared = preparedResults.get(result);
     if (!prepared) {
       const { format, content, deliver, requireEntitlement, isCurrent } = result;
-      prepared = Object.freeze({ format, deliver, requireEntitlement, isCurrent, file: typeof content === 'string' ? new Blob([content]) : content });
+      // Spreadsheet writers return raw bytes; the Blob snapshots them for the digest.
+      const raw = typeof content === 'string' || ArrayBuffer.isView(content) || Object.prototype.toString.call(content) === '[object ArrayBuffer]';
+      prepared = Object.freeze({ format, deliver, requireEntitlement, isCurrent, file: raw ? new Blob([content]) : content });
       preparedResults.set(result, prepared);
     }
     const { format, file, deliver } = prepared;
