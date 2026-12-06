@@ -1,6 +1,7 @@
 .local-converter-controls { display: grid; gap: 1rem; }
 .local-converter label { display: grid; gap: .4rem; font-weight: 600; }
 .local-converter input, .local-converter select { font: inherit; color: #041631; padding: .6rem; min-width: 0; max-width: 100%; }
+.local-converter select, [data-consulta-sinapi] select { min-height: 44px; }
 .local-converter-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
 .local-converter [data-converter-status]:empty { display: none; }
 .local-converter [data-converter-download][hidden] { display: none; }
