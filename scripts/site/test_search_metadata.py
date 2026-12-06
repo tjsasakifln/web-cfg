@@ -139,9 +139,8 @@ def test_organic_pilot_keeps_cad_canonical_and_delivers_the_rdo_file():
     asset = "assets/modelos/diario-de-obra-confenge.xlsx"
     assert f'href="/{asset}" download' in page
     assert 'data-cta-id="diario-de-obra-excel-baixar-modelo"' in page
-    dest = (sm.ROOT / "quantitativos-orcamento-obras/index.html").read_text()
-    assert 'id="triagem-quantitativos"' in dest
-    assert 'href="/quantitativos-orcamento-obras/#triagem-quantitativos"' in page
+    assert 'data-commercial-bridge="quantitativos-orcamento-obras"' in page
+    assert re.search(r'href="https://wa\.me/5548988344559\?text=[^"]+"[^>]*data-cta-id="diario-de-obra-excel-contato"', page)
     entries = parse_urlset_entries((sm.ROOT / "sitemap.xml").read_text())
     assert sum(loc == sm.SITE + slug for loc, _ in entries) == 1
     directory = DirectoryLinks()
