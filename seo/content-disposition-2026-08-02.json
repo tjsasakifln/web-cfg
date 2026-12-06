@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 69,
+    "manter": 70,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2072,6 +2072,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Planilha para inventariar cargas e comparar cenários de potência ativa, distinta do cálculo de queda de tensão e do dimensionamento normativo da entrada."
+    },
+    {
+      "slug": "calculadora-de-tijolos-por-m2",
+      "path": "/conteudos/calculadora-de-tijolos-por-m2/",
+      "title": "Calculadora de tijolos e blocos por m² de parede",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "A busca pede calcular a quantidade para compra. A ferramenta usa as dimensões informadas e entrega uma estimativa ajustável com memória, não uma regra fixa por tipo de tijolo."
     }
   ],
   "notes": [

@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 264,
-  "static_url_count": 264,
+  "url_count": 265,
+  "static_url_count": 265,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 264,
+  "unique_paths": 265,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -62,6 +62,7 @@
     "https://confenge.com.br/conteudos/bdi-diferenciado-obra-publica/",
     "https://confenge.com.br/conteudos/bdi-obra-publica/",
     "https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/",
+    "https://confenge.com.br/conteudos/calculadora-de-tijolos-por-m2/",
     "https://confenge.com.br/conteudos/calculo-reequilibrio-economico-financeiro/",
     "https://confenge.com.br/conteudos/caminho-critico-cronograma-exemplo/",
     "https://confenge.com.br/conteudos/capacidade-tecnica-operacional-profissional-licitacao/",
@@ -280,7 +281,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 202,
+    "core": 203,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,
