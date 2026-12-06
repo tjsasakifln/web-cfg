@@ -1,5 +1,5 @@
 [Unit]
-Description=Prune the oldest CONFENGE web bundles only while free space is below target
+Description=Bound the CONFENGE web bundles kept on the host by count and free space
 ConditionPathIsSymbolicLink=/opt/confenge-web/current
 
 [Service]

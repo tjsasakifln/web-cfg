@@ -426,13 +426,19 @@ and the next run retries), and append evidence to `deploy.ndjson`.
 
 | Job | Schedule | Removes | Evidence event |
 | --- | --- | --- | --- |
-| `confenge-web-prune-extracted` | daily 03:40 America/Sao_Paulo | extracted trees beyond `current`, `rollback` and the five newest, only when the bundle in `incoming/` is intact and its digest still matches, so the tree can be restaged | `EXTRACTED_RELEASES_PRUNED` |
-| `confenge-web-prune-incoming` | hourly | the oldest bundles, only while free space is below the target | `INCOMING_BUNDLES_PRUNED` |
+| `confenge-web-prune-extracted` | daily 03:40 America/Sao_Paulo | extracted trees (about 2 GiB each) beyond `current`, `rollback` and the three newest, only when the bundle in `incoming/` is intact and its digest still matches, so the tree can be restaged | `EXTRACTED_RELEASES_PRUNED` |
+| `confenge-web-prune-incoming` | hourly | every bundle older than the ten newest; between the fifth and the tenth, the oldest while free space is below the target | `INCOMING_BUNDLES_PRUNED` |
 
 `confenge-web-prune-incoming` policy (tested in
 `tests/test_retention_prune_incoming.py`):
 
-- It does nothing while the PostgreSQL filesystem has at least
+- Surplus: bundles older than the `--max-bundles` most recent (default 10) are
+  always removed, whatever the free space. Only extracted releases are rollback
+  targets, and their bundles are protected below. On 2026-12-03 the watermark
+  alone had left 35 bundles (30 GiB) on the host because free space stayed just
+  above the target.
+- Watermark: among the remaining bundles it does nothing while the PostgreSQL
+  filesystem has at least
   `--target-free-bytes` free (default 100 GiB: the 50 GiB crawler floor plus
   about 15 deploys of ~3.3 GB, bundle plus extracted tree). The value was a
   host-only drop-in (`60-confenge-headroom.conf`) until 2026-11-30; it is now
@@ -442,7 +448,7 @@ and the next run retries), and append evidence to `deploy.ndjson`.
   is met.
 - It never removes the bundle of `current` or `rollback`, of any release still
   extracted under `releases/` (`prune-extracted` needs those to verify its
-  deletions), the `--keep-newest` most recent bundles (default 20), `.upload-*`
+  deletions), the `--keep-newest` most recent bundles (default 5), `.upload-*`
   staging uploads, symlinks, or anything not owned by `confenge-deploy`.
 - If nothing else is eligible it logs a `shortfall_bytes` warning. Free space
   then has to come from somewhere else.
@@ -487,9 +493,10 @@ sudo -u confenge-deploy /usr/local/libexec/confenge-web-prune-extracted
 sudo systemctl enable --now confenge-web-prune-extracted.timer confenge-web-prune-incoming.timer
 ```
 
-The files in `retention/` are byte-identical to the versions installed on
-2026-11-25 (`prune-extracted`) and 2026-11-28 (`prune-incoming`). To detect
-drift, compare the two listings:
+The host runs whatever was last installed: a change to `retention/` takes
+effect only after the `install` commands above are repeated (the versions of
+2026-11-25 and 2026-11-30 kept five extracted trees and twenty bundles). To
+detect drift, compare the two listings:
 
 ```sh
 (cd deploy/netcup/retention && sha256sum confenge-web-prune-*)

@@ -5,10 +5,15 @@ Decisão de produto: ADR-NEWS-001. A superfície pública é
 
 ## Execução
 
-O workflow `Contract news publication` executa seis vezes por dia, às 02:55,
-06:55, 10:55, 14:55, 18:55 e 22:55 no horário de São Paulo. O agendamento do
-GitHub pode sofrer atraso. A rotina também é solicitada depois que
-`netcup-release` termina com sucesso e pode ser disparada manualmente em `main`.
+O workflow `Contract news publication` é solicitado doze vezes por dia: às
+02:55, 06:55, 10:55, 14:55, 18:55 e 22:55 e às 00:40, 04:40, 08:40, 12:40, 16:40
+e 20:40 no horário de São Paulo. O agendamento do GitHub não é garantido: entre
+26/11 e 03/12/2026 ele entregou duas ou três das seis rodadas diárias, com horas
+de atraso, e em 02/12 a única rodada do dia falhou. As doze solicitações mantêm
+várias rodadas reais por dia. O gasto não muda: tentativas, chamadas e
+publicações continuam limitadas pelo ledger, e uma rodada sem novidade não faz
+chamada paga. A rotina também é solicitada depois que `netcup-release` termina
+com sucesso e pode ser disparada manualmente em `main`.
 
 O job usa o ambiente protegido `netcup-production`. Uma branch de trabalho não
 está autorizada a utilizar esse ambiente. A verificação inicial confere que o
@@ -66,9 +71,44 @@ runtime. A pasta privada permanece `0700`; ledger e credenciais permanecem
 `0600`. Somente a projeção pública é lida pelo handler. A quantidade de chamadas
 é limitada; o custo monetário depende do modelo e dos tokens efetivamente usados.
 
+Uma falha do produtor sem causa duradoura (`export_dependency_failed`,
+`export_already_running`, `worker_invalid_response`) é repetida uma vez na mesma
+rodada, depois de 60 segundos; o resultado traz `producer_retried`. Essa
+repetição pode consultar o PNCP uma segunda vez, dentro do mesmo limite por
+tentativa. Causas duradouras, como `stale_or_invalid_radar_clock`, não são
+repetidas.
+
 Falhas da fonte ou da OpenAI conservam as notícias já publicadas. Mudanças
 materiais aceitas conservam URL e data original, atualizando a data de
 modificação. O acervo não expira quando uma notícia deixa de ser recente.
+
+## Contingência no host
+
+`confenge-news-reserve.timer` (21h40 de São Paulo) libera uma notícia da reserva
+sem produtor, sem chave da API e sem GitHub. As unidades ficam em
+`deploy/netcup/news/` e não fazem parte do pacote de release: precisam ser
+instaladas uma vez, como root, a partir de um checkout revisado. Em 03/12/2026
+elas ainda não estavam instaladas no host.
+
+```sh
+for unit in confenge-news-reserve.service confenge-news-reserve.timer; do
+  sudo install -o root -g root -m 0644 "deploy/netcup/news/$unit" "/etc/systemd/system/$unit"
+done
+sudo systemctl daemon-reload
+sudo systemctl enable --now confenge-news-reserve.timer
+```
+
+Código de saída 75 na unidade significa dia encerrado sem notícia inédita, com
+a reserva vazia. Para desligar: `sudo systemctl disable --now confenge-news-reserve.timer`.
+
+## Espaço em disco do host
+
+A rotina depende do coletor do `extra-cli`, que para de gravar abaixo de 50 GiB
+livres; o radar envelhece e a publicação para (23 a 25/11/2026). O `host_storage`
+de cada resultado informa a folga. A retenção dos pacotes do site está em
+`deploy/netcup/README.md` (seção de retenção): ela limita os pacotes por
+quantidade e por espaço livre. Imagens Docker sem uso, dados do `extra-cli` e
+PostgreSQL não pertencem a este repositório e não são removidos por ela.
 
 ## Verificação e operação
 
