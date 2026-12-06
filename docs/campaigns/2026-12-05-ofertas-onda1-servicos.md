@@ -12,7 +12,7 @@ A decisão de 28/11 ([intenções e catálogo](../seo/2026-11-28-intencoes-catal
 | --- | --- | --- | --- |
 | E1 | `/projeto-de-fundacoes/` | `/projetos/estruturas/` ("Fundações e blocos"; "A CONFENGE dimensiona estruturas e fundações") | **Criada.** Insumo (sondagem), peças (locação, cargas) e compra próprios. |
 | E2 | `/reforco-estrutural/` | `/projetos/estruturas/` ("Reforço e recuperação"; "verificação estrutural e o eventual projeto de reforço") | **Criada.** Oferta de projeto; a execução é de empresa contratada pelo cliente. |
-| E3 | `/laudo-estrutural/` | `/projetos/estruturas/` ("Verificação da estrutura existente") e `/inspecao-diagnostico-edificacoes/` (laudo técnico) | **Criada.** Vistoria presencial no litoral catarinense; fora dele, condicional à proposta. |
+| E3 | `/laudo-estrutural/` | `/projetos/estruturas/` ("Verificação da estrutura existente") e `/inspecao-diagnostico-edificacoes/` (laudo técnico) | **Criada.** Vistoria presencial na Grande Florianópolis; fora dela, a proposta confirma viabilidade e logística. A autorização de litoral catarinense de 29/11 é específica à oferta de reforma, não a estes recortes. |
 | I1 | `/projeto-prevencao-incendio/` | `/projetos/instalacoes/` ("Prevenção e combate a incêndio") | **Criada.** Não promete aprovação nem documento do Corpo de Bombeiros. |
 | I3 | `/projeto-spda/` | `/projetos/instalacoes/` e `/projeto-eletrico/` ("SPDA, aterramento") | **Criada.** Norma (NBR 5419) e peças próprias. |
 | F1 | `/projeto-de-loteamento/` | `/projetos/infraestrutura/` declara terraplenagem, vias, drenagem, água e esgoto | **Pendente.** A consulta pede projeto urbanístico do parcelamento e estudo de viabilidade, que nenhum contrato declara. |
