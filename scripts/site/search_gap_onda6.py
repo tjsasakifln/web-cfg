@@ -585,7 +585,7 @@ GUIDES = [
 <tr><th scope="row">Quem elabora</th><td>Corretor de imóveis inscrito no Creci</td><td>Engenheiro ou arquiteto registrado no conselho profissional</td></tr>
 <tr><th scope="row">Norma profissional</th><td>Lei 6.530/1978 e Resolução Cofeci 1.066/2007</td><td>Lei 5.194/1966 e Resolução Confea 345/1990</td></tr>
 <tr><th scope="row">Objeto declarado na norma</th><td>Valor de comercialização, por análise de mercado</td><td>Determinação técnica do valor de um bem, de um direito ou de um empreendimento</td></tr>
-<tr><th scope="row">Método</th><td>Metodologia indicada pelo autor no parecer</td><td>Métodos da ABNT NBR 14653, com tratamento dos dados de mercado e enquadramento em graus de fundamentação e de precisão</td></tr>
+<tr><th scope="row">Método</th><td>Metodologia indicada pelo autor no parecer</td><td>Métodos da ABNT NBR 14653, com tratamento dos dados de mercado e classificação do trabalho por graus de fundamentação e precisão</td></tr>
 <tr><th scope="row">Registro de responsabilidade</th><td>Assinatura do corretor e selo certificador previsto na resolução</td><td>ART ou RRT</td></tr>
 <tr><th scope="row">Conteúdo técnico do imóvel</th><td>Identificação e caracterização</td><td>Vistoria, caracterização do imóvel e da região, pesquisa de mercado documentada, memória de cálculo e resultado com intervalo</td></tr>
 </tbody>
@@ -653,7 +653,7 @@ GUIDES = [
 <ul>
 <li><strong>Um fato por quesito.</strong> Pergunta composta recebe resposta parcial.</li>
 <li><strong>Pergunte o que pode ser verificado.</strong> Local, tempo, medição, documento, equipamento. Evite pedir ao perito conclusão jurídica.</li>
-<li><strong>Amarre ao item da norma.</strong> O quesito que cita o anexo e o critério obriga a resposta a mostrar o enquadramento.</li>
+<li><strong>Cite o item da norma.</strong> Peça que o perito mostre de que forma a atividade atende, ou não, ao critério do anexo.</li>
 <li><strong>Peça o método.</strong> A NR-15 determina que o perito descreva no laudo a técnica e a aparelhagem utilizadas (item 15.6).</li>
 <li><strong>Cubra o período discutido.</strong> Função, setor e condições mudam ao longo do contrato, e a diligência mostra só o dia da visita.</li>
 </ul>
@@ -691,7 +691,7 @@ GUIDES = [
 <li>O trabalhador tinha autorização, treinamento e ordem de serviço para a atividade?</li>
 <li>A empresa possui o laudo técnico de caracterização ou descaracterização da periculosidade previsto no item 16.3? O que ele registra para a função?</li>
 <li>Houve mudança de função, de local ou de processo no período? Indicar as datas.</li>
-<li>Em que períodos, se houver, a atividade se enquadra no anexo indicado, e com qual fundamento?</li>
+<li>Em quais períodos, se houver, a atividade cumpre os critérios do anexo indicado? Qual evidência sustenta a resposta?</li>
 </ol>
 <p>Quando o processo discute os dois adicionais, lembre que a CLT permite ao empregado optar pelo adicional de insalubridade que porventura lhe seja devido (art. 193, § 2º).</p>
 </section>
@@ -920,7 +920,7 @@ GUIDES = [
 <section id="resposta">
 <h2>Resposta curta</h2>
 <p>O acervo técnico é do profissional. A Resolução Confea 1.137/2023 define o acervo técnico-profissional como o conjunto das atividades desenvolvidas ao longo da vida do profissional, compatíveis com suas atribuições e registradas no Crea por meio de ARTs (art. 45). A Certidão de Acervo Técnico (CAT) é requerida pelo profissional (art. 48) e emitida em nome dele (art. 50).</p>
-<p>A empresa tem um acervo próprio, de outra natureza. O acervo operacional é o conjunto das atividades desenvolvidas pela pessoa jurídica a partir do seu registro no Crea, comprovadas pelas ARTs de profissionais do seu quadro técnico ou por ela contratados (art. 46). A certidão correspondente é a Certidão de Acervo Operacional (CAO), requerida pela empresa e emitida em nome dela (arts. 53 a 56).</p>
+<p>Já a empresa tem o acervo operacional. Ele reúne as atividades desenvolvidas pela pessoa jurídica a partir do seu registro no Crea, comprovadas pelas ARTs de profissionais do seu quadro técnico ou por ela contratados (art. 46). A certidão correspondente é a Certidão de Acervo Operacional (CAO), requerida pela empresa e emitida em nome dela (arts. 53 a 56).</p>
 <p>A resolução está em vigor e foi alterada pela Resolução 1.160, de 11 de dezembro de 2025, em artigos que não mudam essa distinção.</p>
 </section>
 <section id="comparacao">
@@ -980,7 +980,7 @@ GUIDES = [
         ]),
         "tools": "",
         "decision": decision(
-            "Confira o acervo antes de disputar",
+            "Confira o acervo técnico e operacional antes de disputar",
             "Envie o edital ou o tipo de obra que a empresa pretende disputar e a lista de atestados e certidões. A resposta indica o que atende, o que falta e o que precisa ser regularizado.",
             PRE_LIC, "Solicitar diagnóstico pré-licitação", "guia-cat-acervo-pre-licitacao",
             f'O <a href="{PRE_LIC}">diagnóstico pré-licitação</a> da CONFENGE confronta as exigências de qualificação técnica do edital com os atestados e as certidões da empresa.',

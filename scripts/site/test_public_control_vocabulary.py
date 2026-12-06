@@ -429,7 +429,8 @@ _INTERNAL_ACERVO = re.compile(
     re.I,
 )
 _LEGITIMATE_ACERVO = re.compile(
-    r"\bacervo(?:s)?\s+t[ée]cnic[oa]s?\b"
+    # Resolução Confea 1.137/2023, arts. 45 e 46: termos formais distintos.
+    r"\bacervo(?:s)?\s+(?:t[ée]cnic[oa]s?|operaciona(?:l|is))\b"
     r"|\bacervo(?:s)?\b[^.!?]{0,130}\b(?:edital|licita[çc][ãa]o|habilita[çc][ãa]o|"
     r"atestados?|CATs?|parcelas? relevantes?|capacidade|equipe|caixa|tipologias?|"
     r"objeto|proposta|contrato|documentos?|concorrente|CNPJ|segmentos?|raio|"
@@ -967,6 +968,15 @@ COUNTER_CASES = (
             "acervo", "O edital exige acervo técnico compatível com a parcela relevante."
         )
         == "qualificacao_tecnica_da_empresa_em_licitacao",
+    ),
+    (
+        "acervo-operacional-do-confea-e-legitimo",
+        lambda: legitimate_reason("acervo", "Certidão de Acervo Operacional (CAO)")
+        == "qualificacao_tecnica_da_empresa_em_licitacao",
+    ),
+    (
+        "acervo-operacional-editorial-ainda-e-bastidor",
+        lambda: legitimate_reason("acervo", "Acervo operacional interno da equipe editorial") is None,
     ),
     (
         "acervo-editorial-e-bastidor",
