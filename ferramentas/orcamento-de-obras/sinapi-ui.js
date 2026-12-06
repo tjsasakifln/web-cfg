@@ -4,12 +4,12 @@ const normalizar = v => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,''
 const chaves = ['codigo','descricao','unidade','preco'];
 const titulos = ['Código','Descrição','Unidade','Preço unitário'];
 
-export function montarImportador(container, aoSelecionar) {
+export function montarImportador(container, aoSelecionar, { consulta = false } = {}) {
   container.innerHTML = `<p>Abra o XLSX de referências extraído do ZIP mensal da <a href="https://www.caixa.gov.br/poder-publico/modernizacao-gestao/sinapi/Paginas/default.aspx">CAIXA</a> ou use sua tabela CSV. O arquivo fica no navegador.</p>
     <label>Origem da tabela<select data-c="formato"><option value="xlsx">SINAPI nacional em XLSX</option><option value="csv">Base própria ou recorte em CSV</option></select></label>
     <div class="orc-dados"><label>UF<select data-c="uf"><option value="">Selecione</option></select></label>
     <label data-c="tipo-label">Relatório<select data-c="tipo"></select></label><label>Regime de encargos<select data-c="regime"></select></label></div>
-    <div data-c="csv-params" hidden><p>Use a primeira linha como cabeçalho. A tabela deve corresponder a uma única UF e competência. <a href="modelo-base.csv" download>Baixar modelo CSV ilustrativo</a>.</p>
+    <div data-c="csv-params" hidden><p>Use a primeira linha como cabeçalho. A tabela deve corresponder a uma única UF e competência. <a href="/ferramentas/orcamento-de-obras/modelo-base.csv" download>Baixar modelo CSV ilustrativo</a>.</p>
     <div class="orc-dados"><label>Nome da base<input data-c="base" placeholder="Ex.: Cotação local" maxlength="55"></label>
     <label>Mês de referência<input type="month" data-c="competencia"></label>
     <label>Separador decimal dos preços<select data-c="decimal"><option value="br">Vírgula (1.234,56)</option><option value="decimal">Ponto (1234.56, sem milhares)</option></select></label></div></div>
@@ -19,8 +19,13 @@ export function montarImportador(container, aoSelecionar) {
     <p data-c="aviso" role="status" aria-live="polite"></p>
     <div data-c="catalogo" hidden><label>Buscar por código ou descrição<input type="search" data-c="busca" placeholder="Ex.: piso, concreto ou código"></label>
     <label>Referências encontradas<select data-c="itens"></select></label>
-    <p data-c="detalhe"></p><button type="button" data-c="usar" class="button button-secondary">Usar no serviço</button></div>`;
+    <p data-c="detalhe" aria-live="polite"></p><button type="button" data-c="usar" class="button button-secondary">Usar no serviço</button></div>`;
   const get = key => container.querySelector('[data-c="'+key+'"]');
+  const formato = get('formato');
+  if (consulta) {
+    get('usar').remove();
+    formato.parentElement.remove();
+  }
   const option = (s,value,label) => s.add(new Option(label,value));
   ufs.forEach(uf=>option(get('uf'),uf,uf));
   Object.entries(regimes).forEach(([k,v])=>option(get('regime'),k,v));
@@ -31,7 +36,7 @@ export function montarImportador(container, aoSelecionar) {
     const select=document.createElement('select');label.append(select);get('mapa').append(label);
     return select;
   });
-  const isCsv=()=>get('formato').value==='csv';
+  const isCsv=()=>!consulta && formato.value==='csv';
   let tabela=null,itens=[],job=null,ticket=0;
   function limpar() {
     ticket++;
@@ -43,7 +48,7 @@ export function montarImportador(container, aoSelecionar) {
     const item=itens[Number(get('itens').value)];
     const valid=Boolean(get('itens').selectedOptions.length && item);
     const unavailable=!valid || item.preco===null;
-    get('usar').disabled=unavailable;
+    if(!consulta)get('usar').disabled=unavailable;
     get('detalhe').textContent=!valid?'Nenhuma referência encontrada.':[
       item.codigo,item.descricao,item.unidade,unavailable?'Sem preço disponível para esta referência':
       Number(item.preco)===0?'Preço informado na tabela: R$ 0,00. Confira a origem antes de usar.':
@@ -85,7 +90,7 @@ export function montarImportador(container, aoSelecionar) {
     });
     get('mapa').hidden=false;
   }
-  get('formato').addEventListener('change',()=>{
+  formato.addEventListener('change',()=>{
     limpar();tabela=null;get('arquivo').value='';get('arquivo').accept=isCsv()?'.csv,.tsv,.txt':'.xlsx';
     get('csv-params').hidden=!isCsv();get('tipo-label').hidden=isCsv();get('mapa').hidden=true;
     const s=get('regime');s.querySelector('[value="na"]')?.remove();
@@ -99,9 +104,9 @@ export function montarImportador(container, aoSelecionar) {
     el.addEventListener('input',limpar);
   }
   get('busca').addEventListener('input',buscar);get('itens').addEventListener('change',mostrarDetalhe);
-  get('usar').addEventListener('click',()=>{
+  get('usar')?.addEventListener('click',()=>{
     const item=itens[Number(get('itens').value)];
-    if(item && item.preco!==null && get('itens').selectedOptions.length)aoSelecionar({...item});
+    if(!consulta && typeof aoSelecionar==='function' && item && item.preco!==null && get('itens').selectedOptions.length)aoSelecionar({...item});
   });
   get('ler').addEventListener('click',async()=>{
     limpar();const current=ticket;

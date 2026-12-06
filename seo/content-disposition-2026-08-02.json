@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 71,
+    "manter": 72,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2088,6 +2088,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Operação de conversão KML em duas direções que o conversor SHP para GeoJSON não oferece. Mantém as condições comerciais da ferramenta existente."
+    },
+    {
+      "slug": "consultar-composicao-sinapi-online",
+      "path": "/conteudos/consultar-composicao-sinapi-online/",
+      "title": "Consultar código e composição SINAPI online por UF",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Entrada operacional de consulta sob demanda por código, com leitura local do arquivo oficial em vez de duplicar guia geral ou prometer uma base sincronizada sem fonte."
     }
   ],
   "notes": [
