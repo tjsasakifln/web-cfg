@@ -1,4 +1,4 @@
-.local-converter form { display: grid; gap: 1rem; }
+.local-converter-controls { display: grid; gap: 1rem; }
 .local-converter label { display: grid; gap: .4rem; font-weight: 600; }
 .local-converter input, .local-converter select { font: inherit; color: #041631; padding: .6rem; min-width: 0; max-width: 100%; }
 .local-converter-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }

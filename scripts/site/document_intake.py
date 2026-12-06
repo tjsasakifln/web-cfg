@@ -257,6 +257,7 @@ LOCAL_FILE_TOOLS = frozenset(
 ) | {
     "cad/index.html",
     "cad/aplicativos/index.html",
+    "conteudos/converter-kml-shp/index.html",
     "avaliacao-imoveis-urbanos/inferencia/index.html",
     "ferramentas/comparador-cronogramas/index.html",
     "ferramentas/gerador-etp/index.html",
