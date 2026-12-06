@@ -1,4 +1,4 @@
-import { createToolCredits } from '/assets/js/tool-credits.mjs';
+import { createToolCredits, exportFailureReason } from '/assets/js/tool-credits.mjs';
 import { extractAttachment } from './etp-attachments.mjs';
 // The rules are a literal copy of the server's and use regex lookbehind. A browser without it (Safari before
 // 16.4) cannot parse them, so they load here and the page says so instead of failing silently.
@@ -13,6 +13,22 @@ try {
 import { GROUPS, SECTIONS, OMISSION_EXAMPLE, example } from './etp-ui-data.mjs';
 
 const apiPath = '/api/web/tool-credits';
+// The tool name is the only property: never an answer, an excerpt, an account or a request identifier.
+const measure = name => { try { window.confengeTrack?.(name, { tool: 'gerador-etp' }); } catch {} };
+// Issuances requested on this page that still lack an outcome, then a download. Recovering one
+// from an earlier visit is not measured again.
+const awaiting = new Set(), undelivered = new Set();
+let started = false, filesRequest;
+const measureStart = () => { if (!started) { started = true; measure('tool_start'); } };
+measure('tool_view');
+const commerce = (step, props) => { try { wallet?.commerceStep?.(step, props); } catch {} };
+// Steps the person still has to take are not failures of the emission.
+const PENDING_ACTIONS = ['AUTH_REQUIRED', 'EMAIL_UNVERIFIED', 'DRAFT_CHANGED', 'ETP_INCOMPLETE', 'ETP_INTERVIEW_REQUIRED',
+  'EXPORT_CONFIRMATION_CHANGED', 'EXPORT_CONFIRMATION_REQUIRED'];
+function measureEmissionError(error) {
+  if (error.error === 'NO_CREDITS') commerce('credits_required');
+  else if (!PENDING_ACTIONS.includes(error.error)) commerce('export_failed', { failure_reason: exportFailureReason(error, 'request') });
+}
 const form = document.getElementById('etp-form');
 const get = id => document.getElementById('etp-' + id);
 const control = name => form.elements.namedItem(name);
@@ -795,7 +811,7 @@ function working(title, detail) {
   panel.scrollIntoView({ block: 'nearest' });
 }
 
-const protectedRun = action => async () => {
+const protectedRun = (action, { emission = false } = {}) => async () => {
   if (busy) return;
   busy = true;
   form.setAttribute('aria-busy', 'true');
@@ -803,6 +819,7 @@ const protectedRun = action => async () => {
   buttons.forEach(button => { button.disabled = true; });
   try { await action(); }
   catch (error) {
+    if (emission) measureEmissionError(error);
     if (Array.isArray(error.data?.gaps)) { go(2, false); feedback(error.data); get('status').focus(); }
     if (error.error === 'ETP_INTERVIEW_REQUIRED') reviewedInterview = false;
     if (error.error === 'ETP_EXPIRED') showQuote(undefined);
@@ -882,12 +899,13 @@ const prepare = protectedRun(async () => {
   // This quote belongs to the draft on the page, never to an issuance recovered earlier.
   stagedId = undefined;
   showQuote(result.quote);
-});
+}, { emission: true });
 
-function ready(data, user) {
+function ready(data, user, id) {
   activeUser(user);
   if (!data.files?.docx || !data.files?.pdf) throw new Error();
-  files = data.files; filesOwner = user.uid;
+  files = data.files; filesOwner = user.uid; filesRequest = id;
+  if (awaiting.delete(id)) { undelivered.add(id); measure('tool_complete'); }
   // Only the issuance of the draft now on the page settles it; recovering another one does not.
   if (draftKey && JSON.stringify(readInput()) === draftKey) dirty = false;
   const end = new Date(data.expiresAt);
@@ -909,7 +927,7 @@ async function consult(id, user, { recovering = false } = {}) {
     if (!initial) await sleep(5_000);
     initial = false;
     const data = await request('etp-result', { requestId: id }, user);
-    if (data.status === 'ready') { ready(data, user); return; }
+    if (data.status === 'ready') { ready(data, user, id); return; }
     if (data.status === 'confirm') {
       // The server keeps the prepared draft; confirming needs only a fresh quote, not the original form.
       const again = await request('etp-requote', { requestId: id }, user);
@@ -923,6 +941,7 @@ async function consult(id, user, { recovering = false } = {}) {
       return;
     }
     if (data.status === 'failed') {
+      if (awaiting.delete(id)) commerce('export_failed', { failure_reason: 'generation_failed' });
       working();
       setStatus(errorMessage(data.error) + (data.retryable ? ' Se os dados estiverem nesta página, revise e emita de novo para retomar.' : ' O servidor não permite outra tentativa nesta emissão.'));
       return;
@@ -946,6 +965,7 @@ const generate = protectedRun(async () => {
     const data = await request('etp-confirm', { requestId: id, authorization }, user);
     if (data.status === 'confirm') { setStatus(errorMessage(data.error || 'EXPORT_CONFIRMATION_CHANGED')); return; }
     keepAttempt(id);
+    awaiting.add(id);
     await consult(id, user);
     return;
   }
@@ -970,8 +990,9 @@ const generate = protectedRun(async () => {
     keepAttempt(id);
     setStatus('A resposta foi interrompida. Consultando a mesma emissão, sem abrir um novo pedido.');
   }
+  awaiting.add(id);
   await consult(id, user);
-});
+}, { emission: true });
 
 const resume = protectedRun(async () => {
   const user = await account({ provision: false, action: 'Recuperar emissão' }); if (!user) return;
@@ -1002,6 +1023,8 @@ function download(type) {
     const href = URL.createObjectURL(new Blob([bytes], { type: mime }));
     const anchor = el('a', '', { href, download: 'estudo-tecnico-preliminar.' + type });
     document.body.append(anchor); anchor.click(); anchor.remove();
+    measure('tool_download');
+    if (undelivered.delete(filesRequest)) commerce('export_delivered');
     setTimeout(() => URL.revokeObjectURL(href), 30_000);
   } catch { setStatus('O arquivo não abriu. Consulte a mesma emissão antes de tentar baixar novamente.'); }
 }
@@ -1054,10 +1077,12 @@ SECTIONS.forEach(args => addSection(...args));
 refreshContext();
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', onDraftChange);
+form.addEventListener('input', measureStart);
 document.querySelectorAll('#entrevista [data-go]').forEach(button => button.addEventListener('click', () => go(Number(button.dataset.go))));
 // Excerpts live outside the form; editing them must invalidate a quote like any other answer.
 get('attachments').addEventListener('input', event => { if (event.target !== get('page')) onDraftChange(); });
 get('file').addEventListener('change', importFiles);
+get('file').addEventListener('change', measureStart);
 get('source-add').addEventListener('click', () => { const id = addSource(); if (id) sourceCards.get(id).name.focus(); });
 get('wallet').addEventListener('click', () => wallet.open().catch(() => setStatus('Não foi possível abrir a carteira. Tente novamente.')));
 get('interview').addEventListener('click', reviewInterview);

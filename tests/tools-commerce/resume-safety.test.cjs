@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
-const { webcrypto } = require('node:crypto');
+const { webcrypto, createHash } = require('node:crypto');
 const vm = require('node:vm');
 const { test } = require('node:test');
 
@@ -114,6 +114,31 @@ test('an account change after POST preserves the same request for recovery by it
   assert.equal(attempts[0].body.requestId,attempts[1].body.requestId);assert.deepEqual(attempts[0].body.payload,attempts[1].body.payload);
   assert.ok(attempts.every(r=>r.headers.Authorization==='Bearer token-A'));
 });
+
+// The XLSX writers of planilhas and orçamento hand the wallet raw bytes.
+for(const [label,prepare] of [
+  ['a byte view',bytes=>Uint8Array.from(bytes)],
+  ['an offset byte view',bytes=>new Uint8Array(Uint8Array.from([9,9,...bytes,9]).buffer,2,bytes.length)],
+  ['an ArrayBuffer',bytes=>Uint8Array.from(bytes).buffer],
+  ['a Blob',bytes=>new Blob([bytes])],
+]) test(`${label} is emitted with the size and digest of exactly those bytes`,async()=>{
+  const h=harness();const wallet=h.createToolCredits({toolId:'calculadora-bdi',shared:true,fetchImpl:h.fetchImpl});
+  await wallet.ready();let delivered=0;
+  const bytes=Uint8Array.from([80,75,3,4,0,255,17,42]);
+  assert.equal(await wallet.deliverLocal({format:'xlsx',content:prepare(bytes),deliver:()=>{delivered++;}}),true);
+  assert.equal(delivered,1);
+  const {payload}=h.requests.find(r=>r.op==='export-local').body;
+  assert.equal(payload.bytes,bytes.length);
+  assert.equal(payload.sha256,createHash('sha256').update(bytes).digest('hex'));
+});
+
+for(const [label,content] of [['an empty byte view',new Uint8Array(0)],['an empty string',''],['a plain object',{length:8}],['nothing',undefined]])
+  test(`${label} never reaches the debit request`,async()=>{
+    const h=harness();const wallet=h.createToolCredits({toolId:'calculadora-bdi',shared:true,fetchImpl:h.fetchImpl});
+    await wallet.ready();let delivered=0;
+    assert.equal(await wallet.deliverLocal({format:'xlsx',content,deliver:()=>{delivered++;}}),false);
+    assert.equal(delivered,0);assert.equal(h.requests.filter(r=>r.op==='export-local').length,0);
+  });
 
 test('anonymous preparation resumes only after login and an explicit action',async()=>{
   const h=harness({initial:null});const wallet=h.createToolCredits({toolId:'calculadora-bdi',shared:true,fetchImpl:h.fetchImpl});let delivered=0;

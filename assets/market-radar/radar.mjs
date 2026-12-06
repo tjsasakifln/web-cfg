@@ -7,6 +7,10 @@ let latest = null;
 let entity = null;
 let controller = null;
 let generation = 0;
+let started = false;
+// The tool name is the only property: never the search terms, the entity or a result.
+const measure = (name) => { try { window.confengeTrack?.(name, { tool: "radar-mercado-publico" }); } catch {} };
+measure("tool_view");
 
 const moneyFormatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const dateFormatter = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" });
@@ -98,6 +102,7 @@ function render(data) {
   results.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 async function search(page = 1) {
+  if (!started) { started = true; measure("tool_start"); }
   const thisGeneration = ++generation;
   controller?.abort();
   controller = new AbortController();
@@ -118,6 +123,8 @@ async function search(page = 1) {
     if (!response.ok || !data.ok) throw new Error(data.message || "O radar não está disponível neste momento.");
     if (data.meta?.stale) { status.textContent = "A atualização do radar está atrasada. Consulte o PNCP para uma busca atual."; return; }
     render(data);
+    // A new query is a result; turning the pages of the same result is not.
+    if (page === 1) measure("tool_complete");
   } catch (error) {
     if (thisGeneration !== generation) return;
     status.textContent = timedOut ? "A consulta demorou demais. Tente novamente com um recorte menor." : "Não foi possível concluir a consulta agora. Tente novamente.";
@@ -148,6 +155,7 @@ $("#radar-csv")?.addEventListener("click", async () => {
       const url = URL.createObjectURL(file);
       const link = document.createElement("a"); link.href = url; link.download = "radar-mercado-publico.csv"; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      measure("tool_download");
     }});
   } catch { status.textContent = "Não foi possível autorizar a exportação agora. Tente novamente."; }
 });

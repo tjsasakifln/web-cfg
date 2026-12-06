@@ -151,7 +151,9 @@ const analyticsMod = fs.readFileSync(path.join(root, "js/modules/analytics.js"),
 const commerceDef = contract.getRegistry().events.tool_commerce_step;
 const { LOCAL_FORMATS } = require(path.join(root, "runtime/tools-commerce/exports.cjs"));
 const { PACKAGES, TOOL } = require(path.join(root, "runtime/tools-commerce/policy.cjs"));
-const expectedTools = [TOOL, "shared-wallet", ...Object.keys(LOCAL_FORMATS)].sort();
+const { ETP_TOOL } = require(path.join(root, "runtime/tools-commerce/etp-policy.cjs"));
+// The ETP generator issues on the server and records the same journey steps.
+const expectedTools = [TOOL, ETP_TOOL, "shared-wallet", ...Object.keys(LOCAL_FORMATS)].sort();
 if (JSON.stringify(commerceDef.property_allowlist.tool_id) !== JSON.stringify(expectedTools)
     || JSON.stringify(commerceDef.property_allowlist.package_id) !== JSON.stringify(PACKAGES.map((pack) => pack.id))) {
   fail("commerce_dimensions_drift_from_runtime");
