@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 68,
+    "manter": 69,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2064,6 +2064,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Entrega modelo editável de avanço físico previsto versus realizado. Preserva a intenção do artigo de cronograma físico-financeiro e a ferramenta de caminho crítico."
+    },
+    {
+      "slug": "planilha-demanda-eletrica-residencial",
+      "path": "/conteudos/planilha-demanda-eletrica-residencial/",
+      "title": "Planilha de cargas para demanda elétrica residencial em Excel",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Planilha para inventariar cargas e comparar cenários de potência ativa, distinta do cálculo de queda de tensão e do dimensionamento normativo da entrada."
     }
   ],
   "notes": [

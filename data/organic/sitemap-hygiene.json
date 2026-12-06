@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 263,
-  "static_url_count": 263,
+  "url_count": 264,
+  "static_url_count": 264,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 263,
+  "unique_paths": 264,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -103,6 +103,7 @@
     "https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/",
     "https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/",
     "https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/",
+    "https://confenge.com.br/conteudos/planilha-demanda-eletrica-residencial/",
     "https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/",
     "https://confenge.com.br/conteudos/planilha-quantitativo-materiais/",
     "https://confenge.com.br/conteudos/projeto-basico-incompleto-obra-publica/",
@@ -279,7 +280,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 201,
+    "core": 202,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,
