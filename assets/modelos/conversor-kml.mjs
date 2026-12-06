@@ -4,12 +4,13 @@ import { parseShapefileZip } from '/ferramentas/converter-shp-geojson/read-zip.m
 import { normalizeLayers } from '/ferramentas/converter-shp-geojson/projecao.mjs';
 const root = document.querySelector('[data-conversor-kml]');
 if (root) {
-  const form = root.querySelector('form');
-  const mode = form.elements.operacao, file = form.elements.arquivo;
+  const mode = root.querySelector('[data-converter-mode]');
+  const file = root.querySelector('[data-converter-file]');
+  const button = root.querySelector('[data-converter-run]');
   const status = root.querySelector('[data-converter-status]');
   const download = root.querySelector('[data-converter-download]');
   const example = root.querySelector('[data-converter-example]');
-  example.disabled=form.querySelector('[type=submit]').disabled=false;
+  example.disabled=button.disabled=false;
   let url = '', busy = false;
   const clear = () => {
     if (url) URL.revokeObjectURL(url);
@@ -30,7 +31,7 @@ if (root) {
     if(busy)return;
     clear();
     busy=true;
-    mode.disabled=file.disabled=example.disabled=form.querySelector('[type=submit]').disabled=true;
+    mode.disabled=file.disabled=example.disabled=button.disabled=true;
     status.textContent='Convertendo no navegador…';
     try {
       let blob,name,n;
@@ -59,10 +60,10 @@ if (root) {
       url=URL.createObjectURL(blob); download.href=url; download.download=name; download.hidden=false;
       status.textContent=`Resultado pronto. ${n} ${n===1?'feição convertida':'feições convertidas'} em WGS 84.`;
     }catch(error){status.textContent=error.message || 'Não foi possível converter o arquivo.';}
-    finally {busy=false;mode.disabled=file.disabled=example.disabled=form.querySelector('[type=submit]').disabled=false;}
+    finally {busy=false;mode.disabled=file.disabled=example.disabled=button.disabled=false;}
   }
   mode.addEventListener('change',()=>{clear();file.value='';file.accept=mode.value==='shp-kml'?'.zip,application/zip':'.kml';});
   file.addEventListener('change',clear);
-  form.addEventListener('submit',ev=>{ev.preventDefault();void run(false);});
+  button.addEventListener('click',()=>void run(false));
   example.addEventListener('click',()=>void run(true));
 }
