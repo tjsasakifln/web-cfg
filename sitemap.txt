@@ -284,6 +284,7 @@ https://confenge.com.br/inteligencia/orgaos/
 https://confenge.com.br/inteligencia/pesquisa-sob-encomenda/
 https://confenge.com.br/inteligencia/precos/
 https://confenge.com.br/inteligencia/relacoes-compradores-fornecedores/
+https://confenge.com.br/laudo-estrutural/
 https://confenge.com.br/lei-14133-obras/
 https://confenge.com.br/lei-14133-obras/preco-item-novo-desconto-proposta/
 https://confenge.com.br/medicoes-glosas-obras-publicas/
@@ -296,10 +297,13 @@ https://confenge.com.br/politica-editorial/historico/
 https://confenge.com.br/privacidade/
 https://confenge.com.br/problemas-que-resolvemos/
 https://confenge.com.br/profissionais/
+https://confenge.com.br/projeto-de-fundacoes/
 https://confenge.com.br/projeto-eletrico/
 https://confenge.com.br/projeto-estrutura-metalica/
 https://confenge.com.br/projeto-estrutural-concreto-armado/
 https://confenge.com.br/projeto-hidrossanitario/
+https://confenge.com.br/projeto-prevencao-incendio/
+https://confenge.com.br/projeto-spda/
 https://confenge.com.br/projetos/
 https://confenge.com.br/projetos-complementares-engenharia/
 https://confenge.com.br/projetos-prontos/
@@ -311,6 +315,7 @@ https://confenge.com.br/projetos/instalacoes/
 https://confenge.com.br/quantitativos-orcamento-obras/
 https://confenge.com.br/radar/nacional-obras-publicas/
 https://confenge.com.br/reequilibrio-obras-publicas/
+https://confenge.com.br/reforco-estrutural/
 https://confenge.com.br/revisao-atualizacao-pgr/
 https://confenge.com.br/revisao-tecnica-projetos-engenharia/
 https://confenge.com.br/seguranca-trabalho-apoio-tecnico/

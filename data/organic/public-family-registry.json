@@ -1921,7 +1921,12 @@
           "/projeto-estrutural-concreto-armado/",
           "/projeto-estrutura-metalica/",
           "/projeto-eletrico/",
-          "/projeto-hidrossanitario/"
+          "/projeto-hidrossanitario/",
+          "/projeto-de-fundacoes/",
+          "/reforco-estrutural/",
+          "/laudo-estrutural/",
+          "/projeto-prevencao-incendio/",
+          "/projeto-spda/"
         ]
       },
       "value_first_header_cta": {

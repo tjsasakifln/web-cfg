@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 323,
-  "static_url_count": 323,
+  "url_count": 328,
+  "static_url_count": 328,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 323,
+  "unique_paths": 328,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -240,6 +240,7 @@
     "https://confenge.com.br/ferramentas/visualizador-step-iges/",
     "https://confenge.com.br/imprensa/",
     "https://confenge.com.br/inspecao-diagnostico-edificacoes/",
+    "https://confenge.com.br/laudo-estrutural/",
     "https://confenge.com.br/medicoes-glosas-obras-publicas/",
     "https://confenge.com.br/metodologia-inteligencia/",
     "https://confenge.com.br/nurture/",
@@ -250,10 +251,13 @@
     "https://confenge.com.br/privacidade/",
     "https://confenge.com.br/problemas-que-resolvemos/",
     "https://confenge.com.br/profissionais/",
+    "https://confenge.com.br/projeto-de-fundacoes/",
     "https://confenge.com.br/projeto-eletrico/",
     "https://confenge.com.br/projeto-estrutura-metalica/",
     "https://confenge.com.br/projeto-estrutural-concreto-armado/",
     "https://confenge.com.br/projeto-hidrossanitario/",
+    "https://confenge.com.br/projeto-prevencao-incendio/",
+    "https://confenge.com.br/projeto-spda/",
     "https://confenge.com.br/projetos/",
     "https://confenge.com.br/projetos-complementares-engenharia/",
     "https://confenge.com.br/projetos-prontos/",
@@ -265,6 +269,7 @@
     "https://confenge.com.br/quantitativos-orcamento-obras/",
     "https://confenge.com.br/radar/nacional-obras-publicas/",
     "https://confenge.com.br/reequilibrio-obras-publicas/",
+    "https://confenge.com.br/reforco-estrutural/",
     "https://confenge.com.br/revisao-atualizacao-pgr/",
     "https://confenge.com.br/revisao-tecnica-projetos-engenharia/",
     "https://confenge.com.br/seguranca-trabalho-apoio-tecnico/",
@@ -339,7 +344,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 261,
+    "core": 266,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

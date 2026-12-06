@@ -57,10 +57,14 @@ SPRITE = """<svg class="pp-sprite" aria-hidden="true" width="0" height="0">
 
 
 def _crumbs(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> list[dict[str, str]]:
-    crumbs = [{"name": "Início", "route": "/"}]
-    if page.get("parent"):
-        parent = by_route[page["parent"]]
-        crumbs.append({"name": parent["breadcrumb"], "route": parent["route"]})
+    # Offer pages sit under their practice hub, which sits under /projetos/.
+    chain: list[dict[str, str]] = []
+    parent_route = page.get("parent")
+    while parent_route:
+        parent = by_route[parent_route]
+        chain.append({"name": parent["breadcrumb"], "route": parent["route"]})
+        parent_route = parent.get("parent")
+    crumbs = [{"name": "Início", "route": "/"}, *reversed(chain)]
     crumbs.append({"name": page["breadcrumb"], "route": page["route"]})
     return crumbs
 
@@ -195,6 +199,11 @@ def _active_header_route(page: dict[str, Any]) -> str:
         "/projeto-estrutura-metalica/",
         "/projeto-eletrico/",
         "/projeto-hidrossanitario/",
+        "/projeto-de-fundacoes/",
+        "/reforco-estrutural/",
+        "/laudo-estrutural/",
+        "/projeto-prevencao-incendio/",
+        "/projeto-spda/",
     }
     if route.startswith("/projetos/") or route in project_branch:
         return "/projetos/"

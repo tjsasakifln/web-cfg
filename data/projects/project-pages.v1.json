@@ -287,7 +287,7 @@
     },
     {
       "id": "structures",
-      "modified_at": "2026-11-30",
+      "modified_at": "2026-12-05",
       "route": "/projetos/estruturas/",
       "parent": "/projetos/",
       "breadcrumb": "Estruturas",
@@ -432,6 +432,21 @@
           "title": "Projeto de estrutura metálica"
         },
         {
+          "route": "/projeto-de-fundacoes/",
+          "label": "Fundações",
+          "title": "Projeto de fundações"
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Projeto de reforço estrutural"
+        },
+        {
+          "route": "/laudo-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Laudo estrutural"
+        },
+        {
           "route": "/projetos/coordenacao-multidisciplinar/",
           "label": "Integração",
           "title": "Coordenação multidisciplinar"
@@ -443,7 +458,7 @@
     },
     {
       "id": "installations",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-12-05",
       "route": "/projetos/instalacoes/",
       "parent": "/projetos/",
       "breadcrumb": "Instalações",
@@ -586,6 +601,16 @@
           "route": "/projeto-hidrossanitario/",
           "label": "Disciplina",
           "title": "Projeto hidrossanitário"
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "label": "Disciplina",
+          "title": "Projeto de prevenção e combate a incêndio"
+        },
+        {
+          "route": "/projeto-spda/",
+          "label": "Disciplina",
+          "title": "Projeto de SPDA"
         },
         {
           "route": "/projetos/coordenacao-multidisciplinar/",
@@ -1645,7 +1670,7 @@
     },
     {
       "id": "reinforced-concrete",
-      "modified_at": "2026-11-28",
+      "modified_at": "2026-12-05",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
@@ -1863,6 +1888,16 @@
           "route": "/revisao-tecnica-projetos-engenharia/",
           "label": "Projeto recebido",
           "title": "Revisão técnica de projetos"
+        },
+        {
+          "route": "/projeto-de-fundacoes/",
+          "label": "Fundações",
+          "title": "Projeto de fundações"
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Projeto de reforço estrutural"
         }
       ],
       "service_type": "Projeto estrutural de concreto armado",
@@ -1897,7 +1932,7 @@
     },
     {
       "id": "steel-structure",
-      "modified_at": "2026-11-28",
+      "modified_at": "2026-12-05",
       "route": "/projeto-estrutura-metalica/",
       "parent": "/projetos/",
       "breadcrumb": "Estrutura metálica",
@@ -2101,6 +2136,11 @@
           "route": "/revisao-tecnica-projetos-engenharia/",
           "label": "Projeto recebido",
           "title": "Revisão técnica de projetos"
+        },
+        {
+          "route": "/projeto-de-fundacoes/",
+          "label": "Fundações",
+          "title": "Projeto de fundações"
         }
       ],
       "service_type": "Projeto de estrutura metálica",
@@ -2135,7 +2175,7 @@
     },
     {
       "id": "electrical-project",
-      "modified_at": "2026-11-29",
+      "modified_at": "2026-12-05",
       "route": "/projeto-eletrico/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto elétrico",
@@ -2343,6 +2383,11 @@
           "route": "/revisao-tecnica-projetos-engenharia/",
           "label": "Projeto recebido",
           "title": "Revisão técnica de projetos"
+        },
+        {
+          "route": "/projeto-spda/",
+          "label": "Proteção",
+          "title": "Projeto de SPDA"
         }
       ],
       "service_type": "Projeto de instalações elétricas",
@@ -2377,7 +2422,7 @@
     },
     {
       "id": "plumbing-project",
-      "modified_at": "2026-11-28",
+      "modified_at": "2026-12-05",
       "route": "/projeto-hidrossanitario/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto hidrossanitário",
@@ -2585,6 +2630,11 @@
           "route": "/revisao-tecnica-projetos-engenharia/",
           "label": "Projeto recebido",
           "title": "Revisão técnica de projetos"
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "label": "Outra disciplina",
+          "title": "Projeto de prevenção e combate a incêndio"
         }
       ],
       "service_type": "Projeto de instalações hidrossanitárias",
@@ -2616,6 +2666,1269 @@
           "body": "Plantas, isométricos, memórias e especificações saem coerentes entre si, com a revisão identificada."
         }
       ]
+    },
+    {
+      "id": "foundation-project",
+      "published_at": "2026-12-05",
+      "modified_at": "2026-12-05",
+      "route": "/projeto-de-fundacoes/",
+      "parent": "/projetos/estruturas/",
+      "breadcrumb": "Projeto de fundações",
+      "whatsapp_context": "projeto de fundações",
+      "title": "Projeto de fundações: sapatas, estacas e radier",
+      "description": "Projeto de fundações para casa, sobrado, galpão e prédio: tipo, dimensionamento, locação e cargas definidos a partir da sondagem. Solicite uma proposta.",
+      "eyebrow": "Projeto de estruturas",
+      "h1": "Projeto de fundações: do solo investigado à planta de locação.",
+      "lead": "A CONFENGE elabora o projeto de fundações de casas, sobrados, galpões e edifícios. A solução parte das cargas da estrutura e da investigação do terreno e chega à obra como planta de locação, dimensões, armaduras e memória de cálculo.",
+      "summary": "O projeto pode ser contratado sozinho, quando a estrutura já tem autor, ou junto com o projeto estrutural. Sapatas, blocos, radier, estacas e tubulões são comparados pelo solo, pelas cargas, pela vizinhança e pelos equipamentos disponíveis na região da obra.",
+      "cta": "Solicitar proposta",
+      "hero_note": "Informe o tipo de obra, o município e o que já existe: arquitetura, projeto estrutural, planta de cargas e sondagem. Sem sondagem, a proposta indica a investigação necessária.",
+      "technical_panel": {
+        "label": "Fundações",
+        "title": "Cargas, solo e elemento de fundação.",
+        "caption": "A fundação é definida quando as cargas da estrutura e o perfil do terreno são lidos em conjunto.",
+        "rows": [
+          {
+            "label": "Entrada",
+            "value": "Planta de cargas e sondagem"
+          },
+          {
+            "label": "Decisão",
+            "value": "Tipo, cota e dimensões"
+          },
+          {
+            "label": "Entrega",
+            "value": "Locação, detalhes e memória"
+          }
+        ]
+      },
+      "scope_title": "A fundação certa depende do terreno, das cargas e do que a obra consegue executar.",
+      "scope_intro": "O projeto compara as alternativas viáveis antes de detalhar a escolhida, e registra os critérios que levaram a ela.",
+      "scope_groups": [
+        {
+          "label": "Diretas",
+          "title": "Sapatas, blocos e radier",
+          "body": "Fundações rasas para terrenos com camada resistente próxima da superfície, dimensionadas pela tensão admissível e pelos recalques previstos.",
+          "items": [
+            "Sapatas isoladas, associadas e corridas",
+            "Radier em concreto armado",
+            "Vigas baldrame e de equilíbrio em divisas"
+          ]
+        },
+        {
+          "label": "Profundas",
+          "title": "Estacas e tubulões",
+          "body": "Fundações que transferem a carga para camadas mais profundas, com tipo de estaca escolhido pelo perfil do solo, pelo nível d'água e pela vizinhança.",
+          "items": [
+            "Estacas escavadas, hélice contínua e pré-moldadas",
+            "Blocos de coroamento e vigas de travamento",
+            "Comprimentos previstos por furo de sondagem"
+          ]
+        },
+        {
+          "label": "Condicionantes",
+          "title": "Divisas, vizinhos e contenções",
+          "body": "Construções vizinhas, subsolos, cortes e aterros alteram a solução e a sequência de execução das fundações.",
+          "items": [
+            "Fundações junto a divisas e edificações existentes",
+            "Interface com muros, cortinas e contenções",
+            "Sequência de escavação e execução"
+          ]
+        }
+      ],
+      "deliverables_intro": "Pranchas em PDF e arquivos DWG, com memória de cálculo em revisões identificadas, para a fase contratada.",
+      "deliverables": [
+        {
+          "title": "Critérios e escolha da fundação",
+          "body": "Leitura da sondagem, cargas adotadas, alternativas comparadas e justificativa do tipo, da cota de apoio e da capacidade de carga considerada.",
+          "use": "decidir o tipo de fundação antes de contratar a execução"
+        },
+        {
+          "title": "Planta de locação e detalhamento",
+          "body": "Posição de cada elemento em relação aos eixos, dimensões, cotas, armaduras, blocos, vigas de travamento e detalhes pertinentes ao escopo.",
+          "use": "locar, escavar, armar e concretar com a mesma referência"
+        },
+        {
+          "title": "Memória de cálculo e quantitativos",
+          "body": "Verificações de capacidade de carga e de recalque, dimensionamento dos elementos e quantidades de concreto, aço e estacas.",
+          "use": "orçar a etapa e conferir a solução com outros autores"
+        }
+      ],
+      "interfaces_title": "Estrutura, terreno e execução fechados na mesma planta.",
+      "interfaces_intro": "As reações da estrutura, o perfil do solo e as condições de acesso do equipamento precisam conversar antes da emissão.",
+      "interfaces": [
+        {
+          "title": "Projeto estrutural",
+          "body": "Cargas, momentos e posição dos pilares vêm do cálculo da estrutura. Quando o autor é outro escritório, a planta de cargas e sua revisão ficam registradas como referência."
+        },
+        {
+          "title": "Investigação do terreno",
+          "body": "A sondagem é executada por empresa especializada. A quantidade e a posição dos furos seguem o porte da obra e a variação esperada do terreno."
+        },
+        {
+          "title": "Instalações e vizinhança",
+          "body": "Caixas, reservatórios enterrados, redes externas e fundações vizinhas são conferidos para que blocos e vigas tenham espaço para existir."
+        }
+      ],
+      "technical_review": {
+        "title": "O que precisa estar definido para a fundação sair do papel.",
+        "body": "A lista abaixo serve de conferência para quem vai contratar ou receber um projeto de fundações. Cada linha é uma pergunta que o projeto precisa responder de forma verificável.",
+        "label": "Conferência do projeto de fundações",
+        "rows": [
+          {
+            "label": "Solo",
+            "value": "Há sondagem do terreno, com furos em número e profundidade compatíveis com a obra, e o projeto informa qual boletim foi usado."
+          },
+          {
+            "label": "Cargas",
+            "value": "A planta de cargas identifica pilar por pilar, com a revisão do projeto estrutural que a gerou."
+          },
+          {
+            "label": "Tipo e cota",
+            "value": "A escolha entre fundação direta e profunda está justificada, com cota de apoio ou comprimento previsto das estacas."
+          },
+          {
+            "label": "Recalques e vizinhos",
+            "value": "Os recalques estimados e o efeito sobre construções vizinhas foram verificados quando a situação exige."
+          },
+          {
+            "label": "Execução",
+            "value": "O equipamento previsto chega ao terreno, e a sequência de escavação e concretagem está descrita."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "ABNT NBR 6122 para projeto e execução de fundações, NBR 6484 para sondagem de simples reconhecimento com SPT e NBR 6118 para os elementos de concreto."
+          }
+        ],
+        "link_label": "Ver o conteúdo das entregas"
+      },
+      "method_title": "Cargas, solo, alternativas, dimensionamento e locação.",
+      "method_intro": "O tipo de fundação é decidido antes do detalhamento, com a sondagem e as cargas sobre a mesa.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Reunir cargas e investigação",
+          "body": "Arquitetura, planta de cargas, sondagem, levantamento topográfico e informações sobre vizinhos formam a base. O que faltar é apontado na proposta."
+        },
+        {
+          "label": "Conceber",
+          "title": "Comparar fundação direta e profunda",
+          "body": "As alternativas viáveis são confrontadas pelo perfil do solo, pelas cargas, pelo nível d'água, pelo acesso de equipamentos e pelo custo relativo de execução."
+        },
+        {
+          "label": "Desenvolver",
+          "title": "Dimensionar e verificar",
+          "body": "Capacidade de carga, recalques, dimensões e armaduras são calculados para cada elemento e registrados na memória."
+        },
+        {
+          "label": "Coordenar",
+          "title": "Conferir com estrutura e implantação",
+          "body": "Eixos, níveis, divisas, contenções e redes enterradas são conferidos com os demais projetos antes da emissão."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir locação, detalhes e memória",
+          "body": "A planta de locação, os detalhes e a memória saem coerentes entre si, com a revisão e a sondagem de referência identificadas."
+        }
+      ],
+      "requirements": [
+        "Sondagem do terreno, planta de cargas ou projeto estrutural, levantamento topográfico e informações sobre construções vizinhas."
+      ],
+      "questions": [
+        {
+          "question": "Preciso de sondagem para pedir o projeto de fundações?",
+          "answer": "A proposta pode ser preparada antes da sondagem, mas o projeto depende dela: o tipo de fundação, a cota de apoio e a capacidade de carga saem do perfil do terreno. Quando o terreno ainda não foi investigado, a proposta indica a investigação necessária, executada por empresa especializada, e o projeto começa com o boletim em mãos."
+        },
+        {
+          "question": "Posso contratar só as fundações, com a estrutura feita por outro engenheiro?",
+          "answer": "Sim. Nesse caso o projeto parte da planta de cargas emitida pelo autor da estrutura, que fica registrada com sua revisão. Quando a estrutura ainda não existe, fundações e estrutura podem ser desenvolvidas na mesma proposta, com uma única memória de cargas.",
+          "links": [
+            {
+              "href": "/projeto-estrutural-concreto-armado/",
+              "label": "Ver o projeto estrutural em concreto armado"
+            }
+          ]
+        },
+        {
+          "question": "Como são definidos o valor e o prazo do projeto?",
+          "answer": "Pelo porte da obra, pelo número de pilares, pelo tipo de fundação, pela variação do terreno e pelas condicionantes de vizinhança e contenção. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da sondagem e das cargas."
+        },
+        {
+          "question": "O projeto de fundações é de uma casa nova?",
+          "answer": "Para residência unifamiliar nova nas condições da contratação online, o projeto estrutural pode ser contratado com prazo e valor mostrados antes do pagamento. As condições informam o que está incluído para as fundações. Galpões, edifícios, ampliações e terrenos com contenção recebem proposta.",
+          "links": [
+            {
+              "href": "/projetos-prontos/#monte-seu-projeto",
+              "label": "Calcular o projeto estrutural da casa"
+            },
+            {
+              "href": "/projetos-prontos/condicoes/",
+              "label": "Ler as condições da contratação online"
+            }
+          ]
+        },
+        {
+          "question": "Quem assina e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "Já tenho um projeto de fundações. Vocês conferem antes da obra?",
+          "answer": "Sim. A revisão técnica confere cargas, sondagem de referência, capacidade de carga, dimensões e coerência entre locação, detalhes e memória, e registra cada achado por prancha e revisão, sem assumir a autoria. O levantamento de quantitativos pode partir das peças conferidas.",
+          "links": [
+            {
+              "href": "/revisao-tecnica-projetos-engenharia/",
+              "label": "Ver a revisão técnica de projetos"
+            },
+            {
+              "href": "/quantitativos-orcamento-obras/",
+              "label": "Ver quantitativos e orçamento"
+            }
+          ]
+        }
+      ],
+      "related": [
+        {
+          "route": "/projetos/estruturas/",
+          "label": "Prática",
+          "title": "Projeto estrutural e fundações"
+        },
+        {
+          "route": "/projeto-estrutural-concreto-armado/",
+          "label": "Sistema",
+          "title": "Projeto estrutural em concreto armado"
+        },
+        {
+          "route": "/projeto-estrutura-metalica/",
+          "label": "Sistema",
+          "title": "Projeto de estrutura metálica"
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Projeto de reforço estrutural"
+        },
+        {
+          "route": "/ferramentas/radier-solo-elastico/",
+          "label": "Ferramenta",
+          "title": "Cálculo de radier sobre solo elástico"
+        },
+        {
+          "route": "/ferramentas/geotecnia-cpt-estacas/",
+          "label": "Ferramenta",
+          "title": "CPT e resistência axial de estacas"
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "label": "Projeto recebido",
+          "title": "Revisão técnica de projetos"
+        }
+      ],
+      "service_type": "Projeto de fundações",
+      "proposal_title": "Conte o que será construído e o que já se sabe do terreno.",
+      "proposal_body": "Envie o tipo de obra, o município, a arquitetura ou a planta de cargas e a sondagem, se houver. A CONFENGE retorna com as perguntas necessárias para definir a investigação, as entregas e as condições da proposta."
+    },
+    {
+      "id": "structural-strengthening",
+      "published_at": "2026-12-05",
+      "modified_at": "2026-12-05",
+      "route": "/reforco-estrutural/",
+      "parent": "/projetos/estruturas/",
+      "breadcrumb": "Reforço estrutural",
+      "whatsapp_context": "projeto de reforço estrutural",
+      "title": "Reforço estrutural: projeto para laje, viga e pilar",
+      "description": "Projeto de reforço estrutural de lajes, vigas, pilares e fundações: verificação da estrutura existente, solução, detalhes e sequência de execução.",
+      "eyebrow": "Projeto de estruturas",
+      "h1": "Projeto de reforço estrutural para lajes, vigas, pilares e fundações.",
+      "lead": "A CONFENGE verifica a estrutura existente e projeta o reforço necessário para um novo uso, uma nova carga, uma abertura ou a correção de um dano. O projeto define a solução, os detalhes, o escoramento e a sequência de execução.",
+      "summary": "O trabalho começa pelo que a estrutura é hoje: geometria, armaduras ou perfis, materiais e estado de conservação. A partir da verificação, o reforço pode usar aumento de seção, perfis e chapas de aço, fibras de carbono, protensão externa ou novos apoios, conforme a causa e o que a obra permite executar.",
+      "cta": "Solicitar proposta",
+      "hero_note": "Informe o imóvel, o município, o que mudou ou vai mudar na estrutura e os documentos que existem: projetos, fotos, laudos e levantamentos. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico.",
+      "technical_panel": {
+        "label": "Reforço estrutural",
+        "title": "Verificar, decidir e detalhar a intervenção.",
+        "caption": "O reforço é dimensionado para a diferença entre o que a estrutura suporta e o que passará a ser exigido dela.",
+        "rows": [
+          {
+            "label": "Diagnóstico",
+            "value": "Levantamento e verificação"
+          },
+          {
+            "label": "Solução",
+            "value": "Técnica, materiais e ligações"
+          },
+          {
+            "label": "Entrega",
+            "value": "Detalhes, escoramento e sequência"
+          }
+        ]
+      },
+      "scope_title": "Cada reforço responde a uma causa: carga nova, mudança na estrutura ou dano.",
+      "scope_intro": "A causa orienta a investigação, a verificação e a escolha da técnica. Reforçar sem conhecer a causa transfere o problema para outro ponto.",
+      "scope_groups": [
+        {
+          "label": "Carga",
+          "title": "Mudança de uso e novas cargas",
+          "body": "Equipamentos, reservatórios, arquivos, painéis solares, pavimentos adicionais e mudanças de ocupação alteram as ações que a estrutura recebe.",
+          "items": [
+            "Verificação de lajes, vigas e pilares para a nova carga",
+            "Acréscimo de pavimento ou cobertura",
+            "Reações adicionais nas fundações"
+          ]
+        },
+        {
+          "label": "Geometria",
+          "title": "Aberturas e remoção de elementos",
+          "body": "Abrir vão em laje ou parede, retirar pilar ou alterar apoios muda o caminho das cargas e exige elementos novos para recompor o sistema.",
+          "items": [
+            "Aberturas em lajes e vigas",
+            "Retirada ou deslocamento de pilar ou parede",
+            "Novos apoios, pórticos e transições"
+          ]
+        },
+        {
+          "label": "Dano",
+          "title": "Recuperação com reforço",
+          "body": "Corrosão de armaduras, fissuras, deformações excessivas, incêndio, impacto e erros de execução podem reduzir a capacidade original.",
+          "items": [
+            "Recomposição de seção e de armaduras",
+            "Reforço associado ao tratamento da causa",
+            "Escoramento provisório quando necessário"
+          ]
+        }
+      ],
+      "deliverables_intro": "Pranchas em PDF e arquivos DWG, com memória de cálculo em revisões identificadas, para a fase contratada.",
+      "deliverables": [
+        {
+          "title": "Verificação da estrutura existente",
+          "body": "Levantamento considerado, materiais e armaduras adotados, ações atuais e futuras e resultado da verificação por elemento.",
+          "use": "saber quais elementos precisam de reforço e quais atendem como estão"
+        },
+        {
+          "title": "Projeto de reforço",
+          "body": "Solução por elemento, com dimensões, materiais, ligações com a estrutura existente, detalhes construtivos e especificações.",
+          "use": "contratar a execução com escopo e quantidades definidos"
+        },
+        {
+          "title": "Escoramento e sequência de execução",
+          "body": "Etapas da intervenção, alívio de cargas, escoramentos provisórios e pontos de conferência antes de liberar cada fase.",
+          "use": "executar sem sobrecarregar a estrutura durante a obra"
+        }
+      ],
+      "interfaces_title": "Investigação, projeto e execução com a mesma informação.",
+      "interfaces_intro": "O reforço depende de dados da estrutura real. Quem levanta, quem ensaia e quem executa trabalham sobre o mesmo registro.",
+      "interfaces": [
+        {
+          "title": "Levantamento e ensaios",
+          "body": "Quando não há projeto original, geometria e armaduras são levantadas no local. Ensaios de materiais, quando necessários, são feitos por laboratório ou empresa especializada e definidos na proposta."
+        },
+        {
+          "title": "Arquitetura e instalações",
+          "body": "Aumento de seção, perfis e novos apoios ocupam espaço. Pé-direito, forros, shafts e tubulações são conferidos antes do detalhamento."
+        },
+        {
+          "title": "Empresa executora",
+          "body": "A execução do reforço é contratada pelo cliente com empresa habilitada. O projeto dá a ela detalhes, materiais e sequência, e o acompanhamento técnico pode entrar na proposta."
+        }
+      ],
+      "technical_review": {
+        "title": "Reforço começa pela verificação, e a verificação começa pelo que existe.",
+        "body": "O quadro resume as perguntas que o trabalho responde, na ordem em que precisam ser respondidas. Ele ajuda a comparar propostas e a entender por que um reforço não se resolve com uma visita rápida.",
+        "label": "Da causa à execução do reforço",
+        "rows": [
+          {
+            "label": "O que mudou",
+            "value": "Carga nova, abertura, remoção de elemento ou dano. A causa define o que precisa ser investigado."
+          },
+          {
+            "label": "O que existe",
+            "value": "Projeto original ou levantamento de geometria, armaduras, perfis e estado de conservação."
+          },
+          {
+            "label": "O que a estrutura suporta",
+            "value": "Verificação por cálculo dos elementos afetados, com os materiais e as dimensões constatados."
+          },
+          {
+            "label": "Como reforçar",
+            "value": "Aumento de seção, aço, fibras de carbono, protensão externa ou novos apoios, comparados pelo espaço, pelo prazo e pela interferência no uso."
+          },
+          {
+            "label": "Como executar",
+            "value": "Alívio de cargas, escoramento, sequência e conferências antes de recolocar a estrutura em serviço."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "ABNT NBR 6118 para estruturas de concreto, NBR 8800 para estruturas de aço e mistas, NBR 6120 para ações e NBR 6122 quando o reforço alcança as fundações."
+          }
+        ],
+        "link_label": "Ver o conteúdo das entregas"
+      },
+      "method_title": "Levantamento, verificação, solução, detalhamento e sequência.",
+      "method_intro": "A solução só é escolhida depois que a estrutura existente foi verificada para a situação nova.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Identificar a causa e o objetivo",
+          "body": "O uso atual, o uso pretendido, a intervenção desejada e os sinais observados delimitam os elementos que entram no estudo."
+        },
+        {
+          "label": "Levantar",
+          "title": "Conhecer a estrutura existente",
+          "body": "Projetos, fotos, medições no local e, quando preciso, ensaios informam geometria, armaduras, materiais e conservação."
+        },
+        {
+          "label": "Verificar",
+          "title": "Calcular a situação atual e a futura",
+          "body": "Os elementos são verificados com as ações previstas. O resultado separa o que atende, o que precisa de reforço e o que pede investigação adicional."
+        },
+        {
+          "label": "Projetar",
+          "title": "Escolher e detalhar o reforço",
+          "body": "A técnica é escolhida por elemento e detalhada com ligações, materiais e especificações compatíveis com a estrutura original."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir projeto, escoramento e sequência",
+          "body": "Pranchas, memória e sequência de execução saem com a revisão identificada e com os pontos de conferência da obra."
+        }
+      ],
+      "requirements": [
+        "Projetos originais ou levantamentos da estrutura, fotos dos elementos, descrição da nova carga ou da abertura e laudos anteriores."
+      ],
+      "questions": [
+        {
+          "question": "Vocês executam o reforço ou fazem o projeto?",
+          "answer": "A CONFENGE faz a verificação e o projeto de reforço, com detalhes, especificações e sequência de execução. A obra é executada por empresa habilitada, contratada pelo cliente. O acompanhamento técnico da execução e a conferência das etapas podem fazer parte da mesma proposta."
+        },
+        {
+          "question": "Preciso de um laudo antes do projeto de reforço?",
+          "answer": "Quando a pergunta ainda é se a estrutura precisa de reforço, o primeiro produto é o laudo estrutural, que registra a condição encontrada e a verificação. Se ele concluir pela intervenção, o projeto de reforço aproveita o levantamento e os cálculos já feitos, na mesma proposta ou em etapa seguinte.",
+          "links": [
+            {
+              "href": "/laudo-estrutural/",
+              "label": "Ver o laudo estrutural"
+            }
+          ]
+        },
+        {
+          "question": "A visita ao imóvel é necessária?",
+          "answer": "Sim, quando a verificação depende da condição real da estrutura. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico. Com projeto original confiável e levantamento feito por profissional local, parte do trabalho pode ser desenvolvida à distância, e a proposta registra de quem é cada informação."
+        },
+        {
+          "question": "Como são definidos o valor e o prazo?",
+          "answer": "Pelo número de elementos a verificar, pela existência de projeto original, pela necessidade de levantamento e ensaios, pela técnica de reforço e pelo nível de detalhamento. A proposta apresenta cada etapa com sua entrega e seu prazo."
+        },
+        {
+          "question": "Quem assina e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "Quero abrir um vão ou instalar uma carga nova. Por onde começo?",
+          "answer": "Envie a planta ou fotos do local, a posição e o tamanho da abertura ou o peso e a base do equipamento. Com isso a proposta define o que precisa ser levantado e verificado. Em reforma de apartamento ou sala em condomínio, o plano de reforma organiza essa informação para o síndico.",
+          "links": [
+            {
+              "href": "/conteudos/laudo-de-reforma/",
+              "label": "Entender o laudo e o plano de reforma"
+            }
+          ]
+        }
+      ],
+      "related": [
+        {
+          "route": "/projetos/estruturas/",
+          "label": "Prática",
+          "title": "Projeto estrutural e fundações"
+        },
+        {
+          "route": "/laudo-estrutural/",
+          "label": "Antes do reforço",
+          "title": "Laudo estrutural"
+        },
+        {
+          "route": "/projeto-de-fundacoes/",
+          "label": "Fundações",
+          "title": "Projeto de fundações"
+        },
+        {
+          "route": "/inspecao-diagnostico-edificacoes/",
+          "label": "Diagnóstico",
+          "title": "Inspeção predial e laudo técnico"
+        },
+        {
+          "route": "/ferramentas/secao-de-concreto-armado/",
+          "label": "Ferramenta",
+          "title": "Análise de seção de concreto armado"
+        },
+        {
+          "route": "/quantitativos-orcamento-obras/",
+          "label": "Custo da obra",
+          "title": "Quantitativos e orçamento"
+        }
+      ],
+      "service_type": "Projeto de reforço estrutural",
+      "proposal_title": "Conte o que mudou na estrutura ou o que você pretende mudar.",
+      "proposal_body": "Envie o município, o tipo de imóvel, a intervenção pretendida e os documentos que existem. A CONFENGE retorna com as perguntas necessárias para definir levantamento, verificação, entregas e condições da proposta."
+    },
+    {
+      "id": "structural-report",
+      "published_at": "2026-12-05",
+      "modified_at": "2026-12-05",
+      "route": "/laudo-estrutural/",
+      "parent": "/projetos/estruturas/",
+      "breadcrumb": "Laudo estrutural",
+      "whatsapp_context": "laudo estrutural",
+      "title": "Laudo estrutural: avaliação de estrutura existente",
+      "description": "Laudo estrutural com vistoria, levantamento e verificação por cálculo para fissuras, nova carga, mudança de uso ou exigência de terceiros. Solicite proposta.",
+      "eyebrow": "Estruturas existentes",
+      "h1": "Laudo estrutural: a condição da estrutura respondida para uma decisão.",
+      "lead": "A CONFENGE elabora laudo estrutural de edificações existentes. O documento registra a vistoria, o levantamento e a verificação necessários para responder a uma pergunta definida: se a estrutura suporta um novo uso, se um dano compromete a segurança ou o que precisa ser feito antes de reformar.",
+      "summary": "O laudo é pedido quando aparecem fissuras e deformações, quando se quer instalar uma carga nova, ampliar ou mudar o uso, na compra de um imóvel ou quando administradora, seguradora ou órgão público solicita uma avaliação da estabilidade. A exigência recebida, quando existe, orienta o conteúdo.",
+      "cta": "Solicitar proposta",
+      "hero_note": "Informe o município, o tipo de imóvel, a pergunta que o laudo precisa responder e os documentos disponíveis. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico.",
+      "technical_panel": {
+        "label": "Laudo estrutural",
+        "title": "Pergunta, evidência e conclusão.",
+        "caption": "O laudo vale pelo que consegue demonstrar com vistoria, medições, documentos e cálculo.",
+        "rows": [
+          {
+            "label": "Pergunta",
+            "value": "Segurança, nova carga ou dano"
+          },
+          {
+            "label": "Evidência",
+            "value": "Vistoria, levantamento e cálculo"
+          },
+          {
+            "label": "Entrega",
+            "value": "Laudo com conclusão e ART"
+          }
+        ]
+      },
+      "scope_title": "Três situações levam a um laudo estrutural.",
+      "scope_intro": "A situação define o que precisa ser inspecionado, medido e calculado, e até onde a conclusão pode ir com a evidência disponível.",
+      "scope_groups": [
+        {
+          "label": "Sinais",
+          "title": "Fissuras, deformações e corrosão",
+          "body": "Trincas em vigas, lajes e pilares, flechas visíveis, armadura exposta e recalques pedem a identificação da causa e do efeito sobre a segurança.",
+          "items": [
+            "Mapeamento e registro das manifestações",
+            "Hipóteses de causa e verificações",
+            "Recomendação de monitoramento, reparo ou reforço"
+          ]
+        },
+        {
+          "label": "Mudança",
+          "title": "Nova carga, ampliação ou novo uso",
+          "body": "Antes de instalar equipamento, reservatório ou painéis, ampliar ou mudar a ocupação, a estrutura é verificada para a situação pretendida.",
+          "items": [
+            "Verificação de lajes, vigas, pilares e fundações",
+            "Capacidade para a carga informada",
+            "Indicação de reforço quando necessário"
+          ]
+        },
+        {
+          "label": "Exigência",
+          "title": "Compra, seguro, administradora ou órgão público",
+          "body": "Quando um terceiro pede avaliação da estabilidade ou da condição da estrutura, o laudo responde ao que foi solicitado, dentro do que foi examinado.",
+          "items": [
+            "Leitura da exigência recebida",
+            "Delimitação das áreas e dos elementos avaliados",
+            "Conclusão ligada às evidências registradas"
+          ]
+        }
+      ],
+      "deliverables_kicker": "Conteúdo do laudo",
+      "deliverables_title": "O que o laudo estrutural traz.",
+      "deliverables_intro": "Documento em PDF assinado pelo responsável técnico, com registro fotográfico, croquis e memória das verificações realizadas.",
+      "deliverables": [
+        {
+          "title": "Objeto, finalidade e documentos consultados",
+          "body": "Identificação da edificação, pergunta a responder, áreas e elementos avaliados, projetos e registros recebidos e condições de acesso.",
+          "use": "saber exatamente o que o laudo cobre"
+        },
+        {
+          "title": "Vistoria, levantamento e análise",
+          "body": "Registro fotográfico localizado, medições, mapeamento das manifestações, resultados de ensaios quando contratados e verificação por cálculo quando a pergunta exige.",
+          "use": "conferir a base de cada afirmação"
+        },
+        {
+          "title": "Conclusão e recomendações",
+          "body": "Resposta à pergunta formulada, grau de urgência, medidas imediatas quando cabíveis e indicação de monitoramento, reparo, reforço ou investigação adicional.",
+          "use": "decidir a intervenção, a compra ou a resposta ao solicitante"
+        }
+      ],
+      "interfaces_kicker": "Como se combina",
+      "interfaces_title": "Laudo, inspeção predial e projeto de reforço na mesma linha de trabalho.",
+      "interfaces_intro": "Os três trabalhos usam a mesma vistoria e o mesmo levantamento. A proposta combina o que a situação pede.",
+      "interfaces": [
+        {
+          "title": "Inspeção predial",
+          "body": "A inspeção percorre os sistemas da edificação e classifica prioridades. Quando ela aponta um problema na estrutura, o laudo estrutural aprofunda aquele ponto com levantamento e cálculo."
+        },
+        {
+          "title": "Projeto de reforço",
+          "body": "Se o laudo concluir pela intervenção, o projeto de reforço aproveita o levantamento e as verificações e define solução, detalhes e sequência de execução."
+        },
+        {
+          "title": "Disputa ou processo",
+          "body": "Quando a condição da estrutura é discutida entre partes, a assistência técnica organiza quesitos e analisa o laudo do perito nomeado pelo juiz."
+        }
+      ],
+      "technical_review": {
+        "title": "O que um laudo estrutural precisa conter para servir à decisão.",
+        "body": "Use o quadro para conferir um laudo recebido ou para entender o que será entregue. Um laudo sem pergunta definida, sem localização das evidências ou sem delimitação do que foi examinado não sustenta a decisão que motivou o pedido.",
+        "label": "Conferência do laudo estrutural",
+        "rows": [
+          {
+            "label": "Pergunta",
+            "value": "A finalidade está escrita: o que o laudo responde e para quem."
+          },
+          {
+            "label": "Alcance",
+            "value": "Áreas e elementos examinados estão listados, com o que ficou sem acesso."
+          },
+          {
+            "label": "Evidências",
+            "value": "Fotos, medições e ensaios têm data e localização em planta ou croqui."
+          },
+          {
+            "label": "Análise",
+            "value": "As hipóteses de causa são confrontadas com as evidências, e a verificação por cálculo informa cargas, materiais e critérios adotados."
+          },
+          {
+            "label": "Conclusão",
+            "value": "A resposta decorre do que foi examinado e indica o que depende de investigação adicional."
+          },
+          {
+            "label": "Responsabilidade",
+            "value": "Profissional identificado, com registro no Crea e ART da atividade."
+          }
+        ],
+        "link_label": "Ver o conteúdo do laudo"
+      },
+      "method_title": "Pergunta, vistoria, levantamento, análise e conclusão.",
+      "method_intro": "A profundidade da investigação acompanha a pergunta. O laudo declara o que foi examinado e o que sustenta cada conclusão.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Definir a pergunta e o alcance",
+          "body": "A decisão a tomar, a exigência recebida e os documentos existentes definem áreas, elementos e profundidade da investigação."
+        },
+        {
+          "label": "Vistoriar",
+          "title": "Examinar a estrutura no local",
+          "body": "A vistoria registra manifestações, geometria, apoios, condições de uso e sinais de alteração em relação ao projeto original."
+        },
+        {
+          "label": "Levantar",
+          "title": "Medir e, quando preciso, ensaiar",
+          "body": "Dimensões e armaduras são levantadas nos elementos de interesse. Ensaios são feitos por laboratório ou empresa especializada quando a proposta os inclui."
+        },
+        {
+          "label": "Analisar",
+          "title": "Confrontar hipóteses e verificar por cálculo",
+          "body": "As hipóteses de causa são testadas contra as evidências, e os elementos são verificados para as cargas atuais ou pretendidas."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir o laudo com a conclusão",
+          "body": "O documento responde à pergunta, indica as medidas recomendadas e identifica o responsável técnico e a ART."
+        }
+      ],
+      "requirements": [
+        "Pergunta que o laudo precisa responder, exigência recebida de terceiros, projetos existentes, fotos e histórico de reformas ou ocorrências."
+      ],
+      "questions": [
+        {
+          "question": "Qual é a diferença entre laudo estrutural e inspeção predial?",
+          "answer": "A inspeção predial avalia o conjunto da edificação, sistema por sistema, e ordena prioridades de manutenção. O laudo estrutural responde a uma pergunta sobre a estrutura, com levantamento e cálculo quando necessário. Em um prédio com vários sintomas, a inspeção costuma vir primeiro e indica onde o laudo estrutural é necessário.",
+          "links": [
+            {
+              "href": "/inspecao-diagnostico-edificacoes/",
+              "label": "Ver a inspeção predial e o laudo técnico"
+            }
+          ]
+        },
+        {
+          "question": "O laudo pode ser feito por fotos, sem visita?",
+          "answer": "Fotos ajudam a preparar a proposta e a localizar o problema, mas a conclusão sobre segurança e causa depende do exame da estrutura. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico."
+        },
+        {
+          "question": "O laudo garante que a estrutura está segura?",
+          "answer": "O laudo declara a condição constatada nos elementos examinados, na data da vistoria, e o resultado das verificações feitas. Quando a evidência disponível não sustenta uma conclusão, ele informa qual investigação falta. Havendo sinal de risco imediato, a recomendação de isolamento ou escoramento é comunicada sem esperar a emissão do documento."
+        },
+        {
+          "question": "Como são definidos o valor e o prazo?",
+          "answer": "Pela área e pelo número de elementos a examinar, pela existência de projeto, pela necessidade de levantamento de armaduras, ensaios e verificação por cálculo, pelo acesso e pelo deslocamento. A proposta apresenta as etapas, as entregas e o prazo de cada uma."
+        },
+        {
+          "question": "Quem assina e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "E se o laudo indicar que a estrutura precisa de reforço?",
+          "answer": "O projeto de reforço parte do levantamento e das verificações do laudo e define solução, detalhes, escoramento e sequência de execução. Os dois trabalhos podem ser contratados juntos, com o projeto condicionado ao resultado do laudo.",
+          "links": [
+            {
+              "href": "/reforco-estrutural/",
+              "label": "Ver o projeto de reforço estrutural"
+            }
+          ]
+        }
+      ],
+      "related": [
+        {
+          "route": "/projetos/estruturas/",
+          "label": "Prática",
+          "title": "Projeto estrutural e fundações"
+        },
+        {
+          "route": "/inspecao-diagnostico-edificacoes/",
+          "label": "Edificação inteira",
+          "title": "Inspeção predial e laudo técnico"
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "label": "Depois do laudo",
+          "title": "Projeto de reforço estrutural"
+        },
+        {
+          "route": "/assistencia-tecnica-pericial-engenharia/",
+          "label": "Disputa",
+          "title": "Assistência técnica em perícia de engenharia"
+        },
+        {
+          "route": "/engenharia-condominios/",
+          "label": "Síndico",
+          "title": "Engenharia para condomínios"
+        },
+        {
+          "route": "/ferramentas/relatorio-fotografico-vistoria/",
+          "label": "Ferramenta",
+          "title": "Relatório fotográfico de vistoria em PDF"
+        }
+      ],
+      "service_type": "Laudo estrutural de edificação existente",
+      "proposal_title": "Conte qual decisão depende da condição da estrutura.",
+      "proposal_body": "Envie o município, o tipo de imóvel, o que foi observado ou solicitado e os documentos que existem. A CONFENGE retorna com as perguntas necessárias para definir vistoria, levantamento, entregas e condições da proposta."
+    },
+    {
+      "id": "fire-protection-project",
+      "published_at": "2026-12-05",
+      "modified_at": "2026-12-05",
+      "route": "/projeto-prevencao-incendio/",
+      "parent": "/projetos/instalacoes/",
+      "breadcrumb": "Projeto de prevenção de incêndio",
+      "whatsapp_context": "projeto de prevenção e combate a incêndio",
+      "title": "Projeto de prevenção e combate a incêndio",
+      "description": "Projeto de prevenção e combate a incêndio: saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado.",
+      "eyebrow": "Projeto de instalações",
+      "h1": "Projeto de prevenção e combate a incêndio para análise do Corpo de Bombeiros.",
+      "lead": "A CONFENGE elabora o projeto de prevenção e combate a incêndio de edificações novas e existentes. A classificação pela ocupação, pela área e pela altura define as medidas de segurança, que são dimensionadas e apresentadas em plantas e memoriais no formato pedido pelo Corpo de Bombeiros Militar do estado.",
+      "summary": "O projeto pode reunir saídas de emergência, iluminação e sinalização, extintores, hidrantes e mangotinhos, alarme e detecção, chuveiros automáticos e as demais medidas exigidas para a edificação. A análise, a vistoria e a emissão do documento de regularidade, chamado de AVCB, CLCB, alvará ou atestado conforme o estado, são atos do Corpo de Bombeiros.",
+      "cta": "Solicitar proposta",
+      "hero_note": "Informe o uso da edificação, a área, o número de pavimentos, o município e se o imóvel é novo ou existente. Plantas de arquitetura e notificações recebidas ajudam a preparar a proposta.",
+      "technical_panel": {
+        "label": "Segurança contra incêndio",
+        "title": "Classificação, medidas e documentação.",
+        "caption": "As exigências vêm da legislação do estado onde a edificação está, aplicada à ocupação, à área e à altura.",
+        "rows": [
+          {
+            "label": "Classificação",
+            "value": "Ocupação, área, altura e risco"
+          },
+          {
+            "label": "Medidas",
+            "value": "Saídas, combate, alarme e sinalização"
+          },
+          {
+            "label": "Entrega",
+            "value": "Plantas, memoriais e ART"
+          }
+        ]
+      },
+      "scope_title": "As medidas de segurança saem da classificação da edificação.",
+      "scope_intro": "Cada estado tem legislação e instruções próprias. O projeto aplica as regras do estado da obra e registra a classificação adotada.",
+      "scope_groups": [
+        {
+          "label": "Abandono",
+          "title": "Saídas, iluminação e sinalização",
+          "body": "Rotas de fuga dimensionadas pela população, com portas, escadas, corrimãos, iluminação de emergência e sinalização de orientação.",
+          "items": [
+            "Cálculo de população e largura das saídas",
+            "Escadas e distâncias a percorrer",
+            "Iluminação e sinalização de emergência"
+          ]
+        },
+        {
+          "label": "Combate",
+          "title": "Extintores, hidrantes e chuveiros",
+          "body": "Sistemas de combate definidos pelo risco e pelo porte, com reserva de incêndio, bombas e rede dimensionadas quando exigidas.",
+          "items": [
+            "Extintores por classe de fogo e distância",
+            "Hidrantes e mangotinhos com reserva e bomba",
+            "Chuveiros automáticos quando a classificação exigir"
+          ]
+        },
+        {
+          "label": "Detecção e controle",
+          "title": "Alarme, detecção e compartimentação",
+          "body": "Sistemas que avisam os ocupantes e limitam a propagação, coordenados com arquitetura, instalações elétricas e gás.",
+          "items": [
+            "Alarme e detecção de incêndio",
+            "Compartimentação e controle de materiais",
+            "Central de gás e afastamentos"
+          ]
+        }
+      ],
+      "deliverables_intro": "Plantas e memoriais em PDF e arquivos editáveis, no formato e com os formulários do Corpo de Bombeiros do estado, em revisões identificadas.",
+      "deliverables": [
+        {
+          "title": "Classificação e relação de medidas",
+          "body": "Classificação da edificação pela ocupação, área, altura e carga de incêndio, com a lista das medidas exigidas e a norma estadual de origem.",
+          "use": "saber o que a edificação precisa ter antes de orçar a adequação"
+        },
+        {
+          "title": "Plantas e detalhes",
+          "body": "Rotas de fuga, posição de extintores, hidrantes, acionadores, detectores, luminárias e placas, com isométrico e detalhes dos sistemas.",
+          "use": "protocolar a análise e orientar a instalação"
+        },
+        {
+          "title": "Memoriais e cálculos",
+          "body": "Cálculo de população e saídas, dimensionamento hidráulico da rede de hidrantes, reserva de incêndio, bombas e memoriais descritivos.",
+          "use": "responder à análise técnica e comprar os equipamentos"
+        }
+      ],
+      "interfaces_title": "Arquitetura, hidráulica e elétrica resolvidas junto com o incêndio.",
+      "interfaces_intro": "As medidas de segurança ocupam espaço, consomem água e energia e dependem de decisões das outras disciplinas.",
+      "interfaces": [
+        {
+          "title": "Arquitetura",
+          "body": "Larguras, escadas, portas, compartimentação e materiais de acabamento precisam atender à classificação. Em edificação existente, o levantamento mostra o que pode ser adaptado."
+        },
+        {
+          "title": "Hidrossanitário e estrutura",
+          "body": "A reserva de incêndio divide o reservatório com o consumo, e a casa de bombas, as prumadas e as passagens em lajes e vigas são coordenadas com a estrutura."
+        },
+        {
+          "title": "Elétrica e gás",
+          "body": "Alimentação das bombas, alarme, detecção e iluminação de emergência entram no projeto elétrico. A central de gás segue afastamentos e ventilação próprios."
+        }
+      ],
+      "technical_review": {
+        "title": "O que define as exigências e o que o projeto precisa demonstrar.",
+        "body": "O quadro mostra, na ordem, as perguntas que determinam o tamanho do projeto. Com ele você reúne as informações antes de pedir proposta e entende por que duas edificações parecidas podem ter exigências diferentes.",
+        "label": "Da classificação à análise",
+        "rows": [
+          {
+            "label": "Estado e município",
+            "value": "A legislação aplicada é a do estado da edificação. A Lei federal 13.425/2017 atribui ao Corpo de Bombeiros Militar a análise, a vistoria, a aprovação e a fiscalização das medidas."
+          },
+          {
+            "label": "Ocupação",
+            "value": "Residencial, comercial, industrial, reunião de público, depósito e outros usos têm exigências diferentes."
+          },
+          {
+            "label": "Área e altura",
+            "value": "Área construída, número de pavimentos e altura definem quais sistemas são obrigatórios e o tipo de processo."
+          },
+          {
+            "label": "Risco",
+            "value": "A carga de incêndio dos materiais e da atividade altera reserva de água, quantidade de equipamentos e compartimentação."
+          },
+          {
+            "label": "Nova ou existente",
+            "value": "Edificações existentes podem ter regras de adaptação. O levantamento do que está instalado evita refazer o que já atende."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "Legislação e instruções do Corpo de Bombeiros do estado, e as normas técnicas da ABNT que elas adotam para saídas de emergência, hidrantes, extintores, alarme e iluminação."
+          }
+        ],
+        "link_label": "Ver o conteúdo das entregas"
+      },
+      "method_title": "Classificação, medidas, dimensionamento, coordenação e documentação.",
+      "method_intro": "A classificação vem primeiro, porque ela decide quais sistemas entram no projeto.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Classificar a edificação",
+          "body": "Uso, área, altura, população e materiais são confrontados com a legislação do estado para listar as medidas exigidas."
+        },
+        {
+          "label": "Conceber",
+          "title": "Definir rotas e sistemas",
+          "body": "Rotas de fuga, compartimentação e sistemas de combate e alarme são posicionados sobre a arquitetura."
+        },
+        {
+          "label": "Desenvolver",
+          "title": "Dimensionar saídas e rede de hidrantes",
+          "body": "Larguras, distâncias, pressões, vazões, reserva e bombas são calculados e registrados nos memoriais."
+        },
+        {
+          "label": "Coordenar",
+          "title": "Fechar com as outras disciplinas",
+          "body": "Reservatório, casa de bombas, prumadas, alimentação elétrica e central de gás são conferidos com os demais projetos."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir plantas, memoriais e formulários",
+          "body": "A documentação sai no formato do Corpo de Bombeiros do estado. As exigências técnicas da análise sobre o projeto entregue são respondidas dentro do escopo contratado."
+        }
+      ],
+      "requirements": [
+        "Uso e área da edificação, número de pavimentos, plantas de arquitetura, projeto aprovado anterior e notificações ou exigências já recebidas."
+      ],
+      "responsibility_body": "A proposta identifica objeto, sistemas, autoria e interfaces. O responsável técnico pelo projeto emite a ART da atividade. A análise, a vistoria e a emissão do documento de regularidade são atribuições do Corpo de Bombeiros Militar do estado.",
+      "questions": [
+        {
+          "question": "O projeto garante o AVCB ou o alvará dos bombeiros?",
+          "answer": "O projeto demonstra as medidas de segurança exigidas e é a base do processo. A análise, a vistoria e a emissão do documento são atos do Corpo de Bombeiros Militar, e a vistoria confere a instalação executada. A CONFENGE responde às exigências técnicas da análise sobre o projeto que entregou, dentro do escopo contratado."
+        },
+        {
+          "question": "Vocês atendem edificações em qualquer estado?",
+          "answer": "O projeto é desenvolvido à distância a partir das plantas e do levantamento, com a legislação do estado da edificação. Antes do aceite, a proposta confirma as regras de cadastro e de responsabilidade técnica daquele Corpo de Bombeiros, o registro ou visto no Crea e como será feito o levantamento de edificação existente."
+        },
+        {
+          "question": "O que forma o preço do projeto?",
+          "answer": "A área, o número de pavimentos, a ocupação, os sistemas exigidos pela classificação, a existência de plantas atualizadas e a necessidade de levantamento. Rede de hidrantes, chuveiros automáticos e detecção ampliam o dimensionamento e a documentação. Taxas do Corpo de Bombeiros são pagas pelo proprietário ao órgão."
+        },
+        {
+          "question": "Meu prédio é antigo e recebeu uma notificação. O que fazer?",
+          "answer": "Envie a notificação, as plantas disponíveis e fotos dos sistemas instalados. O trabalho começa pelo levantamento do que existe e pela classificação, para separar o que já atende do que precisa ser adaptado. Para condomínios, o projeto pode caminhar junto com a inspeção e o orçamento da adequação.",
+          "links": [
+            {
+              "href": "/engenharia-condominios/",
+              "label": "Ver engenharia para condomínios"
+            }
+          ]
+        },
+        {
+          "question": "Quem assina e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "A instalação dos equipamentos faz parte do serviço?",
+          "answer": "A contratação de projeto entrega a documentação que orienta a compra e a instalação. A execução é feita por empresa instaladora contratada pelo proprietário. O levantamento de quantitativos e a comparação de orçamentos de instalação podem entrar na mesma proposta.",
+          "links": [
+            {
+              "href": "/quantitativos-orcamento-obras/",
+              "label": "Ver quantitativos e orçamento"
+            }
+          ]
+        }
+      ],
+      "related": [
+        {
+          "route": "/projetos/instalacoes/",
+          "label": "Prática",
+          "title": "Projetos de instalações"
+        },
+        {
+          "route": "/projeto-hidrossanitario/",
+          "label": "Outra disciplina",
+          "title": "Projeto hidrossanitário"
+        },
+        {
+          "route": "/projeto-eletrico/",
+          "label": "Outra disciplina",
+          "title": "Projeto elétrico"
+        },
+        {
+          "route": "/projeto-spda/",
+          "label": "Proteção",
+          "title": "Projeto de SPDA"
+        },
+        {
+          "route": "/engenharia-condominios/",
+          "label": "Síndico",
+          "title": "Engenharia para condomínios"
+        },
+        {
+          "route": "/ferramentas/rede-de-agua/",
+          "label": "Ferramenta",
+          "title": "Simulador de rede de água com EPANET"
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "label": "Pacote",
+          "title": "Projetos complementares à arquitetura"
+        }
+      ],
+      "service_type": "Projeto de prevenção e combate a incêndio",
+      "proposal_title": "Conte qual é a edificação e em que estado ela fica.",
+      "proposal_body": "Envie o uso, a área, o número de pavimentos, o município e as plantas que existem. A CONFENGE retorna com as perguntas necessárias para definir a classificação, os sistemas, as entregas e as condições da proposta."
+    },
+    {
+      "id": "lightning-protection-project",
+      "published_at": "2026-12-05",
+      "modified_at": "2026-12-05",
+      "route": "/projeto-spda/",
+      "parent": "/projetos/instalacoes/",
+      "breadcrumb": "Projeto de SPDA",
+      "whatsapp_context": "projeto de SPDA",
+      "title": "Projeto de SPDA: proteção contra raios",
+      "description": "Projeto de SPDA conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e proteção contra surtos. Peça proposta.",
+      "eyebrow": "Projeto de instalações",
+      "h1": "Projeto de SPDA: da análise de risco ao aterramento.",
+      "lead": "A CONFENGE elabora o projeto do sistema de proteção contra descargas atmosféricas de edificações, galpões e instalações industriais. A análise de risco da ABNT NBR 5419 indica se a proteção é necessária e em que nível, e o projeto detalha captação, descidas, aterramento e equipotencialização.",
+      "summary": "O projeto pode ser contratado sozinho, para edificação nova ou existente, ou como parte do projeto elétrico. As medidas de proteção contra surtos nos quadros são coordenadas com a instalação de baixa tensão. A proposta identifica o engenheiro responsável pela atividade e a ART.",
+      "cta": "Solicitar proposta",
+      "hero_note": "Informe o uso, as dimensões e a altura da edificação, o tipo de cobertura e de estrutura e o município. Plantas, cortes e o projeto elétrico ajudam a preparar a proposta.",
+      "technical_panel": {
+        "label": "Proteção contra descargas atmosféricas",
+        "title": "Risco, captação, descida e aterramento.",
+        "caption": "O sistema conduz a corrente do raio até o solo por um caminho definido e limita as diferenças de potencial dentro da edificação.",
+        "rows": [
+          {
+            "label": "Análise",
+            "value": "Risco e nível de proteção"
+          },
+          {
+            "label": "Sistema",
+            "value": "Captação, descidas e aterramento"
+          },
+          {
+            "label": "Entrega",
+            "value": "Plantas, detalhes e memorial"
+          }
+        ]
+      },
+      "scope_title": "O projeto começa pela análise de risco e termina nos detalhes de cada conexão.",
+      "scope_intro": "A norma organiza a proteção em medidas externas, que interceptam e conduzem a descarga, e internas, que protegem pessoas e equipamentos.",
+      "scope_groups": [
+        {
+          "label": "Decisão",
+          "title": "Análise de risco",
+          "body": "O cálculo considera dimensões, localização, uso, ocupação, linhas que entram na edificação e consequências de uma descarga.",
+          "items": [
+            "Necessidade de proteção",
+            "Nível de proteção e classe do SPDA",
+            "Medidas complementares indicadas pela análise"
+          ]
+        },
+        {
+          "label": "Externo",
+          "title": "Captação, descidas e aterramento",
+          "body": "Captores, condutores de descida e eletrodos são posicionados pelo método adotado e pela geometria da edificação.",
+          "items": [
+            "Captores, malhas e uso de telhas e elementos metálicos",
+            "Descidas externas ou pelas armaduras da estrutura",
+            "Anel e eletrodos de aterramento"
+          ]
+        },
+        {
+          "label": "Interno",
+          "title": "Equipotencialização e surtos",
+          "body": "Ligações equipotenciais e dispositivos de proteção contra surtos reduzem o risco para pessoas e para equipamentos eletrônicos.",
+          "items": [
+            "Barramentos de equipotencialização",
+            "Dispositivos de proteção contra surtos nos quadros",
+            "Distâncias de segurança a instalações metálicas"
+          ]
+        }
+      ],
+      "deliverables_intro": "Pranchas em PDF e arquivos DWG, com memorial e lista de materiais em revisões identificadas.",
+      "deliverables": [
+        {
+          "title": "Memorial da análise de risco",
+          "body": "Dados de entrada, componentes de risco calculados, resultado e medidas de proteção adotadas, conforme a ABNT NBR 5419.",
+          "use": "justificar a necessidade e o nível da proteção"
+        },
+        {
+          "title": "Plantas, cortes e detalhes",
+          "body": "Posição de captores, percurso das descidas, malha de aterramento, caixas de inspeção, conexões e fixações na cobertura e nas fachadas.",
+          "use": "instalar o sistema e conferir a execução"
+        },
+        {
+          "title": "Especificações e lista de materiais",
+          "body": "Materiais, seções de condutores, conectores, dispositivos de proteção contra surtos e quantidades por trecho.",
+          "use": "cotar fornecimento e instalação com o mesmo escopo"
+        }
+      ],
+      "interfaces_title": "Estrutura, cobertura e elétrica participam do sistema.",
+      "interfaces_intro": "Em obra nova, decidir cedo permite usar as armaduras como descidas e deixar as conexões previstas antes da concretagem.",
+      "interfaces": [
+        {
+          "title": "Estrutura e fundações",
+          "body": "Armaduras de pilares e de fundações podem funcionar como descidas e aterramento naturais, desde que a continuidade elétrica seja prevista em projeto e conferida na obra."
+        },
+        {
+          "title": "Arquitetura e cobertura",
+          "body": "Telhas metálicas, platibandas, antenas, placas solares e equipamentos na cobertura alteram a posição dos captores e as fixações."
+        },
+        {
+          "title": "Instalação elétrica",
+          "body": "O aterramento do SPDA é integrado ao da instalação elétrica. Equipotencialização e proteção contra surtos são coordenadas com os quadros e com a entrada de energia, sinal e dados."
+        }
+      ],
+      "technical_review": {
+        "title": "O que reunir antes de pedir o projeto e o que conferir ao receber.",
+        "body": "O quadro lista as informações que a análise de risco usa e as peças que um projeto de SPDA precisa trazer. Ele serve para preparar o pedido e para conferir um projeto recebido.",
+        "label": "Conferência do projeto de SPDA",
+        "rows": [
+          {
+            "label": "Dados da edificação",
+            "value": "Comprimento, largura, altura, tipo de estrutura e de cobertura, uso e número de ocupantes."
+          },
+          {
+            "label": "Entorno e linhas",
+            "value": "Localização, edificações e estruturas vizinhas e linhas de energia e de sinal que entram na edificação."
+          },
+          {
+            "label": "Análise de risco",
+            "value": "O memorial apresenta os dados usados, o resultado e a classe do SPDA adotada."
+          },
+          {
+            "label": "Sistema externo",
+            "value": "Captação, descidas e aterramento estão desenhados, com materiais, seções e detalhes de conexão."
+          },
+          {
+            "label": "Medidas internas",
+            "value": "Equipotencialização e dispositivos de proteção contra surtos estão indicados e compatíveis com o projeto elétrico."
+          },
+          {
+            "label": "Referências normativas",
+            "value": "ABNT NBR 5419, na edição vigente, para proteção contra descargas atmosféricas, e NBR 5410 para a instalação elétrica de baixa tensão."
+          }
+        ],
+        "link_label": "Ver o conteúdo das entregas"
+      },
+      "method_title": "Dados, análise de risco, sistema, detalhamento e emissão.",
+      "method_intro": "A classe do SPDA sai da análise de risco e governa o posicionamento e o dimensionamento dos componentes.",
+      "method": [
+        {
+          "label": "Entender",
+          "title": "Levantar a edificação e o entorno",
+          "body": "Dimensões, uso, estrutura, cobertura, linhas que entram e sistemas existentes são reunidos a partir de plantas e de levantamento."
+        },
+        {
+          "label": "Analisar",
+          "title": "Calcular o risco",
+          "body": "A análise de risco indica se a proteção é necessária, a classe do SPDA e as medidas complementares."
+        },
+        {
+          "label": "Conceber",
+          "title": "Posicionar captação, descidas e aterramento",
+          "body": "O método de proteção é aplicado à geometria da edificação, aproveitando elementos naturais quando as condições permitem."
+        },
+        {
+          "label": "Coordenar",
+          "title": "Fechar com estrutura e elétrica",
+          "body": "Conexões às armaduras, percurso das descidas, barramentos e dispositivos de proteção contra surtos são conferidos com os outros projetos."
+        },
+        {
+          "label": "Entregar",
+          "title": "Emitir plantas, detalhes e memorial",
+          "body": "Pranchas, memorial da análise de risco e lista de materiais saem coerentes entre si, com a revisão identificada."
+        }
+      ],
+      "requirements": [
+        "Plantas e cortes, tipo de estrutura e de cobertura, projeto elétrico, equipamentos na cobertura e documentos de um SPDA existente."
+      ],
+      "questions": [
+        {
+          "question": "Toda edificação precisa de SPDA?",
+          "answer": "A necessidade é verificada pela análise de risco da ABNT NBR 5419, que considera dimensões, localização, uso e ocupação. Legislação estadual de segurança contra incêndio e exigências de seguradoras também podem pedir o sistema. O memorial entregue registra o resultado e a justificativa."
+        },
+        {
+          "question": "O SPDA faz parte do projeto elétrico ou pode ser contratado sozinho?",
+          "answer": "As duas formas são possíveis. No projeto elétrico completo, o SPDA é um dos sistemas identificados no escopo. Quando a necessidade é só a proteção contra descargas atmosféricas, o projeto é contratado sozinho e coordenado com a instalação existente.",
+          "links": [
+            {
+              "href": "/projeto-eletrico/",
+              "label": "Ver o projeto elétrico"
+            }
+          ]
+        },
+        {
+          "question": "O que forma o preço do projeto de SPDA?",
+          "answer": "As dimensões e a altura da edificação, a complexidade da cobertura, o número de blocos, a existência de plantas atualizadas, a necessidade de levantamento e as medidas internas incluídas. A proposta apresenta as entregas e o prazo de cada etapa."
+        },
+        {
+          "question": "Tenho um SPDA instalado, sem projeto. Como regularizar a documentação?",
+          "answer": "O trabalho parte do levantamento do sistema instalado e da análise de risco da edificação. O projeto registra o que existe, o que atende e as adequações necessárias. A proposta define como o levantamento será feito e por quem, conforme o município e o acesso à cobertura."
+        },
+        {
+          "question": "Quem assina e emite a ART?",
+          "answer": "A proposta identifica o profissional responsável por cada atividade contratada, com atribuição para ela, e a ART correspondente ao escopo. A formação e o registro profissional do responsável técnico da CONFENGE podem ser conferidos na página do especialista.",
+          "links": [
+            {
+              "href": "/especialista/tiago-jun-sasaki/",
+              "label": "Conferir formação e registro do responsável técnico"
+            }
+          ]
+        },
+        {
+          "question": "A instalação do SPDA faz parte do serviço?",
+          "answer": "A contratação de projeto entrega plantas, detalhes, memorial e lista de materiais. A instalação é feita por empresa contratada pelo proprietário, a partir dessas peças. O levantamento de quantitativos e a comparação de orçamentos podem entrar na mesma proposta.",
+          "links": [
+            {
+              "href": "/quantitativos-orcamento-obras/",
+              "label": "Ver quantitativos e orçamento"
+            }
+          ]
+        }
+      ],
+      "related": [
+        {
+          "route": "/projetos/instalacoes/",
+          "label": "Prática",
+          "title": "Projetos de instalações"
+        },
+        {
+          "route": "/projeto-eletrico/",
+          "label": "Disciplina",
+          "title": "Projeto elétrico"
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "label": "Segurança",
+          "title": "Projeto de prevenção e combate a incêndio"
+        },
+        {
+          "route": "/ferramentas/diagrama-unifilar/",
+          "label": "Ferramenta",
+          "title": "Editor de diagrama unifilar"
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "label": "Pacote",
+          "title": "Projetos complementares à arquitetura"
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "label": "Projeto recebido",
+          "title": "Revisão técnica de projetos"
+        }
+      ],
+      "service_type": "Projeto de sistema de proteção contra descargas atmosféricas",
+      "proposal_title": "Conte qual é a edificação e o que já existe de projeto.",
+      "proposal_body": "Envie o uso, as dimensões, a altura, o tipo de cobertura, o município e as plantas disponíveis. A CONFENGE retorna com as perguntas necessárias para definir levantamento, entregas e condições da proposta."
     }
   ]
 }
