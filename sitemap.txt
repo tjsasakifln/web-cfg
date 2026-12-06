@@ -61,6 +61,7 @@ https://confenge.com.br/conteudos/composicao-propria-preco-obra-publica/
 https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/
 https://confenge.com.br/conteudos/contratacao-integrada-semi-integrada-obra/
 https://confenge.com.br/conteudos/cotacao-mercado-orcamento-obra-publica/
+https://confenge.com.br/conteudos/criterio-de-medicao-nao-previsto-contrato/
 https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-publica/
 https://confenge.com.br/conteudos/curva-abc-orcamento-obra/
 https://confenge.com.br/conteudos/data-base-orcamento-reajuste-obra-publica/
@@ -77,6 +78,7 @@ https://confenge.com.br/conteudos/garantia-proposta-licitacao-obra/
 https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/
 https://confenge.com.br/conteudos/glosa-por-qualidade-obra-publica/
 https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/
+https://confenge.com.br/conteudos/juros-atraso-pagamento-contrato-administrativo/
 https://confenge.com.br/conteudos/laudo-de-reforma/
 https://confenge.com.br/conteudos/limite-aditivo-25-50-obra-publica/
 https://confenge.com.br/conteudos/matriz-de-riscos-obra-publica/
@@ -85,8 +87,11 @@ https://confenge.com.br/conteudos/medicao-por-evento-obra-publica/
 https://confenge.com.br/conteudos/mobilizacao-desmobilizacao-orcamento-obra/
 https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/
 https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/
+https://confenge.com.br/conteudos/pagamento-contrato-publico-certidao-vencida/
 https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/
 https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/
+https://confenge.com.br/conteudos/preco-unitario-acima-referencia-proposta-global/
+https://confenge.com.br/conteudos/produtividade-sinapi-obra-publica/
 https://confenge.com.br/conteudos/projeto-basico-incompleto-obra-publica/
 https://confenge.com.br/conteudos/prorrogacao-prazo-obra-publica-documentos/
 https://confenge.com.br/conteudos/prova-de-medicao-diario-de-obra-fotos/

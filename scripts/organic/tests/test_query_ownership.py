@@ -37,9 +37,9 @@ def test_contract_classifies_the_complete_existing_cluster():
     assert discovered == classified
     assert len(discovered) == contract["inventory"]["expected_existing_routes"] == 19
     assert report.stats["coverage"] == 1.0
-    assert report.stats["indexable"] == 10
+    assert report.stats["indexable"] == 13
     # DEC-B2G-20261129: the glosa checklist moved from noindex to a 301 for the pillar.
-    assert report.stats["retain_noindex"] == 8
+    assert report.stats["retain_noindex"] == 5
     assert sum(1 for row in contract["routes"] if row["status"] == "REDIRECT") == 1
     assert report.stats["automatic_public_mutation"] is False
 
@@ -69,8 +69,8 @@ def test_current_conflicts_are_visible_but_controlled_fail_closed():
     warnings = [item for item in report.findings if item.severity == "warn"]
 
     assert report.ok is True
-    assert report.stats["declared_conflicts"] == 5
-    assert len(warnings) == 5
+    assert report.stats["declared_conflicts"] == 3
+    assert len(warnings) == 3
     assert {item.reason for item in warnings} == {"declared_query_conflict_controlled"}
 
     broken = copy.deepcopy(contract)
