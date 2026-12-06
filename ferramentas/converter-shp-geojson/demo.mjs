@@ -37,7 +37,7 @@ function pointDbf() {
   return bytes;
 }
 
-function storedZip(entries) {
+export function storedZip(entries) {
   const files = [], directory = [];
   let offset = 0;
   for (const [name, data] of entries) {
