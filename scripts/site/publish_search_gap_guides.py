@@ -344,7 +344,7 @@ def build(template: str, g: dict) -> str:
 
 
 def directory_card(g: dict) -> str:
-    search = f'{g["title"]} {g["theme"]} {g["description"]} {g["search"]}'.lower()
+    search = f'{g["h1"]} {g["theme"]} {g["description"]} {g["search"]}'.lower()
     return (
         f'<article class="content-directory-item" data-content-item data-stage="{g["stage"]}" data-search="{esc(search)}">'
         f'<div class="dir-body"><p class="dir-theme">{esc(g["theme"])}</p>'
@@ -382,14 +382,18 @@ def sync_item_list(text: str) -> str:
         item_list = _find_item_list(data)
         if item_list is None:
             continue
-        items = item_list["itemListElement"]
-        urls = {i.get("url") for i in items}
-        for g in GUIDES:
-            url = f"{SITE}/conteudos/{g['slug']}/"
-            if url not in urls:
-                items.append({"@type": "ListItem", "position": len(items) + 1, "url": url})
-                urls.add(url)
-        item_list["numberOfItems"] = len(items)
+        card_paths = re.findall(
+            r'<article\b[^>]*data-content-item\b[^>]*>(?:(?!</article>)[\s\S])*?'
+            r'<h3><a href="(/conteudos/[^"/]+/)"',
+            text,
+        )
+        if not card_paths or len(card_paths) != len(set(card_paths)):
+            raise SystemExit("conteudos/index.html: cards ausentes ou duplicados")
+        item_list["itemListElement"] = [
+            {"@type": "ListItem", "position": position, "url": f"{SITE}{path}"}
+            for position, path in enumerate(card_paths, 1)
+        ]
+        item_list["numberOfItems"] = len(card_paths)
         rendered = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         return text[: m.start(1)] + rendered + text[m.end(1):]
     raise SystemExit("conteudos/index.html: ItemList não encontrado")

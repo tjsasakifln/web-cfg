@@ -207,7 +207,10 @@ GUIDES = [
   "type": "FeatureCollection",
   "features": [{
     "type": "Feature",
-    "geometry": {"type": "Point", "coordinates": [-48.5480, -27.5949]},
+    "geometry": {
+      "type": "Point",
+      "coordinates": [-48.5480, -27.5949]
+    },
     "properties": {"nome": "Ponto de exemplo"}
   }]
 }</code></pre>
