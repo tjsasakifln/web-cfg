@@ -7729,6 +7729,24 @@
       "nojs_degradation": "noscript_note"
     },
     {
+      "route": "/conteudos/calculadora-de-tijolos-por-m2/",
+      "form_id": "",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "",
+      "method": "get",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/conteudos/converter-kml-shp/",
+      "form_id": "",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "",
+      "method": "get",
+      "nojs_degradation": "noscript_note"
+    },
+    {
       "route": "/conteudos/sinapi-desonerado-nao-desonerado/",
       "form_id": "",
       "form_class": "breakout-tool",
