@@ -18,14 +18,14 @@
 <script type="module" src="/cad/editor.js"></script>
 <!-- tool-showcase:head -->
 <title>Editor de DWG online: abrir e editar plantas | CONFENGE</title>
-<meta name="description" content="Abra e edite DWG ou DXF no navegador sem cadastro. Teste com a planta de exemplo, confira camadas e medidas e consulte as condições para salvar."/>
+<meta name="description" content="Abra e edite DWG online. Converta DWG em DXF, DXF em DWG ou salve uma versão anterior. Confira camadas, medidas e condições de exportação."/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <meta property="og:updated_time" content="2026-11-23"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="pt_BR"/>
 <meta property="og:site_name" content="CONFENGE"/>
 <meta property="og:title" content="Editor de DWG online: abrir e editar plantas | CONFENGE"/>
-<meta property="og:description" content="Abra e edite DWG ou DXF no navegador sem cadastro. Teste com a planta de exemplo, confira camadas e medidas e consulte as condições para salvar."/>
+<meta property="og:description" content="Abra e edite DWG online. Converta DWG em DXF, DXF em DWG ou salve uma versão anterior. Confira camadas, medidas e condições de exportação."/>
 <meta property="og:url" content="https://confenge.com.br/cad/"/>
 <meta property="og:image" content="https://confenge.com.br/assets/tool-showcase/dwg.jpg"/>
 <meta property="og:image:type" content="image/jpeg"/>
@@ -34,7 +34,7 @@
 <meta property="og:image:alt" content="Editor de DWG online: abrir e editar plantas, ilustração da ferramenta CONFENGE"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Editor de DWG online: abrir e editar plantas | CONFENGE"/>
-<meta name="twitter:description" content="Abra e edite DWG ou DXF no navegador sem cadastro. Teste com a planta de exemplo, confira camadas e medidas e consulte as condições para salvar."/>
+<meta name="twitter:description" content="Abra e edite DWG online. Converta DWG em DXF, DXF em DWG ou salve uma versão anterior. Confira camadas, medidas e condições de exportação."/>
 <meta name="twitter:image" content="https://confenge.com.br/assets/tool-showcase/dwg.jpg"/>
 <meta name="twitter:image:alt" content="Editor de DWG online: abrir e editar plantas, ilustração da ferramenta CONFENGE"/>
 <link rel="stylesheet" href="/assets/tool-showcase/showcase.css"/>
@@ -89,6 +89,7 @@
 <header class="container"><p class="eyebrow">Ferramentas de engenharia</p>
 <h1>Abrir e editar DWG online</h1>
 <p class="content-lead">Abra seu DWG ou DXF, confira camadas e medidas e faça ajustes na planta. O desenho fica no seu dispositivo.</p>
+<p><a href="#salvar-dwg" data-event-name="cta_click" data-cta-id="cad-converter-formatos" data-cta-position="cad_entrada">Converter DWG em DXF, DXF em DWG ou salvar uma versão anterior</a></p>
 <!-- tool-showcase:export-terms -->
 <p class="tool-export-terms" data-tool-export-terms hidden><span data-tool-export-copy></span> <a href="/ferramentas/#meus-creditos" data-tool-export-wallet>Minha conta e créditos</a></p>
 <!-- /tool-showcase:export-terms -->
@@ -154,8 +155,13 @@
 <h2>Teste o editor com a planta de exemplo</h2>
 <p>Abra <strong>Experimentar um exemplo</strong> e localize as salas 01 e 02. Use a roda do mouse para aproximar a divisória e segure o botão do meio para percorrer a planta. Digite <kbd>L</kbd>, pressione <kbd>Enter</kbd> e marque dois pontos para traçar uma linha. Pressione <kbd>Esc</kbd> para encerrar o comando. Se o editor estiver ampliado, a planta continua na tela.</p>
 <p>Baixe a cópia e reabra o arquivo com <strong>Abrir DWG</strong> para conferir a linha acrescentada. Para consultar os guias durante a edição, escolha <strong>Voltar à página</strong>. <strong>Retomar edição</strong> leva você de volta ao mesmo desenho.</p>
-<h2 id="salvar-dwg">Como salvar o arquivo editado em DWG?</h2>
-<p>Em <strong>Salvar como</strong>, escolha o nome, o formato e a versão de destino. O motor lê e grava DWG e DXF diretamente, com opções de R14 a 2018. Confira os avisos de compatibilidade ao mudar de versão. Preserve o original e compare camadas, blocos, cotas e folhas na cópia reaberta antes de distribuir a revisão.</p>
+<h2 id="salvar-dwg">Como converter DWG em DXF, DXF em DWG ou salvar uma versão anterior</h2>
+<ol>
+<li><strong>Abra o desenho.</strong> Use <a href="#cad-editor">Abrir DWG</a> para selecionar um DWG ou DXF, ou teste com a planta de exemplo.</li>
+<li><strong>Escolha o destino no menu Salvar como.</strong> Para converter DWG em DXF, selecione DXF. Para converter DXF em DWG, selecione DWG. Para manter o formato e mudar somente a versão, escolha a versão pedida por quem vai abrir a cópia. As opções vão de R14 a 2018.</li>
+<li><strong>Confira a cópia.</strong> Salve com outro nome e reabra o arquivo exportado. Compare a unidade, uma cota de referência, as camadas e as folhas que serão usadas. Ao mudar de versão, leia os avisos de compatibilidade antes de distribuir a cópia.</li>
+</ol>
+<p>Abrir e conferir o desenho não exige cadastro. A exportação segue as condições de conta e créditos mostradas na página.</p>
 <h2 id="planta-incompleta">Por que meu DWG abriu vazio ou com partes faltando?</h2>
 <p>Primeiro use <strong>Mostrar desenho inteiro</strong> e confira se as camadas da planta estão ligadas. Se faltam paredes, portas ou janelas criadas com objetos AEC, peça ao autor uma cópia com esses elementos convertidos em linhas, arcos ou blocos CAD. Uma base de arquitetura vinculada por referência externa também pode faltar no DWG recebido. Nesse caso, peça uma cópia com a referência incorporada.</p>
 <h2>Aplicativos para outros trabalhos de projeto</h2>

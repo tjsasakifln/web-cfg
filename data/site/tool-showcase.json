@@ -63,7 +63,7 @@
       "keywords": "autocad planta baixa arquivo dxf",
       "page": {
         "title": "Editor de DWG online: abrir e editar plantas",
-        "desc": "Abra e edite DWG ou DXF no navegador sem cadastro. Teste com a planta de exemplo, confira camadas e medidas e consulte as condições para salvar.",
+        "desc": "Abra e edite DWG online. Converta DWG em DXF, DXF em DWG ou salve uma versão anterior. Confira camadas, medidas e condições de exportação.",
         "related": [
           "cad-suite",
           "visualizador-step-iges",

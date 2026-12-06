@@ -55,6 +55,7 @@ https://confenge.com.br/conteudos/bdi-obra-publica/
 https://confenge.com.br/conteudos/boletim-medicao-obra-privada/
 https://confenge.com.br/conteudos/btu-ar-condicionado-por-m2/
 https://confenge.com.br/conteudos/cadastro-profissional-engenharia-confenge/
+https://confenge.com.br/conteudos/calculadora-de-tijolos-por-m2/
 https://confenge.com.br/conteudos/calculo-luminotecnico/
 https://confenge.com.br/conteudos/calculo-reequilibrio-economico-financeiro/
 https://confenge.com.br/conteudos/calha-telhado-dimensionamento/
@@ -72,11 +73,15 @@ https://confenge.com.br/conteudos/comparar-propostas-execucao-obra/
 https://confenge.com.br/conteudos/composicao-custo-unitario/
 https://confenge.com.br/conteudos/composicao-propria-preco-obra-publica/
 https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/
+https://confenge.com.br/conteudos/consultar-composicao-sinapi-online/
 https://confenge.com.br/conteudos/contratacao-integrada-semi-integrada-obra/
+https://confenge.com.br/conteudos/converter-dwg-para-pdf/
+https://confenge.com.br/conteudos/converter-kml-shp/
 https://confenge.com.br/conteudos/coordenadas-utm-o-que-sao/
 https://confenge.com.br/conteudos/corte-e-aterro-calculo/
 https://confenge.com.br/conteudos/cotacao-mercado-orcamento-obra-publica/
 https://confenge.com.br/conteudos/criterio-de-medicao-nao-previsto-contrato/
+https://confenge.com.br/conteudos/cronograma-de-obra-excel/
 https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-privada/
 https://confenge.com.br/conteudos/cronograma-fisico-financeiro-obra-publica/
 https://confenge.com.br/conteudos/cub-custo-unitario-basico/
@@ -85,6 +90,7 @@ https://confenge.com.br/conteudos/data-base-orcamento-reajuste-obra-publica/
 https://confenge.com.br/conteudos/declividade-terreno-calculo/
 https://confenge.com.br/conteudos/defesa-processo-sancionador-contrato-publico/
 https://confenge.com.br/conteudos/demolicao-nao-prevista-obra-publica/
+https://confenge.com.br/conteudos/diario-de-obra-excel/
 https://confenge.com.br/conteudos/diario-de-obra-pleito-contrato-publico/
 https://confenge.com.br/conteudos/dimensionamento-caixa-dagua/
 https://confenge.com.br/conteudos/divergencia-quantitativo-medicao-as-built/
@@ -115,6 +121,7 @@ https://confenge.com.br/conteudos/matriz-de-riscos-reequilibrio-economico-financ
 https://confenge.com.br/conteudos/medicao-por-evento-obra-publica/
 https://confenge.com.br/conteudos/mei-pequena-empresa-precisa-de-pgr/
 https://confenge.com.br/conteudos/mobilizacao-desmobilizacao-orcamento-obra/
+https://confenge.com.br/conteudos/modelo-memorial-descritivo-obra/
 https://confenge.com.br/conteudos/momento-de-inercia-figura-composta/
 https://confenge.com.br/conteudos/muro-de-arrimo-calculo/
 https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/
@@ -125,8 +132,10 @@ https://confenge.com.br/conteudos/patologias-construcao-civil/
 https://confenge.com.br/conteudos/pericia-engenharia-condominio/
 https://confenge.com.br/conteudos/pgr-construcao-civil-nr-18/
 https://confenge.com.br/conteudos/piso-ceramico-soltando/
+https://confenge.com.br/conteudos/planilha-demanda-eletrica-residencial/
 https://confenge.com.br/conteudos/planilha-orcamentaria-obra/
 https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/
+https://confenge.com.br/conteudos/planilha-quantitativo-materiais/
 https://confenge.com.br/conteudos/plano-manutencao-predial-nbr-5674/
 https://confenge.com.br/conteudos/preco-unitario-acima-referencia-proposta-global/
 https://confenge.com.br/conteudos/produtividade-sinapi-obra-publica/

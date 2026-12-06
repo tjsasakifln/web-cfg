@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 65,
-    "manter": 128,
+    "manter": 137,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2509,6 +2509,78 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Pergunta frequente de empresas que perdem o responsável técnico ou disputam a primeira licitação; entrega a comparação entre CAT e CAO e leva ao diagnóstico pré-licitação."
+    },
+    {
+      "slug": "diario-de-obra-excel",
+      "path": "/conteudos/diario-de-obra-excel/",
+      "title": "Diário de obra em Excel: modelo grátis para obra privada",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca por XLSX editável para registrar o turno em obra privada, com exemplo preenchido. É diferente do diário como prova em contrato público e do boletim mensal de medição."
+    },
+    {
+      "slug": "planilha-quantitativo-materiais",
+      "path": "/conteudos/planilha-quantitativo-materiais/",
+      "title": "Planilha de quantitativo de materiais de obra em Excel",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "A consulta pede uma memória de quantidades editável sem preços. Entrega o XLSX e um exemplo, sem duplicar o guia de documentos ou a ferramenta de orçamento."
+    },
+    {
+      "slug": "modelo-memorial-descritivo-obra",
+      "path": "/conteudos/modelo-memorial-descritivo-obra/",
+      "title": "Modelo de memorial descritivo de obra residencial em Word",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "A consulta pede um DOCX de escopo. O memorial de cálculo existente documenta fórmulas, não inclusões, exclusões e conferência do serviço."
+    },
+    {
+      "slug": "cronograma-de-obra-excel",
+      "path": "/conteudos/cronograma-de-obra-excel/",
+      "title": "Cronograma de obra em Excel: modelo previsto e realizado",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Entrega modelo editável de avanço físico previsto versus realizado. Preserva a intenção do artigo de cronograma físico-financeiro e a ferramenta de caminho crítico."
+    },
+    {
+      "slug": "planilha-demanda-eletrica-residencial",
+      "path": "/conteudos/planilha-demanda-eletrica-residencial/",
+      "title": "Planilha de cargas para demanda elétrica residencial em Excel",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Planilha para inventariar cargas e comparar cenários de potência ativa, distinta do cálculo de queda de tensão e do dimensionamento normativo da entrada."
+    },
+    {
+      "slug": "calculadora-de-tijolos-por-m2",
+      "path": "/conteudos/calculadora-de-tijolos-por-m2/",
+      "title": "Calculadora de tijolos e blocos por m² de parede",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "A busca pede calcular a quantidade para compra. A ferramenta usa as dimensões informadas e entrega uma estimativa ajustável com memória, não uma regra fixa por tipo de tijolo."
+    },
+    {
+      "slug": "converter-kml-shp",
+      "path": "/conteudos/converter-kml-shp/",
+      "title": "Converter KML para SHP, SHP para KML ou KML para GeoJSON",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Operação de conversão KML em duas direções que o conversor SHP para GeoJSON não oferece. Mantém as condições comerciais da ferramenta existente."
+    },
+    {
+      "slug": "consultar-composicao-sinapi-online",
+      "path": "/conteudos/consultar-composicao-sinapi-online/",
+      "title": "Consultar código e composição SINAPI online por UF",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Entrada operacional de consulta sob demanda por código, com leitura local do arquivo oficial em vez de duplicar guia geral ou prometer uma base sincronizada sem fonte."
+    },
+    {
+      "slug": "converter-dwg-para-pdf",
+      "path": "/conteudos/converter-dwg-para-pdf/",
+      "title": "Converter DWG para PDF online e conferir a escala",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Orientação da tarefa executável DWG → PDF na suíte CAD 2D, distinta do editor de DWG, conversão DWG/DXF e PDF escaneado → DWG."
     }
   ],
   "notes": [
