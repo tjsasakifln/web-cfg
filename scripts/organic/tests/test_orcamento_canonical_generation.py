@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
 from scripts.organic.apply_orcamento_cluster_rewrite import HANDLERS
 from scripts.organic.canonical_hrefs import parameterized_internal_hrefs
 from scripts.organic.sitemap_graph import extract_canonical, load_graph_locs, meta_robots_noindex
+from scripts.site import inbound_first_remediate as remediator
 from scripts.site.inbound_first_remediate import SITE, build_inventory, load_terminal_migrations
 from scripts.site.public_copy_scope import visible_text
 
@@ -148,6 +149,17 @@ def test_duplicate_exequibilidade_url_redirects_directly_to_indexable_owner(sour
         assert row["disposition"] == "REDIRECT_301"
         assert row["canonical"] == SITE + EXEQUIBILIDADE
         assert row["in_sitemap"] in (False, "False")
+
+
+def test_registered_library_donor_cannot_reenter_discovery_via_index_tag(tmp_path, monkeypatch):
+    monkeypatch.setattr(remediator, "ROOT", tmp_path)
+    for route in (EXEQUIBILIDADE, *DOADORAS):
+        source = tmp_path / route.strip("/") / "index.html"
+        source.parent.mkdir(parents=True)
+        source.write_text('<html><head><meta name="robots" content="index,follow"></head></html>')
+    decisions = remediator.indexable_map()
+    assert decisions[EXEQUIBILIDADE] is True
+    assert all(decisions[route] is False for route in DOADORAS)
 
 
 def test_table_recomputes_desagio_and_tcu_guarantee_example():

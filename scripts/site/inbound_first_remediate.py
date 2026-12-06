@@ -53,8 +53,8 @@ from scripts.site.inbound_gates import (# noqa: E402
 SITE = "https://confenge.com.br"
 TODAY = date.today().isoformat()
 
-# Single-hop 301 targets live in `_redirects`. These URLs must never re-enter
-# indexable public surfaces (feed, hubs, related, sitemaps) after remediation.
+# Historical first-cohort lock. Later exact migrations come from the legacy
+# URL inventory, not from edits to this historical set.
 # /conteudos/limite-aditivo-25-50-obra-publica/ was un-superseded in
 # organic-striking-distance-cro-01: it is the self-canonical answer for the
 # specific limit query. Residual overlap with the existing Lei 14.133 sibling
@@ -62,8 +62,6 @@ TODAY = date.today().isoformat()
 SUPERSEDED_URLS = frozenset(
     {
         "/conteudos/desconto-da-proposta-em-item-novo-aditivo/",
-        "/conteudos/desagio-licitacao-obra-publica/",
-        "/conteudos/proposta-inexequivel-obra-publica-lei-14133/",
     }
 )
 
@@ -150,6 +148,13 @@ def library_migration_target(url: str, migrations: dict[str, dict[str, Any]]) ->
     return canonical
 
 
+def terminal_library_urls(migrations: dict[str, dict[str, Any]]) -> set[str]:
+    """Keep known library donors outside discovery, irrespective of HTML robots."""
+    return set(SUPERSEDED_URLS) | {
+        url for url in migrations if re.fullmatch(r"/conteudos/[^/]+/", url)
+    }
+
+
 def load_stage_classification() -> dict[str, Any]:
     """Load versioned slug/pillar → stage map from data/site."""
     global _STAGE_CLASSIFICATION_CACHE
@@ -213,9 +218,10 @@ def _normalize_conteudos_url(path: str) -> str:
 def indexable_map() -> dict[str, bool]:
     """url path -> indexable for conteudos children (superseded always false)."""
     out: dict[str, bool] = {}
+    terminal = terminal_library_urls(load_terminal_migrations())
     for p in (ROOT / "conteudos").glob("*/index.html"):
         url = f"/conteudos/{p.parent.name}/"
-        if url in SUPERSEDED_URLS:
+        if url in terminal:
             out[url] = False
             continue
         out[url] = is_indexable_html(_read(p))
@@ -226,7 +232,7 @@ def force_noindex_superseded_pages() -> dict[str, Any]:
     """Superseded HTML keeps a file for history, but must not compete for indexation."""
     migrations = load_terminal_migrations()
     touched = 0
-    for url in SUPERSEDED_URLS:
+    for url in sorted(terminal_library_urls(migrations)):
         p = ROOT / url.strip("/") / "index.html"
         if not p.exists():
             continue
@@ -1906,6 +1912,7 @@ def build_inventory(brand: dict[str, Any]) -> list[dict[str, Any]]:
     """Full disposition inventory for known public URLs."""
     idx_map = indexable_map()
     terminal_migrations = load_terminal_migrations()
+    terminal_library = terminal_library_urls(terminal_migrations)
     rows: list[dict[str, Any]] = []
 
     def add(
@@ -2003,7 +2010,7 @@ def build_inventory(brand: dict[str, Any]) -> list[dict[str, Any]]:
                 re.I,
 )
 )
-        if url in SUPERSEDED_URLS:
+        if url in terminal_library:
             disp = "REDIRECT_301"
             notes = "URL de origem retida com noindex fora do diretório e do sitemap; 301 explícito no inventário legado."
         elif not is_indexable_html(t):
@@ -2030,7 +2037,7 @@ def build_inventory(brand: dict[str, Any]) -> list[dict[str, Any]]:
             notes=notes,
             path=str(p.relative_to(ROOT)),
 )
-        if url in SUPERSEDED_URLS:
+        if url in terminal_library:
             rows[-1]["canonical"] = library_migration_target(url, terminal_migrations)
 
     # Editorial wave1
