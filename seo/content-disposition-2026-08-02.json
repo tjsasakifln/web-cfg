@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 112,
+    "manter": 123,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2416,6 +2416,94 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "riscos-psicossociais-pgr-nr-1",
+      "path": "/conteudos/riscos-psicossociais-pgr-nr-1/",
+      "title": "Riscos psicossociais no PGR: o que a NR-1 exige",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Dúvida recorrente após a entrada em vigor da NR-1 com fatores psicossociais; entrega o registro mínimo do inventário e leva à elaboração e à revisão do PGR."
+    },
+    {
+      "slug": "mei-pequena-empresa-precisa-de-pgr",
+      "path": "/conteudos/mei-pequena-empresa-precisa-de-pgr/",
+      "title": "MEI e pequena empresa precisam de PGR?",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pergunta direta de quem abre empresa ou recebe exigência de contratante; entrega o roteiro de decisão pela NR-1 e leva à elaboração do PGR."
+    },
+    {
+      "slug": "recarga-veiculo-eletrico-condominio",
+      "path": "/conteudos/recarga-veiculo-eletrico-condominio/",
+      "title": "Recarga de carro elétrico em condomínio: projeto",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda crescente de síndicos e condôminos sobre carregador de veículo elétrico; entrega a conta de carga e a lista de verificação do projeto e leva ao projeto elétrico."
+    },
+    {
+      "slug": "plano-manutencao-predial-nbr-5674",
+      "path": "/conteudos/plano-manutencao-predial-nbr-5674/",
+      "title": "Plano de manutenção predial pela NBR 5674: modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca de síndicos e administradoras por modelo de plano de manutenção; entrega a tabela-modelo e leva à inspeção predial que alimenta o plano."
+    },
+    {
+      "slug": "inspecao-predial-e-obrigatoria",
+      "path": "/conteudos/inspecao-predial-e-obrigatoria/",
+      "title": "Inspeção predial é obrigatória? O que diz a lei",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pergunta direta de síndicos e proprietários; entrega o estado da lei federal e exemplos municipais conferidos em fonte oficial e leva à inspeção predial."
+    },
+    {
+      "slug": "reforma-em-condominio-sindico",
+      "path": "/conteudos/reforma-em-condominio-sindico/",
+      "title": "Reforma em condomínio: o que o síndico exige",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Dúvida do síndico diante de pedido de obra em unidade; entrega a lista de conferência do lado do condomínio e leva à engenharia para condomínios."
+    },
+    {
+      "slug": "ptam-ou-laudo-de-avaliacao",
+      "path": "/conteudos/ptam-ou-laudo-de-avaliacao/",
+      "title": "PTAM ou laudo de avaliação: qual é a diferença",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Comparação buscada por quem precisa do valor de um imóvel; descreve o que cada norma diz, sem tomar partido, e leva à avaliação de imóveis urbanos."
+    },
+    {
+      "slug": "quesitos-pericia-insalubridade-periculosidade",
+      "path": "/conteudos/quesitos-pericia-insalubridade-periculosidade/",
+      "title": "Quesitos de insalubridade e periculosidade: modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca de advogados e empresas por modelo de quesitos em perícia trabalhista; entrega lista-modelo ligada aos itens das NR-15 e NR-16 e leva à assistência técnica."
+    },
+    {
+      "slug": "impugnacao-laudo-pericial-engenharia",
+      "path": "/conteudos/impugnacao-laudo-pericial-engenharia/",
+      "title": "Impugnação ao laudo pericial de engenharia: prazo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca de advogados e partes após a entrega de laudo desfavorável; entrega o prazo do CPC e a matriz de divergências e leva à assistência técnica pericial."
+    },
+    {
+      "slug": "reforma-tributaria-reequilibrio-contrato-obra",
+      "path": "/conteudos/reforma-tributaria-reequilibrio-contrato-obra/",
+      "title": "Reforma tributária e reequilíbrio de obra pública",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Dúvida de construtoras com contrato público vigente na transição para IBS e CBS; entrega o roteiro da memória de cálculo da LC 214/2025 e leva ao reequilíbrio de obras públicas."
+    },
+    {
+      "slug": "cat-acervo-tecnico-empresa-ou-profissional",
+      "path": "/conteudos/cat-acervo-tecnico-empresa-ou-profissional/",
+      "title": "CAT e acervo técnico: empresa ou profissional?",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pergunta frequente de empresas que perdem o responsável técnico ou disputam a primeira licitação; entrega a comparação entre CAT e CAO e leva ao diagnóstico pré-licitação."
     }
   ],
   "notes": [
