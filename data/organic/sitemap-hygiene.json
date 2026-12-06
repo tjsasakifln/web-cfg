@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 267,
-  "static_url_count": 267,
+  "url_count": 268,
+  "static_url_count": 268,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 267,
+  "unique_paths": 268,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -76,6 +76,7 @@
     "https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/",
     "https://confenge.com.br/conteudos/consultar-composicao-sinapi-online/",
     "https://confenge.com.br/conteudos/contratacao-integrada-semi-integrada-obra/",
+    "https://confenge.com.br/conteudos/converter-dwg-para-pdf/",
     "https://confenge.com.br/conteudos/converter-kml-shp/",
     "https://confenge.com.br/conteudos/cotacao-mercado-orcamento-obra-publica/",
     "https://confenge.com.br/conteudos/cronograma-de-obra-excel/",
@@ -283,7 +284,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 205,
+    "core": 206,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

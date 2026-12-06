@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 72,
+    "manter": 73,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2096,6 +2096,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Entrada operacional de consulta sob demanda por código, com leitura local do arquivo oficial em vez de duplicar guia geral ou prometer uma base sincronizada sem fonte."
+    },
+    {
+      "slug": "converter-dwg-para-pdf",
+      "path": "/conteudos/converter-dwg-para-pdf/",
+      "title": "Converter DWG para PDF online e conferir a escala",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Orientação da tarefa executável DWG → PDF na suíte CAD 2D, distinta do editor de DWG, conversão DWG/DXF e PDF escaneado → DWG."
     }
   ],
   "notes": [
