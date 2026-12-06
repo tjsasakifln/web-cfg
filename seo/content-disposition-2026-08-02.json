@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 64,
+    "manter": 65,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2032,6 +2032,14 @@
       "title": "Como planejar uma automação CAD ou BIM",
       "classification": "guia_pratico",
       "disposition": "manter"
+    },
+    {
+      "slug": "diario-de-obra-excel",
+      "path": "/conteudos/diario-de-obra-excel/",
+      "title": "Diário de obra em Excel: modelo grátis para obra privada",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca por XLSX editável para registrar o turno em obra privada, com exemplo preenchido. É diferente do diário como prova em contrato público e do boletim mensal de medição."
     }
   ],
   "notes": [

@@ -60,7 +60,7 @@ class DirectoryLinks(HTMLParser):
 
 def test_all_approved_sources_are_stable_and_assets_exist():
     result = sm.synchronize(sm.ROOT)
-    assert result == {"ok": True, "checked": 75, "audited_indexable": 259, "changed": [], "errors": []}
+    assert result == {"ok": True, "checked": 75, "audited_indexable": 260, "changed": [], "errors": []}
     for route in sm.policy()["routes"]:
         source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert sm.normalize_metadata_html(source, route) == source, route
@@ -116,6 +116,47 @@ def test_search_demand_priorities_are_in_the_metadata_policy():
         "/conteudos/empreitada-preco-global-preco-unitario/",
     }
     assert priorities <= sm.policy()["routes"].keys()
+
+
+def test_organic_pilot_keeps_cad_canonical_and_delivers_the_rdo_file():
+    from zipfile import ZipFile
+    from scripts.organic.sitemap_graph import parse_urlset_entries
+
+    cad = (sm.ROOT / "cad/index.html").read_text(encoding="utf-8")
+    cad_tags = sm.Tags()
+    cad_tags.feed(cad.split("</head>", 1)[0])
+    assert cad_tags.canonicals == [f"{sm.SITE}/cad/"]
+    assert "<h1>Abrir e editar DWG online</h1>" in cad
+    assert re.search(r'href="#salvar-dwg"[^>]*>Converter DWG em DXF', cad)
+    assert 'id="salvar-dwg"' in cad
+
+    slug = "/conteudos/diario-de-obra-excel/"
+    page = (sm.ROOT / slug.strip("/") / "index.html").read_text(encoding="utf-8")
+    parser = sm.Tags()
+    parser.feed(page.split("</head>", 1)[0])
+    assert parser.canonicals == [sm.SITE + slug]
+    assert not any("noindex" in s for s in parser.metas.get("robots", []))
+    asset = "assets/modelos/diario-de-obra-confenge.xlsx"
+    assert f'href="/{asset}" download' in page
+    assert 'data-cta-id="diario-de-obra-excel-baixar-modelo"' in page
+    dest = (sm.ROOT / "quantitativos-orcamento-obras/index.html").read_text()
+    assert 'id="triagem-quantitativos"' in dest
+    assert 'href="/quantitativos-orcamento-obras/#triagem-quantitativos"' in page
+    entries = parse_urlset_entries((sm.ROOT / "sitemap.xml").read_text())
+    assert sum(loc == sm.SITE + slug for loc, _ in entries) == 1
+    directory = DirectoryLinks()
+    directory.feed((sm.ROOT / "conteudos/index.html").read_text())
+    assert directory.hrefs.count(slug) == 1
+    for base in (sm.ROOT, sm.ROOT / "_site"):
+        if not (base / slug.strip("/") / "index.html").exists():
+            continue
+        with ZipFile(base / asset) as book:
+            assert book.testzip() is None
+            names = set(book.namelist())
+            assert {"xl/worksheets/sheet1.xml", "xl/worksheets/sheet2.xml"} <= names
+            assert not any("externalLinks" in n or "vbaProject" in n for n in names)
+            xml = book.read("xl/workbook.xml").decode()
+            assert "Modelo" in xml and "Exemplo preenchido" in xml
 
 
 def test_editorial_findings_match_the_current_source_not_a_second_override():

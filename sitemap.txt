@@ -66,6 +66,7 @@ https://confenge.com.br/conteudos/curva-abc-orcamento-obra/
 https://confenge.com.br/conteudos/data-base-orcamento-reajuste-obra-publica/
 https://confenge.com.br/conteudos/defesa-processo-sancionador-contrato-publico/
 https://confenge.com.br/conteudos/demolicao-nao-prevista-obra-publica/
+https://confenge.com.br/conteudos/diario-de-obra-excel/
 https://confenge.com.br/conteudos/diario-de-obra-pleito-contrato-publico/
 https://confenge.com.br/conteudos/divergencia-quantitativo-medicao-as-built/
 https://confenge.com.br/conteudos/documentos-para-levantamento-quantitativos/
