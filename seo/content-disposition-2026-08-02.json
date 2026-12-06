@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 67,
+    "manter": 68,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2056,6 +2056,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "A consulta pede um DOCX de escopo. O memorial de cálculo existente documenta fórmulas, não inclusões, exclusões e conferência do serviço."
+    },
+    {
+      "slug": "cronograma-de-obra-excel",
+      "path": "/conteudos/cronograma-de-obra-excel/",
+      "title": "Cronograma de obra em Excel: modelo previsto e realizado",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Entrega modelo editável de avanço físico previsto versus realizado. Preserva a intenção do artigo de cronograma físico-financeiro e a ferramenta de caminho crítico."
     }
   ],
   "notes": [
