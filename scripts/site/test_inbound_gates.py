@@ -1351,8 +1351,8 @@ def test_semantic_query_ownership_is_complete_and_non_mutating():
     report = gate_semantic_query_ownership()
     assert report.ok is True
     assert report.stats["coverage"] == 1.0
-    assert report.stats["discovered_routes"] == 19
-    assert report.stats["classified_routes"] == 19
+    assert report.stats["discovered_routes"] == 20
+    assert report.stats["classified_routes"] == 20
     assert report.stats["declared_conflicts"] == 3
     assert report.stats["automatic_public_mutation"] is False
     assert all(f.severity == "warn" for f in report.findings)

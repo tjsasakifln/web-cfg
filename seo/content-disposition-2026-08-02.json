@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 65,
-    "manter": 69,
+    "manter": 117,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2037,6 +2037,390 @@
       "title": "Como planejar uma automação CAD ou BIM",
       "classification": "guia_pratico",
       "disposition": "manter"
+    },
+    {
+      "slug": "ifc-para-dwg",
+      "path": "/conteudos/ifc-para-dwg/",
+      "title": "IFC para DWG: planta e corte a partir do modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console sem página própria; usa as ferramentas de plantas e cortes IFC e o editor de DWG."
+    },
+    {
+      "slug": "cronograma-fisico-financeiro-obra-privada",
+      "path": "/conteudos/cronograma-fisico-financeiro-obra-privada/",
+      "title": "Cronograma físico-financeiro de obra privada: exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console; a página de obra pública não atendia a obra privada."
+    },
+    {
+      "slug": "boletim-medicao-obra-privada",
+      "path": "/conteudos/boletim-medicao-obra-privada/",
+      "title": "Boletim de medição de obra privada: modelo e conta",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console; dono da intenção privada no contrato de medições."
+    },
+    {
+      "slug": "pericia-engenharia-condominio",
+      "path": "/conteudos/pericia-engenharia-condominio/",
+      "title": "Perícia de engenharia em condomínio: como funciona",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console sem página que tratasse perícia em condomínio."
+    },
+    {
+      "slug": "trinca-na-parede",
+      "path": "/conteudos/trinca-na-parede/",
+      "title": "Trinca na parede: tipos, causas e quando se preocupar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "umidade-na-parede",
+      "path": "/conteudos/umidade-na-parede/",
+      "title": "Umidade na parede: como achar a causa antes de pintar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "infiltracao-apartamento-vizinho",
+      "path": "/conteudos/infiltracao-apartamento-vizinho/",
+      "title": "Infiltração do apartamento de cima: quem paga e como provar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "vicio-construtivo-prazos",
+      "path": "/conteudos/vicio-construtivo-prazos/",
+      "title": "Vício construtivo: o que é e quais prazos valem",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "piso-ceramico-soltando",
+      "path": "/conteudos/piso-ceramico-soltando/",
+      "title": "Piso cerâmico soltando ou estufando: causas e reparo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "patologias-construcao-civil",
+      "path": "/conteudos/patologias-construcao-civil/",
+      "title": "Patologias na construção civil: as mais comuns e como investigar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "vistoria-entrega-chaves-checklist",
+      "path": "/conteudos/vistoria-entrega-chaves-checklist/",
+      "title": "Vistoria de entrega de chaves: checklist do imóvel novo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "laudo-de-vistoria-imovel",
+      "path": "/conteudos/laudo-de-vistoria-imovel/",
+      "title": "Laudo de vistoria de imóvel: o que deve conter",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "inspecao-predial-nbr-16747",
+      "path": "/conteudos/inspecao-predial-nbr-16747/",
+      "title": "Inspeção predial pela NBR 16747: o que é e como funciona",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "laudo-tecnico-engenharia",
+      "path": "/conteudos/laudo-tecnico-engenharia/",
+      "title": "Laudo técnico de engenharia: tipos, conteúdo e ART",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "cub-custo-unitario-basico",
+      "path": "/conteudos/cub-custo-unitario-basico/",
+      "title": "CUB: o que é, como consultar e o que fica de fora",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "quanto-custa-construir-casa",
+      "path": "/conteudos/quanto-custa-construir-casa/",
+      "title": "Quanto custa construir uma casa: como estimar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "composicao-custo-unitario",
+      "path": "/conteudos/composicao-custo-unitario/",
+      "title": "Composição de custo unitário: como montar com exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "tabela-sinapi-como-consultar",
+      "path": "/conteudos/tabela-sinapi-como-consultar/",
+      "title": "Tabela SINAPI: o que é, como consultar e baixar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "planilha-orcamentaria-obra",
+      "path": "/conteudos/planilha-orcamentaria-obra/",
+      "title": "Planilha orçamentária de obra: estrutura e colunas",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "bdi-obra-privada",
+      "path": "/conteudos/bdi-obra-privada/",
+      "title": "BDI em obra privada: o que entra e como calcular",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "art-crea-o-que-e",
+      "path": "/conteudos/art-crea-o-que-e/",
+      "title": "ART do CREA: o que é, quando emitir e diferença da RRT",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "apr-analise-preliminar-de-risco",
+      "path": "/conteudos/apr-analise-preliminar-de-risco/",
+      "title": "APR: análise preliminar de risco na obra, com modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "pgr-construcao-civil-nr-18",
+      "path": "/conteudos/pgr-construcao-civil-nr-18/",
+      "title": "PGR na construção civil: o que a NR-18 exige",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "termo-recebimento-provisorio-definitivo-obra",
+      "path": "/conteudos/termo-recebimento-provisorio-definitivo-obra/",
+      "title": "Recebimento provisório e definitivo de obra na Lei 14.133",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "termo-de-referencia-projeto-basico-obra",
+      "path": "/conteudos/termo-de-referencia-projeto-basico-obra/",
+      "title": "Termo de referência ou projeto básico em obras: diferença",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "muro-de-arrimo-calculo",
+      "path": "/conteudos/muro-de-arrimo-calculo/",
+      "title": "Muro de arrimo: tipos, cálculo do empuxo e drenagem",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "capacidade-carga-estaca",
+      "path": "/conteudos/capacidade-carga-estaca/",
+      "title": "Capacidade de carga de estaca: métodos e exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "trelica-metodo-dos-nos",
+      "path": "/conteudos/trelica-metodo-dos-nos/",
+      "title": "Treliça pelo método dos nós: exemplo resolvido",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "momento-de-inercia-figura-composta",
+      "path": "/conteudos/momento-de-inercia-figura-composta/",
+      "title": "Momento de inércia de figura composta: exemplo da seção T",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "taxa-de-aco-concreto-armado",
+      "path": "/conteudos/taxa-de-aco-concreto-armado/",
+      "title": "Taxa de aço no concreto armado: kg/m³ e peso por bitola",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "radier-o-que-e",
+      "path": "/conteudos/radier-o-que-e/",
+      "title": "Radier: o que é, quando usar e radier ou baldrame",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "volume-de-concreto-calculo",
+      "path": "/conteudos/volume-de-concreto-calculo/",
+      "title": "Volume de concreto: como calcular laje, viga, pilar e sapata",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "dimensionamento-caixa-dagua",
+      "path": "/conteudos/dimensionamento-caixa-dagua/",
+      "title": "Caixa d'água: como calcular o tamanho para a casa",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "calha-telhado-dimensionamento",
+      "path": "/conteudos/calha-telhado-dimensionamento/",
+      "title": "Calha de telhado: dimensionamento pela NBR 10844",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "vazao-tubulacao-calculo",
+      "path": "/conteudos/vazao-tubulacao-calculo/",
+      "title": "Vazão em tubulação: como calcular com velocidade e diâmetro",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "formula-de-manning-exemplo",
+      "path": "/conteudos/formula-de-manning-exemplo/",
+      "title": "Fórmula de Manning: como calcular a vazão, com exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "calculo-luminotecnico",
+      "path": "/conteudos/calculo-luminotecnico/",
+      "title": "Cálculo luminotécnico pelo método dos lúmens, com exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "btu-ar-condicionado-por-m2",
+      "path": "/conteudos/btu-ar-condicionado-por-m2/",
+      "title": "BTU do ar-condicionado: quantos BTUs por m²",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "carta-psicrometrica-como-ler",
+      "path": "/conteudos/carta-psicrometrica-como-ler/",
+      "title": "Carta psicrométrica: como ler, com exemplo de orvalho",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "queda-de-tensao-calculo",
+      "path": "/conteudos/queda-de-tensao-calculo/",
+      "title": "Queda de tensão: cálculo e limites da NBR 5410",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "coordenadas-utm-o-que-sao",
+      "path": "/conteudos/coordenadas-utm-o-que-sao/",
+      "title": "Coordenadas UTM: o que são, fusos e como converter",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "georreferenciamento-de-imovel",
+      "path": "/conteudos/georreferenciamento-de-imovel/",
+      "title": "Georreferenciamento de imóvel: o que é e quando é exigido",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "shapefile-como-abrir",
+      "path": "/conteudos/shapefile-como-abrir/",
+      "title": "Shapefile: o que é, arquivos .shp .dbf .prj e como abrir",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "geojson-o-que-e",
+      "path": "/conteudos/geojson-o-que-e/",
+      "title": "GeoJSON: o que é, estrutura e diferença do shapefile",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "arquivo-step-como-abrir",
+      "path": "/conteudos/arquivo-step-como-abrir/",
+      "title": "Arquivo STEP: o que é e como abrir .step e .stp",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "arquivo-dxf-o-que-e",
+      "path": "/conteudos/arquivo-dxf-o-que-e/",
+      "title": "Arquivo DXF: o que é, como abrir e diferença do DWG",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "corte-e-aterro-calculo",
+      "path": "/conteudos/corte-e-aterro-calculo/",
+      "title": "Corte e aterro: como calcular o volume de terraplenagem",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "declividade-terreno-calculo",
+      "path": "/conteudos/declividade-terreno-calculo/",
+      "title": "Declividade do terreno: como calcular em % e em graus",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
     }
   ],
   "notes": [

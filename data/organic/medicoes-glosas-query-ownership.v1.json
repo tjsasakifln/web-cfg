@@ -34,7 +34,7 @@
       "service_map": "data/organic/content-service-map.json",
       "service_map_cluster_id": "medicoes-pagamentos"
     },
-    "expected_existing_routes": 19,
+    "expected_existing_routes": 20,
     "success_metric": "100% classified routes; page count is not success"
   },
   "mutation_policy": {
@@ -201,6 +201,15 @@
       "negative_queries": ["medição por evento obra pública", "medição por evento ou quantitativo", "glosa de medição obra pública"],
       "canonical_owner": "/conteudos/criterio-de-medicao-nao-previsto-contrato/",
       "owner_rule": "Own the per-item quantification rule and its unilateral change; the event-versus-quantity model comparison stays with medicao-por-evento."
+    },
+    {
+      "id": "boletim_medicao_obra_privada",
+      "stage": "INFORMATIONAL",
+      "job": "Montar e conferir o boletim de medição de uma obra privada por empreitada antes de pagar ou cobrar.",
+      "representative_queries": ["boletim de medição", "medição de obras", "medições de obras"],
+      "negative_queries": ["glosa de medição obra pública", "medição de obra pública rejeitada", "fiscal não assina medição"],
+      "canonical_owner": "/conteudos/boletim-medicao-obra-privada/",
+      "owner_rule": "Own private-works measurement (Código Civil, art. 614); public-contract measurement, glosa and payment stay with the service pillar and its supporting articles."
     }
   ],
   "routes": [
@@ -359,6 +368,14 @@
       "decision": "Canonical semantic owner of broad Medições/Glosas commercial intent; HTML remains frozen by #128.",
       "rollback": "Revert only a later hash-bound URL patch if the owner loses qualified Brazilian impressions to a worse route.",
       "protected_by": {"issue": 128, "mutation_allowed": false, "not_before": "2026-09-16"}
+    },
+    {
+      "path": "/conteudos/boletim-medicao-obra-privada/",
+      "status": "INDEXABLE",
+      "intent_roles": [{"intent_id": "boletim_medicao_obra_privada", "role": "OWNER"}],
+      "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Private measurement is answered on the page; the pillar is offered only to readers whose contract is public."},
+      "decision": "Added 2026-12-05 from the GSC query map: boletim/medição de obras at position 27–40 had no private-works owner.",
+      "rollback": "Remove this row and the route if it starts competing with the public-works pillar for public-contract queries."
     }
   ],
   "overlaps": [
