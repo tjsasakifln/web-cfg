@@ -594,7 +594,7 @@ def page_exequib(html: str) -> str:
 <tr><th scope="row">3.840.000</th><td>80%</td><td>20%</td><td>240.000</td></tr>
 <tr><th scope="row">3.480.000</th><td>72,5%</td><td>27,5%</td><td>600.000</td></tr>
 </tbody></table></div>
-<p>O Quadro 253 do manual do TCU usa 85% do valor orçado menos a proposta. Na linha do meio, são 4.080.000 menos 3.840.000, ou 240.000 reais de garantia. É uma exigência do vencedor. Na última linha, isso pressupõe que a empresa demonstrou a exequibilidade e venceu. Confira a forma de cálculo indicada no edital. O valor a garantir não é o prêmio do seguro nem o custo financeiro da garantia.</p>
+<p>O Quadro 253 do manual do TCU usa 85% do valor orçado menos a proposta. Na linha do meio, são 4.080.000 menos 3.840.000, ou 240.000 reais de garantia. A exigência é do vencedor. Na última linha, a conta é hipotética e só se aplica se a proposta for aceita após a diligência e for vencedora. Confira a forma de cálculo indicada no edital. O valor a garantir não é o prêmio do seguro nem o custo financeiro da garantia.</p>
 </section>
 <section id="documentos"><p class="eyebrow">Dossiê da diligência</p>
 <h2>Onde o desconto precisa fechar na planilha</h2>
