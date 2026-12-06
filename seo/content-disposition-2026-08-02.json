@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 70,
+    "manter": 71,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2080,6 +2080,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "A busca pede calcular a quantidade para compra. A ferramenta usa as dimensões informadas e entrega uma estimativa ajustável com memória, não uma regra fixa por tipo de tijolo."
+    },
+    {
+      "slug": "converter-kml-shp",
+      "path": "/conteudos/converter-kml-shp/",
+      "title": "Converter KML para SHP, SHP para KML ou KML para GeoJSON",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Operação de conversão KML em duas direções que o conversor SHP para GeoJSON não oferece. Mantém as condições comerciais da ferramenta existente."
     }
   ],
   "notes": [
