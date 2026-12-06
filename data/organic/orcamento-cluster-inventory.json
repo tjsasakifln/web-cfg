@@ -43,13 +43,13 @@
       "path": "/conteudos/comprovacao-exequibilidade-proposta-obra/",
       "slug": "comprovacao-exequibilidade-proposta-obra",
       "disposition": "KEEP",
-      "intent": "Comprovar exequibilidade da proposta sem abrir planilha frágil nem ignorar o limiar legal de 75%.",
+      "intent": "Conferir deságio e garantia adicional e montar a prova de exequibilidade da proposta.",
       "query": "comprovação de exequibilidade proposta obra pública",
       "funnel_stage": "BOFU",
       "owns_concept": "exequibilidade",
       "cluster_id": "edital-proposta",
       "service_path": "/diagnostico-pre-licitacao/",
-      "source_ids": ["lei-14133-art59", "lei-14133-orcamento-cluster-20260829"],
+      "source_ids": ["lei-14133-art59", "tcu-exequibilidade-ac987-2026", "tcu-garantia-adicional-quadro253"],
       "distinct_problem": true
     },
     {

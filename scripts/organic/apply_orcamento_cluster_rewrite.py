@@ -26,12 +26,16 @@ CAIXA_CALC = "https://www.caixa.gov.br/Downloads/sinapi-metodologia/Livro_SINAPI
 CAIXA = "https://www.caixa.gov.br/poder-publico/modernizacao-gestao/sinapi/Paginas/default.aspx"
 SICRO = "https://www.gov.br/dnit/pt-br/assuntos/planejamento-e-pesquisa/custos-referenciais/sistemas-de-custos/sicro"
 TCU_EPG = "https://licitacoesecontratos.tcu.gov.br/4-4-1-2-empreitada-por-preco-global-epg/"
+TCU_EXEQUIBILIDADE = "https://pesquisa.apps.tcu.gov.br/doc/acordao-completo/987/2026/Plen%C3%A1rio"
+TCU_GARANTIA_ADICIONAL = "https://licitacoesecontratos.tcu.gov.br/5-4-4-garantia-adicional-2/"
 TCU_REQ = "https://licitacoesecontratos.tcu.gov.br/6-2-2-1-1-reequilibrio-economico-financeiro-recomposicao-ou-revisao-2/"
 TCU_SUMULA_253 = "https://pesquisa.apps.tcu.gov.br/resultado/sumula/%2A/NUMERO%253A253/sinonimos%253Dtrue"
 TCU_DESONERACAO = "https://pesquisa.apps.tcu.gov.br/doc/acordao-completo/421/2018/Plen%C3%A1rio"
 AGU_REGIME_REFERENCIA = "https://www.gov.br/pf/pt-br/assuntos/licitacoes/2025/roraima/concorrencias/concorrencia-eletronica-90001-2025/4-anexo-i-termo-de-justificativas-tecnicas-relevantes.pdf"
 SINAPI_UPDATED = "2026-11-18"
 SINAPI_UPDATED_LABEL = "18 de novembro de 2026"
+EXEQUIBILIDADE_UPDATED = "2026-12-06"
+EXEQUIBILIDADE_UPDATED_LABEL = "6 de dezembro de 2026"
 
 AUTHOR = """<section class="author-box"><div class="author-photo"><img src="/assets/tiago-sasaki-avatar-v11-sem-fundo.png" width="512" height="512" alt="Engº Tiago Sasaki" loading="lazy" decoding="async"/></div><div><span>Autor e responsável técnico pelo conteúdo</span><h2><a href="/especialista/tiago-jun-sasaki/">Engº Tiago Sasaki</a></h2><p>Engenheiro Civil formado pela EESC-USP, com experiência na iniciativa privada e na Administração Pública, atuando em fiscalização, gestão de contratos, orçamentação e decisões técnicas em obras públicas.</p><a class="text-link" href="/especialista/tiago-jun-sasaki/">Conhecer a experiência """ + ARROW + """</a></div></section>"""
 
@@ -49,6 +53,8 @@ def example_section(
     inputs: list[tuple[str, str, str, str]],
     result_label: str,
     limit: str,
+    accessed_at: str = DATE,
+    accessed_label: str = DATE_LABEL,
 ) -> str:
     rows = []
     for name, label, value, in_unit in inputs:
@@ -69,7 +75,7 @@ def example_section(
         "</tr>"
     )
     body = "".join(rows)
-    return f"""<section id="exemplo-calculo" class="worked-example" data-example-id="{example_id}" data-formula="{formula}" data-result="{result}" data-unit="{unit}" data-fonte-url="{fonte_url}" data-source-reference="{source_reference}" data-source-accessed-at="{DATE}" data-premise-kind="synthetic" data-official-competence="not-applicable" data-locality="not-applicable" data-charges-basis="not-applicable">
+    return f"""<section id="exemplo-calculo" class="worked-example" data-example-id="{example_id}" data-formula="{formula}" data-result="{result}" data-unit="{unit}" data-fonte-url="{fonte_url}" data-source-reference="{source_reference}" data-source-accessed-at="{accessed_at}" data-premise-kind="synthetic" data-official-competence="not-applicable" data-locality="not-applicable" data-charges-basis="not-applicable">
 <p class="eyebrow">Exemplo reproduzível</p>
 <h2>{title}</h2>
 <p>{intro}</p>
@@ -80,7 +86,7 @@ def example_section(
 <p><strong>Fórmula.</strong> <code>{formula}</code>. Os números acima são <strong>premissas sintéticas</strong>, não tabela oficial do mês.</p>
 <p class="example-limit"><strong>Limite.</strong> {limit}</p>
 <p><strong>Recorte do exemplo.</strong> Por ser sintético, competência oficial, localidade e base oficial de encargos não se aplicam. Para uso real, selecione o relatório da competência e localidade exigidas pelo edital.</p>
-<p>Fonte primária da metodologia: <a href="{fonte_url}" rel="noopener noreferrer" target="_blank">documento oficial ({source_reference}){ARROW}</a>. Acesso revalidado em <time datetime="{DATE}">{DATE_LABEL}</time>.</p>
+<p>Fonte primária da metodologia: <a href="{fonte_url}" rel="noopener noreferrer" target="_blank">documento oficial ({source_reference}){ARROW}</a>. Acesso revalidado em <time datetime="{accessed_at}">{accessed_label}</time>.</p>
 </section>"""
 
 
@@ -527,14 +533,19 @@ def page_admin(html: str) -> str:
 
 def page_exequib(html: str) -> str:
     slug = "comprovacao-exequibilidade-proposta-obra"
+    refs = [
+        (LEI, "Lei 14.133/2021, art. 59, §§ 2º a 5º"),
+        (TCU_EXEQUIBILIDADE, "Acórdão 987/2026-TCU-Plenário: exequibilidade e diligência"),
+        (TCU_GARANTIA_ADICIONAL, "TCU: garantia adicional e exemplo do Quadro 253"),
+    ]
     faqs = [
         (
             "Quando a lei considera inexequível a proposta de obra?",
-            "Na Lei 14.133/2021, art. 59, § 4º, propostas de obras e serviços de engenharia inferiores a 75% do valor orçado pela Administração serão consideradas inexequíveis. O § 2º prevê diligência para aferir a exequibilidade ou exigir demonstração, e o § 3º obriga o edital a indicar critérios unitário e global. Esta página não afirma que a diligência afasta o corte do § 4º.",
+            "O art. 59, § 4º, da Lei 14.133/2021 fixa a linha abaixo de 75% do orçamento da Administração para obras e serviços de engenharia. O TCU interpreta essa linha como presunção relativa e aplica a oportunidade de demonstração do § 2º. O resultado depende da prova e dos critérios do edital.",
         ),
         (
-            "O que a garantia adicional de 85% não substitui?",
-            "O art. 59, § 5º, exige garantia extra se a proposta ficar abaixo de 85% do orçado. Isso não prova que o preço executa. Composição, produtividade e BDI da proposta continuam no dossiê da diligência.",
+            "Um deságio de 20% exige garantia adicional?",
+            "Se a proposta for vencedora e o desconto for medido sobre o orçamento da Administração, sim: ela vale 80% do orçado, abaixo do limiar de 85% do § 5º. A garantia é separada das demais e não substitui a prova do custo e da produtividade.",
         ),
         (
             "Exequibilidade é a mesma coisa que reajuste?",
@@ -549,31 +560,46 @@ def page_exequib(html: str) -> str:
         fonte_url=LEI,
         source_reference="Lei 14.133/2021, texto consolidado",
         title="Proposta a 72,5% do orçamento de referência",
-        intro="Números redondos só para aplicar o art. 59, § 4º, da Lei 14.133/2021 (texto compilado no Planalto, acesso em 2026-08-29). Não são preços de um certame real.",
+        intro="Neste exemplo, a Administração orçou 4,8 milhões de reais e a construtora ofertou 3,48 milhões. A diferença de 1,32 milhão equivale a 27,5% de deságio. Os números não são de um certame real.",
         inputs=[
             ("proposta_brl", "Valor global da proposta", "3480000", "BRL"),
             ("orcamento_referencia_brl", "Valor orçado pela Administração", "4800000", "BRL"),
         ],
         result_label="Relação proposta / orçamento",
-        limit="0,725 está abaixo de 0,75. No texto do art. 59, § 4º, a proposta deste exemplo será considerada inexequível. O edital deve indicar critérios de aceitabilidade unitários e global (art. 59, § 3º). A página não afirma que uma diligência afasta o corte, nem calcula reajuste ou reequilíbrio.",
+        limit="0,725 está abaixo de 0,75. É o cenário em que a interpretação do TCU exige dar oportunidade à licitante para demonstrar como vai executar. A conta não decide a aceitação nem substitui o critério unitário do edital.",
+        accessed_at=EXEQUIBILIDADE_UPDATED,
+        accessed_label=EXEQUIBILIDADE_UPDATED_LABEL,
     )
     inner = f"""
-<div class="answer-box" id="resposta"><span>Resposta executiva</span><p>Exequibilidade é teste da <strong>proposta</strong> contra o <strong>orçamento de referência</strong>. Em obras e serviços de engenharia, a Lei 14.133/2021, art. 59, § 4º, diz que valor global inferior a 75% do orçado será considerado inexequível. A diligência do § 2º pede memória da proposta, mas esta página não a trata como licença automática para superar o corte. Reajuste e reequilíbrio não entram nesse ofício.</p></div>
-<p class="article-intro">A construtora que responde diligência precisa mostrar que o desconto cabe em composição, produtividade e BDI sem abrir jogo de planilha. Esta página não ensina a escolher SINAPI ou SICRO e não mede índice de reajuste.</p>
-{toc([("#resposta", "Resposta"), ("#limiares", "Limiares legais"), ("#exemplo-calculo", "Cálculo"), ("#documentos", "Dossiê"), ("#plano", "Resposta"), ("#erros", "Erros"), ("#fontes", "Fontes")])}
+<div class="answer-box" id="resposta"><span>Resposta direta</span><p>Divida o valor da proposta pelo orçamento da Administração. Abaixo de <strong>75%</strong>, o art. 59 da Lei 14.133/2021 trata da inexequibilidade em obras e serviços de engenharia. O TCU entende que a presunção é relativa e que a licitante deve ter chance de comprovar o preço. Abaixo de <strong>85%</strong>, entra outra conta: a garantia adicional, se a proposta vencer. Veja os dois resultados no mesmo orçamento.</p></div>
+{toc([("#resposta", "Leitura inicial"), ("#limiares", "75% e 85%"), ("#exemplo-calculo", "Cálculo"), ("#garantia-adicional", "Quadro de deságio"), ("#documentos", "Prova do custo"), ("#plano", "Diligência"), ("#fontes", "Fontes")])}
 <section id="limiares"><p class="eyebrow">Lei 14.133/2021, art. 59</p>
-<h2>Abaixo de 75% é corte; abaixo de 85% exige garantia extra</h2>
-<p>O orçamento de referência é o valor orçado pela Administração. A proposta é o valor ofertado. A execução só começa depois da assinatura. Confundir os três faz a empresa protocolar reajuste no lugar de composição.</p>
+<h2>Os dois limites mudam decisões diferentes</h2>
 {cards([
-    ("01", "Corte abaixo de 75%", "Art. 59, § 4º: em obras e serviços de engenharia, proposta inferior a 75% do orçado será considerada inexequível. Não rotulamos o texto legal como presunção relativa sem jurisprudência oficial específica."),
-    ("02", "Garantia adicional de 85%", "Art. 59, § 5º: vencedor abaixo de 85% do orçado presta garantia extra igual à diferença até o orçado, sem prejuízo das demais garantias. Isso não fecha a diligência de composição."),
-    ("03", "Diligência e critérios do edital", "Art. 59, IV e § 2º: a Administração pode exigir demonstração. O § 3º obriga o edital a indicar critérios de aceitabilidade de preços unitário e global. Isso não autoriza afirmar, só com a lei, que a diligência afasta o § 4º."),
+    ("01", "Abaixo de 75%: demonstrar", "O § 4º estabelece a linha legal. Na leitura do TCU, a Administração deve dar oportunidade de demonstrar a exequibilidade nos termos do § 2º. A diligência não garante que a proposta seja aceita."),
+    ("02", "Abaixo de 85%: reservar a garantia", "O § 5º prevê garantia adicional do vencedor, além das demais exigíveis. A garantia não confirma que as quantidades, os custos e a produtividade da proposta fecham."),
+    ("03", "Em qualquer faixa: ler o edital", "O § 3º manda examinar o preço global, os quantitativos e os unitários relevantes conforme os critérios do edital. Uma relação global acima de 75% não basta para julgar todos os itens."),
 ])}
 </section>
-{callout("Não envie a planilha interna inteira sem filtro.", "A diligência pede os itens questionados, com memória que um terceiro reproduz. Anexar custo confidencial irrelevante ou esconder premissa de produtividade são dois modos de perder o certame.")}
 {example}
+<section id="garantia-adicional">
+<h2>Como calcular a garantia adicional</h2>
+<p>Aplique as duas linhas a um orçamento ilustrativo de <strong>4.800.000 reais</strong>. Os 75% equivalem a 3.600.000 reais. Os 85% equivalem a 4.080.000 reais. O deságio é 100% menos a relação proposta/orçamento.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-labelledby="exeq-quadro">
+<table>
+<caption id="exeq-quadro">Três propostas para um orçamento de 4.800.000 reais</caption>
+<thead><tr><th scope="col">Proposta (R$)</th><th scope="col">Do orçado</th><th scope="col">Deságio</th><th scope="col">Garantia adicional (R$)</th></tr></thead>
+<tbody>
+<tr><th scope="row">4.080.000</th><td>85%</td><td>15%</td><td>Não acionada</td></tr>
+<tr><th scope="row">3.840.000</th><td>80%</td><td>20%</td><td>240.000</td></tr>
+<tr><th scope="row">3.480.000</th><td>72,5%</td><td>27,5%</td><td>600.000</td></tr>
+</tbody></table></div>
+<p>O Quadro 253 do manual do TCU usa 85% do valor orçado menos a proposta. Na linha do meio, são 4.080.000 menos 3.840.000, ou 240.000 reais de garantia. É uma exigência do vencedor. Na última linha, isso pressupõe que a empresa demonstrou a exequibilidade e venceu. Confira a forma de cálculo indicada no edital. O valor a garantir não é o prêmio do seguro nem o custo financeiro da garantia.</p>
+</section>
 <section id="documentos"><p class="eyebrow">Dossiê da diligência</p>
-<h2>O que comprova a proposta, não o contrato futuro</h2>
+<h2>Onde o desconto precisa fechar na planilha</h2>
+<p>Comece pelos itens que concentram custo ou que a diligência destaca. Separe o que reduz custo de verdade, como uma cotação válida ou uma produtividade já demonstrada, do que apenas transfere custo para outro item. Se a mobilização ou a administração local forem afetadas, mostre com que duração e equipe a proposta foi composta.</p>
+<p>Uma <a href="/auditoria-orcamento-licitacao/">auditoria do orçamento</a> confere se o desconto cabe nas composições e nos custos fixos antes de enviar a proposta.</p>
 {docs([
     "Planilha da proposta com os itens apontados na diligência",
     "Composições próprias ou referenciais na mesma base do edital",
@@ -586,10 +612,10 @@ def page_exequib(html: str) -> str:
 <section id="plano"><p class="eyebrow">Resposta no prazo do edital</p>
 <h2>Como demonstrar sem fragilizar a planilha</h2>
 {actions([
-    ("01", "Calcular a relação global", "Divida a proposta pelo orçamento de referência. No exemplo, 3.480.000 / 4.800.000 = 0,725. O resultado está abaixo do corte escrito no § 4º."),
-    ("02", "Separar os critérios do edital", "O art. 59, § 3º, exige critérios de aceitabilidade unitário e global no edital. Responda o que a diligência apontou, não um romance de BDI."),
-    ("03", "Mostrar uma premissa por insumo crítico", "Cotação, coeficiente e encargo. Se a premissa for agressiva, escreva por que executa, não por que 'sempre foi assim'."),
-    ("04", "Não misturar reajuste nem reequilíbrio", "Índice contratual e evento de matriz são da execução. Nesta fase o objeto é a proposta."),
+    ("01", "Anotar o que foi questionado e o prazo", "Identifique na diligência o item, a quantidade e a comparação pedida. Use o prazo comunicado no certame."),
+    ("02", "Reproduzir o preço do item", "Apresente a composição, associe cada premissa à sua cotação ou memória e confira frete, produtividade, encargos e BDI."),
+    ("03", "Testar onde a margem desaparece", "Recalcule os itens decisivos com uma premissa menos favorável. Veja se os custos fixos continuam cobertos sem depender de aditivo ou reajuste futuro."),
+    ("04", "Fechar a resposta com anexos rastreáveis", "Nomeie cada arquivo como consta na memória. Responda o que foi solicitado e preserve material interno que não é necessário para comprovar o preço."),
 ])}
 </section>
 <section id="erros"><p class="eyebrow">O que desclassifica</p>
@@ -602,16 +628,12 @@ def page_exequib(html: str) -> str:
 <li>Tratar a garantia adicional de 85% como prova de que o preço executa.</li>
 </ul>
 </section>
-{cta(slug, "edital", "Exequibilidade da proposta: o que comprovar", "Olá, CONFENGE. Recebi diligência de exequibilidade e quero revisar a planilha e o orçamento de referência.", "Enviar diligência e planilha", "Organizamos o corte de 75%, os critérios do edital e o que a memória da proposta ainda não mostra.", "Enviar diligência no WhatsApp")}
-{decision("Olá, CONFENGE. Preciso comprovar exequibilidade da proposta sem fragilizar a planilha.", "Útil quando a relação global encosta ou fura 75%, a diligência aponta unitários da curva ABC, ou a equipe quer enviar a planilha interna inteira.")}
+{proposal_cta(journey="edital", theme="Exequibilidade da proposta: o que comprovar", origin=f"/conteudos/{slug}/", service_path="/diagnostico-pre-licitacao/", heading="Solicitar proposta", body="Informe o certame, a etapa e o que está em dúvida. A análise vincula as composições e premissas de execução ao orçamento e ao que o edital pede demonstrar. A documentação confidencial segue pelo canal reservado.", request="Quero solicitar uma proposta para conferir a exequibilidade da obra.", documents="edital, planilha ou diligência", label="Solicitar proposta no WhatsApp")}
 {faq(faqs)}
 {sources(
-    [
-        (LEI, "Lei 14.133/2021, art. 59 (desclassificação e exequibilidade)"),
-        (TCU_EPG, "TCU: preço global e análise de planilha"),
-        (CAIXA_PDF, "CAIXA: metodologia SINAPI (composição e BDI)"),
-    ],
-    "O art. 59 da Lei 14.133/2021 (Planalto, 1º de abril de 2021; acesso em 29 de agosto de 2026) é a fonte dos limiares de 75% e 85%. O edital pode particularizar unitários. Não há índice de reajuste nesta página.",
+    refs,
+    "A lei estabelece os limiares, o acórdão registra a interpretação do TCU sobre a diligência e o manual mostra a conta da garantia. São três perguntas distintas.",
+    reviewed=f'<p class="sources-reviewed">Referências consultadas em <time datetime="{EXEQUIBILIDADE_UPDATED}">{EXEQUIBILIDADE_UPDATED_LABEL}</time>.</p>',
 )}
 {AUTHOR}
 {related(
@@ -619,20 +641,23 @@ def page_exequib(html: str) -> str:
         ("/conteudos/empreitada-preco-global-preco-unitario/", "Edital e proposta", "Preço global ou unitário: o risco de quantidade"),
         ("/conteudos/sinapi-desonerado-nao-desonerado/", "Orçamento e BDI", "Desonerado e não desonerado no SINAPI"),
     ],
-    ("/diagnostico-pre-licitacao/", "Ver todos em Edital e proposta"),
+    ("/diagnostico-pre-licitacao/", "Conhecer o diagnóstico pré-licitação"),
 )}
 {extract_bridge(html)}
 """
     html = replace_article(html, inner)
     return set_head(
         html,
-        title="Proposta de obra abaixo de 75%: como comprovar a exequibilidade | CONFENGE",
-        description="Como aplicar os 75% do art. 59 da Lei 14.133 na proposta, o que enviar na diligência e o que não misturar com reajuste.",
+        title="Proposta de obra abaixo de 75%: exequibilidade | CONFENGE",
+        description="Compare os limiares de 75% e 85% com uma conta de deságio, veja quando cabe garantia adicional e o que comprovar na diligência de uma obra pública.",
         h1="Exequibilidade da proposta: o que comprovar",
-        lead="Abaixo de 75% do orçamento de referência, o art. 59 diz que a proposta de obra será considerada inexequível. A diligência pede composição, não índice de reajuste nem evento de matriz.",
+        lead="Use a mesma planilha para conferir quanto a proposta desconta do orçamento, separar a garantia adicional e preparar a prova do preço.",
         faqs=faqs,
-        citations=[LEI, TCU_EPG, CAIXA_PDF],
+        citations=[url for url, _ in refs],
         headline="Exequibilidade da proposta: o que comprovar",
+        breadcrumb_label="Exequibilidade da proposta",
+        modified_date=EXEQUIBILIDADE_UPDATED,
+        modified_label=EXEQUIBILIDADE_UPDATED_LABEL,
     )
 
 

@@ -68,6 +68,8 @@ REVALIDATED_SOURCE_IDS = {
     "sinapi-caixa-calculos-parametros-20260829",
     "sicro-dnit-metodologia-20260829",
     "tcu-sumula-253-20260829",
+    "tcu-exequibilidade-ac987-2026",
+    "tcu-garantia-adicional-quadro253",
 }
 
 
@@ -164,7 +166,11 @@ def test_exclusive_examples_recompute_from_shipped_html():
         host = urlparse(example["fonte_url"]).netloc.lower()
         assert any(host == allowed or host.endswith("." + allowed) for allowed in PRIMARY_HOSTS), host
         assert example["source_reference"], slug
-        assert example["accessed_at"] == "2026-08-29", (slug, example["accessed_at"])
+        expected_access = (
+            "2026-12-06" if slug == "comprovacao-exequibilidade-proposta-obra"
+            else "2026-08-29"
+        )
+        assert example["accessed_at"] == expected_access, (slug, example["accessed_at"])
         assert example["premise_kind"] == "synthetic", slug
         assert example["official_competence"] == "not-applicable", slug
         assert example["locality"] == "not-applicable", slug
@@ -256,17 +262,13 @@ def test_metadata_canonical_schema_and_cta():
         # Keep technical source reviews separate from later presentation/link
         # changes. The SINAPI correction adds a dated review of TCU/AGU
         # guidance without claiming that every historical source was reviewed.
-        expected_reviewed = (
-            "2026-10-29" if slug == "empreitada-preco-global-preco-unitario"
-            else "2026-08-29"
-        )
+        expected_reviewed, expected_label = {
+            "empreitada-preco-global-preco-unitario": ("2026-10-29", "29 de outubro de 2026"),
+            "comprovacao-exequibilidade-proposta-obra": ("2026-12-06", "6 de dezembro de 2026"),
+        }.get(slug, ("2026-08-29", "29 de agosto de 2026"))
         expected_modified = (
             "2026-11-18" if slug == "sinapi-desonerado-nao-desonerado"
             else expected_reviewed
-        )
-        expected_label = (
-            "29 de outubro de 2026" if expected_reviewed == "2026-10-29"
-            else "29 de agosto de 2026"
         )
         assert modified_meta and modified_meta.group(1) == expected_modified, slug
         assert f'datetime="{expected_reviewed}">{expected_label}</time>' in html
@@ -372,7 +374,11 @@ def test_revalidated_source_manifest_has_freshness_and_limitations():
     assert REVALIDATED_SOURCE_IDS <= set(by_id)
     for source_id in REVALIDATED_SOURCE_IDS:
         source = by_id[source_id]
-        assert source["accessed_at"] == "2026-08-29", source_id
+        expected_access = (
+            "2026-12-06" if source_id in {"tcu-exequibilidade-ac987-2026", "tcu-garantia-adicional-quadro253"}
+            else "2026-08-29"
+        )
+        assert source["accessed_at"] == expected_access, source_id
         assert source.get("limitations"), source_id
 
 

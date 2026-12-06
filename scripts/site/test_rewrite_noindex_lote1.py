@@ -110,8 +110,8 @@ GUIAS = {
     "produtividade-sinapi-obra-publica": _produtividade,
 }
 
-# Mesma intenção de uma página indexável: seguem fora do índice até a decisão
-# de consolidação por URL (decisão 6 do fundador, 2026-11-29).
+# Estas origens continuam fora do índice. As duas de orçamento agora são
+# fontes de 301; o gate de migração confere seus destinos separadamente.
 RETIDOS = (
     "proposta-inexequivel-obra-publica-lei-14133",
     "desagio-licitacao-obra-publica",

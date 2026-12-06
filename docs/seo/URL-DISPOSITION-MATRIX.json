@@ -877,8 +877,8 @@
   {
     "url": "/conteudos/comprovacao-exequibilidade-proposta-obra/",
     "page_type": "conteudo",
-    "title": "Comprovar exequibilidade sem fragilizar a planilha",
-    "search_intent": "Comprovar exequibilidade sem fragilizar a planilha",
+    "title": "Exequibilidade da proposta: o que comprovar",
+    "search_intent": "Exequibilidade da proposta: o que comprovar",
     "cluster": "diagnostico-pre-licitacao",
     "http_status_production": "UNVERIFIED",
     "canonical": "https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/",
@@ -896,7 +896,7 @@
     "similarity_notes": "",
     "disposition": "KEEP_AND_IMPROVE",
     "journey": "edital",
-    "notes": "indexable library page",
+    "notes": "Canônica da diligência e do deságio; quadro de decisão e fontes revalidados em 2026-12-06.",
     "path": "conteudos/comprovacao-exequibilidade-proposta-obra/index.html"
   },
   {
@@ -1356,7 +1356,7 @@
     "search_intent": "Deságio alto em licitação de obra: quando a proposta vira uma armadilha",
     "cluster": "auditoria-orcamento-licitacao",
     "http_status_production": "UNVERIFIED",
-    "canonical": "https://confenge.com.br/conteudos/desagio-licitacao-obra-publica/",
+    "canonical": "https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/",
     "robots": "noindex,follow",
     "in_sitemap": false,
     "in_hub": false,
@@ -1369,9 +1369,9 @@
     "cta": "",
     "commercial_service": "bid-room",
     "similarity_notes": "",
-    "disposition": "RETAIN_NOINDEX",
+    "disposition": "REDIRECT_301",
     "journey": "edital",
-    "notes": "noindex; excluded from hub/sitemap/feed after remediation; machine residue allowed offline until rewrite wave",
+    "notes": "URL de origem retida com noindex fora do diretório e do sitemap; 301 explícito no inventário legado.",
     "path": "conteudos/desagio-licitacao-obra-publica/index.html"
   },
   {
@@ -2656,7 +2656,7 @@
     "search_intent": "Proposta inexequível na Lei 14.133: como a construtora deve se defender",
     "cluster": "auditoria-orcamento-licitacao",
     "http_status_production": "UNVERIFIED",
-    "canonical": "https://confenge.com.br/conteudos/proposta-inexequivel-obra-publica-lei-14133/",
+    "canonical": "https://confenge.com.br/conteudos/comprovacao-exequibilidade-proposta-obra/",
     "robots": "noindex,follow",
     "in_sitemap": false,
     "in_hub": false,
@@ -2669,9 +2669,9 @@
     "cta": "",
     "commercial_service": "bid-room",
     "similarity_notes": "",
-    "disposition": "RETAIN_NOINDEX",
+    "disposition": "REDIRECT_301",
     "journey": "edital",
-    "notes": "noindex; excluded from hub/sitemap/feed after remediation; machine residue allowed offline until rewrite wave",
+    "notes": "URL de origem retida com noindex fora do diretório e do sitemap; 301 explícito no inventário legado.",
     "path": "conteudos/proposta-inexequivel-obra-publica-lei-14133/index.html"
   },
   {

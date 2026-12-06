@@ -137,6 +137,9 @@ https://confenge.netlify.app/*  https://confenge.com.br/:splat  301!
 /guias-contratos-obras/documentos-pedido-reequilibrio/  /conteudos/documentos-reequilibrio-obra-publica/  301!
 /lei-14133-obras/reequilibrio-reajuste-repactuacao/  /conteudos/reajuste-repactuacao-reequilibrio-diferenca/  301!
 /lei-14133-obras/servico-executado-sem-termo-aditivo/  /conteudos/servico-executado-sem-termo-aditivo/  301!
+# M1, 2026-12-06: deságio e diligência de exequibilidade usam o mesmo quadro e a mesma planilha de prova.
+/conteudos/desagio-licitacao-obra-publica/  /conteudos/comprovacao-exequibilidade-proposta-obra/  301!
+/conteudos/proposta-inexequivel-obra-publica-lei-14133/  /conteudos/comprovacao-exequibilidade-proposta-obra/  301!
 
 # --- Intranet gateway (302 only; not a page, not a 200 proxy, not 301) ---
 # Temporary hop to Control Center. Do not duplicate in netlify.toml.

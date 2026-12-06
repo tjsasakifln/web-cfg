@@ -62,6 +62,8 @@ TODAY = date.today().isoformat()
 SUPERSEDED_URLS = frozenset(
     {
         "/conteudos/desconto-da-proposta-em-item-novo-aditivo/",
+        "/conteudos/desagio-licitacao-obra-publica/",
+        "/conteudos/proposta-inexequivel-obra-publica-lei-14133/",
     }
 )
 
@@ -134,6 +136,18 @@ def load_terminal_migrations() -> dict[str, dict[str, Any]]:
         source = _public_path(str(item.get("legacy_url") or ""))
         migrations[source] = item
     return migrations
+
+
+def library_migration_target(url: str, migrations: dict[str, dict[str, Any]]) -> str:
+    """Resolve a superseded library URL using the canonical legacy inventory."""
+    migration = migrations.get(url, {})
+    target = _public_path(str(migration.get("destination") or ""))
+    if target == "/" or target == url or target in migrations:
+        raise ValueError(f"Invalid direct library migration: {url} -> {target}")
+    canonical = f"{SITE}{target}"
+    if migration.get("canonical") != canonical:
+        raise ValueError(f"Library migration canonical does not match destination: {url}")
+    return canonical
 
 
 def load_stage_classification() -> dict[str, Any]:
@@ -210,6 +224,7 @@ def indexable_map() -> dict[str, bool]:
 
 def force_noindex_superseded_pages() -> dict[str, Any]:
     """Superseded HTML keeps a file for history, but must not compete for indexation."""
+    migrations = load_terminal_migrations()
     touched = 0
     for url in SUPERSEDED_URLS:
         p = ROOT / url.strip("/") / "index.html"
@@ -229,6 +244,24 @@ def force_noindex_superseded_pages() -> dict[str, Any]:
             new,
             count=1,
 )
+        if migrations.get(url, {}).get("action") == "consolidate_duplicate_to_query_owner":
+            canonical = library_migration_target(url, migrations)
+            new, found = re.subn(
+                r'<link\b(?=[^>]*\brel="canonical")[^>]*>',
+                f'<link href="{canonical}" rel="canonical"/>',
+                new,
+                count=1,
+            )
+            if found != 1:
+                raise ValueError(f"Missing canonical on superseded library page: {url}")
+            new, found = re.subn(
+                r'<meta\b(?=[^>]*\bproperty="og:url")[^>]*>',
+                f'<meta content="{canonical}" property="og:url"/>',
+                new,
+                count=1,
+            )
+            if found != 1:
+                raise ValueError(f"Missing og:url on superseded library page: {url}")
         if new != html:
             _write(p, new)
             touched += 1
@@ -1970,7 +2003,10 @@ def build_inventory(brand: dict[str, Any]) -> list[dict[str, Any]]:
                 re.I,
 )
 )
-        if not is_indexable_html(t):
+        if url in SUPERSEDED_URLS:
+            disp = "REDIRECT_301"
+            notes = "URL de origem retida com noindex fora do diretório e do sitemap; 301 explícito no inventário legado."
+        elif not is_indexable_html(t):
             disp = "RETAIN_NOINDEX"
             notes = "noindex; excluded from hub/sitemap/feed after remediation"
             if machine:
@@ -1994,6 +2030,8 @@ def build_inventory(brand: dict[str, Any]) -> list[dict[str, Any]]:
             notes=notes,
             path=str(p.relative_to(ROOT)),
 )
+        if url in SUPERSEDED_URLS:
+            rows[-1]["canonical"] = library_migration_target(url, terminal_migrations)
 
     # Editorial wave1
     reg_path = ROOT / "data" / "editorial" / "EDITORIAL-REGISTRY.json"

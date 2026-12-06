@@ -420,6 +420,31 @@
       "themes": ["exequibilidade", "proposta"]
     },
     {
+      "source_id": "tcu-exequibilidade-ac987-2026",
+      "type": "tcu_decision",
+      "body": "Tribunal de Contas da União",
+      "court": "TCU",
+      "title": "Acórdão 987/2026-TCU-Plenário: exequibilidade e diligência",
+      "number": "987/2026",
+      "date": "2026-04-22",
+      "url": "https://pesquisa.apps.tcu.gov.br/doc/acordao-completo/987/2026/Plen%C3%A1rio",
+      "accessed_at": "2026-12-06",
+      "device": "Voto: leitura conjunta do art. 59, §§ 2º e 4º, da Lei nº 14.133/2021",
+      "limitations": "Precedente do TCU sobre oportunidade de demonstração. Não assegura a aceitação de proposta nem decide a prova de um edital concreto.",
+      "themes": ["exequibilidade", "diligencia", "proposta"]
+    },
+    {
+      "source_id": "tcu-garantia-adicional-quadro253",
+      "type": "tcu_guidance",
+      "body": "Tribunal de Contas da União",
+      "title": "Licitações e Contratos, item 5.4.4: garantia adicional",
+      "url": "https://licitacoesecontratos.tcu.gov.br/5-4-4-garantia-adicional-2/",
+      "accessed_at": "2026-12-06",
+      "device": "Quadro 253: exemplo de cálculo da garantia adicional",
+      "limitations": "O exemplo é uma orientação de cálculo do TCU. Não fixa o custo financeiro da garantia, que depende das condições contratadas.",
+      "themes": ["exequibilidade", "garantia", "proposta"]
+    },
+    {
       "source_id": "lei-14133-art103",
       "type": "statute",
       "body": "Presidência da República",
