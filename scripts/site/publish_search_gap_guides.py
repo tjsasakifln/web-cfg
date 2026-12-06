@@ -255,6 +255,28 @@ def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
 
+def focus_scroll_tables(body: str) -> str:
+    """Name each keyboard-scrollable group from its own visible table caption."""
+    pattern = r'<div class="table-scroll">(<table>\s*)<caption>'
+    number = 0
+
+    def focusable(match: re.Match[str]) -> str:
+        nonlocal number
+        number += 1
+        caption_id = f"tabela-guia-{number}"
+        if re.search(rf'\bid=[\"\']{caption_id}[\"\']', body):
+            raise ValueError(f"duplicate guide table caption id: {caption_id}")
+        return (
+            f'<div class="table-scroll" role="group" tabindex="0" aria-labelledby="{caption_id}">'
+            f'{match[1]}<caption id="{caption_id}">'
+        )
+
+    rendered = re.sub(pattern, focusable, body)
+    if '<div class="table-scroll">' in rendered:
+        raise ValueError("each scrollable guide table must start with a caption")
+    return rendered
+
+
 def build(template: str, g: dict) -> str:
     slug = g["slug"]
     url = f"{SITE}/conteudos/{slug}/"
@@ -332,7 +354,7 @@ def build(template: str, g: dict) -> str:
     article = (
         '<article class="article-main">\n'
         f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>'
-        f'{g["body"].strip()}\n{share}\n'
+        f'{focus_scroll_tables(g["body"].strip())}\n{share}\n'
         + (g["tools"] + "\n" if g["tools"] else "")
         + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}">{g["decision"].rstrip()}\n</section>\n</article>'
     )
