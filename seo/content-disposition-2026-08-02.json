@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 70,
-    "manter": 65,
+    "manter": 66,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2040,6 +2040,14 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Busca por XLSX editável para registrar o turno em obra privada, com exemplo preenchido. É diferente do diário como prova em contrato público e do boletim mensal de medição."
+    },
+    {
+      "slug": "planilha-quantitativo-materiais",
+      "path": "/conteudos/planilha-quantitativo-materiais/",
+      "title": "Planilha de quantitativo de materiais de obra em Excel",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "A consulta pede uma memória de quantidades editável sem preços. Entrega o XLSX e um exemplo, sem duplicar o guia de documentos ou a ferramenta de orçamento."
     }
   ],
   "notes": [
