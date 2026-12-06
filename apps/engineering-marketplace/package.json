@@ -2,7 +2,7 @@
   "name": "confenge-engineering-marketplace",
   "version": "0.1.0",
   "private": true,
-  "description": "Mercur com extens\u00e3o de contrata\u00e7\u00e3o de servi\u00e7os de engenharia CONFENGE",
+  "description": "Mercur com extensão de contratação de serviços de engenharia CONFENGE",
   "engines": {
     "node": ">=22.22.2 <23"
   },
@@ -30,7 +30,7 @@
     "@mercurjs/stripe-connector-plugin": "2.4.1",
     "@mercurjs/types": "2.4.1",
     "express": "4.22.3",
-    "http-proxy-middleware": "3.0.7",
+    "http-proxy-middleware": "3.0.11",
     "stripe": "19.1.0",
     "zod": "4.6.6"
   },
