@@ -39,8 +39,9 @@ permanecem em suas próprias intenções.
 ## Contrato e reversão
 
 O web-cfg é dono do conteúdo editorial e do arquivo estático. A rota pertence
-à família editorial existente e usa a captura contextual de Quantitativos
-e Orçamento, sem novo formulário, dado de visitante ou superfície comercial.
+à família editorial existente e usa o WhatsApp contextual para a revisão de
+Quantitativos e Orçamento. O clique não constitui pedido com recibo. Não há
+novo formulário nem novo dado de visitante na página.
 O arquivo não tem macros ou vínculos externos. Não foram feitas alterações
 nas fronteiras das ADR-STRAT-002 e ADR-STRAT-004.
 
