@@ -20,14 +20,14 @@ Recuperar medição, contestar glosa e transformar serviço executado em valor r
 
 | Field | Value |
 |---|---|
-| title | Glosa de medição em obra pública: como contestar item a item | CONFENGE |
-| meta | O fiscal cortou itens do boletim ou reteve o pagamento? Veja como refazer a memória pelo critério do contrato, separar a parcela incontroversa e montar o dossiê técnico da contestação. |
+| title | Glosa de medição em obra pública: como contestar | CONFENGE |
+| meta | Glosa no boletim: 120 m² executados, 90 m² medidos, 80 m² com prova. Veja a mesma parede em quatro números, a memória pelo critério do contrato e o dossiê. |
 | H1 | Medições, glosas e pagamentos em obras públicas |
 | canonical | https://confenge.com.br/medicoes-glosas-obras-publicas/ |
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, Country, Person, ContactPoint, CollegeOrUniversity, CollectionPage, WebSite, ItemList, ListItem, Service, BreadcrumbList, FAQPage, Question, Answer |
-| og:title | Glosa de medição em obra pública: como contestar item a item | CONFENGE |
-| content_sha256 | `635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939` |
+| og:title | Glosa de medição em obra pública: como contestar | CONFENGE |
+| content_sha256 | `5ae433ebed28d9f93082fa46c56d10e87d8279ed85aa8f0d4ed7a2bf3143e691` |
 | hero CTA |  → `` |
 | when-not-to-hire | True |
 

@@ -177,11 +177,11 @@
     "slug": "medicoes-glosas-obras-publicas",
     "path": "/medicoes-glosas-obras-publicas/",
     "html_rel": "medicoes-glosas-obras-publicas/index.html",
-    "title": "Glosa de medição em obra pública: como contestar item a item | CONFENGE",
-    "meta_description": "O fiscal cortou itens do boletim ou reteve o pagamento? Veja como refazer a memória pelo critério do contrato, separar a parcela incontroversa e montar o dossiê técnico da contestação.",
+    "title": "Glosa de medição em obra pública: como contestar | CONFENGE",
+    "meta_description": "Glosa no boletim: 120 m² executados, 90 m² medidos, 80 m² com prova. Veja a mesma parede em quatro números, a memória pelo critério do contrato e o dossiê.",
     "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
     "canonical": "https://confenge.com.br/medicoes-glosas-obras-publicas/",
-    "og_title": "Glosa de medição em obra pública: como contestar item a item | CONFENGE",
+    "og_title": "Glosa de medição em obra pública: como contestar | CONFENGE",
     "og_url": "https://confenge.com.br/medicoes-glosas-obras-publicas/",
     "h1": "Medições, glosas e pagamentos em obras públicas",
     "schema_types": [
@@ -289,8 +289,8 @@
       "whatsapp_present": true,
       "form_count": 1
     },
-    "content_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-    "bytes": 49245,
+    "content_sha256": "5ae433ebed28d9f93082fa46c56d10e87d8279ed85aa8f0d4ed7a2bf3143e691",
+    "bytes": 49061,
     "noindex": false
   }
 }
