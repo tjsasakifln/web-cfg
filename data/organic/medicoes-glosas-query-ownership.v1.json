@@ -34,7 +34,7 @@
       "service_map": "data/organic/content-service-map.json",
       "service_map_cluster_id": "medicoes-pagamentos"
     },
-    "expected_existing_routes": 19,
+    "expected_existing_routes": 20,
     "success_metric": "100% classified routes; page count is not success"
   },
   "mutation_policy": {
@@ -107,11 +107,8 @@
       "id": "atraso_pagamento_suspensao",
       "stage": "INFORMATIONAL",
       "job": "Entender atraso de pagamento, preservação de direitos e limites de suspensão.",
-      "representative_queries": [
-        "atraso pagamento contrato público suspender",
-        "juros atraso pagamento contrato administrativo"
-      ],
-      "negative_queries": ["atraso na medição", "prorrogação de prazo da obra", "paralisação por chuva"],
+      "representative_queries": ["atraso pagamento contrato público suspender", "atraso de pagamento pode suspender a obra"],
+      "negative_queries": ["atraso na medição", "prorrogação de prazo da obra", "paralisação por chuva", "juros atraso pagamento contrato administrativo", "retenção de pagamento certidão vencida"],
       "canonical_owner": "/conteudos/atraso-pagamento-contrato-publico-suspender/",
       "owner_rule": "Own post-measurement payment delay; physical schedule and extension remain outside this cluster."
     },
@@ -177,6 +174,42 @@
       "negative_queries": ["glosa de medição obra pública", "atraso na medição obra pública", "diário de obra modelo"],
       "canonical_owner": "/conteudos/prova-de-medicao-diario-de-obra-fotos/",
       "owner_rule": "Own the evidence package for a measurement; disputes over a glosa belong to the service pillar and processing delay to atraso-na-medicao."
+    },
+    {
+      "id": "juros_correcao_atraso_pagamento",
+      "stage": "INFORMATIONAL",
+      "job": "Calcular juros de mora e correção monetária de uma parcela paga com atraso pela Administração.",
+      "representative_queries": ["juros atraso pagamento contrato administrativo", "juros de mora atraso pagamento administração pública", "correção monetária atraso pagamento obra pública"],
+      "negative_queries": ["atraso de pagamento pode suspender a obra", "atraso na medição obra pública", "reajuste de preços obra pública"],
+      "canonical_owner": "/conteudos/juros-atraso-pagamento-contrato-administrativo/",
+      "owner_rule": "Own the calculation of late-payment charges (clause, due date, formula, worked example); the right to suspend or extinguish stays with atraso-pagamento-contrato-publico-suspender."
+    },
+    {
+      "id": "retencao_pagamento_regularidade_fiscal",
+      "stage": "INFORMATIONAL",
+      "job": "Saber se a Administração pode reter o pagamento de serviço executado por certidão vencida ou irregularidade fiscal.",
+      "representative_queries": ["retenção de pagamento certidão vencida", "retenção de pagamento por irregularidade fiscal", "pagamento bloqueado certidão negativa contrato público"],
+      "negative_queries": ["atraso de pagamento pode suspender a obra", "glosa de medição obra pública", "retenção de tributos na fonte nota fiscal"],
+      "canonical_owner": "/conteudos/pagamento-contrato-publico-certidao-vencida/",
+      "owner_rule": "Own the retention-for-irregularity question; payment delay and suspension stay with atraso-pagamento-contrato-publico-suspender and glosa disputes with the pillar."
+    },
+    {
+      "id": "criterio_medicao_regra_contratual",
+      "stage": "INFORMATIONAL",
+      "job": "Entender o que é o critério de medição de um item, onde ele está escrito e o que fazer quando a fiscalização mede por outra regra.",
+      "representative_queries": ["critério de medição obra pública", "critério de medição e pagamento", "fiscal mudou critério de medição"],
+      "negative_queries": ["medição por evento obra pública", "medição por evento ou quantitativo", "glosa de medição obra pública"],
+      "canonical_owner": "/conteudos/criterio-de-medicao-nao-previsto-contrato/",
+      "owner_rule": "Own the per-item quantification rule and its unilateral change; the event-versus-quantity model comparison stays with medicao-por-evento."
+    },
+    {
+      "id": "boletim_medicao_obra_privada",
+      "stage": "INFORMATIONAL",
+      "job": "Montar e conferir o boletim de medição de uma obra privada por empreitada antes de pagar ou cobrar.",
+      "representative_queries": ["boletim de medição", "medição de obras", "medições de obras"],
+      "negative_queries": ["glosa de medição obra pública", "medição de obra pública rejeitada", "fiscal não assina medição"],
+      "canonical_owner": "/conteudos/boletim-medicao-obra-privada/",
+      "owner_rule": "Own private-works measurement (Código Civil, art. 614); public-contract measurement, glosa and payment stay with the service pillar and its supporting articles."
     }
   ],
   "routes": [
@@ -201,16 +234,16 @@
       "status": "INDEXABLE",
       "intent_roles": [{"intent_id": "atraso_pagamento_suspensao", "role": "OWNER"}],
       "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Explain payment-delay limits before a contextual service transition."},
-      "decision": "Own payment delay and suspension, excluding schedule extension.",
+      "decision": "Own payment delay and suspension, excluding schedule extension. 2026-12-05: juros and certidão were rewritten for their own intents and the former conflict payment_delay_edge_variants was closed.",
       "rollback": "Revert only this ownership row if it displaces the schedule-delay owner."
     },
     {
       "path": "/conteudos/criterio-de-medicao-nao-previsto-contrato/",
-      "status": "RETAIN_NOINDEX",
-      "intent_roles": [{"intent_id": "criterio_medicao_evento_quantitativo", "role": "SUPPORTING"}],
-      "semantic_bridge": {"mode": "SUPPORTING_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Remain outside the index while supporting the criterion owner and broad service."},
-      "decision": "Retain current noindex; no mass promotion.",
-      "rollback": "Remove only a later URL-exact decision after preserving its prior evidence."
+      "status": "INDEXABLE",
+      "intent_roles": [{"intent_id": "criterio_medicao_regra_contratual", "role": "OWNER"}],
+      "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Answer what the measurement criterion is and where it is written first, then offer a contextual route to the service pillar."},
+      "decision": "Own the per-item measurement criterion query after the 2026-12-05 rewrite (onda de reescrita do noindex, lote 1); the event-versus-quantity comparison stays with medicao-por-evento.",
+      "rollback": "Restore the previous RETAIN_NOINDEX row and robots for this URL only if qualified Brazilian impressions move to a worse route."
     },
     {
       "path": "/conteudos/divergencia-quantitativo-medicao-as-built/",
@@ -247,11 +280,11 @@
     },
     {
       "path": "/conteudos/juros-atraso-pagamento-contrato-administrativo/",
-      "status": "RETAIN_NOINDEX",
-      "intent_roles": [{"intent_id": "atraso_pagamento_suspensao", "role": "SUPPORTING"}],
-      "semantic_bridge": {"mode": "SUPPORTING_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Support the payment-delay owner without splitting a second indexable landing."},
-      "decision": "Retain noindex until distinct qualified demand is evidenced.",
-      "rollback": "Revert only a later URL-specific decision, preserving this baseline."
+      "status": "INDEXABLE",
+      "intent_roles": [{"intent_id": "juros_correcao_atraso_pagamento", "role": "OWNER"}],
+      "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Answer the calculation first (clause, due date, formula, worked example), then offer a contextual route to the service pillar."},
+      "decision": "Own the late-payment charges calculation after the 2026-12-05 rewrite (onda de reescrita do noindex, lote 1); suspension and extinction stay with atraso-pagamento-contrato-publico-suspender.",
+      "rollback": "Restore the previous RETAIN_NOINDEX row and robots for this URL only if qualified Brazilian impressions move to a worse route."
     },
     {
       "path": "/conteudos/medicao-de-obra-publica-rejeitada/",
@@ -267,16 +300,16 @@
       "status": "INDEXABLE",
       "intent_roles": [{"intent_id": "criterio_medicao_evento_quantitativo", "role": "OWNER"}],
       "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Own the model comparison and transition contextually to the service."},
-      "decision": "Keep as the sole indexable criterion-model owner.",
+      "decision": "Keep as the sole indexable criterion-model owner. 2026-12-05: the criterion page was rewritten for its own intent (criterio_medicao_regra_contratual) and the former conflict criterion_variants_compete_with_event_owner was closed.",
       "rollback": "Revert only this owner decision if supporting pages begin outranking it for the same intent."
     },
     {
       "path": "/conteudos/pagamento-contrato-publico-certidao-vencida/",
-      "status": "RETAIN_NOINDEX",
-      "intent_roles": [{"intent_id": "atraso_pagamento_suspensao", "role": "SUPPORTING"}],
-      "semantic_bridge": {"mode": "SUPPORTING_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Remain a supporting edge case, not a second payment landing."},
-      "decision": "Retain current noindex.",
-      "rollback": "Revert only a later URL-specific status after preserving the prior row."
+      "status": "INDEXABLE",
+      "intent_roles": [{"intent_id": "retencao_pagamento_regularidade_fiscal", "role": "OWNER"}],
+      "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Answer whether an expired certificate allows retention first, then offer a contextual route to the service pillar."},
+      "decision": "Own the retention-for-irregularity query after the 2026-12-05 rewrite (onda de reescrita do noindex, lote 1); payment delay stays with atraso-pagamento-contrato-publico-suspender.",
+      "rollback": "Restore the previous RETAIN_NOINDEX row and robots for this URL only if qualified Brazilian impressions move to a worse route."
     },
     {
       "path": "/conteudos/pagamento-parcial-etapa-empreitada-global/",
@@ -335,6 +368,14 @@
       "decision": "Canonical semantic owner of broad Medições/Glosas commercial intent; HTML remains frozen by #128.",
       "rollback": "Revert only a later hash-bound URL patch if the owner loses qualified Brazilian impressions to a worse route.",
       "protected_by": {"issue": 128, "mutation_allowed": false, "not_before": "2026-09-16"}
+    },
+    {
+      "path": "/conteudos/boletim-medicao-obra-privada/",
+      "status": "INDEXABLE",
+      "intent_roles": [{"intent_id": "boletim_medicao_obra_privada", "role": "OWNER"}],
+      "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Private measurement is answered on the page; the pillar is offered only to readers whose contract is public."},
+      "decision": "Added 2026-12-05 from the GSC query map: boletim/medição de obras at position 27–40 had no private-works owner.",
+      "rollback": "Remove this row and the route if it starts competing with the public-works pillar for public-contract queries."
     }
   ],
   "overlaps": [
@@ -404,29 +445,6 @@
       "evidence": "Two self-canonical explanatory routes exist but both currently declare noindex,follow.",
       "resolution": "Keep both outside the index and do not create or redirect a keyword variant.",
       "rollback": "A later consolidation must name one exact source, one exact target and restore instructions."
-    },
-    {
-      "id": "criterion_variants_compete_with_event_owner",
-      "intent_id": "criterio_medicao_evento_quantitativo",
-      "owner_path": "/conteudos/medicao-por-evento-obra-publica/",
-      "competing_routes": ["/conteudos/criterio-de-medicao-nao-previsto-contrato/"],
-      "state": "CONTROLLED_BY_CURRENT_NOINDEX",
-      "evidence": "The two variants are current noindex supporting pages; only the event-versus-quantity page is indexable. 2026-11-27: the as built page was rewritten for its own intent (as_built_documento_obra) and left this conflict.",
-      "resolution": "Retain the current index boundary until distinct Brazilian demand is observed.",
-      "rollback": "Revert only a later URL-specific promotion if the owner query shifts to the wrong route."
-    },
-    {
-      "id": "payment_delay_edge_variants",
-      "intent_id": "atraso_pagamento_suspensao",
-      "owner_path": "/conteudos/atraso-pagamento-contrato-publico-suspender/",
-      "competing_routes": [
-        "/conteudos/juros-atraso-pagamento-contrato-administrativo/",
-        "/conteudos/pagamento-contrato-publico-certidao-vencida/"
-      ],
-      "state": "CONTROLLED_BY_CURRENT_NOINDEX",
-      "evidence": "The edge-case routes are noindex while the suspension/payment-delay page is indexable.",
-      "resolution": "Keep one indexable owner and treat juros/certidão as supporting edge cases.",
-      "rollback": "Revert only a later edge-route decision if it creates query overlap."
     }
   ],
   "gsc_baseline": {

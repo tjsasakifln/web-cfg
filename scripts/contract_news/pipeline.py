@@ -168,13 +168,21 @@ def _load_ledger(settings: Settings, now: datetime) -> dict:
     reserve = ledger.setdefault("reserve", {})
     if not isinstance(reserve, dict):
         raise NewsError("invalid_ledger_reserve")
+    approval_times = []
     for key, row in reserve.items():
         if (not isinstance(row, dict) or row.get("article", {}).get("id") != key or key in ledger["articles"]
                 or row.get("fingerprint") != fingerprint(row["article"]["facts"])):
             raise NewsError("invalid_ledger_reserve")
-        timestamp(row.get("approved_at"), "reserve_approved_at")
-    if reserve:
-        validate_publication({"schema": PUBLICATION_SCHEMA, "generated_at": ledger["changed_at"],
+        approved = timestamp(row.get("approved_at"), "reserve_approved_at")
+        article = row["article"]
+        if (timestamp(article.get("published_at"), "published_at") != approved
+                or timestamp(article.get("modified_at"), "modified_at") != approved):
+            raise NewsError("invalid_article_times")
+        approval_times.append(approved)
+    if approval_times:
+        # The private reserve can be approved after the last public snapshot.
+        # Do not move the public timestamp or weaken its independent validation.
+        validate_publication({"schema": PUBLICATION_SCHEMA, "generated_at": iso(max(approval_times)),
                               "articles": [row["article"] for row in reserve.values()]})
     return ledger
 

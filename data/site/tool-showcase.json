@@ -499,7 +499,7 @@
       "keywords": "geoportal ibge mapa gratuito limites municipais florianópolis são josé camadas geojson infraestrutura",
       "page": {
         "title": "Geoportal IBGE de Florianópolis e São José",
-        "desc": "Compare duas malhas municipais públicas do IBGE no navegador. Abra o mapa, alterne as camadas e compartilhe uma configuração do geoportal.",
+        "desc": "Limites municipais de Florianópolis e São José no mapa, pela malha pública do IBGE. Abra as duas camadas, alterne entre elas e compartilhe o recorte por link.",
         "related": [
           "converter-shp-geojson",
           "conversor-utm-sirgas-2000",

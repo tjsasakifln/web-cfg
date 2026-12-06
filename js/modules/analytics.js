@@ -59,6 +59,11 @@
     '/projeto-estrutura-metalica/': 'structural-project-steel',
     '/projeto-eletrico/': 'installation-project-electrical',
     '/projeto-hidrossanitario/': 'installation-project-hydrosanitary',
+    '/projeto-de-fundacoes/': 'structural-project-foundations',
+    '/reforco-estrutural/': 'structural-project-strengthening',
+    '/laudo-estrutural/': 'structural-report-existing',
+    '/projeto-prevencao-incendio/': 'installation-project-fire-protection',
+    '/projeto-spda/': 'installation-project-lightning-protection',
   };
   const ORIGIN_PREFIXES = {
     '/conteudos/': 'editorial',
@@ -210,6 +215,7 @@
       "energia-solar-fotovoltaica",
       "epanet-inp",
       "geotecnia-cpt-estacas",
+      "gerador-etp",
       "limite-acrescimos-supressoes",
       "matriz-atraso-obra",
       "memorial-de-calculo",
@@ -243,6 +249,22 @@
       "creditos-10",
       "creditos-25",
       "creditos-50"
+    ],
+    "failure_reason": [
+      "account_changed",
+      "account_blocked",
+      "account_link_required",
+      "exports_paused",
+      "service_unavailable",
+      "rate_limited",
+      "request_conflict",
+      "request_rejected",
+      "network",
+      "server_error",
+      "generation_failed",
+      "invalid_receipt",
+      "delivery_error",
+      "client_error"
     ]
   };
   const OBSERVED_ONLY_EVENTS = { qualified_lead: 1, pipeline: 1, handoff_accepted: 1 };

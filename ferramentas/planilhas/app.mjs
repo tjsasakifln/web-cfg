@@ -104,7 +104,10 @@ function startModel(model){
   scope.append(method,limit,refs);
   output.append(description,result,feedback,tableWrap,graphic,exportArea,scope);
   workspace.append(form,output);root.append(workspace);
-  let lastInput=null,lastCalculation=null,busy=false;
+  let lastInput=null,lastCalculation=null,busy=false,started=false;
+  // Usage observations carry the model slug only; never a value typed by the visitor.
+  const measure=name=>{try{window.confengeTrack?.(name,{tool:'planilhas-engenharia',model_id:model.slug});}catch{}};
+  const start=()=>{if(!started){started=true;measure('tool_start');}};
   const collect=()=>{
     const obj={};for(const field of model.fields){
       const raw=controls.get(field.key).value.trim();
@@ -125,14 +128,14 @@ function startModel(model){
     summaryRows(table,calculated);
     chart(graphHost,scenario(model,inputs),model);
     exportBtn.disabled=false;
-    try{window.confengeTrack?.('tool_calculation',{tool_id:'planilhas-engenharia',model_id:model.slug});}catch{}
   };
   const guarded=()=>{try{update();}catch(e){lastInput=lastCalculation=null;exportBtn.disabled=true;
     state.textContent='Revisar dados';state.classList.add('ps-error');
     feedback.textContent=e?.message||'Confira as entradas.';feedback.hidden=false;
     result.replaceChildren();table.querySelector('tbody').replaceChildren();graphHost.replaceChildren();}};
-  form.addEventListener('submit',event=>{event.preventDefault();guarded();h2.focus();});
-  form.addEventListener('input',()=>{state.textContent='Dados alterados. Calcule novamente.';exportBtn.disabled=true;lastCalculation=null;});
+  // The page calculates the initial values by itself; only a requested calculation is a completion.
+  form.addEventListener('submit',event=>{event.preventDefault();start();guarded();if(lastCalculation)measure('tool_complete');h2.focus();});
+  form.addEventListener('input',()=>{start();state.textContent='Dados alterados. Calcule novamente.';exportBtn.disabled=true;lastCalculation=null;});
   reset.addEventListener('click',()=>{for(const f of model.fields)controls.get(f.key).value=String(f.initial).replace('.',',');guarded();});
   exportBtn.addEventListener('click',async()=>{
     if(busy||!lastCalculation||!lastInput)return;
@@ -147,13 +150,16 @@ function startModel(model){
           const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
           const a=link(url,'','');a.download='CONFENGE-'+model.slug+'.xlsx';
           document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+          measure('tool_download');
         }
       });
-      try{window.confengeTrack?.('tool_export_intent',{tool_id:'planilhas-engenharia',format:'xlsx',model_id:model.slug});}catch{}
     }catch(e){feedback.hidden=false;feedback.textContent='Não foi possível exportar: '+(e?.message||'tente novamente.');}
     finally{busy=false;exportBtn.disabled=!lastCalculation;}
   });
   guarded();
+  // The publication adds /script.js after this module: wait for it before recording the view.
+  if(window.confengeTrack)measure('tool_view');
+  else document.addEventListener('DOMContentLoaded',()=>measure('tool_view'),{once:true});
 }
 function filterCatalog(){
   const search=document.querySelector('#ps-search'),category=document.querySelector('#ps-category');

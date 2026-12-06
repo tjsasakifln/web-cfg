@@ -599,7 +599,7 @@ def chassis_html(record: dict[str, Any]) -> str:
         f'data-refresh-owner="{_esc(record.get("refresh_owner"))}" '
         f'data-route-family="{_esc((cta.get("route_family")))}" '
         f'data-source="{SOURCE}" data-campaign="{CAMPAIGN}">\n'
-        f'<p class="breakout-job" data-visitor-job="{_esc(record.get("visitor_job"))}">'
+        f'<p class="breakout-job" hidden data-visitor-job="{_esc(record.get("visitor_job"))}">'
         f'<strong>Quem chega a esta página.</strong> {_esc(record.get("visitor_job"))}</p>\n'
         f'<p class="breakout-answer" data-breakout-answer="true"><strong>Resposta factual.</strong> {_esc(record.get("answer"))}</p>\n'
         f'<dl class="breakout-meta">\n'

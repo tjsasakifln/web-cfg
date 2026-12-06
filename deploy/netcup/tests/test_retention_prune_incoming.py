@@ -1,4 +1,4 @@
-"""Watermark rule of the host job retention/confenge-web-prune-incoming.
+"""Surplus and watermark rules of the host job retention/confenge-web-prune-incoming.
 
 The script is installed byte-for-byte at /usr/local/libexec on the Netcup host
 and imports release_control from /opt/confenge-web/lib. Here it is loaded with
@@ -172,7 +172,7 @@ def populate(host: Host, count: int) -> list[str]:
 
 
 def test_nothing_is_removed_while_free_space_meets_the_target(host: Host, capsys) -> None:
-    names = populate(host, 30)
+    names = populate(host, 10)
     host.free_at_start = TARGET
 
     plan, = host.run(capsys, "--apply")
@@ -185,7 +185,7 @@ def test_nothing_is_removed_while_free_space_meets_the_target(host: Host, capsys
 
 
 def test_removes_oldest_first_and_stops_at_the_target(host: Host, capsys) -> None:
-    names = populate(host, 30)
+    names = populate(host, 10)
     size = host.bundle_size()
     host.free_at_start = TARGET - 3 * size + 1
 
@@ -199,11 +199,12 @@ def test_removes_oldest_first_and_stops_at_the_target(host: Host, capsys) -> Non
     assert record["event"] == "INCOMING_BUNDLES_PRUNED"
     assert record["removed"] == names[:3]
     assert record["sha"] == names[-1]
-    assert record["keep_newest"] == 20
+    assert record["keep_newest"] == 5
+    assert record["max_bundles"] == 10
 
 
 def test_rechecks_free_space_before_each_removal(host: Host, capsys) -> None:
-    names = populate(host, 30)
+    names = populate(host, 10)
     size = host.bundle_size()
     host.free_at_start = TARGET - 3 * size + 1
     real_rmtree = host.script.shutil.rmtree
@@ -222,7 +223,7 @@ def test_rechecks_free_space_before_each_removal(host: Host, capsys) -> None:
 
 
 def test_order_follows_manifest_arrival_not_name_or_directory_mtime(host: Host, capsys) -> None:
-    names = [sha(f"arrival-{index}") for index in range(25)]
+    names = [sha(f"arrival-{index}") for index in range(10)]
     arrival = sorted(names, reverse=True)  # arrival order differs from name order
     for name in arrival:
         host.bundle(name)
@@ -237,7 +238,7 @@ def test_order_follows_manifest_arrival_not_name_or_directory_mtime(host: Host, 
 
 
 def test_plan_mode_reports_without_removing(host: Host, capsys) -> None:
-    names = populate(host, 25)
+    names = populate(host, 10)
     host.free_at_start = 1
 
     plan, alarm = host.run(capsys)
@@ -270,7 +271,7 @@ def test_protected_bundles_survive_an_unreachable_target(host: Host, capsys) -> 
 
     plan, result, warning, alarm = host.run(capsys, "--apply", "--target-free-bytes", str(10**18))
 
-    newest = set(names[-20:])
+    newest = set(names[-5:])
     kept = {current, rollback, extracted, foreign, *newest}
     expected_removed = [name for name in names if name not in kept]
     assert plan["planned"] == expected_removed
@@ -292,6 +293,45 @@ def test_keep_newest_is_configurable(host: Host, capsys) -> None:
 
     assert plan["planned"] == names[:7]
     assert host.present() == set(names[7:])
+
+
+def test_surplus_bundles_are_removed_even_with_ample_free_space(host: Host, capsys) -> None:
+    names = populate(host, 30)
+    extracted = names[3]
+    host.extracted(extracted)
+    host.free_at_start = 4 * TARGET
+
+    plan, result = host.run(capsys, "--apply")
+
+    removed = [name for name in names[:20] if name != extracted]
+    assert plan["planned"] == removed
+    assert plan["surplus"] == len(removed) and plan["max_bundles"] == 10
+    assert result["removed_count"] == len(removed)
+    assert host.present() == {extracted, *names[20:]}  # the ten newest and a rollback source
+    assert host.exit_code == 0
+    assert host.evidence()[-1]["removed"] == removed
+
+
+def test_watermark_applies_only_between_keep_newest_and_max_bundles(host: Host, capsys) -> None:
+    names = populate(host, 14)
+    size = host.bundle_size()
+    host.free_at_start = TARGET - 6 * size + 1  # four surplus removals leave two to the watermark
+
+    plan, result = host.run(capsys, "--apply")
+
+    assert plan["planned"] == names[:6] and plan["surplus"] == 4
+    assert result["removed_count"] == 6
+    assert host.present() == set(names[6:])
+
+
+def test_max_bundles_follows_a_larger_keep_newest(host: Host, capsys) -> None:
+    names = populate(host, 30)
+    host.free_at_start = TARGET
+
+    plan, _ = host.run(capsys, "--apply", "--keep-newest", "20")
+
+    assert plan["max_bundles"] == 20
+    assert host.present() == set(names[10:])
 
 
 def test_requires_current_release(host: Host, capsys) -> None:
@@ -332,7 +372,7 @@ def test_default_target_keeps_headroom_above_the_crawler_floor(host: Host) -> No
 
 
 def test_alarm_fails_the_unit_when_pruning_cannot_restore_headroom(host: Host, capsys) -> None:
-    names = populate(host, 25)
+    names = populate(host, 10)
     size = host.bundle_size()
     host.free_at_start = ALARM - 10 * size  # five eligible bundles cannot close the gap
 
@@ -349,7 +389,7 @@ def test_alarm_fails_the_unit_when_pruning_cannot_restore_headroom(host: Host, c
 
 
 def test_no_alarm_while_free_space_is_between_alarm_and_target(host: Host, capsys) -> None:
-    populate(host, 20)  # every bundle is among the newest: nothing eligible
+    populate(host, 5)  # every bundle is among the newest: nothing eligible
     host.free_at_start = ALARM
 
     lines = host.run(capsys, "--apply")
@@ -359,7 +399,7 @@ def test_no_alarm_while_free_space_is_between_alarm_and_target(host: Host, capsy
 
 
 @pytest.mark.parametrize("args", [
-    ["--keep-newest", "0"], ["--target-free-bytes", "0"],
+    ["--keep-newest", "0"], ["--target-free-bytes", "0"], ["--max-bundles", "4"],
     ["--alarm-below-bytes", str(50 * GIB)], ["--target-free-bytes", str(60 * GIB)],
 ])
 def test_rejects_non_positive_limits(host: Host, capsys, args: list[str]) -> None:

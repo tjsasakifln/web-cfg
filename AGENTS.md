@@ -20,6 +20,8 @@ Read [ADR-STRAT-002](docs/architecture/ADR-STRAT-002-confenge-canonical-public-s
 
 ## Pull-request evidence
 
+Founder decision EXECUTE_NOW, 2026-11-30 (AIDA): public content follows an Attention → Interest → Desire → Action text structure, applied through [AIDA-STANDARD](docs/editorial/AIDA-STANDARD.md) without visible stage labels or a repeated template. Truthfulness, material conditions, hash-bound approvals, frozen bodies and open measurement windows prevail over persuasion. The backlog is reviewed by visits and commercial value; see `docs/campaigns/2026-11-30-aida-conversao.md`.
+
 Founder decision EXECUTE_NOW, 2026-10-03 (Comunicação Institucional,
 Competência e Conversão): this campaign supersedes prior commercial/editorial
 rules that require defensive caveats, evidence labels beside every institutional

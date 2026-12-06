@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
@@ -28,7 +29,13 @@ FACT_SCHEMA = "confenge.contract-news-facts/v1"
 MAX_FACTS = 3 * 1024 * 1024
 DEFAULT_STATE = Path("/var/lib/confenge-web/contract-news")
 WORK_PREFIX = ".publication-work-"
-ABANDONED_WORK_SECONDS = 3600  # Longer than the production job's 35-minute limit.
+ABANDONED_WORK_SECONDS = 3600  # Longer than the production job's 45-minute limit.
+# Producer failures without a lasting cause: a PNCP request that timed out, the
+# radar projection being replaced or exported at that moment, a killed worker.
+# They are tried once more in the same round. On 2026-12-02 the only round of
+# the day ended on the first one and the day had no story.
+PRODUCER_RETRY_CODES = frozenset({"export_dependency_failed", "export_already_running", "worker_invalid_response"})
+PRODUCER_RETRY_PAUSE_SECONDS = 60
 # The producer's crawler shares this filesystem and refuses to write below 50 GiB
 # free; the radar then goes stale and publication stops (2026-11-23..25).
 STORAGE_PATH = Path("/var/lib/postgresql")
@@ -318,10 +325,20 @@ def run(args: argparse.Namespace) -> dict:
                 handle.flush()
                 os.fsync(handle.fileno())
             os.replace(name, private / "published-ids.json")
-            exported = process_json([sys.executable, "-S", "-m", "scripts.public_exports.contract_news",
-                                     "--radar-pointer", str(args.radar_pointer), "--published-ids", str(private / "published-ids.json"),
-                                     "--editorial-scope", str(scope_path), "--output", str(facts),
-                                     "--producer-commit", expected_producer], producer, env, 480)
+            export = [sys.executable, "-S", "-m", "scripts.public_exports.contract_news",
+                      "--radar-pointer", str(args.radar_pointer), "--published-ids", str(private / "published-ids.json"),
+                      "--editorial-scope", str(scope_path), "--output", str(facts),
+                      "--producer-commit", expected_producer]
+            producer_retried = False
+            try:
+                exported = process_json(export, producer, env, 480)
+            except RunError as exc:
+                if str(exc) not in PRODUCER_RETRY_CODES:
+                    raise
+                producer_retried = True
+                time.sleep(PRODUCER_RETRY_PAUSE_SECONDS)
+                facts.unlink(missing_ok=True)
+                exported = process_json(export, producer, env, 480)
             source_summary = producer_summary(exported, facts)
             approved_release(args.current, args.expected_release)
             env.update(OPENAI_API_KEY=api_key, CONFENGE_NEWS_ENABLED="1",
@@ -339,6 +356,8 @@ def run(args: argparse.Namespace) -> dict:
             result["release"] = args.expected_release
             result["producer_commit"] = expected_producer
             result["producer_summary"] = source_summary
+            if producer_retried:
+                result["producer_retried"] = True
         result["document_work_discarded"] = True
         return result
 

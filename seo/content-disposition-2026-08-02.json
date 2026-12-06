@@ -2,8 +2,8 @@
   "generated": "2026-08-02T12:02:43Z",
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
-    "noindex": 70,
-    "manter": 64,
+    "noindex": 65,
+    "manter": 128,
     "consolidar": 2
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -569,17 +569,18 @@
     {
       "slug": "criterio-de-medicao-nao-previsto-contrato",
       "path": "/conteudos/criterio-de-medicao-nao-previsto-contrato/",
-      "title": "A fiscalização pode criar critério de medição que não está no contrato?",
-      "words": 1899,
-      "answer_still_generic": true,
+      "title": "Critério de medição: o fiscal pode mudar a regra? | CONFENGE",
+      "words": 1684,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-05",
+      "reclassification": "Reescrita integral na onda de reescrita do noindex, lote 1 (orçamento e medições, 2026-12-05): uma intenção de busca, resposta direta, exemplo numérico refeito em script, tabela ou checklist e dispositivos conferidos em fonte primária na data. Canibalização conferida contra o pilar e os guias indexáveis; liberada para indexação pela decisão EXECUTE_NOW da onda de reescrita (docs/campaigns/2026-12-05-reescrita-noindex-lote1.md)."
     },
     {
       "slug": "cronograma-fisico-financeiro-obra-publica",
@@ -1111,17 +1112,18 @@
     {
       "slug": "juros-atraso-pagamento-contrato-administrativo",
       "path": "/conteudos/juros-atraso-pagamento-contrato-administrativo/",
-      "title": "Juros e correção por atraso de pagamento: como calcular e cobrar",
-      "words": 1882,
-      "answer_still_generic": true,
+      "title": "Juros por atraso de pagamento em contrato público | CONFENGE",
+      "words": 1656,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-05",
+      "reclassification": "Reescrita integral na onda de reescrita do noindex, lote 1 (orçamento e medições, 2026-12-05): uma intenção de busca, resposta direta, exemplo numérico refeito em script, tabela ou checklist e dispositivos conferidos em fonte primária na data. Canibalização conferida contra o pilar e os guias indexáveis; liberada para indexação pela decisão EXECUTE_NOW da onda de reescrita (docs/campaigns/2026-12-05-reescrita-noindex-lote1.md)."
     },
     {
       "slug": "limite-aditivo-25-50-obra-publica",
@@ -1350,17 +1352,18 @@
     {
       "slug": "pagamento-contrato-publico-certidao-vencida",
       "path": "/conteudos/pagamento-contrato-publico-certidao-vencida/",
-      "title": "Nota fiscal bloqueada por certidão: a Administração pode reter tudo?",
-      "words": 1868,
-      "answer_still_generic": true,
+      "title": "Certidão vencida: o órgão pode reter o pagamento? | CONFENGE",
+      "words": 1728,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-05",
+      "reclassification": "Reescrita integral na onda de reescrita do noindex, lote 1 (orçamento e medições, 2026-12-05): uma intenção de busca, resposta direta, exemplo numérico refeito em script, tabela ou checklist e dispositivos conferidos em fonte primária na data. Canibalização conferida contra o pilar e os guias indexáveis; liberada para indexação pela decisão EXECUTE_NOW da onda de reescrita (docs/campaigns/2026-12-05-reescrita-noindex-lote1.md)."
     },
     {
       "slug": "pagamento-parcial-etapa-empreitada-global",
@@ -1484,32 +1487,34 @@
     {
       "slug": "preco-unitario-acima-referencia-proposta-global",
       "path": "/conteudos/preco-unitario-acima-referencia-proposta-global/",
-      "title": "Preço unitário acima do referencial com proposta global menor: pode?",
-      "words": 1801,
-      "answer_still_generic": true,
+      "title": "Preço unitário acima do referencial: pode? | CONFENGE",
+      "words": 1726,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-05",
+      "reclassification": "Reescrita integral na onda de reescrita do noindex, lote 1 (orçamento e medições, 2026-12-05): uma intenção de busca, resposta direta, exemplo numérico refeito em script, tabela ou checklist e dispositivos conferidos em fonte primária na data. Canibalização conferida contra o pilar e os guias indexáveis; liberada para indexação pela decisão EXECUTE_NOW da onda de reescrita (docs/campaigns/2026-12-05-reescrita-noindex-lote1.md)."
     },
     {
       "slug": "produtividade-sinapi-obra-publica",
       "path": "/conteudos/produtividade-sinapi-obra-publica/",
-      "title": "Coeficiente de produtividade do SINAPI: quando ele não representa a obra",
-      "words": 1827,
-      "answer_still_generic": true,
+      "title": "Coeficiente de produtividade do SINAPI: como ler | CONFENGE",
+      "words": 1688,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
-      "deepened_handcrafted": false,
+      "deepened_handcrafted": true,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-05",
+      "reclassification": "Reescrita integral na onda de reescrita do noindex, lote 1 (orçamento e medições, 2026-12-05): uma intenção de busca, resposta direta, exemplo numérico refeito em script, tabela ou checklist e dispositivos conferidos em fonte primária na data. Canibalização conferida contra o pilar e os guias indexáveis; liberada para indexação pela decisão EXECUTE_NOW da onda de reescrita (docs/campaigns/2026-12-05-reescrita-noindex-lote1.md)."
     },
     {
       "slug": "projeto-basico-incompleto-obra-publica",
@@ -2032,6 +2037,478 @@
       "title": "Como planejar uma automação CAD ou BIM",
       "classification": "guia_pratico",
       "disposition": "manter"
+    },
+    {
+      "slug": "ifc-para-dwg",
+      "path": "/conteudos/ifc-para-dwg/",
+      "title": "IFC para DWG: planta e corte a partir do modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console sem página própria; usa as ferramentas de plantas e cortes IFC e o editor de DWG."
+    },
+    {
+      "slug": "cronograma-fisico-financeiro-obra-privada",
+      "path": "/conteudos/cronograma-fisico-financeiro-obra-privada/",
+      "title": "Cronograma físico-financeiro de obra privada: exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console; a página de obra pública não atendia a obra privada."
+    },
+    {
+      "slug": "boletim-medicao-obra-privada",
+      "path": "/conteudos/boletim-medicao-obra-privada/",
+      "title": "Boletim de medição de obra privada: modelo e conta",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console; dono da intenção privada no contrato de medições."
+    },
+    {
+      "slug": "pericia-engenharia-condominio",
+      "path": "/conteudos/pericia-engenharia-condominio/",
+      "title": "Perícia de engenharia em condomínio: como funciona",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Consulta já exibida no Search Console sem página que tratasse perícia em condomínio."
+    },
+    {
+      "slug": "trinca-na-parede",
+      "path": "/conteudos/trinca-na-parede/",
+      "title": "Trinca na parede: tipos, causas e quando se preocupar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "umidade-na-parede",
+      "path": "/conteudos/umidade-na-parede/",
+      "title": "Umidade na parede: como achar a causa antes de pintar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "infiltracao-apartamento-vizinho",
+      "path": "/conteudos/infiltracao-apartamento-vizinho/",
+      "title": "Infiltração do apartamento de cima: quem paga e como provar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "vicio-construtivo-prazos",
+      "path": "/conteudos/vicio-construtivo-prazos/",
+      "title": "Vício construtivo: o que é e quais prazos valem",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "piso-ceramico-soltando",
+      "path": "/conteudos/piso-ceramico-soltando/",
+      "title": "Piso cerâmico soltando ou estufando: causas e reparo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "patologias-construcao-civil",
+      "path": "/conteudos/patologias-construcao-civil/",
+      "title": "Patologias na construção civil: as mais comuns e como investigar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "vistoria-entrega-chaves-checklist",
+      "path": "/conteudos/vistoria-entrega-chaves-checklist/",
+      "title": "Vistoria de entrega de chaves: checklist do imóvel novo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "laudo-de-vistoria-imovel",
+      "path": "/conteudos/laudo-de-vistoria-imovel/",
+      "title": "Laudo de vistoria de imóvel: o que deve conter",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "inspecao-predial-nbr-16747",
+      "path": "/conteudos/inspecao-predial-nbr-16747/",
+      "title": "Inspeção predial pela NBR 16747: o que é e como funciona",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "laudo-tecnico-engenharia",
+      "path": "/conteudos/laudo-tecnico-engenharia/",
+      "title": "Laudo técnico de engenharia: tipos, conteúdo e ART",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "cub-custo-unitario-basico",
+      "path": "/conteudos/cub-custo-unitario-basico/",
+      "title": "CUB: o que é, como consultar e o que fica de fora",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "quanto-custa-construir-casa",
+      "path": "/conteudos/quanto-custa-construir-casa/",
+      "title": "Quanto custa construir uma casa: como estimar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "composicao-custo-unitario",
+      "path": "/conteudos/composicao-custo-unitario/",
+      "title": "Composição de custo unitário: como montar com exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "tabela-sinapi-como-consultar",
+      "path": "/conteudos/tabela-sinapi-como-consultar/",
+      "title": "Tabela SINAPI: o que é, como consultar e baixar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "planilha-orcamentaria-obra",
+      "path": "/conteudos/planilha-orcamentaria-obra/",
+      "title": "Planilha orçamentária de obra: estrutura e colunas",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "bdi-obra-privada",
+      "path": "/conteudos/bdi-obra-privada/",
+      "title": "BDI em obra privada: o que entra e como calcular",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "art-crea-o-que-e",
+      "path": "/conteudos/art-crea-o-que-e/",
+      "title": "ART do CREA: o que é, quando emitir e diferença da RRT",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "apr-analise-preliminar-de-risco",
+      "path": "/conteudos/apr-analise-preliminar-de-risco/",
+      "title": "APR: análise preliminar de risco na obra, com modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "pgr-construcao-civil-nr-18",
+      "path": "/conteudos/pgr-construcao-civil-nr-18/",
+      "title": "PGR na construção civil: o que a NR-18 exige",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "termo-recebimento-provisorio-definitivo-obra",
+      "path": "/conteudos/termo-recebimento-provisorio-definitivo-obra/",
+      "title": "Recebimento provisório e definitivo de obra na Lei 14.133",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "termo-de-referencia-projeto-basico-obra",
+      "path": "/conteudos/termo-de-referencia-projeto-basico-obra/",
+      "title": "Termo de referência ou projeto básico em obras: diferença",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "muro-de-arrimo-calculo",
+      "path": "/conteudos/muro-de-arrimo-calculo/",
+      "title": "Muro de arrimo: tipos, cálculo do empuxo e drenagem",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "capacidade-carga-estaca",
+      "path": "/conteudos/capacidade-carga-estaca/",
+      "title": "Capacidade de carga de estaca: métodos e exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "trelica-metodo-dos-nos",
+      "path": "/conteudos/trelica-metodo-dos-nos/",
+      "title": "Treliça pelo método dos nós: exemplo resolvido",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "momento-de-inercia-figura-composta",
+      "path": "/conteudos/momento-de-inercia-figura-composta/",
+      "title": "Momento de inércia de figura composta: exemplo da seção T",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "taxa-de-aco-concreto-armado",
+      "path": "/conteudos/taxa-de-aco-concreto-armado/",
+      "title": "Taxa de aço no concreto armado: kg/m³ e peso por bitola",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "radier-o-que-e",
+      "path": "/conteudos/radier-o-que-e/",
+      "title": "Radier: o que é, quando usar e radier ou baldrame",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "volume-de-concreto-calculo",
+      "path": "/conteudos/volume-de-concreto-calculo/",
+      "title": "Volume de concreto: como calcular laje, viga, pilar e sapata",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "dimensionamento-caixa-dagua",
+      "path": "/conteudos/dimensionamento-caixa-dagua/",
+      "title": "Caixa d'água: como calcular o tamanho para a casa",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "calha-telhado-dimensionamento",
+      "path": "/conteudos/calha-telhado-dimensionamento/",
+      "title": "Calha de telhado: dimensionamento pela NBR 10844",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "vazao-tubulacao-calculo",
+      "path": "/conteudos/vazao-tubulacao-calculo/",
+      "title": "Vazão em tubulação: como calcular com velocidade e diâmetro",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "formula-de-manning-exemplo",
+      "path": "/conteudos/formula-de-manning-exemplo/",
+      "title": "Fórmula de Manning: como calcular a vazão, com exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "calculo-luminotecnico",
+      "path": "/conteudos/calculo-luminotecnico/",
+      "title": "Cálculo luminotécnico pelo método dos lúmens, com exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "btu-ar-condicionado-por-m2",
+      "path": "/conteudos/btu-ar-condicionado-por-m2/",
+      "title": "BTU do ar-condicionado: quantos BTUs por m²",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "carta-psicrometrica-como-ler",
+      "path": "/conteudos/carta-psicrometrica-como-ler/",
+      "title": "Carta psicrométrica: como ler, com exemplo de orvalho",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "queda-de-tensao-calculo",
+      "path": "/conteudos/queda-de-tensao-calculo/",
+      "title": "Queda de tensão: cálculo e limites da NBR 5410",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "coordenadas-utm-o-que-sao",
+      "path": "/conteudos/coordenadas-utm-o-que-sao/",
+      "title": "Coordenadas UTM: o que são, fusos e como converter",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "georreferenciamento-de-imovel",
+      "path": "/conteudos/georreferenciamento-de-imovel/",
+      "title": "Georreferenciamento de imóvel: o que é e quando é exigido",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "shapefile-como-abrir",
+      "path": "/conteudos/shapefile-como-abrir/",
+      "title": "Shapefile: o que é, arquivos .shp .dbf .prj e como abrir",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "geojson-o-que-e",
+      "path": "/conteudos/geojson-o-que-e/",
+      "title": "GeoJSON: o que é, estrutura e diferença do shapefile",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "arquivo-step-como-abrir",
+      "path": "/conteudos/arquivo-step-como-abrir/",
+      "title": "Arquivo STEP: o que é e como abrir .step e .stp",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "arquivo-dxf-o-que-e",
+      "path": "/conteudos/arquivo-dxf-o-que-e/",
+      "title": "Arquivo DXF: o que é, como abrir e diferença do DWG",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "corte-e-aterro-calculo",
+      "path": "/conteudos/corte-e-aterro-calculo/",
+      "title": "Corte e aterro: como calcular o volume de terraplenagem",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "declividade-terreno-calculo",
+      "path": "/conteudos/declividade-terreno-calculo/",
+      "title": "Declividade do terreno: como calcular em % e em graus",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
+    },
+    {
+      "slug": "riscos-psicossociais-pgr-nr-1",
+      "path": "/conteudos/riscos-psicossociais-pgr-nr-1/",
+      "title": "Riscos psicossociais no PGR: o que a NR-1 exige",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Dúvida recorrente após a entrada em vigor da NR-1 com fatores psicossociais; entrega o registro mínimo do inventário e leva à elaboração e à revisão do PGR."
+    },
+    {
+      "slug": "mei-pequena-empresa-precisa-de-pgr",
+      "path": "/conteudos/mei-pequena-empresa-precisa-de-pgr/",
+      "title": "MEI e pequena empresa precisam de PGR?",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pergunta direta de quem abre empresa ou recebe exigência de contratante; entrega o roteiro de decisão pela NR-1 e leva à elaboração do PGR."
+    },
+    {
+      "slug": "recarga-veiculo-eletrico-condominio",
+      "path": "/conteudos/recarga-veiculo-eletrico-condominio/",
+      "title": "Recarga de carro elétrico em condomínio: projeto",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Demanda crescente de síndicos e condôminos sobre carregador de veículo elétrico; entrega a conta de carga e a lista de verificação do projeto e leva ao projeto elétrico."
+    },
+    {
+      "slug": "plano-manutencao-predial-nbr-5674",
+      "path": "/conteudos/plano-manutencao-predial-nbr-5674/",
+      "title": "Plano de manutenção predial pela NBR 5674: modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca de síndicos e administradoras por modelo de plano de manutenção; entrega a tabela-modelo e leva à inspeção predial que alimenta o plano."
+    },
+    {
+      "slug": "inspecao-predial-e-obrigatoria",
+      "path": "/conteudos/inspecao-predial-e-obrigatoria/",
+      "title": "Inspeção predial é obrigatória? O que diz a lei",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pergunta direta de síndicos e proprietários; entrega o estado da lei federal e exemplos municipais conferidos em fonte oficial e leva à inspeção predial."
+    },
+    {
+      "slug": "reforma-em-condominio-sindico",
+      "path": "/conteudos/reforma-em-condominio-sindico/",
+      "title": "Reforma em condomínio: o que o síndico exige",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Dúvida do síndico diante de pedido de obra em unidade; entrega a lista de conferência do lado do condomínio e leva à engenharia para condomínios."
+    },
+    {
+      "slug": "ptam-ou-laudo-de-avaliacao",
+      "path": "/conteudos/ptam-ou-laudo-de-avaliacao/",
+      "title": "PTAM ou laudo de avaliação: qual é a diferença",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Comparação buscada por quem precisa do valor de um imóvel; descreve o que cada norma diz, sem tomar partido, e leva à avaliação de imóveis urbanos."
+    },
+    {
+      "slug": "quesitos-pericia-insalubridade-periculosidade",
+      "path": "/conteudos/quesitos-pericia-insalubridade-periculosidade/",
+      "title": "Quesitos de insalubridade e periculosidade: modelo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca de advogados e empresas por modelo de quesitos em perícia trabalhista; entrega lista-modelo ligada aos itens das NR-15 e NR-16 e leva à assistência técnica."
+    },
+    {
+      "slug": "impugnacao-laudo-pericial-engenharia",
+      "path": "/conteudos/impugnacao-laudo-pericial-engenharia/",
+      "title": "Impugnação ao laudo pericial de engenharia: prazo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Busca de advogados e partes após a entrega de laudo desfavorável; entrega o prazo do CPC e a matriz de divergências e leva à assistência técnica pericial."
+    },
+    {
+      "slug": "reforma-tributaria-reequilibrio-contrato-obra",
+      "path": "/conteudos/reforma-tributaria-reequilibrio-contrato-obra/",
+      "title": "Reforma tributária e reequilíbrio de obra pública",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Dúvida de construtoras com contrato público vigente na transição para IBS e CBS; entrega o roteiro da memória de cálculo da LC 214/2025 e leva ao reequilíbrio de obras públicas."
+    },
+    {
+      "slug": "cat-acervo-tecnico-empresa-ou-profissional",
+      "path": "/conteudos/cat-acervo-tecnico-empresa-ou-profissional/",
+      "title": "CAT e acervo técnico: empresa ou profissional?",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pergunta frequente de empresas que perdem o responsável técnico ou disputam a primeira licitação; entrega a comparação entre CAT e CAO e leva ao diagnóstico pré-licitação."
     }
   ],
   "notes": [

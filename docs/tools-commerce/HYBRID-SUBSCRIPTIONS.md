@@ -74,6 +74,15 @@ Webhook HML: https://<host-hml-autorizado>/api/web/tool-credits-webhook; produç
 
 `economics-catalog` enumera a operação/formato. Preencher todas as operações em economics-evidence.example.json, com upperVariableCents, basis (observed ou conservative_estimate), sourceRef, cpuMs, peakMemoryBytes, storageBytes, transferBytes, externalApiCents, maxPayloadBytes, maxDailyExports; marcar experimentalApproved apenas após revisão. Para custos do ciclo, preencher taxas de cartão recorrente, tributos, provisão de estornos, suporte e infraestrutura variável, com origem e limite superior. Identificar evidência/operador/data (até 90 dias). Limite: seis vezes o maior custo elegível + custos do ciclo <= 30% de R$ 49,90. Não usar média nem simular custos desconhecidos como zero. Valores ausentes impedem ativação. Não publicar dados privados.
 
+### Cobertura declarada na publicação
+
+A oferta Pro fecha quando falta custo para uma única operação paga. O repositório não vê a evidência privada. O arquivo `runtime/tools-commerce/economic-coverage.json` declara, só por nome, quais operações têm custo nela. `npm run check:tools-economic-coverage` roda dentro de `test:tools-commerce`, portanto no Site CI usado pela publicação, e:
+
+- reprova formato pago novo que não esteja em `declared` nem em `pending`, declaração de operação inexistente, repetição, pendência sem `since` e `reason` e versão de evidência divergente;
+- alerta, sem reprovar, cada operação em `pending`. Enquanto houver pendência, a evidência privada não deve ser dada como completa.
+
+Ao acrescentar um formato: registre o custo na evidência privada, atualize o SHA-256 aprovado pelo operador e liste a operação em `declared`. Sem custo, liste em `pending` sabendo que a oferta Pro fica fechada. A declaração não prova o conteúdo do arquivo privado nem sua validade de 90 dias: no ambiente autorizado, `economics-catalog` mostra em `assessment.unknown` as operações que o avaliador considera sem evidência.
+
 O piloto tem máximo de 50 contas de tratamento e reserva incremental mensal de 10000 centavos, operação elegível aprovada e custo <= limite experimental. Grupo estável, orçamento transacional, reserva preservada após desligamento. Não retirar benefício concedido. A autorização HMAC vincula conta, resultado, operação, origem e janela de validade. A transação revalida a seleção, sem substituição silenciosa por crédito comprado. Recuperação do mesmo artefato não gera débito. Os limites novos não reduzem retroativamente créditos comprados.
 
 ## 6. Instalação e operação

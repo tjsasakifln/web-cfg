@@ -534,7 +534,12 @@
       "owner": "web-cfg",
       "schema_version": "1.0.0",
       "producers": [
-        "assets/js/tools-common.js"
+        "assets/js/tools-common.js",
+        "ferramentas/planilhas/app.mjs",
+        "assets/market-radar/radar.mjs",
+        "avaliacao-imoveis-urbanos/inferencia/app.mjs",
+        "ferramentas/gerador-etp/etp.mjs",
+        "assets/js/tool-credits.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -634,6 +639,7 @@
           "energia-solar-fotovoltaica",
           "epanet-inp",
           "geotecnia-cpt-estacas",
+          "gerador-etp",
           "limite-acrescimos-supressoes",
           "matriz-atraso-obra",
           "memorial-de-calculo",
@@ -667,9 +673,25 @@
           "creditos-10",
           "creditos-25",
           "creditos-50"
+        ],
+        "failure_reason": [
+          "account_changed",
+          "account_blocked",
+          "account_link_required",
+          "exports_paused",
+          "service_unavailable",
+          "rate_limited",
+          "request_conflict",
+          "request_rejected",
+          "network",
+          "server_error",
+          "generation_failed",
+          "invalid_receipt",
+          "delivery_error",
+          "client_error"
         ]
       },
-      "semantic": "Observed public tool-credit journey step. payment_confirmed requires the authenticated account response after provider reconciliation and is deduplicated per order in memory. export_delivered requires successful delivery, never entitlement alone. Finite tool, package, flow and credit category only; no account, file, input, balance, order, receipt or payment identifiers. Engagement observation, never a financial ledger, received revenue, qualified lead or pipeline."
+      "semantic": "Observed public tool-credit journey step. payment_confirmed requires the authenticated account response after provider reconciliation and is deduplicated per order in memory. export_delivered requires successful delivery, never entitlement alone. Finite tool, package, flow, credit category and failure category only; failure_reason classifies export_failed without carrying messages, codes or input; no account, file, input, balance, order, receipt or payment identifiers. Engagement observation, never a financial ledger, received revenue, qualified lead or pipeline."
     },
     "tool_referral_visit": {
       "layer": "engagement",
@@ -714,7 +736,12 @@
       "owner": "web-cfg",
       "schema_version": "1.0.0",
       "producers": [
-        "assets/js/tools-common.js"
+        "assets/js/tools-common.js",
+        "ferramentas/planilhas/app.mjs",
+        "assets/market-radar/radar.mjs",
+        "avaliacao-imoveis-urbanos/inferencia/app.mjs",
+        "ferramentas/gerador-etp/etp.mjs",
+        "assets/js/tool-credits.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -740,7 +767,11 @@
       "owner": "web-cfg",
       "schema_version": "1.0.0",
       "producers": [
-        "assets/js/tools-common.js"
+        "assets/js/tools-common.js",
+        "ferramentas/planilhas/app.mjs",
+        "assets/market-radar/radar.mjs",
+        "avaliacao-imoveis-urbanos/inferencia/app.mjs",
+        "ferramentas/gerador-etp/etp.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -1065,7 +1096,11 @@
         "ferramentas/checklist-reequilibrio/index.html",
         "ferramentas/matriz-atraso-obra/index.html",
         "ferramentas/prontidao-tecnica-obra-privada/app.js",
-        "ferramentas/prontidao-tecnica-obra-privada/index.html"
+        "ferramentas/prontidao-tecnica-obra-privada/index.html",
+        "ferramentas/planilhas/app.mjs",
+        "assets/market-radar/radar.mjs",
+        "avaliacao-imoveis-urbanos/inferencia/app.mjs",
+        "ferramentas/gerador-etp/etp.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -1486,6 +1521,11 @@
       "/projeto-estrutura-metalica/": "structural-project-steel",
       "/projeto-eletrico/": "installation-project-electrical",
       "/projeto-hidrossanitario/": "installation-project-hydrosanitary",
+      "/projeto-de-fundacoes/": "structural-project-foundations",
+      "/reforco-estrutural/": "structural-project-strengthening",
+      "/laudo-estrutural/": "structural-report-existing",
+      "/projeto-prevencao-incendio/": "installation-project-fire-protection",
+      "/projeto-spda/": "installation-project-lightning-protection",
       "/inteligencia/orgaos/": "market-research-orgaos",
       "/inteligencia/mercados/": "market-research-mercados",
       "/inteligencia/concorrencia/": "market-research-concorrencia",

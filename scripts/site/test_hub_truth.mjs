@@ -175,10 +175,15 @@ ok("no_false_evergreen_intel", !/publica páginas evergreen com agregados/i.test
 ok("no_120_guias", !/120\s*guias/i.test(hub));
 ok("points_to_tools_or_radar", /\/ferramentas\/|\/radar\/nacional/.test(hub));
 
+const disposition = JSON.parse(readFileSync(DISPOSITION_PATH, "utf8"));
+const keepPaths = (disposition.items || []).filter(item => item.disposition === "manter").map(item => item.path);
 ok(
-  "policy_indexable_nonempty",
-  expected > 0 && expected < 100,
-  `policy set size ${expected}`,
+  "policy_indexable_inventory",
+  expected > 0 &&
+    keepPaths.length === disposition.content_library_by_disposition?.manter &&
+    new Set(keepPaths).size === keepPaths.length &&
+    keepPaths.every(path => typeof path === "string" && /^\/conteudos\/[^/]+\/$/.test(path)),
+  `indexable policy set ${expected}; unique inventoried keep routes ${new Set(keepPaths).size}; declared ${disposition.content_library_by_disposition?.manter}`,
 );
 
 // Set equality: policy ↔ live HTML without noindex ↔ hub listings

@@ -111,6 +111,11 @@
     "/projeto-estrutura-metalica/": "Projeto de estrutura metálica",
     "/projeto-eletrico/": "Projeto elétrico",
     "/projeto-hidrossanitario/": "Projeto hidrossanitário",
+    "/projeto-de-fundacoes/": "Projeto de fundações",
+    "/reforco-estrutural/": "Reforço estrutural",
+    "/laudo-estrutural/": "Laudo estrutural",
+    "/projeto-prevencao-incendio/": "Projeto de prevenção de incêndio",
+    "/projeto-spda/": "Projeto de SPDA",
     "/quantitativos-orcamento-obras/": "Quantitativos e orçamento",
     "/servicos-obras-publicas/": "Obras públicas",
     "/problemas-que-resolvemos/": "Contrato sob pressão",
@@ -897,6 +902,31 @@
       "exact": true
     },
     {
+      "prefix": "/projeto-de-fundacoes/",
+      "parent": "/projetos/estruturas/",
+      "exact": true
+    },
+    {
+      "prefix": "/reforco-estrutural/",
+      "parent": "/projetos/estruturas/",
+      "exact": true
+    },
+    {
+      "prefix": "/laudo-estrutural/",
+      "parent": "/projetos/estruturas/",
+      "exact": true
+    },
+    {
+      "prefix": "/projeto-prevencao-incendio/",
+      "parent": "/projetos/instalacoes/",
+      "exact": true
+    },
+    {
+      "prefix": "/projeto-spda/",
+      "parent": "/projetos/instalacoes/",
+      "exact": true
+    },
+    {
       "prefix": "/quantitativos-orcamento-obras/",
       "parent": "/servicos/",
       "exact": true
@@ -1186,6 +1216,26 @@
     },
     {
       "prefix": "/projeto-hidrossanitario/",
+      "href": "/projetos/"
+    },
+    {
+      "prefix": "/projeto-de-fundacoes/",
+      "href": "/projetos/"
+    },
+    {
+      "prefix": "/reforco-estrutural/",
+      "href": "/projetos/"
+    },
+    {
+      "prefix": "/laudo-estrutural/",
+      "href": "/projetos/"
+    },
+    {
+      "prefix": "/projeto-prevencao-incendio/",
+      "href": "/projetos/"
+    },
+    {
+      "prefix": "/projeto-spda/",
       "href": "/projetos/"
     },
     {

@@ -169,6 +169,31 @@ class ContingencyTests(unittest.TestCase):
         self.assertNotIn(held, {article["id"] for article in self.articles()})
         self.assertEqual(source_state(self.settings.state_dir)["published_ids"], sorted([fact(1)["id"], fact(2)["id"]]))
 
+    def test_reserve_approved_after_last_public_snapshot_survives_reload(self):
+        self.run_pipeline(fact(1))
+        published_snapshot = self.ledger()["changed_at"]
+
+        approved_later = self.run_pipeline(fact(2), now=NOW + timedelta(minutes=30))
+        self.assertEqual((approved_later["published"], approved_later["reserved"]), (0, 1))
+        self.assertEqual(self.ledger()["changed_at"], published_snapshot)
+        self.assertEqual(len(self.articles()), 1)
+
+        result = release_reserve(self.settings, now=NEXT_EVENING)
+        self.assertEqual((result["published"], result["reserve_status"]), (1, "released"))
+        released = next(article for article in self.articles() if article["id"] == fact(2)["id"])
+        self.assertEqual(released["published_at"], NEXT_EVENING.isoformat().replace("+00:00", "Z"))
+        self.assertEqual(self.ledger()["reserve"], {})
+
+    def test_reserve_rejects_dates_that_do_not_match_its_approval(self):
+        self.run_pipeline(fact(1), fact(2))
+        ledger = self.ledger()
+        row, = ledger["reserve"].values()
+        row["article"]["modified_at"] = (NOW - timedelta(minutes=1)).isoformat()
+        (self.settings.state_dir / "ledger.json").write_text(json.dumps(ledger))
+        with self.assertRaisesRegex(NewsError, "invalid_article_times"):
+            release_reserve(self.settings, now=NEXT_EVENING)
+        self.assertEqual(len(self.articles()), 1)
+
     def test_the_reserve_covers_a_day_without_supply_only_in_the_evening(self):
         self.run_pipeline(fact(1), fact(2))
         held, = self.ledger()["reserve"]

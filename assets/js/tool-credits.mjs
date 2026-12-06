@@ -50,6 +50,69 @@ const message = e => ({
   'auth/account-exists-with-different-credential': 'Já existe uma conta com este e-mail em outro método. Entre pelo método já usado para manter seus créditos na mesma conta.',
   'auth/credential-already-in-use': 'Esta identidade já está vinculada a outra conta.',
 })[e?.error || e?.code] || e?.message || 'Não foi possível concluir agora.';
+/** Finite category of a failed export. Never the message, the code or any input. */
+export function exportFailureReason(error, stage) {
+  const code = error?.error || error?.code;
+  const known = { ACCOUNT_CHANGED: 'account_changed', ACCOUNT_BLOCKED: 'account_blocked',
+    ACCOUNT_LINK_REQUIRED: 'account_link_required', EXPORT_PAUSED: 'exports_paused',
+    FEATURE_DISABLED: 'service_unavailable', COMMERCE_UNAVAILABLE: 'service_unavailable',
+    TOO_MANY_REQUESTS: 'rate_limited', REQUEST_CONFLICT: 'request_conflict',
+    'auth/network-request-failed': 'network' };
+  if (Object.hasOwn(known, code)) return known[code];
+  if (stage === 'delivery') return 'delivery_error';
+  if (stage === 'receipt') return 'invalid_receipt';
+  if (error?.status >= 500) return 'server_error';
+  if (error?.status >= 400) return 'request_rejected';
+  // fetch rejects with TypeError when no response arrives; a timeout aborts it.
+  if (stage === 'request' && ['TypeError', 'AbortError', 'TimeoutError'].includes(error?.name)) return 'network';
+  return 'client_error';
+}
+// The BIM file tools keep the site bundle out so it cannot interfere with their tabs and local
+// files. They record the same finite steps through the same first-party collector and opt-out.
+const BUNDLELESS_PAGE = /^\/bim\/(?:web\/(cad|chapas|comparar|digitalizar|ifc-excel|modelagem|oficina|regua|visualizador)(?:\.html)?|(fotogrametria)\/(?:index\.html)?)$/;
+const bundlelessTool = () => {
+  const match = BUNDLELESS_PAGE.exec(globalThis.location?.pathname || '');
+  return match ? `bim-${match[1] || match[2]}` : null;
+};
+const randomHex = length => Array.from(crypto.getRandomValues(new Uint8Array(Math.ceil(length / 2))),
+  byte => byte.toString(16).padStart(2, '0')).join('').slice(0, length);
+let volatileSession;
+const analyticsSession = () => {
+  try {
+    const stored = sessionStorage.getItem('confenge_sid');
+    if (/^sess-[0-9a-f]{27}$/.test(stored || '')) return stored;
+    const created = `sess-${randomHex(27)}`;
+    sessionStorage.setItem('confenge_sid', created);
+    return created;
+  } catch { return volatileSession ||= `sess-${randomHex(27)}`; }
+};
+function observe(event, props) {
+  try {
+    if (typeof window.confengeTrack === 'function') return void window.confengeTrack(event, props);
+    if (!bundlelessTool() || window.CONFENGE_ANALYTICS_OPT_OUT === true) return;
+    try { if (window.localStorage?.getItem('confenge_analytics') === 'denied') return; } catch { /* blocked storage is not denial */ }
+    const path = window.location.pathname, sid = analyticsSession();
+    const safe = { ...props, page_path: path, session_id: sid, source: 'CONFENGE_WEB', schema_version: '1.4.0',
+      pii_policy: 'aggregate_allowlist_empty', consent: 'not_required', event_id: `evt-${crypto.randomUUID()}` };
+    window.fetch('/api/web/collect', { method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ events: [{ event, props: safe, path, sid }] }) }).catch(() => {});
+  } catch { /* measurement never delays or blocks a tool */ }
+}
+function observeBundlelessUse() {
+  const tool = bundlelessTool();
+  if (!tool || typeof window.confengeTrack === 'function' || typeof document === 'undefined') return;
+  observe('tool_view', { tool });
+  let started = false;
+  const start = event => {
+    if (started || !event.target?.closest?.('main')) return;
+    if (event.type === 'click' && !event.target.closest('button, input, select')) return;
+    started = true;
+    observe('tool_start', { tool });
+  };
+  for (const type of ['change', 'click']) document.addEventListener?.(type, start, true);
+}
+observeBundlelessUse();
 const asJson = async r => { const body = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(body.error || 'Falha na conexão.'), body, { status: r.status }); return body; };
 const getStore = (key, fallback = {}) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 const setStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
@@ -155,11 +218,9 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     if (!shared && toolId !== 'modela-memoria') return;
     try { window.confengeTrack?.(event, { tool_id: shared ? 'shared-wallet' : toolId, destination_kind: referralDestination.kind, ...props }); } catch {}
   };
-  const commerceStep = (step, props = {}) => {
-    try { window.confengeTrack?.('tool_commerce_step', {
-      step, tool_id: shared && toolId === 'modela-memoria' ? 'shared-wallet' : toolId, ...props,
-    }); } catch {}
-  };
+  const commerceStep = (step, props = {}) => observe('tool_commerce_step', {
+    step, tool_id: shared && toolId === 'modela-memoria' ? 'shared-wallet' : toolId, ...props,
+  });
   const packageProps = id => config?.packages?.some(pack => pack.id === id && pack.id === `creditos-${pack.credits}`)
     ? { package_id: id } : {};
   const url = (op, more = '') => `${ENDPOINT}?op=${encodeURIComponent(op)}${more}`;
@@ -756,12 +817,14 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     let prepared = preparedResults.get(result);
     if (!prepared) {
       const { format, content, deliver, requireEntitlement, isCurrent } = result;
-      prepared = Object.freeze({ format, deliver, requireEntitlement, isCurrent, file: typeof content === 'string' ? new Blob([content]) : content });
+      // Spreadsheet writers return raw bytes; the Blob snapshots them for the digest.
+      const raw = typeof content === 'string' || ArrayBuffer.isView(content) || Object.prototype.toString.call(content) === '[object ArrayBuffer]';
+      prepared = Object.freeze({ format, deliver, requireEntitlement, isCurrent, file: raw ? new Blob([content]) : content });
       preparedResults.set(result, prepared);
     }
     const { format, file, deliver } = prepared;
     exporting = true;
-    let key, ownerUid, requestId, started = false;
+    let key, ownerUid, requestId, started = false, stage = 'request';
     const checkCurrent = () => {
       // Once a debit may exist, recover that exact immutable snapshot.
       if (interrupted?.result !== result && typeof prepared.isCurrent === 'function' && !prepared.isCurrent()) {
@@ -772,10 +835,11 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       checkCurrent();
       if (!await ready()) {
         if (prepared.requireEntitlement === true) {
-          commerceStep('export_failed');
+          commerceStep('export_failed', { failure_reason: 'service_unavailable' });
           exportNotice('A emissão está indisponível. Mantenha o resultado aberto e tente novamente.');
           return false;
         }
+        stage = 'delivery';
         await deliver();
         return true;
       }
@@ -785,6 +849,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       if (interrupted && interrupted.uid !== user.uid) throw { error: 'ACCOUNT_CHANGED', status: 409 };
       await provision(user);
       requireUser(user);
+      stage = 'prepare';
       if (!(file instanceof Blob) || !file.size) throw new Error('O resultado está vazio.');
       const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
       const sha256 = Array.from(new Uint8Array(hash), value => value.toString(16).padStart(2, '0')).join('');
@@ -800,6 +865,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       }
       const input={toolId,requestId,payload:{format,bytes:file.size,sha256}};
       checkCurrent();
+      stage = 'request';
       if(config.exportAuthorization) {
         const authorization=await confirmExport(input,user);
         if(!authorization)return false;
@@ -807,13 +873,16 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       }
       const receipt = await api('export-local', { method: 'POST',
         body: JSON.stringify(input) }, '', user, () => { checkCurrent(); started = true; });
+      stage = 'receipt';
       if (receipt.schema !== 'confenge.tools.emission/v1' || receipt.toolId !== toolId ||
           receipt.format !== format || receipt.bytes !== file.size || receipt.sha256 !== sha256 ||
           !/^[0-9a-f]{64}$/.test(receipt.id || '') || !/^[0-9a-f]{64}$/.test(receipt.proof || '')) {
         throw new Error('Comprovante indisponível. Tente novamente.');
       }
       requireUser(user);
+      stage = 'delivery';
       await deliver(receipt, () => requireUser(user));
+      stage = 'done';
       requireUser(user);
       pendingExport = undefined;
       preparedResults.delete(result);
@@ -848,7 +917,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       if (['AUTH_REQUIRED', 'EMAIL_UNVERIFIED', 'NO_CREDITS'].includes(error.error)) {
         if (!ownerUid || ownerUid === auth.currentUser?.uid) pendingExport = { uid: ownerUid, resume: user => deliverLocal(result, user) };
         if (error.error === 'NO_CREDITS') commerceStep('credits_required');
-      } else commerceStep('export_failed');
+      } else commerceStep('export_failed', { failure_reason: exportFailureReason(error, stage) });
       if (started && (!error.status || error.status >= 500 || error.error === 'ACCOUNT_CHANGED')) {
         interrupted ??= { result, uid: ownerUid };
         exportNotice('A exportação foi interrompida. Retome o mesmo resultado para evitar outro débito.',
@@ -876,7 +945,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     if (!await ready()) return null;
     const user = expectedUser || auth.currentUser;
     const ownerUid = user?.uid;
-    let started = false;
+    let started = false, stage = 'request';
     const resume = nextUser => {
       if (ownerUid && nextUser?.uid !== ownerUid) { exportNotice(message({error:'ACCOUNT_CHANGED'})); return false; }
       return exportReport({ payload, requestId, deliver }, nextUser, preparedBody);
@@ -892,11 +961,14 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       }
       const response = await authorizedFetch('export', { method: 'POST', body }, '', user, () => { started = true; });
       if (!response.ok) throw Object.assign(new Error(), await response.json().catch(() => ({})), { status: response.status });
+      stage = 'receipt';
       if (!/^attachment;/i.test(response.headers.get('Content-Disposition') || '')) throw new Error('Arquivo indisponível. Tente novamente.');
       const blob = await response.blob();
       requireUser(user);
       if (typeof deliver === 'function') {
+        stage = 'delivery';
         await deliver(blob);
+        stage = 'done';
         requireUser(user);
         pendingExport = undefined;
         commerceStep('export_delivered');
@@ -915,7 +987,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
           pendingExport = { uid: ownerUid, resume };
         }
         if (error.error === 'NO_CREDITS') commerceStep('credits_required');
-      } else commerceStep('export_failed');
+      } else commerceStep('export_failed', { failure_reason: exportFailureReason(error, stage) });
       if (error.error === 'ACCOUNT_CHANGED') {
         if (started && typeof deliver === 'function') {
           pendingExport = { uid: ownerUid, resume, recovery: true };
@@ -928,7 +1000,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     }
   }
   // provision is shared so tools with their own flow keep the first-touch referral of the wallet.
-  return { ready, open, openReferral, deliverLocal, exportReport, provision };
+  return { ready, open, openReferral, deliverLocal, exportReport, provision, commerceStep };
 }
 
 /** Authorizes the tool's normal delivery after its local generator has succeeded. */

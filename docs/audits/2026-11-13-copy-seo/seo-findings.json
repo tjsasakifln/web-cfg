@@ -358,9 +358,9 @@
       },
       "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado.",
       "current_expectation": {
-        "revision_date": "2026-11-28",
-        "reason": "A rotina ganhou biblioteca com os guias indexados de gestão do contrato e diário de obra; o título fica mais curto com o termo principal.",
-        "title": "Acompanhamento de contratos de obras públicas: rotina preventiva | CONFENGE",
+        "revision_date": "2026-12-05",
+        "reason": "O título perde o complemento que o Google cortava e fica com o termo que o visitante digita; a rotina preventiva continua no H1 e na descrição.",
+        "title": "Acompanhamento de contratos de obras públicas | CONFENGE",
         "description": "Acompanhamento mensal de um contrato de obra pública: matriz de obrigações, painel de prazo, medição e caixa, alertas e pauta para decisões da direção."
       }
     },
@@ -395,9 +395,9 @@
       },
       "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado.",
       "current_expectation": {
-        "revision_date": "2026-11-28",
-        "reason": "O H1 e o título passam a nomear a prorrogação de prazo e a biblioteca inclui os guias de chuva e cronograma físico-financeiro.",
-        "title": "Atraso e prorrogação de prazo em obra pública: dossiê técnico | CONFENGE",
+        "revision_date": "2026-12-05",
+        "reason": "O título cabe inteiro no resultado da busca; o dossiê técnico continua descrito na página e na descrição.",
+        "title": "Atraso e prorrogação de prazo em obra pública | CONFENGE",
         "description": "Análise de atrasos em obras públicas: eventos, responsabilidades, caminho crítico e documentação para fundamentar pedidos de prorrogação de prazo."
       }
     },
@@ -430,7 +430,13 @@
         ],
         "accepted": true
       },
-      "review_note": "A proposta inicial de encurtar o título retirava a frase obrigatória do serviço e foi descartada na revisão. O ganho editorial implementado é a descrição concreta do diagnóstico; a troca de Proteção por Defesa no título apenas acompanha o H1 preservado."
+      "review_note": "A proposta inicial de encurtar o título retirava a frase obrigatória do serviço e foi descartada na revisão. O ganho editorial implementado é a descrição concreta do diagnóstico; a troca de Proteção por Defesa no título apenas acompanha o H1 preservado.",
+      "current_expectation": {
+        "revision_date": "2026-12-05",
+        "reason": "O título de 92 caracteres era cortado; a versão curta mantém o termo principal e o H1 conserva detecção, documentação, cálculo e decisão.",
+        "title": "Defesa de margem em contratos públicos | CONFENGE",
+        "description": "Diagnóstico para proteção de margem em contratos públicos: análise de um contrato e até cinco eventos, com cronologia, evidências e cálculos para a decisão."
+      }
     },
     {
       "id": "S14",
@@ -463,9 +469,9 @@
       },
       "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado.",
       "current_expectation": {
-        "revision_date": "2026-11-28",
-        "reason": "O título e o H1 nomeiam notificação, multa e sanção em vez de abrir pela limitação (decisão do fundador de 03/10/2026); a biblioteca passa a quatro guias indexados.",
-        "title": "Defesa técnica para notificação, multa e sanção em contrato público | CONFENGE",
+        "revision_date": "2026-12-05",
+        "reason": "O título cabe inteiro no resultado da busca e mantém multa e sanção; notificação segue no H1 e na descrição.",
+        "title": "Defesa técnica de multa e sanção em obra pública | CONFENGE",
         "description": "Análise de notificações e controvérsias em contratos de obras públicas, com cronologia, documentos e fundamentos de engenharia para apoiar a resposta técnica."
       }
     },
