@@ -15,6 +15,9 @@ const routes = [
 const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
 const pages = new Map(routes.map(([route, file]) => [route, read(file)]));
 const visible = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, " ").replace(/<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const revision = (route) => route === "/terceirizacao-documentacao-sst/"
+  ? ["2026-12-06", "6 de dezembro de 2026"]
+  : ["2026-09-26", "26 de setembro de 2026"];
 
 test("visible-copy checks ignore browser-tolerated script and style closing tags", () => {
   const html = '<p>Oferta publicada</p><script>visita talvez necessária</script\t\n bar><style>.fake{content:"diagnóstico"}</style trailing>';
@@ -46,7 +49,10 @@ test("five distinct routes are indexable, canonical and registered", () => {
     assert.match(html, new RegExp(`<link href="https:\\/\\/confenge\\.com\\.br${route.replaceAll("/", "\\/")}" rel="canonical"\\/>`));
     assert.doesNotMatch(html, /noindex/i);
     const escapedRoute = `https://confenge.com.br${route}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    assert.match(sitemap, new RegExp(`<loc>${escapedRoute}<\\/loc>\\s*<lastmod>2026-09-26<\\/lastmod>`), route);
+    const [reviewed] = revision(route);
+    assert.match(sitemap, new RegExp(`<loc>${escapedRoute}<\\/loc>\\s*<lastmod>${reviewed}<\\/lastmod>`), route);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.equal(graph["@graph"].find((node) => node["@type"] === "WebPage").dateModified, reviewed, route);
   }
   assert.equal(new Set([...pages.values()].map((html) => html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1])).size, 5);
 });
@@ -78,6 +84,32 @@ test("PGR review asks for context before asking for the document", () => {
   assert.match(visible(review), /Não envie o arquivo no primeiro contato/);
   assert.doesNotMatch(visible(review), /Enviar meu PGR para revisão/);
   assert.doesNotMatch(review, /Envie seu PGR existente para revisão/);
+});
+
+test("the document queue helps visitors sort work and connects to the APR example", () => {
+  const offer = pages.get("/terceirizacao-documentacao-sst/");
+  const queue = offer.match(/<section\b[^>]*id="fila-documental"[^>]*>[\s\S]*?<\/section>/)?.[0] || "";
+  assert.ok(queue && offer.indexOf(queue) < offer.indexOf('aria-labelledby="escopo-title"'));
+  for (const choice of ["Conferir a versão existente", "Separar para revisão", "Levantar o que falta"]) {
+    assert.ok(visible(queue).includes(choice), choice);
+  }
+  assert.match(queue, /<a href="\/conteudos\/apr-analise-preliminar-de-risco\/#modelo">/);
+  assert.doesNotMatch(queue, /data-cta-id|<form\b|<button\b/);
+  assert.match(offer, /O que enviar no primeiro contato\?/);
+
+  const guide = read("conteudos/apr-analise-preliminar-de-risco/index.html");
+  assert.match(guide, /<section id="modelo">/);
+  assert.match(guide, /<a href="\/terceirizacao-documentacao-sst\/#fila-documental">/);
+  assert.match(guide, /data-commercial-bridge="pgr-documentacao-sst-obras"/);
+  const graph = JSON.parse(guide.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const article = graph["@graph"].find((node) => node["@type"] === "Article");
+  assert.equal(article.datePublished, "2026-12-05");
+  assert.equal(article.dateModified, "2026-12-06");
+  assert.equal(article.citation.length, 3);
+  for (const href of article.citation) {
+    assert.equal(new URL(href).origin, "https://www.gov.br");
+    assert.ok(guide.includes(`href="${href}"`), href);
+  }
 });
 
 test("published copy excludes field work from the remote offer without overpromising", () => {
@@ -144,7 +176,8 @@ test("metadata, JSON-LD and breadcrumbs are valid on every page", () => {
     assert.match(html, /<meta content="[^"]{80,}" name="description"\/>/, route);
     assert.match(html, /property="og:title"/, route);
     assert.match(html, /property="og:description"/, route);
-    assert.match(html, /<time datetime="2026-09-26">26 de setembro de 2026<\/time>/, route);
+    const [reviewed, label] = revision(route);
+    assert.ok(html.includes(`<time datetime="${reviewed}">${label}</time>`), route);
     assert.match(html, /aria-label="Navegação estrutural"/, route);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     assert.ok(blocks.length >= 1, route);
