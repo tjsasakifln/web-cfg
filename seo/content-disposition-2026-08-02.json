@@ -2,9 +2,9 @@
   "generated": "2026-08-02T12:02:43Z",
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
-    "noindex": 65,
+    "noindex": 63,
     "manter": 137,
-    "consolidar": 2
+    "consolidar": 4
   },
   "generic_boilerplate_stripped_pages": 116,
   "banned_phrases_removed": [
@@ -448,7 +448,7 @@
     {
       "slug": "comprovacao-exequibilidade-proposta-obra",
       "path": "/conteudos/comprovacao-exequibilidade-proposta-obra/",
-      "title": "Comprovar exequibilidade sem fragilizar a planilha | CONFENGE",
+      "title": "Proposta de obra abaixo de 75%: exequibilidade | CONFENGE",
       "words": 1790,
       "answer_still_generic": true,
       "criteria_templated": false,
@@ -743,10 +743,11 @@
       "classification": "aprofundar",
       "priority_gsc": false,
       "deepened_handcrafted": false,
-      "consolidate_into": null,
-      "disposition": "noindex",
+      "consolidate_into": "/conteudos/comprovacao-exequibilidade-proposta-obra/",
+      "disposition": "consolidar",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-06",
+      "reason": "O teste do deságio antes de ofertar e a diligência usam o mesmo orçamento, composição e limiares. O destino incorpora o quadro de deságio, a leitura da garantia e o teste da margem."
     },
     {
       "slug": "desconto-da-proposta-em-item-novo-aditivo",
@@ -1542,10 +1543,11 @@
       "classification": "aprofundar",
       "priority_gsc": false,
       "deepened_handcrafted": false,
-      "consolidate_into": null,
-      "disposition": "noindex",
+      "consolidate_into": "/conteudos/comprovacao-exequibilidade-proposta-obra/",
+      "disposition": "consolidar",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-06",
+      "reason": "A origem e o destino respondem à mesma dúvida sobre o art. 59 e a prova de exequibilidade. O destino concentra o cálculo, o entendimento do TCU e a lista documental."
     },
     {
       "slug": "prorrogacao-prazo-obra-publica-documentos",
