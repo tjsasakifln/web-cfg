@@ -26,6 +26,7 @@ MTE_NORMAS = (
     "normas-regulamentadora/normas-regulamentadoras-vigentes/"
 )
 NR10 = MTE_NORMAS + "norma-regulamentadora-no-10-nr-10"
+NR18 = MTE_NORMAS + "NR18atualizada2026I.pdf"
 NR33 = MTE_NORMAS + "norma-regulamentadora-no-33-nr-33"
 NR35 = MTE_NORMAS + "norma-regulamentadora-no-35-nr-35"
 
@@ -476,7 +477,7 @@ GUIDES = [
         "image_alt": "CONFENGE: guia de análise preliminar de risco",
         "modified": "2026-12-06",
         "modified_label": "6 de dezembro de 2026",
-        "citations": [NR35, NR33, NR10],
+        "citations": [NR35, NR18, NR33, NR10],
         "search": "apr análise preliminar de risco modelo exemplo obra construção civil fazer apr trabalho em altura permissão de trabalho nr 35 nr 18 preenchida",
         "toc": [("conceito", "O que é a APR"), ("passos", "Como montar"), ("modelo", "Modelo preenchido"), ("quando", "Quando é exigida")],
         "body": f"""
@@ -502,15 +503,15 @@ GUIDES = [
 <thead><tr><th scope="col">Etapa</th><th scope="col">Perigo</th><th scope="col">Risco</th><th scope="col">Medidas de controle</th></tr></thead>
 <tbody>
 <tr><th scope="row">Acesso temporário à cobertura por escada portátil de encosto</th><td>Altura</td><td>Queda da escada</td><td>Prever apoio estável e impedir deslocamento. Conferir se a escada ultrapassa o nível superior em pelo menos 1 m e manter três pontos de contato na subida e na descida.</td></tr>
-<tr><th scope="row">Trabalho junto à borda</th><td>Altura</td><td>Queda da cobertura</td><td>Linha de vida dimensionada, cinto tipo paraquedista conectado, isolamento da área abaixo</td></tr>
-<tr><th scope="row">Corte da chapa</th><td>Ferramenta de corte</td><td>Corte e projeção de partículas</td><td>Luva de proteção contra corte, óculos, ferramenta com proteção</td></tr>
-<tr><th scope="row">Içamento do material</th><td>Carga suspensa</td><td>Queda de material sobre pessoas</td><td>Área isolada e sinalizada, corda de içamento, ninguém sob a carga</td></tr>
+<tr><th scope="row">Trabalho junto à borda</th><td>Altura</td><td>Queda da cobertura</td><td>Conferir a proteção coletiva de borda prevista em projeto. Se a análise exigir proteção individual complementar, usar o sistema e a ancoragem definidos. Isolar e sinalizar a área abaixo.</td></tr>
+<tr><th scope="row">Corte manual da chapa</th><td>Ferramenta de corte</td><td>Corte e projeção de partículas</td><td>Tesoura adequada à chapa, luvas compatíveis com o risco de corte e proteção dos olhos.</td></tr>
+<tr><th scope="row">Içamento do material</th><td>Carga suspensa</td><td>Queda de material sobre pessoas</td><td>Meio de içamento compatível com a carga e a operação planejada. Área isolada e sinalizada, sem pessoas sob a carga.</td></tr>
 </tbody></table></div>
 <p>O exemplo mostra como registrar as medidas. Para a tarefa real, confira as condições do local e indique quem verifica cada medida antes de autorizar o trabalho.</p>
 </section>
 <section id="quando">
 <h2>Quando a APR é exigida</h2>
-<p>A <a href="{NR35}">NR-35</a> exige análise de risco para as atividades de trabalho em altura que ela abrange. Nas rotineiras, a análise pode constar do procedimento operacional. Nas não rotineiras, a autorização prévia passa pela Permissão de Trabalho. A <a href="{NR33}">NR-33</a> exige Permissão de Entrada e Trabalho em espaços confinados, e a <a href="{NR10}">NR-10</a> trata da análise de risco nos serviços em eletricidade.</p>
+<p>A <a href="{NR35}">NR-35</a> exige análise de risco para as atividades de trabalho em altura que ela abrange. Nas rotineiras, a análise pode constar do procedimento operacional. Nas não rotineiras, a autorização prévia passa pela Permissão de Trabalho. Em obras, a <a href="{NR18}">NR-18</a> exige proteção coletiva onde há risco de queda e trata da proteção no perímetro da edificação. A <a href="{NR33}">NR-33</a> exige Permissão de Entrada e Trabalho em espaços confinados, e a <a href="{NR10}">NR-10</a> trata da análise de risco nos serviços em eletricidade.</p>
 <p>Quando a dificuldade é controlar versões e pendências de várias APRs, veja como <a href="{SST_OUTSOURCING}#fila-documental">organizar a fila de documentos de SST</a>. Mesmo com apoio remoto na documentação, a obra precisa conferir as condições no local.</p>
 </section>
 """,

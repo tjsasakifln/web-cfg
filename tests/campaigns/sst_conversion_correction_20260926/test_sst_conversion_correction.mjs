@@ -105,7 +105,9 @@ test("the document queue helps visitors sort work and connects to the APR exampl
   const article = graph["@graph"].find((node) => node["@type"] === "Article");
   assert.equal(article.datePublished, "2026-12-05");
   assert.equal(article.dateModified, "2026-12-06");
-  assert.equal(article.citation.length, 3);
+  assert.equal(article.citation.length, 4);
+  const edge = guide.match(/<tr><th[^>]*>Trabalho junto à borda<\/th>[\s\S]*?<\/tr>/)?.[0] || "";
+  assert.match(visible(edge), /proteção coletiva de borda prevista em projeto.*proteção individual complementar/);
   for (const href of article.citation) {
     assert.equal(new URL(href).origin, "https://www.gov.br");
     assert.ok(guide.includes(`href="${href}"`), href);
