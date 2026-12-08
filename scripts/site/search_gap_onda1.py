@@ -323,7 +323,7 @@ GUIDES = [
         "bridge": "inspecao-diagnostico-edificacoes",
         "theme": "Patologias e inspeção",
         "stage": "durante",
-        "title": "Patologias na construção civil: as mais comuns e como investigar",
+        "title": "Patologias na construção civil e como investigar",
         "h1": "Patologias na construção civil: as mais comuns e como investigar",
         "description": "Fissuras, umidade, corrosão de armaduras, eflorescência e desplacamentos: veja como cada patologia aparece, que ensaio confirma a causa e em que ordem tratar.",
         "image": IMG_VISTORIA,
