@@ -243,7 +243,7 @@ GUIDES = [
         "reason": "Grupo aterramento da pesquisa Antares de 07/12/2026 (24 sugestões sem página: TN-S, TN-C-S, TT, haste, fio terra, neutro e terra); entrega os esquemas e o dimensionamento do condutor de proteção pela NBR 5410 e leva ao projeto elétrico.",
         "title": "Aterramento elétrico: esquemas TN e TT e o fio terra",
         "h1": "Aterramento elétrico: esquemas TN-S, TN-C-S e TT, condutor de proteção e haste",
-        "description": "Aterramento elétrico pela NBR 5410: o que significam TN-S, TN-C, TN-C-S, TT e IT, qual esquema a casa usa, a seção do fio terra, o eletrodo nas fundações e por que o DR depende do aterramento.",
+        "description": "Aterramento elétrico pela NBR 5410: esquemas TN-S, TN-C, TN-C-S, TT e IT, seção do fio terra, eletrodo nas fundações e atuação do DR no esquema TT.",
         "image": "/assets/tool-showcase/diagrama-unifilar.jpg",
         "image_alt": "Ilustração da ferramenta de diagrama unifilar da CONFENGE",
         "search": "aterramento elétrico residencial esquema tn-s tn-c tn-c-s tt it nbr 5410 como fazer aterramento haste de aterramento quantas hastes fio terra bitola neutro e terra juntos pode ligar terra no neutro resistência de aterramento dr não funciona sem terra tomada três pinos",
@@ -302,12 +302,12 @@ GUIDES = [
 </section>
 <section id="tt">
 <h2>No TT, a resistência de aterramento se combina com o DR</h2>
-<p>No esquema TT, a condição de proteção é RA × Idn ≤ 50 V em locais comuns, em que RA é a resistência do eletrodo somada à do condutor de proteção e Idn é a corrente diferencial-residual nominal do DR, escrita na placa do dispositivo.</p>
+<p>No esquema TT, para a proteção por desligamento automático, RA × Idn não deve ultrapassar a tensão de contato limite. Nos exemplos abaixo, essa tensão é de 50 V. RA é a soma das resistências do eletrodo de aterramento e dos condutores de proteção. Idn é a corrente diferencial-residual nominal do dispositivo DR, indicada no equipamento.</p>
 <ul>
-<li>Com DR de 30 mA: RA ≤ 50 ÷ 0,030 = 1.667 ohms.</li>
-<li>Com DR geral de 300 mA: RA ≤ 50 ÷ 0,300 = 167 ohms.</li>
+<li>Com DR de 30 mA: 50 ÷ 0,030. Em ohms inteiros, RA ≤ 1.666.</li>
+<li>Com DR geral de 300 mA: 50 ÷ 0,300. Em ohms inteiros, RA ≤ 166.</li>
 </ul>
-<p>A conta mostra o que faz a proteção funcionar: o DR. O número de 10 ohms que circula em obra não é a condição da NBR 5410 para a proteção contra choque. Ainda assim, o eletrodo deve ter resistência baixa e estável ao longo do ano, porque o solo seco no verão eleva o valor medido na instalação recém-feita. Sem DR, nenhum valor prático de resistência garante o desligamento no TT.</p>
+<p>Esses limites foram arredondados para baixo e não são valores-alvo de projeto. No TT, o aterramento dá caminho à corrente de falta e o DR detecta o desequilíbrio de corrente e desliga o circuito. Um não substitui o outro. A NBR 5410 não fixa um limite geral de 10 ohms para esse desligamento. O projeto deve buscar resistência de aterramento baixa e estável, inclusive quando o solo seca.</p>
 </section>
 <section id="erros">
 <h2>Erros comuns</h2>
