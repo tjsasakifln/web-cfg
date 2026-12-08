@@ -135,7 +135,7 @@ GUIDES = [
         "decision": decision(
             "Feche a parte técnica do habite-se",
             "Envie o projeto aprovado, o alvará e fotos da obra. A CONFENGE confere o que foi construído contra o aprovado, elabora os projetos e documentos técnicos que faltam e organiza a entrega para a vistoria.",
-            COMPLEMENTARES, "Ver os projetos complementares", "guia-habite-se-projetos-complementares",
+            COMPLEMENTARES, "Conhecer os projetos complementares", "guia-habite-se-projetos-complementares",
             f'Quando a vistoria depende do Corpo de Bombeiros, o <a href="{INCENDIO}">projeto de prevenção e combate a incêndio</a> entra no mesmo pacote.',
             "o habite-se da sua obra",
         ),
@@ -166,7 +166,7 @@ GUIDES = [
 </section>
 <section id="viabilidade">
 <h2>Comece pela consulta de viabilidade</h2>
-<p>Antes de desenhar, peça à prefeitura a consulta de viabilidade, também chamada de certidão de uso do solo ou guia amarela, conforme a cidade. Com o endereço ou a inscrição imobiliária, ela informa o zoneamento do lote e os números que o projeto precisa respeitar. Projeto feito sem essa consulta corre o risco de voltar inteiro na análise.</p>
+<p>Antes de desenhar, peça à prefeitura a consulta de viabilidade, também chamada de consulta prévia ou certidão de uso do solo, conforme a cidade. Com o endereço ou a inscrição imobiliária, ela informa o zoneamento do lote e os números que o projeto precisa respeitar. Projeto feito sem essa consulta corre o risco de voltar inteiro na análise.</p>
 </section>
 <section id="parametros">
 <h2>O que a prefeitura analisa no projeto</h2>
@@ -225,7 +225,7 @@ GUIDES = [
         "decision": decision(
             "Saia da prefeitura com o projeto aprovado",
             "Envie a consulta de viabilidade, a matrícula e o programa da obra. A CONFENGE elabora o projeto para aprovação dentro dos parâmetros do lote, coordena as disciplinas e responde às exigências da análise até a emissão do alvará.",
-            PROJETOS, "Ver os projetos de engenharia", "guia-alvara-projetos",
+            PROJETOS, "Conhecer os projetos de engenharia", "guia-alvara-projetos",
             f'Se o projeto já foi protocolado e voltou com exigências, a <a href="{REVISAO}">revisão técnica de projetos</a> organiza as correções.',
             "o alvará da sua obra",
         ),
