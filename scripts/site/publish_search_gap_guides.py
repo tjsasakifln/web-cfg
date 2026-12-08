@@ -22,6 +22,11 @@ TEMPLATE = ROOT / "conteudos" / "caminho-critico-cronograma-exemplo" / "index.ht
 SITE = "https://confenge.com.br"
 PUBLISHED = "2026-12-05"
 PUBLISHED_LABEL = "5 de dezembro de 2026"
+
+
+def published(g: dict) -> tuple[str, str]:
+    """Data de publicação do guia: a da onda, quando declarada, ou a original de 05/12."""
+    return g.get("published", PUBLISHED), g.get("published_label", PUBLISHED_LABEL)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from search_gap_common import WHATSAPP, cta  # noqa: E402
 
@@ -278,6 +283,7 @@ def focus_scroll_tables(body: str) -> str:
 
 
 def build(template: str, g: dict) -> str:
+    pub, pub_label = published(g)
     slug = g["slug"]
     url = f"{SITE}/conteudos/{slug}/"
     title = f'{g["title"]} | CONFENGE'
@@ -301,8 +307,8 @@ def build(template: str, g: dict) -> str:
     sub(r'<meta property="og:image" content="[^"]*"/>', f'<meta property="og:image" content="{image}"/>')
     sub(r'<meta property="og:image:alt" content="[^"]*"/>', f'<meta property="og:image:alt" content="{esc(g["image_alt"])}"/>')
     sub(r'<meta property="article:section" content="[^"]*"/>', f'<meta property="article:section" content="{esc(g["theme"])}"/>')
-    sub(r'<meta property="article:published_time" content="[^"]*"/>', f'<meta property="article:published_time" content="{PUBLISHED}"/>')
-    sub(r'<meta property="article:modified_time" content="[^"]*"/>', f'<meta property="article:modified_time" content="{PUBLISHED}"/>')
+    sub(r'<meta property="article:published_time" content="[^"]*"/>', f'<meta property="article:published_time" content="{pub}"/>')
+    sub(r'<meta property="article:modified_time" content="[^"]*"/>', f'<meta property="article:modified_time" content="{pub}"/>')
     sub(r'<meta name="twitter:title" content="[^"]*"/>', f'<meta name="twitter:title" content="{esc(title)}"/>')
     sub(r'<meta name="twitter:description" content="[^"]*"/>', f'<meta name="twitter:description" content="{esc(desc)}"/>')
     sub(r'<meta name="twitter:image" content="[^"]*"/>', f'<meta name="twitter:image" content="{image}"/>')
@@ -320,8 +326,8 @@ def build(template: str, g: dict) -> str:
                 "description": desc,
                 "image": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630},
                 "articleSection": g["theme"],
-                "datePublished": PUBLISHED,
-                "dateModified": PUBLISHED,
+                "datePublished": pub,
+                "dateModified": pub,
                 "inLanguage": "pt-BR",
                 "author": {"@type": "Organization", "name": "Biblioteca técnica da CONFENGE", "url": f"{SITE}/conteudos/"},
                 "publisher": {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "CONFENGE", "url": f"{SITE}/"},
@@ -345,7 +351,7 @@ def build(template: str, g: dict) -> str:
     sub(r'<p class="eyebrow">[^<]*</p>\n<h1>.*?</h1>\n<p class="content-lead">.*?</p>',
         f'<p class="eyebrow">{esc(g["theme"])}</p>\n<h1>{esc(g["h1"])}</h1>\n<p class="content-lead">{esc(desc)}</p>', count=1)
     sub(r'<span>Publicado em <time datetime="[^"]*">[^<]*</time></span>',
-        f'<span>Publicado em <time datetime="{PUBLISHED}">{PUBLISHED_LABEL}</time></span>')
+        f'<span>Publicado em <time datetime="{pub}">{pub_label}</time></span>')
 
     toc = "".join(f'<li><a href="#{i}">{esc(label)}</a></li>' for i, label in g["toc"])
     share_text = f'{g["h1"]}\n{url}'

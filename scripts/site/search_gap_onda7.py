@@ -24,6 +24,8 @@ ELETRICO = "/projeto-eletrico/"
 REVISAO = "/revisao-tecnica-projetos-engenharia/"
 LAUDO_ESTRUTURAL = "/laudo-estrutural/"
 
+PUBLICADO = "2026-12-07"
+PUBLICADO_ROTULO = "7 de dezembro de 2026"
 CONSULTA = "Consulta feita em 7 de dezembro de 2026."
 ABNT = "https://www.abntcatalogo.com.br/"
 PRYSMIAN = "https://br.prysmian.com/sites/default/files/atoms/files/Guia_de_Dimensionamento-Baixa_Tensao_Rev9.pdf"
@@ -51,6 +53,8 @@ GUIDES = [
     # ------------------------------------------------------------------ E13
     {
         "slug": "traco-de-concreto",
+        "published": PUBLICADO,
+        "published_label": PUBLICADO_ROTULO,
         "bridge": "projeto-estrutural-concreto-armado",
         "theme": "Estruturas",
         "stage": "durante",
@@ -139,6 +143,8 @@ GUIDES = [
     # ------------------------------------------------------------------ E6
     {
         "slug": "como-ler-projeto-estrutural",
+        "published": PUBLICADO,
+        "published_label": PUBLICADO_ROTULO,
         "bridge": "projeto-estrutural-concreto-armado",
         "theme": "Estruturas",
         "stage": "durante",
@@ -227,6 +233,8 @@ GUIDES = [
     # ------------------------------------------------------------------ E4
     {
         "slug": "sondagem-spt-como-ler",
+        "published": PUBLICADO,
+        "published_label": PUBLICADO_ROTULO,
         "bridge": "projeto-de-fundacoes",
         "theme": "Fundações",
         "stage": "antes",
@@ -299,6 +307,8 @@ GUIDES = [
     # ------------------------------------------------------------------ fundação de casa
     {
         "slug": "fundacao-de-casa-qual-escolher",
+        "published": PUBLICADO,
+        "published_label": PUBLICADO_ROTULO,
         "bridge": "projeto-de-fundacoes",
         "theme": "Fundações",
         "stage": "antes",
@@ -373,6 +383,8 @@ GUIDES = [
     # ------------------------------------------------------------------ disjuntor
     {
         "slug": "como-dimensionar-disjuntor",
+        "published": PUBLICADO,
+        "published_label": PUBLICADO_ROTULO,
         "bridge": "projeto-eletrico",
         "theme": "Instalações elétricas",
         "stage": "antes",
