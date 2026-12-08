@@ -8,5 +8,6 @@ from search_gap_onda3 import GUIDES as ONDA3
 from search_gap_onda4 import GUIDES as ONDA4
 from search_gap_onda5 import GUIDES as ONDA5
 from search_gap_onda6 import GUIDES as ONDA6
+from search_gap_onda7 import GUIDES as ONDA7
 
-ONDAS = [*ONDA1, *ONDA2, *ONDA3, *ONDA4, *ONDA5, *ONDA6]
+ONDAS = [*ONDA1, *ONDA2, *ONDA3, *ONDA4, *ONDA5, *ONDA6, *ONDA7]

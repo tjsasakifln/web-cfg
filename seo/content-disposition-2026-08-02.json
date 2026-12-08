@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 63,
-    "manter": 137,
+    "manter": 142,
     "consolidar": 4
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2583,6 +2583,46 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Orientação da tarefa executável DWG → PDF na suíte CAD 2D, distinta do editor de DWG, conversão DWG/DXF e PDF escaneado → DWG."
+    },
+    {
+      "slug": "traco-de-concreto",
+      "path": "/conteudos/traco-de-concreto/",
+      "title": "Traço de concreto: classe por uso e conta de materiais",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Grupo com mais sugestões sem página na pesquisa Antares de 07/12/2026 (traço para laje, viga, pilar, sapata, piso e 25 MPa); entrega a classe por uso e a conta de materiais por m³ e leva ao projeto estrutural."
+    },
+    {
+      "slug": "como-ler-projeto-estrutural",
+      "path": "/conteudos/como-ler-projeto-estrutural/",
+      "title": "Como ler um projeto estrutural: pranchas e armaduras",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Sugestões recorrentes na pesquisa Antares de 07/12/2026 (como ler projeto estrutural, como interpretar projeto de fundação); entrega o roteiro de leitura das pranchas e a decodificação da armadura e leva ao projeto e à revisão técnica."
+    },
+    {
+      "slug": "sondagem-spt-como-ler",
+      "path": "/conteudos/sondagem-spt-como-ler/",
+      "title": "Sondagem SPT: como ler o boletim antes da fundação",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Sugestões da pesquisa Antares de 07/12/2026 (como ler sondagem SPT, projeto de fundação) e lacuna E4 da matriz de 06/12; entrega a leitura do boletim e leva ao projeto de fundações."
+    },
+    {
+      "slug": "fundacao-de-casa-qual-escolher",
+      "path": "/conteudos/fundacao-de-casa-qual-escolher/",
+      "title": "Fundação de casa: sapata, radier, estaca ou baldrame",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Sugestões da pesquisa Antares de 07/12/2026 (fundação de casa simples, em terreno em declive ou úmido, viga baldrame, sapata, radier); entrega o quadro de escolha e leva ao projeto de fundações."
+    },
+    {
+      "slug": "como-dimensionar-disjuntor",
+      "path": "/conteudos/como-dimensionar-disjuntor/",
+      "title": "Como dimensionar disjuntor: corrente, cabo e exemplo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Grupo com muitas sugestões sem página na pesquisa Antares de 07/12/2026 (como dimensionar disjuntor, disjuntor do chuveiro, disjuntor desarmando, quadro de distribuição); entrega a conta com a NBR 5410 e leva ao projeto elétrico."
     }
   ],
   "notes": [
