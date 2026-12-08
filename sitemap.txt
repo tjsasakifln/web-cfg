@@ -69,6 +69,8 @@ https://confenge.com.br/conteudos/como-contratar-compatibilizacao-projetos/
 https://confenge.com.br/conteudos/como-contratar-engenheiro/
 https://confenge.com.br/conteudos/como-contratar-projetos-complementares/
 https://confenge.com.br/conteudos/como-contratar-revisao-tecnica-projeto/
+https://confenge.com.br/conteudos/como-dimensionar-disjuntor/
+https://confenge.com.br/conteudos/como-ler-projeto-estrutural/
 https://confenge.com.br/conteudos/comparar-propostas-execucao-obra/
 https://confenge.com.br/conteudos/composicao-custo-unitario/
 https://confenge.com.br/conteudos/composicao-propria-preco-obra-publica/
@@ -100,6 +102,8 @@ https://confenge.com.br/conteudos/ferramentas-gratis-creditos-indicacao/
 https://confenge.com.br/conteudos/fiscal-mandou-executar-sem-aditivo/
 https://confenge.com.br/conteudos/fiscal-nao-assina-medicao-obra-publica/
 https://confenge.com.br/conteudos/formula-de-manning-exemplo/
+https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/
+https://confenge.com.br/conteudos/fundacao-de-casa-qual-escolher/
 https://confenge.com.br/conteudos/garantia-proposta-licitacao-obra/
 https://confenge.com.br/conteudos/geojson-o-que-e/
 https://confenge.com.br/conteudos/georreferenciamento-de-imovel/
@@ -163,10 +167,12 @@ https://confenge.com.br/conteudos/seguro-garantia-execucao-contrato-publico/
 https://confenge.com.br/conteudos/shapefile-como-abrir/
 https://confenge.com.br/conteudos/sinapi-desonerado-nao-desonerado/
 https://confenge.com.br/conteudos/sinapi-ou-sicro-obra-publica/
+https://confenge.com.br/conteudos/sondagem-spt-como-ler/
 https://confenge.com.br/conteudos/tabela-sinapi-como-consultar/
 https://confenge.com.br/conteudos/taxa-de-aco-concreto-armado/
 https://confenge.com.br/conteudos/termo-de-referencia-projeto-basico-obra/
 https://confenge.com.br/conteudos/termo-recebimento-provisorio-definitivo-obra/
+https://confenge.com.br/conteudos/traco-de-concreto/
 https://confenge.com.br/conteudos/trelica-metodo-dos-nos/
 https://confenge.com.br/conteudos/tributos-bdi-obra-publica/
 https://confenge.com.br/conteudos/trinca-na-parede/

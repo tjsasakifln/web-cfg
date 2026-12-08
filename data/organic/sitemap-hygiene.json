@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 337,
-  "static_url_count": 337,
+  "url_count": 343,
+  "static_url_count": 343,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 337,
+  "unique_paths": 343,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -83,6 +83,8 @@
     "https://confenge.com.br/conteudos/como-contratar-engenheiro/",
     "https://confenge.com.br/conteudos/como-contratar-projetos-complementares/",
     "https://confenge.com.br/conteudos/como-contratar-revisao-tecnica-projeto/",
+    "https://confenge.com.br/conteudos/como-dimensionar-disjuntor/",
+    "https://confenge.com.br/conteudos/como-ler-projeto-estrutural/",
     "https://confenge.com.br/conteudos/comparar-propostas-execucao-obra/",
     "https://confenge.com.br/conteudos/composicao-custo-unitario/",
     "https://confenge.com.br/conteudos/composicao-propria-preco-obra-publica/",
@@ -114,6 +116,8 @@
     "https://confenge.com.br/conteudos/fiscal-mandou-executar-sem-aditivo/",
     "https://confenge.com.br/conteudos/fiscal-nao-assina-medicao-obra-publica/",
     "https://confenge.com.br/conteudos/formula-de-manning-exemplo/",
+    "https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/",
+    "https://confenge.com.br/conteudos/fundacao-de-casa-qual-escolher/",
     "https://confenge.com.br/conteudos/garantia-proposta-licitacao-obra/",
     "https://confenge.com.br/conteudos/geojson-o-que-e/",
     "https://confenge.com.br/conteudos/georreferenciamento-de-imovel/",
@@ -177,10 +181,12 @@
     "https://confenge.com.br/conteudos/shapefile-como-abrir/",
     "https://confenge.com.br/conteudos/sinapi-desonerado-nao-desonerado/",
     "https://confenge.com.br/conteudos/sinapi-ou-sicro-obra-publica/",
+    "https://confenge.com.br/conteudos/sondagem-spt-como-ler/",
     "https://confenge.com.br/conteudos/tabela-sinapi-como-consultar/",
     "https://confenge.com.br/conteudos/taxa-de-aco-concreto-armado/",
     "https://confenge.com.br/conteudos/termo-de-referencia-projeto-basico-obra/",
     "https://confenge.com.br/conteudos/termo-recebimento-provisorio-definitivo-obra/",
+    "https://confenge.com.br/conteudos/traco-de-concreto/",
     "https://confenge.com.br/conteudos/trelica-metodo-dos-nos/",
     "https://confenge.com.br/conteudos/tributos-bdi-obra-publica/",
     "https://confenge.com.br/conteudos/trinca-na-parede/",
@@ -353,7 +359,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 275,
+    "core": 281,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

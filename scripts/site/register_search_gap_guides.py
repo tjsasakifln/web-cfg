@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from publish_search_gap_guides import GUIDES, PUBLISHED  # noqa: E402
+from publish_search_gap_guides import GUIDES, published  # noqa: E402
 
 SITE = "https://confenge.com.br"
 
@@ -49,7 +49,7 @@ def main() -> int:
         loc = f"{SITE}/conteudos/{g['slug']}/"
         locs = re.findall(r" <url>\n <loc>(" + re.escape(SITE) + r"/conteudos/[^<]+)</loc>", xml)
         after = next((x for x in locs if x > loc), None)
-        block = f" <url>\n <loc>{loc}</loc>\n <lastmod>{PUBLISHED}</lastmod>\n </url>\n"
+        block = f" <url>\n <loc>{loc}</loc>\n <lastmod>{published(g)[0]}</lastmod>\n </url>\n"
         if after:
             anchor = f" <url>\n <loc>{after}</loc>"
             xml = xml.replace(anchor, block + anchor, 1)
@@ -61,7 +61,8 @@ def main() -> int:
 
     idx_path = ROOT / "sitemap-index.xml"
     idx = idx_path.read_text(encoding="utf-8")
-    idx = re.sub(r"(<loc>https://confenge\.com\.br/sitemap\.xml</loc>\n <lastmod>)[^<]*", rf"\g<1>{PUBLISHED}", idx, count=1)
+    newest = max(re.findall(r"<lastmod>(\d{4}-\d{2}-\d{2})", xml))
+    idx = re.sub(r"(<loc>https://confenge\.com\.br/sitemap\.xml</loc>\n <lastmod>)[^<]*", rf"\g<1>{newest}", idx, count=1)
     idx_path.write_text(idx, encoding="utf-8")
 
     disp_path = ROOT / "seo" / "content-disposition-2026-08-02.json"

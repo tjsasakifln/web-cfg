@@ -1,9 +1,9 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "cc6b495ab7045eda25ff2138dfdd1779e90e3b9d",
-  "recaptured_at": "2026-12-06T17:24:04Z",
-  "recapture_reason": "Recaptura restrita aos dois 301 explícitos da consolidação de exequibilidade e ao lastmod da canônica reescrita. Decisão do fundador de 29/11 e pedido de execução de 06/12. Pilares e instrumentação preservados; sem nova aprovação humana alegada.",
+  "baseline_commit": "1248554987728fc4b7fd33866e9c1efb1bb7d1f1",
+  "recaptured_at": "2026-12-08T04:10:00Z",
+  "recapture_reason": "PR #987: recaptura dos sitemaps com os seis guias de /conteudos/ da pesquisa de demanda de busca (família editorial-library). Entram 6 URLs no sitemap.xml e no sitemap.txt e o lastmod do sitemap-index.xml passa a 2026-12-07. Nenhum pilar, CSS, JS, robots.txt ou _redirects muda.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
@@ -25,14 +25,14 @@
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
     "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
-    "sitemap.xml": "0cb777d8fd78857caba7a32ea4d082b2ee7577789dd187e4abce4e4c12469f87",
-    "sitemap.txt": "c5f152f2c25600a1ebb3835df5dec04f70c9a681fdf2715f1a74a7f1b7d9e612",
-    "sitemap-index.xml": "6a3eeb78aca3515a130d7b0f89a49e3cb5acebf2f479c226854bfde62d4649f7",
+    "sitemap.xml": "d1dbe87b43bab64cda7759b3517fe1a3739ab5f1a3cd2bcd20dc910daff5ea87",
+    "sitemap.txt": "0352a22004e3a05cdd55ee615f4402673a330b1dcd4eae7e5c76c598d41e1d61",
+    "sitemap-index.xml": "195a8415b09d16f58115e73f436306970d611acacf40fb7e3743269b5acffea1",
     "_redirects": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
     "js/modules/analytics.js": "673e0433af42b6d23b9f8f23d68bddf93b1556d6b252f733265b35ce14efa305"
   },
-  "previous_baseline_commit": "f36e4e84c9bdeac54487c617f3fc3f5823a81c82",
+  "previous_baseline_commit": "cc6b495ab7045eda25ff2138dfdd1779e90e3b9d",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -4949,24 +4949,83 @@
         },
         "human_review_claimed": false
       }
+    },
+    {
+      "baseline_commit": "cc6b495ab7045eda25ff2138dfdd1779e90e3b9d",
+      "recaptured_at": "2026-12-06T17:24:04Z",
+      "recapture_reason": "Recaptura restrita aos dois 301 explícitos da consolidação de exequibilidade e ao lastmod da canônica reescrita. Decisão do fundador de 29/11 e pedido de execução de 06/12. Pilares e instrumentação preservados; sem nova aprovação humana alegada.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+        "reequilibrio-obras-publicas": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+        "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "66be798f5089d582ed4642cfa3f50a40a1201a749064b8c4c5fc58be4a9ef479",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "52a0487f466e9801b7c810319e82c02a57c1770258b8cd39a735b085de1073c9",
+        "sitemap.xml": "0cb777d8fd78857caba7a32ea4d082b2ee7577789dd187e4abce4e4c12469f87",
+        "sitemap.txt": "c5f152f2c25600a1ebb3835df5dec04f70c9a681fdf2715f1a74a7f1b7d9e612",
+        "sitemap-index.xml": "6a3eeb78aca3515a130d7b0f89a49e3cb5acebf2f479c226854bfde62d4649f7",
+        "_redirects": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "673e0433af42b6d23b9f8f23d68bddf93b1556d6b252f733265b35ce14efa305"
+      },
+      "previous_baseline_commit": "f36e4e84c9bdeac54487c617f3fc3f5823a81c82",
+      "recapture_evidence": {
+        "kind": "editorial-intent-consolidation",
+        "base_commit": "d542ffd831ec598e5452b718f0606dbaeb2c8a2a",
+        "source_commit": "cc6b495ab7045eda25ff2138dfdd1779e90e3b9d",
+        "changed_protected_paths": [
+          "_redirects",
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "dcace988efd50b1c3270347ecdfd070c4df80d9f8136fed13b2846f3578588ae",
+            "current": "0cb777d8fd78857caba7a32ea4d082b2ee7577789dd187e4abce4e4c12469f87"
+          },
+          "_redirects": {
+            "previous": "c8c292d0e5fbcd2c12c96bcde2ff2d6b36d805412ff24d108da2ed512d30d50d",
+            "current": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9"
+          }
+        },
+        "human_review_claimed": false
+      }
     }
   ],
   "recapture_evidence": {
-    "kind": "editorial-intent-consolidation",
-    "base_commit": "d542ffd831ec598e5452b718f0606dbaeb2c8a2a",
-    "source_commit": "cc6b495ab7045eda25ff2138dfdd1779e90e3b9d",
+    "kind": "editorial-search-gap-guides",
+    "base_commit": "cc6b495ab7045eda25ff2138dfdd1779e90e3b9d",
+    "source_commit": "1248554987728fc4b7fd33866e9c1efb1bb7d1f1",
     "changed_protected_paths": [
-      "_redirects",
+      "sitemap-index.xml",
+      "sitemap.txt",
       "sitemap.xml"
     ],
     "changed_protected_hashes": {
-      "sitemap.xml": {
-        "previous": "dcace988efd50b1c3270347ecdfd070c4df80d9f8136fed13b2846f3578588ae",
-        "current": "0cb777d8fd78857caba7a32ea4d082b2ee7577789dd187e4abce4e4c12469f87"
+      "sitemap-index.xml": {
+        "previous": "6a3eeb78aca3515a130d7b0f89a49e3cb5acebf2f479c226854bfde62d4649f7",
+        "current": "195a8415b09d16f58115e73f436306970d611acacf40fb7e3743269b5acffea1"
       },
-      "_redirects": {
-        "previous": "c8c292d0e5fbcd2c12c96bcde2ff2d6b36d805412ff24d108da2ed512d30d50d",
-        "current": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9"
+      "sitemap.txt": {
+        "previous": "c5f152f2c25600a1ebb3835df5dec04f70c9a681fdf2715f1a74a7f1b7d9e612",
+        "current": "0352a22004e3a05cdd55ee615f4402673a330b1dcd4eae7e5c76c598d41e1d61"
+      },
+      "sitemap.xml": {
+        "previous": "0cb777d8fd78857caba7a32ea4d082b2ee7577789dd187e4abce4e4c12469f87",
+        "current": "d1dbe87b43bab64cda7759b3517fe1a3739ab5f1a3cd2bcd20dc910daff5ea87"
       }
     },
     "human_review_claimed": false
