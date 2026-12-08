@@ -568,7 +568,7 @@ def render_html(extracts: dict[str, Any]) -> str:
     ]
 
     return html_shell.page_shell(
-        title="Exemplo demonstrativo: recorte de banheiro com quantitativos, orçamento, revisão e compatibilização | CONFENGE",
+        title="Demonstrativo: banheiro com quantitativos e orçamento | CONFENGE",
         description="Exemplo demonstrativo de um recorte de banheiro com quantitativos conferíveis, orçamento hipotético, revisão e compatibilização.",
         canonical_path=PUBLIC_URL,
         robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",

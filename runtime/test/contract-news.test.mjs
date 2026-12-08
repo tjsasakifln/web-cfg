@@ -108,6 +108,10 @@ test('snapshot-backed pagination is crawlable, canonical and bounded; a new atom
     assert.equal(response.status, 200);
     assert.equal((html.match(/<article class="news-card">/g) || []).length, 2);
     assert.ok(html.includes('rel="canonical" href="https://confenge.com.br' + PREFIX + 'pagina/2/"'));
+    const description = page => page.match(/<meta name="description" content="([^"]*)"/)[1];
+    assert.match(description(html), /^Página 2 de 2 das notícias/);
+    assert.ok(html.includes('<p class="news-page-range">Notícias 13 a 14 de 14,'));
+    assert.notEqual(description(html), description(await (await fetch(app.origin + PREFIX)).text()));
     assert.equal((await fetch(app.origin + PREFIX + 'pagina/999/')).status, 404);
     const first = await fetch(app.origin + PREFIX + 'pagina/1/', { redirect: 'manual' });
     assert.equal(first.status, 308);
@@ -265,4 +269,13 @@ test('an empty validated publication is visibly empty and never indexable', asyn
     assert.match(html, /<meta name="robots" content="noindex,follow">/);
     assert.equal((html.match(/<article class="news-card">/g) || []).length, 0);
   } finally { await app.close(); }
+});
+
+test('document titles keep the brand only while the whole title fits 65 characters', async () => {
+  const { documentTitle, TITLE_LIMIT } = await import('../contract-news/render.mjs');
+  assert.equal(documentTitle('Notícias de obras e contratos públicos'), 'Notícias de obras e contratos públicos | CONFENGE');
+  const long = 'Contrato de pavimentação em Paulista traz valor inferior ao cadastrado no PNCP';
+  assert.equal(documentTitle(long), long);
+  assert.ok(documentTitle('x'.repeat(TITLE_LIMIT - 11)).endsWith(' | CONFENGE'));
+  assert.ok(!documentTitle('x'.repeat(TITLE_LIMIT - 10)).endsWith(' | CONFENGE'));
 });
