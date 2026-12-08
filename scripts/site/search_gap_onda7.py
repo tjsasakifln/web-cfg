@@ -103,8 +103,8 @@ GUIDES = [
 <section id="conta">
 <h2>Conta de materiais por m³</h2>
 <p>Com o traço em massa definido pela dosagem (cimento : areia : brita, mais a relação água/cimento), o consumo de cimento por metro cúbico sai da soma dos volumes absolutos de cada material:</p>
-<p><strong>C = (1.000 − ar) ÷ (1/γc + a/γa + p/γp + x)</strong></p>
-<p>C é o consumo de cimento em kg/m³; a, p e x são as quantidades de areia, brita e água por quilo de cimento; γc, γa e γp são as massas específicas do cimento, da areia e da brita em kg/dm³; e o ar aprisionado entra em litros por m³.</p>
+<p><strong>C = (1.000 − ar) ÷ (1/mc + a/ma + p/mp + x)</strong></p>
+<p>C é o consumo de cimento em kg/m³; a, p e x são as quantidades de areia, brita e água por quilo de cimento; mc, ma e mp são as massas específicas do cimento, da areia e da brita em kg/dm³; e o ar aprisionado entra em litros por m³.</p>
 <div class="table-scroll"><table>
 <caption>Exemplo de cálculo para o traço em massa 1 : 2,0 : 3,0 e água/cimento 0,55</caption>
 <thead><tr><th scope="col">Dado ou resultado</th><th scope="col">Valor</th></tr></thead>
@@ -154,10 +154,10 @@ GUIDES = [
         "reason": "Sugestões recorrentes na pesquisa Antares de 07/12/2026 (como ler projeto estrutural, como interpretar projeto de fundação); entrega o roteiro de leitura das pranchas e a decodificação da armadura e leva ao projeto e à revisão técnica.",
         "title": "Como ler um projeto estrutural: pranchas e armaduras",
         "h1": "Como ler um projeto estrutural: locação, formas, armaduras e notas da prancha",
-        "description": "Roteiro para ler um projeto estrutural de concreto armado: a ordem das pranchas, o que cada uma mostra, como decodificar 4 ø 10 c/15 e o que conferir nas notas antes de executar.",
+        "description": "Roteiro para ler um projeto estrutural de concreto armado: a ordem das pranchas, o que cada uma mostra, como decodificar uma posição como N1 4 barras de 10 mm e o que conferir nas notas antes de executar.",
         "image": "/assets/tool-showcase/secao-de-concreto-armado.jpg",
         "image_alt": "Ilustração da ferramenta de seção de concreto armado da CONFENGE",
-        "search": "como ler projeto estrutural como interpretar projeto de fundação planta de forma planta de locação de pilares armação de viga como ler ferragem n1 4 ø 10 c 15 cobrimento fck notas da prancha detalhamento de armadura tabela de aço",
+        "search": "como ler projeto estrutural como interpretar projeto de fundação planta de forma planta de locação de pilares armação de viga como ler ferragem n1 bitola espaçamento c 15 cobrimento fck notas da prancha detalhamento de armadura tabela de aço",
         "toc": [("ordem", "A ordem das pranchas"), ("locacao", "Locação e fundação"), ("formas", "Formas"), ("armacao", "Armação"), ("notas", "Notas da prancha"), ("conferir", "Antes de executar")],
         "body": """
 <section id="ordem">
@@ -183,15 +183,15 @@ GUIDES = [
 </section>
 <section id="armacao">
 <h2>Como decodificar a armação</h2>
-<p>Cada barra tem uma posição numerada (N1, N2…) com quantidade, bitola, espaçamento e comprimento. Alguns exemplos:</p>
+<p>Cada barra tem uma posição numerada (N1, N2…) com quantidade, bitola, espaçamento e comprimento. Na prancha, a bitola vem depois do símbolo de diâmetro, um círculo cortado por um traço; abaixo ele aparece escrito como "diâm.". Alguns exemplos:</p>
 <div class="table-scroll"><table>
 <caption>Leitura das indicações de armadura</caption>
 <thead><tr><th scope="col">Indicação</th><th scope="col">Leitura</th></tr></thead>
 <tbody>
-<tr><th scope="row">N1 – 4 ø 10 – C = 520</th><td>Posição 1: quatro barras de 10 mm com 520 cm de comprimento cada.</td></tr>
-<tr><th scope="row">N5 – 26 ø 5,0 c/15 – C = 108</th><td>Posição 5: 26 estribos de 5 mm a cada 15 cm, com 108 cm de comprimento desenvolvido.</td></tr>
-<tr><th scope="row">N3 – ø 8 c/12 (malha)</th><td>Barras de 8 mm a cada 12 cm na direção indicada pela seta.</td></tr>
-<tr><th scope="row">2 ø 12,5 (porta-estribo)</th><td>Barras de montagem que dão forma à armação; não dispense sem consultar o projetista.</td></tr>
+<tr><th scope="row">N1 – 4 diâm. 10 – C = 520</th><td>Posição 1: quatro barras de 10 mm com 520 cm de comprimento cada.</td></tr>
+<tr><th scope="row">N5 – 26 diâm. 5,0 c/15 – C = 108</th><td>Posição 5: 26 estribos de 5 mm a cada 15 cm, com 108 cm de comprimento desenvolvido.</td></tr>
+<tr><th scope="row">N3 – diâm. 8 c/12 (malha)</th><td>Barras de 8 mm a cada 12 cm na direção indicada pela seta.</td></tr>
+<tr><th scope="row">2 diâm. 12,5 (porta-estribo)</th><td>Barras de montagem que dão forma à armação; não dispense sem consultar o projetista.</td></tr>
 </tbody>
 </table></div>
 <p>O corte da viga mostra onde cada posição fica: barras inferiores para os momentos positivos, superiores sobre os apoios e estribos para o cisalhamento. Ao final da prancha, a tabela de aço soma o peso por bitola. Ela serve para comprar e para conferir a entrega da armação cortada e dobrada.</p>
