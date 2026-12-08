@@ -25,7 +25,7 @@ WA_MESSAGE = (
     "infraestrutura e loteamentos e quero pedir a mesma entrega no meu recorte."
 )
 PAGE_H1 = "Exemplo demonstrativo de quantitativos e revisão para infraestrutura"
-PAGE_TITLE = f"{PAGE_H1} | CONFENGE"
+PAGE_TITLE = "Demonstrativo de quantitativos para infraestrutura | CONFENGE"
 PAGE_DESCRIPTION = (
     "Exemplo demonstrativo de quantitativos e revisão para infraestrutura: "
     "faixa de acesso viário e trecho de drenagem de loteamento, com desenho, "
