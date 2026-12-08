@@ -23,11 +23,14 @@ FUNDACOES = "/projeto-de-fundacoes/"
 ELETRICO = "/projeto-eletrico/"
 REVISAO = "/revisao-tecnica-projetos-engenharia/"
 LAUDO_ESTRUTURAL = "/laudo-estrutural/"
+HIDRO = "/projeto-hidrossanitario/"
 
 PUBLICADO = "2026-12-07"
 PUBLICADO_ROTULO = "7 de dezembro de 2026"
 CONSULTA = "Consulta feita em 7 de dezembro de 2026."
 ABNT = "https://www.abntcatalogo.com.br/"
+IMG_HIDRO = "/assets/og-confenge.jpg"
+IMG_HIDRO_ALT = "CONFENGE Engenharia: inteligência técnica"
 PRYSMIAN = "https://br.prysmian.com/sites/default/files/atoms/files/Guia_de_Dimensionamento-Baixa_Tensao_Rev9.pdf"
 
 
@@ -465,5 +468,137 @@ GUIDES = [
         ),
         "aside": [("/conteudos/queda-de-tensao-calculo/", "Queda de tensão: como calcular"), ("/conteudos/planilha-demanda-eletrica-residencial/", "Planilha de demanda elétrica residencial")],
         "tool_backlinks": [("ferramentas/diagrama-unifilar/index.html", "Na dúvida sobre o disjuntor de cada circuito? Veja <a href=\"/conteudos/como-dimensionar-disjuntor/\">como dimensionar o disjuntor pelo cabo</a>.")],
+    },
+    # ------------------------------------------------------------------ fossa séptica
+    {
+        "slug": "fossa-septica-sumidouro-dimensionamento",
+        "published": PUBLICADO,
+        "published_label": PUBLICADO_ROTULO,
+        "bridge": "projeto-hidrossanitario",
+        "theme": "Instalações hidrossanitárias",
+        "stage": "antes",
+        "reason": "Grupos fossa séptica e sumidouro da pesquisa Antares de 07/12/2026 (43 sugestões sem página); entrega o cálculo pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969, e leva ao projeto hidrossanitário.",
+        "title": "Fossa séptica e sumidouro: dimensionamento pela NBR 17076",
+        "h1": "Fossa séptica e sumidouro: como dimensionar pela NBR 17076:2024",
+        "description": "Como calcular o volume do tanque séptico e a área do sumidouro pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969: fórmula, tabelas, distâncias mínimas e exemplo para uma casa de 5 pessoas.",
+        "image": IMG_HIDRO,
+        "image_alt": IMG_HIDRO_ALT,
+        "search": "fossa séptica e sumidouro como dimensionar tamanho da fossa séptica para 5 pessoas cálculo do volume do tanque séptico nbr 17076 nbr 7229 substituída nbr 13969 sumidouro distância do poço teste de percolação quanto custa fossa séptica biodigestor",
+        "toc": [("norma", "Qual norma vale"), ("volume", "Volume do tanque"), ("exemplo", "Exemplo de 5 pessoas"), ("geometria", "Medidas mínimas"), ("sumidouro", "Sumidouro"), ("distancias", "Distâncias mínimas"), ("fontes", "Fontes")],
+        "body": f"""
+<section id="norma">
+<h2>Qual norma vale</h2>
+<p>A <strong>NBR 17076:2024</strong>, Projeto de sistema de tratamento de esgoto de menor porte, substituiu a NBR 7229, de tanques sépticos, e a NBR 13969, de unidades complementares e disposição final. A edição em vigor é a primeira, de 26 de abril de 2024, com versão corrigida de 6 de maio de 2025. Ela vale para sistemas locais com vazão diária de até 12.000 L e carga orgânica de até 3,80 kg de DBO por dia, ou seja, casas, pequenos condomínios e empreendimentos sem rede coletora.</p>
+<p>A fórmula do tanque séptico tem a mesma estrutura da NBR 7229 e as tabelas residenciais repetem os mesmos valores. No destino do efluente, a nova norma exige sumidouros em uso alternado, com pelo menos duas unidades.</p>
+</section>
+<section id="volume">
+<h2>Volume do tanque séptico</h2>
+<p>O Anexo A da norma calcula o volume útil por:</p>
+<p><strong>V = 1.000 + N × (q × T + K × Lf)</strong></p>
+<p>V é o volume útil em litros; N, o número de pessoas ou unidades; q, a contribuição de esgoto por pessoa e por dia; T, o período de detenção em dias; K, a taxa de acumulação de lodo em dias; Lf, a contribuição de lodo fresco. Os 1.000 L se repetem para cada tanque, quando há tanques em paralelo.</p>
+<div class="table-scroll"><table>
+<caption>Contribuição de esgoto (q) e de lodo fresco (Lf) em residências (NBR 17076, tabela 1)</caption>
+<thead><tr><th scope="col">Ocupação</th><th scope="col">q (L/pessoa/dia)</th><th scope="col">Lf (L/pessoa/dia)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Residência padrão alto</th><td>160</td><td>1</td></tr>
+<tr><th scope="row">Residência padrão médio</th><td>130</td><td>1</td></tr>
+<tr><th scope="row">Residência padrão baixo</th><td>100</td><td>1</td></tr>
+<tr><th scope="row">Área rural</th><td>100</td><td>1</td></tr>
+</tbody>
+</table></div>
+<p>A tabela é o recurso quando não há dado melhor. A norma manda preferir a contribuição informada pela prestadora de saneamento ou 80% do consumo médio de água medido em pelo menos um ano (5.11.3).</p>
+<div class="table-scroll"><table>
+<caption>Período de detenção (T) por contribuição diária (NBR 17076, tabela A.1)</caption>
+<thead><tr><th scope="col">Contribuição diária (L)</th><th scope="col">T (dia)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Até 1.500</th><td>1,00</td></tr>
+<tr><th scope="row">1.501 a 3.000</th><td>0,92</td></tr>
+<tr><th scope="row">3.001 a 4.500</th><td>0,83</td></tr>
+<tr><th scope="row">4.501 a 6.000</th><td>0,75</td></tr>
+<tr><th scope="row">6.001 a 7.500</th><td>0,67</td></tr>
+<tr><th scope="row">7.501 a 9.000</th><td>0,58</td></tr>
+<tr><th scope="row">9.001 a 12.000</th><td>0,50</td></tr>
+</tbody>
+</table></div>
+<div class="table-scroll"><table>
+<caption>Taxa de acumulação de lodo (K), em dias, pelo intervalo entre limpezas e pela temperatura média do mês mais frio (NBR 17076, tabela A.2)</caption>
+<thead><tr><th scope="col">Limpeza a cada</th><th scope="col">até 10 °C</th><th scope="col">10 a 20 °C</th><th scope="col">acima de 20 °C</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 ano</th><td>94</td><td>65</td><td>57</td></tr>
+<tr><th scope="row">2 anos</th><td>134</td><td>105</td><td>97</td></tr>
+<tr><th scope="row">3 anos</th><td>174</td><td>145</td><td>137</td></tr>
+<tr><th scope="row">4 anos</th><td>214</td><td>185</td><td>177</td></tr>
+<tr><th scope="row">5 anos</th><td>254</td><td>225</td><td>217</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="exemplo">
+<h2>Exemplo: casa de padrão médio com 5 pessoas</h2>
+<ol>
+<li><strong>Contribuição diária:</strong> 5 × 130 = 650 L/dia. Até 1.500 L, então T = 1,00 dia.</li>
+<li><strong>Temperatura:</strong> mês mais frio entre 10 e 20 °C, comum no Sul e no Sudeste. Com limpeza anual, K = 65.</li>
+<li><strong>Volume útil:</strong> 1.000 + 5 × (130 × 1,00 + 65 × 1) = 1.975 L, cerca de 2,0 m³.</li>
+<li><strong>Com limpeza a cada 2 anos:</strong> K = 105 e V = 1.000 + 5 × (130 + 105) = 2.175 L. Espaçar a limpeza custa volume.</li>
+<li><strong>Forma:</strong> um tanque cilíndrico de 1,40 m de diâmetro interno com 1,30 m de profundidade útil tem 2,0 m³ e respeita os mínimos da norma.</li>
+</ol>
+<p>O intervalo de limpeza adotado no cálculo precisa constar no projeto (A.6). É ele que diz ao morador quando chamar o caminhão.</p>
+</section>
+<section id="geometria">
+<h2>Medidas mínimas do tanque</h2>
+<ul>
+<li><strong>Profundidade útil:</strong> de 1,20 a 2,20 m para volume até 6 m³; de 1,50 a 2,50 m entre 6 e 10 m³; de 1,80 a 2,80 m acima de 10 m³ (tabela A.3).</li>
+<li><strong>Diâmetro interno mínimo</strong> de 1,10 m; <strong>largura interna mínima</strong> de 0,80 m; tanque retangular com comprimento entre 2 e 4 vezes a largura.</li>
+<li><strong>Entrada e saída</strong> com tês ou septos, tubos desnivelados em 0,10 m e pelo menos 0,30 m entre o nível da água e a laje de cobertura.</li>
+<li><strong>Acesso:</strong> tampa de inspeção de pelo menos 0,60 m sobre a entrada e tubo-guia de 0,15 m para retirar o lodo.</li>
+</ul>
+<p>Água de chuva, de piscina e de lavagem de caixa d'água não podem ir para o sistema (4.7.2).</p>
+</section>
+<section id="sumidouro">
+<h2>Sumidouro</h2>
+<p>O Anexo K dimensiona o sumidouro pela área de infiltração:</p>
+<p><strong>A = Q ÷ Tx</strong></p>
+<p>A é a área de absorção em m²; Q, a vazão diária em m³; e Tx, a taxa de infiltração em m³/m²/dia, obtida no <strong>teste de percolação</strong> feito no terreno (Anexo N). Sem o teste, não há sumidouro dimensionado. Conta a parede lateral abaixo da entrada do efluente mais o fundo.</p>
+<p>Exemplo com taxa hipotética de 0,05 m³/m²/dia, só para mostrar a conta: A = 0,65 ÷ 0,05 = 13 m². Com 1,20 m de diâmetro, o fundo dá 1,13 m² e a parede precisa de 11,87 m², o que pede 3,15 m de altura útil.</p>
+<p>A norma também fixa:</p>
+<ul>
+<li><strong>Uso alternado:</strong> no mínimo dois sumidouros, cada um com 100% da capacidade, ou três com 50%. A troca é recomendada a cada seis meses, no máximo, para o solo recuperar a infiltração.</li>
+<li><strong>Profundidade máxima</strong> de 3,5 m e <strong>diâmetro interno mínimo</strong> de 1,00 m.</li>
+<li><strong>Distância ao lençol:</strong> pelo menos 1,50 m entre o fundo e o nível máximo do aquífero. Abaixo disso, só com avaliação técnica do risco de contaminação.</li>
+<li><strong>Solo arenoso:</strong> camada filtrante de solo menos permeável com pelo menos 0,50 m em volta do sumidouro.</li>
+<li><strong>Afastamentos:</strong> 3 m entre sumidouros, 3 m da fundação das edificações e 5 m de taludes com mais de 20°.</li>
+</ul>
+</section>
+<section id="distancias">
+<h2>Distâncias mínimas do sistema</h2>
+<div class="table-scroll"><table>
+<caption>Distâncias horizontais mínimas do sistema de tratamento (NBR 17076, 5.1.2)</caption>
+<thead><tr><th scope="col">Elemento</th><th scope="col">Distância mínima</th></tr></thead>
+<tbody>
+<tr><th scope="row">Limites do terreno, construções e ramal predial de água</th><td>1,5 m</td></tr>
+<tr><th scope="row">Rede pública de abastecimento de água</th><td>3,0 m</td></tr>
+<tr><th scope="row">Poços freáticos e corpos d'água</th><td>15,0 m</td></tr>
+<tr><th scope="row">Árvores e plantas com raízes que interfiram</th><td>3,0 m</td></tr>
+<tr><th scope="row">Sumidouros e valas de infiltração</th><td>3,0 m</td></tr>
+</tbody>
+</table></div>
+<p>As distâncias contam da face externa dos elementos. Em lote pequeno, onde não cabem, o projeto precisa indicar outra solução técnica (5.1.2.2). O sistema também deve ficar em local de fácil ligação à futura rede coletora da rua.</p>
+</section>
+"""
+        + fontes([
+            (ABNT, "ABNT NBR 17076:2024, Projeto de sistema de tratamento de esgoto de menor porte: requisitos, versão corrigida de 06/05/2025, itens 4.7.2, 5.1.2, 5.11, Anexo A e Anexo K (catálogo ABNT)"),
+        ], "A taxa de infiltração do exemplo de sumidouro é hipotética; a do seu terreno vem do teste de percolação."),
+        "tools": tools_box(
+            "Estime a vazão de esgoto da edificação na",
+            [("/ferramentas/planilhas/esgoto-vazao-contribuicao/", "planilha de vazão de contribuição de esgoto"), ("/ferramentas/planilhas/reservatorio-consumo/", "confira o consumo de água na planilha de reservatório")],
+        ),
+        "decision": decision(
+            "Dimensione o sistema com o teste do seu terreno",
+            "Envie a planta do lote, o número de moradores e, se houver, o teste de percolação. O projeto hidrossanitário dimensiona o tanque, o destino do efluente e as distâncias, com memória de cálculo e detalhes para a obra.",
+            HIDRO, "Ver o projeto hidrossanitário", "guia-fossa-projeto-hidrossanitario",
+            'Sem teste de percolação, a proposta indica o ensaio necessário para dimensionar o sumidouro.',
+            "o esgoto do seu imóvel",
+        ),
+        "aside": [("/conteudos/dimensionamento-caixa-dagua/", "Dimensionamento da caixa d'água"), ("/conteudos/vazao-tubulacao-calculo/", "Vazão em tubulação: como calcular")],
+        "tool_backlinks": [],
     },
 ]

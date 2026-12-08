@@ -1,4 +1,4 @@
-# Demanda de busca pela pesquisa Antares: onda 7 com 5 guias (07/12/2026)
+# Demanda de busca pela pesquisa Antares: onda 7 com 6 guias (07/12/2026)
 
 Decisão: **EXECUTE_NOW** (pedido do fundador em 07/12/2026: aplicar a esteira
 Antares só no que serve ao site, para saber o que está sendo buscado agora em
@@ -44,7 +44,7 @@ pesquisa de demanda, sem roteiro, produção ou publicação em redes:
 | sondagem (19/19, filtradas as de saúde e educação) | **Publicado**: `/conteudos/sondagem-spt-como-ler/` (E4) |
 | fundação de casa (11/15), sapata (22/23), viga baldrame, radier | **Publicado**: `/conteudos/fundacao-de-casa-qual-escolher/` |
 | disjuntor (26/26), quadro de distribuição (26/26) | **Publicado**: `/conteudos/como-dimensionar-disjuntor/` |
-| fossa séptica (22/22), sumidouro (21/21) | **Próximo PR**: a NBR 7229 e a NBR 13969 foram substituídas pela NBR 17076:2024; o guia sai quando os coeficientes da norma vigente forem conferidos no texto (o fundador vai disponibilizar a norma) |
+| fossa séptica (22/22), sumidouro (21/21) | **Publicado**: `/conteudos/fossa-septica-sumidouro-dimensionamento/`, pela NBR 17076:2024, que cancelou e substituiu a NBR 7229 e a NBR 13969 |
 | habite-se (18/18), alvará (7/7) | **Próximo lote** (G6 e G8 da matriz, confirmados em 06/12): dependem de regra municipal; exigem fonte por município |
 | aterramento TN/TT (24/24) | **Próximo lote**: seção ou guia próprio ligado ao projeto elétrico |
 | drywall, steel frame, impermeabilização, porcelanato, pintura | **Não publicar**: intenção de execução (faça você mesmo) sem serviço dono no site |
@@ -58,6 +58,7 @@ pesquisa de demanda, sem roteiro, produção ou publicação em redes:
 | sondagem SPT | leitura do boletim, faixas de compacidade e consistência, limites | `/projeto-de-fundacoes/` | CPT e estacas, pressão na sapata |
 | fundação de casa | quadro de escolha, papel da viga baldrame, declive e umidade, insumos do projeto | `/projeto-de-fundacoes/` | radier, CPT e estacas, pressão na sapata |
 | dimensionar disjuntor | regra Ib ≤ In ≤ Iz, capacidade dos cabos, agrupamento, exemplo do chuveiro, DR | `/projeto-eletrico/` | diagrama unifilar, queda de tensão |
+| fossa séptica e sumidouro | fórmula e tabelas do tanque, exemplo de 5 pessoas, medidas mínimas, área do sumidouro, distâncias | `/projeto-hidrossanitario/` | vazão de esgoto, consumo do reservatório |
 
 ## Fontes conferidas
 
@@ -72,6 +73,12 @@ pesquisa de demanda, sem roteiro, produção ou publicação em redes:
 - **NBR 6484**: ensaio (martelo de 65 kg, queda de 75 cm, N-SPT nos 30 cm
   finais) e tabela de estados da edição de 2001, conferida em material de
   ensino; o guia nomeia a edição.
+- **NBR 17076:2024** (versão corrigida de 06/05/2025, cópia fornecida pelo
+  fundador em 08/12/2026, lida página a página): prefácio (cancela e
+  substitui a NBR 7229:1993 e a NBR 13969), escopo (até 12.000 L/dia e
+  3,80 kg DBO/dia), 4.7.2, 5.1.2, 5.11.3, tabela 1, Anexo A (fórmula, tabelas
+  A.1 a A.3, A.3 a A.6) e Anexo K (K.1, K.3, K.3.1.3 a K.3.1.8, K.3.2). O
+  texto da norma não foi versionado nem reproduzido além dos valores citados.
 - **NBR 8036**: fontes secundárias divergem quanto ao número mínimo de furos;
   o guia não publica números e remete à norma.
 - Contas dos exemplos (consumo de cimento 357,9 kg/m³; rendimento de 0,14 m³
@@ -90,12 +97,12 @@ pesquisa de demanda, sem roteiro, produção ou publicação em redes:
 
 ## Analytics
 
-Linha de base: nenhuma das 5 rotas existe no índice em 07/12/2026. Em D+28
+Linha de base: nenhuma das 6 rotas existe no índice em 07/12/2026. Em D+28
 da indexação: impressões, cliques e posição por rota
 (`search-console-confenge.sh consultar --corte pagina`), cliques nas
 ferramentas e no serviço (`cta_click` com `data-cta-id` `guia-traco-*`,
 `guia-ler-estrutural-*`, `guia-sondagem-*`, `guia-fundacao-casa-*`,
-`guia-disjuntor-*`). Rota sem impressões em 60 dias entra em revisão de
+`guia-disjuntor-*`, `guia-fossa-*`). Rota sem impressões em 60 dias entra em revisão de
 título e conteúdo, não em expansão de volume. Oportunidade, proposta e
 resultado pertencem ao Warmbly.
 
