@@ -485,7 +485,14 @@ def test_conversion_routes_name_price_scope_and_next_step():
     sinapi = (
         ROOT / "conteudos" / "sinapi-desonerado-nao-desonerado" / "index.html"
     ).read_text(encoding="utf-8")
-    assert sinapi.count("Pedir proposta de revisão do orçamento") >= 4
+    assert "Pedir proposta de revisão do orçamento" in sinapi
+    first_review = re.search(r'<aside[^>]*id="cta-pos-resposta".*?</aside>', sinapi, re.S)
+    assert first_review
+    assert "Pedir revisão de planilha e BDI" in first_review[0]
+    assert 'href="/auditoria-orcamento-licitacao/#captura-pilar"' in first_review[0]
+    assert 'data-cta-id="sinapi-orcamento-revisao"' in first_review[0]
+    assert 'data-event-name="service_cta_click"' in first_review[0]
+    assert 'data-origem="/conteudos/sinapi-desonerado-nao-desonerado/"' in first_review[0]
     assert sinapi.count(
         "Quero%20pedir%20uma%20proposta%20de%20revis%C3%A3o%20do%20or%C3%A7amento"
     ) >= 2
