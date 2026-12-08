@@ -622,7 +622,7 @@
         "items": [
           {
             "title": "Espaços e reservas técnicas",
-            "analysis": "Níveis, acessos, passagens, espaços de manutenção e reservas são examinados nas interfaces entre arquitetura, estruturas e instalações.",
+            "analysis": "Níveis, acessos, passagens, espaços de manutenção e reservas são examinados nas interfaces entre arquitetura, estruturas e instalações. No exemplo demonstrativo, a verga de uma janela invadia o espaço da viga em 10 cm na R00. Na R01, a verga foi rebaixada e a folga foi conferida no desenho revisado.",
             "delivery": "Apontamentos localizados, com disciplinas envolvidas e alternativas a decidir."
           },
           {
@@ -640,7 +640,7 @@
           {
             "id": "private-project-coordination",
             "href": "/casos/demonstrativo-projeto-privado/#compatibilizacao",
-            "label": "Exemplo demonstrativo de organização de apontamentos"
+            "label": "Exemplo demonstrativo com cotas e registro da correção"
           }
         ]
       },

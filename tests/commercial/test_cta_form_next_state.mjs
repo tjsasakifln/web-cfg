@@ -41,6 +41,20 @@ assert.deepEqual(residentialPrice.event_semantics, ["cta_click"]);
 assert.match(residentialPrice.actual_receipt, /não registra pedido, pagamento ou recibo/);
 assert.match(fs.readFileSync("projetos-prontos/index.html", "utf8"), /id="monte-seu-projeto"/);
 
+const dossierLinks = report.surfaces
+  .filter((surface) => surface.route === "/ferramentas/checklist-reequilibrio/")
+  .flatMap((surface) => surface.actions)
+  .filter((action) => action.cta_id === "checklist-reequilibrio-ver-dossie");
+assert.equal(dossierLinks.length, 1, "one contextual link from the checklist to the dossier");
+const dossier = dossierLinks[0];
+assert.equal(dossier.href, "/servicos-obras-publicas/#entrega-22");
+assert.equal(dossier.position, "tool_result");
+assert.equal(dossier.stage, "compare");
+assert.deepEqual(dossier.event_semantics, ["cta_click"]);
+assert.match(dossier.actual_receipt, /não emite receipt/);
+assert.match(fs.readFileSync("servicos-obras-publicas/index.html", "utf8"), /id="entrega-22"/);
+
+
 // Navigation is discovery, not a declared form commitment. Exercise the real
 // census with HTML fixtures injected only into reads, leaving repository files
 // untouched. A marker alone must never hide a commercial or external action.

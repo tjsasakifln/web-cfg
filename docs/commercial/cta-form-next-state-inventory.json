@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 312
+    "expected_declared_ctas": 313
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 43,
-    "declared_ctas": 312,
+    "declared_ctas": 313,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -4065,6 +4065,21 @@
           ]
         },
         {
+          "cta_id": "checklist-reequilibrio-ver-dossie",
+          "position": "tool_result",
+          "href": "/servicos-obras-publicas/#entrega-22",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "escopo do Dossiê de Reequilíbrio Econômico-Financeiro",
+          "useful_next_state": "Abre o destino declarado por “escopo do Dossiê de Reequilíbrio Econômico-Financeiro” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "A leitura não é conclusão jurídica, não converte item pendente de conferência em fato e não recebe arquivo; documentos seguem apenas por canal seguro posterior.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "tool-referral-entry-reequilibrio",
           "position": "tool_share",
           "href": "/ferramentas/#programa-indicacao",
@@ -6919,8 +6934,8 @@
           "href": "#monte-seu-projeto",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "Calcular meu projeto ↗",
-          "useful_next_state": "Abre o destino declarado por “Calcular meu projeto ↗” para continuar a decisão.",
+          "current_label": "Calcular por área e disciplina ↗",
+          "useful_next_state": "Abre o destino declarado por “Calcular por área e disciplina ↗” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
