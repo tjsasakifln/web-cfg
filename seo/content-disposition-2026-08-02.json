@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 63,
-    "manter": 143,
+    "manter": 146,
     "consolidar": 4
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2631,6 +2631,30 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Grupos fossa séptica e sumidouro da pesquisa Antares de 07/12/2026 (43 sugestões sem página); entrega o cálculo pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969, e leva ao projeto hidrossanitário."
+    },
+    {
+      "slug": "habite-se-como-tirar",
+      "path": "/conteudos/habite-se-como-tirar/",
+      "title": "Habite-se: o que é, documentos e passo a passo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Grupo habite-se da pesquisa Antares de 07/12/2026 (18 sugestões sem página: como tirar, documentos, quanto custa, casa sem habite-se); entrega o caminho da vistoria à averbação na matrícula e leva aos projetos e documentos técnicos da obra."
+    },
+    {
+      "slug": "alvara-de-construcao-como-tirar",
+      "path": "/conteudos/alvara-de-construcao-como-tirar/",
+      "title": "Alvará de construção: como tirar e o que o projeto precisa",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Grupo alvará da pesquisa Antares de 07/12/2026 (alvará de construção, como tirar, reforma precisa de alvará); entrega a sequência da consulta de viabilidade ao alvará emitido e leva aos projetos para aprovação."
+    },
+    {
+      "slug": "aterramento-eletrico-tn-tt",
+      "path": "/conteudos/aterramento-eletrico-tn-tt/",
+      "title": "Aterramento elétrico: esquemas TN e TT e o fio terra",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Grupo aterramento da pesquisa Antares de 07/12/2026 (24 sugestões sem página: TN-S, TN-C-S, TT, haste, fio terra, neutro e terra); entrega os esquemas e o dimensionamento do condutor de proteção pela NBR 5410 e leva ao projeto elétrico."
     }
   ],
   "notes": [

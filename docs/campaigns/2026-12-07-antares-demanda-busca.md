@@ -1,4 +1,4 @@
-# Demanda de busca pela pesquisa Antares: onda 7 com 6 guias (07/12/2026)
+# Demanda de busca pela pesquisa Antares: ondas 7 e 8 com 9 guias (07 e 08/12/2026)
 
 Decisão: **EXECUTE_NOW** (pedido do fundador em 07/12/2026: aplicar a esteira
 Antares só no que serve ao site, para saber o que está sendo buscado agora em
@@ -11,7 +11,9 @@ impressões por rota em D+28.
 Continuação de `docs/campaigns/2026-12-05-paginas-lacunas-busca.md` e da
 matriz `docs/campaigns/2026-12-06-matriz-estrategia-conteudo.md`. As ondas 1
 a 6 não foram alteradas; esta é a onda 7 do mesmo gerador
-(`scripts/site/search_gap_onda7.py`).
+(`scripts/site/search_gap_onda7.py`). A onda 8 (`scripts/site/search_gap_onda8.py`,
+08/12/2026) publica os três grupos que a onda 7 deixou para o lote seguinte:
+habite-se, alvará de construção e aterramento TN/TT.
 
 ## O que foi usado do Antares
 
@@ -45,8 +47,9 @@ pesquisa de demanda, sem roteiro, produção ou publicação em redes:
 | fundação de casa (11/15), sapata (22/23), viga baldrame, radier | **Publicado**: `/conteudos/fundacao-de-casa-qual-escolher/` |
 | disjuntor (26/26), quadro de distribuição (26/26) | **Publicado**: `/conteudos/como-dimensionar-disjuntor/` |
 | fossa séptica (22/22), sumidouro (21/21) | **Publicado**: `/conteudos/fossa-septica-sumidouro-dimensionamento/`, pela NBR 17076:2024, que cancelou e substituiu a NBR 7229 e a NBR 13969 |
-| habite-se (18/18), alvará (7/7) | **Próximo lote** (G6 e G8 da matriz, confirmados em 06/12): dependem de regra municipal; exigem fonte por município |
-| aterramento TN/TT (24/24) | **Próximo lote**: seção ou guia próprio ligado ao projeto elétrico |
+| habite-se (18/18) | **Publicado na onda 8**: `/conteudos/habite-se-como-tirar/` (G6 da matriz). Caminho geral com fontes federais; documentos, taxas e prazos remetidos ao município |
+| alvará (7/7) | **Publicado na onda 8**: `/conteudos/alvara-de-construcao-como-tirar/` (G8). Parâmetros urbanísticos e sequência do pedido; valores por zona remetidos à lei municipal |
+| aterramento TN/TT (24/24) | **Publicado na onda 8**: `/conteudos/aterramento-eletrico-tn-tt/`, ligado ao projeto elétrico |
 | drywall, steel frame, impermeabilização, porcelanato, pintura | **Não publicar**: intenção de execução (faça você mesmo) sem serviço dono no site |
 
 ## Mapa intenção → página → serviço
@@ -59,6 +62,9 @@ pesquisa de demanda, sem roteiro, produção ou publicação em redes:
 | fundação de casa | quadro de escolha, papel da viga baldrame, declive e umidade, insumos do projeto | `/projeto-de-fundacoes/` | radier, CPT e estacas, pressão na sapata |
 | dimensionar disjuntor | regra Ib ≤ In ≤ Iz, capacidade dos cabos, agrupamento, exemplo do chuveiro, DR | `/projeto-eletrico/` | diagrama unifilar, queda de tensão |
 | fossa séptica e sumidouro | fórmula e tabelas do tanque, exemplo de 5 pessoas, medidas mínimas, área do sumidouro, distâncias | `/projeto-hidrossanitario/` | vazão de esgoto, consumo do reservatório |
+| habite-se (onda 8) | o que a vistoria confere, documentos técnicos, Corpo de Bombeiros, CNO, SERO, CND e averbação, obra diferente do projeto | `/projetos-complementares-engenharia/` e prevenção de incêndio | prontidão técnica (com link de volta), relatório fotográfico |
+| alvará de construção (onda 8) | consulta de viabilidade, parâmetros urbanísticos, pedido, reforma, deveres depois do alvará | `/projetos/` e revisão técnica | organizar pranchas em PDF (com link de volta), medir planta |
+| aterramento TN/TT (onda 8) | letras e esquemas, qual a casa usa, tabela 58, eletrodo nas fundações, condição do TT com DR, erros comuns | `/projeto-eletrico/` e SPDA | diagrama unifilar, queda de tensão; link de volta na ferramenta de energia solar |
 
 ## Fontes conferidas
 
@@ -79,6 +85,22 @@ pesquisa de demanda, sem roteiro, produção ou publicação em redes:
   3,80 kg DBO/dia), 4.7.2, 5.1.2, 5.11.3, tabela 1, Anexo A (fórmula, tabelas
   A.1 a A.3, A.3 a A.6) e Anexo K (K.1, K.3, K.3.1.3 a K.3.1.8, K.3.2). O
   texto da norma não foi versionado nem reproduzido além dos valores citados.
+- **Onda 8, habite-se e alvará**: Constituição, art. 30, VIII; Estatuto da
+  Cidade, art. 41, I; Lei 6.015/1973, arts. 167, II, item 4, e 169 (texto lido
+  no Planalto); Lei 6.496/1977, art. 1º (lido no Planalto); Lei 12.378/2010;
+  Lei 5.194/1966, art. 16; páginas da Receita Federal sobre CNO, CND de obra e
+  o caminho do cadastro à averbação (CNO em até 30 dias do início, IN RFB
+  2.061/2021, art. 18); página do CBMSC com o habite-se pelo e-SCI, citada
+  como exemplo estadual. Nenhum prazo, taxa ou lista municipal foi publicado:
+  a página de alvará de Florianópolis lida era a de funcionamento, e as de São
+  Paulo não confirmaram os nomes dos atos, por isso nenhuma cidade é citada
+  como regra.
+- **Onda 8, aterramento**: tabela 58 da NBR 5410 (seção mínima do PE: S, 16 e
+  S/2) e mínimos do PE fora do conduto (2,5 e 4 mm²) conferidos na reprodução
+  do guia Prysmian; 5.1.2.2.4 (proteção por seccionamento automático) e 6.4
+  (aterramento e equipotencialização) citados pela seção. Os limites de RA do
+  exemplo TT são contas da condição RA × Idn ≤ 50 V. A fonte do site não tem
+  os glifos Ω e Δ: o texto escreve "ohms" e "Idn".
 - **NBR 8036**: fontes secundárias divergem quanto ao número mínimo de furos;
   o guia não publica números e remete à norma.
 - Contas dos exemplos (consumo de cimento 357,9 kg/m³; rendimento de 0,14 m³
@@ -102,14 +124,16 @@ da indexação: impressões, cliques e posição por rota
 (`search-console-confenge.sh consultar --corte pagina`), cliques nas
 ferramentas e no serviço (`cta_click` com `data-cta-id` `guia-traco-*`,
 `guia-ler-estrutural-*`, `guia-sondagem-*`, `guia-fundacao-casa-*`,
-`guia-disjuntor-*`, `guia-fossa-*`). Rota sem impressões em 60 dias entra em revisão de
+`guia-disjuntor-*`, `guia-fossa-*`; na onda 8, `guia-habite-se-*`,
+`guia-alvara-*` e `guia-aterramento-*`). Linha de base da onda 8: nenhuma das 3 rotas
+existe no índice em 08/12/2026. Rota sem impressões em 60 dias entra em revisão de
 título e conteúdo, não em expansão de volume. Oportunidade, proposta e
 resultado pertencem ao Warmbly.
 
 ## Rollback
 
 Reverter o merge. Para retirar um guia isolado: remover o dicionário de
-`search_gap_onda7.py`, apagar a pasta em `conteudos/`, o card do diretório,
+`search_gap_onda7.py` ou `search_gap_onda8.py`, apagar a pasta em `conteudos/`, o card do diretório,
 o parágrafo de guia relacionado na ferramenta e as entradas dos inventários.
 Rota retirada responde 410 ou redireciona ao guia mais próximo do tema, nunca
 à home.

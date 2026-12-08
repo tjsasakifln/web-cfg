@@ -40,10 +40,12 @@ https://confenge.com.br/conflitos/
 https://confenge.com.br/conteudos/
 https://confenge.com.br/conteudos/aditivo-empreitada-por-preco-global/
 https://confenge.com.br/conteudos/administracao-local-orcamento-obra-publica/
+https://confenge.com.br/conteudos/alvara-de-construcao-como-tirar/
 https://confenge.com.br/conteudos/apr-analise-preliminar-de-risco/
 https://confenge.com.br/conteudos/arquivo-dxf-o-que-e/
 https://confenge.com.br/conteudos/arquivo-step-como-abrir/
 https://confenge.com.br/conteudos/art-crea-o-que-e/
+https://confenge.com.br/conteudos/aterramento-eletrico-tn-tt/
 https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/
 https://confenge.com.br/conteudos/atraso-obra-culpa-administracao/
 https://confenge.com.br/conteudos/atraso-pagamento-contrato-publico-suspender/
@@ -109,6 +111,7 @@ https://confenge.com.br/conteudos/geojson-o-que-e/
 https://confenge.com.br/conteudos/georreferenciamento-de-imovel/
 https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/
 https://confenge.com.br/conteudos/glosa-por-qualidade-obra-publica/
+https://confenge.com.br/conteudos/habite-se-como-tirar/
 https://confenge.com.br/conteudos/ifc-para-dwg/
 https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/
 https://confenge.com.br/conteudos/impugnacao-laudo-pericial-engenharia/
