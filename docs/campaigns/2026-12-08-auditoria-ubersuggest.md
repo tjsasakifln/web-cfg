@@ -67,3 +67,32 @@ duplicidade sobem o CTR das rotas afetadas e a nota do Ubersuggest.
 
 ADR afetada: nenhuma fronteira cruzada (ADR-STRAT-002 superfície única;
 família editorial e comercial existentes).
+
+## Resultado em produção (09/12/2026)
+
+Merge do #988 em 08/12 (`38fca6216`). O primeiro release falhou no gate de
+evidência de execução, que leu como `None` o passo de exportação já concluído
+com sucesso; a reexecução dos jobs que falharam passou e promoveu o pacote
+(run 48078411979).
+
+Conferido no HTML ao vivo: títulos novos das oito páginas estáticas;
+descrição própria e parágrafo `news-page-range` na página 2 das notícias;
+títulos de notícia acima de 65 caracteres sem o sufixo da marca.
+
+Reauditoria do Ubersuggest com recrawl, 415 URLs rastreadas:
+
+| Item | 08/12 | 09/12 |
+|---|---|---|
+| Nota geral | 82 | 83 |
+| `duplicate_meta_descriptions` | 2 | 0 |
+| `content_count_words` | 1 | 0 |
+| `title_short` | 3 | 0 |
+| `title_long` | 86 | 80 |
+| `page_allowed` (noindex intencional) | 50 | 50 |
+| `seo_non_friendly_url` + comprimento | 21 + 1 | 21 + 1 |
+
+`title_long` segue alto porque o Ubersuggest marca todo título acima de 65
+caracteres: os títulos editoriais das notícias passam desse limite mesmo sem
+a marca, e os títulos de 66 a 72 caracteres ficaram fora deste lote, assim
+como a análise de reajuste INCC, as páginas jurídicas do B2G e a matriz de
+riscos. Próxima leitura: CTR por rota no Search Console em D+28 (05/01/2027).
