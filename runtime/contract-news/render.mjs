@@ -22,6 +22,63 @@ export const sortedArticles = articles => [...articles].sort((a, b) => Date.pars
 // Títulos até 65 caracteres levam a marca; nos maiores o Google já mostra o nome do site e a marca só empurraria o assunto para o corte.
 export const TITLE_LIMIT = 65;
 export const documentTitle = title => (title + ' | CONFENGE').length <= TITLE_LIMIT ? title + ' | CONFENGE' : title;
+// Short search titles for the news routes flagged in the 09/12/2026 audit.
+// Match both slug and published headline so a later editorial change expires the
+// override. Other stories keep their full headline instead of automatic truncation.
+const SEARCH_TITLE_OVERRIDES = new Map([
+  ['construcao-da-praca-do-produtor-em-benedito-leite-4b3c4b9e61ff3537', [
+    'Praça do Produtor em Benedito Leite tem estimativa contratual abaixo do valor no PNCP',
+    'Praça do Produtor em Benedito Leite: estimativa diverge do PNCP',
+  ]],
+  ['divergencia-no-valor-da-pavimentacao-de-ruas-em-paulista-331e95542969dcca', [
+    'Contrato de pavimentação em Paulista traz valor inferior ao cadastrado no PNCP',
+    'Pavimentação em Paulista: contrato tem valor menor que no PNCP',
+  ]],
+  ['duplicacao-e-restauracao-da-pr-em-guarapuava-157fdd16e8a71f85', [
+    'DER/PR contrata projetos e obras para duplicar trecho da PR-170 em Guarapuava',
+    'DER/PR contrata duplicação da PR-170 em Guarapuava',
+  ]],
+  ['escopo-da-obra-esportiva-contratada-pelo-ciminas-em-vicosa-4845ac2131c44fa6', [
+    'Cláusulas divergem sobre obra esportiva em contrato do CIMINAS para Viçosa',
+    'Cláusulas do CIMINAS divergem sobre obra esportiva em Viçosa',
+  ]],
+  ['estudos-e-modelagem-de-projetos-de-parceria-em-sao-paulo-a35d567928507741', [
+    'São Paulo contrata estudos para parcerias em saneamento, transporte e parques',
+    'SP: estudos para parcerias em saneamento, transporte e parques',
+  ]],
+  ['fornecimento-de-gas-canalizado-a-escolas-estaduais-paulistas-1a79dcad14e09bd7', [
+    'Fundação contrata Comgás para fornecer gás canalizado a escolas estaduais de SP',
+    'Comgás: contrato de gás canalizado para escolas estaduais de SP',
+  ]],
+  ['obras-de-drenagem-e-revitalizacao-urbana-em-cariacica-c406a8488c8025ba', [
+    'Cariacica reúne drenagem e recuperação de vias em contrato para 14 regiões',
+    'Cariacica contrata drenagem e recuperação de vias em 14 regiões',
+  ]],
+  ['pavimentacao-e-drenagem-no-centro-de-santa-helena-de-minas-cdda862c36b30896', [
+    'CIMINAS contrata pavimentação com blocos e drenagem em Santa Helena de Minas',
+    'CIMINAS contrata pavimentação e drenagem em Santa Helena de Minas',
+  ]],
+  ['restauracao-asfaltica-de-vias-em-barcarena-1d33c6a9348af647', [
+    'Barcarena emite ordem para restaurar vias com divergência no prazo de execução',
+    'Restauração de vias em Barcarena tem prazo divergente',
+  ]],
+  ['revitalizacao-da-praca-do-loteamento-boa-vista-em-conquista-5c5110916e4d7090', [
+    'CIMINAS contrata revitalização da Praça do Loteamento Boa Vista, em Conquista',
+    'Conquista: revitalização da praça do Loteamento Boa Vista',
+  ]],
+  ['revitalizacao-e-melhoria-de-pracas-canteiros-passeios-logradouros-e-demais-espacos-publico-bc4185bb6865f0de', [
+    'CIMINAS contrata iluminação do Cemitério Madre Paulina em Conquista',
+    'Conquista: contrato de iluminação do Cemitério Madre Paulina',
+  ]],
+  ['valor-do-contrato-de-pavimentacao-em-boa-hora-b15bf8977a930230', [
+    'Pavimentação de Boa Hora tem valores divergentes no contrato e no PNCP',
+    'Pavimentação em Boa Hora: valor do contrato diverge do PNCP',
+  ]],
+]);
+function articleSearchTitle(article) {
+  const [headline, searchTitle] = SEARCH_TITLE_OVERRIDES.get(article.slug) || [];
+  return headline === article.title ? searchTitle : article.title;
+}
 const serialized = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
 export function money(value) {
@@ -72,7 +129,7 @@ function shell({ title, description, path, main, graph = [], article, noindex = 
   const crumb = breadcrumb(path, article ? article.title : title, Boolean(article));
   const organization = { '@type': 'Organization', '@id': ORIGIN + '/#organization', name: 'CONFENGE', url: ORIGIN + '/', logo: ORIGIN + '/assets/logo-confenge.png' };
   const jsonld = serialized({ '@context': 'https://schema.org', '@graph': [organization, crumb.data, ...graph] });
-  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(documentTitle(title))}</title><meta name="description" content="${e(description)}"><meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}"><meta name="author" content="CONFENGE"><meta name="theme-color" content="#061a33"><link rel="canonical" href="${ORIGIN + e(path)}"><link rel="icon" href="/favicon.ico"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo-var-latin-b19be0f7.woff2" crossorigin="anonymous"/><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/editorial.css"><link rel="stylesheet" href="/assets/css/contract-news.css"><link rel="alternate" type="application/rss+xml" title="Notícias de contratos públicos CONFENGE" href="${PREFIX}feed.xml"><meta property="og:type" content="${article ? 'article' : 'website'}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="CONFENGE"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${ORIGIN + e(path)}"><meta property="og:image" content="${ORIGIN + BRAND_IMAGE}"><meta property="og:image:alt" content="CONFENGE Engenharia e Inteligência Técnica"><meta name="twitter:card" content="summary_large_image">${article ? `<meta property="article:published_time" content="${e(article.published_at)}"><meta property="article:modified_time" content="${e(article.modified_at)}">` : ''}<script type="application/ld+json">${jsonld}</script><script defer src="/script.js"></script><script defer src="/assets/js/contract-news.js"></script></head><body class="news-page" data-content-cluster="noticias-contratos-publicos" data-route-family="noticias-contratos-publicos" data-asset-family="editorial" data-asset-id="${article ? assetId(article) : 'contract-news-hub'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${header()}<main id="conteudo" class="news-main"><div class="container">${crumb.html}${main}</div></main>${footer()}</body></html>`;
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(documentTitle(article ? articleSearchTitle(article) : title))}</title><meta name="description" content="${e(description)}"><meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}"><meta name="author" content="CONFENGE"><meta name="theme-color" content="#061a33"><link rel="canonical" href="${ORIGIN + e(path)}"><link rel="icon" href="/favicon.ico"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo-var-latin-b19be0f7.woff2" crossorigin="anonymous"/><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/editorial.css"><link rel="stylesheet" href="/assets/css/contract-news.css"><link rel="alternate" type="application/rss+xml" title="Notícias de contratos públicos CONFENGE" href="${PREFIX}feed.xml"><meta property="og:type" content="${article ? 'article' : 'website'}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="CONFENGE"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${ORIGIN + e(path)}"><meta property="og:image" content="${ORIGIN + BRAND_IMAGE}"><meta property="og:image:alt" content="CONFENGE Engenharia e Inteligência Técnica"><meta name="twitter:card" content="summary_large_image">${article ? `<meta property="article:published_time" content="${e(article.published_at)}"><meta property="article:modified_time" content="${e(article.modified_at)}">` : ''}<script type="application/ld+json">${jsonld}</script><script defer src="/script.js"></script><script defer src="/assets/js/contract-news.js"></script></head><body class="news-page" data-content-cluster="noticias-contratos-publicos" data-route-family="noticias-contratos-publicos" data-asset-family="editorial" data-asset-id="${article ? assetId(article) : 'contract-news-hub'}"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>${header()}<main id="conteudo" class="news-main"><div class="container">${crumb.html}${main}</div></main>${footer()}</body></html>`;
   const navAssets = '<link rel="stylesheet" href="/assets/portal/public-nav.css"><script defer src="/assets/portal/public-nav.js"></script>';
   return { html: html.replace("</head>", navAssets + "</head>"), jsonld };
 }

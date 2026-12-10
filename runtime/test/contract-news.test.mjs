@@ -279,3 +279,27 @@ test('document titles keep the brand only while the whole title fits 65 characte
   assert.ok(documentTitle('x'.repeat(TITLE_LIMIT - 11)).endsWith(' | CONFENGE'));
   assert.ok(!documentTitle('x'.repeat(TITLE_LIMIT - 10)).endsWith(' | CONFENGE'));
 });
+
+test('short search title is scoped to its article URL and published headline', () => {
+  const item = article(1, {
+    slug: 'divergencia-no-valor-da-pavimentacao-de-ruas-em-paulista-331e95542969dcca',
+    title: 'Contrato de pavimentação em Paulista traz valor inferior ao cadastrado no PNCP',
+  });
+  const short = 'Pavimentação em Paulista: contrato tem valor menor que no PNCP';
+  const titleOf = html => html.match(/<title>([^<]+)<\/title>/)[1];
+  const rendered = renderArticle(item).html;
+  assert.equal(titleOf(rendered), short);
+  assert.ok(short.length <= 65);
+  assert.ok(rendered.includes(`<h1>${item.title}</h1>`));
+  assert.ok(rendered.includes(`<meta property="og:title" content="${item.title}">`));
+  assert.ok(rendered.includes(`<link rel="canonical" href="https://confenge.com.br${PREFIX}${item.slug}/">`));
+  const graph = JSON.parse(rendered.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+  assert.equal(graph.find(row => row['@type'] === 'NewsArticle').headline, item.title);
+  const snapshot = publication([item]);
+  assert.ok(renderFeed(snapshot).includes(`<item><title>${item.title}</title>`));
+  assert.ok(renderSitemap(snapshot, { news: true, now: NOW }).includes(`<news:title>${item.title}</news:title>`));
+
+  const revised = item.title + ' segundo o extrato atualizado';
+  assert.equal(titleOf(renderArticle({ ...item, title: revised }).html), revised);
+  assert.equal(titleOf(renderArticle({ ...item, slug: 'outro-contrato-de-pavimentacao' }).html), item.title);
+});
