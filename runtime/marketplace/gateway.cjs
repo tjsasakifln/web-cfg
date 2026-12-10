@@ -3,6 +3,7 @@
 // CONFENGE's same-origin boundary for the pinned Mercur 2.4.1 API. The
 // marketplace owns accounts and transactions; this process holds no ledger.
 const { createCipheriv, createDecipheriv, randomBytes, createHash, createHmac, timingSafeEqual } = require('node:crypto');
+const { profilePath } = require('./profile-path.cjs');
 
 const TERMS_VERSION = 'marketplace-engenharia-v1';
 const MAX_BODY = 24 * 1024;
@@ -56,7 +57,7 @@ function safeReview(review) {
 }
 function safeProvider(provider, { privateView = false } = {}) {
   ensure(object(provider) && ID.test(provider.id || '') && typeof provider.name === 'string', 'INVALID_UPSTREAM_RESPONSE', 502);
-  const result = { id: provider.id, name: publicText(provider.name, 160), handle: publicText(provider.handle, 160),
+  const result = { id: provider.id, name: publicText(provider.name, 160), handle: publicText(provider.handle, 160), public_path: profilePath(provider),
     description: publicText(provider.description, 4000), logo: publicUrl(provider.logo), website_url: publicUrl(provider.website_url),
     profile: safeProfile(provider.profile),
     rating: Number.isFinite(provider.rating) && provider.rating >= 1 && provider.rating <= 5 ? provider.rating : null,
@@ -65,6 +66,7 @@ function safeProvider(provider, { privateView = false } = {}) {
   if (privateView) {
     result.status = publicText(provider.status, 60);
     result.verified = provider.verified === true;
+    if (['none', 'pending', 'active'].includes(provider.payouts)) result.payouts = provider.payouts;
     result.email = publicText(provider.email, 254);
     result.phone = publicText(provider.phone, 40);
   }
@@ -245,7 +247,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
         // messages. Unrecognized, malformed or oversized errors stay generic.
         try {
           const problem = await readResponse(response);
-          if (['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED'].includes(problem.error)) code = problem.error;
+          if (['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED', 'PROVIDER_PAYMENT_UNAVAILABLE', 'PROVIDER_UNAVAILABLE', 'SPECIALTY_UNAVAILABLE'].includes(problem.error)) code = problem.error;
         } catch { response.body?.cancel().catch(() => {}); /* Keep the bounded generic error. */ }
       } else response.body?.cancel().catch(() => {});
       throw new GatewayError(code, status);

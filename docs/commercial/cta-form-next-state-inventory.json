@@ -7931,6 +7931,24 @@
     },
     {
       "route": "/profissionais/",
+      "form_id": "market-forgot-form",
+      "form_class": "market-form",
+      "kind": "tool_form",
+      "action": "/api/web/engineering-marketplace",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/profissionais/",
+      "form_id": "market-reset-form",
+      "form_class": "market-form",
+      "kind": "tool_form",
+      "action": "/api/web/engineering-marketplace",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/profissionais/",
       "form_id": "market-seller-select-form",
       "form_class": "market-form market-select-seller",
       "kind": "tool_form",

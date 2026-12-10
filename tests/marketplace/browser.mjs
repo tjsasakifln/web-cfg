@@ -341,6 +341,9 @@ try {
   await page.click('.market-empty--catalog a.button-primary');
   assert.equal(new URL(page.url()).hash, '#contratar');
   await visible(intake);
+  // The anchor scrolls smoothly; a click aimed mid-scroll lands elsewhere.
+  await page.evaluate(() => document.querySelector('.market-empty--catalog button').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.evaluate(async () => { let last; do { last = scrollY; await new Promise(resolve => setTimeout(resolve, 150)); } while (scrollY !== last); });
   await page.click('.market-empty--catalog button');
   assert.equal(await page.$eval('#market-tab-account', node => node.getAttribute('aria-selected')), 'true', 'Empty catalog invites professionals to register');
   assert.equal(await page.$eval('#market-auth-form input[value=provider]', node => node.checked), true);

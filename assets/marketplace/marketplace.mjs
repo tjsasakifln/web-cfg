@@ -41,6 +41,9 @@ const ERRORS = {
   ADDITIONAL_VERIFICATION_REQUIRED: 'Sua conta precisa de uma verificação adicional. Procure a equipe CONFENGE para concluir o acesso.',
   PROPOSAL_EXPIRED: 'O prazo desta proposta venceu. Solicite uma proposta atualizada antes de contratar.',
   COMMISSION_CHANGED: 'A comissão mudou desde a sua consulta. Recarregue esta página e confira as condições antes de enviar a proposta novamente.',
+  PROVIDER_PAYMENT_UNAVAILABLE: 'O profissional ainda está configurando os recebimentos. Sua proposta aceita continua registrada e você pode pagar assim que ele concluir.',
+  PROVIDER_UNAVAILABLE: 'Este profissional não está disponível no momento. Escolha outro perfil ou envie sua demanda à CONFENGE.',
+  SPECIALTY_UNAVAILABLE: 'Este profissional não atende o tipo de necessidade escolhido. Selecione uma das áreas do perfil.',
   PAYMENT_RECONCILIATION_REQUIRED: 'A tentativa de pagamento anterior precisa ser conferida. A equipe CONFENGE pode ajudar a confirmar a situação antes de uma nova cobrança.',
 };
 const $ = selector => document.querySelector(selector);
@@ -330,7 +333,9 @@ async function loadProviders(offset = 0) {
 function renderProviderCard(provider) {
   if (!provider || typeof provider.id !== 'string' || typeof provider.name !== 'string') return;
   const card = node('article', null, 'market-provider-card');
-  const details = node('div'); details.append(node('h3', provider.name), node('p', [locationLabel(provider.profile), modalityLabel(provider.profile)].filter(Boolean).join(' · '), 'market-small'));
+  const details = node('div'), heading = node('h3'), path = publicProfilePath(provider);
+  if (path) { const link = node('a', provider.name); link.href = path; heading.append(link); } else heading.textContent = provider.name;
+  details.append(heading, node('p', [locationLabel(provider.profile), modalityLabel(provider.profile)].filter(Boolean).join(' · '), 'market-small'));
   if (provider.description) details.append(node('p', provider.description.length > 240 ? `${provider.description.slice(0, 237)}…` : provider.description));
   const list = node('ul', null, 'market-specialty-list');
   for (const value of provider.profile?.specialties || []) if (INTENT_NAMES.has(value)) list.append(node('li', INTENT_NAMES.get(value)));
@@ -421,7 +426,7 @@ async function loadProfile() {
     const data = await api('vendor-profile');
     if (epoch !== state.epoch || sequence !== state.profileSequence) return;
     if (!data.provider || data.provider.id !== session.seller.id) throw new ApiError('INVALID_UPSTREAM_RESPONSE', 502);
-    populateProfile(data.provider); state.profileLoaded = true; $('#market-profile-form > fieldset').disabled = false; status($('#market-profile-load-status'));
+    populateProfile(data.provider); showPayouts(data.provider); state.profileLoaded = true; $('#market-profile-form > fieldset').disabled = false; status($('#market-profile-load-status'));
   } catch (error) { if (epoch !== state.epoch || sequence !== state.profileSequence) return; status($('#market-profile-load-status'), errorMessage(error), 'error'); expireSession(error); }
 }
 function populateProfile(provider) {
@@ -433,6 +438,15 @@ function populateProfile(provider) {
   for (const key of ['modalities','specialties']) for (const input of form.querySelectorAll(`input[name="${key}"]`)) input.checked = Array.isArray(profile[key]) && profile[key].includes(input.value);
   form.elements.namedItem('consent').checked = false;
   showProfileVisibility(provider);
+}
+// Payout readiness comes from the private profile, never from the return URL.
+function showPayouts(provider) {
+  if (!state.paymentsEnabled || !provider?.payouts) return;
+  const done = provider.payouts === 'active';
+  status($('#market-connect-status'), { active: 'Recebimentos prontos. Seus clientes já podem pagar as propostas aceitas.',
+    pending: 'Cadastro de recebimentos em andamento. Conclua os dados pedidos pelo parceiro de pagamentos ou aguarde a análise.',
+    none: 'Configure os recebimentos antes de aceitar o primeiro serviço. O cliente só consegue pagar depois desta etapa.' }[provider.payouts], done ? 'success' : 'info');
+  $('#market-connect').textContent = done ? 'Atualizar recebimentos' : provider.payouts === 'pending' ? 'Continuar a configuração' : 'Configurar recebimentos';
 }
 function showProfileVisibility(provider) {
   const submitted = Boolean(provider.profile?.registration && provider.profile?.specialties?.length);
@@ -449,12 +463,15 @@ function showProfileVisibility(provider) {
   status($('#market-profile-visibility'), published ? 'Seu perfil está publicado na busca.'
     : submitted ? 'Perfil em revisão. Ele aparece na busca depois da aprovação.'
       : 'Preencha os dados profissionais abaixo e envie o perfil para revisão.');
-  setProfileShareLink(published ? provider.id : null);
+  setProfileShareLink(published ? provider.id : null, publicProfilePath(provider));
 }
-function setProfileShareLink(id) {
+function publicProfilePath(provider) {
+  return /^\/profissionais\/perfil\/[a-z0-9-]{1,100}\/$/.test(provider?.public_path || '') ? provider.public_path : null;
+}
+function setProfileShareLink(id, path) {
   const link = $('#market-profile-public-link');
   if (!link) return;
-  const href = id && PUBLIC_PROFILE_ID.test(id) ? `/profissionais/${PROFILE_HASH}${id}` : '';
+  const href = id && PUBLIC_PROFILE_ID.test(id) ? path || `/profissionais/${PROFILE_HASH}${id}` : '';
   if (href) link.setAttribute('href', href); else link.removeAttribute('href');
   $('#market-profile-sharing').hidden = !href;
   const fallback = $('#market-profile-copy-fallback');

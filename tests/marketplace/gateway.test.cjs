@@ -253,7 +253,7 @@ test('quotes carry the commission displayed to the professional and reject missi
 });
 
 test('only explicitly safe engineering conflict codes cross the boundary', async () => {
-  for (const code of ['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED', 'private_database_password']) {
+  for (const code of ['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED', 'PROVIDER_PAYMENT_UNAVAILABLE', 'private_database_password']) {
     const app = fixture(call => call.path === '/store/engineering/requests/req_fixture' ? json({ error: code, message: 'internal secret' }, 409) : null);
     const cookie = await app.login();
     const response = await app.api(event('request-action', { method: 'POST', cookie, body: { id: 'req_fixture', action: 'accept', revision: 1 } }));
@@ -264,11 +264,13 @@ test('only explicitly safe engineering conflict codes cross the boundary', async
 });
 
 test('private provider profile carries verification status without allowing self-approval', async () => {
-  const app = fixture(call => call.path === '/vendor/engineering/profile' ? json({ provider: { ...seller, verified: false } }) : null);
+  const app = fixture(call => call.path === '/vendor/engineering/profile' ? json({ provider: { ...seller, verified: false, payouts: 'pending', payout_account: 'acct_private' } }) : null);
   const cookie = await app.login('provider');
   const response = await app.api(event('vendor-profile', { cookie }));
   assert.equal(data(response).provider.status, 'open');
   assert.equal(data(response).provider.verified, false);
+  assert.equal(data(response).provider.payouts, 'pending');
+  assert.doesNotMatch(response.body, /acct_private/);
 });
 
 test('checkout and onboarding only return URLs of their exact Stripe hosts', async () => {

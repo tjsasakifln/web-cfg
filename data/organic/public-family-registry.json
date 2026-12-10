@@ -60,6 +60,24 @@
       "note": "Indexável por decisão do fundador de 2026-11-26 (emenda ao ADR-MARKETPLACE-001): página dirigida primeiro ao cadastro de profissionais e, para o cliente, à triagem técnica. Pagamento online só é anunciado com paymentsEnabled=true. A indexação não autoriza preço, percentual de comissão, contagem de profissionais nem avaliações não comprovados. Reversão conforme a emenda."
     },
     {
+      "id": "marketplace-perfis",
+      "visitor_job": "Cliente: conhecer um profissional aprovado de engenharia ou arquitetura, conferir áreas, local e registro informado e pedir uma proposta.",
+      "profile": "commercial_content",
+      "terminal_action": "capture_form_or_whatsapp",
+      "match": {
+        "prefix": "/profissionais/perfil/"
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-12-10",
+      "owner_issue": 861,
+      "debt": [],
+      "note": "Páginas servidas pelo runtime a partir da listagem pública da plataforma: só perfis abertos e aprovados pela operação. Perfil retirado responde 404; descrição curta fica noindex e fora do sitemap. O censo estático não inclui essas rotas; o contrato é verificado em tests/marketplace/profiles.test.cjs. A ação terminal leva ao pedido de proposta em /profissionais/ ou ao formulário de demanda."
+    },
+    {
       "id": "radar-mercado-publico",
       "visitor_job": "Investigar demanda pública contratada por objeto, órgão, fornecedor e fim de vigência registrado, com acesso às fontes e continuidade em pesquisa sob encomenda.",
       "profile": "commercial_content",
