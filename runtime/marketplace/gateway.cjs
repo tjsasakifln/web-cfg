@@ -18,7 +18,7 @@ const HEADERS = Object.freeze({
 });
 const METHODS = Object.freeze({
   config: ['GET'], providers: ['GET'], provider: ['GET'], session: ['GET'],
-  login: ['POST'], register: ['POST'], logout: ['POST'], 'select-seller': ['POST'],
+  login: ['POST'], register: ['POST'], logout: ['POST'], 'password-forgot': ['POST'], 'password-reset': ['POST'], 'select-seller': ['POST'],
   'vendor-profile': ['GET', 'POST'], requests: ['GET'], request: ['POST'],
   'request-action': ['POST'], checkout: ['POST'], connect: ['POST'],
 });
@@ -199,11 +199,21 @@ async function readResponse(response) {
   catch (e) { if (e instanceof GatewayError) throw e; throw new GatewayError('INVALID_UPSTREAM_RESPONSE', 502); }
 }
 
-function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fetch, clock = Date.now } = {}) {
+function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fetch, clock = Date.now, pause = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
   const attempts = new Map();
+  const resetRequests = new Map();
+  // Three messages per account address each hour, whichever network asks.
+  function mayMailReset(key) {
+    const now = clock();
+    const recent = (resetRequests.get(key) || []).filter(at => now - at < 3_600_000);
+    if (recent.length >= 3) return false;
+    if (!resetRequests.has(key) && resetRequests.size >= 5000) resetRequests.delete(resetRequests.keys().next().value);
+    resetRequests.set(key, [...recent, now]);
+    return true;
+  }
   function limit(event, op) {
     const identity = event.requestContext?.identity?.sourceIp || 'unavailable';
-    const auth = op === 'login' || op === 'register';
+    const auth = ['login', 'register', 'password-forgot', 'password-reset'].includes(op);
     const key = createHash('sha256').update(`${identity}:${auth ? 'auth' : event.httpMethod}`).digest('hex');
     const now = clock(), period = auth ? 15 * 60_000 : 60_000;
     let item = attempts.get(key);
@@ -213,7 +223,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
     }
     ensure(++item.count <= (auth ? 12 : event.httpMethod === 'GET' ? 120 : 30), 'TOO_MANY_REQUESTS', 429);
   }
-  async function upstream(config, path, { method = 'GET', body, session, token } = {}) {
+  async function upstream(config, path, { method = 'GET', body, session, token, receipt = true } = {}) {
     // Every path comes from a branch below, never from a client URL or header.
     ensure(/^\/(?:store|vendor|auth)\/[a-zA-Z0-9_/?=,%&.+-]+$/.test(path), 'INVALID_REQUEST', 400);
     const headers = { Accept: 'application/json', 'x-publishable-api-key': config.publishableKey, 'x-confenge-gateway-key': config.gatewayKey };
@@ -240,6 +250,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
       } else response.body?.cancel().catch(() => {});
       throw new GatewayError(code, status);
     }
+    if (!receipt) { await response.body?.cancel().catch(() => {}); return null; }
     return readResponse(response);
   }
   // Operator alert: without it a submitted profile or request waits unseen in a
@@ -364,6 +375,33 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
         const session = { token: authenticated.token, role: input.role };
         const data = await account(config, session);
         return reply(op === 'register' ? 201 : 200, data, { 'Set-Cookie': sealSession(config, session, clock()) });
+      }
+      if (op === 'password-forgot') {
+        const input = readBody(event); only(input, ['role', 'email']);
+        ensure(['customer', 'provider'].includes(input.role), 'INVALID_REQUEST', 422);
+        const email = string(input.email, 254).toLowerCase();
+        ensure(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'INVALID_REQUEST', 422);
+        const key = createHash('sha256').update(`${input.role}:${email}`).digest('hex');
+        // Same answer and a floor on its duration, so neither reveals whether
+        // the address has an account. The native token lasts 15 minutes.
+        const actor = input.role === 'provider' ? 'member' : 'customer';
+        await Promise.all([pause(700), mayMailReset(key)
+          ? upstream(config, `/auth/${actor}/emailpass/reset-password`, { method: 'POST', body: { identifier: email }, receipt: false }) : null]);
+        return reply(200, { requested: true });
+      }
+      if (op === 'password-reset') {
+        const input = readBody(event); only(input, ['role', 'token', 'password']);
+        ensure(['customer', 'provider'].includes(input.role) && validToken(input.token), 'RESET_LINK_INVALID', 422);
+        ensure(typeof input.password === 'string' && input.password.length >= 12 && input.password.length <= 128, 'INVALID_REQUEST', 422);
+        try {
+          const data = await upstream(config, `/auth/${input.role === 'provider' ? 'member' : 'customer'}/emailpass/update`,
+            { method: 'POST', token: input.token, body: { password: input.password } });
+          ensure(data.success === true, 'INVALID_UPSTREAM_RESPONSE', 502);
+        } catch (error) {
+          if (error instanceof GatewayError && error.status === 401) throw new GatewayError('RESET_LINK_INVALID', 422);
+          throw error;
+        }
+        return reply(200, { updated: true });
       }
       const session = readSession(config, event, clock());
       if (op === 'session' && !session) return reply(200, { authenticated: false });

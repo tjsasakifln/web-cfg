@@ -426,3 +426,40 @@ test('a submitted profile alerts the operator with internal IDs only and survive
     assert.equal(mails.length, 1, 'reading the profile must not alert');
   }
 });
+
+test('password recovery answers the same for any address and limits messages per account', async () => {
+  const pauses = [];
+  const calls = [];
+  const gateway = createMarketplaceGateway({ env: config(), clock: () => 1_800_000_000_000, pause: async ms => { pauses.push(ms); },
+    fetchImpl: async (url, options) => { calls.push({ path: new URL(url).pathname, ...options }); return new Response('Created', { status: 201 }); } });
+  let source = 1;
+  const ask = (role, email) => gateway.api(event('password-forgot', { method: 'POST', body: { role, email }, extra: { requestContext: { identity: { sourceIp: `198.51.100.${source++}` } } } }));
+  for (let n = 0; n < 5; n++) {
+    const response = await ask('provider', 'Pessoa@Example.test');
+    assert.equal(response.statusCode, 200); assert.deepEqual(data(response), { requested: true });
+    assert.equal(response.headers['Set-Cookie'], undefined);
+  }
+  assert.deepEqual(calls.map(call => call.path), Array(3).fill('/auth/member/emailpass/reset-password'));
+  assert.deepEqual(JSON.parse(calls[0].body), { identifier: 'pessoa@example.test' });
+  assert.deepEqual(pauses, Array(5).fill(700));
+  await ask('customer', 'pessoa@example.test');
+  assert.equal(calls.at(-1).path, '/auth/customer/emailpass/reset-password');
+  assert.equal((await ask('user', 'pessoa@example.test')).statusCode, 422);
+  assert.equal((await gateway.api(event('password-forgot', { method: 'POST', body: { role: 'customer', email: 'a@b.test' }, headers: { origin: 'https://other.test' } }))).statusCode, 403);
+});
+
+test('password reset forwards only a well-formed single-use token and never ends another session', async () => {
+  let status = 200;
+  const app = fixture(call => call.path.endsWith('/emailpass/update') ? json(status === 200 ? { success: true } : { message: 'private detail' }, status) : null);
+  const body = { role: 'provider', token: TOKEN, password: 'uma-nova-senha-longa' };
+  const done = await app.api(event('password-reset', { method: 'POST', body }));
+  assert.equal(done.statusCode, 200); assert.deepEqual(data(done), { updated: true });
+  const call = app.calls.at(-1);
+  assert.equal(call.path, '/auth/member/emailpass/update'); assert.equal(call.headers.Authorization, `Bearer ${TOKEN}`);
+  assert.deepEqual(call.parsedBody, { password: body.password });
+  status = 401;
+  const used = await app.api(event('password-reset', { method: 'POST', body }));
+  assert.equal(used.statusCode, 422); assert.deepEqual(data(used), { error: 'RESET_LINK_INVALID' }); assert.equal(used.headers['Set-Cookie'], undefined);
+  for (const bad of [{ token: 'x' }, { password: 'curta' }, { role: 'user' }, { email: 'x@y.test' }])
+    assert.equal((await app.api(event('password-reset', { method: 'POST', body: { ...body, ...bad } }))).statusCode, 422);
+});

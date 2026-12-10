@@ -121,7 +121,7 @@
       <div id="market-auth-view" class="market-account-layout">
         <div><p class="eyebrow">Sua conta</p><h2 id="market-auth-heading">Entre para continuar</h2><p id="market-auth-intro">Acompanhe propostas, entregas e avaliações dos seus serviços.</p><p class="market-small">Seus dados de acesso não aparecem no perfil público.</p></div>
         <div>
-          <div class="market-segmented" role="group" aria-label="Acesso à conta"><button id="market-mode-login" type="button" aria-pressed="true">Entrar</button><button id="market-mode-register" type="button" aria-pressed="false">Criar conta</button></div>
+          <div id="market-auth-modes" class="market-segmented" role="group" aria-label="Acesso à conta"><button id="market-mode-login" type="button" aria-pressed="true">Entrar</button><button id="market-mode-register" type="button" aria-pressed="false">Criar conta</button></div>
           <form id="market-auth-form" class="market-form" method="post" action="/api/web/engineering-marketplace">
             <fieldset>
               <fieldset class="market-choice"><legend>Como você vai usar a conta?</legend><label><input name="role" type="radio" value="customer" checked> Quero contratar</label><label><input name="role" type="radio" value="provider"> Sou profissional</label></fieldset>
@@ -134,6 +134,24 @@
               <p id="market-password-hint" class="market-small" hidden>Use pelo menos 12 caracteres.</p>
               <label id="market-register-consent" class="market-check" hidden><input name="consent" type="checkbox" disabled><span>Li e aceito os <a href="/termos-de-uso/#marketplace-engenharia" target="_blank" rel="noopener">termos de uso</a> e a <a href="/privacidade/" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
               <button type="submit" class="button button-primary" id="market-auth-submit">Entrar</button>
+            </fieldset>
+            <p class="market-status" data-form-status role="status" aria-live="polite" hidden></p>
+          </form>
+          <p id="market-forgot" class="market-small"><button id="market-forgot-open" class="market-link" type="button">Esqueci minha senha</button></p>
+          <form id="market-forgot-form" class="market-form" method="post" action="/api/web/engineering-marketplace" hidden>
+            <fieldset>
+              <fieldset class="market-choice"><legend>Qual é a sua conta?</legend><label><input name="role" type="radio" value="customer" checked> Quero contratar</label><label><input name="role" type="radio" value="provider"> Sou profissional</label></fieldset>
+              <label>E-mail da conta<input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+              <div class="market-actions"><button type="submit" class="button button-primary">Enviar link por e-mail</button><button type="button" class="button button-secondary" data-market-access>Voltar</button></div>
+            </fieldset>
+            <p class="market-status" data-form-status role="status" aria-live="polite" hidden></p>
+          </form>
+          <form id="market-reset-form" class="market-form" method="post" action="/api/web/engineering-marketplace" hidden>
+            <fieldset>
+              <label>Nova senha<input id="market-new-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="market-new-password-hint" required></label>
+              <p id="market-new-password-hint" class="market-small">Use pelo menos 12 caracteres.</p>
+              <label>Repita a nova senha<input name="confirmation" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+              <div class="market-actions"><button type="submit" class="button button-primary">Salvar nova senha</button><button type="button" class="button button-secondary" data-market-access>Cancelar</button></div>
             </fieldset>
             <p class="market-status" data-form-status role="status" aria-live="polite" hidden></p>
           </form>

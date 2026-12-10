@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Tells the operator that the backup failed. The key never reaches argv.
+set -euo pipefail
+logger --priority user.alert --tag confenge-marketplace backup_failed
+value() { sed -n "s/^$1=//p" /etc/confenge-web/runtime.env | tail -1 | sed -E 's/^"(.*)"$/\1/'; }
+body=$(python3 -c 'import json,sys; print(json.dumps({"from":sys.argv[1],"to":[sys.argv[2]],"subject":"Marketplace: o backup falhou","text":"O backup diário do marketplace não terminou. Consulte: journalctl -u confenge-marketplace-backup"}))' "$(value LEAD_FROM_EMAIL)" "$(value LEAD_NOTIFY_EMAIL)")
+printf 'header = "Authorization: Bearer %s"\n' "$(value RESEND_API_KEY)" |
+  curl -fsS --max-time 20 -o /dev/null -K - -H 'Content-Type: application/json' --data-binary "$body" https://api.resend.com/emails

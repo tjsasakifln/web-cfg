@@ -142,3 +142,4 @@
 .market-profile-extras .market-form-pair{margin-bottom:var(--space-3)}
 @media(max-width:900px){.market-demand{grid-template-columns:1fr;gap:var(--space-6)}}
 @media(max-width:620px){.market-demand-form{padding:var(--space-4)}.market-profile-progress{gap:var(--space-2)}}
+.market-link{background:none;border:0;padding:0;min-height:44px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
