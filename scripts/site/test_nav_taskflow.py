@@ -73,6 +73,7 @@ FROZEN_NAV_LABELS = [
     "Especialista",
 ]
 HOME_SERVICE_DESTINATIONS = {
+    "/avaliacao-imoveis-urbanos/",
     "/projetos/",
     "/quantitativos-orcamento-obras/",
     "/inspecao-diagnostico-edificacoes/",
