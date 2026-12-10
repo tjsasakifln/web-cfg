@@ -10,6 +10,13 @@
       "included_in_static_url_count": false,
       "http_checked": false,
       "url_count": null
+    },
+    {
+      "loc": "https://confenge.com.br/profissionais/perfil/sitemap.xml",
+      "scope": "approved_marketplace_profiles",
+      "included_in_static_url_count": false,
+      "http_checked": false,
+      "url_count": null
     }
   ],
   "unique_paths": 348,
@@ -386,7 +393,8 @@
   ],
   "robots_sitemaps": [
     "https://confenge.com.br/sitemap-index.xml",
-    "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml"
+    "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
+    "https://confenge.com.br/profissionais/perfil/sitemap.xml"
   ],
   "broken": 0,
   "orphan_indexable": 0,

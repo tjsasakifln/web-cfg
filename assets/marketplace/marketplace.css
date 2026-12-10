@@ -143,4 +143,4 @@
 @media(max-width:900px){.market-demand{grid-template-columns:1fr;gap:var(--space-6)}}
 @media(max-width:620px){.market-demand-form{padding:var(--space-4)}.market-profile-progress{gap:var(--space-2)}}
 .market-link{background:none;border:0;padding:0;min-height:44px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
-.market-public-profile{padding-top:var(--space-5);padding-bottom:var(--space-8,4rem);max-width:60rem}.market-public-profile .market-description{overflow-wrap:anywhere}.market-public-profile .market-profile-facts,.market-public-profile .market-actions{margin-top:var(--space-5)}.market-public-profile h2{margin-top:var(--space-6)}
+.market-public-profile{padding-top:var(--space-5);padding-bottom:var(--space-8,4rem)}.market-public-profile>*{max-width:48rem}.market-public-profile .market-description{overflow-wrap:anywhere}.market-public-profile .market-profile-facts,.market-public-profile .market-actions{margin-top:var(--space-5)}.market-public-profile h2{margin-top:var(--space-6);font-size:var(--text-h3,1.5rem)}
