@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 343,
-  "static_url_count": 343,
+  "url_count": 348,
+  "static_url_count": 348,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 343,
+  "unique_paths": 348,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -54,10 +54,12 @@
     "https://confenge.com.br/conteudos/",
     "https://confenge.com.br/conteudos/aditivo-empreitada-por-preco-global/",
     "https://confenge.com.br/conteudos/administracao-local-orcamento-obra-publica/",
+    "https://confenge.com.br/conteudos/alvara-de-construcao-como-tirar/",
     "https://confenge.com.br/conteudos/apr-analise-preliminar-de-risco/",
     "https://confenge.com.br/conteudos/arquivo-dxf-o-que-e/",
     "https://confenge.com.br/conteudos/arquivo-step-como-abrir/",
     "https://confenge.com.br/conteudos/art-crea-o-que-e/",
+    "https://confenge.com.br/conteudos/aterramento-eletrico-tn-tt/",
     "https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/",
     "https://confenge.com.br/conteudos/atraso-obra-culpa-administracao/",
     "https://confenge.com.br/conteudos/atraso-pagamento-contrato-publico-suspender/",
@@ -123,6 +125,7 @@
     "https://confenge.com.br/conteudos/georreferenciamento-de-imovel/",
     "https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/",
     "https://confenge.com.br/conteudos/glosa-por-qualidade-obra-publica/",
+    "https://confenge.com.br/conteudos/habite-se-como-tirar/",
     "https://confenge.com.br/conteudos/ifc-para-dwg/",
     "https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/",
     "https://confenge.com.br/conteudos/impugnacao-laudo-pericial-engenharia/",
@@ -149,12 +152,14 @@
     "https://confenge.com.br/conteudos/patologias-construcao-civil/",
     "https://confenge.com.br/conteudos/pericia-engenharia-condominio/",
     "https://confenge.com.br/conteudos/pgr-construcao-civil-nr-18/",
+    "https://confenge.com.br/conteudos/pgr-obrigatorio/",
     "https://confenge.com.br/conteudos/piso-ceramico-soltando/",
     "https://confenge.com.br/conteudos/planilha-demanda-eletrica-residencial/",
     "https://confenge.com.br/conteudos/planilha-orcamentaria-obra/",
     "https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/",
     "https://confenge.com.br/conteudos/planilha-quantitativo-materiais/",
     "https://confenge.com.br/conteudos/plano-manutencao-predial-nbr-5674/",
+    "https://confenge.com.br/conteudos/preco-laudo-tecnico/",
     "https://confenge.com.br/conteudos/preco-unitario-acima-referencia-proposta-global/",
     "https://confenge.com.br/conteudos/produtividade-sinapi-obra-publica/",
     "https://confenge.com.br/conteudos/projeto-basico-incompleto-obra-publica/",
@@ -359,7 +364,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 281,
+    "core": 286,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

@@ -60,10 +60,34 @@ class DirectoryLinks(HTMLParser):
 
 def test_all_approved_sources_are_stable_and_assets_exist():
     result = sm.synchronize(sm.ROOT)
-    assert result == {"ok": True, "checked": 80, "audited_indexable": 346, "changed": [], "errors": []}
+    assert result == {"ok": True, "checked": 80, "audited_indexable": 348, "changed": [], "errors": []}
     for route in sm.policy()["routes"]:
         source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert sm.normalize_metadata_html(source, route) == source, route
+
+
+@pytest.mark.parametrize(("slug", "journey", "contact"), [
+    ("preco-laudo-tecnico", "obra", "/inspecao-diagnostico-edificacoes/#contato-inspecao"),
+    ("pgr-obrigatorio", "sst", "/elaboracao-pgr/#contato-pgr"),
+])
+def test_ubersuggest_guides_have_unique_anchors_and_service_contact(slug, journey, contact):
+    source = (sm.ROOT / "conteudos" / slug / "index.html").read_text(encoding="utf-8")
+    head = sm.SearchHead()
+    head.feed(source)
+    url = f"{sm.SITE}/conteudos/{slug}/"
+    assert head.canonicals == [url]
+    assert len(re.findall(r"<h1\b", source)) == 1
+    assert (sm.ROOT / "sitemap.xml").read_text(encoding="utf-8").count(f"<loc>{url}</loc>") == 1
+
+    ids = re.findall(r'\sid="([^"]+)"', source)
+    toc = re.search(r'<nav class="article-toc".*?</nav>', source, re.S).group()
+    assert all(ids.count(anchor) == 1 for anchor in re.findall(r'href="#([^"]+)"', toc))
+    decision = re.search(r'<section class="article-decision".*?</section>', source, re.S).group()
+    assert f'data-journey="{journey}"' in decision
+    assert f'class="button button-primary" href="{contact}"' in decision
+    path, anchor = contact.strip("/").split("/#")
+    destination = (sm.ROOT / path / "index.html").read_text(encoding="utf-8")
+    assert re.findall(r'\sid="([^"]+)"', destination).count(anchor) == 1
 
 
 @pytest.mark.parametrize(("route", "terms"), [

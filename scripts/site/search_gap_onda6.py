@@ -74,6 +74,7 @@ GUIDES = [
     # ------------------------------------------------------------------ S1
     {
         "slug": "riscos-psicossociais-pgr-nr-1",
+        "modified": "2026-12-10",
         "bridge": "elaboracao-pgr",
         "theme": "Segurança do trabalho",
         "stage": "durante",
@@ -90,6 +91,7 @@ GUIDES = [
 <h2>O que mudou na NR-1</h2>
 <p>A Portaria MTE 1.419, de 27 de agosto de 2024, deu nova redação ao capítulo de gerenciamento de riscos ocupacionais da NR-1. O item 1.5.3.1.4 passou a dizer que o gerenciamento abrange os riscos de agentes físicos, químicos e biológicos, de acidentes e de fatores ergonômicos, <strong>incluindo os fatores de risco psicossociais relacionados ao trabalho</strong>. O item 1.5.3.2.1 manda considerar as condições de trabalho nos termos da NR-17.</p>
 <p>A vigência foi prorrogada pela Portaria MTE 765, de 15 de maio de 2025, e a nova redação vale desde 26 de maio de 2026. Segundo o documento de perguntas e respostas do Ministério do Trabalho e Emprego, os 90 dias seguintes tiveram atuação prioritariamente orientativa da Inspeção do Trabalho. Esse período já terminou.</p>
+<p>O fim desse período não se confunde com a decisão judicial. Em 10 de dezembro de 2026, a cautelar na ADPF 1.316 suspendia sanções relativas aos dispositivos impugnados no que diz respeito a esses fatores. Ela não suspendeu a NR-1. Veja as fontes da decisão e a regra geral no guia sobre <a href="/conteudos/pgr-obrigatorio/">quando o PGR é obrigatório</a>.</p>
 <p>A norma não criou um programa separado. O fator psicossocial entra no mesmo inventário e no mesmo plano de ação dos demais riscos do PGR.</p>
 </section>
 <section id="documentos">
@@ -223,7 +225,7 @@ GUIDES = [
             f'A <a href="{PGR}">elaboração do PGR</a> da CONFENGE entrega o inventário de riscos e o plano de ação da empresa ou da obra.',
             "o PGR da sua empresa",
         ),
-        "aside": [("/conteudos/riscos-psicossociais-pgr-nr-1/", "Riscos psicossociais no PGR"), ("/conteudos/pgr-construcao-civil-nr-18/", "PGR na construção civil")],
+        "aside": [("/conteudos/pgr-obrigatorio/", "Regra geral do PGR na NR-1"), ("/conteudos/riscos-psicossociais-pgr-nr-1/", "Riscos psicossociais no PGR"), ("/conteudos/pgr-construcao-civil-nr-18/", "PGR na construção civil")],
         "tool_backlinks": [],
     },
     # ------------------------------------------------------------------ I2
