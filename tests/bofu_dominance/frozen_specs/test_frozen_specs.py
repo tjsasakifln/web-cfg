@@ -324,7 +324,7 @@ def test_recapture_provenance_snapshot_matches_baseline_bytes_with_or_without_gi
                     sitemap_index,
                 )
                 assert len(main_entry) == 1
-                assert "<lastmod>2026-11-30</lastmod>" in main_entry[0]
+                assert "<lastmod>2026-12-10</lastmod>" in main_entry[0]
 
 
 def test_forbidden_drift_reads_committed_baseline(tmp_path):
