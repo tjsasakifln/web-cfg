@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 313
+    "expected_declared_ctas": 314
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 43,
-    "declared_ctas": 313,
+    "declared_ctas": 314,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -6816,6 +6816,21 @@
           "commitment": "low",
           "current_label": "guia de cadastro profissional",
           "useful_next_state": "Abre o destino declarado por “guia de cadastro profissional” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "profissionais-contratar-freelancer",
+          "position": "guide",
+          "href": "#contratar",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Descreva sua demanda",
+          "useful_next_state": "Abre o destino declarado por “Descreva sua demanda” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "O envio não gera cobrança ou compromisso de contratação.",
