@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 343,
-  "static_url_count": 343,
+  "url_count": 348,
+  "static_url_count": 348,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -12,7 +12,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 343,
+  "unique_paths": 348,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -54,10 +54,12 @@
     "https://confenge.com.br/conteudos/",
     "https://confenge.com.br/conteudos/aditivo-empreitada-por-preco-global/",
     "https://confenge.com.br/conteudos/administracao-local-orcamento-obra-publica/",
+    "https://confenge.com.br/conteudos/alvara-de-construcao-como-tirar/",
     "https://confenge.com.br/conteudos/apr-analise-preliminar-de-risco/",
     "https://confenge.com.br/conteudos/arquivo-dxf-o-que-e/",
     "https://confenge.com.br/conteudos/arquivo-step-como-abrir/",
     "https://confenge.com.br/conteudos/art-crea-o-que-e/",
+    "https://confenge.com.br/conteudos/aterramento-eletrico-tn-tt/",
     "https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/",
     "https://confenge.com.br/conteudos/atraso-obra-culpa-administracao/",
     "https://confenge.com.br/conteudos/atraso-pagamento-contrato-publico-suspender/",
@@ -79,6 +81,7 @@
     "https://confenge.com.br/conteudos/carta-psicrometrica-como-ler/",
     "https://confenge.com.br/conteudos/cat-acervo-tecnico-empresa-ou-profissional/",
     "https://confenge.com.br/conteudos/chuva-prorrogacao-prazo-obra-publica/",
+    "https://confenge.com.br/conteudos/como-avaliar-imovel-para-venda/",
     "https://confenge.com.br/conteudos/como-contratar-compatibilizacao-projetos/",
     "https://confenge.com.br/conteudos/como-contratar-engenheiro/",
     "https://confenge.com.br/conteudos/como-contratar-projetos-complementares/",
@@ -123,6 +126,7 @@
     "https://confenge.com.br/conteudos/georreferenciamento-de-imovel/",
     "https://confenge.com.br/conteudos/gestao-contrato-obra-publica-indicadores/",
     "https://confenge.com.br/conteudos/glosa-por-qualidade-obra-publica/",
+    "https://confenge.com.br/conteudos/habite-se-como-tirar/",
     "https://confenge.com.br/conteudos/ifc-para-dwg/",
     "https://confenge.com.br/conteudos/impedimento-de-licitar-construtora/",
     "https://confenge.com.br/conteudos/impugnacao-laudo-pericial-engenharia/",
@@ -139,6 +143,7 @@
     "https://confenge.com.br/conteudos/medicao-por-evento-obra-publica/",
     "https://confenge.com.br/conteudos/mei-pequena-empresa-precisa-de-pgr/",
     "https://confenge.com.br/conteudos/mobilizacao-desmobilizacao-orcamento-obra/",
+    "https://confenge.com.br/conteudos/modelo-laudo-avaliacao-imovel/",
     "https://confenge.com.br/conteudos/modelo-memorial-descritivo-obra/",
     "https://confenge.com.br/conteudos/momento-de-inercia-figura-composta/",
     "https://confenge.com.br/conteudos/muro-de-arrimo-calculo/",
@@ -359,7 +364,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 281,
+    "core": 286,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

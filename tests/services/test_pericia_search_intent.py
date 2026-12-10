@@ -152,17 +152,21 @@ GENERATED_ROUTES = (
 )
 
 
-def test_contact_block_leads_with_the_request_form_and_names_whatsapp() -> None:
+def test_contact_block_leads_with_the_expected_channel_and_keeps_alternatives() -> None:
     for route in GENERATED_ROUTES:
         document = read(route)
         block = re.search(r'<div class="contact-primary">[\s\S]*?</div>', document).group(0)
         primary = re.findall(r'<a\b[^>]*class="button button-primary"[^>]*>([^<]*)</a>', block)
-        assert primary == ["Preencher a solicitação"], route
-        form = re.search(r'<a\b[^>]*class="button button-primary"[^>]*>', block).group(0)
-        assert 'href="/#contato"' in form and "-contact-calm" in form, route
+        offer = route == "avaliacao-imoveis-urbanos"
+        assert primary == ["Confirmar agenda pelo WhatsApp" if offer else "Preencher a solicitação"], route
+        first = re.search(r'<a\b[^>]*class="button button-primary"[^>]*>', block).group(0)
+        form = re.search(r'<a\b[^>]*-contact-calm[^>]*>', block).group(0)
+        assert 'href="/#contato"' in form, route
+        assert ('href="https://wa.me/' in first) if offer else first == form, route
         whatsapp = re.search(r'<a\b[^>]*href="https://wa\.me/[^>]*>([^<]*)</a>', block)
-        assert whatsapp and whatsapp.group(1) == "Conversar pelo WhatsApp", route
-        assert "button" not in re.search(r"<a\b[^>]*href=\"https://wa\.me/[^>]*>", block).group(0).split("href")[0], route
+        label = "Confirmar agenda pelo WhatsApp" if offer else "Conversar pelo WhatsApp"
+        assert whatsapp and whatsapp.group(1) == label, route
+        assert ("button" in whatsapp.group(0).split("href")[0]) is offer, route
         # One contextual form CTA per contact section, not a duplicate note.
         assert document.count(f'data-cta-id="{"condominios" if route == "engenharia-condominios" else route}-contact-calm"') == 1
 

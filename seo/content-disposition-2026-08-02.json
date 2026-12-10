@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 63,
-    "manter": 146,
+    "manter": 148,
     "consolidar": 4
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2655,6 +2655,22 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Grupo aterramento da pesquisa Antares de 07/12/2026 (24 sugestões sem página: TN-S, TN-C-S, TT, haste, fio terra, neutro e terra); entrega os esquemas e o dimensionamento do condutor de proteção pela NBR 5410 e leva ao projeto elétrico."
+    },
+    {
+      "slug": "modelo-laudo-avaliacao-imovel",
+      "path": "/conteudos/modelo-laudo-avaliacao-imovel/",
+      "title": "Modelo de laudo de avaliação de imóvel urbano",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Ubersuggest Brasil: modelo de laudo de avaliação de imóvel (390 buscas mensais), modelo em Word (320) e laudo simples em PDF (210). A página explica e fornece um roteiro, sem competir com a contratação."
+    },
+    {
+      "slug": "como-avaliar-imovel-para-venda",
+      "path": "/conteudos/como-avaliar-imovel-para-venda/",
+      "title": "Como avaliar um imóvel para venda",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Ubersuggest Brasil: avaliação de imóveis para venda (480 buscas mensais), como fazer avaliação de imóveis (260) e métodos de avaliação de imóveis (110). Ajuda o leitor a decidir o preço pedido e quando encomendar um laudo."
     }
   ],
   "notes": [

@@ -279,7 +279,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
         pages = {page["route"]: page for page in data["pages"]}
 
         for route, date, label in (
-            ("avaliacao-imoveis-urbanos", "2026-11-28", "28 de novembro de 2026"),
+            ("avaliacao-imoveis-urbanos", "2026-12-10", "10 de dezembro de 2026"),
             ("assistencia-tecnica-pericia-trabalhista", "2026-11-28", "28 de novembro de 2026"),
         ):
             with self.subTest(route=route):
@@ -315,7 +315,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
             "data-base",
             "método",
             "avaliação rural ou em massa não integra esta oferta",
-            "Vistorias presenciais são realizadas na Grande Florianópolis",
+            "Combinamos o acesso e o trabalho de campo conforme o imóvel, o município e a finalidade",
             "Política de Privacidade",
         ):
             self.assertIn(phrase, valuation)

@@ -69,6 +69,57 @@ def esc(value: str) -> str:
     return html.escape(str(value), quote=True)
 
 
+def bind_route_offer(page: dict) -> dict:
+    """Use the exact-route commercial decision for all displayed terms."""
+    ref = page.get("route_offer")
+    if not ref:
+        return page
+    if not re.fullmatch(r"[a-z0-9-]+\.v\d+\.json", ref):
+        raise ValueError(f"invalid route offer reference: {ref!r}")
+    offer = json.loads((ROOT / "data/commercial" / ref).read_text(encoding="utf-8"))
+    price = offer["published_price"]
+    amount = price["amount_cents"]
+    days = offer["delivery"]["business_days"]
+    if not (
+        offer["schema"] == "confenge.route-public-price/1.0"
+        and offer["route"] == f'/{page["route"]}/'
+        and offer["price_gate_state"] == "PUBLICATION_AUTHORIZED"
+        and offer["public_display_authorized"] is True
+        and offer["checkout_authorized"] is False
+        and offer["buyable"] is False
+        and offer["contact"]["channel"] == "whatsapp"
+        and price["currency"] == "BRL"
+        and type(amount) is int and amount > 0
+        and type(days) is int and days > 0
+    ):
+        raise ValueError(f"invalid authorization or terms for {ref}")
+    reais, centavos = divmod(amount, 100)
+    label = f"R$ {reais:,}".replace(",", ".") + (f",{centavos:02d}" if centavos else "")
+
+    def bind(value):
+        if isinstance(value, dict):
+            return {key: bind(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [bind(item) for item in value]
+        if isinstance(value, str):
+            return (value.replace("{{price}}", label)
+                    .replace("{{business_days}}", str(days))
+                    .replace("{{starts_at}}", offer["delivery"]["starts_at_pt_br"]))
+        return value
+
+    return {**bind(page), "public_offer": offer}
+
+
+def offer_whatsapp(page: dict, existing_href: str) -> str:
+    if not (offer := page.get("public_offer")):
+        return existing_href
+    parsed = urlsplit(existing_href)
+    if parsed.scheme != "https" or parsed.netloc != "wa.me" or not re.fullmatch(r"/\d+", parsed.path):
+        raise ValueError(f"invalid WhatsApp destination for {page['route']}")
+    message = f'{offer["contact"]["message_pt_br"]} https://confenge.com.br{offer["route"]}'
+    return f"https://wa.me{parsed.path}?text={quote(message, safe='')}"
+
+
 def local_bridge_href(value: object) -> str:
     if not isinstance(value, str):
         raise ValueError("market intelligence bridge href must be a string")
@@ -124,7 +175,7 @@ def contextual_form_attributes(
 def render_hero(page: dict, document: str) -> str:
     hero = page["hero"]
     contact_id = page["contact_id"]
-    whatsapp = first_href(document, "https://wa.me/")
+    whatsapp = offer_whatsapp(page, first_href(document, "https://wa.me/"))
     email = first_href(document, "mailto:")
     phone = first_href(document, "tel:")
     family, asset = channel_meta(document, contact_id)
@@ -163,6 +214,17 @@ def render_hero(page: dict, document: str) -> str:
 <figure class="proof-figure"><figcaption><span class="tag">Exemplo demonstrativo</span> {esc(proof['caption'])}</figcaption>
 <div aria-label="Recorte técnico com rolagem horizontal" class="proof-figure__sheet plate__sheet plate__sheet--native-pan" role="group" tabindex="0"><picture class="plate__picture plate__picture--narrow"><img src="{proof_image}" alt="{esc(proof['alt'])}" width="{int(proof['width'])}" height="{int(proof['height'])}" decoding="async"/></picture></div></figure>
 </aside>'''
+    arrow = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>'
+    if offer := page.get("public_offer"):
+        price = hero["price"]
+        hero_detail_before = f'<p class="svc-open__lead"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n' + hero_detail_before
+        actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
+<a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])}</a>'''
+        channels_note = f'''<p class="svc-open__note">Se não usa WhatsApp, <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencha o formulário de contato</a>.</p>'''
+    else:
+        actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])} <svg class="icon"><use href="#i-arrow"></use></svg></a>
+<a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} href="{esc(whatsapp)}" rel="noopener" target="_blank">WhatsApp (48) 98834-4559</a>'''
+        channels_note = f'''<p class="svc-open__note">Converse diretamente com a CONFENGE por <a data-cta-id="{esc(page['route'])}-hero-email" {attr} href="{esc(email)}">e-mail</a> ou <a data-cta-id="{esc(page['route'])}-hero-phone" {attr} href="{esc(phone)}">telefone</a>. Referências não sigilosas ajudam a definir a proposta; materiais controlados seguem pelo canal adequado ao projeto. Você também pode <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencher a solicitação com este contexto</a>.</p>'''
     return f'''<section aria-labelledby="service-title" class="svc-open" data-section-archetype="hero_split">
 <div class="container"><div class="svc-open__grid">
 <div class="svc-open__copy">
@@ -170,10 +232,9 @@ def render_hero(page: dict, document: str) -> str:
 <h1 class="t-service" id="service-title">{esc(hero['title'])}</h1>
 <p class="svc-open__lead">{esc(hero['lead'])}</p>
 {hero_detail_before}<div class="svc-open__actions">
-<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])} <svg class="icon"><use href="#i-arrow"></use></svg></a>
-<a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} href="{esc(whatsapp)}" rel="noopener" target="_blank">WhatsApp (48) 98834-4559</a>
+{actions}
 </div>
-{hero_detail_after}{first_contact}<p class="svc-open__note">Converse diretamente com a CONFENGE por <a data-cta-id="{esc(page['route'])}-hero-email" {attr} href="{esc(email)}">e-mail</a> ou <a data-cta-id="{esc(page['route'])}-hero-phone" {attr} href="{esc(phone)}">telefone</a>. Referências não sigilosas ajudam a definir a proposta; materiais controlados seguem pelo canal adequado ao projeto. Você também pode <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencher a solicitação com este contexto</a>.</p>
+{hero_detail_after}{first_contact}{channels_note}
 </div>
 {side}
 </div></div>
@@ -349,12 +410,12 @@ WHATSAPP_LABEL = "Conversar pelo WhatsApp"
 
 
 def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
-    """Make the contextual request form the primary visible action.
+    """Lead with the contextual form unless the offer calls for an agenda check.
 
     The previous block carried WhatsApp as the green primary button, so the
-    proposal CTA landed on a control that silently opened wa.me. The form link
-    now leads, keeps the ``<route>-contact-calm`` id used by attribution, and
-    WhatsApp, e-mail and telephone follow as explicitly named alternatives.
+    proposal CTA landed on a control that silently opened wa.me. The form keeps
+    the ``<route>-contact-calm`` id used by attribution. Any WhatsApp link is
+    explicitly named, including when it is the offer's primary action.
     The rebuild is deterministic so re-rendering an already converted page is
     byte-stable.
     """
@@ -378,11 +439,20 @@ def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
         f'<a class="button button-primary" data-cta-id="{esc(page["route"])}-contact-calm" '
         f'{calm_attr} href="/#contato">{CONTACT_FORM_LABEL}</a>'
     )
-    alternatives = "\n".join(
-        f"<li>{by_kind[kind]}</li>" for kind in ("whatsapp", "email", "phone")
-    )
+    primary = form
+    options = [by_kind[kind] for kind in ("whatsapp", "email", "phone")]
+    if offer := page.get("public_offer"):
+        whatsapp = by_kind["whatsapp"]
+        opening = whatsapp.split(">", 1)[0]
+        current = re.search(r'\bhref="([^"]*)"', opening).group(1)
+        href = esc(offer_whatsapp(page, current))
+        opening = opening.replace(f'href="{current}"', f'href="{href}"', 1)
+        opening = opening.replace("<a ", '<a class="button button-primary" ', 1)
+        primary = f'{opening}>{esc(offer["contact"]["label_pt_br"])}</a>'
+        options = [form.replace(' class="button button-primary"', '', 1), *options[1:]]
+    alternatives = "\n".join(f"<li>{anchor}</li>" for anchor in options)
     return (
-        f'<div class="contact-primary">\n{form}\n'
+        f'<div class="contact-primary">\n{primary}\n'
         f'<ul class="contact-alt">\n{alternatives}\n</ul>\n</div>'
     )
 
@@ -498,8 +568,13 @@ def update_structured_faq(document: str, page: dict) -> str:
         for item in graph:
             if item.get("@type") == "WebPage":
                 item["description"] = page["description"]
+                if page.get("search_title"):
+                    item["name"] = page["search_title"]
                 if page.get("last_material_change"):
                     item["dateModified"] = page["last_material_change"]
+            if item.get("@type") == "Service" and page.get("public_offer"):
+                item["areaServed"] = {"@type": "Country", "name": "Brasil"}
+                item["serviceType"] = page["hero"]["title"]
     graph = [item for item in graph if item.get("@type") != "FAQPage"]
     graph.append(
         {
@@ -696,6 +771,7 @@ def append_deliverables_cta(page: dict, document: str, section: str) -> str:
 
 
 def render_page(page: dict, document: str) -> str:
+    page = bind_route_offer(page)
     old_main = main_of(document)
     breadcrumb = re.search(r'<nav aria-label="Navegação estrutural"[\s\S]*?</nav>', old_main)
     if not breadcrumb:
@@ -757,6 +833,8 @@ def render_page(page: dict, document: str) -> str:
     if page["route"] == "compatibilizacao-projetos-engenharia":
         new_main = new_main.replace('href="#condicoes-e-limites"', 'href="#proposta-tecnica"')
     rendered = document.replace(old_main, new_main)
+    if title := page.get("search_title"):
+        rendered = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", rendered, count=1)
     if page.get("description"):
         description = esc(page["description"])
         def update_meta(match):
