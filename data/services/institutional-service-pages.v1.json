@@ -1486,7 +1486,7 @@
           ]
         ],
         "price": {
-          "headline": "{{price}} por imóvel",
+          "headline": "Preço fixo de {{price}} por imóvel",
           "terms": "com laudo e ART incluídos. Entrega em {{business_days}} dias úteis."
         }
       },
@@ -1564,7 +1564,7 @@
           ],
           [
             "Preço e entrega",
-            "{{price}} por imóvel, com laudo e ART. A entrega é em {{business_days}} dias úteis. {{starts_at}}"
+            "Por {{price}}, você recebe laudo e ART para um imóvel. Conte {{business_days}} dias úteis a partir do início combinado com a documentação completa."
           ],
           [
             "Escopo",
@@ -1585,7 +1585,7 @@
         "items": [
           [
             "Quanto custa um laudo de avaliação de imóvel com ART?",
-            "A avaliação custa {{price}} por imóvel urbano, com laudo e ART incluídos. A entrega é em {{business_days}} dias úteis. Confirme a disponibilidade pelo WhatsApp. {{starts_at}}"
+            "A avaliação de um imóvel urbano custa {{price}}, incluindo laudo e ART. São {{business_days}} dias úteis a partir do início confirmado, com os documentos completos. Consulte a agenda pelo WhatsApp."
           ],
           [
             "Quem pode fazer a avaliação de um imóvel?",

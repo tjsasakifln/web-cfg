@@ -48,7 +48,7 @@ const valuationActions = report.surfaces
 assert.equal(valuationActions.length, 1, "one offer entry on home");
 const valuation = valuationActions[0];
 assert.equal(valuation.href, "/avaliacao-imoveis-urbanos/");
-assert.equal(valuation.position, "hero");
+assert.equal(valuation.position, "home_services");
 assert.equal(valuation.stage, "compare");
 assert.deepEqual(valuation.event_semantics, ["cta_click"]);
 assert.match(valuation.actual_receipt, /não emite receipt/);

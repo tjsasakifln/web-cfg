@@ -4410,21 +4410,6 @@
           ]
         },
         {
-          "cta_id": "home-valuation-offer",
-          "position": "hero",
-          "href": "/avaliacao-imoveis-urbanos/",
-          "stage": "compare",
-          "commitment": "low",
-          "current_label": "Avaliação de imóveis urbanos com laudo e ART: veja a oferta",
-          "useful_next_state": "Abre o destino declarado por “Avaliação de imóveis urbanos com laudo e ART: veja a oferta” para continuar a decisão.",
-          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
-          "field_purpose": "not_applicable",
-          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
-          "event_semantics": [
-            "cta_click"
-          ]
-        },
-        {
           "cta_id": "home-residential-price",
           "position": "hero",
           "href": "/projetos-prontos/#monte-seu-projeto",
@@ -4492,6 +4477,21 @@
           "commitment": "low",
           "current_label": "Ver exemplos de entregas técnicas",
           "useful_next_state": "Abre o destino declarado por “Ver exemplos de entregas técnicas” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-valuation-offer",
+          "position": "home_services",
+          "href": "/avaliacao-imoveis-urbanos/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Ver a oferta de avaliação de imóveis",
+          "useful_next_state": "Abre o destino declarado por “Ver a oferta de avaliação de imóveis” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
