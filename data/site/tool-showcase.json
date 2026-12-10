@@ -62,7 +62,7 @@
       "mark": "A–A",
       "keywords": "autocad planta baixa arquivo dxf",
       "page": {
-        "title": "Editor de DWG online: abrir e editar plantas",
+        "title": "Editor de DWG online: abra e edite arquivos CAD",
         "desc": "Abra e edite DWG online. Converta DWG em DXF, DXF em DWG ou salve uma versão anterior. Confira camadas, medidas e condições de exportação.",
         "related": [
           "cad-suite",
@@ -96,7 +96,7 @@
       "mark": "IFC4",
       "keywords": "building information modeling revit openbim visualizador excel",
       "page": {
-        "title": "IFC online grátis: visualize modelos exportados do Revit",
+        "title": "IFC online grátis para modelos BIM do Revit",
         "desc": "Abra IFC exportado do Revit ou de outro programa BIM. Confira o modelo em 3D, compare revisões e prepare quantitativos para Excel no navegador.",
         "related": [
           "ifc-excel",
@@ -122,7 +122,7 @@
       "mark": "R²",
       "keywords": "inferência estatística regressao linear imobiliaria valor de imovel avaliador custo",
       "page": {
-        "title": "Modela Pro: avaliação de imóveis por inferência estatística",
+        "title": "Modela Pro: avaliação de imóveis por inferência",
         "desc": "Importe comparáveis em CSV ou XLSX e estime o valor de um imóvel por regressão. Confira intervalos, diagnósticos e os graus de precisão e fundamentação, ou calcule o custo de reedição.",
         "start": "amostra",
         "brief": "Comece pelo exemplo fictício. Compare a estimativa, o intervalo e a influência de cada imóvel sem precisar montar uma amostra.",
@@ -158,7 +158,7 @@
       "mark": "2D / 3D",
       "keywords": "suite aplicativos cad engenharia arquitetura",
       "page": {
-        "title": "Aplicativos CAD online: desenho, revisão PDF e modelagem",
+        "title": "Aplicativos CAD online: desenho, PDF e modelagem",
         "desc": "Abra oito aplicativos de engenharia no navegador. Desenhe em CAD, revise pranchas PDF, coordene IFC e trabalhe com terrenos, peças e quantitativos.",
         "related": [
           "dwg",
@@ -367,7 +367,7 @@
       "mark": "m²",
       "keywords": "takeoff orçamento medir quantidade comprimento planta",
       "page": {
-        "title": "Medir planta PDF online: áreas, comprimentos e contagens",
+        "title": "Medir planta PDF online: áreas, distâncias e contagens",
         "desc": "Confira a escala de uma planta em PDF e levante áreas, comprimentos e contagens no TakeoffCraft. Baixe uma planta de exemplo para testar.",
         "related": [
           "quantitativos-dxf",
@@ -934,7 +934,7 @@
       "mark": "ART. 18",
       "keywords": "gerador de etp estudo técnico preliminar etp licitação lei 14133 art 18 modelo de etp preenchido word pdf dispensa inexigibilidade adesão ata dfd termo de referência etp digital obras serviços tic prefeitura",
       "page": {
-        "title": "Gerador de ETP Lei 14.133: modelo de estudo técnico preliminar",
+        "title": "Gerador de ETP Lei 14.133: Estudo Técnico Preliminar",
         "desc": "Monte o ETP da Lei 14.133 com entrevista guiada: os 13 elementos do art. 18, quando é obrigatório e minuta em Word e PDF para obras, serviços, bens e TIC.",
         "related": [
           "radar-mercado-publico",
@@ -959,7 +959,7 @@
       "mark": "25 / 50%",
       "keywords": "calculadora aditivo contratual limite 25 50 acréscimos supressões lei 14133",
       "page": {
-        "title": "Calculadora de limite de aditivo: acréscimos e supressões",
+        "title": "Limites de acréscimos e supressões: calculadora",
         "desc": "Confira o limite de aditivo de obra pública pelo art. 125 da Lei 14.133. Calcule separadamente acréscimos, supressões e o saldo para o próximo termo.",
         "start": "limite-form",
         "brief": "Para simular o próximo aditivo, tenha o valor inicial atualizado e o histórico de acréscimos e supressões. A ferramenta mostra o saldo de cada lado separadamente e indica quando a base não basta para calcular.",
@@ -1011,7 +1011,7 @@
       "mark": "PRAZO",
       "keywords": "prorrogação cronograma atraso contrato atraso obra matriz caminho crítico",
       "page": {
-        "title": "Matriz de atraso de obra: eventos, provas e caminho crítico",
+        "title": "Matriz de atraso de obra: provas e caminho crítico",
         "desc": "Registre eventos de atraso em obra, confira datas, evidências e relação com o caminho crítico. Veja hipóteses por evento e lacunas de prova.",
         "start": "f",
         "brief": "Comece por um evento, como uma liberação de frente que saiu depois do previsto. Registre o período, a prova disponível e a atividade afetada. A matriz distingue hipóteses de atribuição e lacunas de evidência.",
@@ -1037,7 +1037,7 @@
       "mark": "FONTES",
       "keywords": "contrato público defesa margem diagnóstico licitação glosa medição pncp",
       "page": {
-        "title": "Diagnóstico de contrato público: linha do tempo e fontes",
+        "title": "Diagnóstico de contrato público: cronologia e fontes",
         "desc": "Consulte o recorte público de um contrato de obra. Veja eventos documentados, linha do tempo, fontes e lacunas antes de decidir como agir.",
         "start": "lookup",
         "brief": "Use o identificador do contrato ou escolha um registro disponível. A leitura organiza fatos e fontes, preservando as lacunas que ainda dependem dos documentos do caso.",
@@ -1397,7 +1397,7 @@
       "mark": "PRESSÃO E VAZÃO",
       "keywords": "epanet hidráulica rede abastecimento hidrante incêndio válvula fechamento watermain",
       "page": {
-        "title": "Simulador EPANET: vazão adicional e fechamento de redes",
+        "title": "Simulador EPANET: vazão adicional e fechamento de rede",
         "desc": "Abra seu arquivo INP, simule a rede de água e compare pressão e vazão após aumentar a demanda ou fechar um trecho.",
         "related": [
           "rede-de-agua",
@@ -1795,7 +1795,7 @@
       "mark": "REVISÕES BIM",
       "keywords": "comparação geométrica ifc revisão modelo revit forma posição malha globalid alteração",
       "page": {
-        "title": "Comparador geométrico de IFC: mudanças de forma e posição",
+        "title": "Comparador geométrico IFC: mudanças de forma e posição",
         "desc": "Compare a geometria de duas revisões IFC por GlobalId, com tolerância definida. Identifique inclusão, remoção e alterações de forma e posição.",
         "related": [
           "ifc-revisoes",

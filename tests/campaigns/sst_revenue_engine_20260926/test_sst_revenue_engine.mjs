@@ -260,7 +260,12 @@ test("official credentials are verified while identifiers stay out of rendered s
     path.join(root, "especialista/tiago-jun-sasaki/index.html"),
     "utf8",
   );
-  assert.match(specialist, /<title>Tiago Jun Sasaki \| Engenheiro Civil e de Segurança do Trabalho \| CONFENGE<\/title>/);
+  const specialistTitles = [...specialist.matchAll(/<title>([^<]+)<\/title>/gi)];
+  assert.equal(specialistTitles.length, 1, "specialist needs exactly one search title");
+  const specialistTitle = specialistTitles[0][1].trim();
+  assert.ok(specialistTitle.length <= 65, "specialist search title must fit within 65 characters");
+  assert.match(specialistTitle, /Tiago Jun Sasaki/i);
+  assert.match(specialistTitle, /Engenheiro Civil e de Segurança do Trabalho/i);
   assert.match(specialist, /"jobTitle":"Engenheiro Civil e Engenheiro de Segurança do Trabalho"/);
   assert.match(specialist, /"knowsAbout":\[[^\]]*"Engenharia de Segurança do Trabalho"/);
   const specialistModified = editorialUpdatedDate(specialist, "ProfilePage", "specialist");

@@ -287,7 +287,7 @@ def build(template: str, g: dict) -> str:
     modified = g.get("modified", pub)
     slug = g["slug"]
     url = f"{SITE}/conteudos/{slug}/"
-    title = f'{g["title"]} | CONFENGE'
+    title = g.get("search_title") or f'{g["title"]} | CONFENGE'
     desc = g["description"]
     image = SITE + g["image"]
     out = template
@@ -355,6 +355,7 @@ def build(template: str, g: dict) -> str:
         f'<span>Publicado em <time datetime="{pub}">{pub_label}</time></span>')
 
     toc = "".join(f'<li><a href="#{i}">{esc(label)}</a></li>' for i, label in g["toc"])
+    journey_attr = f' data-journey="{esc(g["journey"])}"' if g.get("journey") else ""
     share_text = f'{g["h1"]}\n{url}'
     share = (f'<p><a href="https://wa.me/?text={quote(share_text, safe="")}" data-event-name="cta_click" '
              f'data-cta-id="guia-{slug}-compartilhar" data-cta-position="article_body">Compartilhar este guia no WhatsApp</a></p>')
@@ -363,7 +364,7 @@ def build(template: str, g: dict) -> str:
         f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>'
         f'{focus_scroll_tables(g["body"].strip())}\n{share}\n'
         + (g["tools"] + "\n" if g["tools"] else "")
-        + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}">{g["decision"].rstrip()}\n</section>\n</article>'
+        + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n</article>'
     )
     sub(r'<article class="article-main">.*?</article>', article, count=1)
     aside_links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in g["aside"])

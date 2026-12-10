@@ -206,14 +206,19 @@ def share_panel(path: str, title: str, key: str, related: list[dict], fragment: 
 </section>'''
 
 
+def document_title(title: str) -> str:
+    branded = f"{title} | CONFENGE"
+    return branded if len(branded) <= 65 else title
+
+
 def meta_tags(path: str, title: str, description: str, image: str) -> str:
     abs_image = f"{HOST}/assets/tool-showcase/{image}.jpg"
     fields = {
         "og:type": "website", "og:locale": "pt_BR", "og:site_name": "CONFENGE",
-        "og:title": f"{title} | CONFENGE", "og:description": description, "og:url": HOST + path,
+        "og:title": document_title(title), "og:description": description, "og:url": HOST + path,
         "og:image": abs_image, "og:image:type": "image/jpeg", "og:image:width": "1200",
         "og:image:height": "630", "og:image:alt": f"{title}, ilustração da ferramenta CONFENGE",
-        "twitter:card": "summary_large_image", "twitter:title": f"{title} | CONFENGE",
+        "twitter:card": "summary_large_image", "twitter:title": document_title(title),
         "twitter:description": description, "twitter:image": abs_image,
         "twitter:image:alt": f"{title}, ilustração da ferramenta CONFENGE",
     }
@@ -247,7 +252,7 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
         if index:
             head = re.sub(r'<meta\b(?=[^>]*\bname="robots")[^>]*>\n?', "", head, flags=re.I)
     tags = [
-        f"<title>{escape(title)} | CONFENGE</title>",
+        f"<title>{escape(document_title(title))}</title>",
         f'<meta name="description" content="{escape(desc)}"/>',
     ]
     if index:

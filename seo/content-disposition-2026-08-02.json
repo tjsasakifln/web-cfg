@@ -2671,6 +2671,22 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Ubersuggest Brasil: avaliação de imóveis para venda (480 buscas mensais), como fazer avaliação de imóveis (260) e métodos de avaliação de imóveis (110). Ajuda o leitor a decidir o preço pedido e quando encomendar um laudo."
+    },
+    {
+      "slug": "preco-laudo-tecnico",
+      "path": "/conteudos/preco-laudo-tecnico/",
+      "title": "Quanto custa um laudo técnico de engenharia?",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pauta Ubersuggest Brasil com intenção de orçamento e comparação. Explica como área, vistoria, ensaios, ART e prazo mudam o escopo antes da contratação."
+    },
+    {
+      "slug": "pgr-obrigatorio",
+      "path": "/conteudos/pgr-obrigatorio/",
+      "title": "PGR obrigatório pela NR-1? Veja quem precisa",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Pauta Ubersuggest Brasil sobre quem precisa elaborar o PGR pela NR-1. Reúne a regra geral, o conteúdo mínimo e a revisão, com links para as situações específicas."
     }
   ],
   "notes": [

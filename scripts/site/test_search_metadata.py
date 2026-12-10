@@ -66,6 +66,50 @@ def test_all_approved_sources_are_stable_and_assets_exist():
         assert sm.normalize_metadata_html(source, route) == source, route
 
 
+@pytest.mark.parametrize(("slug", "journey", "contact"), [
+    ("preco-laudo-tecnico", "obra", "/inspecao-diagnostico-edificacoes/#contato-inspecao"),
+    ("pgr-obrigatorio", "sst", "/elaboracao-pgr/#contato-pgr"),
+])
+def test_ubersuggest_guides_have_unique_anchors_and_service_contact(slug, journey, contact):
+    source = (sm.ROOT / "conteudos" / slug / "index.html").read_text(encoding="utf-8")
+    head = sm.SearchHead()
+    head.feed(source)
+    url = f"{sm.SITE}/conteudos/{slug}/"
+    assert head.canonicals == [url]
+    assert len(re.findall(r"<h1\b", source)) == 1
+    assert (sm.ROOT / "sitemap.xml").read_text(encoding="utf-8").count(f"<loc>{url}</loc>") == 1
+
+    ids = re.findall(r'\sid="([^"]+)"', source)
+    toc = re.search(r'<nav class="article-toc".*?</nav>', source, re.S).group()
+    assert all(ids.count(anchor) == 1 for anchor in re.findall(r'href="#([^"]+)"', toc))
+    decision = re.search(r'<section class="article-decision".*?</section>', source, re.S).group()
+    assert f'data-journey="{journey}"' in decision
+    assert f'class="button button-primary" href="{contact}"' in decision
+    path, anchor = contact.strip("/").split("/#")
+    destination = (sm.ROOT / path / "index.html").read_text(encoding="utf-8")
+    assert re.findall(r'\sid="([^"]+)"', destination).count(anchor) == 1
+
+
+@pytest.mark.parametrize(("route", "terms"), [
+    ("/cad/", ("cad", "dwg")),
+    ("/bim/", ("bim", "ifc")),
+    ("/conteudos/", ("conteúdos",)),
+    ("/triagem-tecnica/", ("proposta", "triagem técnica")),
+])
+def test_priority_search_titles_describe_existing_pages(route, terms):
+    source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
+    head = sm.SearchHead()
+    head.feed(source)
+
+    assert len(head.titles) == 1
+    title = head.titles[0].strip()
+    assert 30 <= len(title) <= 65
+    assert all(term in title.casefold() for term in terms)
+    assert head.canonicals == [sm.SITE + route]
+    assert not head.noindex
+    assert {"index", "follow"} <= set(head.metas["robots"][0].split(","))
+
+
 @pytest.mark.parametrize(("slug", "service"), [
     ("orcamento-incompleto-edital-obra-publica", "/auditoria-orcamento-licitacao/"),
     ("fiscal-mandou-executar-sem-aditivo", "/aditivos-obras-publicas/"),

@@ -363,6 +363,7 @@ def build(*, actor: str = "editorial-build") -> dict[str, Any]:
             "id": "hub-lei",
             "url": "/lei-14133-obras/",
             "title": "Lei nº 14.133/2021 aplicada a obras e serviços de engenharia",
+            "search_title": "Lei 14.133/2021: obras e serviços de engenharia | CONFENGE",
             "description": (
                 "A Lei 14.133/2021 traduzida em decisão de obra: como formar e defender o preço "
                 "de um item novo no aditivo e como a proposta se relaciona com o orçamento-base."

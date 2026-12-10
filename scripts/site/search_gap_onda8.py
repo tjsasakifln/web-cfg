@@ -152,6 +152,7 @@ GUIDES = [
         "stage": "antes",
         "reason": "Grupo alvará da pesquisa Antares de 07/12/2026 (alvará de construção, como tirar, reforma precisa de alvará); entrega a sequência da consulta de viabilidade ao alvará emitido e leva aos projetos para aprovação.",
         "title": "Alvará de construção: como tirar e o que o projeto precisa",
+        "search_title": "Alvará de construção: como tirar e o que o projeto precisa",
         "h1": "Alvará de construção: como tirar, o que a prefeitura analisa e o que o projeto precisa trazer",
         "description": "Como tirar o alvará de construção: a consulta de viabilidade, os parâmetros que a prefeitura confere no projeto, a ART ou o RRT, quando a reforma também precisa de alvará e o que fazer depois da aprovação.",
         "image": "/assets/tool-showcase/organizar-pranchas-pdf.jpg",
