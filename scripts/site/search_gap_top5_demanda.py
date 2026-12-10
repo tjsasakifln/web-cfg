@@ -33,7 +33,8 @@ def figura(nome: str, alt: str, legenda: str) -> str:
 
 
 def zap(texto: str, rotulo: str, cta_id: str) -> str:
-    return cta(f"{WHATSAPP}?text={quote(texto, safe='')}", rotulo, cta_id)
+    link = cta(f"{WHATSAPP}?text={quote(texto, safe='')}", rotulo, cta_id)
+    return link.replace("<a ", '<a class="button button-secondary" ', 1)
 
 
 def fontes(itens: list[tuple[str, str]]) -> str:
@@ -47,7 +48,7 @@ def decisao(titulo: str, texto: str, href: str, rotulo: str, slug: str, mensagem
 <h2>{titulo}</h2>
 <p>{texto}</p>
 <p>{cta(href, rotulo, f"guia-{slug}-proposta", primary=True)}</p>
-<p>Prefere conversar? {zap(mensagem, "Envie o caso pelo WhatsApp", f"guia-{slug}-whatsapp")}.</p>
+<p>{zap(mensagem, "Enviar o caso pelo WhatsApp", f"guia-{slug}-whatsapp")}</p>
 """
 
 
@@ -112,7 +113,8 @@ GUIDES = [
 <li><strong>Forme o preço do item novo</strong> com o art. 127 e guarde a data da referência.</li>
 <li><strong>Protocole antes de mobilizar.</strong> Se a ordem foi verbal, veja o que fazer quando o <a href="/conteudos/fiscal-mandou-executar-sem-aditivo/">fiscal mandou executar sem aditivo</a>.</li>
 </ol>
-<p>Há um serviço nessa situação agora? {cta(ADITIVOS, "Descreva o aditivo para a CONFENGE", "guia-lei-14133-prazos-limites-obras-meio")}.</p>
+<p>Há um serviço nessa situação agora?</p>
+<p>{cta(ADITIVOS, "Descreva o aditivo para a CONFENGE", "guia-lei-14133-prazos-limites-obras-meio", primary=True)}</p>
 </section>
 <section id="protecoes">
 <h2>Pagamento, reajuste e reequilíbrio na Lei 14.133</h2>
@@ -203,7 +205,8 @@ GUIDES = [
 <tr><th scope="row">Proteção coletiva</th><td>Projeto de profissional legalmente habilitado</td><td>35.6.3.1</td></tr>
 <tr><th scope="row">Emergência</th><td>Procedimento, equipe, tempo estimado e recursos de resgate</td><td>35.7</td></tr>
 </tbody></table></div>
-<p>Na construção, some a NR-18: os projetos do sistema individual contra quedas, quando aplicáveis, fazem parte do <a href="/conteudos/pgr-construcao-civil-nr-18/">PGR da obra</a>. Falta documento para liberar a frente? {cta(SST_OBRA, "Peça a documentação de trabalho em altura", "guia-nr-35-zona-livre-de-queda-meio")}.</p>
+<p>Na construção, some a NR-18: os projetos do sistema individual contra quedas, quando aplicáveis, fazem parte do <a href="/conteudos/pgr-construcao-civil-nr-18/">PGR da obra</a>. Falta documento para liberar a frente?</p>
+<p>{cta(SST_OBRA, "Peça a documentação de trabalho em altura", "guia-nr-35-zona-livre-de-queda-meio", primary=True)}</p>
 </section>
 <section id="erros">
 <h2>Cinco conferências antes de liberar a frente</h2>
@@ -310,7 +313,8 @@ GUIDES = [
 <li>O PGR descreve a etapa atual da obra?</li>
 <li>Os inventários das empresas contratadas foram incorporados?</li>
 </ol>
-<p>Algum “não” na lista? {cta(SST_OBRA, "Peça a conferência da documentação da sua obra", "guia-nr-18-guarda-corpo-meio")}.</p>
+<p>Algum “não” na lista?</p>
+<p>{cta(SST_OBRA, "Peça a conferência da documentação da sua obra", "guia-nr-18-guarda-corpo-meio", primary=True)}</p>
 </section>
 <section id="duvidas">
 <h2>Dúvidas frequentes sobre a NR-18</h2>
@@ -403,7 +407,8 @@ GUIDES = [
 <tr><th scope="row">Dados de monitoramento e ergonomia</th><td>Ruído da serra e avaliação ergonômica preliminar do posto</td></tr>
 <tr><th scope="row">Avaliação e classificação</th><td>Severidade 5 × probabilidade 4 = 20, crítico</td></tr>
 </tbody></table></div>
-<p>Frases como “queda, risco médio, usar EPI” deixam seis desses campos vazios. O histórico das atualizações deve ser guardado por <strong>20 anos</strong> (item 1.5.7.3.3.1). Quer o documento pronto, sem montar isso internamente? {cta(PGR, "Peça uma proposta de PGR", "guia-nr-1-inventario-de-riscos-meio")}.</p>
+<p>Frases como “queda, risco médio, usar EPI” deixam seis desses campos vazios. O histórico das atualizações deve ser guardado por <strong>20 anos</strong> (item 1.5.7.3.3.1). Quer o documento pronto, sem montar isso internamente?</p>
+<p>{cta(PGR, "Peça uma proposta de PGR", "guia-nr-1-inventario-de-riscos-meio", primary=True)}</p>
 </section>
 <section id="revisar">
 <h2>Quando a NR-1 manda revisar a avaliação</h2>
@@ -523,7 +528,9 @@ GUIDES = [
 <li><strong>EPI:</strong> a conclusão confronta certificado, atenuação e fichas mês a mês?</li>
 <li><strong>Método:</strong> o perito descreve a técnica e a aparelhagem (item 15.6)?</li>
 </ol>
-<p>Achou divergência ou a vistoria já tem data? {cta(PERICIA, "Peça um assistente técnico para a perícia", "guia-nr-15-insalubridade-meio")}. Os pontos viram perguntas no <a href="/conteudos/quesitos-pericia-insalubridade-periculosidade/">modelo de quesitos</a>.</p>
+<p>Achou divergência ou a vistoria já tem data?</p>
+<p>{cta(PERICIA, "Peça um assistente técnico para a perícia", "guia-nr-15-insalubridade-meio", primary=True)}</p>
+<p>Os pontos viram perguntas no <a href="/conteudos/quesitos-pericia-insalubridade-periculosidade/">modelo de quesitos</a>.</p>
 </section>
 <section id="duvidas">
 <h2>Dúvidas frequentes sobre a NR-15</h2>
