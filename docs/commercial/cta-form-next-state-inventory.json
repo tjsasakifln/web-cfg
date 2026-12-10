@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 313
+    "expected_declared_ctas": 314
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 43,
-    "declared_ctas": 313,
+    "declared_ctas": 314,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -4410,6 +4410,21 @@
           ]
         },
         {
+          "cta_id": "home-valuation-offer",
+          "position": "hero",
+          "href": "/avaliacao-imoveis-urbanos/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Avaliação de imóveis urbanos com laudo e ART: veja a oferta",
+          "useful_next_state": "Abre o destino declarado por “Avaliação de imóveis urbanos com laudo e ART: veja a oferta” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "home-residential-price",
           "position": "hero",
           "href": "/projetos-prontos/#monte-seu-projeto",
@@ -4625,8 +4640,8 @@
           "href": "/servicos/#servico-avaliacao",
           "stage": "compare",
           "commitment": "low",
-          "current_label": "Avaliação de imóvel Valor fundamentado para uma finalidade e uma data definidas.",
-          "useful_next_state": "Abre o destino declarado por “Avaliação de imóvel Valor fundamentado para uma finalidade e uma data definidas.” para continuar a decisão.",
+          "current_label": "Avaliação de imóvel Laudo com ART para imóveis urbanos em todo o Brasil.",
+          "useful_next_state": "Abre o destino declarado por “Avaliação de imóvel Laudo com ART para imóveis urbanos em todo o Brasil.” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",

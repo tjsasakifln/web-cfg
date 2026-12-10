@@ -363,7 +363,7 @@
       "supported_decision": "Fixar valor para disputa, colateral, negociação, inventário, incorporação ou destinação patrimonial.",
       "unit_of_work": "um imóvel urbano, uma finalidade, uma data de referência e um nível de fundamentação",
       "deliverables": [
-        "laudo técnico de avaliação de um imóvel urbano com ART",
+        "laudo ou opinião de avaliação no recorte contratado",
         "identificação do imóvel, finalidade e data de referência",
         "método, premissas, limitações e grau de fundamentação"
       ],
@@ -392,7 +392,7 @@
         "note": "O método é escolhido na proposta; não se inventa abordagem incompatível com a documentação e a vistoria disponíveis."
       },
       "technical_responsibility": {
-        "art_rule": "A avaliação de engenharia desta oferta é entregue com ART. A atribuição, o registro ou visto e o escopo são confirmados antes do aceite.",
+        "art_rule": "ART quando o produto for avaliação de engenharia de atribuição; não se emite ART de avaliação sem recorte e método.",
         "responsible": "a confirmar antes da contratação: profissional legalmente habilitado e com atribuição comprovada para o recorte",
         "not_promised_for": [
           "promessa de preço de venda",
@@ -406,7 +406,7 @@
       "sla_window": {
         "state": "UNKNOWN",
         "public_days": null,
-        "reason": "O catálogo não publica SLA. A exibição manual na rota é autorizada pelo registro data/commercial/urban-property-valuation-public-price.v1.json."
+        "reason": "nenhum SLA público autorizado até três casos pagos com horas reais"
       },
       "urgency_rule": "Pedido abaixo da janela normal depende de aceite técnico e de capacidade; acréscimo e viabilidade são definidos na proposta; urgência nunca é entrega automática.",
       "revisions": {

@@ -41,6 +41,18 @@ assert.deepEqual(residentialPrice.event_semantics, ["cta_click"]);
 assert.match(residentialPrice.actual_receipt, /não registra pedido, pagamento ou recibo/);
 assert.match(fs.readFileSync("projetos-prontos/index.html", "utf8"), /id="monte-seu-projeto"/);
 
+const valuationActions = report.surfaces
+  .filter((surface) => surface.route === "/")
+  .flatMap((surface) => surface.actions)
+  .filter((action) => action.cta_id === "home-valuation-offer");
+assert.equal(valuationActions.length, 1, "one offer entry on home");
+const valuation = valuationActions[0];
+assert.equal(valuation.href, "/avaliacao-imoveis-urbanos/");
+assert.equal(valuation.position, "hero");
+assert.equal(valuation.stage, "compare");
+assert.deepEqual(valuation.event_semantics, ["cta_click"]);
+assert.match(valuation.actual_receipt, /não emite receipt/);
+
 const dossierLinks = report.surfaces
   .filter((surface) => surface.route === "/ferramentas/checklist-reequilibrio/")
   .flatMap((surface) => surface.actions)

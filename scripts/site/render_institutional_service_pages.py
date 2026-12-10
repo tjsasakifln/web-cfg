@@ -217,11 +217,13 @@ def render_hero(page: dict, document: str) -> str:
     arrow = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>'
     if offer := page.get("public_offer"):
         price = hero["price"]
-        hero_detail_before = f'<p class="svc-open__lead"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n' + hero_detail_before
+        hero_detail_before = f'<p class="svc-open__lead hero-substance"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n' + hero_detail_before
+        lead_class = "svc-open__lead hero-lead"
         actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
 <a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])}</a>'''
         channels_note = f'''<p class="svc-open__note">Se não usa WhatsApp, <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencha o formulário de contato</a>.</p>'''
     else:
+        lead_class = "svc-open__lead"
         actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])} <svg class="icon"><use href="#i-arrow"></use></svg></a>
 <a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} href="{esc(whatsapp)}" rel="noopener" target="_blank">WhatsApp (48) 98834-4559</a>'''
         channels_note = f'''<p class="svc-open__note">Converse diretamente com a CONFENGE por <a data-cta-id="{esc(page['route'])}-hero-email" {attr} href="{esc(email)}">e-mail</a> ou <a data-cta-id="{esc(page['route'])}-hero-phone" {attr} href="{esc(phone)}">telefone</a>. Referências não sigilosas ajudam a definir a proposta; materiais controlados seguem pelo canal adequado ao projeto. Você também pode <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencher a solicitação com este contexto</a>.</p>'''
@@ -230,7 +232,7 @@ def render_hero(page: dict, document: str) -> str:
 <div class="svc-open__copy">
 <p class="eyebrow t-kicker">{esc(hero['eyebrow'])}</p>
 <h1 class="t-service" id="service-title">{esc(hero['title'])}</h1>
-<p class="svc-open__lead">{esc(hero['lead'])}</p>
+<p class="{lead_class}">{esc(hero['lead'])}</p>
 {hero_detail_before}<div class="svc-open__actions">
 {actions}
 </div>

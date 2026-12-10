@@ -6,7 +6,7 @@ Decisão do fundador de 10/12/2026, **EXECUTE_NOW**. "Qualquer imóvel urbano no
 
 - Frente Inbound Engine, com distribuição e receita como alavancas. A oportunidade qualificada é de `property_valuation`, com imóvel urbano, município, finalidade e condições de agenda reconhecidas. Abrir o WhatsApp não é oportunidade recebida.
 - A rota comercial permanece `/avaliacao-imoveis-urbanos/`. O destaque na home e no diretório leva a ela. Os guias respondem a decisões distintas e não publicam novamente a oferta. Não há rotas clonadas por município nem mudança nas rotas B2G.
-- O registro versionado `data/commercial/urban-property-valuation-public-price.v1.json` autoriza exibição e proposta manual. O catálogo modela laudo com ART, mas não publica preço ou SLA e não valida margem. Não há compra no site. Warmbly continua dono da proposta, faturamento e resultado.
+- O registro versionado `data/commercial/urban-property-valuation-public-price.v1.json` autoriza exibição e proposta manual. O catálogo permanece fixado na mesma revisão, sem publicar preço ou SLA nem validar margem. Esta rota autoriza exclusivamente o laudo com ART. Não há compra no site. Warmbly continua dono da proposta, faturamento e resultado.
 - A mensagem inicial contém tipo de imóvel, município/UF, finalidade e origem. Não pede dados pessoais ou anexos. O evento `whatsapp_click` mede a abertura. Documentos são orientados na conversa, fora de analytics.
 
 ## Cobertura de busca
