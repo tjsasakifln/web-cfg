@@ -91,7 +91,7 @@ GUIDES = [
 </section>
 <section id="desconto">
 <h2>Como calcular o desconto da Lei 14.133 no aditivo</h2>
-<p>Uma construtora venceu com R$ 10.000.000 uma obra orçada em R$ 12.500.000: desconto de 20%. O aditivo acrescenta serviços com desconto de 2% e retira serviços com desconto de 40%.</p>
+<p>Neste exemplo, o orçamento da obra é de R$ 12.500.000 e a proposta, de R$ 10.000.000, com 20% de desconto. O aditivo acrescenta serviços com desconto de 2% e retira serviços com desconto de 40%.</p>
 <div class="table-scroll"><table>
 <caption>Conta do desconto antes e depois do aditivo, em reais</caption>
 <thead><tr><th scope="col">Etapa</th><th scope="col">Contrato</th><th scope="col">Referência</th><th scope="col">Desconto</th></tr></thead>
