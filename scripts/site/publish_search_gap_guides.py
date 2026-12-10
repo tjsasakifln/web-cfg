@@ -284,6 +284,7 @@ def focus_scroll_tables(body: str) -> str:
 
 def build(template: str, g: dict) -> str:
     pub, pub_label = published(g)
+    modified = g.get("modified", pub)
     slug = g["slug"]
     url = f"{SITE}/conteudos/{slug}/"
     title = g.get("search_title") or f'{g["title"]} | CONFENGE'
@@ -308,7 +309,7 @@ def build(template: str, g: dict) -> str:
     sub(r'<meta property="og:image:alt" content="[^"]*"/>', f'<meta property="og:image:alt" content="{esc(g["image_alt"])}"/>')
     sub(r'<meta property="article:section" content="[^"]*"/>', f'<meta property="article:section" content="{esc(g["theme"])}"/>')
     sub(r'<meta property="article:published_time" content="[^"]*"/>', f'<meta property="article:published_time" content="{pub}"/>')
-    sub(r'<meta property="article:modified_time" content="[^"]*"/>', f'<meta property="article:modified_time" content="{pub}"/>')
+    sub(r'<meta property="article:modified_time" content="[^"]*"/>', f'<meta property="article:modified_time" content="{modified}"/>')
     sub(r'<meta name="twitter:title" content="[^"]*"/>', f'<meta name="twitter:title" content="{esc(title)}"/>')
     sub(r'<meta name="twitter:description" content="[^"]*"/>', f'<meta name="twitter:description" content="{esc(desc)}"/>')
     sub(r'<meta name="twitter:image" content="[^"]*"/>', f'<meta name="twitter:image" content="{image}"/>')
@@ -327,7 +328,7 @@ def build(template: str, g: dict) -> str:
                 "image": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630},
                 "articleSection": g["theme"],
                 "datePublished": pub,
-                "dateModified": pub,
+                "dateModified": modified,
                 "inLanguage": "pt-BR",
                 "author": {"@type": "Organization", "name": "Biblioteca técnica da CONFENGE", "url": f"{SITE}/conteudos/"},
                 "publisher": {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "CONFENGE", "url": f"{SITE}/"},
@@ -354,6 +355,7 @@ def build(template: str, g: dict) -> str:
         f'<span>Publicado em <time datetime="{pub}">{pub_label}</time></span>')
 
     toc = "".join(f'<li><a href="#{i}">{esc(label)}</a></li>' for i, label in g["toc"])
+    journey_attr = f' data-journey="{esc(g["journey"])}"' if g.get("journey") else ""
     share_text = f'{g["h1"]}\n{url}'
     share = (f'<p><a href="https://wa.me/?text={quote(share_text, safe="")}" data-event-name="cta_click" '
              f'data-cta-id="guia-{slug}-compartilhar" data-cta-position="article_body">Compartilhar este guia no WhatsApp</a></p>')
@@ -362,7 +364,7 @@ def build(template: str, g: dict) -> str:
         f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>'
         f'{focus_scroll_tables(g["body"].strip())}\n{share}\n'
         + (g["tools"] + "\n" if g["tools"] else "")
-        + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}">{g["decision"].rstrip()}\n</section>\n</article>'
+        + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n</article>'
     )
     sub(r'<article class="article-main">.*?</article>', article, count=1)
     aside_links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in g["aside"])

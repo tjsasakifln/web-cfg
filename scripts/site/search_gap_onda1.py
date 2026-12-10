@@ -603,7 +603,7 @@ GUIDES = [
             "o laudo que você precisa",
             f'Para valor de imóvel, veja o <a href="/avaliacao-imoveis-urbanos/">laudo de avaliação pela NBR 14653</a>. ',
         ),
-        "aside": [("/conteudos/laudo-de-reforma/", "Laudo de reforma e plano NBR 16280"), ("/conteudos/inspecao-predial-nbr-16747/", "Inspeção predial pela NBR 16747")],
+        "aside": [("/conteudos/preco-laudo-tecnico/", "Como comparar preços de laudo técnico"), ("/conteudos/laudo-de-reforma/", "Laudo de reforma e plano NBR 16280"), ("/conteudos/inspecao-predial-nbr-16747/", "Inspeção predial pela NBR 16747")],
         "tool_backlinks": [],
     },
 ]

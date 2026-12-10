@@ -555,7 +555,7 @@ GUIDES = [
             "guia-pgr-obra-sst",
             "o PGR da sua obra",
         ),
-        "aside": [("/conteudos/apr-analise-preliminar-de-risco/", "APR na obra, com modelo"), ("/revisao-atualizacao-pgr/", "Revisão e atualização de PGR")],
+        "aside": [("/conteudos/pgr-obrigatorio/", "Quando o PGR é obrigatório pela NR-1"), ("/conteudos/apr-analise-preliminar-de-risco/", "APR na obra, com modelo"), ("/revisao-atualizacao-pgr/", "Revisão e atualização de PGR")],
         "tool_backlinks": [],
     },
     {
