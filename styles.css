@@ -1260,10 +1260,6 @@ p .text-link,li .text-link,p .journey-alt-link{font-size:inherit;line-height:inh
 .sec p a:not(.button):not(.button-primary):not(.button-secondary),.svc-open p a:not(.button):not(.button-primary):not(.button-secondary),.contact-note a,[data-form-boundary] a,.conditions a,.after p a,.sec li a:not(.button):not(.button-primary):not(.button-secondary):not(.list-ruled__action){text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;font-weight:700}
 
 
-.article-main :is(p,li,td,th,dd,figcaption) a:not([class]):not(.article-toc a),.article-main .text-link{color:var(--green-700);font-weight:700;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
-.article-main :is(p,li,td,th,dd,figcaption) a:not([class]):not(.article-toc a):hover,.article-main .text-link:hover{color:var(--ink);text-decoration-thickness:2px}
-
-
 .table-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .table-wrap:focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring)}
 .table-wrap .data-table{min-width:640px}
