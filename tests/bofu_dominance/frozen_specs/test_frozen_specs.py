@@ -306,18 +306,18 @@ def test_recapture_provenance_snapshot_matches_baseline_bytes_with_or_without_gi
             ).read_text(encoding="utf-8")
             if "sitemap.xml" in recaptured:
                 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-                expected_routes = (
-                    "https://confenge.com.br/inspecao-diagnostico-edificacoes/",
-                    "https://confenge.com.br/projetos/estruturas/",
-                    "https://confenge.com.br/revisao-tecnica-projetos-engenharia/",
-                )
-                for canonical in expected_routes:
+                expected_routes = {
+                    "https://confenge.com.br/inspecao-diagnostico-edificacoes/": "2026-11-30",
+                    "https://confenge.com.br/projetos/estruturas/": "2026-12-05",
+                    "https://confenge.com.br/revisao-tecnica-projetos-engenharia/": "2026-11-30",
+                }
+                for canonical, lastmod in expected_routes.items():
                     entries = re.findall(
                         rf"<url>\s*<loc>{re.escape(canonical)}</loc>[\s\S]*?</url>",
                         sitemap,
                     )
                     assert len(entries) == 1, canonical
-                    assert "<lastmod>2026-11-30</lastmod>" in entries[0], canonical
+                    assert f"<lastmod>{lastmod}</lastmod>" in entries[0], canonical
                 sitemap_index = (ROOT / "sitemap-index.xml").read_text(encoding="utf-8")
                 main_entry = re.findall(
                     r"<sitemap>\s*<loc>https://confenge.com.br/sitemap.xml</loc>[\s\S]*?</sitemap>",
