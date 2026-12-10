@@ -479,6 +479,7 @@ GUIDES = [
         "stage": "antes",
         "reason": "Grupos fossa séptica e sumidouro da pesquisa Antares de 07/12/2026 (43 sugestões sem página); entrega o cálculo pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969, e leva ao projeto hidrossanitário.",
         "title": "Fossa séptica e sumidouro: dimensionamento pela NBR 17076",
+        "search_title": "Fossa séptica e sumidouro: dimensionamento pela NBR 17076",
         "h1": "Fossa séptica e sumidouro: como dimensionar pela NBR 17076:2024",
         "description": "Como calcular o volume do tanque séptico e a área do sumidouro pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969: fórmula, tabelas, distâncias mínimas e exemplo para uma casa de 5 pessoas.",
         "image": IMG_HIDRO,

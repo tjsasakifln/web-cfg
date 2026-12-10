@@ -286,7 +286,7 @@ def build(template: str, g: dict) -> str:
     pub, pub_label = published(g)
     slug = g["slug"]
     url = f"{SITE}/conteudos/{slug}/"
-    title = f'{g["title"]} | CONFENGE'
+    title = g.get("search_title") or f'{g["title"]} | CONFENGE'
     desc = g["description"]
     image = SITE + g["image"]
     out = template

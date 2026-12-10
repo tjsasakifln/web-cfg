@@ -685,7 +685,7 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
 ),
         (
             "/inteligencia/mercados/",
-            "Estudo de mercado para expansão comercial | CONFENGE",
+            "Estudo de mercados para expansão comercial | CONFENGE",
             "Estudo de mercado para expansão comercial",
             "Compare regiões e compradores para o que sua empresa fornece. Receba um estudo sob encomenda com demanda observada, fontes e próximos passos.",
             "Em quais regiões vale concentrar sua próxima rodada de vendas? A CONFENGE compara mercados para o que sua "
@@ -697,7 +697,7 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
 ),
         (
             "/inteligencia/orgaos/",
-            "Mapeamento de clientes, distribuidores e parceiros | CONFENGE",
+            "Mapeamento de órgãos públicos, clientes e parceiros | CONFENGE",
             "Mapeamento de distribuidores e clientes para sua empresa",
             "Mapas justificados de compradores públicos, fornecedores, distribuidores, integradores e prestadores complementares.",
             "A pesquisa parte do produto, do território e do modelo de canal para selecionar organizações compatíveis. "
@@ -720,7 +720,7 @@ def render_hubs(cands: list[Candidate]) -> list[str]:
 ),
         (
             "/inteligencia/concorrencia/",
-            "Análise de concorrentes, carteiras e empresas | CONFENGE",
+            "Análise da concorrência e carteiras de empresas | CONFENGE",
             "Análise de concorrentes e carteira pública de empresas",
             "Pesquisa sob encomenda de presença observada, concentração, continuidade e complementaridade territorial.",
             "A leitura documental ajuda a comparar atuação comercial e selecionar empresas para aprofundamento. Ela não "

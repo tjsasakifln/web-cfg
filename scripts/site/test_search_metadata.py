@@ -66,6 +66,26 @@ def test_all_approved_sources_are_stable_and_assets_exist():
         assert sm.normalize_metadata_html(source, route) == source, route
 
 
+@pytest.mark.parametrize(("route", "terms"), [
+    ("/cad/", ("cad", "dwg")),
+    ("/bim/", ("bim", "ifc")),
+    ("/conteudos/", ("conteúdos",)),
+    ("/triagem-tecnica/", ("proposta", "triagem técnica")),
+])
+def test_priority_search_titles_describe_existing_pages(route, terms):
+    source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
+    head = sm.SearchHead()
+    head.feed(source)
+
+    assert len(head.titles) == 1
+    title = head.titles[0].strip()
+    assert 30 <= len(title) <= 65
+    assert all(term in title.casefold() for term in terms)
+    assert head.canonicals == [sm.SITE + route]
+    assert not head.noindex
+    assert {"index", "follow"} <= set(head.metas["robots"][0].split(","))
+
+
 @pytest.mark.parametrize(("slug", "service"), [
     ("orcamento-incompleto-edital-obra-publica", "/auditoria-orcamento-licitacao/"),
     ("fiscal-mandou-executar-sem-aditivo", "/aditivos-obras-publicas/"),

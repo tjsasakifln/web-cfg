@@ -773,7 +773,7 @@ def render_hub(hub: dict[str, Any], pages: list[dict[str, Any]]) -> str:
         },
     ]
     return page_shell(
-        title=f"{title} | CONFENGE",
+        title=hub.get("search_title") or f"{title} | CONFENGE",
         description=desc,
         canonical_path=url,
         robots="index,follow",

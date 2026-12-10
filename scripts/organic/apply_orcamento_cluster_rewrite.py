@@ -521,7 +521,7 @@ def page_admin(html: str) -> str:
     html = replace_article(html, inner)
     return set_head(
         html,
-        title="Administração local no orçamento: direto, BDI ou planilha? | CONFENGE",
+        title="Administração local: custo direto, BDI ou planilha? | CONFENGE",
         description="Como conferir administração local em item separado do BDI segundo a CAIXA, com cálculo reproduzível e teste de duplicidade.",
         h1="Administração local no orçamento: direto, BDI ou planilha?",
         lead="A metodologia CAIXA separa administração local do BDI. Confira item, prazo e postos no edital; qualquer regra diferente exige fonte e fronteira explícitas.",
@@ -1003,7 +1003,7 @@ def page_matriz(html: str) -> str:
     html = replace_article(html, inner)
     return set_head(
         html,
-        title="Matriz de riscos pode impedir o reequilíbrio econômico-financeiro? | CONFENGE",
+        title="Matriz de riscos impede o reequilíbrio econômico-financeiro?",
         description="Como ler evento, alocação e franquia da matriz antes de protocolar reequilíbrio, com conta de dano após a franquia.",
         h1="Matriz de riscos pode impedir o reequilíbrio econômico-financeiro?",
         lead="A matriz define o equilíbrio inicial. Se o evento é da contratada, o custo contemporâneo não vira crédito. Se é da Administração, ainda resta descontar franquia. Reajuste de índice é outro ofício.",
