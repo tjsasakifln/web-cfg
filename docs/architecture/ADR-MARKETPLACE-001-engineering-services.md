@@ -52,3 +52,9 @@ Estado: EXECUTE_NOW para melhorar as duas entradas, VALIDATE para liquidez. A pr
 Perfil profissional pode ser revisado e publicado sem habilitar Stripe, depois da conferência já exigida. O profissional tem um link para o perfil aprovado, que fica indisponível enquanto o perfil estiver oculto. Isso não altera os critérios de aprovação, a apuração de atribuições para cada escopo, as condições de cobrança e repasse ou os gates de avaliação. Checkout e Connect continuam condicionados à configuração financeira. A captação assistida permanece disponível com ou sem ofertas de proposta direta.
 
 O piloto e seus critérios de observação ficam em [Primeiras demandas e perfis](../marketplace/first-demand.md). A reversão pode restaurar a entrada anterior sem excluir perfis, pedidos ou recibos.
+
+## Emenda 2026-12-10 — busca por trabalho freelancer e aviso à operação
+
+Estado: EXECUTE_NOW, pedido do fundador (issue 861). Em produção, o cadastro e os pagamentos estão habilitados e o diretório segue sem perfis publicados.
+
+A página `/profissionais/` passa a responder a quem procura arquiteto ou engenheiro freelancer, com orientação para contratar e dúvidas do profissional. URL, canônica, formulários e critérios de revisão não mudam. O gateway avisa a operação por e-mail quando um perfil é enviado ou um pedido é criado. A mensagem leva só o identificador interno, usa a configuração de e-mail existente e não interfere na ação do visitante. Reversão: reverter o merge.

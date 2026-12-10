@@ -404,3 +404,25 @@ test('Connect webhook authenticates raw bytes and timestamp before accepting nat
   assert.equal(calls[0].body, body);
   assert.equal(calls[0].headers.Authorization, undefined);
 });
+
+test('a submitted profile alerts the operator with internal IDs only and survives mail failure', async () => {
+  for (const mailFails of [false, true]) {
+    const mails = [];
+    const app = fixture(call => {
+      if (call.url === 'https://api.resend.com/emails') { mails.push(call); if (mailFails) throw new Error('mail down'); return json({ id: 'mail' }); }
+    }, { ENGINEERING_MARKETPLACE_MODE: 'live', RUNTIME_PROFILE: 'netcup-production', RESEND_API_KEY: 'fixture_key',
+      LEAD_NOTIFY_EMAIL: 'operador@example.test', LEAD_FROM_EMAIL: 'site@example.test' });
+    const live = { origin: 'https://confenge.com.br' };
+    const login = await app.api(event('login', { method: 'POST', headers: live, body: { role: 'provider', email: customer.email, password: 'fixture-password' } }));
+    const cookie = cookieOf(login);
+    const saved = await app.api(event('vendor-profile', { method: 'POST', cookie, headers: live, body: { name: seller.name, phone: '48999990000', ...consent } }));
+    assert.equal(saved.statusCode, 200);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(mails.length, 1);
+    assert.match(mails[0].body, /sel_fixture/);
+    assert.doesNotMatch(mails[0].body, /Prestador exemplo|48999990000|cliente@example/);
+    await app.api(event('vendor-profile', { cookie, headers: live }));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(mails.length, 1, 'reading the profile must not alert');
+  }
+});

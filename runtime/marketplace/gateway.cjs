@@ -242,6 +242,21 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
     }
     return readResponse(response);
   }
+  // Operator alert: without it a submitted profile or request waits unseen in a
+  // private queue. Carries internal IDs only, and never delays or fails the
+  // visitor's action. Uses the mail settings the site already has.
+  function alertOperator(config, kind, id) {
+    const key = env.RESEND_API_KEY, to = env.LEAD_NOTIFY_EMAIL, from = env.LEAD_FROM_EMAIL;
+    if (config.mode !== 'live' || !key || !to || !from || !ID.test(id || '')) return;
+    const [subject, next] = kind === 'profile'
+      ? ['Marketplace: perfil profissional aguardando revisão', 'Confira o registro profissional e publique ou recuse o perfil, conforme docs/marketplace/operations.md.']
+      : ['Marketplace: novo pedido de proposta', 'Confirme se o profissional viu o pedido na conta dele.'];
+    const bucket = Math.floor(clock() / 3_600_000);
+    void Promise.resolve().then(() => fetchImpl('https://api.resend.com/emails', { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(6000),
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `marketplace-${kind}/${id}/${bucket}` },
+      body: JSON.stringify({ from, to: [to], subject, text: `${next}\n\nIdentificador: ${id}` }) }))
+      .then(response => response.body?.cancel()).catch(() => {});
+  }
   async function account(config, session) {
     if (session.role === 'customer') {
       const data = await upstream(config, '/store/customers/me?fields=id,first_name,last_name,email', { session });
@@ -384,6 +399,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
           }
         }
         const data = await upstream(config, '/vendor/engineering/profile', { method: event.httpMethod, body, session });
+        if (event.httpMethod === 'POST') alertOperator(config, 'profile', data.provider?.id);
         return reply(200, { provider: safeProvider(data.provider, { privateView: true }) });
       }
       const base = session.role === 'provider' ? '/vendor/engineering/requests' : '/store/engineering/requests';
@@ -415,6 +431,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
         const body = { seller_id: input.seller_id, title: string(input.title, 160), description: string(input.description, 6000),
           location: string(input.location, 240), intent_family: string(input.intent_family, 100), consent: true, terms_version: TERMS_VERSION };
         const data = await upstream(config, base, { method: 'POST', body, session });
+        alertOperator(config, 'request', data.request?.id);
         return reply(201, { request: safeRequest(data.request) });
       }
       const input = readBody(event); only(input, ['id', 'action', 'amount_cents', 'scope', 'deadline', 'note', 'rating', 'revision', 'expected_commission_bps']);
