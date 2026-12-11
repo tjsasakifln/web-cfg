@@ -455,6 +455,35 @@ body[data-content-cluster="home"] .home-opening .hero-actions{margin:0 0 2rem}
 body[data-content-cluster="home"] .home-opening__scope{display:flex;flex-wrap:wrap;gap:.65rem 1.5rem;margin:0;padding:1.1rem 0 0;border-top:1px solid #dce3e8;list-style:none}
 body[data-content-cluster="home"] .home-opening__scope li{position:relative;padding-left:.85rem;color:#405166;font-size:.875rem;font-weight:700}
 body[data-content-cluster="home"] .home-opening__scope li::before{content:"";position:absolute;left:0;top:.5em;width:.3rem;height:.3rem;background:#2d6f2d}
+body[data-content-cluster="home"] .home-opening__scope+.form-hint{margin-top:.85rem}
+body[data-content-cluster="home"] .home-opening__side{min-width:0}
+/* 3D figure: a still image. No animation, shadow or filter, so scrolling costs nothing extra. */
+body[data-content-cluster="home"] .home-opening__render{margin:0 0 .75rem;background:#f7f9f8;border:1px solid #cbd5dc}
+/* The mobile hero never creates or requests the desktop illustration. */
+@media (width > 640px){
+  body[data-content-cluster="home"] .home-opening__render::before{
+    content:"";display:block;aspect-ratio:14 / 5;
+    background:center / contain no-repeat url("/assets/figures3d/laje-trelicada-560.webp");
+    background-image:image-set(
+      url("/assets/figures3d/laje-trelicada-560.avif") type("image/avif") 1x,
+      url("/assets/figures3d/laje-trelicada-560.webp") type("image/webp") 1x,
+      url("/assets/figures3d/laje-trelicada-1120.avif") type("image/avif") 2x,
+      url("/assets/figures3d/laje-trelicada-1120.webp") type("image/webp") 2x
+    )
+  }
+}
+@media (640px < width <= 900px){
+  body[data-content-cluster="home"] .home-opening__render::before{
+    background-image:url("/assets/figures3d/laje-trelicada-840.webp");
+    background-image:image-set(
+      url("/assets/figures3d/laje-trelicada-840.avif") type("image/avif") 1x,
+      url("/assets/figures3d/laje-trelicada-840.webp") type("image/webp") 1x,
+      url("/assets/figures3d/laje-trelicada-1120.avif") type("image/avif") 2x,
+      url("/assets/figures3d/laje-trelicada-1120.webp") type("image/webp") 2x
+    )
+  }
+}
+body[data-content-cluster="home"] .home-opening__render figcaption{padding:.4rem 1rem;background:#fff;border-top:1px solid #cbd5dc;color:#41576a;font-size:.875rem;line-height:1.4}
 body[data-content-cluster="home"] .home-opening__figure{position:relative;margin:0}
 body[data-content-cluster="home"] .home-opening__sheet{position:relative;padding:clamp(1.25rem,2vw,1.75rem);background:#f7f9f8;border:1px solid #cbd5dc;border-top:4px solid #2d6f2d}
 body[data-content-cluster="home"] .home-scope__eyebrow{margin:0 0 .6rem;color:#31663e;font-weight:700;font-size:1rem;line-height:1.4}
@@ -539,6 +568,14 @@ body[data-content-cluster="home"] .home-proposal__grid{display:grid;grid-templat
 body[data-content-cluster="home"] .home-proposal .eyebrow{color:#ced62a}
 body[data-content-cluster="home"] .home-proposal h2{max-width:18ch;margin:0;color:#fff;font-size:clamp(2rem,1.4rem + 2vw,3.25rem)}
 body[data-content-cluster="home"] .home-proposal p{margin:0 0 1.5rem;color:#c5d0db;font-size:1.0625rem;line-height:1.7}
+
+/* Phones keep the hero within 1.5 screens; lazy + display:none also skips the download. */
+@media (max-width:640px){
+  body[data-content-cluster="home"] .home-opening__render{display:none}
+}
+@media (min-width:901px){
+  body[data-content-cluster="home"] .home-opening__side .home-opening__sheet{padding:1.1rem 1.5rem .6rem}
+}
 
 @media (min-width:1000px) and (max-height:820px){
   body[data-content-cluster="home"] .home-opening{padding-block:2rem 2.25rem}
