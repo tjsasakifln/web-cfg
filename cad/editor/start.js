@@ -54,13 +54,28 @@ if (window.parent === window) {
     document.getElementById('loading')?.remove();
   }
 
+  // Browsers suspend drawing in a hidden tab, so the engine may not answer there.
+  async function firstState() {
+    for (;;) {
+      while (document.hidden) {
+        await new Promise(resolve => document.addEventListener('visibilitychange', resolve, { once: true }));
+      }
+      let left = false;
+      const note = () => { if (document.hidden) left = true; };
+      document.addEventListener('visibilitychange', note);
+      try { return await window.ocsControl.request({ op: 'state' }, { timeoutMs: 120000 }); }
+      catch (error) { if (!left) throw error; }
+      finally { document.removeEventListener('visibilitychange', note); }
+    }
+  }
+
   try {
     const bindings = await import('./confenge-cad.js');
     await bindings.default({ module_or_path: './confenge-cad_bg.wasm' });
     window.wasmBindings = bindings;
     await import('./ocs-control.js');
     await window.ocsControl.ready;
-    const state = await window.ocsControl.request({ op: 'state' }, { timeoutMs: 120000 });
+    const state = await firstState();
     if (!state.ok) throw new Error('O editor não conseguiu iniciar o documento.');
     let canvas = document.querySelector('canvas');
     if (!canvas) {
