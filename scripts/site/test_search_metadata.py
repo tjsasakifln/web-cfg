@@ -60,7 +60,7 @@ class DirectoryLinks(HTMLParser):
 
 def test_all_approved_sources_are_stable_and_assets_exist():
     result = sm.synchronize(sm.ROOT)
-    assert result == {"ok": True, "checked": 80, "audited_indexable": 348, "changed": [], "errors": []}
+    assert result == {"ok": True, "checked": 80, "audited_indexable": 353, "changed": [], "errors": []}
     for route in sm.policy()["routes"]:
         source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert sm.normalize_metadata_html(source, route) == source, route
@@ -69,6 +69,11 @@ def test_all_approved_sources_are_stable_and_assets_exist():
 @pytest.mark.parametrize(("slug", "journey", "contact"), [
     ("preco-laudo-tecnico", "obra", "/inspecao-diagnostico-edificacoes/#contato-inspecao"),
     ("pgr-obrigatorio", "sst", "/elaboracao-pgr/#contato-pgr"),
+    ("lei-14133-prazos-limites-obras", "contrato", "/aditivos-obras-publicas/#captura-pilar"),
+    ("nr-35-zona-livre-de-queda", "sst", "/pgr-documentacao-sst-obras/#contato-obra"),
+    ("nr-18-guarda-corpo", "sst", "/pgr-documentacao-sst-obras/#contato-obra"),
+    ("nr-1-inventario-de-riscos", "sst", "/elaboracao-pgr/#contato-pgr"),
+    ("nr-15-insalubridade", "sst", "/assistencia-tecnica-pericia-trabalhista/#contato-assistencia-tecnica-pericia-trabalhista"),
 ])
 def test_ubersuggest_guides_have_unique_anchors_and_service_contact(slug, journey, contact):
     source = (sm.ROOT / "conteudos" / slug / "index.html").read_text(encoding="utf-8")
