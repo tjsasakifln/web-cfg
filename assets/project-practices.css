@@ -54,6 +54,14 @@ body { background: var(--pp-paper); color: var(--pp-ink); }
   padding: clamp(1rem,2vw,1.8rem); background: var(--pp-ink); color: var(--pp-white);
   border-top: 4px solid var(--lime);
 }
+/* 3D figure: a still image. No animation, shadow or filter, so scrolling costs nothing extra. */
+.pp-hero__grid:has(> .pp-hero__side) { grid-template-rows: auto 1fr; }
+.pp-hero__side { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+.pp-figure { margin: 0; background: var(--pp-ink); border-top: 4px solid var(--lime); }
+.pp-figure img { display: block; width: 100%; height: auto; }
+.pp-figure figcaption { padding: .7rem clamp(1rem,2vw,1.8rem); border-block: 1px solid #587382; color: #d3dfe4; font-size: .875rem; line-height: 1.4; }
+.pp-figure figcaption strong { color: white; }
+.pp-figure + .pp-hero__visual { border-top: 0; }
 .pp-hero__visual header { display: grid; gap: .65rem; }
 .pp-hero__visual header > * { margin: 0; }
 .pp-sheet__label { color: var(--lime); font-size: .77rem; font-weight: 700; letter-spacing: .055em; text-transform: uppercase; }
@@ -106,8 +114,9 @@ body { background: var(--pp-paper); color: var(--pp-ink); }
 .pp-interface-grid h3 { margin: 0 0 .7rem; font-size: 1.25rem; }
 .pp-interface-grid p { margin: 0; color: var(--pp-muted); line-height: 1.66; }
 
-.pp-demo { display: grid; grid-template-columns: minmax(0,.72fr) minmax(400px,1.28fr); align-items: center; gap: clamp(38px,7vw,100px); }
-.pp-demo > div > p:not(.pp-kicker) { color: var(--pp-muted); line-height: 1.7; }
+.pp-demo { display: grid; grid-template-columns: minmax(0,.9fr) minmax(400px,1.1fr); align-items: center; gap: clamp(38px,7vw,100px); }
+.pp-demo h2 { font-size: clamp(1.9rem,3vw,2.75rem); line-height: 1.08; }
+.pp-demo > div > p:not(.pp-kicker) { margin-top: 1.25rem; color: var(--pp-muted); line-height: 1.7; }
 .pp-record { min-width: 0; margin: 0; padding: clamp(1.1rem,2.8vw,2.25rem); background: white; border: 1px solid var(--pp-line); border-top: 4px solid var(--pp-accent); }
 .pp-record h3 { margin: 0; color: var(--pp-ink); font-size: clamp(1.15rem,2vw,1.55rem); line-height: 1.2; font-weight: 740; }
 .pp-record dl { margin: 1.1rem 0 .4rem; }
@@ -180,7 +189,8 @@ body { background: var(--pp-paper); color: var(--pp-ink); }
 
 @media (max-width: 840px) {
   .pp-hero__grid { grid-template-columns: minmax(0,1fr); }
-  .pp-hero__visual, .pp-hero__support { grid-column: auto; grid-row: auto; }
+  .pp-hero__grid:has(> .pp-hero__side) { grid-template-rows: none; }
+  .pp-hero__side, .pp-hero__visual, .pp-hero__support { grid-column: auto; grid-row: auto; }
 }
 
 @media (max-width: 720px) {

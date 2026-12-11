@@ -1670,6 +1670,12 @@
     },
     {
       "id": "reinforced-concrete",
+      "figure": {
+        "asset": "viga-armada",
+        "alt": "Encontro de pilar e viga de concreto armado, com as barras longitudinais e os estribos da viga expostos",
+        "title": "Viga e pilar em corte",
+        "caption": "Barras longitudinais e estribos mais próximos junto ao apoio."
+      },
       "modified_at": "2026-12-05",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
