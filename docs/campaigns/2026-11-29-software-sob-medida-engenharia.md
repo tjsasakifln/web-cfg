@@ -79,3 +79,20 @@ permanecem intactos.
 Reverter pelo fluxo canônico da Netcup com a release anterior ou pelo revert
 desta alteração. A entrega não muda credenciais, preços, créditos, pedidos,
 exportações nem coleta entradas das ferramentas ou dados da mensagem.
+
+## Convite no carregamento do editor de DWG (10/12/2026)
+
+Decisão do fundador: convidar quem usa o editor a contratar um software
+personalizado, junto do logotipo exibido enquanto a área de desenho carrega.
+`EXECUTE_NOW`, frente `INBOUND_ENGINE`, alavancas de distribuição e receita.
+Tarefa do visitante: abrir o desenho; o convite não a atrasa nem a condiciona.
+
+- A tela de carregamento fica em `/cad/`, e não no quadro do editor, para o
+  clique usar a medição existente (`whatsapp_click`, posição `cad_loading`).
+- O convite sai quando o editor responde ou falha e não volta ao abrir outro
+  desenho no editor já carregado. A página alinha o editor no início da carga, como já fazia no fim.
+- O WhatsApp abre em outra aba. O prazo de espera pelo editor é suspenso com a
+  aba oculta e recomeça no retorno, para que a conversa não cancele o carregamento.
+
+Evidência inicial em 28 dias: cliques em `cad_loading` e consultas recebidas.
+Reverter pelo revert desta alteração. ADRs 002 e 004 preservados.
