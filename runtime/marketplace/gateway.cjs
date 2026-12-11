@@ -2,7 +2,7 @@
 
 // CONFENGE's same-origin boundary for the pinned Mercur 2.4.1 API. The
 // marketplace owns accounts and transactions; this process holds no ledger.
-const { createCipheriv, createDecipheriv, randomBytes, createHash, createHmac, timingSafeEqual } = require('node:crypto');
+const { createCipheriv, createDecipheriv, randomBytes, createHmac, timingSafeEqual } = require('node:crypto');
 const { profilePath } = require('./profile-path.cjs');
 
 const TERMS_VERSION = 'marketplace-engenharia-v1';
@@ -216,7 +216,8 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
   function limit(event, op) {
     const identity = event.requestContext?.identity?.sourceIp || 'unavailable';
     const auth = ['login', 'register', 'password-forgot', 'password-reset'].includes(op);
-    const key = createHash('sha256').update(`${identity}:${auth ? 'auth' : event.httpMethod}`).digest('hex');
+    // Rate-limit keys stay in this process's memory and are never logged.
+    const key = `${identity}:${auth ? 'auth' : event.httpMethod}`;
     const now = clock(), period = auth ? 15 * 60_000 : 60_000;
     let item = attempts.get(key);
     if (!item || now - item.since >= period) {
@@ -383,7 +384,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
         ensure(['customer', 'provider'].includes(input.role), 'INVALID_REQUEST', 422);
         const email = string(input.email, 254).toLowerCase();
         ensure(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'INVALID_REQUEST', 422);
-        const key = createHash('sha256').update(`${input.role}:${email}`).digest('hex');
+        const key = `${input.role}:${email}`;
         // Same answer and a floor on its duration, so neither reveals whether
         // the address has an account. The native token lasts 15 minutes.
         const actor = input.role === 'provider' ? 'member' : 'customer';
