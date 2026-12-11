@@ -15,6 +15,7 @@
   },
   "cad_browser_editions": "/cad/suite/runtime/",
   "contract_news_prefix": "/noticias/contratos-publicos/",
+  "marketplace_profile_prefix": "/profissionais/perfil/",
   "customer_portal": {
     "pages": ["/area-do-cliente/", "/portal-interno/"],
     "api": "/api/portal/"

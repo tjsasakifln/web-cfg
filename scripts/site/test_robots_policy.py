@@ -106,6 +106,7 @@ def test_content_signal_is_preserved_as_policy_even_though_it_is_not_standardize
     assert parsed.policy["sitemap"] == [
         "https://confenge.com.br/sitemap-index.xml",
         "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
+        "https://confenge.com.br/profissionais/perfil/sitemap.xml",
     ]
 
 

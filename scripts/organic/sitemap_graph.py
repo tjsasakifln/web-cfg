@@ -33,6 +33,8 @@ TXT_NAME = "sitemap.txt"
 ROBOTS_SITEMAP = f"{SITE}/sitemap-index.xml"
 CONTRACT_NEWS_PREFIX = "/noticias/contratos-publicos/"
 CONTRACT_NEWS_SITEMAP = f"{SITE}{CONTRACT_NEWS_PREFIX}sitemap.xml"
+MARKETPLACE_PROFILE_PREFIX = "/profissionais/perfil/"
+MARKETPLACE_PROFILE_SITEMAP = f"{SITE}{MARKETPLACE_PROFILE_PREFIX}sitemap.xml"
 CONTRACT_NEWS_SITEMAP_FILE = "noticias/contratos-publicos/sitemap.xml"
 
 DEFAULT_MEMBERS = (
@@ -1070,6 +1072,21 @@ def contract_news_runtime_declared(root: Path) -> bool:
         return False
 
 
+def marketplace_profiles_runtime_declared(root: Path) -> bool:
+    """Wiring proof for the runtime-rendered pages of approved professionals."""
+    try:
+        contract = json.loads((root / "runtime/contract.json").read_text(encoding="utf-8"))
+        handler = (root / "runtime/marketplace/profiles.mjs").read_text(encoding="utf-8")
+        server = (root / "runtime/lib/server.mjs").read_text(encoding="utf-8")
+        return (
+            contract.get("marketplace_profile_prefix") == MARKETPLACE_PROFILE_PREFIX
+            and "export function createMarketplaceProfiles(" in handler
+            and "createMarketplaceProfiles()" in server
+        )
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def audit_contract_news_sitemap(
     root: Path, *, runtime_base_url: str | None = None,
 ) -> tuple[dict[str, Any], list[GraphIssue]]:
@@ -1139,6 +1156,11 @@ def robots_with_index_only(robots_text: str, *, root: Path | None = None) -> str
         and CONTRACT_NEWS_SITEMAP in robots_sitemap_hrefs(robots_text)
         and contract_news_runtime_declared(root)
     )
+    retain_profiles = bool(
+        root is not None
+        and MARKETPLACE_PROFILE_SITEMAP in robots_sitemap_hrefs(robots_text)
+        and marketplace_profiles_runtime_declared(root)
+    )
     for line in (robots_text or "").splitlines():
         if line.strip().lower().startswith("sitemap:"):
             if not saw:
@@ -1152,6 +1174,8 @@ def robots_with_index_only(robots_text: str, *, root: Path | None = None) -> str
         lines_out.append(f"Sitemap: {ROBOTS_SITEMAP}")
     if retain_news:
         lines_out.append(f"Sitemap: {CONTRACT_NEWS_SITEMAP}")
+    if retain_profiles:
+        lines_out.append(f"Sitemap: {MARKETPLACE_PROFILE_SITEMAP}")
     return "\n".join(lines_out).rstrip() + "\n"
 
 
@@ -1266,7 +1290,7 @@ def audit_graph(
                 detail=sm_dirs,
             )
         )
-    extra_sitemaps = [item for item in sm_dirs if item not in {ROBOTS_SITEMAP, CONTRACT_NEWS_SITEMAP}]
+    extra_sitemaps = [item for item in sm_dirs if item not in {ROBOTS_SITEMAP, CONTRACT_NEWS_SITEMAP, MARKETPLACE_PROFILE_SITEMAP}]
     if extra_sitemaps:
         issues.append(
             GraphIssue(
@@ -1281,6 +1305,17 @@ def audit_graph(
         dynamic_status, dynamic_issues = audit_contract_news_sitemap(root, runtime_base_url=runtime_base_url)
         dynamic_sitemaps.append(dynamic_status)
         issues.extend(dynamic_issues)
+
+    if MARKETPLACE_PROFILE_SITEMAP in sm_dirs:
+        if not marketplace_profiles_runtime_declared(root):
+            issues.append(GraphIssue("high", "dynamic_sitemap_handler_missing", MARKETPLACE_PROFILE_SITEMAP))
+        dynamic_sitemaps.append({
+            "loc": MARKETPLACE_PROFILE_SITEMAP,
+            "scope": "approved_marketplace_profiles",
+            "included_in_static_url_count": False,
+            "http_checked": False,
+            "url_count": None,
+        })
 
     index_path = root / INDEX_NAME
     if not index_path.is_file():

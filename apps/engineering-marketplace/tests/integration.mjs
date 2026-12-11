@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { randomBytes } from 'node:crypto';
+import { createServer } from 'node:http';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,6 +20,11 @@ const {createMarketplaceGateway,TERMS_VERSION}=require('../../../runtime/marketp
 const apiUrl='http://127.0.0.1:19050';
 const origin='http://127.0.0.1:8795';
 const environment={...process.env,PORT:'19050',MARKETPLACE_PUBLIC_ORIGIN:origin,MARKETPLACE_COMMISSION_BPS:'1000',MEDUSA_DISABLE_TELEMETRY:'true',MERCUR_DISABLE_TELEMETRY:'true',DO_NOT_TRACK:'1'};
+// Captures recovery messages locally; nothing leaves this machine.
+const mail=[];
+const mailServer=createServer((req,res)=>{let raw='';req.on('data',chunk=>{raw+=chunk});req.on('end',()=>{mail.push(JSON.parse(raw));res.writeHead(200,{'content-type':'application/json'}).end('{}')})});
+await new Promise(ready=>mailServer.listen(0,'127.0.0.1',ready));
+Object.assign(environment,{RESEND_API_KEY:'fixture-only',MARKETPLACE_MAIL_FROM:'CONFENGE <ops@example.test>',MARKETPLACE_TEST_MAIL_ENDPOINT:`http://127.0.0.1:${mailServer.address().port}/emails`});
 const cli=resolve(app,'scripts/medusa.cjs');
 const children=[];
 function command(args,extra={}){
@@ -138,6 +144,25 @@ try{
     const historicalList=await call('providers',{query:{q:profile.name}});assert.equal(historicalList.status,200);assert.equal(historicalList.data.providers[0].review_count,1);assert.equal(historicalList.data.providers[0].rating,4);
     pass('a later simulated refund preserves the historical public review and average');
   }finally{await fixtureDb.end();}
+  // Account recovery through the real auth module, event bus and subscriber.
+  for(const account of [customerBody,providerBody]){
+    const nextPassword=randomBytes(24).toString('base64url'), previousMail=mail.length;
+    assert.deepEqual((await call('password-forgot',{body:{role:account.role,email:account.email}})).data,{requested:true});
+    for(let n=0;n<60&&mail.length===previousMail;n++)await new Promise(resolve=>setTimeout(resolve,250));
+    assert.equal(mail.length,previousMail+1,'Recovery message sent');
+    const message=mail.at(-1);assert.deepEqual(message.to,[account.email]);
+    const link=/#nova-senha=(customer|provider)\.(\S+)/.exec(message.text);assert.ok(link);assert.equal(link[1],account.role);
+    const otherRole=account.role==='customer'?'provider':'customer';
+    const reset={role:account.role,token:link[2],password:nextPassword};
+    assert.equal((await call('password-reset',{body:{...reset,role:otherRole}})).status,422,'A link works only for its own account type');
+    const changed=await call('password-reset',{body:reset});assert.equal(changed.status,200,JSON.stringify(changed.data));
+    assert.equal((await call('password-reset',{body:reset})).status,422,'A link works only once');
+    assert.equal((await call('login',{body:{role:account.role,email:account.email,password}})).status,401,'The previous password stops working');
+    assert.equal((await call('login',{body:{role:account.role,email:account.email,password:nextPassword}})).status,200);
+  }
+  const unknown=await call('password-forgot',{body:{role:'customer',email:'nao-existe@example.test'}});assert.equal(unknown.status,200);assert.deepEqual(unknown.data,{requested:true});
+  await new Promise(resolve=>setTimeout(resolve,1500));assert.equal(mail.length,2,'An unknown address receives nothing');
+  pass('password recovery by email with a single-use link for customer and provider');
   const loggedOut=await call('logout',{cookie:customer.cookie,body:{}});assert.equal(loggedOut.status,200);assert.equal((await call('session',{cookie:loggedOut.cookie})).data.authenticated,false);pass('cancellation before payment and session logout');
   console.log(JSON.stringify({suite:'real-mercur-postgres-integration',checks,payments:'disabled; disposable SQL payment fixture only; no processor E2E or bank transfer claimed'}));
-}finally{await stop();for(const child of children)if(child.exitCode===null)child.kill('SIGTERM');}
+}finally{mailServer.close();await stop();for(const child of children)if(child.exitCode===null)child.kill('SIGTERM');}

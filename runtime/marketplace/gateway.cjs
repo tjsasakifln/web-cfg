@@ -2,7 +2,8 @@
 
 // CONFENGE's same-origin boundary for the pinned Mercur 2.4.1 API. The
 // marketplace owns accounts and transactions; this process holds no ledger.
-const { createCipheriv, createDecipheriv, randomBytes, createHash, createHmac, timingSafeEqual } = require('node:crypto');
+const { createCipheriv, createDecipheriv, randomBytes, createHmac, timingSafeEqual } = require('node:crypto');
+const { profilePath } = require('./profile-path.cjs');
 
 const TERMS_VERSION = 'marketplace-engenharia-v1';
 const MAX_BODY = 24 * 1024;
@@ -18,7 +19,7 @@ const HEADERS = Object.freeze({
 });
 const METHODS = Object.freeze({
   config: ['GET'], providers: ['GET'], provider: ['GET'], session: ['GET'],
-  login: ['POST'], register: ['POST'], logout: ['POST'], 'select-seller': ['POST'],
+  login: ['POST'], register: ['POST'], logout: ['POST'], 'password-forgot': ['POST'], 'password-reset': ['POST'], 'select-seller': ['POST'],
   'vendor-profile': ['GET', 'POST'], requests: ['GET'], request: ['POST'],
   'request-action': ['POST'], checkout: ['POST'], connect: ['POST'],
 });
@@ -56,7 +57,7 @@ function safeReview(review) {
 }
 function safeProvider(provider, { privateView = false } = {}) {
   ensure(object(provider) && ID.test(provider.id || '') && typeof provider.name === 'string', 'INVALID_UPSTREAM_RESPONSE', 502);
-  const result = { id: provider.id, name: publicText(provider.name, 160), handle: publicText(provider.handle, 160),
+  const result = { id: provider.id, name: publicText(provider.name, 160), handle: publicText(provider.handle, 160), public_path: profilePath(provider),
     description: publicText(provider.description, 4000), logo: publicUrl(provider.logo), website_url: publicUrl(provider.website_url),
     profile: safeProfile(provider.profile),
     rating: Number.isFinite(provider.rating) && provider.rating >= 1 && provider.rating <= 5 ? provider.rating : null,
@@ -65,6 +66,7 @@ function safeProvider(provider, { privateView = false } = {}) {
   if (privateView) {
     result.status = publicText(provider.status, 60);
     result.verified = provider.verified === true;
+    if (['none', 'pending', 'active'].includes(provider.payouts)) result.payouts = provider.payouts;
     result.email = publicText(provider.email, 254);
     result.phone = publicText(provider.phone, 40);
   }
@@ -199,12 +201,23 @@ async function readResponse(response) {
   catch (e) { if (e instanceof GatewayError) throw e; throw new GatewayError('INVALID_UPSTREAM_RESPONSE', 502); }
 }
 
-function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fetch, clock = Date.now } = {}) {
+function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fetch, clock = Date.now, pause = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
   const attempts = new Map();
+  const resetRequests = new Map();
+  // Three messages per account address each hour, whichever network asks.
+  function mayMailReset(key) {
+    const now = clock();
+    const recent = (resetRequests.get(key) || []).filter(at => now - at < 3_600_000);
+    if (recent.length >= 3) return false;
+    if (!resetRequests.has(key) && resetRequests.size >= 5000) resetRequests.delete(resetRequests.keys().next().value);
+    resetRequests.set(key, [...recent, now]);
+    return true;
+  }
   function limit(event, op) {
     const identity = event.requestContext?.identity?.sourceIp || 'unavailable';
-    const auth = op === 'login' || op === 'register';
-    const key = createHash('sha256').update(`${identity}:${auth ? 'auth' : event.httpMethod}`).digest('hex');
+    const auth = ['login', 'register', 'password-forgot', 'password-reset'].includes(op);
+    // Rate-limit keys stay in this process's memory and are never logged.
+    const key = `${identity}:${auth ? 'auth' : event.httpMethod}`;
     const now = clock(), period = auth ? 15 * 60_000 : 60_000;
     let item = attempts.get(key);
     if (!item || now - item.since >= period) {
@@ -213,7 +226,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
     }
     ensure(++item.count <= (auth ? 12 : event.httpMethod === 'GET' ? 120 : 30), 'TOO_MANY_REQUESTS', 429);
   }
-  async function upstream(config, path, { method = 'GET', body, session, token } = {}) {
+  async function upstream(config, path, { method = 'GET', body, session, token, receipt = true } = {}) {
     // Every path comes from a branch below, never from a client URL or header.
     ensure(/^\/(?:store|vendor|auth)\/[a-zA-Z0-9_/?=,%&.+-]+$/.test(path), 'INVALID_REQUEST', 400);
     const headers = { Accept: 'application/json', 'x-publishable-api-key': config.publishableKey, 'x-confenge-gateway-key': config.gatewayKey };
@@ -235,12 +248,28 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
         // messages. Unrecognized, malformed or oversized errors stay generic.
         try {
           const problem = await readResponse(response);
-          if (['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED'].includes(problem.error)) code = problem.error;
+          if (['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED', 'PROVIDER_PAYMENT_UNAVAILABLE', 'PROVIDER_UNAVAILABLE', 'SPECIALTY_UNAVAILABLE'].includes(problem.error)) code = problem.error;
         } catch { response.body?.cancel().catch(() => {}); /* Keep the bounded generic error. */ }
       } else response.body?.cancel().catch(() => {});
       throw new GatewayError(code, status);
     }
+    if (!receipt) { await response.body?.cancel().catch(() => {}); return null; }
     return readResponse(response);
+  }
+  // Operator alert: without it a submitted profile or request waits unseen in a
+  // private queue. Carries internal IDs only, and never delays or fails the
+  // visitor's action. Uses the mail settings the site already has.
+  function alertOperator(config, kind, id) {
+    const key = env.RESEND_API_KEY, to = env.LEAD_NOTIFY_EMAIL, from = env.LEAD_FROM_EMAIL;
+    if (config.mode !== 'live' || !key || !to || !from || !ID.test(id || '')) return;
+    const [subject, next] = kind === 'profile'
+      ? ['Marketplace: perfil profissional aguardando revisão', 'Confira o registro profissional e publique ou recuse o perfil, conforme docs/marketplace/operations.md.']
+      : ['Marketplace: novo pedido de proposta', 'Confirme se o profissional viu o pedido na conta dele.'];
+    const bucket = Math.floor(clock() / 3_600_000);
+    void Promise.resolve().then(() => fetchImpl('https://api.resend.com/emails', { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(6000),
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `marketplace-${kind}/${id}/${bucket}` },
+      body: JSON.stringify({ from, to: [to], subject, text: `${next}\n\nIdentificador: ${id}` }) }))
+      .then(response => response.body?.cancel()).catch(() => {});
   }
   async function account(config, session) {
     if (session.role === 'customer') {
@@ -350,6 +379,33 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
         const data = await account(config, session);
         return reply(op === 'register' ? 201 : 200, data, { 'Set-Cookie': sealSession(config, session, clock()) });
       }
+      if (op === 'password-forgot') {
+        const input = readBody(event); only(input, ['role', 'email']);
+        ensure(['customer', 'provider'].includes(input.role), 'INVALID_REQUEST', 422);
+        const email = string(input.email, 254).toLowerCase();
+        ensure(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'INVALID_REQUEST', 422);
+        const key = `${input.role}:${email}`;
+        // Same answer and a floor on its duration, so neither reveals whether
+        // the address has an account. The native token lasts 15 minutes.
+        const actor = input.role === 'provider' ? 'member' : 'customer';
+        await Promise.all([pause(700), mayMailReset(key)
+          ? upstream(config, `/auth/${actor}/emailpass/reset-password`, { method: 'POST', body: { identifier: email }, receipt: false }) : null]);
+        return reply(200, { requested: true });
+      }
+      if (op === 'password-reset') {
+        const input = readBody(event); only(input, ['role', 'token', 'password']);
+        ensure(['customer', 'provider'].includes(input.role) && validToken(input.token), 'RESET_LINK_INVALID', 422);
+        ensure(typeof input.password === 'string' && input.password.length >= 12 && input.password.length <= 128, 'INVALID_REQUEST', 422);
+        try {
+          const data = await upstream(config, `/auth/${input.role === 'provider' ? 'member' : 'customer'}/emailpass/update`,
+            { method: 'POST', token: input.token, body: { password: input.password } });
+          ensure(data.success === true, 'INVALID_UPSTREAM_RESPONSE', 502);
+        } catch (error) {
+          if (error instanceof GatewayError && error.status === 401) throw new GatewayError('RESET_LINK_INVALID', 422);
+          throw error;
+        }
+        return reply(200, { updated: true });
+      }
       const session = readSession(config, event, clock());
       if (op === 'session' && !session) return reply(200, { authenticated: false });
       ensure(session, 'AUTH_REQUIRED', 401);
@@ -384,6 +440,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
           }
         }
         const data = await upstream(config, '/vendor/engineering/profile', { method: event.httpMethod, body, session });
+        if (event.httpMethod === 'POST') alertOperator(config, 'profile', data.provider?.id);
         return reply(200, { provider: safeProvider(data.provider, { privateView: true }) });
       }
       const base = session.role === 'provider' ? '/vendor/engineering/requests' : '/store/engineering/requests';
@@ -415,6 +472,7 @@ function createMarketplaceGateway({ env = process.env, fetchImpl = globalThis.fe
         const body = { seller_id: input.seller_id, title: string(input.title, 160), description: string(input.description, 6000),
           location: string(input.location, 240), intent_family: string(input.intent_family, 100), consent: true, terms_version: TERMS_VERSION };
         const data = await upstream(config, base, { method: 'POST', body, session });
+        alertOperator(config, 'request', data.request?.id);
         return reply(201, { request: safeRequest(data.request) });
       }
       const input = readBody(event); only(input, ['id', 'action', 'amount_cents', 'scope', 'deadline', 'note', 'rating', 'revision', 'expected_commission_bps']);
