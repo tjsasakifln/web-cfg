@@ -343,6 +343,8 @@ def build(template: str, g: dict) -> str:
             },
         ],
     }
+    if g.get("citations"):
+        graph["@graph"][0]["citation"] = g["citations"]
     sub(r'<script type="application/ld\+json">.*?</script>',
         '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>")
     if not g["tools"]:
@@ -351,8 +353,10 @@ def build(template: str, g: dict) -> str:
     sub(r'<li aria-current="page">.*?</li>', f'<li aria-current="page">{esc(g["h1"])}</li>')
     sub(r'<p class="eyebrow">[^<]*</p>\n<h1>.*?</h1>\n<p class="content-lead">.*?</p>',
         f'<p class="eyebrow">{esc(g["theme"])}</p>\n<h1>{esc(g["h1"])}</h1>\n<p class="content-lead">{esc(desc)}</p>', count=1)
-    sub(r'<span>Publicado em <time datetime="[^"]*">[^<]*</time></span>',
-        f'<span>Publicado em <time datetime="{pub}">{pub_label}</time></span>')
+    publication = f'<span>Publicado em <time datetime="{pub}">{pub_label}</time></span>'
+    if modified != pub and g.get("modified_label"):
+        publication += f'<span>Revisado em <time datetime="{modified}">{esc(g["modified_label"])}</time></span>'
+    sub(r'<span>Publicado em <time datetime="[^"]*">[^<]*</time></span>', publication)
 
     toc = "".join(f'<li><a href="#{i}">{esc(label)}</a></li>' for i, label in g["toc"])
     journey_attr = f' data-journey="{esc(g["journey"])}"' if g.get("journey") else ""

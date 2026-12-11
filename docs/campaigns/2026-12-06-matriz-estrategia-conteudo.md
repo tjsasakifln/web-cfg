@@ -1,6 +1,6 @@
 # Estratégia de conteúdo CONFENGE: matriz de pendências em 06/12/2026
 
-**Decisão:** EXECUTE_NOW para o residual autorizado, em PRs pequenos e sucessivos. VALIDATE para intenção e utilidade distintas, dados primários e exposições novas. DEFER para reserva, capacidade não confirmada e entregas sob aprovação ou janela protegida. **Frente:** INBOUND ENGINE. **Alavancas:** distribuição, confiança e dados. **Tempo até evidência:** HTTP/HTML no deploy, inspeção do Google em D+14, aquisição e avanço na jornada em D+28.
+**Decisão:** EXECUTE_NOW para o residual autorizado, em PRs pequenos e sucessivos. VALIDATE para intenção e utilidade distintas, dados primários e exposições novas. DEFER para reserva não confirmada, capacidade não confirmada e entregas sob aprovação ou janela protegida. **Frente:** INBOUND ENGINE. **Alavancas:** distribuição, confiança e dados. **Tempo até evidência:** HTTP/HTML no deploy, inspeção do Google em D+14, aquisição e avanço na jornada em D+28.
 
 A base é a main [`d542ffd83`](https://github.com/tjsasakifln/web-cfg/commit/d542ffd831ec598e5452b718f0606dbaeb2c8a2a), o mesmo SHA observado em produção no início da auditoria. A referência é a seção 3 de `ESTRATEGIA_CONTEUDO_SITE_2026-12-05.md`. A unidade é a decisão do visitante. Quando a mesma decisão já tem resposta e destino, o endereço proposto não é uma segunda entrega.
 
@@ -32,12 +32,16 @@ A base é a main [`d542ffd83`](https://github.com/tjsasakifln/web-cfg/commit/d54
 | Onda | I | PR | N | F | Fora desta execução, em F |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 18 | 0 | 0 | 5 | 0 |
-| 2 | 12 | 0 | 0 | 40 | 3 |
-| 3 | 2 | 0 | 0 | 21 | 2 |
-| Reserva | 0 | 0 | 0 | 10 | 10 |
-| **Total** | **32** | **0** | **0** | **76** | **15** |
+| 2 | 12 | 0 | 0 | 40 | 0 |
+| 3 | 2 | 0 | 0 | 21 | 0 |
+| Reserva original | 0 | 0 | 0 | 10 | 4 |
+| **Total** | **32** | **0** | **0** | **76** | **4** |
 
-Sete das 12 marcações ◆ também são reserva. Restam **61 lacunas dentro do recorte**, não 61 novas URLs a publicar. O passivo `noindex` de M1 é outra lista.
+Sete das 12 marcações ◆ eram reserva. A fotografia inicial do #985 mostrou 61 lacunas dentro do recorte. Com o adendo abaixo, são **72 lacunas em escopo**, não 72 novas URLs a publicar. I, PR, N e F continuam a fotografia do HTML na base `d542ffd83`. O passivo `noindex` de M1 é outra lista.
+
+**Adendo de Tiago, 06/12/2026.** A subseção “Decisão de Tiago em 06/12/2026 sobre as ofertas ◆” da estratégia de 05/12 confirma I7, G6 e G7 na onda 2, I11 e G8 na onda 3, e S13, S14, F7, A10, A11 e O7 em lote próprio após a onda 3. P8 não foi confirmada e não terá oferta nem ponte comercial. O símbolo ◆ nas linhas preserva a marca do rol original. As outras reservas continuam fora.
+
+Para cada entrega confirmada, registrar a oferta e sua família no mesmo PR, conforme os contratos vigentes. Projeto e documentação podem ser anunciados para o Brasil. Vistorias são presenciais no litoral catarinense e condicionais à proposta fora dele. Confirmar atribuição, registro e ART na proposta. A decisão não valida margem, preço público, checkout, aprovação de órgão ou nomeação oficial.
 
 | ID | Tarefa do visitante (rol de 05/12) | Onda | Estado | Rota dona ou vizinha | Evidência e ação residual |
 | --- | --- | --- | --- | --- | --- |
@@ -61,11 +65,11 @@ Sete das 12 marcações ◆ também são reserva. Restam **61 lacunas dentro do 
 | I4 | `/projeto-subestacao-media-tensao/` | 2 | I | `/projeto-eletrico/` | Já oferece subestação e média tensão por equipe coordenada. Completar o bloco se faltar evidência de compra própria. |
 | I5 | `/projeto-climatizacao/` | 2 | F | `/projetos/instalacoes/` | Falta entrega autônoma de climatização, distinta da estimativa de BTU. |
 | I6 | `/projeto-de-gas/` | 2 | F | `/projetos/instalacoes/` | Gás consta do escopo geral; falta decisão específica do projeto de GLP. Não duplicar a mesma compra. |
-| I7 | `/projeto-energia-solar/` | 2 ◆ | F | `/ferramentas/energia-solar-fotovoltaica/` | Simulação não é oferta de projeto solar. Fora do escopo (◆). |
+| I7 | `/projeto-energia-solar/` | 2 ◆ | F | `/ferramentas/energia-solar-fotovoltaica/` | Simulação não é oferta de projeto solar. Confirmada em 06/12. Onda 2. |
 | I8 | Padrão de entrada de energia: o que a concessionária exige | 2 | F | `/projeto-eletrico/` | Falta checklist do padrão de entrada e da consulta à concessionária. |
 | I9 | Aumento de carga: quando precisa de projeto e ART | 2 | F | `/conteudos/planilha-demanda-eletrica-residencial/` | #971 calcula demanda; não decide quando solicitar aumento nem quais documentos levar. |
 | I10 | O que forma o preço de um projeto elétrico e quando precisa de ART | 2 | I | `/projeto-eletrico/` | As perguntas de contratação cobrem fatores de preço, prazo e ART. |
-| I11 | Laudo de SPDA: periodicidade e o que o laudo contém | 3 ◆ | F | `/projeto-spda/` | Projeto e laudo periódico de SPDA são diferentes. Fora do escopo (◆). |
+| I11 | Laudo de SPDA: periodicidade e o que o laudo contém | 3 ◆ | F | `/projeto-spda/` | Projeto e laudo periódico de SPDA são diferentes. Confirmada em 06/12. Onda 3. |
 | I12 | Individualização de água em condomínios antigos | 2 | F | `/projeto-hidrossanitario/` | Falta comparar alternativas de medição individual na rede existente. |
 | I13 | Projeto de cabeamento estruturado | 3 | F | `/projeto-eletrico/` | Menção a telecomunicações não resolve o projeto de cabeamento. |
 | I14 | Reúso de água cinza e água de chuva: o que o projeto prevê | R | F | `/projetos/instalacoes/` | Falta quadro de qualidade, segregação e usos do reúso. Reserva. |
@@ -75,15 +79,15 @@ Sete das 12 marcações ◆ também são reserva. Restam **61 lacunas dentro do 
 | F4 | Projeto de drenagem pluvial de loteamento | 2 | F | `/projetos/infraestrutura/` | Métodos isolados não conferem a entrega de drenagem do loteamento, incluindo descarga. |
 | F5 | Projeto de rede de água e de esgotamento sanitário (NBR 12218) | 3 | F | `/ferramentas/rede-de-agua/` | Há simulador para água e planilha sanitária; falta conferência das entregas de redes de loteamento. |
 | F6 | Levantamento topográfico: o que pedir antes de contratar o projeto | 3 | F | `/conteudos/georreferenciamento-de-imovel/` | Georreferenciamento não é briefing do levantamento para projetar. |
-| F7 | Outorga de uso da água | R ◆ | F | — | Falta orientação de outorga. Fora do escopo (◆ e reserva). |
+| F7 | Outorga de uso da água | R ◆ | F | — | Falta orientação de outorga. Confirmada em 06/12. Lote próprio após a onda 3. |
 | G1 | `/as-built/` | 1 | I | `/inspecao-diagnostico-edificacoes/` | Oferta cobre documentação do construído; guia de divergência na medição demonstra o uso. Não separar a mesma compra. |
 | G2 | Projeto legal, básico e executivo: o que cada um entrega | 2 | F | `/projetos/` | FAQ compara aprovação e executivo; falta comparar as três entregas, sem misturar contratação pública e licenciamento. |
 | G3 | Memorial descritivo de obra: o que contém, com modelo | 2 | I | `/conteudos/modelo-memorial-descritivo-obra/` | #969, integrado pelo #976, entrega DOCX comentado para reforma/obra residencial. Não criar outro modelo geral. |
 | G4 | Caderno de encargos: estrutura e modelo | 3 | F | `/conteudos/modelo-memorial-descritivo-obra/` | Memorial de reforma não organiza obrigações e critérios do caderno de encargos. |
 | G5 | Projeto de reforma: o que precisa antes de começar | 2 | F | `/conteudos/laudo-de-reforma/` | Plano de autorização não equivale ao projeto das intervenções; distinguir no dono existente antes de criar rota. |
-| G6 | Habite-se: documentos técnicos que o engenheiro prepara | 2 ◆ | F | — | Não há roteiro técnico de habite-se. Fora do escopo (◆). |
-| G7 | Regularização de imóvel: levantamento, memorial e ART | 2 ◆ | F | `/inspecao-diagnostico-edificacoes/` | As built não promete regularização cadastral. Fora do escopo (◆). |
-| G8 | Alvará de construção: o que o projeto precisa trazer | 3 ◆ | F | `/projetos/` | FAQ de aprovação não trata de alvará e seus documentos. Fora do escopo (◆). |
+| G6 | Habite-se: documentos técnicos que o engenheiro prepara | 2 ◆ | F | — | Não há roteiro técnico de habite-se. Confirmada em 06/12. Onda 2. |
+| G7 | Regularização de imóvel: levantamento, memorial e ART | 2 ◆ | F | `/inspecao-diagnostico-edificacoes/` | As built não promete regularização cadastral. Confirmada em 06/12. Onda 2. |
+| G8 | Alvará de construção: o que o projeto precisa trazer | 3 ◆ | F | `/projetos/` | FAQ de aprovação não trata de alvará e seus documentos. Confirmada em 06/12. Onda 3. |
 | G9 | Modelagem BIM de instalações: quando contratar | 3 | F | `/compatibilizacao-projetos-engenharia/` | Compatibilizar modelos recebidos não é modelar as instalações. |
 | O1 | Modelo de orçamento de obra para apresentar ao cliente | 2 | I | `/ferramentas/orcamento-de-obras/` | Modelo por etapa com Excel e CSV e guia de conferência da planilha antes do envio. #968 é quantitativo, não orçamento. |
 | O2 | Orçamento e cronograma para financiamento de obra | 2 | F | `/conteudos/cronograma-fisico-financeiro-obra-privada/` | Cita financiamento; falta conferência da entrega ao agente financeiro. |
@@ -91,7 +95,7 @@ Sete das 12 marcações ◆ também são reserva. Restam **61 lacunas dentro do 
 | O4 | Encargos sociais da mão de obra na construção civil | 2 | F | `/conteudos/sinapi-desonerado-nao-desonerado/` | Guia escolhe regime. Falta leitura da memória de encargos sem duplicar #960/#974. |
 | O5 | SICRO: como consultar e quando usar | 2 | I | `/conteudos/sinapi-ou-sicro-obra-publica/` | Escolha pela natureza, competência e localidade com link às tabelas do DNIT; demonstrar navegação na mesma URL se necessário. |
 | O6 | Modelo de cronograma de obra em Excel | 3 | I | `/conteudos/cronograma-de-obra-excel/` | #970, integrado pelo #976: XLSX com previsto, realizado e desvio. |
-| O7 | Fiscalização e gerenciamento de obra privada | R ◆ | F | — | Não há oferta de fiscalização/gerenciamento. Fora do escopo (◆ e reserva). |
+| O7 | Fiscalização e gerenciamento de obra privada | R ◆ | F | — | Não há oferta de fiscalização/gerenciamento. Confirmada em 06/12. Lote próprio após a onda 3. |
 | N1 | `/vistoria-cautelar-de-vizinhanca/` | 1 | F | `/conteudos/laudo-de-vistoria-imovel/` | Já orienta sobre a vistoria cautelar; oferta específica não está declarada nem é autorizada pelo guia. |
 | N2 | `/laudo-de-fachada-marquise-sacada/` | 1 | F | `/inspecao-diagnostico-edificacoes/` | Inspeção geral não comprova acesso, ensaios e laudo próprio de fachada, marquise ou sacada. Decisão do fundador. |
 | N3 | Plano de manutenção predial pela NBR 5674, com modelo | 1 | I | `/conteudos/plano-manutencao-predial-nbr-5674/` | Tabela de manutenção e ponte para inspeção (#966); sem contratação separada. |
@@ -115,8 +119,8 @@ Sete das 12 marcações ◆ também são reserva. Restam **61 lacunas dentro do 
 | A7 | Desapropriação: como contestar o valor da indenização | 2 | F | `/assistencia-tecnica-pericial-engenharia/` | A oferta recebe disputa de valor; falta roteiro para conferir comparáveis e premissas da desapropriação. |
 | A8 | Grau de fundamentação e de precisão na NBR 14653 | 3 | F | `/avaliacao-imoveis-urbanos/inferencia/` | Falta como ler fundamentação e precisão. Exige acesso à norma. |
 | A9 | Avaliação para financiamento e garantia | 3 | I | `/avaliacao-imoveis-urbanos/` | Seção garantia e financiamento explica que o laudo deve seguir as exigências do credor. |
-| A10 | Avaliação de imóvel rural | R ◆ | F | `/avaliacao-imoveis-urbanos/` | Imóvel rural é lacuna explícita. Fora do escopo (◆ e reserva). |
-| A11 | Laudo e planta para usucapião | R ◆ | F | `/conteudos/georreferenciamento-de-imovel/` | Guia de georreferenciamento não é modelo de laudo ou planta para usucapião. Fora do escopo (◆ e reserva). |
+| A10 | Avaliação de imóvel rural | R ◆ | F | `/avaliacao-imoveis-urbanos/` | Imóvel rural é lacuna explícita. Confirmada em 06/12. Lote próprio após a onda 3. |
+| A11 | Laudo e planta para usucapião | R ◆ | F | `/conteudos/georreferenciamento-de-imovel/` | Guia de georreferenciamento não é modelo de laudo ou planta para usucapião. Confirmada em 06/12. Lote próprio após a onda 3. |
 | P1 | Quesitos para perícia de insalubridade e de periculosidade | 1 | I | `/conteudos/quesitos-pericia-insalubridade-periculosidade/` | Duas listas-modelo ligadas à assistência trabalhista (#966). |
 | P2 | Impugnação ao laudo pericial de engenharia: prazo e parecer divergente | 1 | I | `/conteudos/impugnacao-laudo-pericial-engenharia/` | Matriz de divergências para o parecer técnico (#966). |
 | P3 | Quesitos para perícia de engenharia civil, por tema | 2 | F | `/assistencia-tecnica-pericial-engenharia/` | Explica os quesitos, mas não traz listas por tema de engenharia civil. |
@@ -124,7 +128,7 @@ Sete das 12 marcações ◆ também são reserva. Restam **61 lacunas dentro do 
 | P5 | Produção antecipada de provas em vício construtivo | 2 | F | `/conteudos/pericia-engenharia-condominio/` | O guia acompanha o conflito; falta organizar evidência para produção antecipada de prova. |
 | P6 | Perícia de insalubridade em local desativado: o que ainda dá para provar | 2 | F | `/assistencia-tecnica-pericia-trabalhista/` | Falta matriz das fontes remanescentes quando o local desativou. |
 | P7 | O que forma os honorários de perícia e de assistente técnico | 3 | F | `/assistencia-tecnica-pericial-engenharia/` | Falta comparar como se definem honorários judiciais e do assistente da parte. |
-| P8 | Perícia de incêndio em edificações | R ◆ | F | — | Prevenção e perícia de incêndio são diferentes. Fora do escopo (◆ e reserva). |
+| P8 | Perícia de incêndio em edificações | R ◆ | F | — | Prevenção e perícia de incêndio são diferentes. Não confirmada em 06/12. Sem oferta ou ponte comercial. |
 | S1 | Riscos psicossociais no PGR: o que a NR-1 exige e como registrar | 1 | I | `/conteudos/riscos-psicossociais-pgr-nr-1/` | Linha-modelo no inventário e adequação do PGR (#966). |
 | S2 | MEI e pequena empresa precisam de PGR? | 1 | I | `/conteudos/mei-pequena-empresa-precisa-de-pgr/` | Roteiro de dispensa, exceções e documentos (#966). |
 | S3 | `/ltcat/` | 1 | F | `/seguranca-trabalho-apoio-tecnico/` | LTCAT é módulo remoto condicional; para oferta autônoma falta autorização no portfólio. |
@@ -137,8 +141,8 @@ Sete das 12 marcações ◆ também são reserva. Restam **61 lacunas dentro do 
 | S10 | O que forma o preço de PGR, PCMSO e LTCAT | 2 | F | `/seguranca-trabalho-apoio-tecnico/` | FAQ tem fatores gerais, não compara os escopos e a responsabilidade pelo PCMSO. |
 | S11 | Permissão de trabalho em altura e em espaço confinado: a documentação | 3 | F | `/pgr-documentacao-sst-obras/` | Cita permissões, mas falta quadro separando altura e espaço confinado. |
 | S12 | `/analise-ergonomica-aet/` | 3 | F | `/seguranca-trabalho-apoio-tecnico/` | AET é escopo documental condicional; validar recorte e responsabilidade antes de abrir oferta. |
-| S13 | Plano de emergência da empresa | R ◆ | F | — | Falta guia de plano de emergência. Fora do escopo (◆ e reserva). |
-| S14 | Laudo NR-12 | R ◆ | F | — | Falta guia de laudo NR-12. Fora do escopo (◆ e reserva). |
+| S13 | Plano de emergência da empresa | R ◆ | F | — | Falta guia de plano de emergência. Confirmada em 06/12. Lote próprio após a onda 3. |
+| S14 | Laudo NR-12 | R ◆ | F | — | Falta guia de laudo NR-12. Confirmada em 06/12. Lote próprio após a onda 3. |
 | B1 | Reforma tributária em contratos de obra: memória de cálculo do reequilíbrio | 1 | I | `/conteudos/reforma-tributaria-reequilibrio-contrato-obra/` | Memória ilustrativa do impacto tributário (#966), distinta de tributos no BDI. |
 | B2 | CAT e acervo técnico: da empresa ou do profissional? | 1 | I | `/conteudos/cat-acervo-tecnico-empresa-ou-profissional/` | CAT e CAO, titularidade e lista de conferência (#966). |
 | B3 | Serviço comum de engenharia: pregão ou concorrência | 2 | F | `/servicos-obras-publicas/` | Falta decisão documentada sobre pregão/concorrência para o objeto. |
@@ -240,9 +244,9 @@ O ganho de #961/#966 está no HTML. Em vez de repetir blocos, faltam a volta con
 
 ## Ordem residual e decisões separadas
 
-1. Concluir o residual de orçamento M1 neste primeiro PR. Aguardar evidência de produção para abrir outro. Preservar as três pendências protegidas de medições até a ação prevista no registro; o cruzamento com aditivos fica para aquele lote.
+1. Residual de orçamento M1 concluído no #985, publicado no SHA `fdc150162` após a conferência da Netcup e do domínio público. Preservar as três pendências protegidas de medições até a ação prevista no registro; o cruzamento com aditivos fica para aquele lote.
 2. Onda 1 residual com M2/M3: começar pelo conjunto SST e as melhorias nas ofertas/links já autorizados. S3, S4, N1, N2 e F1 não entram como novas ofertas sem definição de capacidade e responsabilidade. S12 também exige confirmar o escopo antes de vender. G1 e A1 já têm donos; não precisam de nova autorização apenas para continuar onde estão.
 3. Depois dos primeiros lotes e suas verificações, continuar M1 nos temas aditivos, reequilíbrio e atrasos, e a onda 2. Então M4–M7 e onda 3, por disciplina. T1 requer decisão editorial específica sobre o tema diante do gate vigente de menção a IA; não alterar esse gate nem o `robots.txt` para publicá-lo.
-4. Os 15 itens fora do escopo não são backlog desta execução. Entre lacunas factuais registradas pelo #966, ficaram fora a lei municipal de Balneário Camboriú, regras de recarga não verificadas de outros estados, jurisprudência sobre PTAM e detalhes pagos das normas ABNT. B5 exige nova conferência oficial do instrumento do Novo PAC antes de qualquer data ou promessa específica.
+4. O adendo traz as 11 ofertas confirmadas na ordem acima. P8 e as outras três reservas ficam fora desta execução. Entre lacunas factuais registradas pelo #966, ficaram fora a lei municipal de Balneário Camboriú, regras de recarga não verificadas de outros estados, jurisprudência sobre PTAM e detalhes pagos das normas ABNT. B5 exige nova conferência oficial do instrumento do Novo PAC antes de qualquer data ou promessa específica.
 
 A execução local de `npm run test:bofu-dominance` no SHA-base teve 123 testes aprovados. A falha histórica citada na pesquisa não se reproduziu nessa base. [site-ci da main](https://github.com/tjsasakifln/web-cfg/actions/runs/47638562948) e [release Netcup da base](https://github.com/tjsasakifln/web-cfg/actions/runs/47638562997) verdes; não contam como resultado dos lotes novos.
