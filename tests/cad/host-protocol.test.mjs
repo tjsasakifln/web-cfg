@@ -76,6 +76,7 @@ class Element {
   contains(node) { return node === this || this.children.some(child => child.contains(node)); }
   matches(selector) { return selector.split(',').some(part => this.classes.has(part.trim().slice(1))); }
   focus() {}
+  scrollIntoView() {}
   remove() { if (this.parentElement) this.parentElement.children = this.parentElement.children.filter(child => child !== this); }
   click() { this.onClick?.(); void this.emit('click'); }
 }
@@ -87,7 +88,7 @@ async function parentFixture(wallet = async request => { await request.deliver()
   body.append(editor, header);
   for (const selector of ['.cad-doc', '[data-file]', '[data-open]', '[data-new]', '[data-example]',
     '[data-save]', '[data-fit]', '[data-expand]', '[data-page]', '.cad-stage', '.cad-status',
-    '.cad-issue', '.cad-name', '.cad-caption', '.cad-welcome', '.cad-help']) {
+    '.cad-issue', '.cad-name', '.cad-caption', '.cad-welcome', '.cad-help', '.cad-loading']) {
     const node = new Element(); editor.selectors.set(selector, node); editor.append(node);
   }
   editor.querySelector('.cad-issue').selectors.set('ul', new Element('ul'));
@@ -100,7 +101,7 @@ async function parentFixture(wallet = async request => { await request.deliver()
     body, documentElement: new Element('html'),
     getElementById: id => id === 'cad-editor' ? editor : null,
     querySelector: selector => selector === '.site-header' ? header : new Element('img'),
-    addEventListener() {},
+    addEventListener() {}, removeEventListener() {},
     createElement(tag) {
       const node = new Element(tag);
       if (tag === 'iframe') {
@@ -215,6 +216,22 @@ test('a failed initial boot can be retried even if the control API was installed
   assert.equal(f.frameCount, 2, 'Retry must construct a new frame instead of reusing the rejected boot Promise.');
   assert.equal(stage.children.filter(node => node.tagName === 'IFRAME').length, 1);
   assert.equal(f.editor.querySelector('[data-save]').hidden, false);
+});
+
+test('the loading invitation leaves with the loading screen, on success and on failure', async () => {
+  for (const failure of [false, true]) {
+    const f = await parentFixture(undefined, failure);
+    const loading = f.editor.querySelector('.cad-loading');
+    assert.equal(loading.hidden, true);
+    if (!failure) continue;
+    const retry = f.editor.querySelector('[data-new]').emit('click');
+    assert.equal(loading.hidden, false, 'A retry must show the loading screen again.');
+    await f.receive({ type: 'confenge-cad:ready' }, {});
+    assert.equal(loading.hidden, false, 'Only the booting frame may end the loading screen.');
+    await f.receive({ type: 'confenge-cad:ready' });
+    await retry;
+    assert.equal(loading.hidden, true);
+  }
 });
 
 test('mutating controls identify their request and target the latest document revision', async () => {
