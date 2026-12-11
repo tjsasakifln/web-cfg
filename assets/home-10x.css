@@ -546,6 +546,10 @@ body[data-content-cluster="home"] .home-proposal .eyebrow{color:#ced62a}
 body[data-content-cluster="home"] .home-proposal h2{max-width:18ch;margin:0;color:#fff;font-size:clamp(2rem,1.4rem + 2vw,3.25rem)}
 body[data-content-cluster="home"] .home-proposal p{margin:0 0 1.5rem;color:#c5d0db;font-size:1.0625rem;line-height:1.7}
 
+/* Phones keep the hero within 1.5 screens; lazy + display:none also skips the download. */
+@media (max-width:640px){
+  body[data-content-cluster="home"] .home-opening__render{display:none}
+}
 @media (min-width:901px){
   body[data-content-cluster="home"] .home-opening__side .home-opening__sheet{padding:1.1rem 1.5rem .6rem}
 }
