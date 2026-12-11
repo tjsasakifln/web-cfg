@@ -1458,43 +1458,43 @@
       "route": "avaliacao-imoveis-urbanos",
       "journey": "avaliacao",
       "contact_id": "contato-avaliacao-imoveis-urbanos",
-      "last_material_change": "2026-11-28",
-      "last_material_change_label": "28 de novembro de 2026",
+      "last_material_change": "2026-12-10",
+      "last_material_change_label": "10 de dezembro de 2026",
       "hero": {
-        "eyebrow": "Valor fundamentado para a decisão sobre o imóvel",
-        "title": "Avaliação de imóveis urbanos",
-        "tool": {
-          "href": "/avaliacao-imoveis-urbanos/inferencia/",
-          "label": "Abrir o Modela Pro gratuito"
-        },
-        "lead": "Precisa de um laudo de avaliação de imóvel para inventário, partilha ou negociação? A CONFENGE avalia imóveis urbanos conforme a ABNT NBR 14653, a finalidade e a data de referência.",
-        "value": "A proposta define se a sua decisão pede um laudo ou uma análise preliminar. Você sabe de antemão o que será entregue, quais dados serão usados e se a vistoria é necessária.",
+        "eyebrow": "Avaliação imobiliária em todo o Brasil",
+        "title": "Avaliação de imóveis urbanos com laudo e ART",
+        "lead": "Saiba quanto vale seu imóvel com uma avaliação técnica para venda, compra, inventário ou partilha.",
+        "value": "Confirme a disponibilidade da agenda pelo WhatsApp. Pedimos a documentação por lá. {{starts_at}}",
         "proof_link": {
           "href": "/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos",
           "label": "Veja no exemplo fictício por que os dados são conferidos antes do número"
         },
-        "cta": "Solicitar proposta de avaliação",
-        "signal_title": "O que define o trabalho",
+        "cta": "Ver opções de contato",
+        "signal_title": "Qual é o seu imóvel?",
         "signals": [
           [
-            "Imóvel",
-            "Tipo, município, identificação e características relevantes."
+            "Moradia",
+            "Casa ou apartamento."
           ],
           [
-            "Finalidade",
-            "A decisão e o destinatário do documento."
+            "Uso comercial ou industrial",
+            "Sala, loja, prédio ou galpão urbano."
           ],
           [
-            "Data-base",
-            "A data a que a avaliação precisa se referir."
+            "Terreno urbano",
+            "Lote vago ou terreno com benfeitorias."
           ]
-        ]
+        ],
+        "price": {
+          "headline": "Preço fixo de {{price}} por imóvel",
+          "terms": "com laudo e ART incluídos. Entrega em {{business_days}} dias úteis."
+        }
       },
-      "description": "Laudo de avaliação de imóvel urbano conforme a ABNT NBR 14653 para inventário, partilha, compra e venda, garantia ou desapropriação. A proposta parte da finalidade e da data de referência.",
+      "description": "Avaliação de imóvel urbano no Brasil por {{price}}. Laudo pela ABNT NBR 14653 com ART em {{business_days}} dias úteis. Confirme a agenda pelo WhatsApp.",
       "deliverables": {
         "kicker": "Entrega",
-        "title": "Um valor precisa vir acompanhado de uma explicação.",
-        "intro": "O documento deve permitir entender qual objeto foi analisado, com quais dados e para qual uso. O conteúdo efetivo e sua profundidade são definidos na contratação.",
+        "title": "O que vem no laudo de avaliação",
+        "intro": "Você recebe o laudo de avaliação do imóvel e a Anotação de Responsabilidade Técnica (ART). O laudo explica de onde veio o valor e a que imóvel, finalidade e data ele se refere.",
         "items": [
           [
             "Identificação e finalidade",
@@ -1509,19 +1509,19 @@
             "Demonstração de como as informações sustentam a conclusão, com premissas, condições de uso e limitações identificadas."
           ],
           [
-            "Responsabilidade e apresentação",
-            "Tiago Sasaki, Engenheiro Civil com registro profissional ativo no CREA, identifica-se no documento como responsável técnico, com ART quando aplicável ao ato. Formato, destinatário e exigências específicas, como as do cartório, do banco ou do processo, entram na proposta."
+            "Laudo assinado e ART",
+            "A CONFENGE tem como referência técnica Tiago Sasaki, Engenheiro Civil com registro profissional ativo no CREA. O laudo e a ART identificam o profissional com atribuição para a avaliação. As exigências do destinatário são conferidas antes da contratação."
           ]
         ]
       },
       "competencies": {
         "kicker": "Finalidades",
-        "title": "A pergunta sobre o imóvel orienta a avaliação.",
+        "title": "Quando uma avaliação imobiliária ajuda",
         "intro": "O mesmo endereço pode exigir trabalhos diferentes conforme a decisão. Descreva a finalidade em vez de escolher um documento apenas pelo nome.",
         "items": [
           [
             "Inventário, partilha e divórcio",
-            "O laudo fixa o valor do imóvel na data de referência indicada para o inventário, a partilha ou o divórcio. As exigências do cartório ou do juízo, informadas pelo advogado, entram no escopo."
+            "O laudo indica o valor do imóvel na data de referência solicitada para o inventário, a partilha ou o divórcio. Antes de contratar, confirme as exigências do cartório ou do juízo."
           ],
           [
             "Compra, venda e negociação",
@@ -1529,42 +1529,46 @@
           ],
           [
             "Garantia e financiamento",
-            "Avaliação do imóvel oferecido em garantia, considerando as exigências que a instituição credora informar para o laudo."
+            "Informe qual é a instituição credora e o que ela exige. Alguns bancos fazem a própria avaliação ou pedem profissional credenciado. Confirme com o banco antes de contratar."
           ],
           [
             "Desapropriação e processos judiciais",
-            "Laudo de valor para a parte ou, quando já existe perícia, análise do laudo do perito do juízo pela assistência técnica, conforme a etapa do processo."
+            "O laudo pode fundamentar a posição de uma parte. Se já há perito nomeado ou um laudo nos autos, acompanhar a perícia ou analisar o laudo do juízo é trabalho de assistência técnica."
           ],
           [
             "Análise patrimonial",
             "A identificação do bem e o uso pretendido orientam os dados, o método e as condições de apresentação. Exigências de terceiros são verificadas antes do aceite."
           ],
           [
-            "Opinião preliminar ou avaliação formal",
-            "Uma opinião preliminar ajuda a orientar uma decisão inicial. Na avaliação formal, o laudo reúne a identificação do imóvel, a data de referência, o método, os dados e a conclusão fundamentada para o uso contratado."
+            "Preço pedido, estimativa e laudo",
+            "Uma opinião preliminar ajuda a orientar uma decisão inicial. O laudo formal documenta o valor com data-base, método e evidências, para que outra pessoa entenda como a conclusão foi obtida."
           ]
         ]
       },
       "engagement": {
         "kicker": "Como contratar",
-        "title": "Imóvel, finalidade e acesso antes do orçamento.",
-        "intro": "O pedido pode começar com informações parciais. A proposta identifica o que já está disponível e o que precisa ser levantado.",
+        "title": "Confirme a agenda, depois prepare os documentos",
+        "intro": "A oferta vale para qualquer imóvel urbano no Brasil. Para consultar a agenda, envie só o tipo de imóvel, o município e a finalidade da avaliação.",
         "items": [
           [
-            "Documentos",
-            "Matrícula atualizada, carnê do IPTU, plantas ou habite-se e as áreas conhecidas ajudam a preparar a proposta, junto com a exigência do destinatário, como a nota do cartório ou do banco. Documentos pessoais não são necessários no primeiro contato."
+            "Consulta pelo WhatsApp",
+            "Confirmamos a disponibilidade e pedimos, nessa conversa, os documentos necessários para o seu caso. Para inventário, partilha ou outro procedimento, informe também a data de referência e o destinatário do laudo, se já souber."
+          ],
+          [
+            "Documentos para avaliação de imóvel",
+            "Matrícula atualizada, cadastro municipal ou carnê do IPTU e, conforme o caso, planta, habite-se e informações sobre reformas. Se houver exigência do cartório, do juízo ou do banco, informe antes do início."
           ],
           [
             "Vistoria e localização",
-            "Vistorias presenciais são realizadas na Grande Florianópolis. Para imóveis em outros municípios, a proposta define como o trabalho de campo será feito, por quem e com qual responsabilidade técnica. Número de visitas e acesso ao imóvel são combinados antes do aceite."
+            "Combinamos o acesso e o trabalho de campo conforme o imóvel, o município e a finalidade. Se houver restrição de acesso, o responsável técnico verifica se há condições de avaliar e registra as limitações no laudo."
           ],
           [
-            "Método e responsabilidade",
-            "Método, responsável habilitado e ART aplicável são confirmados para o imóvel antes do aceite. O trabalho abrange imóveis urbanos no Brasil; avaliação rural ou em massa não integra esta oferta."
+            "Preço e entrega",
+            "Por {{price}}, você recebe laudo e ART para um imóvel. Conte {{business_days}} dias úteis a partir do início combinado com a documentação completa."
           ],
           [
-            "Investimento e prazo",
-            "Dependem do tipo de imóvel, da finalidade, dos dados e das diligências e são fixados na proposta antes do início."
+            "Escopo",
+            "A avaliação rural ou em massa não integra esta oferta. Antes de aceitar o trabalho, confirmamos se o laudo pode atender à finalidade e as condições de execução no local."
           ]
         ],
         "market_intelligence_bridge": {
@@ -1576,32 +1580,40 @@
       },
       "faq": {
         "kicker": "Dúvidas de contratação",
-        "title": "Antes de solicitar a proposta",
-        "intro": "Finalidade, vistoria, custo, prazo e validade do laudo. Você pode pedir a proposta mesmo com informações parciais.",
+        "title": "Perguntas sobre avaliação de imóveis urbanos",
+        "intro": "Confira preço, prazo, documentos e como contratar o laudo de avaliação.",
         "items": [
           [
+            "Quanto custa um laudo de avaliação de imóvel com ART?",
+            "A avaliação de um imóvel urbano custa {{price}}, incluindo laudo e ART. São {{business_days}} dias úteis a partir do início confirmado, com os documentos completos. Consulte a agenda pelo WhatsApp."
+          ],
+          [
+            "Quem pode fazer a avaliação de um imóvel?",
+            "Na CONFENGE, a avaliação imobiliária de engenharia é conduzida por engenheiro civil habilitado para o serviço, com registro profissional no CREA. O laudo identifica o responsável e vem acompanhado da ART."
+          ],
+          [
+            "Posso contratar uma avaliação de imóvel online?",
+            "O primeiro contato é pelo WhatsApp, inclusive para imóveis em outras cidades. Confirmamos a agenda, pedimos a documentação e combinamos o acesso para vistoria. A modalidade de vistoria é definida para cada imóvel e finalidade."
+          ],
+          [
+            "O que preciso enviar para começar?",
+            "No primeiro contato, informe o tipo de imóvel, o município e a finalidade. Pedimos os documentos necessários pelo WhatsApp, conforme o caso, e orientamos como enviá-los. Não mande documentos pessoais na primeira mensagem."
+          ],
+          [
             "Posso pedir um laudo de avaliação de imóvel para inventário ou partilha?",
-            "Sim. Informe o tipo de imóvel, o município, a data de referência e quem vai receber o documento. O escopo considera os documentos disponíveis e as exigências que seu advogado indicar para o procedimento. A aceitação pelo destinatário não é presumida."
-          ],
-          [
-            "A avaliação pode ser feita sem visita?",
-            "A necessidade de vistoria é examinada conforme finalidade, método, acesso e dados disponíveis. Quando houver restrição, suas consequências precisam estar explícitas; a modalidade não é presumida no primeiro contato."
-          ],
-          [
-            "Quanto custa e qual é o prazo?",
-            "O valor e o prazo são fixados na proposta, conforme o tipo e o tamanho do imóvel, a finalidade, os documentos disponíveis, a vistoria e o grau de fundamentação pedido pelo destinatário. Envie o tipo de imóvel, o município, a finalidade e a data em que precisa do laudo."
+            "Sim. Informe o tipo de imóvel, o município, a data de referência e quem vai receber o laudo. Se o cartório ou o juízo indicar requisitos específicos, leve-os à conversa antes de contratar."
           ],
           [
             "Qual a diferença entre PTAM e laudo de avaliação?",
-            "O PTAM é o parecer de avaliação mercadológica emitido por corretor de imóveis. O laudo de avaliação segue a ABNT NBR 14653, apresenta método, dados e graus de fundamentação e é assinado por profissional habilitado, com ART quando aplicável. Confirme com o cartório, o banco ou o juízo qual documento é exigido; essa exigência orienta a proposta."
+            "O PTAM é um parecer técnico de avaliação mercadológica emitido por corretor de imóveis habilitado para essa atividade. O laudo de engenharia apresenta o método, os dados e a conclusão conforme as normas aplicáveis. O serviço da CONFENGE inclui laudo e ART. Confirme com o destinatário qual documento ele exige."
           ],
           [
-            "Por quanto tempo o laudo vale?",
-            "O laudo expressa o valor na data de referência indicada. Não há prazo único: cartório, banco, órgão ou juízo podem fixar o seu. Se o mercado ou o imóvel mudarem, a avaliação pode ser atualizada para uma nova data."
+            "Por quanto tempo o laudo é válido?",
+            "O laudo expressa o valor na data de referência indicada. Não existe um prazo de aceitação único para todos os usos. Se o mercado ou o imóvel mudarem, pode ser necessário avaliar em outra data."
           ],
           [
-            "O valor de um anúncio basta?",
-            "Um anúncio é uma informação de oferta, não a comprovação de uma transação. Sua utilidade depende da fonte, das características, da data e do tratamento técnico necessário."
+            "Um anúncio ou tabela de preço por metro quadrado substitui a avaliação?",
+            "Não. Anúncios mostram preços pedidos, não necessariamente valores de venda. A avaliação considera as diferenças entre imóveis, as fontes e a data dos dados para fundamentar o valor do bem."
           ]
         ]
       },
@@ -1615,28 +1627,61 @@
         "engagement"
       ],
       "contact": {
-        "title": "Solicite a proposta de avaliação do seu imóvel.",
-        "intro": "Informe o objeto, a finalidade, o município e o prazo desejado. A conversa inicial identifica o escopo e as informações necessárias, sem exigir o envio imediato de documentos. Com essas informações, a proposta indica o que precisa ser levantado.",
-        "boundary": "Materiais sigilosos são recebidos por canal reservado, após a verificação de conflito e as permissões pertinentes. O tratamento de dados segue a Política de Privacidade.",
+        "title": "Confirme a disponibilidade para avaliar seu imóvel",
+        "intro": "Comece pelo WhatsApp com o tipo de imóvel, o município e a finalidade. Confirmamos a agenda e indicamos os documentos necessários. Com a documentação recebida, você sabe a data de início e a data de entrega do laudo com ART.",
+        "boundary": "Não envie documentos pessoais na primeira mensagem. Indicamos um canal adequado aos documentos solicitados. O tratamento de dados segue a Política de Privacidade.",
         "prep": [
           [
             "Imóvel",
-            "Tipo, município e características gerais, sem dados pessoais no primeiro contato."
+            "Casa, apartamento, imóvel comercial, galpão ou terreno urbano e município/UF."
           ],
           [
-            "Uso",
-            "Finalidade, data-base e destinatário do documento."
+            "Finalidade",
+            "Compra, venda, inventário, partilha, garantia ou outra decisão."
           ],
           [
-            "Prazo",
-            "Data desejada e condição de acesso para eventual vistoria."
+            "Data e acesso",
+            "Data de referência, prazo desejado e como acessar o imóvel, se já souber."
           ]
         ]
       },
       "sharing": {
-        "title": "Laudo de avaliação de imóveis urbanos pela NBR 14653 | CONFENGE",
-        "description": "Laudo de avaliação de imóvel urbano conforme a ABNT NBR 14653 para inventário, partilha, compra e venda, garantia ou desapropriação. A proposta parte da finalidade e da data de referência.",
+        "title": "Laudo de avaliação de imóveis urbanos com ART | CONFENGE",
+        "description": "Avaliação de imóvel urbano no Brasil por {{price}}. Laudo pela ABNT NBR 14653 com ART em {{business_days}} dias úteis. Confirme a agenda pelo WhatsApp.",
         "image": "https://confenge.com.br/assets/og-confenge.jpg"
+      },
+      "route_offer": "urban-property-valuation-public-price.v1.json",
+      "search_title": "Laudo de avaliação de imóveis urbanos com ART | CONFENGE",
+      "related_guides": {
+        "kicker": "Entenda seu laudo",
+        "title": "Orientações para avaliar um imóvel",
+        "intro": "Veja como comparar imóveis, conferir a estrutura de um laudo e escolher o documento certo para a sua finalidade.",
+        "items": [
+          [
+            "Modelo de laudo de avaliação",
+            "Estrutura comentada, campos para copiar e itens para conferir antes de usar o documento.",
+            "/conteudos/modelo-laudo-avaliacao-imovel/",
+            "Ver o modelo e o checklist"
+          ],
+          [
+            "Como avaliar um imóvel para venda",
+            "Compare referências de mercado e saiba quando você precisa de um laudo.",
+            "/conteudos/como-avaliar-imovel-para-venda/",
+            "Ler o guia de compra e venda"
+          ],
+          [
+            "PTAM ou laudo de avaliação?",
+            "Entenda as diferenças entre o parecer mercadológico, o laudo técnico e suas responsabilidades.",
+            "/conteudos/ptam-ou-laudo-de-avaliacao/",
+            "Comparar PTAM e laudo"
+          ]
+        ],
+        "tool": {
+          "intro": "Se você já trabalha com amostras de mercado, use a ferramenta gratuita",
+          "href": "/avaliacao-imoveis-urbanos/inferencia/",
+          "label": "Modela Pro para inferência estatística",
+          "cta_id": "avaliacao-imoveis-urbanos-modela-pro"
+        }
       }
     },
     {

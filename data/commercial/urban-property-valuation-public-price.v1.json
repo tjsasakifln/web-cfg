@@ -1,0 +1,32 @@
+{
+  "schema": "confenge.route-public-price/1.0",
+  "offer_id": "urban_property_valuation",
+  "nucleus_id": "property_valuation",
+  "route": "/avaliacao-imoveis-urbanos/",
+  "price_gate_state": "PUBLICATION_AUTHORIZED",
+  "capabilities": ["manual_proposal", "public_display"],
+  "public_display_authorized": true,
+  "checkout_authorized": false,
+  "buyable": false,
+  "margin_validated": false,
+  "founder_decision": {
+    "decision_id": "FD-20261210-AVALIACAO-IMOBILIARIA",
+    "decided_at": "2026-12-10",
+    "record": "docs/seo/2026-12-10-avaliacao-imobiliaria.md"
+  },
+  "published_price": {
+    "amount_cents": 59900,
+    "currency": "BRL",
+    "unit_base_pt_br": "Um imóvel urbano no Brasil, com laudo de avaliação e ART incluídos."
+  },
+  "delivery": {
+    "business_days": 10,
+    "starts_at_pt_br": "O prazo começa na data de início confirmada, após o recebimento dos documentos necessários."
+  },
+  "contact": {
+    "channel": "whatsapp",
+    "label_pt_br": "Confirmar agenda pelo WhatsApp",
+    "message_pt_br": "Olá, CONFENGE. Quero confirmar a agenda para avaliação de um imóvel urbano. Tipo de imóvel: ___. Município/UF: ___. Finalidade: ___. Vi a oferta em"
+  },
+  "catalog_note": "O catálogo multivertical modela o serviço sem publicar preço ou prazo. Esta autorização vale somente para a exibição na rota indicada; não comprova margem, capacidade irrestrita ou checkout."
+}

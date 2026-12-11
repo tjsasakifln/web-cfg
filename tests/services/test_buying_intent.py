@@ -90,15 +90,15 @@ def test_valuation_distinguishes_formal_report_from_initial_opinion():
     assert "Laudo de avaliação de imóveis urbanos" in inspect_search_head(
         raw, "/avaliacao-imoveis-urbanos/"
     )["title"]
-    assert "inventário, partilha ou negociação" in body[:body.index('id="service-signal-title"')]
+    assert "venda, compra, inventário ou partilha" in body[:body.index('id="service-signal-title"')]
     assert "Uma opinião preliminar ajuda a orientar uma decisão inicial." in body
-    assert "A aceitação pelo destinatário não é presumida." in body
+    assert "Antes de contratar, confirme as exigências do cartório ou do juízo." in body
 
 
 def test_valuation_names_standard_purposes_field_base_and_dispute_bridge():
     raw, body = body_for("avaliacao-imoveis-urbanos")
     head = inspect_search_head(raw, "/avaliacao-imoveis-urbanos/")
-    assert "NBR 14653" in head["title"]
+    assert "com ART" in head["title"]
     assert "ABNT NBR 14653" in head["description"]
     for purpose in (
         "Inventário, partilha e divórcio",
@@ -107,9 +107,9 @@ def test_valuation_names_standard_purposes_field_base_and_dispute_bridge():
     ):
         assert purpose in body
     assert "graus de fundamentação" in body
-    assert "Vistorias presenciais são realizadas na Grande Florianópolis." in body
+    assert "Combinamos o acesso e o trabalho de campo conforme o imóvel, o município e a finalidade." in body
     assert "Qual a diferença entre PTAM e laudo de avaliação?" in body
-    assert "Por quanto tempo o laudo vale?" in body
+    assert "Por quanto tempo o laudo é válido?" in body
     assert 'href="/assistencia-tecnica-pericial-engenharia/"' in body
     assert 'href="/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos"' in body
     assert "—" not in body[body.index('id="service-title"'):]
