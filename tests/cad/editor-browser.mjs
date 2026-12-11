@@ -63,7 +63,20 @@ try {
   assert.equal(await page.$('#cad-editor iframe'),null);
   pass('invalid DWG refused before loading the engine');
   await input.uploadFile(path.resolve('cad/exemplo.dwg'));
+  // The invitation must be the topmost target while the engine downloads.
+  const invitation = await page.waitForFunction(() => {
+    const link = document.querySelector('.cad-loading:not([hidden]) a[data-event-name="whatsapp_click"]');
+    if (!link) return null;
+    const box = link.getBoundingClientRect();
+    return { top: document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === link,
+      href: link.href, target: link.target, rel: link.rel };
+  }, {timeout:15000}).then(handle => handle.jsonValue());
+  assert.equal(invitation.top, true, 'The loading shield must not cover the contact link.');
+  assert.match(invitation.href, /^https:\/\/wa\.me\//);
+  assert.equal(invitation.target, '_blank'); assert.match(invitation.rel, /noopener/);
+  pass('loading invitation is reachable while the engine loads');
   await page.waitForFunction(() => !document.querySelector('[data-save]').hidden && document.querySelector('#cad-editor').getAttribute('aria-busy')==='false', {timeout:240000});
+  assert.equal(await page.$eval('.cad-loading',element=>element.hidden),true);
   const frame = await (await page.$('#cad-editor iframe')).contentFrame();
   const raw = request => frame.evaluate(request => window.ocsControl.request(request), request);
   const state = () => raw({op:'state'});

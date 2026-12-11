@@ -17,6 +17,7 @@ if (editor) {
   const expandButton = find('[data-expand]');
   const pageButton = find('[data-page]');
   const stage = find('.cad-stage');
+  const loadingScreen = find('.cad-loading');
   const status = find('.cad-status');
   const issue = find('.cad-issue');
   const resultActions = document.querySelector('[data-cad-result-actions]');
@@ -130,16 +131,35 @@ if (editor) {
     frame.allow = "fullscreen 'none'";
     frame.src = '/cad/editor/frame.htm';
     ready = new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('O editor demorou a responder. Confira a conexão e tente novamente.')), 180000);
-      readyResolve = () => { clearTimeout(timer); resolve(); };
-      readyReject = error => { clearTimeout(timer); reject(error); };
+      let timer;
+      // A hidden tab may suspend the engine: stop waiting, and restart on return.
+      const arm = () => {
+        clearTimeout(timer);
+        if (document.hidden) return;
+        timer = setTimeout(() => readyReject(new Error('O editor demorou a responder. Confira a conexão e tente novamente.')), 180000);
+      };
+      const settle = () => { clearTimeout(timer); document.removeEventListener('visibilitychange', arm); };
+      document.addEventListener('visibilitychange', arm);
+      readyResolve = () => { settle(); resolve(); };
+      readyReject = error => { settle(); reject(error); };
+      arm();
     });
     find('.cad-welcome').hidden = true;
+    loadingScreen.hidden = false;
     stage.append(frame);
     find('.cad-help').hidden = false;
+    // The workspace aligns here once ready; do it now so the whole screen is seen.
+    alignInline();
+    loadingScreen.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     return ready;
   }
+  function hideLoadingScreen() {
+    const focused = loadingScreen.contains(document.activeElement);
+    loadingScreen.hidden = true;
+    return focused;
+  }
   function removeFailedFrame() {
+    if (hideLoadingScreen()) openButton.focus({ preventScroll: true });
     clearInterval(pollTimer);
     frame?.remove(); frame = ready = state = undefined; booted = false;
     compactEntry += 1;
@@ -204,6 +224,7 @@ if (editor) {
     const data = event.data;
     if (data?.type === 'confenge-cad:ready') {
       booted = true;
+      if (hideLoadingScreen()) frame.focus({ preventScroll: true });
       bindCanvasResume(); readyResolve();
       clearInterval(pollTimer); pollTimer = setInterval(refreshState, 700);
       void refreshState();
