@@ -11,7 +11,7 @@ const root = process.cwd();
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const axeViewports = JSON.parse(readFileSync(join(root, 'data/quality/interface-coverage-policy.json'), 'utf8')).axe.viewports;
-const axeStates = ['unavailable', 'demand', 'registration', 'request', 'profile', 'quote', 'review'];
+const axeStates = ['unavailable', 'demand', 'registration', 'request', 'profile', 'quote', 'review', 'password-forgot', 'password-reset'];
 const expectedAxeAudits = axeStates.flatMap(stateName => axeViewports.map(viewport => `${stateName}/${viewport.id}`)).sort();
 const axeAudits = [];
 // Keep the same rules and blocking impacts as scripts/site/audit_axe.mjs.
@@ -77,6 +77,8 @@ async function api(req, res, url) {
     }
     session = account(body.role); return json(res, op === 'register' ? 201 : 200, session);
   }
+  if (op === 'password-forgot') return json(res, 200, { requested: true });
+  if (op === 'password-reset') return body.token === 'used.link.token' ? json(res, 422, { error: 'RESET_LINK_INVALID' }) : json(res, 200, { updated: true });
   if (op === 'logout') { session = { authenticated: false }; return json(res, 200, { authenticated: false }); }
   if (!session.authenticated) return json(res, 401, { error: 'AUTH_REQUIRED' });
   if (op === 'vendor-profile') {
@@ -339,6 +341,9 @@ try {
   await page.click('.market-empty--catalog a.button-primary');
   assert.equal(new URL(page.url()).hash, '#contratar');
   await visible(intake);
+  // The anchor scrolls smoothly; a click aimed mid-scroll lands elsewhere.
+  await page.evaluate(() => document.querySelector('.market-empty--catalog button').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.evaluate(async () => { let last; do { last = scrollY; await new Promise(resolve => setTimeout(resolve, 150)); } while (scrollY !== last); });
   await page.click('.market-empty--catalog button');
   assert.equal(await page.$eval('#market-tab-account', node => node.getAttribute('aria-selected')), 'true', 'Empty catalog invites professionals to register');
   assert.equal(await page.$eval('#market-auth-form input[value=provider]', node => node.checked), true);
@@ -519,6 +524,30 @@ try {
   assert.equal(await page.$eval('#market-password', node => node.value), '');
   const storage = await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage } }));
   assert.doesNotMatch(storage, /browser-test-password|cliente@example\.invalid|provider@example\.invalid/, 'No marketplace credentials or personal fields in browser storage');
+
+  // Password recovery: request, single-use link, new password. No token stays in the address.
+  session = { authenticated: false };
+  await page.click('#market-mode-login'); await checked('#market-auth-form input[value=provider]');
+  await fill('#market-auth-form input[name=email]', 'provider@example.invalid'); await page.click('#market-forgot-open'); await visible('#market-forgot-form');
+  assert.equal(await page.$eval('#market-auth-form', node => node.hidden), true);
+  await geometry(390); await auditAccessibility('password-forgot', '#market-forgot-form');
+  await submit('#market-forgot-form'); await page.waitForSelector('#market-forgot-form [data-form-status][data-tone=success]', { visible: true });
+  assert.deepEqual(latest('password-forgot').body, { role: 'provider', email: 'provider@example.invalid' });
+  await page.goto('about:blank'); await page.goto(`${origin}/profissionais/#nova-senha=provider.used.link.token`, { waitUntil: 'networkidle0' }); await visible('#market-reset-form');
+  assert.equal(new URL(page.url()).hash, '', 'The link leaves the address bar at once');
+  await geometry(390); await auditAccessibility('password-reset', '#market-reset-form');
+  await fill('#market-new-password', 'uma-nova-senha-longa'); await fill('#market-reset-form input[name=confirmation]', 'outra-senha-diferente');
+  await submit('#market-reset-form'); await page.waitForSelector('#market-reset-form [data-tone=error]', { visible: true });
+  assert.equal(count('password-reset'), 0, 'Different passwords are not sent');
+  await fill('#market-reset-form input[name=confirmation]', 'uma-nova-senha-longa'); await submit('#market-reset-form');
+  await page.waitForFunction(() => /já foi usado/.test(document.querySelector('#market-reset-form [data-form-status]').textContent));
+  await page.evaluate(() => { location.hash = '#nova-senha=provider.fresh.link.token'; });
+  await page.waitForFunction(() => location.hash === ''); await visible('#market-reset-form');
+  await fill('#market-new-password', 'uma-nova-senha-longa'); await fill('#market-reset-form input[name=confirmation]', 'uma-nova-senha-longa'); await submit('#market-reset-form');
+  await visible('#market-auth-form');
+  assert.deepEqual(latest('password-reset').body, { role: 'provider', token: 'fresh.link.token', password: 'uma-nova-senha-longa' });
+  assert.equal(await page.$eval('#market-auth-form input[value=provider]', node => node.checked), true);
+  assert.doesNotMatch(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.querySelector('#market-new-password').value])), /fresh\.link|senha-longa/);
 
   session = account('provider'); commissionBps = null; contracts[0].status = 'requested'; contracts[0].proposal = null;
   const sessionReadsBeforeReturn = count('session');

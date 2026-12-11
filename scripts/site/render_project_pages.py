@@ -323,6 +323,29 @@ def _technical_panel(panel: dict[str, Any]) -> str:
 </aside>'''
 
 
+def _figure(figure: dict[str, Any]) -> str:
+    """Pre-rendered 3D figure (scripts/site/figures3d). Visitors receive only the image."""
+    base = f"/assets/figures3d/{figure['asset']}"
+    sizes = "(max-width: 840px) calc(100vw - 28px), 580px"
+
+    def srcset(ext: str) -> str:
+        return ", ".join(f"{base}-{width}.{ext} {width}w" for width in (560, 840, 1120))
+
+    return (
+        f'<figure class="pp-figure"><picture><source type="image/avif" srcset="{esc(srcset("avif"))}" sizes="{sizes}"/>'
+        f'<img src="{esc(base)}-1120.webp" srcset="{esc(srcset("webp"))}" sizes="{sizes}" width="1120" height="534" '
+        f'alt="{esc(figure["alt"])}" decoding="async" fetchpriority="low"/></picture>\n'
+        f'<figcaption><strong>{esc(figure["title"])}</strong> · {esc(figure["caption"])} Exemplo demonstrativo.</figcaption></figure>'
+    )
+
+
+def _hero_side(page: dict[str, Any]) -> str:
+    panel = _technical_panel(page["technical_panel"])
+    if "figure" not in page:
+        return panel
+    return f'<div class="pp-hero__side">{_figure(page["figure"])}\n{panel}\n</div>'
+
+
 def _render_section(key: str, page: dict[str, Any]) -> str:
     if key == "questions":
         def answer(item: dict[str, Any]) -> str:
@@ -437,7 +460,7 @@ def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
 <p class="pp-eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
 <p class="pp-lead">{esc(page['lead'])}</p>
 <div class="pp-actions">{_local_proposal_cta(page, position="hero", css="pp-button")}<a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div></div>
-{_technical_panel(page['technical_panel'])}
+{_hero_side(page)}
 <div class="pp-hero__support">
 <p class="pp-summary">{esc(page['summary'])}</p>
 <p class="pp-note">{esc(page['hero_note'])}</p></div>

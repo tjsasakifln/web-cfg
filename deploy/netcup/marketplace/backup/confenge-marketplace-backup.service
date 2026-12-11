@@ -1,0 +1,13 @@
+[Unit]
+Description=CONFENGE marketplace encrypted and restore-tested backup
+After=docker.service network-online.target
+Wants=network-online.target
+OnFailure=confenge-marketplace-backup-alert.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/confenge-marketplace-backup
+Nice=15
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=900

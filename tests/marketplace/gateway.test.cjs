@@ -253,7 +253,7 @@ test('quotes carry the commission displayed to the professional and reject missi
 });
 
 test('only explicitly safe engineering conflict codes cross the boundary', async () => {
-  for (const code of ['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED', 'private_database_password']) {
+  for (const code of ['PROPOSAL_EXPIRED', 'COMMISSION_CHANGED', 'PAYMENT_RECONCILIATION_REQUIRED', 'PROVIDER_PAYMENT_UNAVAILABLE', 'private_database_password']) {
     const app = fixture(call => call.path === '/store/engineering/requests/req_fixture' ? json({ error: code, message: 'internal secret' }, 409) : null);
     const cookie = await app.login();
     const response = await app.api(event('request-action', { method: 'POST', cookie, body: { id: 'req_fixture', action: 'accept', revision: 1 } }));
@@ -264,11 +264,13 @@ test('only explicitly safe engineering conflict codes cross the boundary', async
 });
 
 test('private provider profile carries verification status without allowing self-approval', async () => {
-  const app = fixture(call => call.path === '/vendor/engineering/profile' ? json({ provider: { ...seller, verified: false } }) : null);
+  const app = fixture(call => call.path === '/vendor/engineering/profile' ? json({ provider: { ...seller, verified: false, payouts: 'pending', payout_account: 'acct_private' } }) : null);
   const cookie = await app.login('provider');
   const response = await app.api(event('vendor-profile', { cookie }));
   assert.equal(data(response).provider.status, 'open');
   assert.equal(data(response).provider.verified, false);
+  assert.equal(data(response).provider.payouts, 'pending');
+  assert.doesNotMatch(response.body, /acct_private/);
 });
 
 test('checkout and onboarding only return URLs of their exact Stripe hosts', async () => {
@@ -403,4 +405,63 @@ test('Connect webhook authenticates raw bytes and timestamp before accepting nat
   assert.equal(calls[0].url, 'http://127.0.0.1:19000/hooks/payout');
   assert.equal(calls[0].body, body);
   assert.equal(calls[0].headers.Authorization, undefined);
+});
+
+test('a submitted profile alerts the operator with internal IDs only and survives mail failure', async () => {
+  for (const mailFails of [false, true]) {
+    const mails = [];
+    const app = fixture(call => {
+      if (call.url === 'https://api.resend.com/emails') { mails.push(call); if (mailFails) throw new Error('mail down'); return json({ id: 'mail' }); }
+    }, { ENGINEERING_MARKETPLACE_MODE: 'live', RUNTIME_PROFILE: 'netcup-production', RESEND_API_KEY: 'fixture_key',
+      LEAD_NOTIFY_EMAIL: 'operador@example.test', LEAD_FROM_EMAIL: 'site@example.test' });
+    const live = { origin: 'https://confenge.com.br' };
+    const login = await app.api(event('login', { method: 'POST', headers: live, body: { role: 'provider', email: customer.email, password: 'fixture-password' } }));
+    const cookie = cookieOf(login);
+    const saved = await app.api(event('vendor-profile', { method: 'POST', cookie, headers: live, body: { name: seller.name, phone: '48999990000', ...consent } }));
+    assert.equal(saved.statusCode, 200);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(mails.length, 1);
+    assert.match(mails[0].body, /sel_fixture/);
+    assert.doesNotMatch(mails[0].body, /Prestador exemplo|48999990000|cliente@example/);
+    await app.api(event('vendor-profile', { cookie, headers: live }));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(mails.length, 1, 'reading the profile must not alert');
+  }
+});
+
+test('password recovery answers the same for any address and limits messages per account', async () => {
+  const pauses = [];
+  const calls = [];
+  const gateway = createMarketplaceGateway({ env: config(), clock: () => 1_800_000_000_000, pause: async ms => { pauses.push(ms); },
+    fetchImpl: async (url, options) => { calls.push({ path: new URL(url).pathname, ...options }); return new Response('Created', { status: 201 }); } });
+  let source = 1;
+  const ask = (role, email) => gateway.api(event('password-forgot', { method: 'POST', body: { role, email }, extra: { requestContext: { identity: { sourceIp: `198.51.100.${source++}` } } } }));
+  for (let n = 0; n < 5; n++) {
+    const response = await ask('provider', 'Pessoa@Example.test');
+    assert.equal(response.statusCode, 200); assert.deepEqual(data(response), { requested: true });
+    assert.equal(response.headers['Set-Cookie'], undefined);
+  }
+  assert.deepEqual(calls.map(call => call.path), Array(3).fill('/auth/member/emailpass/reset-password'));
+  assert.deepEqual(JSON.parse(calls[0].body), { identifier: 'pessoa@example.test' });
+  assert.deepEqual(pauses, Array(5).fill(700));
+  await ask('customer', 'pessoa@example.test');
+  assert.equal(calls.at(-1).path, '/auth/customer/emailpass/reset-password');
+  assert.equal((await ask('user', 'pessoa@example.test')).statusCode, 422);
+  assert.equal((await gateway.api(event('password-forgot', { method: 'POST', body: { role: 'customer', email: 'a@b.test' }, headers: { origin: 'https://other.test' } }))).statusCode, 403);
+});
+
+test('password reset forwards only a well-formed single-use token and never ends another session', async () => {
+  let status = 200;
+  const app = fixture(call => call.path.endsWith('/emailpass/update') ? json(status === 200 ? { success: true } : { message: 'private detail' }, status) : null);
+  const body = { role: 'provider', token: TOKEN, password: 'uma-nova-senha-longa' };
+  const done = await app.api(event('password-reset', { method: 'POST', body }));
+  assert.equal(done.statusCode, 200); assert.deepEqual(data(done), { updated: true });
+  const call = app.calls.at(-1);
+  assert.equal(call.path, '/auth/member/emailpass/update'); assert.equal(call.headers.Authorization, `Bearer ${TOKEN}`);
+  assert.deepEqual(call.parsedBody, { password: body.password });
+  status = 401;
+  const used = await app.api(event('password-reset', { method: 'POST', body }));
+  assert.equal(used.statusCode, 422); assert.deepEqual(data(used), { error: 'RESET_LINK_INVALID' }); assert.equal(used.headers['Set-Cookie'], undefined);
+  for (const bad of [{ token: 'x' }, { password: 'curta' }, { role: 'user' }, { email: 'x@y.test' }])
+    assert.equal((await app.api(event('password-reset', { method: 'POST', body: { ...body, ...bad } }))).statusCode, 422);
 });

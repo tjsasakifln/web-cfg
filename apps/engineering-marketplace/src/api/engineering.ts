@@ -64,7 +64,14 @@ export const provider=handler(async(req:any,res:any)=>{
   domain.check(s.status==='open'&&s.metadata?.engineering_verified===true&&s.metadata?.engineering_profile,'NOT_FOUND',404)
   res.json({provider:safeSeller(s,await publicReviewSummary(req,s.id))})
 })
-export const getProfile=handler(async(req:any,res:any)=>{const s=await seller(req,req.seller_context.seller_id);res.json({provider:{...safeSeller(s,await publicReviewSummary(req,s.id)),phone:s.phone,website_url:s.website_url}})})
+// What the professional needs to know: not started, incomplete or able to be
+// paid. Same condition the checkout applies; no account identifier leaves here.
+async function payoutReadiness(req:any,sellerId:string){
+  if(process.env.MARKETPLACE_PAYMENTS_ENABLED!=='true')return null
+  const {data:[account]}=await graph(req).graph({entity:'payout_account',fields:['status','charges_enabled','payouts_enabled'],filters:{seller:{id:sellerId}}})
+  return !account?'none':account.status==='active'&&account.charges_enabled&&account.payouts_enabled?'active':'pending'
+}
+export const getProfile=handler(async(req:any,res:any)=>{const s=await seller(req,req.seller_context.seller_id);res.json({provider:{...safeSeller(s,await publicReviewSummary(req,s.id)),phone:s.phone,website_url:s.website_url,payouts:await payoutReadiness(req,s.id)}})})
 export const updateProfile=handler(async(req:any,res:any)=>{
   requireOwner(req)
   const clean=domain.validateProfile(req.body)

@@ -1,0 +1,6 @@
+[Unit]
+Description=CONFENGE marketplace backup failure alert
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/confenge-marketplace-backup-alert

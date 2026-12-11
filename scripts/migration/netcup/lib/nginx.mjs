@@ -565,6 +565,19 @@ export function renderRuntimeLocations(contract) {
     }
     lines.push(...runtimeProxyDirectives(), "}", "");
   }
+  if (contract.runtime.marketplaceProfilePrefix) {
+    const prefix = contract.runtime.marketplaceProfilePrefix;
+    if (prefix !== "/profissionais/perfil/") throw new Error("Invalid marketplace profile prefix");
+    // Approved profiles change independently of the code release; the runtime
+    // owns status, cache, robots and the per-response JSON-LD policy.
+    lines.push(`location ^~ ${prefix} {`);
+    for (const { lower, name } of allHeaderNames(contract)) {
+      if (!["content-security-policy", "cache-control", "content-type", "x-robots-tag", "x-content-type-options", "referrer-policy"].includes(lower)) {
+        lines.push(`  add_header ${name} ${headerValueExpression(contract, lower, name)} always;`);
+      }
+    }
+    lines.push(...runtimeProxyDirectives(), "}", "");
+  }
   const portal = contract.runtime.customerPortal;
   if (portal) {
     if (portal.api !== "/api/portal/" || JSON.stringify(portal.pages) !== '["/area-do-cliente/","/portal-interno/"]') {

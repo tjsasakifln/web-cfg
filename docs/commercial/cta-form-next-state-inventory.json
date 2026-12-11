@@ -6839,6 +6839,21 @@
           ]
         },
         {
+          "cta_id": "profissionais-contratar-freelancer",
+          "position": "guide",
+          "href": "#contratar",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Descreva sua demanda",
+          "useful_next_state": "Abre o destino declarado por “Descreva sua demanda” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio não gera cobrança ou compromisso de contratação.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "profissionais-termos",
           "position": "guide",
           "href": "/termos-de-uso/#marketplace-engenharia",
@@ -7923,6 +7938,24 @@
     {
       "route": "/profissionais/",
       "form_id": "market-auth-form",
+      "form_class": "market-form",
+      "kind": "tool_form",
+      "action": "/api/web/engineering-marketplace",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/profissionais/",
+      "form_id": "market-forgot-form",
+      "form_class": "market-form",
+      "kind": "tool_form",
+      "action": "/api/web/engineering-marketplace",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/profissionais/",
+      "form_id": "market-reset-form",
       "form_class": "market-form",
       "kind": "tool_form",
       "action": "/api/web/engineering-marketplace",

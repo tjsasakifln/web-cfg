@@ -175,6 +175,25 @@ A busca, proposta, recebimento e suporte comercial precisam de responsável oper
 
 ## 7. Backup e recuperação
 
+### Rotina diária
+
+`confenge-marketplace-backup.timer` roda às 03h20 (São Paulo). Os arquivos versionados ficam em `deploy/netcup/marketplace/backup`. O script gera o dump e o RDB, cifra tudo com `/etc/confenge-marketplace/backup.key`, grava em `/mnt/storage-box/confenge-marketplace/backups`, decifra a cópia gravada e restaura o dump em um PostgreSQL descartável sem rede. Sem essa restauração a cópia é descartada. Falha avisa a operação por e-mail. Retenção de 35 dias.
+
+A chave não está dentro da cópia: guardar `backup.key` também fora do host. Sem ela nenhuma cópia pode ser aberta.
+
+```sh
+sudo install -m 0755 backup/confenge-marketplace-backup backup/confenge-marketplace-backup-alert /usr/local/sbin/
+sudo install -m 0644 backup/*.service backup/*.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now confenge-marketplace-backup.timer
+sudo systemctl start confenge-marketplace-backup.service && journalctl -u confenge-marketplace-backup -n 5
+```
+
+### Recuperação de senha
+
+O worker envia o link pelo Resend. Incluir em `runtime.env` do marketplace `RESEND_API_KEY` e `MARKETPLACE_MAIL_FROM`, com os mesmos valores do site, antes de promover a imagem. Sem eles o pedido do visitante recebe a resposta neutra, nenhum e-mail sai e o worker registra `password_mail_unconfigured`.
+
+### Cópia manual e restauração
+
 Guardar backups cifrados fora do host, com retenção e controle de acesso definidos para dados pessoais e transacionais. O módulo nativo de recebimentos também persiste os dados de conta devolvidos pela Stripe, que podem incluir cadastro, requisitos de verificação e informações bancárias parciais; esses campos continuam privados. Capturar configuração privada em cofre separado, inclusive chaves estáveis e digests. Antes de migração, produzir um dump PostgreSQL e confirmar sua leitura:
 
 ```sh
