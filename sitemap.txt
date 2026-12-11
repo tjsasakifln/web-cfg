@@ -123,6 +123,7 @@ https://confenge.com.br/conteudos/juros-atraso-pagamento-contrato-administrativo
 https://confenge.com.br/conteudos/laudo-de-reforma/
 https://confenge.com.br/conteudos/laudo-de-vistoria-imovel/
 https://confenge.com.br/conteudos/laudo-tecnico-engenharia/
+https://confenge.com.br/conteudos/lei-14133-prazos-limites-obras/
 https://confenge.com.br/conteudos/limite-aditivo-25-50-obra-publica/
 https://confenge.com.br/conteudos/matriz-de-riscos-obra-publica/
 https://confenge.com.br/conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/
@@ -133,6 +134,10 @@ https://confenge.com.br/conteudos/modelo-laudo-avaliacao-imovel/
 https://confenge.com.br/conteudos/modelo-memorial-descritivo-obra/
 https://confenge.com.br/conteudos/momento-de-inercia-figura-composta/
 https://confenge.com.br/conteudos/muro-de-arrimo-calculo/
+https://confenge.com.br/conteudos/nr-1-inventario-de-riscos/
+https://confenge.com.br/conteudos/nr-15-insalubridade/
+https://confenge.com.br/conteudos/nr-18-guarda-corpo/
+https://confenge.com.br/conteudos/nr-35-zona-livre-de-queda/
 https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/
 https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/
 https://confenge.com.br/conteudos/pagamento-contrato-publico-certidao-vencida/

@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 63,
-    "manter": 150,
+    "manter": 155,
     "consolidar": 4
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2687,6 +2687,46 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Pauta Ubersuggest Brasil sobre quem precisa elaborar o PGR pela NR-1. Reúne a regra geral, o conteúdo mínimo e a revisão, com links para as situações específicas."
+    },
+    {
+      "slug": "lei-14133-prazos-limites-obras",
+      "path": "/conteudos/lei-14133-prazos-limites-obras/",
+      "title": "Lei 14.133 em obras: prazos e limites",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Lei 14.133 tem 135 mil buscas mensais no Ubersuggest Brasil, e os primeiros resultados trazem o texto integral ou resumos gerais. Entrega os prazos e percentuais que afetam a construtora e a conta do desconto no aditivo e leva ao serviço de aditivos."
+    },
+    {
+      "slug": "nr-35-zona-livre-de-queda",
+      "path": "/conteudos/nr-35-zona-livre-de-queda/",
+      "title": "NR-35: trabalho em altura e cálculo da ZLQ",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR-35 tem 74 mil buscas mensais no Ubersuggest Brasil; os primeiros resultados explicam a norma sem resolver a zona livre de queda. Entrega a conta da ZLQ e a lista da análise de risco e leva à documentação de SST da obra."
+    },
+    {
+      "slug": "nr-18-guarda-corpo",
+      "path": "/conteudos/nr-18-guarda-corpo/",
+      "title": "NR-18 atualizada: PGR e guarda-corpo",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR-18 tem 60,5 mil buscas mensais no Ubersuggest Brasil; os primeiros resultados resumem a norma. Entrega a verificação numérica do guarda-corpo e os projetos exigidos no PGR e leva à documentação de SST da obra."
+    },
+    {
+      "slug": "nr-1-inventario-de-riscos",
+      "path": "/conteudos/nr-1-inventario-de-riscos/",
+      "title": "NR-1 atualizada: inventário e matriz de risco",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR-1 tem 49,5 mil buscas mensais no Ubersuggest Brasil, com pico de 110 mil em maio; os guias existentes do site tratam da obrigação e dos riscos psicossociais. Entrega o inventário preenchido e a matriz de risco e leva à elaboração do PGR."
+    },
+    {
+      "slug": "nr-15-insalubridade",
+      "path": "/conteudos/nr-15-insalubridade/",
+      "title": "NR-15: insalubridade, graus e ruído",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR-15 e insalubridade têm 40,5 mil buscas mensais cada no Ubersuggest Brasil; o site só tinha o modelo de quesitos. Entrega graus por anexo, a dose de ruído resolvida por dois métodos e leva à assistência em perícia trabalhista."
     }
   ],
   "notes": [
