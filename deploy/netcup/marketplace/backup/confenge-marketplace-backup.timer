@@ -1,0 +1,10 @@
+[Unit]
+Description=CONFENGE marketplace daily backup at 03h20 America/Sao_Paulo
+
+[Timer]
+OnCalendar=*-*-* 03:20:00 America/Sao_Paulo
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

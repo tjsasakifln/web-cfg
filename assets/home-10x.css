@@ -459,7 +459,30 @@ body[data-content-cluster="home"] .home-opening__scope+.form-hint{margin-top:.85
 body[data-content-cluster="home"] .home-opening__side{min-width:0}
 /* 3D figure: a still image. No animation, shadow or filter, so scrolling costs nothing extra. */
 body[data-content-cluster="home"] .home-opening__render{margin:0 0 .75rem;background:#f7f9f8;border:1px solid #cbd5dc}
-body[data-content-cluster="home"] .home-opening__render img{display:block;width:100%;height:auto}
+/* The mobile hero never creates or requests the desktop illustration. */
+@media (width > 640px){
+  body[data-content-cluster="home"] .home-opening__render::before{
+    content:"";display:block;aspect-ratio:14 / 5;
+    background:center / contain no-repeat url("/assets/figures3d/laje-trelicada-560.webp");
+    background-image:image-set(
+      url("/assets/figures3d/laje-trelicada-560.avif") type("image/avif") 1x,
+      url("/assets/figures3d/laje-trelicada-560.webp") type("image/webp") 1x,
+      url("/assets/figures3d/laje-trelicada-1120.avif") type("image/avif") 2x,
+      url("/assets/figures3d/laje-trelicada-1120.webp") type("image/webp") 2x
+    )
+  }
+}
+@media (640px < width <= 900px){
+  body[data-content-cluster="home"] .home-opening__render::before{
+    background-image:url("/assets/figures3d/laje-trelicada-840.webp");
+    background-image:image-set(
+      url("/assets/figures3d/laje-trelicada-840.avif") type("image/avif") 1x,
+      url("/assets/figures3d/laje-trelicada-840.webp") type("image/webp") 1x,
+      url("/assets/figures3d/laje-trelicada-1120.avif") type("image/avif") 2x,
+      url("/assets/figures3d/laje-trelicada-1120.webp") type("image/webp") 2x
+    )
+  }
+}
 body[data-content-cluster="home"] .home-opening__render figcaption{padding:.4rem 1rem;background:#fff;border-top:1px solid #cbd5dc;color:#41576a;font-size:.875rem;line-height:1.4}
 body[data-content-cluster="home"] .home-opening__figure{position:relative;margin:0}
 body[data-content-cluster="home"] .home-opening__sheet{position:relative;padding:clamp(1.25rem,2vw,1.75rem);background:#f7f9f8;border:1px solid #cbd5dc;border-top:4px solid #2d6f2d}

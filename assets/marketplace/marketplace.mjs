@@ -30,6 +30,7 @@ const ERRORS = {
   INVALID_CONTENT_TYPE: 'Não foi possível enviar os dados. Recarregue a página e tente novamente.',
   INVALID_UPSTREAM_RESPONSE: 'Não foi possível confirmar a resposta. Atualize a página antes de continuar.',
   MARKETPLACE_UNAVAILABLE: 'O serviço está indisponível no momento. Tente novamente em alguns instantes.',
+  RESET_LINK_INVALID: 'Este link já foi usado ou perdeu a validade. Peça um novo link em "Esqueci minha senha".',
   TOO_MANY_REQUESTS: 'Houve muitas tentativas em pouco tempo. Aguarde alguns minutos antes de tentar novamente.',
   REQUEST_CONFLICT: 'Este registro mudou desde a última consulta. Atualize a lista e confira a versão mais recente antes de continuar.',
   NOT_FOUND: 'Este registro não está disponível. Atualize a consulta.',
@@ -40,12 +41,26 @@ const ERRORS = {
   ADDITIONAL_VERIFICATION_REQUIRED: 'Sua conta precisa de uma verificação adicional. Procure a equipe CONFENGE para concluir o acesso.',
   PROPOSAL_EXPIRED: 'O prazo desta proposta venceu. Solicite uma proposta atualizada antes de contratar.',
   COMMISSION_CHANGED: 'A comissão mudou desde a sua consulta. Recarregue esta página e confira as condições antes de enviar a proposta novamente.',
+  PROVIDER_PAYMENT_UNAVAILABLE: 'O profissional ainda está configurando os recebimentos. Sua proposta aceita continua registrada e você pode pagar assim que ele concluir.',
+  PROVIDER_UNAVAILABLE: 'Este profissional não está disponível no momento. Escolha outro perfil ou envie sua demanda à CONFENGE.',
+  SPECIALTY_UNAVAILABLE: 'Este profissional não atende o tipo de necessidade escolhido. Selecione uma das áreas do perfil.',
   PAYMENT_RECONCILIATION_REQUIRED: 'A tentativa de pagamento anterior precisa ser conferida. A equipe CONFENGE pode ajudar a confirmar a situação antes de uma nova cobrança.',
 };
 const $ = selector => document.querySelector(selector);
 const state = { enabled: false, paymentsEnabled: false, commissionBps: null, authMode: 'login', session: { authenticated: false },
   epoch: 0, activeTab: 'search', query: '', offset: 0, searchSequence: 0, requestSequence: 0,
   profileSequence: 0, providerSequence: 0, searchController: null, provider: null, pendingRequest: false, profileLoaded: false };
+
+// The single-use password link arrives in the fragment. Keep it only in memory.
+let passwordLink = null;
+function takePasswordLink() {
+  const match = /^#nova-senha=(customer|provider)\.([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(window.location.hash);
+  if (!match) return false;
+  passwordLink = { role: match[1], token: match[2] };
+  history.replaceState(history.state, '', window.location.pathname + window.location.search);
+  return true;
+}
+takePasswordLink();
 
 class ApiError extends Error {
   constructor(code, status) { super(ERRORS[code] || 'Não foi possível concluir a ação. Tente novamente.'); this.code = code; this.status = status; }
@@ -265,6 +280,27 @@ function configureAuth(mode = state.authMode) {
   $('#market-password').minLength = register ? 12 : 1; $('#market-password').autocomplete = register ? 'new-password' : 'current-password';
   $('#market-password-hint').hidden = !register;
   status($('#market-auth-form [data-form-status]'));
+  if ($('#market-forgot')) $('#market-forgot').hidden = register;
+}
+// Three screens share the account panel: access, request a link, new password.
+function showAccess(screen) {
+  const forms = { access: '#market-auth-form', forgot: '#market-forgot-form', reset: '#market-reset-form' };
+  for (const [name, selector] of Object.entries(forms)) $(selector).hidden = name !== screen;
+  $('#market-auth-modes').hidden = screen !== 'access';
+  $('#market-forgot').hidden = screen !== 'access' || state.authMode === 'register';
+  if (screen !== 'reset') { passwordLink = null; $('#market-reset-form').reset(); }
+  if (screen === 'access') { configureAuth(); return; }
+  $('#market-auth-heading').textContent = screen === 'forgot' ? 'Recupere seu acesso' : 'Crie uma nova senha';
+  $('#market-auth-intro').textContent = screen === 'forgot' ? 'Enviaremos um link para o e-mail da sua conta.' : 'Depois de salvar, entre com a nova senha.';
+  status($(`${forms[screen]} [data-form-status]`));
+}
+function openPasswordLink() {
+  if (!passwordLink || !$('#market-reset-form')) return false;
+  // Someone following this link may be signed in to another account here.
+  const link = passwordLink;
+  $('#market-auth-view').hidden = false; $('#market-account-view').hidden = true;
+  openTab('account'); showAccess('reset'); passwordLink = link; $('#market-new-password').focus();
+  return true;
 }
 
 async function loadProviders(offset = 0) {
@@ -297,7 +333,9 @@ async function loadProviders(offset = 0) {
 function renderProviderCard(provider) {
   if (!provider || typeof provider.id !== 'string' || typeof provider.name !== 'string') return;
   const card = node('article', null, 'market-provider-card');
-  const details = node('div'); details.append(node('h3', provider.name), node('p', [locationLabel(provider.profile), modalityLabel(provider.profile)].filter(Boolean).join(' · '), 'market-small'));
+  const details = node('div'), heading = node('h3'), path = publicProfilePath(provider);
+  if (path) { const link = node('a', provider.name); link.href = path; heading.append(link); } else heading.textContent = provider.name;
+  details.append(heading, node('p', [locationLabel(provider.profile), modalityLabel(provider.profile)].filter(Boolean).join(' · '), 'market-small'));
   if (provider.description) details.append(node('p', provider.description.length > 240 ? `${provider.description.slice(0, 237)}…` : provider.description));
   const list = node('ul', null, 'market-specialty-list');
   for (const value of provider.profile?.specialties || []) if (INTENT_NAMES.has(value)) list.append(node('li', INTENT_NAMES.get(value)));
@@ -388,7 +426,7 @@ async function loadProfile() {
     const data = await api('vendor-profile');
     if (epoch !== state.epoch || sequence !== state.profileSequence) return;
     if (!data.provider || data.provider.id !== session.seller.id) throw new ApiError('INVALID_UPSTREAM_RESPONSE', 502);
-    populateProfile(data.provider); state.profileLoaded = true; $('#market-profile-form > fieldset').disabled = false; status($('#market-profile-load-status'));
+    populateProfile(data.provider); showPayouts(data.provider); state.profileLoaded = true; $('#market-profile-form > fieldset').disabled = false; status($('#market-profile-load-status'));
   } catch (error) { if (epoch !== state.epoch || sequence !== state.profileSequence) return; status($('#market-profile-load-status'), errorMessage(error), 'error'); expireSession(error); }
 }
 function populateProfile(provider) {
@@ -400,6 +438,15 @@ function populateProfile(provider) {
   for (const key of ['modalities','specialties']) for (const input of form.querySelectorAll(`input[name="${key}"]`)) input.checked = Array.isArray(profile[key]) && profile[key].includes(input.value);
   form.elements.namedItem('consent').checked = false;
   showProfileVisibility(provider);
+}
+// Payout readiness comes from the private profile, never from the return URL.
+function showPayouts(provider) {
+  if (!state.paymentsEnabled || !provider?.payouts) return;
+  const done = provider.payouts === 'active';
+  status($('#market-connect-status'), { active: 'Recebimentos prontos. Seus clientes já podem pagar as propostas aceitas.',
+    pending: 'Cadastro de recebimentos em andamento. Conclua os dados pedidos pelo parceiro de pagamentos ou aguarde a análise.',
+    none: 'Configure os recebimentos antes de aceitar o primeiro serviço. O cliente só consegue pagar depois desta etapa.' }[provider.payouts], done ? 'success' : 'info');
+  $('#market-connect').textContent = done ? 'Atualizar recebimentos' : provider.payouts === 'pending' ? 'Continuar a configuração' : 'Configurar recebimentos';
 }
 function showProfileVisibility(provider) {
   const submitted = Boolean(provider.profile?.registration && provider.profile?.specialties?.length);
@@ -416,12 +463,15 @@ function showProfileVisibility(provider) {
   status($('#market-profile-visibility'), published ? 'Seu perfil está publicado na busca.'
     : submitted ? 'Perfil em revisão. Ele aparece na busca depois da aprovação.'
       : 'Preencha os dados profissionais abaixo e envie o perfil para revisão.');
-  setProfileShareLink(published ? provider.id : null);
+  setProfileShareLink(published ? provider.id : null, publicProfilePath(provider));
 }
-function setProfileShareLink(id) {
+function publicProfilePath(provider) {
+  return /^\/profissionais\/perfil\/[a-z0-9-]{1,100}\/$/.test(provider?.public_path || '') ? provider.public_path : null;
+}
+function setProfileShareLink(id, path) {
   const link = $('#market-profile-public-link');
   if (!link) return;
-  const href = id && PUBLIC_PROFILE_ID.test(id) ? `/profissionais/${PROFILE_HASH}${id}` : '';
+  const href = id && PUBLIC_PROFILE_ID.test(id) ? path || `/profissionais/${PROFILE_HASH}${id}` : '';
   if (href) link.setAttribute('href', href); else link.removeAttribute('href');
   $('#market-profile-sharing').hidden = !href;
   const fallback = $('#market-profile-copy-fallback');
@@ -583,6 +633,7 @@ async function bootstrap() {
     $('#market-provider-entry').disabled = false; $('#market-availability').hidden = true; $('#market-workbench').hidden = false;
     try { setSession(await api('session')); }
     catch (error) { setSession({ authenticated: false }); if (error.code !== 'AUTH_REQUIRED') notice('Não foi possível consultar sua conta. Você pode tentar entrar novamente.', 'error'); }
+    if (openPasswordLink()) { void loadProviders(0); return; }
     const params = new URLSearchParams(window.location.search);
     const result = params.get('payment');
     const checkoutReturn = window.location.hash === '#contratacoes' && params.has('session_id');
@@ -618,10 +669,18 @@ $('.market-tabs').addEventListener('keydown', event => {
 for (const trigger of document.querySelectorAll('[data-market-open]')) trigger.addEventListener('click', () => openTab(trigger.dataset.marketOpen, true));
 $('#market-provider-entry').addEventListener('click', startProviderRegistration);
 window.addEventListener('hashchange', () => {
-  if (!state.enabled) return;
+  if (!takePasswordLink() && !state.enabled) return;
+  if (!state.enabled || openPasswordLink()) return;
   if (isRegistrationLink(window.location.hash)) startProviderRegistration();
   else followProfileLink(window.location.hash);
 });
+$('#market-forgot-open')?.addEventListener('click', () => {
+  const form = $('#market-forgot-form'), source = $('#market-auth-form');
+  form.elements.namedItem('email').value = source.elements.namedItem('email').value;
+  form.querySelector(`input[name=role][value=${source.querySelector('input[name=role]:checked').value}]`).checked = true;
+  showAccess('forgot'); form.elements.namedItem('email').focus();
+});
+for (const back of document.querySelectorAll('[data-market-access]')) back.addEventListener('click', () => { showAccess('access'); renderSession(); });
 $('#market-mode-login').addEventListener('click', () => configureAuth('login'));
 $('#market-mode-register').addEventListener('click', () => configureAuth('register'));
 for (const role of document.querySelectorAll('#market-auth-form input[name=role]')) role.addEventListener('change', () => configureAuth());
@@ -666,6 +725,22 @@ wireForm($('#market-auth-form'), async (values, output) => {
   setSession(data); status(output); notice(startsProfile && data.seller ? 'Conta pronta. Confira o próximo passo do seu perfil abaixo.' : 'Acesso confirmado.');
   if (state.pendingRequest && data.role === 'customer') { openTab('search'); startRequest(); }
   else { openTab('account'); if (startsProfile && data.seller) $('#market-profile-title').focus(); }
+});
+// A previous page can briefly outlive a release in a visitor's cache.
+if ($('#market-forgot-form')) wireForm($('#market-forgot-form'), async (values, output) => {
+  await api('password-forgot', { method: 'POST', body: { role: textValue(values, 'role'), email: textValue(values, 'email') } });
+  status(output, 'Se houver uma conta com este e-mail, o link chega em alguns minutos e vale por 15 minutos. Confira também a caixa de spam.', 'success');
+});
+if ($('#market-reset-form')) wireForm($('#market-reset-form'), async values => {
+  if (!passwordLink) throw new ApiError('RESET_LINK_INVALID', 422);
+  const password = String(values.get('password') || '');
+  if (password !== String(values.get('confirmation') || '')) throw new FormError('As duas senhas precisam ser iguais.');
+  const { role, token } = passwordLink;
+  await api('password-reset', { method: 'POST', body: { role, token, password } });
+  if (state.session.authenticated) { try { await api('logout', { method: 'POST', body: {} }); } catch { /* The old session ends on its own. */ } }
+  setSession({ authenticated: false });
+  $(`#market-auth-form input[value=${role}]`).checked = true; state.authMode = 'login'; showAccess('access');
+  notice('Senha alterada. Entre com a nova senha.'); $('#market-auth-form').elements.namedItem('email').focus();
 });
 wireForm($('#market-seller-select-form'), async (values, output) => { const session = await api('select-seller', { method: 'POST', body: { seller_id: textValue(values, 'seller_id') } }); setSession(session); status(output, 'Perfil selecionado.', 'success'); await loadProfile(); });
 wireForm($('#market-profile-form'), async (values, output) => {

@@ -159,3 +159,18 @@ def test_live_audit_checks_real_http_separately(news_site: Path, http_status: in
     assert report["dynamic_sitemaps"][0]["http_checked"] is True
     assert report["dynamic_sitemaps"][0]["url_count"] == (2 if expected else None)
     assert any(item["code"] == "dynamic_sitemap_http_failed" for item in report["issues"]) is not expected
+
+
+def test_marketplace_profiles_sitemap_needs_its_runtime_handler(news_site: Path):
+    from scripts.organic.sitemap_graph import MARKETPLACE_PROFILE_SITEMAP
+
+    robots = news_site / "robots.txt"
+    robots.write_text(robots.read_text() + f"Sitemap: {MARKETPLACE_PROFILE_SITEMAP}\n")
+    codes = {(issue["code"], issue["url"]) for issue in audit_graph(news_site)["issues"]}
+    assert ("dynamic_sitemap_handler_missing", MARKETPLACE_PROFILE_SITEMAP) in codes
+    handler = news_site / "runtime/marketplace/profiles.mjs"
+    handler.parent.mkdir(parents=True, exist_ok=True)
+    handler.write_bytes((ROOT / "runtime/marketplace/profiles.mjs").read_bytes())
+    report = audit_graph(news_site)
+    assert MARKETPLACE_PROFILE_SITEMAP not in {issue["url"] for issue in report["issues"]}
+    assert MARKETPLACE_PROFILE_SITEMAP in robots_with_index_only(robots.read_text(), root=news_site)

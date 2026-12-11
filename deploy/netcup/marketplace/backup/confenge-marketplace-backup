@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Encrypted daily backup of the marketplace, restored into a disposable
+# database before it counts as a backup. Prints no customer data.
+set -euo pipefail
+umask 077
+key=/etc/confenge-marketplace/backup.key
+mount=/mnt/storage-box
+dest=$mount/confenge-marketplace/backups
+pg=confenge-engineering-marketplace-postgres-1
+redis=confenge-engineering-marketplace-redis-1
+fail() { printf '%s\n' "$1" >&2; exit 1; }
+[[ $EUID -eq 0 && -s "$key" ]] || fail 'Root and the backup key are required.'
+mountpoint -q "$mount" || fail "Refusing backup: $mount is not mounted."
+exec 9>/run/lock/confenge-marketplace-backup.lock
+flock -n 9 || fail 'Another marketplace backup is running.'
+stage=$(mktemp -d /var/tmp/confenge-marketplace-backup.XXXXXX)
+probe=confenge-marketplace-restore-probe-$$
+rdb=/tmp/confenge-backup-$$.rdb
+tmp=
+cleanup() {
+  local code=$?
+  set +e
+  docker rm -fv "$probe" >/dev/null 2>&1
+  docker exec "$redis" rm -f "$rdb" >/dev/null 2>&1
+  rm -rf -- "$stage"
+  [[ -z "$tmp" ]] || rm -f -- "$tmp"
+  exit "$code"
+}
+trap cleanup EXIT
+counts="select (select count(*) from seller)||' '||(select count(*) from auth_identity)||' '||(select count(*) from customer)||' '||(select count(*) from engineering_request)"
+read -r -a before <<<"$(docker exec "$pg" psql -U postgres -d marketplace -Atc "$counts")"
+(( ${#before[@]} == 4 )) || fail 'Could not read the source database.'
+docker exec "$pg" pg_dump -U postgres -d marketplace -Fc >"$stage/marketplace.dump"
+# shellcheck disable=SC2016 # expanded inside the container, never on the host
+docker exec "$redis" sh -ec 'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli --rdb "$1" >/dev/null && redis-check-rdb "$1" >/dev/null' sh "$rdb"
+docker cp -q "$redis:$rdb" "$stage/marketplace-redis.rdb"
+mkdir "$stage/config"
+# The encryption key stays out of the archive it protects.
+cp /etc/confenge-marketplace/{compose,runtime,gateway}.env "$stage/config/"
+
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+mkdir -p "$dest"; chmod 700 "$dest"
+final=$dest/confenge-marketplace-$stamp.tar.gpg
+tmp=$(mktemp "$dest/.partial.XXXXXX")
+tar -C "$stage" -cf - . | gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file "$key" \
+  --symmetric --cipher-algo AES256 -o - >"$tmp"
+
+# Prove the stored bytes, not the local copy: decrypt from the destination.
+mkdir "$stage/check"
+gpg --batch --quiet --pinentry-mode loopback --passphrase-file "$key" -d "$tmp" | tar -C "$stage/check" -xf -
+docker run -d --name "$probe" --network none --memory 512m --tmpfs /var/lib/postgresql/data \
+  -e POSTGRES_HOST_AUTH_METHOD=trust "$(docker inspect -f '{{.Image}}' "$pg")" >/dev/null
+# The image's init server listens on the socket only; TCP means it is final.
+for _ in $(seq 60); do
+  docker exec "$probe" pg_isready -q -h 127.0.0.1 -U postgres && break
+  sleep 1
+done
+docker exec "$probe" psql -q -h 127.0.0.1 -U postgres -c 'create role marketplace' -c 'create database marketplace owner marketplace'
+docker exec -i "$probe" pg_restore -h 127.0.0.1 -U postgres -d marketplace --exit-on-error <"$stage/check/marketplace.dump"
+read -r -a after <<<"$(docker exec "$probe" psql -h 127.0.0.1 -U postgres -d marketplace -Atc "$counts")"
+(( ${#after[@]} == 4 )) || fail 'Restored database is unreadable.'
+for i in 0 1 2 3; do (( after[i] >= before[i] )) || fail 'Restored database has fewer records than the source.'; done
+
+mv -- "$tmp" "$final"; tmp=
+(cd "$dest" && sha256sum "${final##*/}" >"${final##*/}.sha256")
+find "$dest" -maxdepth 1 -type f -name 'confenge-marketplace-*.tar.gpg*' -mtime +35 -delete
+printf 'Marketplace backup restored and verified: %s\n' "${final##*/}"

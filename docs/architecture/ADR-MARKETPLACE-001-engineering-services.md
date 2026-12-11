@@ -52,3 +52,18 @@ Estado: EXECUTE_NOW para melhorar as duas entradas, VALIDATE para liquidez. A pr
 Perfil profissional pode ser revisado e publicado sem habilitar Stripe, depois da conferência já exigida. O profissional tem um link para o perfil aprovado, que fica indisponível enquanto o perfil estiver oculto. Isso não altera os critérios de aprovação, a apuração de atribuições para cada escopo, as condições de cobrança e repasse ou os gates de avaliação. Checkout e Connect continuam condicionados à configuração financeira. A captação assistida permanece disponível com ou sem ofertas de proposta direta.
 
 O piloto e seus critérios de observação ficam em [Primeiras demandas e perfis](../marketplace/first-demand.md). A reversão pode restaurar a entrada anterior sem excluir perfis, pedidos ou recibos.
+
+## Emenda 2026-12-10 — busca por trabalho freelancer e aviso à operação
+
+Estado: EXECUTE_NOW, pedido do fundador (issue 861). Em produção, o cadastro e os pagamentos estão habilitados e o diretório segue sem perfis publicados.
+
+A página `/profissionais/` passa a responder a quem procura arquiteto ou engenheiro freelancer, com orientação para contratar e dúvidas do profissional. URL, canônica, formulários e critérios de revisão não mudam. O gateway avisa a operação por e-mail quando um perfil é enviado ou um pedido é criado. A mensagem leva só o identificador interno, usa a configuração de e-mail existente e não interfere na ação do visitante. Reversão: reverter o merge.
+
+## Emenda 2026-12-10 — perfis públicos, recuperação de acesso e backup
+
+Estado: EXECUTE_NOW, pedido do fundador (issue 861).
+
+1. **Perfis públicos.** O runtime serve `/profissionais/perfil/<nome>-<sufixo do id>/` e `/profissionais/perfil/sitemap.xml` a partir da listagem pública já existente: apenas vendedores abertos e aprovados pela operação, com a mesma lista de campos permitidos. Perfil retirado responde 404 em até um minuto. Perfil com descrição curta ou sem área de atuação fica `noindex` e fora do sitemap. A avaliação só aparece nos dados estruturados quando houver serviço pago e avaliado. O critério de aprovação não muda. Reversão: remover `marketplace_profile_prefix` de `runtime/contract.json` e a linha do sitemap em `robots.txt`.
+2. **Recuperação de senha.** Usa o token nativo do Medusa, válido por 15 minutos e de uso único. O link leva o token no fragmento da URL, que não chega a servidores ou logs. A resposta é igual para qualquer endereço, com tempo mínimo e limite por conta. O e-mail sai do worker privado.
+3. **Backup.** Um timer diário cifra banco, filas e configuração no armazenamento externo ao host, com retenção de 35 dias. Cada cópia só conta depois de ser restaurada em um PostgreSQL descartável, sem rede.
+4. **Recebimentos.** A conta do profissional informa se falta configurar, se está em análise ou se já pode receber, pela mesma condição que o checkout aplica.

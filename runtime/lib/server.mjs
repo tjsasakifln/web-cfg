@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { createCadEditions } from "./cad-editions.mjs";
 import { createContractNews } from "../contract-news/server.mjs";
+import { createMarketplaceProfiles, PROFILE_PREFIX } from "../marketplace/profiles.mjs";
 import { createPortal, isPortalRoute } from "../portal/server.mjs";
 import { createIntelligenceReader } from "../portal/intelligence.mjs";
 import { createRecoveryMailer } from "../portal/recovery-mail.mjs";
@@ -56,6 +57,7 @@ export function createPortableRuntime({
 
   const serveEdition = createCadEditions(fileURLToPath(new URL("../../_site/cad/suite/pacotes/", import.meta.url)));
   const serveNews = createContractNews();
+  const serveProfile = createMarketplaceProfiles();
   const storage = config.env.CONFENGE_STORAGE_DIR;
   const portal = createPortal({
     directory: storage && join(storage, "portal"),
@@ -71,6 +73,8 @@ export function createPortableRuntime({
       ? serveEdition(req, res)
       : /^\/noticias\/contratos-publicos(?:\/|\?|$)/.test(req.url || "")
         ? serveNews(req, res)
+        : req.url?.startsWith(PROFILE_PREFIX)
+          ? serveProfile(req, res)
         : isPortalRoute(req.url)
           ? portal.handle(req, res) : adapter(req, res);
     activeRequests.add(request);
