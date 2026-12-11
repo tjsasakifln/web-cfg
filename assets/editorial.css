@@ -270,6 +270,8 @@
 .article-main h2,.article-main .editorial-heading{font-family:var(--sans-wide);font-stretch:var(--wide);font-size:clamp(1.5rem,1.25rem + 1vw,2rem);font-weight:740;letter-spacing:-.02em;line-height:1.12;margin:2.25rem 0 .85rem;max-width:26ch;color:var(--ink)}
 .article-main h3{font-size:clamp(1.15rem,1.05rem + .4vw,1.35rem);margin:1.75rem 0 .6rem;max-width:30ch}
 .article-main p,.article-main li{max-width:68ch;line-height:var(--lh-body,1.65)}
+.article-main :is(p,li,td,th,dd,figcaption) a:not([class]):not(.article-toc a),.article-main .text-link{color:var(--green-700);font-weight:700;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.article-main :is(p,li,td,th,dd,figcaption) a:not([class]):not(.article-toc a):hover,.article-main .text-link:hover{color:var(--ink);text-decoration-thickness:2px}
 .article-main figure{margin:1.5rem 0}
 .article-main figure img,.article-main figure svg{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--radius-sm);background:var(--white)}
 .article-main figcaption{font-size:var(--text-caption);color:var(--text);margin-top:.5rem;max-width:64ch}
@@ -296,7 +298,7 @@
 .article-callout .eyebrow,.article-decision .eyebrow{margin:0 0 .35rem}
 .article-callout,.article-callout p,.article-callout li,.article-decision,.article-decision p,.article-decision li{color:var(--text)}
 .article-callout h2,.article-callout h3,.article-callout strong,.article-decision h2,.article-decision h3,.article-decision strong{color:var(--ink)}
-.article-callout a:not(.button):not(.button-primary):not(.button-secondary),.article-decision a:not(.button):not(.button-primary):not(.button-secondary){color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.article-callout a:not(.button):not(.button-primary):not(.button-secondary),.article-decision a:not(.button):not(.button-primary):not(.button-secondary){color:var(--green-700);text-decoration:underline;text-underline-offset:.2em}
 .article-callout h2,.article-decision h2{margin-top:0;font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem)}
 .article-faq,.sources-section,.related-section{margin:2.5rem 0 0;padding:1.25rem 0 0;border-top:1px solid var(--rule-strong);background:transparent;border-radius:0}
 .article-faq h2,.sources-section h2,.related-section h2{margin-top:0}
