@@ -1115,8 +1115,8 @@ def page_mobilizacao(html: str) -> str:
     html = replace_article(html, inner)
     return set_head(
         html,
-        title="Mobilização e desmobilização na planilha | CONFENGE",
-        description="Como montar memória de viagens, canteiro e retirada na proposta, sem zerar a linha nem duplicar administração local.",
+        title="Mobilização e desmobilização de obra: como orçar | CONFENGE",
+        description="Exemplo com 6 viagens, canteiro e retirada que somam R$ 103.800, a fórmula da linha na planilha e como não duplicar canteiro e administração local.",
         h1="Mobilização e desmobilização na planilha",
         lead="Ida, canteiro e volta têm memória própria. Administração local é posto mensal. Zerar porque o concorrente zerou não prova que a execução cabe.",
         faqs=faqs,
@@ -1227,8 +1227,8 @@ def page_sicro(html: str) -> str:
     html = replace_article(html, inner)
     return set_head(
         html,
-        title="SINAPI ou SICRO: a referência de cada serviço | CONFENGE",
-        description="A ordem do art. 23: SICRO em transporte, SINAPI nas demais engenharias, com o vão entre unitários ilustrativos tornado explícito.",
+        title="SINAPI ou SICRO: qual usar em cada serviço | CONFENGE",
+        description="A regra do art. 23 da Lei 14.133 item a item: SICRO em transporte, SINAPI nas demais obras. Um exemplo de 420 unidades mostra um vão de R$ 6.090.",
         h1="SINAPI ou SICRO: a referência de cada serviço",
         lead="Infraestrutura de transportes puxa SICRO. As demais engenharias puxam SINAPI. A tabela mais barata não é método, e desonerado versus não desonerado é outro recorte.",
         faqs=faqs,
