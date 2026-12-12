@@ -376,6 +376,6 @@
     "terser": "^5.51.4"
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.11"
+    "@netlify/blobs": "^11.1.12"
   }
 }
