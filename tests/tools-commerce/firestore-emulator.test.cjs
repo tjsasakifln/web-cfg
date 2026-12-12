@@ -100,10 +100,13 @@ test('Firebase emulator: atomic free and paid exports, Pix replay, referral and 
     assert.equal((await exportFile(b)).statusCode, 200);
     assert.equal((await exportFile(b)).statusCode, 402);
     assert.equal((await exportLocal(b)).statusCode, 402);
-    assert.equal(json(await api(a, 'account')).promo, 0);
+    // ferramentas-creditos-v4: the invitee's first export, even a courtesy one, rewards the inviter once.
+    assert.equal(json(await api(a, 'account')).promo, 1);
+    assert.deepEqual(json(await api(a, 'account')).invites, { earned: 1, pending: 0 });
     assert.equal((await exportLocal(a, 'calculadora-bdi', randomUUID(), 'invalid')).statusCode, 422);
     const aFree = await Promise.all([exportFile(a), exportLocal(a), exportLocal(a)]);
-    assert.deepEqual(aFree.map(r => r.statusCode).sort(), [200, 200, 402]);
+    assert.deepEqual(aFree.map(r => r.statusCode).sort(), [200, 200, 200]);
+    assert.equal((await exportLocal(a)).statusCode, 402);
     const orderRequest = { packageId: 'creditos-1', requestId: randomUUID(), termsVersion: TERMS };
     assert.equal((await api(b, 'orders', { ...orderRequest, amountCents: 1 })).statusCode, 400);
     const orderResponses = await Promise.all([api(b, 'orders', orderRequest), api(b, 'orders', orderRequest)]);
@@ -133,7 +136,7 @@ test('Firebase emulator: atomic free and paid exports, Pix replay, referral and 
     const replayed = await Promise.all([hook(), hook(), hook()]);
     assert.ok(replayed.every(x => x.statusCode === 200), JSON.stringify(replayed));
     assert.equal(json(await api(b, 'account')).paid, 1);
-    assert.equal(json(await api(a, 'account')).promo, 0, 'purchase alone cannot earn referral');
+    assert.equal(json(await api(a, 'account')).promo, 0, 'the reward is granted once');
     const paidId = randomUUID();
     const attempts = await Promise.all([exportLocal(b, 'calculadora-bdi', paidId), exportLocal(b, 'rede-de-agua', paidId),
       exportLocal(b, 'caminho-critico-obra', paidId), exportLocal(b, 'calculadora-psicrometrica', paidId)]);
@@ -143,11 +146,10 @@ test('Firebase emulator: atomic free and paid exports, Pix replay, referral and 
     assert.equal((await exportLocal(b, json(paidReceipt).toolId, paidId)).body, paidReceipt.body);
     assert.equal((await exportLocal(b, 'calculadora-bdi')).statusCode, 402);
     assert.deepEqual(json(await api(a, 'account')).invites, { earned: 1, pending: 0 });
-    assert.equal(json(await api(a, 'account')).promo, 1);
+    assert.equal(json(await api(a, 'account')).promo, 0, 'a paid export does not reward again');
     const browserDirect = await fetch(`http://${process.env.FIRESTORE_EMULATOR_HOST}/v1/projects/${projectId}/databases/(default)/documents/toolsCommerce/v1-emulator/accounts/${accountId(a.uid)}`,
       { headers: { authorization: `Bearer ${a.token}` } });
     assert.equal(browserDirect.status, 403);
-    await exportFile(a); // consume the promotional credit before reversal
     mp.status = pix.status = 'refunded';
     mp.status_detail = pix.status_detail = 'refunded';
     mp.total_refunded_amount = pix.refunded_amount = '14.90';
@@ -155,8 +157,9 @@ test('Firebase emulator: atomic free and paid exports, Pix replay, referral and 
     const reversed = json(await api(b, 'order', undefined, { id: order.id }));
     assert.equal(reversed.status, 'reversed', JSON.stringify({ reversed, incidents }));
     assert.equal(json(await api(b, 'account')).blocked, true);
-    assert.equal(json(await api(a, 'account')).blocked, true);
-    assert.equal(json(await api(a, 'account')).invites.earned, 0);
+    // A reward earned on a courtesy export is not tied to the refunded payment.
+    assert.equal(json(await api(a, 'account')).blocked, false);
+    assert.equal(json(await api(a, 'account')).invites.earned, 1);
     assert.equal((await exportFile(b)).statusCode, 409);
 
     const cardBuyer = await identity(`d${suffix}@example.test`);

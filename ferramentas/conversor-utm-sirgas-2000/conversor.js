@@ -59,9 +59,12 @@ export function readPoints(text, convert) {
   if (rows.length > limit || text.length > 100000) throw new Error('Divida o levantamento em lotes de até 1.000 pontos.');
   return rows.map((row, index) => {
     try {
-      const cells = row.trim().split(/[;\t]/).map(part => part.trim());
+      // Accept ';', tab, comma followed by a space (as copied from map apps) or plain spaces.
+      const line = row.trim();
+      const cells = (/[;\t]/.test(line) ? line.split(/[;\t]/) : /,\s/.test(line) ? line.split(/,\s+/) : line.split(/\s+/))
+        .map(part => part.trim());
       if (cells.length !== 2 || !cells.every(part => /^[+-]?\d+(?:[.,]\d+)?$/.test(part))) {
-        throw new Error('Use dois números separados por ponto e vírgula ou tabulação, sem cabeçalho nem separador de milhar.');
+        throw new Error('Use dois números por linha, separados por ponto e vírgula, tabulação, vírgula com espaço ou espaço, sem cabeçalho nem separador de milhar.');
       }
       return convert(...cells.map(part => Number(part.replace(',', '.'))));
     } catch (error) {

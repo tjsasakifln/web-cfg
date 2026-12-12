@@ -223,7 +223,7 @@ try {
   assert.match(initialTerms, /seguintes usam 1 crédito/);
   assert.match(initialTerms, /Crédito avulso: R\$\s*14,90/);
   assert.match(initialTerms, /cortesias renovam todo mês.*compartilhadas entre as ferramentas/);
-  assert.match(await page.$eval('.tool-referral-summary', el => el.textContent), /1 crédito cortesia.*primeira exportação paga/);
+  assert.match(await page.$eval('.tool-referral-summary', el => el.textContent), /primeira exportação, mesmo de cortesia.*1 crédito/);
   await page.waitForSelector('[data-credit-packages]:not([hidden])');
   assert.equal(await page.$$eval('[data-credit-packages] li', nodes => nodes.length), 2);
   assert.match(await page.$eval('[data-credit-packages]', el => el.textContent), /R\$\s*59,90/);
@@ -240,7 +240,7 @@ try {
     'choosing a public package only opens the account, without creating a payment');
   assert.equal(await page.$eval('[data-referral-entry] a', el => el.getAttribute('href')),
     '/ferramentas/#programa-indicacao');
-  assert.match(await page.$eval('[data-referral-entry]', el => el.textContent), /primeira exportação paga/);
+  assert.match(await page.$eval('[data-referral-entry]', el => el.textContent), /primeira exportação, mesmo de cortesia/);
   await page.waitForFunction(() => window.referralOpened === 1);
   assert.equal(await page.evaluate(() => window.sharedWalletOptions?.shared), true);
   await page.click('[data-referral-entry] a');

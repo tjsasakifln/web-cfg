@@ -29,7 +29,8 @@ const validId = id => typeof id === 'string' && UUID.test(id);
 const validProviderId = id => typeof id === 'string' && /^ORD[A-Za-z0-9]{8,70}$/i.test(id);
 
 function createCommerceHttp({ env = process.env, config: injectedConfig, firebaseFactory = createFirebase,
-  providerFactory = createMercadoPago, etpProvider, etpRenderer, clock = Date.now, onIncident = code => console.error(`tool_commerce:${code}`) } = {}) {
+  providerFactory = createMercadoPago, etpProvider, etpRenderer, clock = Date.now, onIncident = code => console.error(`tool_commerce:${code}`),
+  fetchImpl = globalThis.fetch } = {}) {
   let dependencies;
   const usage = new Map();
   const config = () => { const cfg = injectedConfig || loadConfig(env); return { ...cfg, subscriptions: configSubscriptions(env, cfg) }; };
@@ -73,8 +74,36 @@ function createCommerceHttp({ env = process.env, config: injectedConfig, firebas
       ['pending', 'paid', 'reversed', 'failed', 'review'].includes(fact.state), 'PAYMENT_MISMATCH', 422);
     return fact;
   }
+  // Operator alert for each live sale or reversal. Without it a paid order
+  // waits unseen until someone queries the ledger. Carries the order id,
+  // package and amount only (no account or payer data), never delays or fails
+  // the payment path, and the Resend idempotency key keeps webhook and polling
+  // from sending the same alert twice.
+  function alertSale(order) { try { sendSaleAlert(order); } catch { /* alerting never affects payment */ } }
+  function sendSaleAlert(order) {
+    const key = env.RESEND_API_KEY, to = env.LEAD_NOTIFY_EMAIL, from = env.LEAD_FROM_EMAIL;
+    if (!order || !['paid', 'reversed'].includes(order.status) || typeof fetchImpl !== 'function') return;
+    if (!key || !to || !from || !validId(order.id)) return;
+    const at = order.status === 'paid' ? order.paidAt : order.updatedAt;
+    if (!(clock() - at < 30 * 60_000)) return;
+    const cfg = config();
+    if (cfg.mode !== 'live') return;
+    const amount = (Number(order.amountCents) / 100).toFixed(2).replace('.', ',');
+    const paid = order.status === 'paid';
+    const subject = paid ? `Ferramentas: venda confirmada de R$ ${amount}` : `Ferramentas: pagamento estornado de R$ ${amount}`;
+    const text = [paid ? 'Um pagamento de créditos foi confirmado e creditado na carteira.' : 'Um pagamento de créditos foi estornado; o saldo foi retirado da carteira.',
+      `Pacote: ${order.packageId || 'não informado'}`, `Meio: ${order.paymentFlow || 'pix'}`, `Valor: R$ ${amount}`, `Pedido: ${order.id}`,
+      'Próximo passo: conferir o recebimento no Mercado Pago e registrar a nota fiscal conforme a regra combinada com a contabilidade.'].join('\n');
+    void Promise.resolve().then(() => fetchImpl('https://api.resend.com/emails', { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(6000),
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `tools-sale/${order.id}/${order.status}` },
+      body: JSON.stringify({ from, to: [to], subject, text }) }))
+      .then(response => response?.body?.cancel?.()).catch(() => {});
+  }
+
   async function reconcile({ provider, ledger }, id, options) {
-    return ledger.observe(await readPaymentFact(provider, id), options);
+    const order = await ledger.observe(await readPaymentFact(provider, id), options);
+    alertSale(order);
+    return order;
   }
 
   async function api(event) {
@@ -216,6 +245,7 @@ function createCommerceHttp({ env = process.env, config: injectedConfig, firebas
         await dep.provider.verifySellerEnvironment();
         fact = await readPaymentFact(dep.provider, providerId);
         order = await dep.ledger.observe(fact);
+        alertSale(order);
       }
       catch (error) {
         if (!(error instanceof CommerceError) || error.status >= 500) throw error;

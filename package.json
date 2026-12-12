@@ -16,7 +16,7 @@
     "test:market-radar:browser": "node tests/market-radar/browser.mjs",
     "test:editor-ifc": "node --test tests/bim/editor-ifc.test.mjs",
     "check:tools-economic-coverage": "node scripts/tools-commerce/check-economic-coverage.mjs",
-    "test:tools-commerce": "npm run check:tools-economic-coverage && node --test tests/tools-commerce/economic-coverage.test.cjs tests/tools-commerce/measurement.test.cjs tests/tools-commerce/etp*.test.cjs tests/tools-commerce/core.test.cjs tests/tools-commerce/mercado-pago.test.cjs tests/tools-commerce/resume-safety.test.cjs tests/tools-commerce/subscriptions.test.cjs",
+    "test:tools-commerce": "npm run check:tools-economic-coverage && node --test tests/tools-commerce/economic-coverage.test.cjs tests/tools-commerce/measurement.test.cjs tests/tools-commerce/etp*.test.cjs tests/tools-commerce/core.test.cjs tests/tools-commerce/mercado-pago.test.cjs tests/tools-commerce/resume-safety.test.cjs tests/tools-commerce/subscriptions.test.cjs tests/tools-commerce/sale-alert.test.cjs tests/tools-commerce/software-invite.test.mjs",
     "test:tools-commerce:browser": "node tests/tools-commerce/browser_tool_credits.mjs && node tests/tools-commerce/etp-browser.mjs",
     "test:tools-commerce:emulator": "npx --yes firebase-tools@15.35.0 --config firebase.tools-commerce.json --project demo-confenge-tools emulators:exec --only auth,firestore \"node --test tests/tools-commerce/firestore-emulator.test.cjs\"",
     "test:release-filters": "python3 scripts/site/test_release_result_filters.py",
