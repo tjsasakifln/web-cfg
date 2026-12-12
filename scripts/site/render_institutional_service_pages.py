@@ -110,6 +110,18 @@ def bind_route_offer(page: dict) -> dict:
     return {**bind(page), "public_offer": offer}
 
 
+OFFER_NEXT_ACTION = "confirmar_agenda_whatsapp"
+
+
+def offer_contact_attributes(offer: dict) -> str:
+    """Name the authorized offer on its WhatsApp action.
+
+    whatsapp_click then carries offer_id and next_action_id with the CFG-WA
+    protocol, so a contact click stays distinct from a contact received.
+    """
+    return f'data-offer-id="{esc(offer["offer_id"])}" data-next-action-id="{OFFER_NEXT_ACTION}"'
+
+
 def offer_whatsapp(page: dict, existing_href: str) -> str:
     if not (offer := page.get("public_offer")):
         return existing_href
@@ -217,9 +229,13 @@ def render_hero(page: dict, document: str) -> str:
     arrow = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>'
     if offer := page.get("public_offer"):
         price = hero["price"]
-        hero_detail_before = f'<p class="svc-open__lead hero-substance"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n' + hero_detail_before
+        # The price and the delivery term sit directly above the WhatsApp
+        # action, so the decision and the contact share the first screen on a
+        # phone. The longer material condition follows the action.
+        hero_detail_after = hero_detail_before + hero_detail_after
+        hero_detail_before = f'<p class="svc-open__lead hero-substance"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n'
         lead_class = "svc-open__lead hero-lead"
-        actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
+        actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} {offer_contact_attributes(offer)} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
 <a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])}</a>'''
         channels_note = f'''<p class="svc-open__note">Se não usa WhatsApp, <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencha o formulário de contato</a>.</p>'''
     else:
@@ -374,13 +390,13 @@ def render_related_guides(block: dict) -> str:
     items = "\n".join(
         guide_item(index, item) for index, item in enumerate(block["items"], 1)
     )
-    tool_link = ""
-    if tool := block.get("tool"):
-        tool_link = (
-            f'\n<p>{esc(tool["intro"])} <a class="text-link" data-event-name="cta_click" '
-            f'data-cta-id="{esc(tool["cta_id"])}" data-cta-position="related_resources" '
-            f'href="{esc(local_bridge_href(tool["href"]))}">{esc(tool["label"])}</a>.</p>'
-        )
+    tools = block.get("tools") or ([block["tool"]] if block.get("tool") else [])
+    tool_link = "".join(
+        f'\n<p>{esc(tool["intro"])} <a class="text-link" data-event-name="cta_click" '
+        f'data-cta-id="{esc(tool["cta_id"])}" data-cta-position="related_resources" '
+        f'href="{esc(local_bridge_href(tool["href"]))}">{esc(tool["label"])}</a>{esc(tool.get("outro", ""))}.</p>'
+        for tool in tools
+    )
     return f'''<section aria-labelledby="guias-relacionados-title" class="sec sec--soft" id="guias-relacionados">
 <div class="container">
 <header class="sec-head sec-head--split"><span class="t-kicker">{esc(block.get('kicker', 'Orientação para contratar'))}</span><h2 class="t-editorial" id="guias-relacionados-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
@@ -450,7 +466,11 @@ def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
         href = esc(offer_whatsapp(page, current))
         opening = opening.replace(f'href="{current}"', f'href="{href}"', 1)
         opening = opening.replace("<a ", '<a class="button button-primary" ', 1)
-        primary = f'{opening}>{esc(offer["contact"]["label_pt_br"])}</a>'
+        opening = re.sub(r'\s+data-(?:offer-id|next-action-id)="[^"]*"', "", opening)
+        opening = opening.replace(" href=", f" {offer_contact_attributes(offer)} href=", 1)
+        price = page["hero"]["price"]
+        terms = f'<p class="contact-offer-terms"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n'
+        primary = f'{terms}{opening}>{esc(offer["contact"]["label_pt_br"])}</a>'
         options = [form.replace(' class="button button-primary"', '', 1), *options[1:]]
     alternatives = "\n".join(f"<li>{anchor}</li>" for anchor in options)
     return (

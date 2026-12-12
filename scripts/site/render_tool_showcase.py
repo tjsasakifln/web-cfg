@@ -23,10 +23,10 @@ SOFTWARE_CONTEXT = {
     "orcamento-de-obras": "Precisa reunir composições, validações e relatórios no padrão da sua empresa?",
     "analise-de-viga-continua": "Precisa de uma ferramenta de cálculo com as verificações e a memória que você usa?",
 }
-TITLE = "Ferramentas grátis de engenharia: CAD, BIM e cálculos"
+TITLE = "Ferramentas grátis de engenharia: DWG, IFC e BDI"
 DESCRIPTION = (
-    "Abra DWG e modelos 3D, converta arquivos de mapas, calcule BDI e monte orçamentos online. "
-    "Teste com exemplos e confira as condições de exportação."
+    "Abra e edite DWG, veja IFC em 3D, calcule BDI e monte orçamento no navegador, sem instalar. "
+    "Calcule e edite grátis; exporte quando precisar."
 )
 CSS = '<link rel="stylesheet" href="/assets/tool-showcase/showcase.css"/>'
 HUB_CSS = '<link rel="stylesheet" href="/assets/tool-showcase/vitrine.css"/>'

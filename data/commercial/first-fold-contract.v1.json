@@ -72,8 +72,12 @@
     {
       "route": "/avaliacao-imoveis-urbanos/",
       "surface_class": "money_hub",
-      "evidence_state": "PENDING",
-      "measurement": null
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-11",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; preço e prazo de y=417 a y=477, logo acima da ação; WhatsApp inteiro de y=497 a y=541 em 1366x768. Em 390x844 e em 375x667, preço de y=471 a y=524 e WhatsApp de y=544 a y=588, dentro da dobra"
+      }
     },
     {
       "route": "/conteudos/laudo-de-reforma/",
