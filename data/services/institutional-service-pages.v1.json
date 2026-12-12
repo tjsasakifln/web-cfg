@@ -1487,7 +1487,9 @@
         ],
         "price": {
           "headline": "Preço fixo de {{price}} por imóvel",
-          "terms": "com laudo e ART incluídos. Entrega em {{business_days}} dias úteis."
+          "terms": "com laudo e ART incluídos. Entrega em {{business_days}} dias úteis.",
+          "contact_headline": "{{price}} por imóvel",
+          "contact_terms": "Laudo e ART no mesmo valor, com prazo de {{business_days}} dias úteis contado do início combinado."
         }
       },
       "description": "Avaliação de imóvel urbano no Brasil por {{price}}. Laudo pela ABNT NBR 14653 com ART em {{business_days}} dias úteis. Confirme a agenda pelo WhatsApp.",
@@ -1676,12 +1678,21 @@
             "Comparar PTAM e laudo"
           ]
         ],
-        "tool": {
-          "intro": "Se você já trabalha com amostras de mercado, use a ferramenta gratuita",
-          "href": "/avaliacao-imoveis-urbanos/inferencia/",
-          "label": "Modela Pro para inferência estatística",
-          "cta_id": "avaliacao-imoveis-urbanos-modela-pro"
-        }
+        "tools": [
+          {
+            "intro": "Se você já trabalha com amostras de mercado, use a ferramenta gratuita",
+            "href": "/avaliacao-imoveis-urbanos/inferencia/",
+            "label": "Modela Pro para inferência estatística",
+            "cta_id": "avaliacao-imoveis-urbanos-modela-pro"
+          },
+          {
+            "intro": "Tem a planta do imóvel em DWG ou DXF? Abra no",
+            "href": "/cad/",
+            "label": "editor de DWG online",
+            "outro": " e confira as áreas e cotas antes de enviar a documentação",
+            "cta_id": "avaliacao-imoveis-urbanos-editor-dwg"
+          }
+        ]
       }
     },
     {
