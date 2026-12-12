@@ -20,6 +20,7 @@
 <meta name="twitter:image" content="https://confenge.com.br/assets/tool-showcase/plantas-cortes-ifc.jpg"/>
 <meta name="twitter:image:alt" content="Plantas e cortes de modelos IFC online, ilustração da ferramenta CONFENGE"/>
 <link rel="stylesheet" href="/assets/tool-showcase/showcase.css"/>
+<link rel="stylesheet" href="/assets/engineering-software.css"/>
 <script type="module" src="/assets/tool-showcase/showcase.mjs"></script>
 <!-- /tool-showcase:head -->
 </head><body>
@@ -65,6 +66,7 @@
 <section class="tool-method" id="metodo"><h2>Do sólido IFC ao desenho em corte</h2><p data-tool-decision>A ferramenta calcula a interseção de cada triângulo dos sólidos do modelo com um plano horizontal ou vertical. O resultado conserva as coordenadas locais, a posição dos elementos e os vazios existentes na malha. As cotas gerais mostram a largura e a altura da seção em metros.</p><p>No exemplo, as paredes atingem a cota 3,20 m. Um corte horizontal em Z = 1,50 m intercepta as duas paredes e deixa a laje abaixo do plano. Altere para um corte vertical e compare a altura dos elementos. Um plano fora dos sólidos informa que não houve interseção.</p><h3>Escopo do desenho</h3><p>O SVG contém os contornos interceptados, com referência ao nome e ao ID STEP de cada elemento. É uma seção geométrica para conferência e preparação de desenhos. Projeções além do plano, convenções de representação arquitetônica, cotas entre pontos escolhidos e detalhamento executivo precisam de edição específica.</p><p>São aceitos até 25 MiB por IFC, 2 milhões de triângulos e 150.000 segmentos no corte. Geometrias não interpretadas pelo leitor ficam fora da seção. Os eixos X, Y e Z seguem a referência local do arquivo. A transformação cartográfica de IfcMapConversion não altera a referência desta ferramenta.</p><p>Leitura por <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a>, com interseção geométrica local e saída <a href="https://www.w3.org/TR/SVG2/">SVG</a>. Confira uma dimensão conhecida antes de usar o desenho em outro aplicativo.</p></section><section class="tool-method"><h2>Conferência e compatibilização do projeto</h2><p>Reúna os modelos e os requisitos de entrega para conferir as interfaces entre disciplinas e organizar as correções.</p><a data-cta-id="plantas-cortes-ifc-projeto" href="/projetos/coordenacao-multidisciplinar/">Conhecer a coordenação multidisciplinar</a> · <a data-cta-id="plantas-cortes-ifc-contato" data-cta-position="tool_contact" href="/triagem-tecnica/">Conversar sobre o meu projeto</a></section></div>
 <section class="container tool-related-guide" aria-label="Guia relacionado"><p>Precisa do desenho em DWG? Veja <a href="/conteudos/ifc-para-dwg/">como passar a planta do IFC para DWG</a>.</p></section>
 <!-- tool-showcase:share -->
+<aside class="container tool-software-note" aria-label="Software sob encomenda"><p>Gera plantas e cortes de modelos IFC com frequência e quer as pranchas com o seu carimbo? <a href="/servicos/software-sob-medida-engenharia/" data-navigation-link="true" data-event-name="cta_click" data-cta-id="tool-plantas-cortes-ifc-engineering-software" data-cta-position="related_resources">Conhecer o desenvolvimento sob encomenda</a>.</p></aside>
 <section class="tool-share container" aria-labelledby="tool-share-title" data-tool-share data-share-title="Plantas e cortes de modelos IFC">
 <h2 id="tool-share-title">Compartilhe esta ferramenta</h2>
 <p>Envie o link da ferramenta para um colega. O link não leva os dados do seu trabalho.</p>
@@ -78,7 +80,7 @@
 <p class="tool-share-status" role="status"></p>
 <aside id="programa-indicacao" class="tool-referral-entry" data-referral-entry hidden aria-label="Programa de indicação">
 <h3>Indique e continue exportando sem pagar</h3>
-<p>Compartilhe seu link pessoal. Quando um novo usuário indicado fizer a primeira exportação paga, você ganha 1 crédito cortesia para usar nas ferramentas. Até 10 créditos por mês.</p>
+<p>Compartilhe seu link pessoal. Quando um colega indicado criar a conta e fizer a primeira exportação, mesmo de cortesia, você ganha 1 crédito para usar nas ferramentas sem pagar. Até 5 créditos por mês.</p>
 <a href="/ferramentas/#programa-indicacao" data-event-name="cta_click" data-cta-id="tool-referral-entry-plantas-cortes-ifc" data-cta-position="tool_share">Gerar meu link de indicação</a>
 <a href="/termos-de-uso/#creditos-ferramentas">Ver as regras</a>
 </aside>

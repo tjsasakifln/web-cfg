@@ -1,7 +1,7 @@
 const { createHash, createHmac } = require('node:crypto');
 
-const TERMS = 'ferramentas-creditos-v3';
-const TERMS_HASH = '2a7d38655241c70a3b958d2fa4a17a035a754bf843de42346b2b0cccb57bc7c6';
+const TERMS = 'ferramentas-creditos-v4';
+const TERMS_HASH = 'f3fbcee4bf0057c263cab77ed2ae0fb70abcc6802e92941faa2b2494b8d98ebd';
 const CATALOG_VERSION = 'brl-2026-11-08-v2';
 const PACKAGES = Object.freeze([
   { id: 'creditos-1', credits: 1, amountCents: 1490 },
@@ -12,7 +12,7 @@ const PACKAGES = Object.freeze([
   { id: 'creditos-50', credits: 50, amountCents: 40000 },
 ].map(Object.freeze));
 const TOOL = 'modela-memoria';
-const REFERRAL_LIMIT = 10;
+const REFERRAL_LIMIT = 5;
 const ORDER_LIMIT = 8;
 const MAX_BODY = 4 * 1024 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

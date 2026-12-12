@@ -116,8 +116,9 @@ try {
   assert.equal((await state()).document_id,currentId);
   assert.equal((await raw({op:'entities'})).total,count+1);
   assert.equal(active(await state()).dirty,true);
-  assert.equal(await page.$eval('.cad-status',element=>element.textContent),
-    'Não foi possível abrir este desenho. Confira o arquivo ou tente uma cópia de segurança.');
+  assert.match(await page.$eval('.cad-status',element=>element.textContent),
+    /^Não foi possível abrir este desenho \(DWG 2018\)\. No seu programa de CAD, salve uma cópia como DWG 2000 a 2018 ou DXF.*Pedir ajuda pelo WhatsApp$/);
+  assert.equal(await page.$eval('.cad-status a',link=>link.dataset.ctaId),'cad-open-failed-help');
   pass('native parser rejection of a corrupted second DWG preserves edited drawing');
   const recovery=await state();
   assert(recovery.modal==='Recovery'||recovery.tool_windows?.at(-1)==='Recovery',

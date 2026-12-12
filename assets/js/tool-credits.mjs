@@ -3,7 +3,7 @@ import { monthlyProOffer } from './tool-offers.mjs';
 
 const ENDPOINT = '/api/web/tool-credits';
 const ORDER_KEY = 'confenge-tool-orders-v1';
-const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos5';
+const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos7';
 const localWallets = new Map();
 // A page can host a tool wallet and the shared wallet simultaneously. These
 // keys stay in memory and never enter analytics or browser storage.
@@ -127,7 +127,48 @@ function loadStyles() {
   document.head.append(link);
 }
 
-function exportNotice(text, { receipt, retry, referral } = {}) {
+
+// Invitation to commissioned engineering software, shown at the moment of
+// delivered value (after an export or a confirmed payment). Public-works
+// tools keep pointing to their own specialist services and never show it.
+const SOFTWARE_PAGE = '/servicos/software-sob-medida-engenharia/';
+const SOFTWARE_WHATSAPP = 'https://wa.me/5548988344559';
+const SOFTWARE_EXCLUDED = /etp|radar|aditiv|acrescimos|reequilibr|atraso|margem|cnpj|analises-de-obra|shared-wallet/;
+const SOFTWARE_COPY = Object.freeze({
+  'cad-bim': 'Sua equipe repete essa tarefa em vários desenhos ou modelos? Desenvolvemos rotinas e aplicativos que processam CAD e BIM em lote, com as camadas, os padrões e as conferências do seu escritório.',
+  planilhas: 'Usa essa planilha toda semana? Transformamos planilhas e cálculos recorrentes em aplicativos com as suas regras, a memória de cálculo e o relatório no padrão da sua equipe.',
+  orcamento: 'Monta orçamentos e cronogramas com frequência? Desenvolvemos ferramentas ligadas à sua base de preços, ao seu cronograma e ao seu modelo de proposta.',
+  calculo: 'Faz esse cálculo com frequência? Desenvolvemos aplicativos de engenharia com os seus critérios, a memória de cálculo e o relatório no padrão do seu escritório.',
+});
+export function softwareInviteFamily(toolId) {
+  const id = String(toolId || '');
+  if (!id || SOFTWARE_EXCLUDED.test(id)) return null;
+  if (/^(?:cad|bim)|ifc|dwg|dxf|step|shp|nuvem|georref|pranchas|planta|svg|croqui|tour|fotogra|modelador|epanet/.test(id)) return 'cad-bim';
+  if (/planilha/.test(id)) return 'planilhas';
+  if (/orcamento|bdi|cronograma|caminho-critico|quantitativ/.test(id)) return 'orcamento';
+  return 'calculo';
+}
+function softwareInvite(toolId, moment) {
+  const family = softwareInviteFamily(toolId);
+  if (!family) return null;
+  const box = el('p', SOFTWARE_COPY[family] + ' ');
+  box.className = 'tool-credits__software';
+  const page = el('a', 'Ver como funciona o desenvolvimento sob encomenda');
+  page.href = SOFTWARE_PAGE; page.target = '_blank'; page.rel = 'noopener';
+  const chat = el('a', 'Conversar no WhatsApp');
+  const tool = (document.querySelector('h1')?.textContent || toolId).replace(/\s+/g, ' ').trim().slice(0, 80);
+  chat.href = `${SOFTWARE_WHATSAPP}?text=${encodeURIComponent(`Olá! Usei "${tool}" no site da CONFENGE e quero conversar sobre um software sob encomenda para a rotina da minha equipe.`)}`;
+  chat.target = '_blank'; chat.rel = 'noopener';
+  for (const [link, kind] of [[page, 'page'], [chat, 'whatsapp']]) {
+    link.dataset.eventName = 'cta_click';
+    link.dataset.ctaId = `tool-${moment}-software-${family}-${kind}`;
+    link.dataset.ctaPosition = `tool_${moment}`;
+  }
+  box.append(page, ' · ', chat);
+  return box;
+}
+
+function exportNotice(text, { receipt, retry, referral, software } = {}) {
   loadStyles();
   document.querySelector('.tool-credits__export-notice')?.remove();
   const notice = el('aside');
@@ -145,7 +186,8 @@ function exportNotice(text, { receipt, retry, referral } = {}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }));
   if (retry) notice.append(btn('Retomar exportação', retry));
-  if (referral) notice.append(btn('Indique e ganhe créditos', referral));
+  if (referral) notice.append(btn('Indique um colega e ganhe 1 crédito', referral));
+  if (software) notice.append(software);
   notice.append(btn('Fechar', () => notice.remove()));
   document.body.append(notice);
 }
@@ -495,15 +537,15 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     const section = el('section'); section.id = 'tool-credits-referral'; section.tabIndex = -1; section.setAttribute('aria-labelledby', 'tool-credits-referral-title');
     const title = el('h3', 'Indique e ganhe créditos'); title.id = 'tool-credits-referral-title';
     section.append(title,
-      el('p', 'Envie o convite a um colega. Você recebe 1 crédito de cortesia se a nova conta indicada e verificada fizer a primeira exportação paga. Até 10 créditos por mês.'),
-      el('p', 'O primeiro link de indicação válido aberto nesse navegador fica atribuído por 30 dias e precisa estar ativo ao confirmar a nova conta. A indicação vale para contas novas com e-mail diferente do indicador. Estorno do pagamento que gerou a recompensa cancela a cortesia conforme os termos.'));
+      el('p', 'Envie o convite a um colega. Você recebe 1 crédito de cortesia quando a nova conta indicada confirmar o e-mail e fizer a primeira exportação, mesmo de cortesia. Até 5 créditos por mês.'),
+      el('p', 'O primeiro link de indicação válido aberto nesse navegador fica atribuído por 30 dias e precisa estar ativo ao confirmar a nova conta. A indicação vale para contas novas com e-mail diferente do indicador. Se essa primeira exportação usou crédito comprado, o estorno do pagamento cancela a cortesia conforme os termos.'));
     const link = new URL(referralDestination.url, 'https://confenge.com.br'); link.searchParams.set('ref', account.referralCode);
     const linkText = link.href;
     const text = [
       referralDestination.pitch,
       'Você tem 2 exportações grátis por mês depois que confirma o e-mail.',
       `Abra meu link e teste com os dados do seu próximo trabalho.\n${linkText}`,
-      'Se você fizer a primeira exportação paga, posso receber 1 crédito de cortesia pela indicação.',
+      'Quando você fizer sua primeira exportação, mesmo grátis, eu ganho 1 crédito de cortesia pela indicação.',
     ].join('\n\n');
     const input = el('input'); input.readOnly = true; input.value = linkText; input.setAttribute('aria-label', 'Seu link pessoal de indicação');
     const invitation = el('textarea'); invitation.readOnly = true; invitation.value = text; invitation.rows = 6;
@@ -663,6 +705,14 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
         label.append(paymentMethod);
         section.append(label, el('p', 'Na página de pagamento do Mercado Pago, você verá as opções disponíveis para sua compra.'));
       }
+      if (validReferral(account?.referralCode)) {
+        // The free path to more exports sits beside the purchase, not below it.
+        const free = el('p'); free.className = 'tool-credits__referral-hint';
+        free.append('Prefere não pagar? ', btn('Indique um colega e ganhe 1 crédito', () => {
+          const target = host.querySelector('#tool-credits-referral'); target?.scrollIntoView({ block: 'start' }); target?.focus();
+        }), ' quando ele fizer a primeira exportação, mesmo grátis.');
+        section.append(free);
+      }
       const accepted = el('input'), termsLabel = el('label'), cards = el('div');
       accepted.type = 'checkbox';
       termsLabel.append(accepted, ' Li e aceito os termos aplicáveis.');
@@ -737,7 +787,10 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
           ...(['pix', 'checkout'].includes(order.paymentFlow) ? { payment_flow: order.paymentFlow } : {}) });
       }
       dropOrder(order.id);
-      return render(order.status === 'paid' ? 'Pagamento confirmado. Seus créditos foram atualizados.' : order.status === 'review' ? 'Pedido em análise. Consulte os termos para falar com a CONFENGE.' : order.status === 'reversed' ? 'Pagamento estornado.' : 'Não foi possível concluir este pagamento.');
+      const shown = await render(order.status === 'paid' ? 'Pagamento confirmado. Seus créditos foram atualizados.' : order.status === 'review' ? 'Pedido em análise. Consulte os termos para falar com a CONFENGE.' : order.status === 'reversed' ? 'Pagamento estornado.' : 'Não foi possível concluir este pagamento.');
+      const invite = order.status === 'paid' && key === orderKey() && softwareInvite(toolId, 'receipt');
+      if (invite) dialog?.querySelector('.tool-credits__content')?.append(invite);
+      return shown;
     }
     const checkout = order.paymentFlow === 'checkout';
     await render(order.status === 'creating' ? 'Preparando o pagamento.' : 'Aguardando o pagamento.');
@@ -894,6 +947,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       exportNotice('Exportação autorizada. O comprovante identifica este resultado.', {
         receipt,
         ...(config.purchasesEnabled ? { referral: () => openReferral() } : {}),
+        software: softwareInvite(toolId, 'export'),
       });
       return true;
     } catch (error) {
@@ -1005,7 +1059,12 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
 
 /** Authorizes the tool's normal delivery after its local generator has succeeded. */
 export function exportToolResult(result) {
-  const { toolId } = result;
+  const { toolId, content } = result;
+  // Never open the wallet, or spend an export, for a result that does not exist yet.
+  if (content === '' || (content instanceof Blob && content.size === 0)) {
+    exportNotice('Calcule um resultado antes de exportar.');
+    return Promise.resolve(null);
+  }
   if (!localWallets.has(toolId)) localWallets.set(toolId, createToolCredits({ toolId, shared: true }));
   // Preserve the caller's result identity so its own retry action can resume
   // an interrupted emission. A different result remains blocked by the wallet.

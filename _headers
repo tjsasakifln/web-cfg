@@ -216,6 +216,12 @@
   X-Robots-Tag: noindex, follow
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
+# The CAD engine (~36 MB gzip) is requested only with a content version in
+# its query (?v=<hash>, stamped at build), so a new release changes the URL.
+# A month of browser cache spares returning visitors the whole download.
+/cad/editor/confenge-cad_bg.wasm
+  Cache-Control: public, max-age=2592000, no-transform
+
 /cad/freecad/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp

@@ -375,7 +375,9 @@ function createLedger({ db, mode, identityKey, clock = Date.now, experiment = nu
         check(format === ETP_FORMAT && artifact?.state === ETP_EXPORT_READY && artifact?.digest === digest &&
           artifact?.artifact && expiry > now, 'ETP_ARTIFACT_NOT_READY', 409);
       }
-      const pendingRef = bucket === 'paid' && w.referralState === 'pending';
+      // ferramentas-creditos-v4: the invitee's first export of any kind rewards the inviter.
+      // The account is already verified; the monthly cap limits abuse.
+      const pendingRef = w.referralState === 'pending';
       const inviter = pendingRef && await get(tx, wallet(w.referredBy));
       const event = { exportId, accountId: id, toolId, digest, bucket, source, at: now, orderId: lotId, origin: ORIGIN };
       const updates = {};
