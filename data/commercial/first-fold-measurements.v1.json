@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-06T03:03:28.658Z",
-  "measured_on": "2026-12-06",
-  "commit_sha": "692f9eef4855d5b9d62385adb3a721e2a967e1c6",
+  "measured_at": "2026-12-12T19:23:09.735Z",
+  "measured_on": "2026-12-12",
+  "commit_sha": "d5d551aea2d97f7a0efda40291aca81894df43d3",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -15,13 +15,19 @@
     "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
-    "assets/editorial-article.css": "c3031fe6eb553540bfd70084e49c32bb9830a0c27009ed2d412e6f9446cbf012",
-    "assets/editorial.css": "4a7652012b15989ae71fafb4cb8ee659530c667cabb47244bbf059f81517da23",
+    "assets/editorial-article.css": "badd0b4ca1867e237a115fafe452e2f86fdeaab79c21381cb85162690aa623f4",
+    "assets/editorial.css": "6095306c05e6ee08de01f7c7804eac47d1e9149040b57e278b333349527f87fa",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
-    "assets/home-10x.css": "7136dc7166683384f42eba0214fdf6817b7220768af6bf2a7d2c0eac4d4183d7",
+    "assets/figures3d/laje-trelicada-1120.avif": "0ad05f55524efc16ab95f9328be00ed036516a3d09b09f94f8ea71e6b94d0348",
+    "assets/figures3d/laje-trelicada-1120.webp": "5e08bb471185e1a03d5b9e35099813207e2cfcc05440c3b53400378cc3677570",
+    "assets/figures3d/laje-trelicada-560.avif": "6ac3aed2b06ea3cc96ba3b681efb1db9182fc3e9f42df7acd6955540ea59b9f7",
+    "assets/figures3d/laje-trelicada-560.webp": "822aac783dec99fc8c80847e98147ffd893e60de6a19ee299574b29401d5c28b",
+    "assets/figures3d/laje-trelicada-840.avif": "186c4584257b23da4d17095823b570f7d050d636e274ab2c02c1502749fe8551",
+    "assets/figures3d/laje-trelicada-840.webp": "b2429b904b675f13e4878484f0ccfe73b01ed5c975f393bf6154122fc296b07f",
+    "assets/home-10x.css": "dd2dc598121e4964d1a27be8004c031c96e08f518c30f53290414e24a0d1f5c1",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/ready-project-services.mjs": "c56c9e336fbfbc4c6f36c7781b88eeb29abb14f1781454b13004ac7d1f0bcefb",
-    "assets/project-practices.css": "df55d9f88330c7bb34b665cb1f213bf699f7bbe2225b7653a1910d8bdee7bbf9",
+    "assets/project-practices.css": "b16841c7ac75315845d06a228185e7c488e47b1a735b5bb11d4b83393c997887",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-wide.svg": "c500e4c6b5fdfb13f8748b1d0d65e925d0277d115034f2c60d2bf5b6b63ac361",
     "assets/ready-projects.css": "9df6a685f8576279ecace667ec0a961e2dda4e098529824952100bc28f526d40",
@@ -30,6 +36,7 @@
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+    "avaliacao-imoveis-urbanos/index.html": "07598a44cbfb3284866e533ea5e3b2f820f568feb53a4a076924b0b11408a6b5",
     "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -47,19 +54,19 @@
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
-    "conteudos/laudo-de-reforma/index.html": "e709051fc4f0fcef6f966860db03bec82e8cea938acc921c9bef6a181219eeb4",
+    "conteudos/laudo-de-reforma/index.html": "378622b32216ec2b9535ed17c4302b29e74b484848439d7d033041bc3e0d647c",
     "defesa-margem-contratos-publicos/index.html": "f14cad8a429d2e132210ba1d8f4f2d09b35b9f43df791d70915451678a76e8be",
     "defesa-tecnica-contratos-publicos/index.html": "6cb61a11618f9e1df87d89327fb1565fca99710dc3d71eef4f19c09aca8a1f8b",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-b2g-expansao/index.html": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-    "diretoria-b2g/index.html": "6fd6bbe227edfda6423413d4c9e9c8ce75b0186451147972c9ef0bdee9c77d2d",
+    "diretoria-b2g/index.html": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
     "entregas/index.html": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "8f2c42a37ffc68e953506344550014bc512fc3fb80ce8bf9cc5d6c04f467aeeb",
+    "index.html": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
     "medicoes-glosas-obras-publicas/index.html": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-    "problemas-que-resolvemos/index.html": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
-    "projetos-prontos/index.html": "02e47c74c2f46d1463882de5c90137e75c756eb863828be41c3196525030ee6c",
+    "problemas-que-resolvemos/index.html": "5a0884832bf2e26ce7fab878e4a8d4d54ac59711db873cc496576900299ce77c",
+    "projetos-prontos/index.html": "f068e6ab35604bf3f3deae22e6f1a8fc53eace4cdbb533e44f15f85cf1a6d97d",
     "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
     "script.js": "66be798f5089d582ed4642cfa3f50a40a1201a749064b8c4c5fc58be4a9ef479",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
@@ -119,8 +126,8 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "8f2c42a37ffc68e953506344550014bc512fc3fb80ce8bf9cc5d6c04f467aeeb",
-      "measured_on": "2026-12-06",
+      "html_sha256": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -324,9 +331,197 @@
       }
     },
     {
+      "route": "/avaliacao-imoveis-urbanos/",
+      "html_sha256": "07598a44cbfb3284866e533ea5e3b2f820f568feb53a4a076924b0b11408a6b5",
+      "measured_on": "2026-12-12",
+      "viewports": {
+        "1366x768": {
+          "viewport": "1366x768",
+          "roles": {
+            "eyebrow": {
+              "selector": ".eyebrow",
+              "box": {
+                "top": 195,
+                "bottom": 214,
+                "left": 83,
+                "right": 688,
+                "width": 605,
+                "height": 20
+              },
+              "text": "Avaliação imobiliária em todo o Brasil"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 226,
+                "bottom": 326,
+                "left": 83,
+                "right": 688,
+                "width": 605,
+                "height": 100
+              },
+              "text": "Avaliação de imóveis urbanos com laudo e ART"
+            },
+            "lead": {
+              "selector": ".hero-lead",
+              "box": {
+                "top": 340,
+                "bottom": 397,
+                "left": 83,
+                "right": 655,
+                "width": 572,
+                "height": 58
+              },
+              "text": "Saiba quanto vale seu imóvel com uma avaliação técnica para venda, compra, inventário ou partilha."
+            },
+            "substance": {
+              "selector": ".hero-substance",
+              "box": {
+                "top": 417,
+                "bottom": 477,
+                "left": 83,
+                "right": 619,
+                "width": 536,
+                "height": 59
+              },
+              "text": "Preço fixo de R$ 599 por imóvel com laudo e ART incluídos. Entrega em 10 dias úteis."
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 497,
+                "bottom": 541,
+                "left": 83,
+                "right": 404,
+                "width": 321,
+                "height": 44
+              },
+              "text": "Confirmar agenda pelo WhatsApp"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Confirmar agenda pelo WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20confirmar%20a%20agenda%20para%20avalia%C3%A7%C3%A3o%20de%20um%20im%C3%B3vel%20urbano.%20Tipo%20de%20im%C3%B3vel%3A%20___.%20Munic%C3%ADpio%2FUF%3A%20___.%20Finalidade%3A%20___.%20Vi%20a%20oferta%20em%20https%3A%2F%2Fconfenge.com.br%2Favaliacao-imoveis-urbanos%2F",
+              "box": {
+                "top": 497,
+                "bottom": 541,
+                "left": 83,
+                "right": 404,
+                "width": 321,
+                "height": 44
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        },
+        "390x844": {
+          "viewport": "390x844",
+          "roles": {
+            "eyebrow": {
+              "selector": ".eyebrow",
+              "box": {
+                "top": 228,
+                "bottom": 248,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 20
+              },
+              "text": "Avaliação imobiliária em todo o Brasil"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 260,
+                "bottom": 360,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 100
+              },
+              "text": "Avaliação de imóveis urbanos com laudo e ART"
+            },
+            "lead": {
+              "selector": ".hero-lead",
+              "box": {
+                "top": 373,
+                "bottom": 451,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 78
+              },
+              "text": "Saiba quanto vale seu imóvel com uma avaliação técnica para venda, compra, inventário ou partilha."
+            },
+            "substance": {
+              "selector": ".hero-substance",
+              "box": {
+                "top": 471,
+                "bottom": 524,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 53
+              },
+              "text": "Preço fixo de R$ 599 por imóvel com laudo e ART incluídos. Entrega em 10 dias úteis."
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 544,
+                "bottom": 588,
+                "left": 18,
+                "right": 339,
+                "width": 321,
+                "height": 44
+              },
+              "text": "Confirmar agenda pelo WhatsApp"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Confirmar agenda pelo WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20confirmar%20a%20agenda%20para%20avalia%C3%A7%C3%A3o%20de%20um%20im%C3%B3vel%20urbano.%20Tipo%20de%20im%C3%B3vel%3A%20___.%20Munic%C3%ADpio%2FUF%3A%20___.%20Finalidade%3A%20___.%20Vi%20a%20oferta%20em%20https%3A%2F%2Fconfenge.com.br%2Favaliacao-imoveis-urbanos%2F",
+              "box": {
+                "top": 544,
+                "bottom": 588,
+                "left": 18,
+                "right": 339,
+                "width": 321,
+                "height": 44
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        }
+      },
+      "category_repetition": {
+        "ok": true,
+        "reason": "cada_campo_acrescenta_palavra_de_conteudo",
+        "eyebrow_new": [
+          "brasil",
+          "imobiliaria"
+        ],
+        "lead_new": [
+          "compra",
+          "imovel",
+          "inventario",
+          "partilha",
+          "quanto",
+          "saiba",
+          "tecnica",
+          "vale",
+          "venda"
+        ]
+      }
+    },
+    {
       "route": "/conteudos/laudo-de-reforma/",
-      "html_sha256": "e709051fc4f0fcef6f966860db03bec82e8cea938acc921c9bef6a181219eeb4",
-      "measured_on": "2026-12-06",
+      "html_sha256": "378622b32216ec2b9535ed17c4302b29e74b484848439d7d033041bc3e0d647c",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -513,8 +708,8 @@
     },
     {
       "route": "/projetos-prontos/",
-      "html_sha256": "02e47c74c2f46d1463882de5c90137e75c756eb863828be41c3196525030ee6c",
-      "measured_on": "2026-12-06",
+      "html_sha256": "f068e6ab35604bf3f3deae22e6f1a8fc53eace4cdbb533e44f15f85cf1a6d97d",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -573,23 +768,23 @@
                 "top": 665,
                 "bottom": 723,
                 "left": 73,
-                "right": 323,
-                "width": 250,
+                "right": 392,
+                "width": 319,
                 "height": 58
               },
-              "text": "Calcular meu projeto ↗"
+              "text": "Calcular por área e disciplina ↗"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Calcular meu projeto ↗",
+              "text": "Calcular por área e disciplina ↗",
               "href": "#monte-seu-projeto",
               "box": {
                 "top": 665,
                 "bottom": 723,
                 "left": 73,
-                "right": 323,
-                "width": 250,
+                "right": 392,
+                "width": 319,
                 "height": 58
               }
             }
@@ -654,23 +849,23 @@
                 "top": 598,
                 "bottom": 651,
                 "left": 14,
-                "right": 229,
-                "width": 215,
+                "right": 286,
+                "width": 272,
                 "height": 53
               },
-              "text": "Calcular meu projeto ↗"
+              "text": "Calcular por área e disciplina ↗"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Calcular meu projeto ↗",
+              "text": "Calcular por área e disciplina ↗",
               "href": "#monte-seu-projeto",
               "box": {
                 "top": 598,
                 "bottom": 651,
                 "left": 14,
-                "right": 229,
-                "width": 215,
+                "right": 286,
+                "width": 272,
                 "height": 53
               }
             }
@@ -703,7 +898,7 @@
     {
       "route": "/entregas/",
       "html_sha256": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -901,7 +1096,7 @@
     {
       "route": "/servicos-obras-publicas/",
       "html_sha256": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1093,8 +1288,8 @@
     },
     {
       "route": "/problemas-que-resolvemos/",
-      "html_sha256": "c2cc64d8d252f1451bf660cbb02a03bcfe30c787f9c824c84d1017b8bf5fce3a",
-      "measured_on": "2026-12-06",
+      "html_sha256": "5a0884832bf2e26ce7fab878e4a8d4d54ac59711db873cc496576900299ce77c",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1284,7 +1479,7 @@
     {
       "route": "/diagnostico-b2g-expansao/",
       "html_sha256": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1486,7 +1681,7 @@
     {
       "route": "/diagnostico-pre-licitacao/",
       "html_sha256": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1694,7 +1889,7 @@
     {
       "route": "/auditoria-orcamento-licitacao/",
       "html_sha256": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1903,7 +2098,7 @@
     {
       "route": "/bid-room-licitacoes-obras/",
       "html_sha256": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2103,7 +2298,7 @@
     {
       "route": "/defesa-margem-contratos-publicos/",
       "html_sha256": "f14cad8a429d2e132210ba1d8f4f2d09b35b9f43df791d70915451678a76e8be",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2304,7 +2499,7 @@
     {
       "route": "/medicoes-glosas-obras-publicas/",
       "html_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2508,7 +2703,7 @@
     {
       "route": "/aditivos-obras-publicas/",
       "html_sha256": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2714,7 +2909,7 @@
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
       "html_sha256": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2918,7 +3113,7 @@
     {
       "route": "/reequilibrio-obras-publicas/",
       "html_sha256": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3126,7 +3321,7 @@
     {
       "route": "/defesa-tecnica-contratos-publicos/",
       "html_sha256": "6cb61a11618f9e1df87d89327fb1565fca99710dc3d71eef4f19c09aca8a1f8b",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3327,7 +3522,7 @@
     {
       "route": "/diagnostico-b2g-360/",
       "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3540,7 +3735,7 @@
     {
       "route": "/acompanhamento-contratos-obras/",
       "html_sha256": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3742,8 +3937,8 @@
     },
     {
       "route": "/diretoria-b2g/",
-      "html_sha256": "6fd6bbe227edfda6423413d4c9e9c8ce75b0186451147972c9ef0bdee9c77d2d",
-      "measured_on": "2026-12-06",
+      "html_sha256": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3936,7 +4131,7 @@
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
       "html_sha256": "c4ce3c97740a3d1120195e41740b9d8eeb141b187a4563381dd0a8304c9662b6",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4138,7 +4333,7 @@
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
       "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4340,7 +4535,7 @@
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
       "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4544,7 +4739,7 @@
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
       "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4748,7 +4943,7 @@
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
       "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4953,7 +5148,7 @@
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
       "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5153,7 +5348,7 @@
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
       "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5359,7 +5554,7 @@
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
       "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
-      "measured_on": "2026-12-06",
+      "measured_on": "2026-12-12",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
