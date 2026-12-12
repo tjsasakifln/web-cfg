@@ -469,7 +469,11 @@ def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
         opening = re.sub(r'\s+data-(?:offer-id|next-action-id)="[^"]*"', "", opening)
         opening = opening.replace(" href=", f" {offer_contact_attributes(offer)} href=", 1)
         price = page["hero"]["price"]
-        terms = f'<p class="contact-offer-terms"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n'
+        # The closing line restates price and term in its own words: the hero
+        # sentence repeated verbatim fails the integral-solution redundancy rule.
+        headline = price.get("contact_headline", price["headline"])
+        terms_text = price.get("contact_terms", price["terms"])
+        terms = f'<p class="contact-offer-terms"><strong>{esc(headline)}</strong>. {esc(terms_text)}</p>\n'
         primary = f'{terms}{opening}>{esc(offer["contact"]["label_pt_br"])}</a>'
         options = [form.replace(' class="button button-primary"', '', 1), *options[1:]]
     alternatives = "\n".join(f"<li>{anchor}</li>" for anchor in options)
