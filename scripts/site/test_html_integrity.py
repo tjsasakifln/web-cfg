@@ -20,6 +20,18 @@ from scripts.site.html_integrity import (  # noqa: E402
 )
 from scripts.site.svg_sprite import ensure_sprite  # noqa: E402
 
+try:  # pytest is optional: ``npm run test:html-integrity`` runs main() directly.
+    import pytest
+except ImportError:  # pragma: no cover - plain-python entry point
+    pytest = None
+
+if pytest is not None:
+
+    @pytest.fixture
+    def tmp(tmp_path: Path) -> Path:
+        """Same scratch directory main() hands to each test, isolated per test."""
+        return tmp_path
+
 
 def document(body: str, *, schema: dict | None = None) -> str:
     jsonld = (

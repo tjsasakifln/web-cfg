@@ -1,7 +1,7 @@
 # Story 1.8 — Form multi-step a11y + tool commercial CTA
 
 **Epic:** EPIC-TD-001  
-**Status:** Corrected after reopening
+**Status:** Done  
 **Priority:** P1  
 **Phase:** B  
 **Estimate:** 8–16h  
@@ -95,6 +95,7 @@ Improves conversion accessibility and reduces CTA competition after tools diagno
 | 2026-08-05 | 1.0.0 | Draft from brownfield epic EPIC-TD-001 | @sm |
 | 2026-08-05 | 1.1.0 | Validated GO (8/10) — Status: Draft → Ready; lead-intake public form + a11y constraints cited | @po |
 | 2026-08-05 | 2.0.0 | Status Ready → InProgress → InReview → Done; QA PASS; implementation complete | @dev / @qa |
+| 2026-08-22 | 2.1.0 | Reopened by #234 (healthy tool results had no commercial next action); corrected and back to Done — `npm run test:tools` asserts both result branches (`both_result_branches`, PASS on 2026-12-12) | @dev |
 
 ## File List
 

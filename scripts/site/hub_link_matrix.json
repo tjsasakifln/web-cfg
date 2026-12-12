@@ -340,7 +340,7 @@
       "id": "conteudos-avaliacao",
       "kind": "REQUIRED_LINK",
       "hub": "/conteudos/",
-      "href": "/servicos/#servico-avaliacao",
+      "href": "/avaliacao-imoveis-urbanos/",
       "marker": "need-avaliacao",
       "label": "Avaliar um imóvel",
       "intent_family": "produzir_prova_tecnica",
