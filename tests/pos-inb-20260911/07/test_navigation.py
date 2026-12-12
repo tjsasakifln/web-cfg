@@ -39,7 +39,8 @@ OFFERS = {
     "elaboracao": "/projetos-complementares-engenharia/",
     "inspecao": "/inspecao-diagnostico-edificacoes/",
     "pericia": "/assistencia-tecnica-pericial-engenharia/",
-    "avaliacao": "/servicos/#servico-avaliacao",
+    # Desde 221d1b72e a avaliação tem página própria; /servicos/ e /conteudos/ apontam para ela.
+    "avaliacao": "/avaliacao-imoveis-urbanos/",
     "sst": "/seguranca-trabalho-apoio-tecnico/",
 }
 
@@ -51,13 +52,43 @@ OWNED_PAGES = (
     "seguranca-trabalho-apoio-tecnico/index.html",
 )
 
-FIVE = (
-    "situacao-atendida",
-    "entrega",
-    "amostra-disponivel",
-    "limites-materiais",
-    "pedido-proposta",
-)
+# As cinco respostas de cada página própria (situação, entrega, amostra, condições
+# materiais e pedido de proposta). O guia de conteúdo mantém as âncoras de 11/09.
+# As páginas de serviço trocaram esse molde pelo de 03/10 (8cc14cec9), e
+# tests/services/test_institutional_service_pages.py proíbe voltar a ele
+# (id="limites-materiais"); por isso cada resposta aponta para o bloco atual.
+_LEGACY_FIVE = {
+    "situacao-atendida": r'\bid=["\']situacao-atendida["\']',
+    "entrega": r'\bid=["\']entrega["\']',
+    "amostra-disponivel": r'\bid=["\']amostra-disponivel["\']',
+    "limites-materiais": r'\bid=["\']limites-materiais["\']',
+    "pedido-proposta": r'\bid=["\']pedido-proposta["\']',
+}
+_SERVICE_FIVE = {
+    "situacao-atendida": r'\bid=["\']competencias["\']',
+    "entrega": r'\bid=["\'](?:entregas-servico|entregaveis)["\']',
+    # Nestas páginas id="amostra-disponivel" ficou como <span> vazio de compatibilidade;
+    # a amostra é a apresentação do escopo técnico, etapa a etapa, com a entrega de
+    # cada uma (os demonstrativos ficam em /casos/, pela navegação do site).
+    "amostra-disponivel": r'<section\b[^>]*data-commercial-presentation=["\']technical-scope["\'][\s\S]*?Entrega:',
+    "limites-materiais": r'id=["\']proposta-tecnica["\'][\s\S]*?class=["\']conditions["\'][\s\S]*?</section>',
+    "pedido-proposta": r'<section\b[^>]*data-section-archetype=["\']cta_formal["\']',
+}
+_SST_FIVE = {
+    "situacao-atendida": r'\bid=["\']escolher-servico["\']',
+    "entrega": r'\bid=["\']como-funciona["\']',
+    "amostra-disponivel": r'\bid=["\']amostra-disponivel["\']',
+    "limites-materiais": r'\bid=["\']escopo-remoto["\']',
+    "pedido-proposta": r'<section\b[^>]*data-section-archetype=["\']cta_formal["\']',
+}
+FIVE_BY_PAGE = {
+    "projetos-complementares-engenharia/index.html": _SERVICE_FIVE,
+    "conteudos/como-contratar-projetos-complementares/index.html": _LEGACY_FIVE,
+    "inspecao-diagnostico-edificacoes/index.html": _SERVICE_FIVE,
+    "assistencia-tecnica-pericial-engenharia/index.html": _SERVICE_FIVE,
+    "seguranca-trabalho-apoio-tecnico/index.html": _SST_FIVE,
+}
+assert set(FIVE_BY_PAGE) == set(OWNED_PAGES)
 
 INTERNAL = (
     "núcleo interno",
@@ -175,8 +206,10 @@ def test_owned_pages_five_answers_and_distinctions() -> None:
     for rel in OWNED_PAGES:
         html = _read(rel)
         main = _main(html)
-        for answer_id in FIVE:
-            assert re.search(rf'\bid=["\']{answer_id}["\']', main), f"{rel} missing {answer_id}"
+        for answer, patterns in FIVE_BY_PAGE[rel].items():
+            for pattern in (patterns,) if isinstance(patterns, str) else patterns:
+                assert re.search(pattern, main), f"{rel} missing {answer}"
+        assert re.search(r'href=["\']/casos/["\']', html), f"{rel} without a path to /casos/"
         lower = html.lower()
         for term in INTERNAL:
             assert term.lower() not in lower, f"{rel} leaked {term}"
@@ -188,27 +221,47 @@ def test_owned_pages_five_answers_and_distinctions() -> None:
         assert not re.search(r"cnpj[^.]{0,40}obrigat", lower)
         assert "—" not in html and "–" not in html
 
+    # As distinções de 11/09 continuam publicadas. Desde 03/10 (8cc14cec9) a cópia
+    # as afirma pelo papel de cada um, sem a negativa "não é perícia" que o teste fixava.
     assist = _visible(_main(_read("assistencia-tecnica-pericial-engenharia/index.html"))).lower()
-    assert "assistência da parte" in assist
-    assert "perícia do juízo" in assist
+    assert "assistente técnico" in assist
+    assert "perito do juízo" in assist
     assert "inspeção" in assist
-    assert "não é perícia do juízo" in assist or "não vende essa nomeação" in assist or "não oferece essa nomeação" in assist
+    assert "perito do juízo é nomeado pelo juiz" in assist or "não é perícia do juízo" in assist
 
     insp = _visible(_main(_read("inspecao-diagnostico-edificacoes/index.html"))).lower()
     assert "inspeção" in insp
     assert "perícia" in insp
-    assert "não é perícia" in insp or "não misturamos inspeção privada com laudo judicial" in insp
+    assert (
+        "assistência da parte permanece distinta da perícia do juízo" in insp
+        or "não é perícia" in insp
+        or "não misturamos inspeção privada com laudo judicial" in insp
+    )
 
     sst = _visible(_main(_read("seguranca-trabalho-apoio-tecnico/index.html"))).lower()
-    assert "ato médico" in sst
-    assert "não inclui ato médico" in sst or "não oferece exame médico ocupacional" in sst
+    assert "ato médico" in sst or "atos médicos" in sst
+    assert (
+        "atos médicos fora desta oferta" in sst
+        or "não inclui ato médico" in sst
+        or "não oferece exame médico ocupacional" in sst
+    )
     assert "pgr" in sst and "ltcat" in sst
-    assert "pacote automático" in sst or "não saem como pacote" in sst
+    assert (
+        "a proposta combina somente as peças que a sua situação exige" in sst
+        or "pacote automático" in sst
+        or "não saem como pacote" in sst
+    )
 
     elab = _visible(_main(_read("projetos-complementares-engenharia/index.html"))).lower()
     assert "elaboração" in elab
     assert "revisão" in elab
-    assert "/casos/demonstrativo-projeto-privado/" in _read("projetos-complementares-engenharia/index.html")
+    # Desde 212101df4 (12/11) a página mostra as pranchas demonstrativas do pacote
+    # (seção provas-pacote), e o demonstrativo privado fica a um salto, em /casos/
+    # (conferido em test_casos_uses_current_demonstrative_not_retired_url).
+    elab_html = _read("projetos-complementares-engenharia/index.html")
+    proofs = re.search(r'<section\b[^>]*id=["\']provas-pacote["\'][\s\S]*?</section>', elab_html)
+    assert proofs and "<figure" in proofs.group(0) and "exemplo demonstrativo" in proofs.group(0).lower()
+    assert 'href="/casos/"' in elab_html or "/casos/demonstrativo-projeto-privado/" in elab_html
 
 
 def test_js_off_required_hrefs_remain_in_static_html() -> None:
@@ -228,7 +281,16 @@ def test_avaliacao_stays_on_hub_path() -> None:
     servicos = hub_html("/servicos/", ROOT)
     assert 'id="servico-avaliacao"' in servicos
     assert "Avaliação de imóvel" in servicos
-    assert "Pessoa física não precisa informar CNPJ" in servicos
+    # A garantia de 11/09 continua: pessoa física começa sem CNPJ. A frase saiu de
+    # /servicos/ em 8cc14cec9, quando o pedido passou para a página da oferta; o
+    # teste agora confere a garantia em si (nenhum campo de CNPJ obrigatório) no
+    # hub e no destino do pedido.
+    offer = "/avaliacao-imoveis-urbanos/"
+    assert offer in extract_hrefs(servicos)
+    offer_html = _read("avaliacao-imoveis-urbanos/index.html")
+    for rel, html in (("servicos/index.html", servicos), ("avaliacao-imoveis-urbanos/index.html", offer_html)):
+        assert not re.search(r'name=["\']cnpj["\'][^>]*required|required[^>]*name=["\']cnpj["\']', html, flags=re.I), rel
+        assert not re.search(r"cnpj[^.<]{0,80}obrigat", html, flags=re.I), rel
     assert not (ROOT / "avaliacao-imoveis/index.html").is_file()
     assert not (ROOT / "avaliacao-imobiliaria/index.html").is_file()
 
