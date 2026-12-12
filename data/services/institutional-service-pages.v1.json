@@ -1066,6 +1066,7 @@
       "section_order": [
         "competencies",
         "technical",
+        "technical_figures",
         "distinctions",
         "deliverables",
         "engagement"
@@ -1131,9 +1132,6 @@
       "technical_scope": {
         "id": "criterios-de-inspecao",
         "aliases": [
-          "amostra-disponivel",
-          "insp-sample-title",
-          "insp-plate-cap",
           "insp-matriz-cap"
         ],
         "kicker": "Investigação e intervenção",
@@ -1175,8 +1173,37 @@
           ]
         ]
       },
-      "last_material_change": "2026-11-30",
-      "last_material_change_label": "30 de novembro de 2026"
+      "last_material_change": "2026-12-12",
+      "last_material_change_label": "12 de dezembro de 2026",
+      "technical_figures": {
+        "id": "exemplo-demonstrativo",
+        "aliases": [
+          "amostra-disponivel",
+          "insp-sample-title",
+          "insp-plate-cap"
+        ],
+        "kicker": "Exemplo de entrega",
+        "title": "Como cada manifestação chega ao relatório.",
+        "intro": "Numa fachada de três pavimentos, quatro manifestações aparecem localizadas, medidas e registradas, cada uma com o que foi visto e o exame seguinte que a causa ainda pede. É o formato do registro que você recebe sobre a sua edificação.",
+        "items": [
+          {
+            "id": "inspecao-fachada",
+            "desktop_src": "/assets/pranchas/inspecao-fachada-desktop.svg",
+            "mobile_src": "/assets/pranchas/inspecao-fachada-mobile.svg",
+            "desktop_width": 1200,
+            "desktop_height": 620,
+            "mobile_width": 360,
+            "mobile_height": 420,
+            "alt": "Prancha PD, exemplo demonstrativo: elevação da fachada leste com quatro manifestações numeradas e o registro de cada item",
+            "caption": "Prancha PD: mapa de manifestações da fachada leste, com fissura inclinada, mancha de umidade, desplacamento e fissura junto à laje, cada uma com localização, medida e exame seguinte. A edificação é sintética: não é imóvel de cliente nem inspeção realizada."
+          }
+        ],
+        "more_link": {
+          "id": "casos-demonstrativos",
+          "href": "/casos/",
+          "label": "Ver outros exemplos de entrega"
+        }
+      }
     },
     {
       "route": "assistencia-tecnica-pericial-engenharia",
@@ -1319,6 +1346,7 @@
         "competencies",
         "deliverables",
         "technical",
+        "technical_figures",
         "engagement"
       ],
       "faq": {
@@ -1425,9 +1453,6 @@
       "technical_scope": {
         "id": "criterios-da-assistencia",
         "aliases": [
-          "amostra-disponivel",
-          "atp-example-title",
-          "atp-plate-cap",
           "atp-evidencia-cap"
         ],
         "kicker": "Fundamentação técnica",
@@ -1451,8 +1476,37 @@
           }
         ]
       },
-      "last_material_change": "2026-11-28",
-      "last_material_change_label": "28 de novembro de 2026"
+      "last_material_change": "2026-12-12",
+      "last_material_change_label": "12 de dezembro de 2026",
+      "technical_figures": {
+        "id": "exemplo-demonstrativo",
+        "aliases": [
+          "amostra-disponivel",
+          "atp-example-title",
+          "atp-plate-cap"
+        ],
+        "kicker": "Exemplo de entrega",
+        "title": "O mesmo registro, lido diante dos quesitos.",
+        "intro": "O mapa de manifestações de uma fachada passa a responder a três quesitos: cada um aponta a evidência disponível e a conclusão que essa evidência sustenta. É assim que a análise técnica da parte chega organizada ao advogado.",
+        "items": [
+          {
+            "id": "pericia-fachada",
+            "desktop_src": "/assets/pranchas/pericia-fachada-desktop.svg",
+            "mobile_src": "/assets/pranchas/pericia-fachada-mobile.svg",
+            "desktop_width": 1200,
+            "desktop_height": 620,
+            "mobile_width": 360,
+            "mobile_height": 420,
+            "alt": "Prancha PE, exemplo demonstrativo: mapa de manifestações da fachada leste com três quesitos, a evidência de cada um e a conclusão delimitada",
+            "caption": "Prancha PE: três quesitos sobre fissuras, umidade e desplacamento, cada um com a evidência disponível e a conclusão delimitada ao que ela sustenta. A edificação e o caso são sintéticos: não é processo, laudo nem cliente. O laudo pericial é do perito do juízo."
+          }
+        ],
+        "more_link": {
+          "id": "casos-demonstrativos",
+          "href": "/casos/",
+          "label": "Ver outros exemplos de entrega"
+        }
+      }
     },
     {
       "route": "avaliacao-imoveis-urbanos",
