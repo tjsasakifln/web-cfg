@@ -63,7 +63,7 @@
       "keywords": "autocad planta baixa arquivo dxf",
       "page": {
         "title": "Editor de DWG online: abra e edite arquivos CAD",
-        "desc": "Abra e edite DWG online. Converta DWG em DXF, DXF em DWG ou salve uma versão anterior. Confira camadas, medidas e condições de exportação.",
+        "desc": "Abra DWG ou DXF online grátis, sem cadastro e sem instalar. Edite camadas e medidas no navegador e, ao exportar, converta para DXF, DWG ou versão anterior.",
         "related": [
           "cad-suite",
           "visualizador-step-iges",
@@ -1153,8 +1153,8 @@
       "mark": "SOL",
       "keywords": "beiral sombra sol fachada brise insolação janela norte",
       "page": {
-        "title": "Calculadora de beiral e sombra na janela",
-        "desc": "Calcule o avanço de um beiral horizontal e a sombra na janela pela posição do sol, orientação da fachada, data e hora.",
+        "title": "Beiral da janela: calcule o tamanho pela sombra",
+        "desc": "Informe orientação da fachada, data e hora e veja quanto a sombra do beiral cobre da janela. Exemplo: 0,80 m de beiral sombreia metade de um vão de 1,20 m.",
         "related": [
           "calculadora-psicrometrica"
         ],
@@ -1176,8 +1176,8 @@
       "mark": "UTM",
       "keywords": "sirgas utm coordenadas geodesia levantamento topografia latitude longitude",
       "page": {
-        "title": "Conversor UTM e latitude/longitude SIRGAS 2000",
-        "desc": "Converta coordenadas geográficas e UTM no mesmo referencial SIRGAS 2000. Confira fuso, hemisfério e unidades no resultado.",
+        "title": "Converter UTM em latitude/longitude SIRGAS 2000",
+        "desc": "Converta até 1.000 pontos por vez entre UTM e latitude/longitude no SIRGAS 2000, colando da planilha, e baixe o CSV com fuso e código EPSG.",
         "related": [
           "bim"
         ],
@@ -1321,8 +1321,8 @@
       "mark": "EPANET",
       "keywords": "epanet hidráulica rede agua vazao pressão tubos perda de carga",
       "page": {
-        "title": "Simulador de rede de água no navegador com EPANET",
-        "desc": "Compare pressões e vazões de uma rede de água em dois cenários de consumo, com o motor EPANET 2.2 rodando no navegador.",
+        "title": "EPANET online: simule a rede de água no navegador",
+        "desc": "Rode o EPANET 2.2 no navegador, sem instalar: monte a rede, compare pressões e vazões em dois cenários de consumo e parta do exemplo já preenchido.",
         "related": [
           "calculadora-bdi"
         ],
