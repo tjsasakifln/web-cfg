@@ -63,7 +63,7 @@ async function usage(db, mode, from, to) {
     referralMeasurement: {
       cohortDenominator: 'referralCohort.linked = contas vinculadas criadas no intervalo; estados são o retrato no momento da consulta',
       eventNumerator: 'referralEvents = lançamentos únicos por ledger.at no intervalo, inclusive de coortes anteriores',
-      maturity: 'a ativação ocorre somente na primeira exportação paga e pode acontecer após o cadastro; estornos podem ocorrer ainda depois',
+      maturity: 'a ativação ocorre na primeira exportação do indicado (paga até os termos v3; de cortesia ou paga desde os termos v4, 11/12/2026) e pode acontecer após o cadastro; estornos podem ocorrer ainda depois',
       rates: 'não calculadas sem denominadores agregados consentidos de exibição, compartilhamento e visita',
       queryPlan: `ledgers das contas com recompensa ativa ou revertida, em lotes de até ${REFERRAL_QUERY_CONCURRENCY} consultas concorrentes`
     } };

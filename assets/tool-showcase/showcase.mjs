@@ -202,7 +202,7 @@ if (walletButton || referralEntries.length || exportTerms.length) {
             link.textContent = 'Pegar meu link de indicação';
             const status = document.createElement('span');
             status.setAttribute('role', 'status');
-            offer.append(heading, ' Quando o indicado fizer a primeira exportação paga, use o crédito para exportar sem pagar. ', link, status);
+            offer.append(heading, ' Quando o indicado fizer a primeira exportação, mesmo de cortesia, você ganha 1 crédito para exportar sem pagar. ', link, status);
             link.addEventListener('click', event => {
               if (isolated) return;
               event.preventDefault();

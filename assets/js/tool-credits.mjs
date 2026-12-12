@@ -3,7 +3,7 @@ import { monthlyProOffer } from './tool-offers.mjs';
 
 const ENDPOINT = '/api/web/tool-credits';
 const ORDER_KEY = 'confenge-tool-orders-v1';
-const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos6';
+const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos7';
 const localWallets = new Map();
 // A page can host a tool wallet and the shared wallet simultaneously. These
 // keys stay in memory and never enter analytics or browser storage.
@@ -186,7 +186,7 @@ function exportNotice(text, { receipt, retry, referral, software } = {}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }));
   if (retry) notice.append(btn('Retomar exportação', retry));
-  if (referral) notice.append(btn('Indique e ganhe créditos', referral));
+  if (referral) notice.append(btn('Indique um colega e ganhe 1 crédito', referral));
   if (software) notice.append(software);
   notice.append(btn('Fechar', () => notice.remove()));
   document.body.append(notice);
@@ -537,15 +537,15 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     const section = el('section'); section.id = 'tool-credits-referral'; section.tabIndex = -1; section.setAttribute('aria-labelledby', 'tool-credits-referral-title');
     const title = el('h3', 'Indique e ganhe créditos'); title.id = 'tool-credits-referral-title';
     section.append(title,
-      el('p', 'Envie o convite a um colega. Você recebe 1 crédito de cortesia se a nova conta indicada e verificada fizer a primeira exportação paga. Até 10 créditos por mês.'),
-      el('p', 'O primeiro link de indicação válido aberto nesse navegador fica atribuído por 30 dias e precisa estar ativo ao confirmar a nova conta. A indicação vale para contas novas com e-mail diferente do indicador. Estorno do pagamento que gerou a recompensa cancela a cortesia conforme os termos.'));
+      el('p', 'Envie o convite a um colega. Você recebe 1 crédito de cortesia quando a nova conta indicada confirmar o e-mail e fizer a primeira exportação, mesmo de cortesia. Até 5 créditos por mês.'),
+      el('p', 'O primeiro link de indicação válido aberto nesse navegador fica atribuído por 30 dias e precisa estar ativo ao confirmar a nova conta. A indicação vale para contas novas com e-mail diferente do indicador. Se essa primeira exportação usou crédito comprado, o estorno do pagamento cancela a cortesia conforme os termos.'));
     const link = new URL(referralDestination.url, 'https://confenge.com.br'); link.searchParams.set('ref', account.referralCode);
     const linkText = link.href;
     const text = [
       referralDestination.pitch,
       'Você tem 2 exportações grátis por mês depois que confirma o e-mail.',
       `Abra meu link e teste com os dados do seu próximo trabalho.\n${linkText}`,
-      'Se você fizer a primeira exportação paga, posso receber 1 crédito de cortesia pela indicação.',
+      'Quando você fizer sua primeira exportação, mesmo grátis, eu ganho 1 crédito de cortesia pela indicação.',
     ].join('\n\n');
     const input = el('input'); input.readOnly = true; input.value = linkText; input.setAttribute('aria-label', 'Seu link pessoal de indicação');
     const invitation = el('textarea'); invitation.readOnly = true; invitation.value = text; invitation.rows = 6;
@@ -704,6 +704,14 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
         const label = el('label', 'Forma de pagamento');
         label.append(paymentMethod);
         section.append(label, el('p', 'Na página de pagamento do Mercado Pago, você verá as opções disponíveis para sua compra.'));
+      }
+      if (validReferral(account?.referralCode)) {
+        // The free path to more exports sits beside the purchase, not below it.
+        const free = el('p'); free.className = 'tool-credits__referral-hint';
+        free.append('Prefere não pagar? ', btn('Indique um colega e ganhe 1 crédito', () => {
+          const target = host.querySelector('#tool-credits-referral'); target?.scrollIntoView({ block: 'start' }); target?.focus();
+        }), ' quando ele fizer a primeira exportação, mesmo grátis.');
+        section.append(free);
       }
       const accepted = el('input'), termsLabel = el('label'), cards = el('div');
       accepted.type = 'checkbox';

@@ -529,7 +529,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   await openAndSignIn(page, { referral: true });
   assert.match(await page.$eval('dialog', d => d.textContent), /3 créditos disponíveis/);
   await page.waitForFunction(() => document.activeElement?.id === 'tool-credits-referral');
-  assert.match(await page.$eval('#tool-credits-referral', node => node.textContent), /primeira exportação paga/i);
+  assert.match(await page.$eval('#tool-credits-referral', node => node.textContent), /primeira exportação, mesmo de cortesia/i);
   assert.match(await page.$eval('#tool-credits-referral input', node => node.value), /^https:\/\/confenge\.com\.br\/avaliacao-imoveis-urbanos\/inferencia\/\?ref=/);
   assert.equal(registrations.find(record => record.referralCode === firstRef)?.referralCode, firstRef);
   assert.ok(await page.$eval('dialog', d => d.getBoundingClientRect().width <= innerWidth));
@@ -684,7 +684,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   assert.match(modelaInvitation, /^Vai avaliar um imóvel urbano\?.*inferência estatística\./);
   assert.match(modelaInvitation, /2 exportações grátis por mês depois que confirma o e-mail/);
   assert.ok(modelaInvitation.split('\n').includes(modelaLink));
-  assert.match(modelaInvitation, /primeira exportação paga, posso receber 1 crédito de cortesia/);
+  assert.match(modelaInvitation, /primeira exportação, mesmo grátis, eu ganho 1 crédito de cortesia/);
   await page.evaluate(() => { window.blockShare = true; });
   await clickByText('Compartilhar no LinkedIn');
   await page.evaluate(() => { window.blockShare = false; });
@@ -753,12 +753,12 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   assert.deepEqual(Object.keys(attempts[0].payload).sort(), ['bytes', 'format', 'sha256']);
   assert.ok(!JSON.stringify(attempts[0]).includes('dado privado'));
   await page.waitForFunction(() => document.querySelector('.tool-credits__export-notice')?.textContent.includes('Baixar comprovante'));
-  assert.match(await page.$eval('.tool-credits__export-notice', notice => notice.textContent), /Indique e ganhe créditos/);
+  assert.match(await page.$eval('.tool-credits__export-notice', notice => notice.textContent), /Indique um colega e ganhe 1 crédito/);
   assert.equal(await page.$('dialog[open]'), null, 'successful export must not open a referral popup');
   assert.ok(await page.$eval('.tool-credits__export-notice', node => parseFloat(getComputedStyle(node).borderTopLeftRadius) > 0));
   await activateVisibleControl(page, '.tool-credits__export-notice button:nth-of-type(2)');
   await page.waitForSelector('dialog[open] #tool-credits-referral');
-  assert.match(await page.$eval('dialog[open] #tool-credits-referral', section => section.textContent), /primeira exportação paga/);
+  assert.match(await page.$eval('dialog[open] #tool-credits-referral', section => section.textContent), /primeira exportação, mesmo de cortesia/);
   await activateVisibleControl(page, 'dialog[open] .tool-credits__close');
 
   toolCreditsConfig = {...sharedEnabledConfig}; delete toolCreditsConfig.sharedExportsEnabled;

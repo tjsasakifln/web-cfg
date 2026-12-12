@@ -236,7 +236,7 @@ def share_panel(path: str, title: str, key: str, related: list[dict], fragment: 
 <p class="tool-share-status" role="status"></p>
 <aside id="programa-indicacao" class="tool-referral-entry" data-referral-entry hidden aria-label="Programa de indicação">
 <h3>{referral_heading}</h3>
-<p>Compartilhe seu link pessoal. Quando um novo usuário indicado fizer a primeira exportação paga, você ganha 1 crédito cortesia para usar nas ferramentas. Até 10 créditos por mês.</p>
+<p>Compartilhe seu link pessoal. Quando um colega indicado criar a conta e fizer a primeira exportação, mesmo de cortesia, você ganha 1 crédito para usar nas ferramentas sem pagar. Até 5 créditos por mês.</p>
 <a href="{referral_path}" {cta_attrs('tool-referral-entry-' + key, 'tool_share')}>Gerar meu link de indicação</a>
 <a href="/termos-de-uso/#creditos-ferramentas">Ver as regras</a>
 </aside>

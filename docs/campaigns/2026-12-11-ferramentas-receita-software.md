@@ -82,3 +82,27 @@ Ficam para mudanças próprias: prévia antes do pagamento no conversor SHP,
 rascunho local no gerador de ETP, exemplo em um clique e aviso de crédito nos
 aplicativos BIM (servidos de outra origem), busca no topo do catálogo no celular
 e a página 404 com scripts bloqueados pela CSP.
+
+## Indicação com crédito sem custo (termos `ferramentas-creditos-v4`)
+
+Decisão do fundador em 11/12/2026: quem indica recebe 1 crédito cortesia
+quando a conta indicada confirma o e-mail e conclui a primeira exportação, de
+cortesia ou paga. O teto cai de 10 para 5 por mês. Antes, só a primeira
+exportação com crédito comprado gerava a recompensa, e nenhum link tinha sido
+usado.
+
+- **Servidor:** `ledger.cjs` concede a recompensa na primeira exportação de
+  qualquer origem; `policy.cjs` passa a `ferramentas-creditos-v4`, com o hash
+  da seção publicada em `/termos-de-uso/#creditos-ferramentas`. Contas já
+  vinculadas e pendentes passam a receber pela regra nova na próxima
+  exportação do indicado.
+- **Estorno:** só reverte a cortesia quando a primeira exportação usou crédito
+  comprado e esse pagamento é estornado.
+- **Reforço do compartilhamento:** o aviso após exportar chama "Indique um
+  colega e ganhe 1 crédito", e o painel de compra mostra o caminho sem custo
+  ao lado dos pacotes.
+- **Medição:** `usage` do `ops.cjs` (coorte de indicados, `referral_earned`,
+  `referral_reversed`) e `tool_referral_panel_view` / `tool_referral_action`.
+  Revisar abuso e custo em 28 dias.
+- **Reversão:** voltar `pendingRef` a exigir `bucket === 'paid'`, o teto a 10,
+  os termos e o hash à v3 e os textos ao estado anterior.
