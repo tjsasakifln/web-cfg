@@ -153,7 +153,13 @@ def test_servicos_explains_deliveries_and_welcomes_other_needs() -> None:
     lower = html.lower()
     for term in ("elabor", "revis", "compatibiliz", "orçamento", "inspecion"):
         assert term in lower, term
-    assert "outras necessidades" in lower or "necessidade não está listada" in lower
+    # The AIDA rewrite (e91a3e73d, 2026-11-30) kept the welcome to unlisted
+    # needs but phrased it as "mesmo incompleto ou não listado aqui".
+    assert (
+        "outras necessidades" in lower
+        or "necessidade não está listada" in lower
+        or "não listado aqui" in lower
+    )
     assert "id=\"servico-projeto\"" in html
     assert "id=\"servico-revisao\"" in html
     assert "id=\"servico-compatibilizacao\"" in html
