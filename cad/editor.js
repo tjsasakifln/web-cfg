@@ -31,9 +31,20 @@ if (editor) {
   const compactViewport = window.matchMedia('(max-width: 660px)');
   let compactEntry = 0, compactHandled = -1, compactApplying = false;
 
+  const DWG_VERSIONS = Object.freeze({ AC1012: 'DWG R13', AC1014: 'DWG R14', AC1015: 'DWG 2000', AC1018: 'DWG 2004',
+    AC1021: 'DWG 2007', AC1024: 'DWG 2010', AC1027: 'DWG 2013', AC1032: 'DWG 2018' });
   function say(message, error = false) {
     status.textContent = message;
     status.dataset.error = String(error);
+  }
+  // After a failed opening, a direct route to someone who can open the file.
+  function offerHelp() {
+    const link = document.createElement('a');
+    link.href = 'https://wa.me/5548988344559?text=' + encodeURIComponent('Olá! Não consegui abrir meu desenho no editor DWG do site da CONFENGE. Podem me ajudar?');
+    link.target = '_blank'; link.rel = 'noopener';
+    link.dataset.eventName = 'cta_click'; link.dataset.ctaId = 'cad-open-failed-help'; link.dataset.ctaPosition = 'tool_error';
+    link.textContent = 'Pedir ajuda pelo WhatsApp';
+    status.append(' ', link);
   }
   function setBusy(value = loading) {
     loading = value;
@@ -63,17 +74,24 @@ if (editor) {
     }
     return reply;
   }
+  // The engine marks a drawing dirty while opening and fitting it. Only a
+  // revision after the one confirmed at opening is a change by the visitor.
+  function edited(document, snapshot = state) {
+    if (!document?.dirty) return false;
+    if (document.id !== openedDrawing?.id) return true;
+    return Number.isFinite(snapshot?.revision) && snapshot.revision > openedDrawing.baseline;
+  }
   function reflectState(next) {
     state = next;
     const document = currentDocument(next);
     const available = !!document;
     if (resultActions) resultActions.hidden = !available;
-    if (document?.dirty && document.id === openedDrawing?.id && !openedDrawing.editObserved) {
+    if (edited(document, next) && document.id === openedDrawing?.id && !openedDrawing.editObserved) {
       openedDrawing.editObserved = true;
       openedDrawing.attempt.finish('edited');
     }
     find('.cad-name').textContent = documentName(document);
-    find('.cad-caption').textContent = document?.dirty ? 'Alterações em edição' : 'Edição local no navegador';
+    find('.cad-caption').textContent = edited(document, next) ? 'Alterações em edição' : 'Edição local no navegador';
     saveButton.hidden = fitButton.hidden = !available;
     expandButton.hidden = pageButton.hidden = false;
     const warnings = drawingWarnings(next);
@@ -96,7 +114,8 @@ if (editor) {
     const next = await control({ op: 'state' }, 15000);
     const opened = currentDocument(next);
     if (!opened) throw new Error('O editor não confirmou a abertura do desenho.');
-    openedDrawing = { id: opened.id, attempt, editObserved: opened.dirty === true };
+    openedDrawing = { id: opened.id, attempt, editObserved: false,
+      baseline: Number.isFinite(next.revision) ? next.revision : Infinity };
     reflectState(next);
     attempt.finish('ready');
   }
@@ -169,7 +188,7 @@ if (editor) {
     setWorkspace('page');
   }
   function leaveGuard(event) {
-    if (!saving && !state?.documents?.some(document => document.dirty)) return;
+    if (!saving && !state?.documents?.some(document => edited(document))) return;
     event.preventDefault(); event.returnValue = '';
   }
   window.addEventListener('beforeunload', leaveGuard);
@@ -209,7 +228,8 @@ if (editor) {
       });
       respond({ ok: delivered === true });
       if (delivered) opened?.attempt.finish('exported');
-      say(delivered ? 'Download iniciado: ' + request.name : 'Exportação cancelada. O desenho continua aberto.');
+      say(delivered ? 'Download iniciado: ' + request.name
+        : 'Para baixar, conclua na janela da conta. O desenho continua aberto; se a janela fechar, use Salvar de novo.');
     } catch (error) {
       const message = error.message || 'Não foi possível concluir a exportação. Seu desenho continua aberto.';
       respond({ ok: false, error: message }); say(message, true);
@@ -241,7 +261,7 @@ if (editor) {
     setBusy(true);
     const format = example || /\.dwg$/i.test(file?.name) ? 'dwg' : /\.dxf$/i.test(file?.name) ? 'dxf' : 'unknown';
     const attempt = metrics.start(format, example ? 'example' : 'file', file?.size);
-    let nativeOpenFailed = false;
+    let nativeOpenFailed = false, version;
     try {
       if (example) {
         say('Abrindo o desenho de exemplo…');
@@ -253,7 +273,10 @@ if (editor) {
       if (!file.size || file.size > 64 * 1024 * 1024) throw new Error('Escolha um desenho com dados e até 64 MiB.');
       if (/\.dwg$/i.test(file.name)) {
         const signature = new TextDecoder().decode(await file.slice(0, 6).arrayBuffer());
-        if (!/^AC10\d{2}$/.test(signature)) throw new Error('O arquivo não contém uma assinatura DWG válida.');
+        if (!/^AC\d{4}$/.test(signature)) throw new Error('Este arquivo não parece ser um DWG. Confira a extensão ou abra uma cópia salva pelo seu programa de CAD.');
+        version = DWG_VERSIONS[signature];
+        if (signature < 'AC1012') throw new Error(`Este DWG foi salvo em uma versão anterior ao AutoCAD R13 (${signature}). No seu programa de CAD, salve uma cópia como DWG 2000 a 2018 ou como DXF e abra de novo.`);
+        if (signature > 'AC1032') throw new Error(`Este DWG usa uma versão mais nova que a 2018 (${signature}). No seu programa de CAD, salve uma cópia como DWG 2018 ou anterior, ou como DXF, e abra de novo.`);
       }
       const reading = new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -261,7 +284,7 @@ if (editor) {
         reader.onerror = () => reject(new Error('Não foi possível ler o arquivo escolhido.'));
         reader.readAsDataURL(file);
       });
-      say('Carregando a área de edição…');
+      say('Carregando o editor. Na primeira visita são cerca de 36 MB; depois ele fica guardado no navegador.');
       const [encoded] = await Promise.all([reading, startFrame()]);
       say('Abrindo ' + file.name + '…');
       try { await control({ op: 'open', name: file.name, data_base64: encoded }); }
@@ -275,8 +298,9 @@ if (editor) {
       // An invalid second file never destroys a drawing already being edited.
       if (!booted) removeFailedFrame();
       say(nativeOpenFailed
-        ? 'Não foi possível abrir este desenho. Confira o arquivo ou tente uma cópia de segurança.'
+        ? `Não foi possível abrir este desenho${version ? ` (${version})` : ''}. No seu programa de CAD, salve uma cópia como DWG 2000 a 2018 ou DXF e tente de novo. Se o arquivo continuar sem abrir, envie-o pelo WhatsApp da CONFENGE.`
         : error.message || 'Não foi possível abrir o arquivo.', true);
+      if (!example) offerHelp();
     } finally { setBusy(false); }
   }
   openButton.addEventListener('click', () => fileInput.click());
@@ -302,7 +326,7 @@ if (editor) {
   saveButton.addEventListener('click', async () => {
     if (loading || saving || saveCommand) return;
     saveCommand = true; setBusy();
-    say('Escolha o nome, o formato e a versão em Salvar como.');
+    say('Escolha o nome, o formato e a versão em Salvar como. Para baixar, entre com uma conta grátis: 2 arquivos por mês sem custo, depois 1 crédito por arquivo.');
     focusDrawing();
     try { await control({ op: 'run', cmd: 'SAVEAS' }, 10 * 60 * 1000); }
     catch (error) { if (!/cancel/i.test(error.code || error.message)) say(error.message, true); }

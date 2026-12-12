@@ -359,3 +359,5 @@
 @media (prefers-reduced-motion: reduce) {
   .tool-credits--auth .tool-credits__provider { transition: none; }
 }
+.tool-credits__software { margin: .75rem 0 .55rem; padding-top: .65rem; border-top: 1px solid #d6e4e1; font-size: .95em; line-height: 1.45; }
+.tool-credits__software a { color: #00645c; font-weight: 600; text-underline-offset: .15em; }

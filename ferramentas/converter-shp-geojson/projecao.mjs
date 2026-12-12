@@ -20,7 +20,7 @@ export function identifyProjection(wkt) {
   return {
     ok: true,
     label: /SIRGAS[ _]?2000/.test(source) ? 'SIRGAS 2000' : 'WGS 84',
-    kind: utm ? 'UTM' : 'geográfico'
+    kind: utm ? 'UTM' : 'geográficas'
   };
 }
 
