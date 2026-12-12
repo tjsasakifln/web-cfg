@@ -21,7 +21,7 @@ As consultas visíveis da página usam outro vocabulário: "desonerado e não de
 
 | Página | Antes | Depois | Evidência |
 | --- | --- | --- | --- |
-| `/conteudos/sinapi-desonerado-nao-desonerado/` | Desonerado e não desonerado no SINAPI: qual usar / "Em 2026, o SINAPI desonerado não zera…" | Desonerado e não desonerado no SINAPI: diferença e qual usar / "Com desoneração ou sem desoneração? A diferença está nos encargos da mão de obra. Veja a tabela lado a lado, um exemplo com números e qual base usar no edital." | 3.273 impressões e 10 cliques em 28 dias; 0 cliques depois de 05/12 |
+| `/conteudos/sinapi-desonerado-nao-desonerado/` | Desonerado e não desonerado no SINAPI: qual usar / "Em 2026, o SINAPI desonerado não zera…" | Desonerado e não desonerado no SINAPI: diferença e qual usar / "SINAPI com ou sem desoneração? O desonerado muda os encargos da mão de obra. Veja a tabela lado a lado, um exemplo com números e qual base usar no edital." | 3.273 impressões e 10 cliques em 28 dias; 0 cliques depois de 05/12 |
 | `/cad/` (só a descrição) | "Abra e edite DWG online. Converta…" | "Abra DWG ou DXF online grátis, sem cadastro e sem instalar. Edite camadas e medidas no navegador e, ao exportar, converta para DXF, DWG ou versão anterior." | "abrir dwg online": 105 impressões, 0 cliques, posição 8,7. Os quatro primeiros orgânicos prometem "grátis" ou "gratuito" |
 
 A promessa de "grátis" é verdadeira e limitada a abrir e editar. A página diz que abrir e conferir não exige cadastro, e a exportação segue as condições de conta e créditos, com 2 cortesias por mês por conta verificada. O título do `/cad/` não muda, para isolar o efeito da descrição na página que mais traz cliques.
