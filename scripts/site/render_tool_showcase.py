@@ -61,10 +61,10 @@ SOFTWARE_CONTEXT = {
     "modelador-parametrico-3d": "Modela peças e componentes que mudam só nas medidas e quer gerar as variações automaticamente?",
     "comparador-geometrico-ifc": "Compara revisões de modelos IFC a cada entrega e quer o relatório de diferenças no seu formato?",
 }
-TITLE = "Ferramentas grátis de engenharia: CAD, BIM e cálculos"
+TITLE = "Ferramentas grátis de engenharia: DWG, IFC e BDI"
 DESCRIPTION = (
-    "Abra DWG e modelos 3D, converta arquivos de mapas, calcule BDI e monte orçamentos online. "
-    "Teste com exemplos e confira as condições de exportação."
+    "Abra e edite DWG, veja IFC em 3D, calcule BDI e monte orçamento no navegador, sem instalar. "
+    "Calcule e edite grátis; exporte quando precisar."
 )
 CSS = '<link rel="stylesheet" href="/assets/tool-showcase/showcase.css"/>'
 HUB_CSS = '<link rel="stylesheet" href="/assets/tool-showcase/vitrine.css"/>'

@@ -74,6 +74,35 @@ function ctaDestinationType(props) {
   return value || CTA_LEGACY_UNCLASSIFIED;
 }
 
+// Clique de contato e contato recebido ficam em colunas separadas por ativo
+// comercial. Um clique no WhatsApp nunca vira contato recebido: a conversa só
+// existe para a Warmbly, que a reconhece pelo protocolo CFG-WA do clique.
+const CONTACT_CLICK_KIND = { whatsapp_click: "whatsapp", email_click: "email" };
+function countContactByAsset(map, canonical, props) {
+  const assetId = String((props && props.asset_id) || "").trim().slice(0, 80);
+  if (!assetId) return;
+  let kind = CONTACT_CLICK_KIND[canonical] || "";
+  const destinationType = ctaDestinationType(props);
+  if (canonical === "outbound_click" && destinationType === "tel") kind = "tel";
+  if (canonical === "cta_click" && destinationType === "form") kind = "form";
+  const received = canonical === "lead_persisted";
+  if (!kind && !received) return;
+  if (!map.has(assetId)) {
+    map.set(assetId, {
+      asset_id: assetId,
+      contact_clicks: { whatsapp: 0, email: 0, tel: 0, form: 0 },
+      contact_clicks_total: 0,
+      contacts_received: { form: 0, whatsapp: "UNKNOWN" },
+    });
+  }
+  const row = map.get(assetId);
+  if (kind) {
+    row.contact_clicks[kind] += 1;
+    row.contact_clicks_total += 1;
+  }
+  if (received) row.contacts_received.form += 1;
+}
+
 function aggregateEvents(events, opts) {
   const byDay = new Map();
   const sessions = new Map(); // day -> Set sid
@@ -85,6 +114,7 @@ function aggregateEvents(events, opts) {
   const seenIds = new Set();
   const toolCommerce = new Map();
   const toolWorkflow = new Map();
+  const contactByAsset = new Map();
 
   for (const ev of events || []) {
     const eid = eventIdOf(ev);
@@ -216,6 +246,7 @@ function aggregateEvents(events, opts) {
       dayRow.content_to_service += 1;
       pr.content_to_service += 1;
     }
+    countContactByAsset(contactByAsset, canonical, props);
 
     const cluster = String(props.cluster || props.content_cluster || "").slice(0, 80);
     if (cluster) clusters.set(cluster, (clusters.get(cluster) || 0) + 1);
@@ -259,6 +290,12 @@ function aggregateEvents(events, opts) {
       rows: [...toolWorkflow.values()].sort((a, b) => a.day.localeCompare(b.day) || a.tool_id.localeCompare(b.tool_id)),
     },
     web_vitals: summarizeVitals(vitals),
+    contact_by_asset: {
+      measurement: "contact_click_is_not_contact_received",
+      note:
+        "contact_clicks conta a intenção (clique em WhatsApp, e-mail, telefone ou formulário). contacts_received.form conta só lead_persisted. A conversa de WhatsApp recebida é observada pela Warmbly com o protocolo CFG-WA do clique e fica UNKNOWN aqui.",
+      rows: [...contactByAsset.values()].sort((a, b) => b.contact_clicks_total - a.contact_clicks_total || a.asset_id.localeCompare(b.asset_id)),
+    },
     origin_destination: buildOriginDestinationMatrix(events),
     funnel_layers: buildFunnelLayers(events, warmbly),
     attribution_note:
