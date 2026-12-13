@@ -739,6 +739,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
     ['//outside.example/', '/ferramentas/'],
   ]) {
     assert.equal(await checkoutPage.evaluate(kind => window.fixtureCreditWallet.openReferral(kind), kind), true);
+    await checkoutPage.waitForFunction(() => document.activeElement?.matches('dialog[open] #tool-credits-referral'));
     const expected = new URL(route, 'https://confenge.com.br');
     expected.searchParams.set('ref', firstRef);
     assert.equal(await checkoutPage.$eval('#tool-credits-referral input', node => node.value), expected.href);
@@ -746,11 +747,11 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   assert.deepEqual(await checkoutPage.evaluate(() => window.events
     .filter(([name]) => name === 'tool_referral_panel_view')
     .map(([, props]) => props.destination_kind)), ['catalog', 'dwg', 'bim', 'planilhas']);
-  assert.equal(await checkoutPage.$eval('dialog select', select => select.value), 'pix');
-  await checkoutPage.select('dialog select', 'checkout');
-  await activateVisibleControl(checkoutPage, 'dialog input[type=checkbox]');
-  assert.equal(await checkoutPage.$eval('dialog input[type=checkbox]', checkbox => checkbox.checked), true);
-  await activateVisibleControl(checkoutPage, 'dialog .tool-credits__packs button');
+  assert.equal(await checkoutPage.$eval('dialog[open] select', select => select.value), 'pix');
+  await checkoutPage.select('dialog[open] select', 'checkout');
+  await activateVisibleControl(checkoutPage, 'dialog[open] input[type=checkbox]');
+  assert.equal(await checkoutPage.$eval('dialog[open] input[type=checkbox]', checkbox => checkbox.checked), true);
+  await activateVisibleControl(checkoutPage, 'dialog[open] .tool-credits__packs button');
   await checkoutPage.waitForFunction(() => document.querySelector('dialog')?.textContent.includes('Abrir pagamento no Mercado Pago'));
   assert.equal(orderRequests.length, 2);
   assert.equal(orderRequests[1].paymentFlow, 'checkout');
