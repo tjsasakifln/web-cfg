@@ -17,7 +17,7 @@ que ela já publica (primeiro ``wa.me`` e primeiro ``mailto:`` encontrados; sem
 eles, os canais canônicos de ``data/site/brand.json``).
 
 Fora do escopo, sempre: páginas presas por hash (``font_preload.hash_bound_pages``
-e ``BYTE_PINNED_ARTICLES``), ``/piloto/*``, ``/nurture/`` e a home (fonte do
+e ``BYTE_PINNED_ARTICLES``), ``/piloto/*``, as sequências técnicas e a home (fonte do
 padrão; pertence ao integrador). Desde 2026-09-19 (BOFU-FECHAMENTO), os
 formulários gerados recebem a mesma nota pelo normalizador comum
 ``scripts/commercial/render_cta_form_next_state.mjs``; aqui só se verifica que
@@ -57,7 +57,7 @@ DEFAULT_WA_TEXT = (
     "t%C3%A9cnica%20e%20entender%20o%20pr%C3%B3ximo%20passo."
 )
 
-EXCLUDED_PREFIXES = ("piloto/", "nurture/")
+EXCLUDED_PREFIXES = ("piloto/", "nurture/", "sequencias-tecnicas/")
 EXCLUDED_EXACT = frozenset({"index.html"})
 # BOFU-FECHAMENTO-20260919 (CONTEXTO-CAPTURA-05): os formulários gerados
 # (servicos-obras-publicas, diagnostico-pre-licitacao, diagnostico-b2g-expansao,

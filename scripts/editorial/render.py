@@ -22,7 +22,7 @@ from scripts.pseo.html_shell import (
 )
 from scripts.editorial.sources import load_manifest
 from scripts.editorial.checklist_ui import render_structured_checklist
-from scripts.editorial.registry import material_hash
+from scripts.editorial.registry import approval_is_current, material_hash
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -433,6 +433,27 @@ def _default_aside_title(archetype: str) -> str:
     }.get(archetype, "Aplicar esta análise ao seu contrato")
 
 
+def _document_title(page: dict[str, Any], canonical_path: str, title: str, page_hash: str) -> str:
+    """Apply the authorized search title only to the reviewed legal article version."""
+    if page.get("page_id") != "lei-item-novo-desconto":
+        return title
+    amendment = json.loads(
+        (ROOT / "data" / "editorial" / "search-title-amendment.v1.json").read_text(encoding="utf-8")
+    )
+    approval = page.get("approval") or {}
+    if (
+        amendment["schema"] == "CONFENGE_EDITORIAL_SEARCH_TITLE_AMENDMENT/1"
+        and amendment["page_id"] == page["page_id"]
+        and amendment["url"] == canonical_path == page.get("url")
+        and amendment["before"] == title
+        and amendment["current_material_hash"] == page_hash
+        and amendment["approved_material_hash"] == approval.get("material_hash")
+        and approval_is_current(page)
+    ):
+        return amendment["after"]
+    return title
+
+
 def _render_page_shell(page: dict[str, Any]) -> str:
     archetype = page.get("archetype") or "guia"
     hub_name, hub_url = _hub_label(archetype)
@@ -639,7 +660,8 @@ def _render_page_shell(page: dict[str, Any]) -> str:
 """
     current_material_hash = material_hash(page)
     return page_shell(
-        title=full_title,
+        title=_document_title(page, canonical_path, full_title, current_material_hash),
+        og_title=full_title,
         description=desc,
         canonical_path=canonical_path,
         robots=robots,

@@ -8,6 +8,27 @@ def approved_pages():
     return [page for page in load_registry()['pages'] if page['page_id'] in {'guia-checklist-aditivo','lei-item-novo-desconto'}]
 
 
+def test_search_title_applies_only_to_the_current_approved_legal_article():
+    from scripts.editorial.render import ROOT, render_page
+
+    page = next(page for page in approved_pages() if page["page_id"] == "lei-item-novo-desconto")
+    assert approval_is_current(page)
+    title = "<title>Preço de item novo no aditivo (Lei 14.133) | CONFENGE</title>"
+    original = "<title>Item novo no aditivo: preço e relação proposta/orçamento-base | CONFENGE</title>"
+    rendered = render_page(page)
+    source = (ROOT / page["url"].strip("/") / "index.html").read_text(encoding="utf-8")
+    assert title in source and title in rendered
+    assert f'<h1>{page["title"]}</h1>' in rendered
+    assert f'"headline":"{page["title"]}"' in rendered
+
+    for drift in (
+        {"body_markdown": page["body_markdown"] + "\nTexto adicional."},
+        {"approval": {}},
+        {"canonical_path": "/outra-rota/"},
+    ):
+        assert original in render_page({**page, **drift})
+
+
 def test_existing_decisions_allow_only_the_verified_institutional_greetings():
     pages=approved_pages()
     assert len(pages)==2

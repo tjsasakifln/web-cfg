@@ -52,7 +52,8 @@ a configuração inversa (antiga como atual, nova como anterior). Um revert para
 código sem leitor de tokens selados não é rollback seguro de dados; preserve o
 leitor ou faça uma migração explícita.
 
-Landing: `/nurture/` · Sair: `/nurture/sair/`
+A inscrição acontece em `/sequencias-tecnicas/`. Links antigos para `/nurture/`
+redirecionam com os parâmetros da campanha. O descadastro usa `/nurture/sair/`.
 
 ## Cron sugerido (diário)
 

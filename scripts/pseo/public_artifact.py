@@ -113,6 +113,7 @@ PUBLIC_TOP_DIRS = frozenset(
         "ferramentas",
         "entregas",
         "nurture",
+        "sequencias-tecnicas",
         "casos",
         "imprensa",
         # Contract-analysis family (#83). Fixture/noindex until INDEX approval.

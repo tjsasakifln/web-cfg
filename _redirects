@@ -121,6 +121,8 @@ https://confenge.netlify.app/*  https://confenge.com.br/:splat  301!
 /about  /especialista/tiago-jun-sasaki/  301
 /services  /servicos-obras-publicas/  301
 /contact  /#contato  301
+/nurture/  /sequencias-tecnicas/  301!
+/nurture/index.html  /sequencias-tecnicas/  301!
 # pSEO legacy slug (ingestion prefix stripped)
 /inteligencia/orgaos/mrs-prefeitura-municipal-de-caxias-do-sul-rs/*  /inteligencia/orgaos/prefeitura-municipal-de-caxias-do-sul-rs/:splat  301
 

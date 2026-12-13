@@ -186,7 +186,7 @@
       "reason_code": "transactional_exit",
       "owner_issue": 88,
       "review_at": null,
-      "note": "Rota /nurture/sair/ é página de descadastro/unsubscribe de sequências de e-mail. Ação transacional de saída para usuário já convertido, não conteúdo público de descoberta. Demais rotas da família (/nurture/index.html) são indexáveis."
+      "note": "A página de descadastro /nurture/sair/ atende uma ação transacional e permanece fora da indexação. A página pública de inscrição /sequencias-tecnicas/ é indexável."
     },
     {
       "family_id": "radar",

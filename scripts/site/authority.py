@@ -139,6 +139,7 @@ CHROME_EXEMPT_PREFIXES = (
     "/especialista/",
     "/imprensa/",
     "/nurture/",
+    "/sequencias-tecnicas/",
     "/piloto/",
     "/ops/",
     "/obrigado",

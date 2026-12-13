@@ -49,7 +49,7 @@
     },
     {
       "path": "data/organic/public-family-registry.json",
-      "sha256": "a415512e47949cfb5ad3a08d4a58a020dfd85fd3717f07c8441c8a30c3d43b23"
+      "sha256": "ef4b7b47c184cda469fdb0047e047f1882afac1cdc5d6a8304bbb0ef70e25afd"
     },
     {
       "path": "data/bofu-dominance/frozen-specs/query-ownership.json",
@@ -2094,6 +2094,18 @@
           "path": "data/organic/bofu-intent-matrix.json",
           "previous_sha256": "4562b56ef175e3d96fd45ab3bf223762c876edaa6d1ba769ec84fbd3457758f2",
           "sha256": "ac9967b053deef92e83a4ca738655d13b1428ce91d1a51814004fa53d9a7eec3"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "scope": "Migração da inscrição para /sequencias-tecnicas/ com o mesmo fluxo de confirmação e descadastro. A família comercial existente passa a declarar os dois endereços exatos.",
+      "evidence_reference": "docs/campaigns/2026-12-13-fechamento-auditoria-seo.md",
+      "changed_sources": [
+        {
+          "path": "data/organic/public-family-registry.json",
+          "previous_sha256": "a415512e47949cfb5ad3a08d4a58a020dfd85fd3717f07c8441c8a30c3d43b23",
+          "sha256": "ef4b7b47c184cda469fdb0047e047f1882afac1cdc5d6a8304bbb0ef70e25afd"
         }
       ]
     }

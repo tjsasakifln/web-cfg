@@ -853,7 +853,7 @@ def audit_orphans(
                 depth[dest] = depth[node] + 1
                 queue.append(dest)
 
-    exempt_prefixes = ("/nurture/", "/piloto/", "/obrigado")
+    exempt_prefixes = ("/nurture/", "/sequencias-tecnicas/", "/piloto/", "/obrigado")
     indexable = [route for route, rec in routes.items() if rec["index_state"] == "index"]
     orphans = sorted(
         route

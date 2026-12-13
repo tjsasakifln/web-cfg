@@ -591,7 +591,10 @@
       "profile": "commercial_content",
       "terminal_action": "capture_form_or_whatsapp",
       "match": {
-        "prefix": "/nurture/"
+        "routes": [
+          "/sequencias-tecnicas/",
+          "/nurture/sair/"
+        ]
       },
       "gate_coverage": {
         "conversion": "full",

@@ -5,7 +5,7 @@ import vm from "node:vm";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 const shellPages = [
-  "nurture/index.html",
+  "sequencias-tecnicas/index.html",
   "nurture/sair/index.html",
   "casos/index.html",
   "casos/aditivo-art125-demonstrativo/index.html",
@@ -80,7 +80,7 @@ if (/economia de R\$\s*[0-9]|nosso cliente ganhou/i.test(caseHtml)) {
 } else console.log("PASS no_fake_client_claims");
 
 const sm = readFileSync(resolve(ROOT, "sitemap.xml"), "utf8");
-for (const u of ["/nurture/", "/casos/", "/imprensa/"]) {
+for (const u of ["/sequencias-tecnicas/", "/casos/", "/imprensa/"]) {
   if (!sm.includes(u)) {
     console.error("FAIL sitemap", u);
     fail++;
@@ -111,7 +111,25 @@ for (const rel of shellPages) {
 }
 
 // Nurture landing must communicate real track value
-const nurture = readFileSync(resolve(ROOT, "nurture/index.html"), "utf8");
+const nurture = readFileSync(resolve(ROOT, "sequencias-tecnicas/index.html"), "utf8");
+const unsubscribe = readFileSync(resolve(ROOT, "nurture/sair/index.html"), "utf8");
+const redirects = readFileSync(resolve(ROOT, "_redirects"), "utf8");
+const migrationChecks = [
+  [/^\/nurture\/\s+\/sequencias-tecnicas\/\s+301!$/m.test(redirects), "landing_redirect"],
+  [/^\/nurture\/index\.html\s+\/sequencias-tecnicas\/\s+301!$/m.test(redirects), "file_redirect"],
+  [nurture.includes('rel="canonical" href="https://confenge.com.br/sequencias-tecnicas/"'), "landing_canonical"],
+  [nurture.includes('name="landing_page" value="/sequencias-tecnicas/"'), "landing_attribution"],
+  [nurture.includes("landing_page: '/sequencias-tecnicas/'"), "subscribe_attribution"],
+  [unsubscribe.includes('name="robots" content="noindex,follow"'), "unsubscribe_noindex"],
+  [unsubscribe.includes('href="/sequencias-tecnicas/"'), "unsubscribe_return"],
+  [!sm.includes("https://confenge.com.br/nurture/"), "old_paths_outside_sitemap"],
+];
+for (const [passed, name] of migrationChecks) {
+  if (!passed) {
+    console.error("FAIL nurture_migration", name);
+    fail++;
+  }
+}
 const valueMarkers = [
   ["art. 125", "track_contrato_art125"],
   ["Glosa", "track_contrato_glosa"],

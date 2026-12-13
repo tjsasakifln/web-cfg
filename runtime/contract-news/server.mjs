@@ -2,8 +2,8 @@ import { constants } from 'node:fs';
 import { open, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { MAX_SNAPSHOT_BYTES, PREFIX, validatePointer, validatePublication } from './schema.mjs';
-import { contentPolicy, renderArticle, renderError, renderFeed, renderIndex, renderSitemap } from './render.mjs';
+import { CONQUISTA_SLUG_MIGRATION, MAX_SNAPSHOT_BYTES, PREFIX, publicArticleSlug, validatePointer, validatePublication } from './schema.mjs';
+import { articlePath, contentPolicy, renderArticle, renderError, renderFeed, renderIndex, renderSitemap } from './render.mjs';
 
 export const DEFAULT_NEWS_DIRECTORY = '/var/lib/confenge-web/contract-news/public';
 
@@ -51,7 +51,8 @@ export function createPublicationStore(directory, { now = () => new Date() } = {
 export function createContractNews({ directory = process.env.CONFENGE_NEWS_DIR || DEFAULT_NEWS_DIRECTORY, now = () => new Date() } = {}) {
   const publication = createPublicationStore(directory, { now });
   return async function serve(req, res) {
-    const raw = (req.url || '').split('?', 1)[0];
+    const requestUrl = req.url || '';
+    const raw = requestUrl.split('?', 1)[0];
     if (raw !== PREFIX.slice(0, -1) && !raw.startsWith(PREFIX)) return false;
     res.setHeader('X-Confenge-Contract-News', 'confenge.contract-news-runtime/v1');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -74,6 +75,10 @@ export function createContractNews({ directory = process.env.CONFENGE_NEWS_DIR |
       return true;
     };
     const failure = (status, path = PREFIX) => { const rendered = renderError(status, path); return send(status, rendered.html, undefined, rendered.jsonld); };
+    const redirect = (status, path) => {
+      res.writeHead(status, { Location: path + requestUrl.slice(raw.length), 'Cache-Control': 'public, max-age=300' }).end();
+      return true;
+    };
     if (!['GET', 'HEAD'].includes(req.method)) { res.setHeader('Allow', 'GET, HEAD'); return failure(405); }
     if (raw.length > 512 || /[%\\\u0000-\u0020]/.test(raw)) return failure(404);
     if (raw === PREFIX.slice(0, -1)) { res.writeHead(308, { Location: PREFIX, 'Cache-Control': 'public, max-age=300' }).end(); return true; }
@@ -81,12 +86,13 @@ export function createContractNews({ directory = process.env.CONFENGE_NEWS_DIR |
     if (suffix === 'index.html') { res.writeHead(308, { Location: PREFIX, 'Cache-Control': 'public, max-age=300' }).end(); return true; }
     const xmlKind = ['sitemap.xml', 'news-sitemap.xml', 'feed.xml'].includes(suffix) ? suffix : null;
     const pageMatch = /^pagina\/([1-9]\d{0,5})\/$/.exec(suffix);
-    const slugMatch = /^([a-z0-9]+(?:-[a-z0-9]+)*)\/$/.exec(suffix);
-    if (suffix && !xmlKind && !pageMatch && !slugMatch) {
+    const slug = suffix === CONQUISTA_SLUG_MIGRATION.from
+      ? suffix
+      : /^([a-z0-9]+(?:-[a-z0-9]+)*)\/$/.exec(suffix)?.[1];
+    if (suffix && !xmlKind && !pageMatch && !slug) {
       const canonicalSegment = /^(?:[a-z0-9]+(?:-[a-z0-9]+)*|pagina\/\d{1,6})$/.exec(suffix);
       if (canonicalSegment) {
-        const location = `${PREFIX}${canonicalSegment[0]}/`;
-        res.writeHead(308, { Location: location, 'Cache-Control': 'public, max-age=300' }).end(); return true;
+        return redirect(308, `${PREFIX}${canonicalSegment[0]}/`);
       }
       return failure(404);
     }
@@ -99,10 +105,18 @@ export function createContractNews({ directory = process.env.CONFENGE_NEWS_DIR |
     if (xmlKind === 'news-sitemap.xml') return send(200, renderSitemap(snapshot, { news: true, now: now() }), 'application/xml; charset=utf-8');
     if (xmlKind === 'feed.xml') return send(200, renderFeed(snapshot), 'application/rss+xml; charset=utf-8');
     let rendered;
-    if (!suffix || pageMatch) rendered = renderIndex(snapshot, pageMatch ? Number(pageMatch[1]) : 1);
-    else rendered = snapshot.articles.find(article => article.slug === slugMatch[1]);
+    if (slug) {
+      const article = slug === CONQUISTA_SLUG_MIGRATION.from
+        ? snapshot.articles.find(item => item.id === CONQUISTA_SLUG_MIGRATION.id)
+        : snapshot.articles.find(item => item.slug === slug || publicArticleSlug(item) === slug);
+      if (!article) return failure(404, raw);
+      const canonical = articlePath(article);
+      if (raw !== canonical) return redirect(slug === publicArticleSlug(article) ? 308 : 301, canonical);
+      rendered = renderArticle(article);
+    } else {
+      rendered = renderIndex(snapshot, pageMatch ? Number(pageMatch[1]) : 1);
+    }
     if (!rendered) return failure(404, raw);
-    if (slugMatch) rendered = renderArticle(rendered);
     if (!snapshot.articles.length) res.setHeader('X-Robots-Tag', 'noindex, follow');
     return send(200, rendered.html, undefined, rendered.jsonld);
   };

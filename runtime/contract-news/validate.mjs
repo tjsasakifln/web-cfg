@@ -3,15 +3,15 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MAX_SNAPSHOT_BYTES, validatePublication } from './schema.mjs';
-import { renderArticle, renderIndex, renderFeed, renderSitemap } from './render.mjs';
+import { MAX_SNAPSHOT_BYTES, publicArticleSlug, validatePublication } from './schema.mjs';
+import { ORIGIN, articlePath, renderArticle, renderIndex, renderFeed, renderSitemap } from './render.mjs';
 
 export function validateRenderedPublication(snapshot, options = {}) {
   validatePublication(snapshot, options);
   const paths = new Set();
   for (const article of snapshot.articles) {
     const page = renderArticle(article);
-    const canonical = 'https://confenge.com.br/noticias/contratos-publicos/' + article.slug + '/';
+    const canonical = ORIGIN + articlePath(article);
     if (paths.has(canonical) || !page.html.includes('<link rel="canonical" href="' + canonical + '">') || !page.html.includes('data-asset-family="editorial"')) throw new Error('contract_news_render_identity');
     paths.add(canonical);
     const structured = JSON.parse(page.jsonld)['@graph'].find(item => item['@type'] === 'NewsArticle');
@@ -34,8 +34,9 @@ async function main() {
     await mkdir(outputDirectory, { recursive: true });
     await writeFile(join(outputDirectory, 'index.html'), renderIndex(snapshot).html);
     for (const article of snapshot.articles) {
-      await mkdir(join(outputDirectory, article.slug), { recursive: true });
-      await writeFile(join(outputDirectory, article.slug, 'index.html'), renderArticle(article).html);
+      const articleDirectory = join(outputDirectory, publicArticleSlug(article));
+      await mkdir(articleDirectory, { recursive: true });
+      await writeFile(join(articleDirectory, 'index.html'), renderArticle(article).html);
     }
     await writeFile(join(outputDirectory, 'sitemap.xml'), renderSitemap(snapshot));
     await writeFile(join(outputDirectory, 'news-sitemap.xml'), renderSitemap(snapshot, { news: true }));

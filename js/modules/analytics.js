@@ -90,7 +90,7 @@
   const CHROME_PREFIXES = [
     '/especialista/', '/politica-editorial/', '/privacidade/', '/termos-de-uso/',
     '/conflitos/', '/imprensa/',
-    '/nurture/', '/ops/', '/comercial/', '/obrigado',
+    '/nurture/', '/sequencias-tecnicas/', '/ops/', '/comercial/', '/obrigado',
   ];
   const EVENT_ALIASES = {
     qualified_scroll: 'scroll_depth',
