@@ -416,10 +416,22 @@ def render_technical_figures(block: dict) -> str:
 <figcaption class="plate__caption" id="{figure_id}-caption"><span class="tag">Exemplo demonstrativo</span> {esc(item['caption'])}</figcaption>
 </figure>'''
         )
-    return f'''<section aria-labelledby="provas-pacote-title" class="sec sec--soft" id="provas-pacote">
-<div class="container">
-<header class="sec-head sec-head--split"><span class="t-kicker">{esc(block['kicker'])}</span><h2 class="t-editorial" id="provas-pacote-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
-{''.join(figures)}
+    section_id = esc(block.get("id", "provas-pacote"))
+    # Fragments kept from earlier layouts land on the example they promised.
+    aliases = "".join(
+        f'<span id="{esc(alias)}"></span>' for alias in block.get("aliases", [])
+    )
+    more = ""
+    if block.get("more_link"):
+        link = block["more_link"]
+        more = (
+            f'<p><a class="text-link" data-demonstrative-resource="{esc(link["id"])}" '
+            f'href="{esc(local_bridge_href(link["href"]))}">{esc(link["label"])}</a></p>'
+        )
+    return f'''<section aria-labelledby="{section_id}-title" class="sec sec--soft" id="{section_id}">
+<div class="container">{aliases}
+<header class="sec-head sec-head--split"><span class="t-kicker">{esc(block['kicker'])}</span><h2 class="t-editorial" id="{section_id}-title">{esc(block['title'])}</h2><p>{esc(block['intro'])}</p></header>
+{''.join(figures)}{more}
 </div></section>'''
 
 
