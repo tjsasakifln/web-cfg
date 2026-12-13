@@ -407,7 +407,7 @@ async function assertOversizeMobileProposal() {
     assert.equal(creates, initialOrders);
     assert.deepEqual(posts.filter(url => url !== `${base}/api/web/collect`), [],
       'an out-of-scope proposal must not send a lead, quote or checkout before the buyer submits');
-    checks.push('282m2-mobile-outside-area-cap-prepares-context-without-submission-or-checkout');
+    checks.push('1000m2-mobile-eligible-and-over-cap-prepares-proposal-without-submission');
   } finally { await page.close(); }
 }
 async function activeReceipt(page) {

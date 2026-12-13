@@ -58,7 +58,7 @@ O site envia um aviso de novo pedido de projeto residencial ao e-mail
 operacional após gravar uma solicitação real. O assunto identifica a oferta,
 e o corpo leva o protocolo e o link para a aba **Projetos prontos** do
 [OPS](https://confenge.com.br/ops/#projetos-prontos). A consulta autenticada
-mostra o contato, a mensagem original e o protocolo para seguir a qualificação.
+mostra o contato e o protocolo. Use **Ver pedido** para abrir a mensagem original.
 A mesma chave de entrega é usada nas retentativas.
 
 Exportação existente: `scripts/revops/export_leads.mjs`, com origem e autenticação
