@@ -1,4 +1,4 @@
-import { referralDestinations, referralFirstTouch, referralHash, referralKindFromHash } from '/assets/js/tool-referral.mjs?v=indicacao20261213';
+import { referralAvailable, referralDestinations, referralFirstTouch, referralHash, referralKindFromHash } from '/assets/js/tool-referral.mjs?v=indicacao20261213';
 import { monthlyProOffer } from '/assets/js/tool-offers.mjs';
 
 // Personal codes exist only in the verified-account flow. Public sharing
@@ -7,7 +7,7 @@ referralFirstTouch();
 
 const walletButton = document.getElementById('meus-creditos');
 // The ordinary share URL is public. A personal reward link is generated only
-// by a verified account, and is advertised only while paid use is available.
+// by a verified account, and is advertised while exports are available.
 const referralEntries = [...document.querySelectorAll('[data-referral-entry]')];
 const isModela = document.getElementById('tool-credits') !== null;
 const referralKindFor = entry => {
@@ -198,7 +198,7 @@ if (walletButton || referralEntries.length || exportTerms.length) {
               }
             });
           }
-          if (config.purchasesEnabled === true && config.exportsPaused !== true) {
+          if (referralAvailable(config)) {
             const offer = document.createElement('span');
             offer.className = 'tool-referral-summary';
             const heading = document.createElement('strong');
@@ -234,7 +234,7 @@ if (walletButton || referralEntries.length || exportTerms.length) {
         walletButton.addEventListener('click', openWallet);
         if (returning) openWallet();
       }
-      if (config?.enabled === true && config?.purchasesEnabled === true && config.exportsPaused !== true &&
+      if (referralAvailable(config) &&
           Array.isArray(config.tools) && config.tools.includes('modela-memoria')) {
         const sharedReferralEnabled = config.sharedExportsEnabled === true && !isModela;
         referralEntries.forEach(entry => {

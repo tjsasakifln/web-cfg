@@ -1,4 +1,4 @@
-import { referralDestinations, referralFirstTouch, referralHash, validReferral } from './tool-referral.mjs?v=indicacao20261213';
+import { referralAvailable, referralDestinations, referralFirstTouch, referralHash, validReferral } from './tool-referral.mjs?v=indicacao20261213';
 import { monthlyProOffer } from './tool-offers.mjs';
 
 const ENDPOINT = '/api/web/tool-credits';
@@ -529,7 +529,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     host.append(btn(hasEmail ? 'Sair' : 'Escolher outro método', () => firebase.signOut(auth)));
   };
   const shareView = host => {
-    if (!config.purchasesEnabled || config.exportsPaused || account?.blocked || !validReferral(account?.referralCode)) return;
+    if (!referralAvailable(config) || account?.blocked || !validReferral(account?.referralCode)) return;
     const kind = referralKind;
     const destination = referralDestinations[kind];
     const section = el('section'); section.id = 'tool-credits-referral'; section.tabIndex = -1; section.setAttribute('aria-labelledby', 'tool-credits-referral-title');
@@ -833,7 +833,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     try { return await opening; } finally { opening = undefined; }
   };
   const openReferral = async (kind = defaultReferralKind) => {
-    if (!await ready() || !config?.purchasesEnabled || config.exportsPaused) return false;
+    if (!await ready() || !referralAvailable(config)) return false;
     referralKind = Object.hasOwn(referralDestinations, kind) ? kind : defaultReferralKind;
     referralFocusPending = true;
     return open(auth?.currentUser ? undefined : 'Entre ou crie sua conta para acessar seu link pessoal de indicação.');
@@ -948,7 +948,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       try { sessionStorage.removeItem(key); } catch { /* storage is optional */ }
       exportNotice('Exportação autorizada. O comprovante identifica este resultado.', {
         receipt,
-        ...(config.purchasesEnabled && !config.exportsPaused ? { referral: () => openReferral() } : {}),
+        ...(referralAvailable(config) ? { referral: () => openReferral() } : {}),
         software: softwareInvite(toolId, 'export'),
       });
       return true;

@@ -6,6 +6,9 @@ const REFERRAL_HASH = '#programa-indicacao';
 let inMemory;
 export const validReferral = value => typeof value === 'string' && /^[A-Za-z0-9_-]{16}$/.test(value);
 
+// The first export can be a courtesy export, even while new purchases are paused.
+export const referralAvailable = config => config?.enabled === true && config.exportsPaused !== true;
+
 // Only these public destinations can receive a personal link. A visitor's
 // current URL, file, search terms and work never become part of the invitation.
 export const referralDestinations = Object.freeze({

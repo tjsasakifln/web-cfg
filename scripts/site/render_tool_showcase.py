@@ -385,6 +385,10 @@ def catalogue(html: str, data: dict) -> str:
         "DWG", "DXF", "STEP", "IGES", "IFC", "SHP", "GEOJSON", "PDF", "DOCX",
         "XLSX", "CSV", "JPEG", "WEBP", "SVG", "JSON", "TXT",
     ])
+    referral_anchors = "".join(
+        f'<span id="programa-indicacao-{kind}" aria-hidden="true"></span>'
+        for kind in ("dwg", "bim", "planilhas")
+    )
     main = f'''<main id="conteudo" class="tool-showcase">
 <nav class="breadcrumbs container ts-crumb" aria-label="Navegação estrutural"><ol><li><a href="/">Início</a><span aria-hidden="true">/</span></li><li aria-current="page">Ferramentas</li></ol></nav>
 <header class="ts-hero"><div class="container ts-hero-inner">
@@ -416,7 +420,7 @@ def catalogue(html: str, data: dict) -> str:
 <li><strong>2. Exporte pela primeira vez</strong><p>Entre e confirme seu e-mail para usar suas 2 exportações grátis por mês. As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.</p></li>
 <li><strong>3. Exporte novamente com créditos</strong><p>Cada exportação de resultado após a cortesia usa 1 crédito do mesmo saldo. Os projetos editáveis identificados como gratuitos continuam livres. Créditos avulsos não vencem. Você só precisa de saldo quando quiser emitir outro arquivo por créditos.</p></li>
 </ol>
-<p><a href="/conteudos/ferramentas-gratis-creditos-indicacao/">Como usar as ferramentas grátis e ganhar créditos por indicação</a></p>
+<p>{referral_anchors}<a href="/conteudos/ferramentas-gratis-creditos-indicacao/">Como usar as ferramentas grátis e ganhar créditos por indicação</a></p>
 <div class="ts-pricing-heading" id="precos-exportacao"><div><h3>Quanto custa exportar depois da cortesia?</h3><p>Para exportar só de vez em quando, créditos avulsos não exigem assinatura.</p></div><a href="/termos-de-uso/#creditos-ferramentas">Condições de uso dos créditos</a></div>
 <p class="ts-pricing-status" data-credit-pricing-status role="status">As opções de compra aparecem aqui quando estão disponíveis. Você pode continuar usando as ferramentas sem comprar.</p>
 <noscript><p>Ative o JavaScript para consultar preços disponíveis e abrir a carteira. As condições de uso dos créditos podem ser lidas sem JavaScript.</p></noscript>
