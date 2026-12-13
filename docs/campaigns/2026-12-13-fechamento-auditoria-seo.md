@@ -13,7 +13,7 @@ O Search Console usou pesquisa Web, propriedade de domínio e dados finais. Os n
 | Item novo na Lei 14.133 | 2 / 6 | 0 / 4 | Reduzir somente o título de busca de 72 para 53 caracteres |
 | Metodologia de inteligência | Sem linha | Sem linha | Nomear a metodologia no título e manter o endereço institucional |
 | Profissionais | Sem linha | 10 / 73 | Manter o endereço e a expressão arquiteto e engenheiro freelancer |
-| Projetos prontos | Sem linha | 0 / 4 | Manter a entrada da oferta e explicitar no título que o projeto é feito sob medida |
+| Projetos prontos | Sem linha | 0 / 4 | Manter a entrada da oferta e identificar no título a contratação de projeto de casa online |
 | Inscrição em sequências técnicas | Sem linha | Sem linha | Usar o nome em português no caminho. Migrar somente a página de inscrição |
 | Notícia de Conquista | Sem linha | 0 / 1 | Corrigir o caminho genérico de praças para o assunto apurado, a iluminação do Cemitério Madre Paulina |
 
