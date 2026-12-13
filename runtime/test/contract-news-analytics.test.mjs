@@ -246,7 +246,33 @@ test('news integration preserves the approved shared bundle and uses the existin
       expectedPillars[pillar] = digest;
     }
     assert.deepEqual(founder.pillars, expectedPillars, 'only the three priced pillars may change');
-    assert.equal(gate.expected_sha256_previous, inboundMeasurement);
+    assert.ok(measurementHistory.some(entry => entry.expected_sha256 === expectedPillars[switchedPillar] &&
+      entry.expected_sha256_previous === inboundMeasurement),
+    'the founder price digest must keep its inbound predecessor in the commercial history');
+  }
+
+  // Organic demand campaign of 2026-12-12: the medições pillar answers the
+  // "glosa de pagamento" query in title, description and first-contact line.
+  // Exactly this pillar may change; price, form and destinations stay put.
+  const snippetIndex = checkpoints.findIndex(entry =>
+    entry.recapture_evidence?.kind === 'service-page-snippet-first-contact');
+  if (snippetIndex !== -1) {
+    assert.ok(snippetIndex > 0);
+    const snippet = checkpoints[snippetIndex];
+    const evidence = snippet.recapture_evidence;
+    const digest = snippet.pillars[switchedPillar];
+    const previous = expectedPillars[switchedPillar];
+    assert.equal(evidence.human_review_claimed, false);
+    assert.equal(evidence.source_commit, snippet.baseline_commit);
+    assert.equal(snippet.previous_baseline_commit, checkpoints[snippetIndex - 1].baseline_commit);
+    assert.deepEqual(checkpoints[snippetIndex - 1].pillars, expectedPillars);
+    assert.deepEqual(evidence.changed_protected_paths, [switchedPath]);
+    assert.notEqual(digest, previous);
+    assert.deepEqual(evidence.changed_protected_hashes[switchedPath], { previous, current: digest });
+    assert.equal(snippet.forbidden[switchedPath], digest);
+    expectedPillars[switchedPillar] = digest;
+    assert.deepEqual(snippet.pillars, expectedPillars, 'only the medições pillar may change');
+    assert.equal(gate.expected_sha256_previous, previous);
   }
   assert.equal(gate.expected_sha256, expectedPillars[switchedPillar]);
   assert.deepEqual(frozen.pillars, expectedPillars, 'no unreviewed pillar may drift');

@@ -160,12 +160,6 @@
           "recorded_note": "Linha de base de bytes efetivamente auditada em 2026-09-14 e reconciliada com data/bofu-dominance/frozen-specs/hashes.json. O hash preserva integridade e procedência; não cria espera nem veto editorial.",
           "recorded_at": "2026-09-19",
           "recorded_reason": "BOFU-INTEGRAL-20260919 (EXECUTE_NOW do fundador, incremento 2) sobre 505c833ab5938e86d182b88da1021dc8770f0217: nos pilares protegidos, (a) sai a frase redundante 'Este formulario nao conclui contratacao e nao promete ...' da introducao do formulario #captura-pilar (medicoes, aditivos, reequilibrio; o cartao Limite e a linha data-form-boundary continuam), (b) entra a nota <noscript> 'Sem JavaScript, este formulario nao envia; use o WhatsApp ou o e-mail ao lado' nos seis pilares, (c) medicoes reescreve 'recorte operacional' na frase do guia da recusa de ateste, (d) aditivos liga o proprio caso demonstrativo /casos/aditivo-art125-demonstrativo/ como medicoes ja ligava o seu, (e) reequilibrio ganha title/og:title 'Reequilibrio economico-financeiro de obra publica | CONFENGE' e descricao que nomeia o dossie; nenhum preco, prazo, checkout, robots, canonical, JSON-LD de oferta ou campo do formulario mudou. Irmaos do canario #389 (glosa-de-medicao, medicao-rejeitada) nao mudaram nesta recaptura alem do que ja foi recapturado no incremento 1. Executor: agente Claude Code; sem revisao humana independente alegada."
-        },
-        {
-          "expected_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-          "expected_sha256_previous": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
-          "expected_sha256_recaptured_at": "2026-11-29T04:02:33Z",
-          "expected_sha256_recapture_reason": "DEC-B2G 29/11/2026 (fundador): itens 4 e 6. Preço e prazo já publicados de D18, D19 e D22 exibidos nos próprios pilares, sem checkout; duplicatas redirecionadas com 301 e links da análise de reajuste apontados ao destino. Texto técnico, preços, canônicas e robots dos pilares inalterados."
         }
       ],
       "expected_sha256_recapture_history": [
@@ -210,6 +204,12 @@
           "expected_sha256_previous": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
           "expected_sha256_recaptured_at": "2026-11-29T02:52:49Z",
           "expected_sha256_recapture_reason": "SEO B2G 28/11/2026 (EXECUTE_NOW do fundador): títulos e descrições na forma da tarefa, bibliotecas #guias com os artigos indexados das ondas 1 e 2, ponte para o Cálculo de Reajuste Contratual e limpeza de texto na medição; preços, prazos, formulários, eventos, canônicas e robots inalterados."
+        },
+        {
+          "expected_sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+          "expected_sha256_previous": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+          "expected_sha256_recaptured_at": "2026-11-29T04:02:33Z",
+          "expected_sha256_recapture_reason": "DEC-B2G 29/11/2026 (fundador): itens 4 e 6. Preço e prazo já publicados de D18, D19 e D22 exibidos nos próprios pilares, sem checkout; duplicatas redirecionadas com 301 e links da análise de reajuste apontados ao destino. Texto técnico, preços, canônicas e robots dos pilares inalterados."
         }
       ]
     }
