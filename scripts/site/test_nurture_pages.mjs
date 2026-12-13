@@ -80,8 +80,12 @@ if (/economia de R\$\s*[0-9]|nosso cliente ganhou/i.test(caseHtml)) {
 } else console.log("PASS no_fake_client_claims");
 
 const sm = readFileSync(resolve(ROOT, "sitemap.xml"), "utf8");
+const sitemapPaths = [...sm.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gu)]
+  .map(([, loc]) => new URL(loc))
+  .filter(({ origin }) => origin === "https://confenge.com.br")
+  .map(({ pathname }) => pathname);
 for (const u of ["/sequencias-tecnicas/", "/casos/", "/imprensa/"]) {
-  if (!sm.includes(u)) {
+  if (!sitemapPaths.includes(u)) {
     console.error("FAIL sitemap", u);
     fail++;
   } else console.log("PASS sitemap", u);
@@ -122,7 +126,7 @@ const migrationChecks = [
   [nurture.includes("landing_page: '/sequencias-tecnicas/'"), "subscribe_attribution"],
   [unsubscribe.includes('name="robots" content="noindex,follow"'), "unsubscribe_noindex"],
   [unsubscribe.includes('href="/sequencias-tecnicas/"'), "unsubscribe_return"],
-  [!sm.includes("https://confenge.com.br/nurture/"), "old_paths_outside_sitemap"],
+  [!sitemapPaths.some(path => /^\/nurture(?:\/|$)/u.test(path)), "old_paths_outside_sitemap"],
 ];
 for (const [passed, name] of migrationChecks) {
   if (!passed) {
