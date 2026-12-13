@@ -261,8 +261,8 @@
         "accepted": true
       },
       "current_expectation": {
-        "revision_date": "2026-11-28",
-        "reason": "A página passou a abrir pela etapa processual (nomeação do perito, vistoria, laudo juntado) e a nomear os assuntos das disputas; a descrição acompanha esse conteúdo. O título revisado em 13/11 permanece.",
+        "revision_date": "2026-12-12",
+        "reason": "A página passou a abrir pela etapa processual (nomeação do perito, vistoria, laudo juntado) e a nomear os assuntos das disputas; a descrição acompanha esse conteúdo. O título revisado em 13/11 permanece. Em 12/12 a página ganhou exemplos de entrega (PR #1004), com nova data de revisão; título e descrição não mudaram.",
         "title": "Assistência técnica em perícias de engenharia | CONFENGE",
         "description": "Assistente técnico de engenharia para a parte em perícia judicial: quesitos, acompanhamento da vistoria e parecer sobre o laudo em disputas sobre vícios construtivos, infiltrações, danos a vizinhos e obras."
       }
