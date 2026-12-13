@@ -109,3 +109,7 @@ A API de Analytics devolveu `sem_linhas` para 14/11–11/12, o que não equivale
 | Longos | 28 dias | 2 | 0 impressões de miniatura, CTR 0,0%, duração média de 2:34; as 2 visualizações vieram em 11/12, portanto também estão nos 7 dias |
 
 Comparação do piloto: Shorts com a mesma idade, usando a taxa "continuaram assistindo" (base de 22,7%) e as visualizações intencionais. Os Shorts com melhor desempenho em 28 dias são Infiltração na janela (350), Muro de arrimo (288) e Quantidade de piso (254). Entrada no site vinda do YouTube é lida em `entries_by_source`, só no nível do canal.
+
+## Atribuição no GA4 (consolidada do PR #1007)
+
+Com consentimento, o GA4 passa a receber no `page_location` só `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `utm_id` e `gclid`. No `page_referrer`, recebe só o domínio do site externo de origem. Um valor de campanha precisa usar letras sem acento, dígitos, espaço e `.~+-`, ter até 100 caracteres e passar pelo filtro de dado pessoal. **Links de campanha devem usar valores sem acento**: `utm_term=medicao` chega, `utm_term=medição` é descartado. O `gclid` é validado como token. O referrer do próprio site, de localhost ou de IP fica vazio.
