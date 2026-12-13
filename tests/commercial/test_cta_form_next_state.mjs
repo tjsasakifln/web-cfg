@@ -66,6 +66,19 @@ assert.deepEqual(dossier.event_semantics, ["cta_click"]);
 assert.match(dossier.actual_receipt, /não emite receipt/);
 assert.match(fs.readFileSync("servicos-obras-publicas/index.html", "utf8"), /id="entrega-22"/);
 
+const measurementDossierLinks = report.surfaces
+  .filter((surface) => surface.route === "/medicoes-glosas-obras-publicas/")
+  .flatMap((surface) => surface.actions)
+  .filter((action) => action.cta_id === "pillar-medicao-demo-hero");
+assert.equal(measurementDossierLinks.length, 1, "one hero link to the measurement demonstrative dossier");
+const measurementDossier = measurementDossierLinks[0];
+assert.equal(measurementDossier.href, "/casos/medicao-glosa-demonstrativo/");
+assert.equal(measurementDossier.position, "pillar_hero");
+assert.equal(measurementDossier.stage, "inspect");
+assert.equal(measurementDossier.commitment, "low");
+assert.deepEqual(measurementDossier.event_semantics, ["cta_click"]);
+assert.match(measurementDossier.actual_receipt, /não emite receipt/);
+
 
 // Navigation is discovery, not a declared form commitment. Exercise the real
 // census with HTML fixtures injected only into reads, leaving repository files
