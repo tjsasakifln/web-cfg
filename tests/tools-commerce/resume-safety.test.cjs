@@ -6,12 +6,11 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const root = resolve(__dirname, '../..');
-// Execute the actual module body. Only browser imports are replaced with
-// deterministic collaborators; the authorization and recovery code is unchanged.
-const offers = readFileSync(resolve(root, 'assets/js/tool-offers.mjs'), 'utf8').replace(/^export /gm, '');
-const source = offers + '\n' + readFileSync(resolve(root, 'assets/js/tool-credits.mjs'), 'utf8')
-  .replace(/^import .*tool-referral\.mjs';/m, 'const referralFirstTouch = () => undefined; const validReferral = () => false;')
-  .replace(/^import .*tool-offers\.mjs';/m, '')
+// Execute the wallet and its local policy modules with a deterministic Firebase fixture.
+const dependencies = ['tool-offers.mjs', 'tool-referral.mjs']
+  .map(name => readFileSync(resolve(root, 'assets/js', name), 'utf8').replace(/^export /gm, '')).join('\n');
+const source = dependencies + '\n' + readFileSync(resolve(root, 'assets/js/tool-credits.mjs'), 'utf8')
+  .replace(/^import .* from '\.\/tool-(?:referral|offers)\.mjs(?:\?[^']*)?';$/gm, '')
   .replace("await import('/assets/tools-commerce/firebase-auth.mjs')", '__firebase')
   .replace(/^export /gm, '')
   + '\nglobalThis.walletModule = {createToolCredits, printToolResultSnapshot};';
@@ -81,6 +80,7 @@ function harness({ initial = 'A', onRequest, beforeStylesLoad } = {}) {
     throw new Error(`Unexpected request ${op}`);
   };
   const context={__firebase:firebase,document:doc,Blob,Response,URL,crypto:webcrypto,Intl,Date,console,fetch:fetchImpl,
+    location:new URL('https://confenge.com.br/ferramentas/'),
     localStorage:storage(),sessionStorage:storage(),navigator:{},setTimeout,clearTimeout,queueMicrotask,
     requestAnimationFrame:fn=>queueMicrotask(fn),confirm:()=>true,confengeTrack:(name,props)=>events.push({name,props})};
   context.window=context;vm.runInNewContext(source,context,{filename:'tool-credits.mjs'});
