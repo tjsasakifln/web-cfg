@@ -144,10 +144,10 @@
     },
     {
       "path": "medicoes-glosas-obras-publicas/index.html",
-      "sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
-      "sha256_previous": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
-      "sha256_recaptured_at": "2026-11-29T04:02:33Z",
-      "sha256_recapture_reason": "DEC-B2G 29/11/2026 (fundador): itens 4 e 6. Preço e prazo já publicados de D18, D19 e D22 exibidos nos próprios pilares, sem checkout; duplicatas redirecionadas com 301 e links da análise de reajuste apontados ao destino. Texto técnico, preços, canônicas e robots dos pilares inalterados.",
+      "sha256": "d86142472389455adfad768f3debca63373a24677533a233ec7184888fc3d6cd",
+      "sha256_previous": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+      "sha256_recaptured_at": "2026-12-13T02:05:40Z",
+      "sha256_recapture_reason": "Tráfego orgânico com demanda comercial, 12/12/2026: título e descrição de /medicoes-glosas-obras-publicas/ com o termo \"glosa de pagamento\" das buscas; abertura com a glosa de pagamento e linha de casos atendidos e do que separar para o primeiro contato abaixo dos botões. Preço, prazo, formulário, eventos, destinos, canônica e robots inalterados.",
       "sha256_recapture_history": [
         {
           "sha256": "c064e97c11cf95f0a806ea737e9507be6839d5294249d36b01ec89ff25ec2515",
@@ -184,6 +184,12 @@
           "sha256_previous": "8c09564a65ed1c5c7678697d1ed8dff5b3bdb8a9fb976b8b0219f6ca2fedbbd6",
           "sha256_recaptured_at": "2026-11-29T02:52:49Z",
           "sha256_recapture_reason": "SEO B2G 28/11/2026 (EXECUTE_NOW do fundador): títulos e descrições na forma da tarefa, bibliotecas #guias com os artigos indexados das ondas 1 e 2, ponte para o Cálculo de Reajuste Contratual e limpeza de texto na medição; preços, prazos, formulários, eventos, canônicas e robots inalterados."
+        },
+        {
+          "sha256": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+          "sha256_previous": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
+          "sha256_recaptured_at": "2026-11-29T04:02:33Z",
+          "sha256_recapture_reason": "DEC-B2G 29/11/2026 (fundador): itens 4 e 6. Preço e prazo já publicados de D18, D19 e D22 exibidos nos próprios pilares, sem checkout; duplicatas redirecionadas com 301 e links da análise de reajuste apontados ao destino. Texto técnico, preços, canônicas e robots dos pilares inalterados."
         }
       ]
     }

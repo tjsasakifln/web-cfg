@@ -1,6 +1,6 @@
 {
-  "contract": "CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.1",
-  "schema_version": "1.1.0",
+  "contract": "CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.2",
+  "schema_version": "1.2.0",
   "issue": "https://github.com/tjsasakifln/web-cfg/issues/247",
   "decision_state": "EXECUTE",
   "decision_owner": "CONFENGE",
@@ -59,8 +59,26 @@
     ],
     "allowlisted_properties_scope": "explicit_app_parameters_only",
     "provider_added_protocol_fields_acknowledged": true,
-    "page_location_policy": "canonical_origin_plus_safe_path_without_query_or_fragment",
-    "page_referrer_policy": "empty_string",
+    "page_location_policy": "canonical_origin_plus_safe_path_plus_allowlisted_campaign_parameters_without_fragment",
+    "campaign_parameter_allowlist": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+      "utm_id",
+      "gclid"
+    ],
+    "campaign_parameter_value_policy": "max_100_chars_no_pii_pattern_no_control_or_markup_chars_gclid_url_safe_token",
+    "page_referrer_policy": "external_origin_only_or_empty_string",
+    "policy_change": {
+      "changed_at": "2026-12-12",
+      "from": {
+        "page_location_policy": "canonical_origin_plus_safe_path_without_query_or_fragment",
+        "page_referrer_policy": "empty_string"
+      },
+      "reason": "GA4 never received campaign (utm_*) or click (gclid) parameters nor an external referrer, so YouTube, e-mail and search acquisition were all attributed to direct traffic. Only the allowlisted campaign keys and the external referrer origin (scheme and host, no path or query) are added; every other query key, fragment and internal or local referrer remain excluded."
+    },
     "page_title_policy": "constant_CONFENGE",
     "custom_event_properties": false,
     "forbidden": [

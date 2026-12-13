@@ -80,8 +80,9 @@ assert.equal(
 );
 assert(base.event_export_policy.allowlisted_events.includes("lead_form_success"));
 assert.deepEqual(base.event_export_policy.allowlisted_properties, ["page_location", "page_referrer", "page_title"]);
-assert.equal(base.event_export_policy.page_location_policy, "canonical_origin_plus_safe_path_without_query_or_fragment");
-assert.equal(base.event_export_policy.page_referrer_policy, "empty_string");
+assert.equal(base.event_export_policy.page_location_policy, "canonical_origin_plus_safe_path_plus_allowlisted_campaign_parameters_without_fragment");
+assert.deepEqual(base.event_export_policy.campaign_parameter_allowlist, ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "gclid"]);
+assert.equal(base.event_export_policy.page_referrer_policy, "external_origin_only_or_empty_string");
 assert.equal(base.event_export_policy.page_title_policy, "constant_CONFENGE");
 assert.equal(base.event_export_policy.allowlisted_properties_scope, "explicit_app_parameters_only");
 assert.equal(base.event_export_policy.provider_added_protocol_fields_acknowledged, true);
@@ -111,6 +112,9 @@ expectFailure((d) => { d.event_export_policy.allowlisted_properties.push("cta_id
 expectFailure((d) => { d.event_export_policy.allowlisted_events.push("purchase"); }, "allowlist");
 expectFailure((d) => { d.event_export_policy.page_location_policy = "raw_url"; }, "allowlist");
 expectFailure((d) => { d.event_export_policy.page_referrer_policy = "document_referrer"; }, "allowlist");
+expectFailure((d) => { d.event_export_policy.campaign_parameter_allowlist.push("email"); }, "allowlist");
+expectFailure((d) => { d.event_export_policy.campaign_parameter_allowlist = d.event_export_policy.campaign_parameter_allowlist.filter((v) => v !== "gclid"); }, "allowlist");
+expectFailure((d) => { d.event_export_policy.page_location_policy = "canonical_origin_plus_safe_path_without_query_or_fragment"; }, "allowlist");
 expectFailure((d) => { d.event_export_policy.page_title_policy = "document_title"; }, "allowlist");
 expectFailure((d) => { d.event_export_policy.allowlisted_properties_scope = "entire_provider_payload"; }, "allowlist");
 expectFailure((d) => { d.event_export_policy.provider_added_protocol_fields_acknowledged = false; }, "allowlist");

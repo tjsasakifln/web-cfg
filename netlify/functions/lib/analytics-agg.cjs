@@ -103,6 +103,36 @@ function countContactByAsset(map, canonical, props) {
   if (received) row.contacts_received.form += 1;
 }
 
+// Entrada por origem: canal finito a partir do referrer_host do page_view.
+// Só o host chega ao coletor; query, UTM e caminho do site de origem não.
+// Por isso a linha distingue o canal (Google, YouTube...), nunca um vídeo ou
+// uma busca específica. Sem referrer (app do YouTube, digitação, e-mail,
+// política do navegador) é "unknown", não "direct" nem zero.
+const ENTRY_CHANNELS = ["google", "other_search", "youtube", "social", "whatsapp", "other_referral", "unknown"];
+function entryChannelOf(referrerHost) {
+  const host = String(referrerHost || "").trim().toLowerCase().replace(/\.$/, "");
+  if (!host) return "unknown";
+  if (host === "confenge.com.br" || host.endsWith(".confenge.com.br")) return "internal";
+  if (/(^|\.)google\.(com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/.test(host) || host === "com.google.android.googlequicksearchbox") return "google";
+  if (/(^|\.)(bing\.com|duckduckgo\.com|search\.yahoo\.com|yandex\.[a-z.]+|ecosia\.org|search\.brave\.com)$/.test(host)) return "other_search";
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return "youtube";
+  if (/(^|\.)(whatsapp\.com|wa\.me)$/.test(host)) return "whatsapp";
+  if (/(^|\.)(instagram\.com|facebook\.com|linkedin\.com|lnkd\.in|t\.co|x\.com|twitter\.com|threads\.net|tiktok\.com)$/.test(host)) return "social";
+  return "other_referral";
+}
+function countEntryBySource(map, path, props) {
+  const channel = entryChannelOf(props && props.referrer_host);
+  if (channel === "internal") return;
+  if (!map.has(path)) {
+    const row = { path, entries: 0 };
+    for (const c of ENTRY_CHANNELS) row[c] = 0;
+    map.set(path, row);
+  }
+  const row = map.get(path);
+  row.entries += 1;
+  row[channel] += 1;
+}
+
 function aggregateEvents(events, opts) {
   const byDay = new Map();
   const sessions = new Map(); // day -> Set sid
@@ -115,6 +145,7 @@ function aggregateEvents(events, opts) {
   const toolCommerce = new Map();
   const toolWorkflow = new Map();
   const contactByAsset = new Map();
+  const entriesBySource = new Map();
 
   for (const ev of events || []) {
     const eid = eventIdOf(ev);
@@ -200,6 +231,7 @@ function aggregateEvents(events, opts) {
     if (canonical === "page_view") {
       dayRow.page_views += 1;
       pr.page_view += 1;
+      countEntryBySource(entriesBySource, path, props);
     }
     if (canonical === "cta_click") {
       // G04-01: cta_clicks/cta_click contam so intencao (form, whatsapp, email,
@@ -295,6 +327,13 @@ function aggregateEvents(events, opts) {
       note:
         "contact_clicks conta a intenção (clique em WhatsApp, e-mail, telefone ou formulário). contacts_received.form conta só lead_persisted. A conversa de WhatsApp recebida é observada pela Warmbly com o protocolo CFG-WA do clique e fica UNKNOWN aqui.",
       rows: [...contactByAsset.values()].sort((a, b) => b.contact_clicks_total - a.contact_clicks_total || a.asset_id.localeCompare(b.asset_id)),
+    },
+    entries_by_source: {
+      measurement: "page_view_with_external_or_missing_referrer_by_channel",
+      note:
+        "Entradas por página e canal, pelo host de origem do page_view. Distingue o canal, não o vídeo nem a busca. unknown reúne app sem referrer, acesso direto e navegador que omite a origem; não é zero do canal. Navegação interna fica fora.",
+      channels: ENTRY_CHANNELS,
+      rows: [...entriesBySource.values()].sort((a, b) => b.entries - a.entries || a.path.localeCompare(b.path)).slice(0, 500),
     },
     origin_destination: buildOriginDestinationMatrix(events),
     funnel_layers: buildFunnelLayers(events, warmbly),
@@ -836,6 +875,7 @@ module.exports = {
   CTA_INTENT_DESTINATIONS,
   CTA_LEGACY_UNCLASSIFIED,
   attributeLeads,
+  entryChannelOf,
   buildOriginDestinationMatrix,
   buildFunnelLayers,
   reconcileLeadDestination,

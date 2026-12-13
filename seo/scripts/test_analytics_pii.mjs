@@ -412,7 +412,9 @@ if (optedOut.calls.length !== 0) {
     console.error("FAIL: initial GA4 grant must emit exactly one manual page view", { pageViewsAfterGrant, gaQueue }); process.exit(1);
   }
   const expectedConsent = JSON.stringify({ analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-  const expectedProjection = JSON.stringify({ page_location: "https://confenge.com.br/", page_referrer: "", page_title: "CONFENGE" });
+  // Non-campaign query keys never reach GA4; an external referrer is reduced
+  // to its origin, without the path or query that carried the e-mail.
+  const expectedProjection = JSON.stringify({ page_location: "https://confenge.com.br/", page_referrer: "https://referrer.example/", page_title: "CONFENGE" });
   const initialConsent = gaQueue.find((item) => item[0] === "consent" && item[1] === "default");
   const grantedConsent = gaQueue.find((item) => item[0] === "consent" && item[1] === "update");
   const config = gaQueue.find((item) => item[0] === "config");
@@ -444,7 +446,7 @@ if (optedOut.calls.length !== 0) {
   gaCanonical.href = "https://confenge.com.br/cliente/ana%2540example.test/?email=secret@example.test";
   gaWindow.confengeTrack("cta_click", { page_path: "/cliente/ana-silva/" });
   const fallbackEvent = gaQueue[gaQueue.length - 1];
-  if (fallbackEvent[0] !== "event" || fallbackEvent[1] !== "cta_click" || JSON.stringify(fallbackEvent[2]) !== JSON.stringify({ page_location: "https://confenge.com.br/404.html", page_referrer: "", page_title: "CONFENGE" })) {
+  if (fallbackEvent[0] !== "event" || fallbackEvent[1] !== "cta_click" || JSON.stringify(fallbackEvent[2]) !== JSON.stringify({ page_location: "https://confenge.com.br/404.html", page_referrer: "https://referrer.example/", page_title: "CONFENGE" })) {
     console.error("FAIL: GA4 must use only a canonical published path or the 404 fallback", { fallbackEvent }); process.exit(1);
   }
   const beforeMasterOptOut = gaQueue.length;
@@ -454,6 +456,64 @@ if (optedOut.calls.length !== 0) {
   gaWindow.confengeTrack("cta_click", { page_path: "/", cta_id: "hero" });
   if (afterMasterOptOut !== beforeMasterOptOut + 1 || gaQueue.length !== afterMasterOptOut || gaWindow[`ga-disable-G-MT2G5L4KBR`] !== true) {
     console.error("FAIL: master opt-out did not revoke GA4 before early return", { beforeMasterOptOut, afterMasterOptOut, gaQueue }); process.exit(1);
+  }
+}
+// GA4 campaign attribution: utm_* and gclid survive in page_location; every
+// other query key is dropped, and the referrer leaves only as an external origin.
+function gaCampaignProjection({ search, referrer, canonical = "https://confenge.com.br/medicoes-glosas-obras-publicas/" }) {
+  const storage = new Map();
+  const doc = {
+    readyState: "complete", documentElement: { scrollHeight: 2000 }, referrer,
+    body: { classList: { remove() {}, add() {} }, getAttribute: () => null },
+    head: { appendChild() {} },
+    querySelector: (selector) => selector === 'link[rel="canonical"][href]' ? { href: canonical } : null,
+    querySelectorAll: () => [], getElementById: () => null, addEventListener() {},
+    createTextNode: () => ({}),
+    createElement: () => ({ setAttribute() {}, addEventListener() {}, appendChild() {}, classList: {}, hidden: false }),
+  };
+  const win = {
+    dataLayer: [], location: { pathname: new URL(canonical).pathname, search, hash: "#secao" },
+    document: doc, matchMedia: () => ({ matches: false }), addEventListener() {}, innerHeight: 800, scrollY: 0,
+    sessionStorage: { getItem: () => null, setItem: () => {} },
+    localStorage: { getItem: (k) => storage.get(k) || null, setItem: (k, v) => storage.set(k, String(v)) },
+  };
+  win.window = win;
+  const sandbox = { window: win, document: doc, console, URL, URLSearchParams, sessionStorage: win.sessionStorage, localStorage: win.localStorage, navigator: {}, setTimeout: () => 0, clearTimeout() {} };
+  vm.createContext(sandbox); vm.runInContext(code, sandbox);
+  win.confengeSetGoogleAnalyticsConsent("granted");
+  win.confengeTrack("cta_click", { page_path: "/medicoes-glosas-obras-publicas/", cta_id: "hero" });
+  const queue = win.confengeGaQueue || [];
+  const config = queue.find((item) => item[0] === "config");
+  const events = queue.filter((item) => item[0] === "event");
+  return { config: config && config[2], names: events.map((item) => item[1]), events: events.map((item) => item[2]) };
+}
+{
+  const kept = gaCampaignProjection({
+    search: "?utm_source=youtube&utm_medium=video&utm_campaign=glosas-medicao&utm_content=short_01&utm_term=glosa%20de%20medicao&utm_id=lancamento-dez&gclid=Cj0KCQiA-abc_DEF123",
+    referrer: "https://www.youtube.com/watch?v=abc123&list=private",
+  });
+  const expectedLocation = "https://confenge.com.br/medicoes-glosas-obras-publicas/?utm_source=youtube&utm_medium=video&utm_campaign=glosas-medicao&utm_term=glosa+de+medicao&utm_content=short_01&utm_id=lancamento-dez&gclid=Cj0KCQiA-abc_DEF123";
+  const projections = [kept.config, ...kept.events];
+  if (!kept.config || kept.names.filter((name) => name === "page_view").length !== 1 || !kept.names.includes("cta_click") || projections.some((item) => item.page_location !== expectedLocation || item.page_referrer !== "https://www.youtube.com/" || item.page_title !== "CONFENGE")) {
+    console.error("FAIL: GA4 must keep utm_* and gclid in page_location and send the external referrer origin", { kept }); process.exit(1);
+  }
+}
+{
+  const dropped = gaCampaignProjection({
+    search: "?email=ana@example.test&nome=Ana&telefone=48999990000&q=glosa&fbclid=abc123&utm_source=ana%40example.test&utm_campaign=48999990000&utm_medium=%3Cscript%3E&utm_content=" + "x".repeat(101) + "&gclid=short&UTM_SOURCE=upper",
+    referrer: "https://confenge.com.br/conteudos/?email=ana@example.test",
+  });
+  const text = JSON.stringify(dropped);
+  const projections = [dropped.config, ...dropped.events];
+  if (!dropped.config || projections.some((item) => item.page_location !== "https://confenge.com.br/medicoes-glosas-obras-publicas/" || item.page_referrer !== "" || item.page_title !== "CONFENGE")
+      || /ana|example|4899999|fbclid|nome|telefone|script|xxxx|upper|secao/i.test(text)) {
+    console.error("FAIL: GA4 exported a non-campaign query key, an unsafe campaign value or an internal referrer", { dropped }); process.exit(1);
+  }
+  for (const referrer of ["http://localhost:8080/admin", "https://192.168.0.10/painel", "https://www.confenge.com.br/contato/", "android-app://com.google.android.gm/", "not a url"]) {
+    const local = gaCampaignProjection({ search: "", referrer });
+    if ([local.config, ...local.events].some((item) => item.page_referrer !== "")) {
+      console.error("FAIL: GA4 referrer must be empty for internal, local or non-web referrers", { referrer, local }); process.exit(1);
+    }
   }
 }
 const drained = await runRetryProbe({ status: [503, 202], extraEvents: 30 });
