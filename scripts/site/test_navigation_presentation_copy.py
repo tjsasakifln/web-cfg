@@ -19,6 +19,15 @@ from scripts.site.navigation_discovery import render_navigation
 
 CANARY = "analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/index.html"
 
+# Destinations the navigation gained after BASE_SHA, each through its own
+# reviewed pull request. They are absent from the approved header this proof
+# compacts, so they are removed from the candidate before the exact comparison.
+# Each must still render (a stale entry fails) and nothing else may differ.
+POST_REVIEW_DESTINATIONS = {
+    # 80a91ad6b, tjsasakifln/web-cfg#875: "Facilita acesso às planilhas".
+    ("ferramentas", "planilhas"),
+}
+
 
 class Elements(HTMLParser):
     def __init__(self, html: str):
@@ -46,7 +55,20 @@ class NavigationPresentationCompactionTest(unittest.TestCase):
             rendered = render_navigation(kind=kind, current="/" + CANARY.removesuffix("index.html"))
             for match in re.finditer(r'<details class="nav-group[^>]*>.*?</details>', rendered, re.S):
                 group_id = re.search(r'data-nav-group="([^"]+)"', match.group()).group(1)
-                groups[(kind, group_id)] = match.group()
+                group = match.group()
+                for added_group, destination in POST_REVIEW_DESTINATIONS:
+                    if added_group != group_id:
+                        continue
+                    group, removed = re.subn(
+                        r'<a class="nav-destination"[^>]*data-nav-destination="'
+                        + re.escape(destination)
+                        + r'"[^>]*>.*?</span></a>',
+                        "",
+                        group,
+                        flags=re.S,
+                    )
+                    assert removed == 1, ("post_review_destination_not_rendered", kind, destination, removed)
+                groups[(kind, group_id)] = group
         def replace_group(match):
             kind = re.search(r'name="nav-(desktop|mobile)"', match.group()).group(1)
             group_id = re.search(r'data-nav-group="([^"]+)"', match.group()).group(1)
