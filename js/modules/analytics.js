@@ -507,43 +507,25 @@
       return safePagePath(url.pathname) || '/404.html';
     } catch (_) { return '/404.html'; }
   };
-  // GA4 attributes acquisition from the campaign parameters in page_location
-  // and from page_referrer. Only this campaign allowlist survives; every other
-  // query key, the fragment and the referrer path/query are never exported.
-  const GA_CAMPAIGN_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid'];
-  const gaCampaignValue = (key, raw) => {
-    if (typeof raw !== 'string') return '';
-    const value = raw.trim();
-    if (!value || value.length > 100 || /[\u0000-\u001f\u007f<>"'`\\]/.test(value)) return '';
-    if (key === 'gclid') return /^[A-Za-z0-9_-]{10,100}$/.test(value) ? value : '';
-    return looksLikePiiValue(value, key) ? '' : value;
-  };
+  // GA4 gets only campaign keys and the external referrer origin; values use a
+  // strict character allowlist (no control, markup or @) and the PII screen.
+  const GA_CAMPAIGN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid'];
   const gaCampaignQuery = () => {
     try {
-      const params = new URLSearchParams(String((window.location && window.location.search) || ''));
-      const kept = new URLSearchParams();
-      for (const key of GA_CAMPAIGN_PARAMS) {
-        const value = gaCampaignValue(key, params.get(key));
-        if (value) kept.set(key, value);
+      const p = new URLSearchParams(window.location.search), kept = new URLSearchParams();
+      for (const k of GA_CAMPAIGN) {
+        const v = (p.get(k) || '').trim();
+        if (k === 'gclid' ? /^[\w-]{10,100}$/.test(v) : /^[\w .~+-]{1,100}$/.test(v) && !looksLikePiiValue(v, k)) kept.set(k, v);
       }
-      const query = kept.toString();
-      return query ? `?${query}` : '';
+      const q = kept.toString();
+      return q ? `?${q}` : '';
     } catch (_) { return ''; }
   };
   const gaLocation = (path) => `https://confenge.com.br${safePagePath(path) || '/404.html'}${gaCampaignQuery()}`;
-  // External referrer reduced to its origin: the path and query of the
-  // previous site can carry search terms or identifiers and never leave here.
   const gaReferrer = () => {
     try {
-      const raw = typeof document !== 'undefined' ? String(document.referrer || '') : '';
-      if (!raw) return '';
-      const url = new URL(raw);
-      if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
-      const host = url.hostname.toLowerCase().replace(/\.$/, '');
-      if (!host || host === 'localhost' || /^[\d.]+$/.test(host) || host.includes(':') || host.startsWith('[')) return '';
-      if (host === 'confenge.com.br' || host.endsWith('.confenge.com.br')) return '';
-      if (looksLikePiiValue(host, 'referrer')) return '';
-      return `${url.protocol}//${host}/`;
+      const u = new URL(document.referrer), h = u.hostname;
+      return /^https?:$/.test(u.protocol) && /\.[a-z]{2,}$/.test(h) && !/(^|\.)confenge\.com\.br$/.test(h) ? `${u.protocol}//${h}/` : '';
     } catch (_) { return ''; }
   };
   const gaProjection = (path) => ({ page_location: gaLocation(path), page_referrer: gaReferrer(), page_title: 'CONFENGE' });
