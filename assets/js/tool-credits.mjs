@@ -1,4 +1,4 @@
-import { referralFirstTouch, validReferral } from './tool-referral.mjs';
+import { referralAvailable, referralDestinations, referralFirstTouch, referralHash, validReferral } from './tool-referral.mjs?v=indicacao20261213';
 import { monthlyProOffer } from './tool-offers.mjs';
 
 const ENDPOINT = '/api/web/tool-credits';
@@ -240,25 +240,21 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
   if (!toolId) throw new Error('toolId is required');
   let config, firebase, auth, account, dialog, init, provisionedUid, opening, renderVersion = 0, pollTimer;
   let preferredFlow = 'pix';
-  let referralFocusPending = false, referralPanelTracked = false;
+  let referralFocusPending = false;
+  const referralPanelsTracked = new Set();
   let pendingExport, selectedPackageId;
   referralFirstTouch();
-  const referralDestination = toolId === 'modela-memoria' && !shared
-    ? {
-      url: '/avaliacao-imoveis-urbanos/inferencia/',
-      kind: 'modela',
-      title: 'Modela Pro da CONFENGE',
-      pitch: 'Vai avaliar um imóvel urbano? Use o Modela Pro, da CONFENGE, para organizar os dados de mercado e estimar o valor do imóvel por inferência estatística.',
-    }
-    : {
-      url: '/ferramentas/',
-      kind: 'catalog',
-      title: 'Ferramentas de engenharia da CONFENGE',
-      pitch: 'Precisa montar um orçamento com o SINAPI ou dimensionar uma rede de água? Dá para fazer isso direto no navegador com as ferramentas da CONFENGE.',
-    };
-  const measure = (event, props = {}) => {
-    if (!shared && toolId !== 'modela-memoria') return;
-    try { window.confengeTrack?.(event, { tool_id: shared ? 'shared-wallet' : toolId, destination_kind: referralDestination.kind, ...props }); } catch {}
+  let defaultReferralKind = 'catalog';
+  if (!shared) {
+    if (toolId === 'modela-memoria') defaultReferralKind = 'modela';
+    else if (toolId === 'cad-editor') defaultReferralKind = 'dwg';
+    else if (toolId.startsWith('bim-')) defaultReferralKind = 'bim';
+    else if (toolId === 'planilhas-engenharia') defaultReferralKind = 'planilhas';
+  }
+  let referralKind = defaultReferralKind;
+  const measure = (event, kind, props = {}) => {
+    const walletId = !shared && toolId === 'modela-memoria' ? toolId : 'shared-wallet';
+    observe(event, { tool_id: walletId, destination_kind: kind, ...props });
   };
   const commerceStep = (step, props = {}) => observe('tool_commerce_step', {
     step, tool_id: shared && toolId === 'modela-memoria' ? 'shared-wallet' : toolId, ...props,
@@ -445,7 +441,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       social.append(el('p', 'Para entrar com Google ou outro provedor, abra sua carteira central.'));
       const central = el('a', 'Abrir carteira central');
       central.className = 'tool-credits__central-wallet';
-      central.href = referralFocusPending ? '/ferramentas/#programa-indicacao' : '/ferramentas/#meus-creditos';
+      central.href = referralFocusPending ? '/ferramentas/' + referralHash(referralKind) : '/ferramentas/#meus-creditos';
       central.target = '_blank'; central.rel = 'noopener noreferrer';
       social.append(central);
     } else {
@@ -533,16 +529,18 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     host.append(btn(hasEmail ? 'Sair' : 'Escolher outro método', () => firebase.signOut(auth)));
   };
   const shareView = host => {
-    if (!config.purchasesEnabled || account?.blocked || !validReferral(account?.referralCode)) return;
+    if (!referralAvailable(config) || account?.blocked || !validReferral(account?.referralCode)) return;
+    const kind = referralKind;
+    const destination = referralDestinations[kind];
     const section = el('section'); section.id = 'tool-credits-referral'; section.tabIndex = -1; section.setAttribute('aria-labelledby', 'tool-credits-referral-title');
     const title = el('h3', 'Indique e ganhe créditos'); title.id = 'tool-credits-referral-title';
     section.append(title,
-      el('p', 'Envie o convite a um colega. Você recebe 1 crédito de cortesia quando a nova conta indicada confirmar o e-mail e fizer a primeira exportação, mesmo de cortesia. Até 5 créditos por mês.'),
+      el('p', 'Seu convite abre a página “' + destination.title + '”. Você recebe 1 crédito de cortesia quando a nova conta indicada confirmar o e-mail e fizer a primeira exportação, mesmo de cortesia. Até 5 créditos por mês.'),
       el('p', 'O primeiro link de indicação válido aberto nesse navegador fica atribuído por 30 dias e precisa estar ativo ao confirmar a nova conta. A indicação vale para contas novas com e-mail diferente do indicador. Se essa primeira exportação usou crédito comprado, o estorno do pagamento cancela a cortesia conforme os termos.'));
-    const link = new URL(referralDestination.url, 'https://confenge.com.br'); link.searchParams.set('ref', account.referralCode);
+    const link = new URL(destination.url, 'https://confenge.com.br'); link.searchParams.set('ref', account.referralCode);
     const linkText = link.href;
     const text = [
-      referralDestination.pitch,
+      destination.pitch,
       'Você tem 2 exportações grátis por mês depois que confirma o e-mail.',
       `Abra meu link e teste com os dados do seu próximo trabalho.\n${linkText}`,
       'Quando você fizer sua primeira exportação, mesmo grátis, eu ganho 1 crédito de cortesia pela indicação.',
@@ -551,7 +549,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     const invitation = el('textarea'); invitation.readOnly = true; invitation.value = text; invitation.rows = 6;
     invitation.setAttribute('aria-label', 'Mensagem do convite'); invitation.hidden = true;
     const feedback = el('p'); feedback.className = 'tool-credits__notice'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite'); feedback.hidden = true;
-    const report = (channel, outcome, status) => { feedback.hidden = false; feedback.textContent = status; measure('tool_referral_action', { share_channel: channel, action_outcome: outcome }); };
+    const report = (channel, outcome, status) => { feedback.hidden = false; feedback.textContent = status; measure('tool_referral_action', kind, { share_channel: channel, action_outcome: outcome }); };
     const external = (channel, destination) => {
       const popup = window.open('about:blank', '_blank');
       if (!popup) {
@@ -582,14 +580,17 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       copy('Copiar convite', invitation, 'Convite copiado com seu link de indicação.', 'A mensagem do convite está selecionada para você copiar.'),
       btn('Compartilhar no LinkedIn', () => external('linkedin', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(linkText)}`)));
     if (navigator.share) section.append(btn('Mais opções de compartilhamento', async () => {
-      try { await navigator.share({ title: referralDestination.title, text }); report('native', 'success', 'Compartilhamento concluído.'); }
+      try { await navigator.share({ title: destination.title, text }); report('native', 'success', 'Compartilhamento concluído.'); }
       catch (error) { report('native', error?.name === 'AbortError' ? 'cancelled' : 'failure', error?.name === 'AbortError' ? 'Compartilhamento cancelado.' : 'Não foi possível abrir as opções de compartilhamento.'); }
     }));
-    const disclosure = el('p'); const terms = el('a', 'Consulte as regras completas'); terms.href = '/termos-de-uso/#creditos-ferramentas'; disclosure.append('Ao divulgar, informe que você pode receber uma cortesia se houver uso pago. No LinkedIn, use “Copiar convite” para colar a mensagem no post. ', terms, '.');
+    const disclosure = el('p'); const terms = el('a', 'Consulte as regras completas'); terms.href = '/termos-de-uso/#creditos-ferramentas'; disclosure.append('Ao divulgar, informe que você pode receber um crédito pela primeira exportação indicada. No LinkedIn, use “Copiar convite” para colar a mensagem no post. ', terms, '.');
     section.append(disclosure,
       copy('Copiar link pessoal', input, 'Link pessoal copiado.', 'O link está selecionado para você copiar.'), input, invitation, feedback);
     host.append(section);
-    if (!referralPanelTracked) { referralPanelTracked = true; measure('tool_referral_panel_view'); }
+    if (!referralPanelsTracked.has(kind)) {
+      referralPanelsTracked.add(kind);
+      measure('tool_referral_panel_view', kind);
+    }
     if (referralFocusPending) { referralFocusPending = false; requestAnimationFrame(() => section.focus()); }
   };
   const accountView = (host, notice) => {
@@ -831,8 +832,9 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     })();
     try { return await opening; } finally { opening = undefined; }
   };
-  const openReferral = async () => {
-    if (!await ready() || !config?.purchasesEnabled) return false;
+  const openReferral = async (kind = defaultReferralKind) => {
+    if (!await ready() || !referralAvailable(config)) return false;
+    referralKind = Object.hasOwn(referralDestinations, kind) ? kind : defaultReferralKind;
     referralFocusPending = true;
     return open(auth?.currentUser ? undefined : 'Entre ou crie sua conta para acessar seu link pessoal de indicação.');
   };
@@ -946,7 +948,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       try { sessionStorage.removeItem(key); } catch { /* storage is optional */ }
       exportNotice('Exportação autorizada. O comprovante identifica este resultado.', {
         receipt,
-        ...(config.purchasesEnabled ? { referral: () => openReferral() } : {}),
+        ...(referralAvailable(config) ? { referral: () => openReferral() } : {}),
         software: softwareInvite(toolId, 'export'),
       });
       return true;

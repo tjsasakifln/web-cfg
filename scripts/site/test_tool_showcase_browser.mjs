@@ -13,10 +13,14 @@ const events = [];
 let commerceConfig = { enabled: false };
 let mockCommerce = null;
 let legacyCatalogue = false;
+let referralModuleUnavailable = false;
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/assets/js/tool-referral.mjs' && referralModuleUnavailable) {
+    return res.writeHead(503).end();
+  }
   if (url.pathname === '/assets/js/tool-credits.mjs' && mockCommerce !== null) {
     return res.writeHead(200, { 'Content-Type': 'text/javascript' }).end(`
       export const createToolCredits = options => {
@@ -24,7 +28,7 @@ const server = createServer(async (req, res) => {
         return ({
         ready: async () => ${mockCommerce},
         open: async options => { window.openedPackageId = options?.packageId; return ${mockCommerce}; },
-        openReferral: async () => { window.referralOpened = (window.referralOpened || 0) + 1; return ${mockCommerce}; }
+        openReferral: async kind => { window.referralOpened = (window.referralOpened || 0) + 1; window.referralKind = kind; return ${mockCommerce}; }
       }); };
       export const exportToolResult = async () => ({ ok: true });`);
   }
@@ -213,9 +217,19 @@ try {
   await loadWithCommerce('/ferramentas/calculadora-de-beiral/');
   assert.equal(await page.$eval('[data-referral-entry]', el => el.hidden), true);
   commerceConfig = { enabled: true, purchasesEnabled: true, sharedExportsEnabled: true, exportsPaused: false,
+    exportAuthorization: true, termsVersion: 'ferramentas-creditos-v4',
     tools: ['modela-memoria'], packages: [{ id: 'creditos-1', credits: 1, amountCents: 1490 },
       { id: 'creditos-5', credits: 5, amountCents: 5990 }] };
   mockCommerce = true;
+  await loadWithCommerce('/ferramentas/diagnostico-defesa-margem/');
+  await page.waitForSelector('.tool-referral-summary a');
+  assert.equal(await page.$eval('.tool-referral-summary a', el => el.getAttribute('href')),
+    '/ferramentas/#programa-indicacao');
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(({name}) =>
+    new URL(name).pathname === '/assets/js/tool-referral.mjs')), false,
+  'the diagnostic must not download referral code on an ordinary initial visit');
+  await page.click('.tool-referral-summary a');
+  await page.waitForFunction(() => window.referralKind === 'catalog');
   await load('/ferramentas/#programa-indicacao');
   await page.waitForSelector('[data-referral-entry]:not([hidden])');
   const initialTerms = await page.$eval('[data-tool-export-terms]', el => el.textContent);
@@ -240,7 +254,7 @@ try {
     'choosing a public package only opens the account, without creating a payment');
   assert.equal(await page.$eval('[data-referral-entry] a', el => el.getAttribute('href')),
     '/ferramentas/#programa-indicacao');
-  assert.match(await page.$eval('[data-referral-entry]', el => el.textContent), /primeira exportação, mesmo de cortesia/);
+  assert.match(await page.$eval('#programa-indicacao', el => el.textContent), /primeira exportação, mesmo de cortesia/);
   await page.waitForFunction(() => window.referralOpened === 1);
   assert.equal(await page.evaluate(() => window.sharedWalletOptions?.shared), true);
   await page.click('[data-referral-entry] a');
@@ -283,6 +297,14 @@ try {
   await loadWithCommerce('/cad/');
   assert.doesNotMatch(await page.$eval('.content-lead', el => el.textContent), /sem cadastro/);
   assert.match(await page.$eval('[data-tool-export-terms]', el => el.textContent), /Crédito avulso/);
+  assert.equal(await page.$eval('#programa-indicacao a', el => el.getAttribute('href')), '/ferramentas/#programa-indicacao-dwg');
+  await page.click('#programa-indicacao a');
+  await page.waitForFunction(() => window.referralKind === 'dwg');
+  await load('/ferramentas/#programa-indicacao-bim');
+  await page.waitForFunction(() => window.referralKind === 'bim');
+  await loadWithCommerce('/ferramentas/planilhas/');
+  await page.click('a[data-referral-kind="planilhas"]');
+  await page.waitForFunction(() => window.referralKind === 'planilhas');
   commerceConfig = { ...commerceConfig, packages: [{ id: 'creditos-1', credits: 1, amountCents: 1990 }] };
   await loadWithCommerce('/ferramentas/');
   assert.match(await page.$eval('[data-credit-packages]', el => el.textContent), /R\$\s*19,90/,
@@ -323,17 +345,24 @@ try {
   assert.equal(await page.evaluate(() => document.querySelector('[data-tool-export-terms]').compareDocumentPosition(document.getElementById('conversor')) & Node.DOCUMENT_POSITION_FOLLOWING), 4,
     'terms must be visible before the coordinate input');
   commerceConfig = { ...commerceConfig, purchasesEnabled: false };
-  await loadWithCommerce('/ferramentas/');
+  await loadWithCommerce('/ferramentas/#programa-indicacao-bim');
   const pausedPurchases = await page.$eval('[data-tool-export-terms]', el => el.textContent);
   assert.match(pausedPurchases, /Novas compras estão temporariamente indisponíveis/);
   assert.doesNotMatch(pausedPurchases, /Crédito avulso|R\$/);
   assert.equal(await page.$eval('[data-credit-packages]', el => el.hidden), true);
+  assert.equal(await page.$('[data-package-id]'), null);
+  await page.waitForSelector('[data-referral-entry]:not([hidden])');
+  await page.waitForFunction(() => window.referralKind === 'bim');
+  assert.match(await page.$eval('.tool-referral-summary', el => el.textContent), /primeira exportação, mesmo de cortesia.*1 crédito/);
   commerceConfig = { ...commerceConfig, exportsPaused: true };
-  await loadWithCommerce('/ferramentas/');
+  await loadWithCommerce('/ferramentas/#programa-indicacao-bim');
   const pausedExports = await page.$eval('[data-tool-export-terms]', el => el.textContent);
   assert.match(pausedExports, /exportações por créditos estão temporariamente pausadas/);
   assert.doesNotMatch(pausedExports, /é cortesia|Crédito avulso|R\$/);
   assert.equal(await page.$eval('[data-credit-packages]', el => el.hidden), true);
+  assert.equal(await page.$eval('[data-referral-entry]', el => el.hidden), true);
+  assert.equal(await page.$('.tool-referral-summary'), null);
+  assert.equal(await page.evaluate(() => window.referralOpened || 0), 0);
   mockCommerce = null;
   commerceConfig = { enabled: false };
 
@@ -343,8 +372,8 @@ try {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('denied'); } } });
     Object.defineProperty(navigator, 'share', { value: undefined });
   });
-  await load('/ferramentas/?ref=first_______0001&cnpj=private-example#ferramenta-ifc-excel');
-  assert.equal(await page.evaluate(() => new URL(location.href).searchParams.has('ref')), false);
+  await load('/ferramentas/?%72ef=first_______0001&cnpj=private-example#ferramenta-ifc-excel');
+  await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
   const key = 'confenge-tool-referral-v1';
   assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).ref, key), 'first_______0001');
   await page.click('[data-tool-card="ifc-excel"] [data-card-share]');
@@ -371,14 +400,35 @@ try {
   assert.equal(trackedShare[0].destination_type, 'external');
   assert.doesNotMatch(JSON.stringify(trackedShare), /private-example|first_______0001/);
   await load('/ferramentas/?ref=other_______0002');
+  await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
   assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).ref, key), 'first_______0001');
   await page.evaluate(k => localStorage.removeItem(k), key);
-  await load('/ferramentas/?ref=first_______0001&ref=other_______0002');
+  await load('/ferramentas/?ref=first_______0001&%72ef=other_______0002');
+  await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
   assert.equal(await page.evaluate(k => localStorage.getItem(k), key), null, 'ambiguous referral must be ignored');
   assert.equal(await page.evaluate(() => location.search), '');
   assert.ok(events.every(e => !/private-example|first_______0001|other_______0002/.test(e.body)),
     'share and referral traffic must not leak query data to analytics');
 
+  await load('/ferramentas/?%72ef=first_______0001&order=redirect-only#meus-creditos');
+  await page.waitForFunction(() => location.search === '');
+  assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).ref, key), 'first_______0001',
+    'wallet return must keep first touch before clearing checkout query values');
+  await page.evaluate(k => localStorage.removeItem(k), key);
+
+  // When the optional module is unavailable, the catalogue still works and
+  // the code is removed from the address without being treated as an invite.
+  referralModuleUnavailable = true;
+  await page.setCacheEnabled(false);
+  try {
+    await load('/ferramentas/?%72ef=first_______0001');
+    await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
+    await page.waitForSelector('[data-tool-search]', { visible: true });
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), key), null);
+  } finally {
+    referralModuleUnavailable = false;
+    await page.setCacheEnabled(true);
+  }
   await load('/ferramentas/?utm_medium=referral&utm_campaign=ferramentas&utm_source=whatsapp&cnpj=private-example');
   const landing = await page.evaluate(() => window.dataLayer?.find(e => e.event === 'page_view'));
   assert.equal(landing?.source_asset_id, 'tool-share-wa');
@@ -606,6 +656,12 @@ try {
     'the HTML fallback cannot promise a subscription before the runtime returns an offer');
   assert.equal(await page.$eval('[data-public-export-intro] a', el => el.getAttribute('href')), '#como-funciona');
   assert.match(await page.$eval('[data-public-export-intro] a', el => el.textContent), /Como funcionam os créditos/);
+  for (const kind of ['dwg', 'bim', 'planilhas']) {
+    const target = `#como-funciona #programa-indicacao-${kind}`;
+    assert.equal(await page.$$eval(target, nodes => nodes.length), 1, `fallback anchor ${kind}`);
+    assert.equal(await page.$eval(target, anchor => anchor.closest('p')?.querySelector('a')?.getAttribute('href')),
+      '/conteudos/ferramentas-gratis-creditos-indicacao/', `fallback guidance ${kind}`);
+  }
   assert.match(await page.$eval('#como-funciona noscript', el => el.textContent), /Ative o JavaScript para consultar preços/);
   assert.equal(await page.$eval('[data-credit-packages]', el => el.hidden), true);
   assert.equal(await page.$eval('[data-tool-search]', el => el.hidden), true);

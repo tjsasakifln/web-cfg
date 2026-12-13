@@ -52,6 +52,13 @@ let fixtureAccount = {paid:2,promo:1,freeAvailable:false,referralCode:firstRef,i
 const sharedEnabledConfig = {enabled:true,firebase:{apiKey:'fake'},tools:['modela-memoria','calculadora-bdi'],
   purchasesEnabled:true,checkoutEnabled:true,sharedExportsEnabled:true,termsVersion:'v2',termsUrl:'/termos-de-uso/#creditos-ferramentas',
   authProviders:['google.com','linkedin.com','invalid.example'], packages:[{id:'one',credits:1,amountCents:1490}]};
+const courtesyReferralConfig = {
+  ...sharedEnabledConfig,
+  purchasesEnabled: false,
+  exportsPaused: false,
+  exportAuthorization: true,
+  termsVersion: 'ferramentas-creditos-v4',
+};
 let toolCreditsConfig = sharedEnabledConfig;
 let printStylesGate;
 const server = createServer(async (req, res) => {
@@ -423,6 +430,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   const opened = await page.evaluate(async ({ referral, shared }) => {
     const { createToolCredits } = await import('/assets/js/tool-credits.mjs');
     const wallet = createToolCredits({ toolId: 'modela-memoria', shared });
+    window.fixtureCreditWallet = wallet;
     return referral ? wallet.openReferral() : wallet.open();
   }, { referral, shared });
   assert.equal(opened, true);
@@ -724,11 +732,26 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   const catalogInvitation = await checkoutPage.$eval('#tool-credits-referral textarea', node => node.value);
   assert.match(catalogInvitation, /^Precisa montar um orçamento com o SINAPI ou dimensionar uma rede de água\?/);
   assert.ok(catalogInvitation.split('\n').includes(`https://confenge.com.br/ferramentas/?ref=${firstRef}`));
-  assert.equal(await checkoutPage.$eval('dialog select', select => select.value), 'pix');
-  await checkoutPage.select('dialog select', 'checkout');
-  await activateVisibleControl(checkoutPage, 'dialog input[type=checkbox]');
-  assert.equal(await checkoutPage.$eval('dialog input[type=checkbox]', checkbox => checkbox.checked), true);
-  await activateVisibleControl(checkoutPage, 'dialog .tool-credits__packs button');
+  for (const [kind, route] of [
+    ['dwg', '/cad/#cad-editor'],
+    ['bim', '/bim/#exemplo-ifc'],
+    ['planilhas', '/ferramentas/planilhas/'],
+    ['//outside.example/', '/ferramentas/'],
+  ]) {
+    assert.equal(await checkoutPage.evaluate(kind => window.fixtureCreditWallet.openReferral(kind), kind), true);
+    await checkoutPage.waitForFunction(() => document.activeElement?.matches('dialog[open] #tool-credits-referral'));
+    const expected = new URL(route, 'https://confenge.com.br');
+    expected.searchParams.set('ref', firstRef);
+    assert.equal(await checkoutPage.$eval('#tool-credits-referral input', node => node.value), expected.href);
+  }
+  assert.deepEqual(await checkoutPage.evaluate(() => window.events
+    .filter(([name]) => name === 'tool_referral_panel_view')
+    .map(([, props]) => props.destination_kind)), ['catalog', 'dwg', 'bim', 'planilhas']);
+  assert.equal(await checkoutPage.$eval('dialog[open] select', select => select.value), 'pix');
+  await checkoutPage.select('dialog[open] select', 'checkout');
+  await activateVisibleControl(checkoutPage, 'dialog[open] input[type=checkbox]');
+  assert.equal(await checkoutPage.$eval('dialog[open] input[type=checkbox]', checkbox => checkbox.checked), true);
+  await activateVisibleControl(checkoutPage, 'dialog[open] .tool-credits__packs button');
   await checkoutPage.waitForFunction(() => document.querySelector('dialog')?.textContent.includes('Abrir pagamento no Mercado Pago'));
   assert.equal(orderRequests.length, 2);
   assert.equal(orderRequests[1].paymentFlow, 'checkout');
@@ -738,8 +761,16 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   await checkoutPage.waitForSelector('dialog[open]', { hidden: true });
   await checkoutPage.close();
   await page.evaluate(() => document.querySelector('dialog').close());
+  const accountBeforeCourtesyReferral = fixtureAccount;
+  toolCreditsConfig = courtesyReferralConfig;
+  fixtureAccount = { ...fixtureAccount, freeAvailable: true };
+  fixtureHybrid = { bucket: 'free' };
+  const ordersBeforeCourtesyReferral = orderRequests.length;
   await page.evaluate(async () => {
-    window.confirm = () => true;
+    window.confirm = text => {
+      window.courtesyConfirmation = text;
+      return true;
+    };
     const { exportToolResult } = await import('/assets/js/tool-credits.mjs');
     window.delivered = 0;
     await exportToolResult({ toolId: 'calculadora-bdi', format: 'csv', content: 'dado privado',
@@ -750,6 +781,8 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
     .find(button => button.textContent === 'Retomar exportação').click());
   await page.waitForFunction(() => window.delivered === 1);
   assert.deepEqual(attempts[1], attempts[0]);
+  assert.equal(attempts[0].authorization, 'fixture-confirmation-1');
+  assert.match(await page.evaluate(() => window.courtesyConfirmation), /exportações gratuitas do mês/);
   assert.deepEqual(Object.keys(attempts[0].payload).sort(), ['bytes', 'format', 'sha256']);
   assert.ok(!JSON.stringify(attempts[0]).includes('dado privado'));
   await page.waitForFunction(() => document.querySelector('.tool-credits__export-notice')?.textContent.includes('Baixar comprovante'));
@@ -759,16 +792,23 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   await activateVisibleControl(page, '.tool-credits__export-notice button:nth-of-type(2)');
   await page.waitForSelector('dialog[open] #tool-credits-referral');
   assert.match(await page.$eval('dialog[open] #tool-credits-referral', section => section.textContent), /primeira exportação, mesmo de cortesia/);
+  assert.equal(await page.$eval('dialog[open] #tool-credits-referral input', input => input.value),
+    `https://confenge.com.br/ferramentas/?ref=${firstRef}`);
+  assert.equal(await page.$('dialog[open] .tool-credits__packs button'), null);
+  assert.equal(orderRequests.length, ordersBeforeCourtesyReferral);
   await activateVisibleControl(page, 'dialog[open] .tool-credits__close');
+  fixtureAccount = accountBeforeCourtesyReferral;
+  fixtureHybrid = null;
+  hybridQuotes.length = 0;
 
   toolCreditsConfig = {...sharedEnabledConfig}; delete toolCreditsConfig.sharedExportsEnabled;
   const gated = await browser.newPage();
   await gated.goto(`http://127.0.0.1:${port}/`);
-  const gates = await gated.evaluate(async () => {
+  const gates = await gated.evaluate(async pausedConfig => {
     const {createToolCredits}=await import('/assets/js/tool-credits.mjs');
     const response = value => ({ status: 200, ok: true, json: async () => value });
     const disabled = createToolCredits({toolId:'modela-memoria', fetchImpl: async () => response({enabled:false})});
-    const paused = createToolCredits({toolId:'modela-memoria', fetchImpl: async () => response({enabled:true, firebase:{apiKey:'fake'}, tools:['modela-memoria'], purchasesEnabled:false})});
+    const paused = createToolCredits({toolId:'modela-memoria', shared:true, fetchImpl: async () => response(pausedConfig)});
     const sharedConfig = sharedExportsEnabled => ({enabled:true, firebase:{apiKey:'fake'}, tools:['modela-memoria'], sharedExportsEnabled});
     const sharedMissing = createToolCredits({toolId:'modela-memoria', shared:true, fetchImpl: async () => response(sharedConfig())});
     const sharedNull = createToolCredits({toolId:'modela-memoria', shared:true, fetchImpl: async () => response(sharedConfig(null))});
@@ -781,7 +821,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
       sharedMissing: await sharedMissing.open(), sharedNull: await sharedNull.open(), sharedFalse: await sharedFalse.open(),
       directResult, directDelivered, dialogs: document.querySelectorAll('dialog').length,
     };
-  });
+  }, { ...courtesyReferralConfig, exportsPaused: true });
   assert.deepEqual(gates, {disabled:false, paused:false, sharedMissing:false, sharedNull:false, sharedFalse:false, directResult:true, directDelivered:1, dialogs:0});
   await gated.close();
   toolCreditsConfig = sharedEnabledConfig;

@@ -272,8 +272,37 @@ test('news integration preserves the approved shared bundle and uses the existin
     assert.equal(snippet.forbidden[switchedPath], digest);
     expectedPillars[switchedPillar] = digest;
     assert.deepEqual(snippet.pillars, expectedPillars, 'only the medições pillar may change');
-    assert.equal(gate.expected_sha256_previous, previous);
+    assert.ok(measurementHistory.some(entry => entry.expected_sha256 === digest &&
+      entry.expected_sha256_previous === previous),
+    'the first-contact snippet digest must keep its reviewed predecessor in the commercial history');
   }
+
+  // The 2026-12-13 search and proof update again changes only Medições. Its
+  // demonstration link opens the existing public dossier without a form action.
+  const proofKind = 'service-page-snippet-demonstrative-proof';
+  const proofIndex = checkpoints.findIndex(entry => entry.recapture_evidence?.kind === proofKind);
+  assert.ok(proofIndex > snippetIndex && snippetIndex > 0, 'missing the isolated Medições demonstration review');
+  assert.equal(checkpoints.findLastIndex(entry => entry.recapture_evidence?.kind === proofKind), proofIndex);
+  const proof = checkpoints[proofIndex];
+  const proofParent = checkpoints[proofIndex - 1];
+  const evidence = proof.recapture_evidence;
+  const previous = expectedPillars[switchedPillar];
+  const digest = proof.pillars[switchedPillar];
+  assert.equal(proof.baseline_commit, '77a51a35d3c7d89d8c6aafab34eaba7e0ca20fba');
+  assert.equal(evidence.source_commit, proof.baseline_commit);
+  assert.equal(evidence.base_commit, '4bfc3f3cef24bab2eb59e6c8572309a26f6f5f43');
+  assert.equal(proof.previous_baseline_commit, proofParent.baseline_commit);
+  assert.equal(evidence.human_review_claimed, false);
+  assert.equal(previous, 'd86142472389455adfad768f3debca63373a24677533a233ec7184888fc3d6cd');
+  assert.equal(digest, 'afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9');
+  assert.deepEqual(proofParent.pillars, expectedPillars);
+  assert.equal(proofParent.forbidden[switchedPath], previous);
+  assert.deepEqual(evidence.changed_protected_paths, [switchedPath]);
+  assert.deepEqual(evidence.changed_protected_hashes, { [switchedPath]: { previous, current: digest } });
+  assert.deepEqual(proof.forbidden, { ...proofParent.forbidden, [switchedPath]: digest });
+  expectedPillars[switchedPillar] = digest;
+  assert.deepEqual(proof.pillars, expectedPillars, 'only the medições pillar may change');
+  assert.equal(gate.expected_sha256_previous, previous);
   assert.equal(gate.expected_sha256, expectedPillars[switchedPillar]);
   assert.deepEqual(frozen.pillars, expectedPillars, 'no unreviewed pillar may drift');
   for (const [pillar, digest] of Object.entries(expectedPillars)) {

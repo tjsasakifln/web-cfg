@@ -62,8 +62,8 @@
       "mark": "A–A",
       "keywords": "autocad planta baixa arquivo dxf",
       "page": {
-        "title": "Editor de DWG online: abra e edite arquivos CAD",
-        "desc": "Abra DWG ou DXF online grátis, sem cadastro e sem instalar. Edite camadas e medidas no navegador e, ao exportar, converta para DXF, DWG ou versão anterior.",
+        "title": "Abrir DWG online e editar arquivos CAD",
+        "desc": "Abra DWG ou DXF no navegador, sem cadastro. Teste com uma planta de exemplo, confira camadas e medidas, edite e salve uma cópia em DWG ou DXF.",
         "related": [
           "cad-suite",
           "visualizador-step-iges",
@@ -96,8 +96,8 @@
       "mark": "IFC4",
       "keywords": "building information modeling revit openbim visualizador excel",
       "page": {
-        "title": "IFC online grátis para modelos BIM do Revit",
-        "desc": "Abra IFC exportado do Revit ou de outro programa BIM. Confira o modelo em 3D, compare revisões e prepare quantitativos para Excel no navegador.",
+        "title": "Visualizador IFC online para modelos BIM",
+        "desc": "Abra modelos IFC do Revit em 3D no navegador. Teste com um modelo BIM de exemplo, compare revisões e confira os quantitativos exportados para Excel.",
         "related": [
           "ifc-excel",
           "ifc-revisoes"

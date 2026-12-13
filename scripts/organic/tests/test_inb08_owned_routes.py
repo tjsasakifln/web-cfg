@@ -264,12 +264,22 @@ def test_click_origin_articles_match_preserved_baseline():
     (``scripts/site/apply_article_pillar_form.py``). Essas três superfícies
     são mascaradas; título, corpo, fontes, canonical e o resto continuam
     byte a byte iguais ao predecessor imutável preservado pela campanha.
+
+    2026-12-13: a revisão de SEO autoriza uma única troca exata de <title>
+    no artigo do fiscal, com recaptura do seu hash no canário #389.
     """
     for path in CLICK_ORIGIN:
         rel = path.relative_to(ROOT).as_posix()
         base = _base(path)
         live = path.read_bytes()
         assert base != live, "approved presentation amendments must not become their own baseline"
+        if path == CLICK_ORIGIN[2]:
+            evidence = ROOT / "docs/campaigns/2026-12-13-seo-alcance-ferramentas.md"
+            assert evidence.is_file()
+            original_title = "<title>Fiscal não assina medição: o que fazer nas primeiras 48h | CONFENGE</title>".encode("utf-8")
+            approved_title = "<title>Fiscal não assina medição: o que fazer em 48h | CONFENGE</title>".encode("utf-8")
+            assert base.count(original_title) == live.count(approved_title) == 1
+            base = base.replace(original_title, approved_title, 1)
         expected_greetings = (4, 4, 3)[CLICK_ORIGIN.index(path)]
         expected_intake = (1, 1, 0)[CLICK_ORIGIN.index(path)]
         assert len(_BRIDGE_WA.findall(base)) == len(_BRIDGE_WA.findall(live)) == expected_greetings, rel

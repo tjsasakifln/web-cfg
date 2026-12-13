@@ -7,7 +7,14 @@
   "prefill_before": "Ol%C3%A1%2C%20Tiago.",
   "prefill_after": "Ol%C3%A1%2C%20CONFENGE.",
   "prefill_occurrences": 1,
-  "scope": ["institutional_whatsapp_greeting", "shared_navigation", "shared_footer"],
+  "search_title": {
+    "authorized_at": "2026-12-13",
+    "authorization": "docs/campaigns/2026-12-13-seo-alcance-ferramentas.md",
+    "approved_rendered_hash": "3e119c49f05651a25c9d47e6a01f281a394c0226af39daf79a1d466ea9356fee",
+    "before": "Três relógios de reajuste no mesmo instrumento de pavimentação em paralelepípedo | CONFENGE",
+    "after": "Reajuste INCC coluna 35: três referências em São Gonçalo do Piauí"
+  },
+  "scope": ["institutional_whatsapp_greeting", "shared_navigation", "shared_footer", "search_document_title"],
   "new_human_review_claimed": false,
   "preserved": ["immutable_factual_snapshot", "material_approval", "technical_main", "sources", "calculations", "author", "dates", "canonical", "robots", "json_ld", "visible_contextual_cta"]
 }

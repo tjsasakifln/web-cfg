@@ -1066,6 +1066,13 @@
         "title": "Relatório executivo de priorização de licitações | Demonstrativo CONFENGE",
         "description": "Exemplo de relatório para priorizar licitações conforme edital e capacidade da construtora. Consulte o conteúdo e o preço da elaboração sob encomenda."
       },
+      "current_expectation": {
+        "revision_date": "2026-12-13",
+        "content_revision_date": "2026-08-23",
+        "reason": "Revisão exclusiva dos metadados de busca após a auditoria do Ubersuggest. O título mantém relatório demonstrativo e priorização de licitações com 61 caracteres. A data pública de revisão do conteúdo continua vinculada ao demonstrativo.",
+        "title": "Priorização de licitações: relatório demonstrativo | CONFENGE",
+        "description": "Exemplo de relatório para priorizar licitações conforme edital e capacidade da construtora. Consulte o conteúdo e o preço da elaboração sob encomenda."
+      },
       "correction": "Atualizar apenas o título e/ou a descrição na fonte proprietária e projetá-los para as prévias.",
       "acceptance": "Título e descrição correspondem ao conteúdo e aos valores revisados; canonical, corpo, preços, condições e indexabilidade preservados.",
       "validation": "scripts/site/test_search_metadata.py e verificação do HTML publicado",

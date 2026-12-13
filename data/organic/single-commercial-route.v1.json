@@ -148,11 +148,11 @@
         128,
         291
       ],
-      "expected_sha256": "d86142472389455adfad768f3debca63373a24677533a233ec7184888fc3d6cd",
+      "expected_sha256": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
       "expected_sha256_note": "Hash recapturado para a melhoria comercial autorizada da página prioritária, mantendo fatos, fontes, termos, campos, destinos e controles do canário #389.",
-      "expected_sha256_recaptured_at": "2026-12-13T02:05:40Z",
-      "expected_sha256_recapture_reason": "Tráfego orgânico com demanda comercial, 12/12/2026: título e descrição de /medicoes-glosas-obras-publicas/ com o termo \"glosa de pagamento\" das buscas; abertura com a glosa de pagamento e linha de casos atendidos e do que separar para o primeiro contato abaixo dos botões. Preço, prazo, formulário, eventos, destinos, canônica e robots inalterados.",
-      "expected_sha256_previous": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+      "expected_sha256_recaptured_at": "2026-12-13T14:30:25Z",
+      "expected_sha256_recapture_reason": "SEO 13/12/2026, execução autorizada pelo fundador: o título de Medições mantém a consulta glosa de pagamento e o link de apoio na abertura leva ao dossiê demonstrativo já publicado. Os fatos do dossiê, o escopo, o preço, o prazo, o formulário e os destinos de contato seguem a emissão anterior. Sem nova revisão humana alegada.",
+      "expected_sha256_previous": "d86142472389455adfad768f3debca63373a24677533a233ec7184888fc3d6cd",
       "commercial_recapture_history": [
         {
           "recorded_sha256": "b909e81f7326a5677ad2fee40d3e2786ecc72526a3c05b555e37dedb6e90cda6",
@@ -210,6 +210,12 @@
           "expected_sha256_previous": "0c3bd01563eb22f37502fdf97b9342df25cb089c0bcfd00df813dabf325398b5",
           "expected_sha256_recaptured_at": "2026-11-29T04:02:33Z",
           "expected_sha256_recapture_reason": "DEC-B2G 29/11/2026 (fundador): itens 4 e 6. Preço e prazo já publicados de D18, D19 e D22 exibidos nos próprios pilares, sem checkout; duplicatas redirecionadas com 301 e links da análise de reajuste apontados ao destino. Texto técnico, preços, canônicas e robots dos pilares inalterados."
+        },
+        {
+          "expected_sha256": "d86142472389455adfad768f3debca63373a24677533a233ec7184888fc3d6cd",
+          "expected_sha256_previous": "635792e03f7c746281e91943d72b24c73118cd44c35807db8854fe2ff703c939",
+          "expected_sha256_recaptured_at": "2026-12-13T02:05:40Z",
+          "expected_sha256_recapture_reason": "Tráfego orgânico com demanda comercial, 12/12/2026: título e descrição de /medicoes-glosas-obras-publicas/ com o termo \"glosa de pagamento\" das buscas; abertura com a glosa de pagamento e linha de casos atendidos e do que separar para o primeiro contato abaixo dos botões. Preço, prazo, formulário, eventos, destinos, canônica e robots inalterados."
         }
       ]
     }

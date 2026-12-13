@@ -10,15 +10,16 @@ const contract = require('../../netlify/functions/lib/event-contract.cjs');
 const root = resolve(__dirname, '../..');
 const read = path => readFileSync(join(root, path), 'utf8');
 const commerce = contract.getRegistry().events.tool_commerce_step;
-const source = read('assets/js/tool-offers.mjs').replace(/^export /gm, '') + '\n' + read('assets/js/tool-credits.mjs')
-  .replace(/^import .*tool-referral\.mjs';/m, 'const referralFirstTouch = () => undefined; const validReferral = () => false;')
-  .replace(/^import .*tool-offers\.mjs';/m, '')
+const dependencies = ['tool-offers.mjs', 'tool-referral.mjs']
+  .map(name => read('assets/js/' + name).replace(/^export /gm, '')).join('\n');
+const source = dependencies + '\n' + read('assets/js/tool-credits.mjs')
+  .replace(/^import .* from '\.\/tool-(?:referral|offers)\.mjs(?:\?[^']*)?';$/gm, '')
   .replace(/^export /gm, '') + '\nglobalThis.exportFailureReason = exportFailureReason;';
 
 function page(pathname, { tracker, denied = false, optOut = false } = {}) {
   const posts = [], listeners = {}, storage = new Map(denied ? [['confenge_analytics', 'denied']] : []);
   const store = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, String(value)) };
-  const context = { location: { pathname }, crypto: webcrypto, sessionStorage: store, localStorage: store, Blob, URL, Intl,
+  const context = { location: new URL(pathname, 'https://confenge.com.br'), crypto: webcrypto, sessionStorage: store, localStorage: store, Blob, URL, Intl,
     // Just enough DOM for the wallet's export notice.
     document: { addEventListener: (type, fn) => { listeners[type] = fn; }, querySelector: () => null,
       createElement: () => ({ append() {}, setAttribute() {}, remove() {} }), head: { append() {} }, body: { append() {} } },

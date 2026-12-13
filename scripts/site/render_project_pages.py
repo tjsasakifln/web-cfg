@@ -332,7 +332,7 @@ def _figure(figure: dict[str, Any]) -> str:
         return ", ".join(f"{base}-{width}.{ext} {width}w" for width in (560, 840, 1120))
 
     return (
-        f'<figure class="pp-figure"><picture><source type="image/avif" srcset="{esc(srcset("avif"))}" sizes="{sizes}"/>'
+        f'<figure class="pp-figure" id="figura-{esc(figure["asset"])}"><picture><source type="image/avif" srcset="{esc(srcset("avif"))}" sizes="{sizes}"/>'
         f'<img src="{esc(base)}-1120.webp" srcset="{esc(srcset("webp"))}" sizes="{sizes}" width="1120" height="534" '
         f'alt="{esc(figure["alt"])}" decoding="async" fetchpriority="low"/></picture>\n'
         f'<figcaption><strong>{esc(figure["title"])}</strong> · {esc(figure["caption"])} Exemplo demonstrativo.</figcaption></figure>'
@@ -367,10 +367,12 @@ def _render_section(key: str, page: dict[str, Any]) -> str:
         return f'''<section class="pp-section pp-section--soft" id="coordenacao" aria-labelledby="interfaces-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('interfaces_kicker', 'Integração'))}</p><h2 id="interfaces-title">{esc(page['interfaces_title'])}</h2><p>{esc(page['interfaces_intro'])}</p></header><div class="pp-interface-grid">{_interfaces(page)}</div></div></section>'''
     if key == "technical_review":
         review = page["technical_review"]
+        proof = review.get("proof")
+        proof_link = f'<p><a class="pp-text-link" href="{esc(proof["href"])}">{esc(proof["label"])} {_icon("arrow")}</a></p>' if proof else ""
         return f'''<section class="pp-section pp-section--soft" id="criterios-tecnicos" aria-labelledby="criteria-title">
 <span id="demonstracao" aria-hidden="true"></span>
 <div class="pp-container pp-demo"><div><p class="pp-kicker">Critérios técnicos</p>
-<h2 id="criteria-title">{esc(review['title'])}</h2><p>{esc(review['body'])}</p></div>
+<h2 id="criteria-title">{esc(review['title'])}</h2><p>{esc(review['body'])}</p>{proof_link}</div>
 <article class="pp-record" aria-labelledby="technical-review-title"><h3 id="technical-review-title">{esc(review['label'])}</h3>
 <dl>{_readings(review['rows'])}</dl>
 <a class="pp-text-link" href="#entregaveis">{esc(review['link_label'])} {_icon('arrow')}</a>

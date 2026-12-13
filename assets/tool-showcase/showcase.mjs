@@ -1,15 +1,30 @@
-import { referralFirstTouch } from '/assets/js/tool-referral.mjs';
 import { monthlyProOffer } from '/assets/js/tool-offers.mjs';
-
-// Personal codes exist only in the verified-account flow. Public sharing
-// always uses the authored tool URL (never location.href or form values).
-referralFirstTouch();
 
 const walletButton = document.getElementById('meus-creditos');
 // The ordinary share URL is public. A personal reward link is generated only
-// by a verified account, and is advertised only while paid use is available.
+// by a verified account, and is advertised while exports are available.
 const referralEntries = [...document.querySelectorAll('[data-referral-entry]')];
+const contextualReferral = referralEntries.find(entry => entry.dataset.referralKind);
 const isModela = document.getElementById('tool-credits') !== null;
+const referralFragment = '#programa-indicacao';
+const landingHash = location.hash;
+const referralHandoff = walletButton && landingHash.startsWith(referralFragment);
+const incomingReferral = new URLSearchParams(location.search).has('ref');
+
+// Generic guides can show the standard invitation without downloading reward
+// code. The wallet loads it on demand. Incoming codes still get first touch.
+const referralRuntime = incomingReferral || contextualReferral || referralHandoff || isModela
+  ? import('/assets/js/tool-referral.mjs?v=indicacao20261213').then(referral => {
+    if (incomingReferral) referral.referralFirstTouch();
+    return referral;
+  }).catch(() => {
+    if (incomingReferral) {
+      const url = new URL(location.href);
+      url.searchParams.delete('ref');
+      try { history.replaceState(history.state, '', url); } catch {}
+    }
+    return null;
+  }) : null;
 const walletStatus = document.getElementById('meus-creditos-status');
 const exportTerms = [...document.querySelectorAll('[data-tool-export-terms]')];
 let wallet;
@@ -131,28 +146,45 @@ const renderPricing = config => {
     observer.observe(pricing);
   }
 };
-const openSharedReferral = async (entry = referralEntries[0]) => {
-  try { if (await (await sharedWallet()).openReferral()) return; } catch {}
-  const status = entry?.querySelector('[role="status"]') ??
-    entry?.closest('.tool-share')?.querySelector('.tool-share-status');
+const openSharedReferral = async (entry = referralEntries[0], kind = 'catalog') => {
+  try { if (await (await sharedWallet()).openReferral(kind)) return; } catch {}
+  const holder = entry?.matches('a') ? entry.parentElement : entry;
+  let status = holder?.querySelector('[role="status"]') ??
+    entry?.closest('.tool-share')?.querySelector('.tool-share-status') ?? walletStatus;
+  if (!status && holder) {
+    status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    holder.append(status);
+  }
   if (status) status.textContent = 'A conta de créditos está indisponível. Tente novamente.';
 };
-const returning = location.hash === '#meus-creditos';
-const returningToReferral = walletButton && location.hash === '#programa-indicacao';
+const returning = landingHash === '#meus-creditos';
 if (returning) {
-  // Confirm the order through the account. Redirect query values are not payment facts.
-  try { history.replaceState(history.state, '', location.pathname + location.hash); } catch {}
+  // Confirm through the account. Preserve an incoming referral before clearing
+  // checkout query values, which do not confirm payment.
+  const clearReturnQuery = () => {
+    try { history.replaceState(history.state, '', location.pathname + location.hash); } catch {}
+  };
+  if (incomingReferral) referralRuntime.then(clearReturnQuery);
+  else clearReturnQuery();
 }
 
 if (walletButton || referralEntries.length || exportTerms.length) {
   fetch('/api/web/tool-credits?op=config', { headers: { Accept: 'application/json' } })
     .then(response => response.ok ? response.json() : null)
-    .then(config => {
+    .then(async config => {
       renderPricing(config);
       const sharedEnabled = config?.enabled === true && config.sharedExportsEnabled === true
         && Array.isArray(config.tools) && config.tools.includes('modela-memoria');
       const modelaEnabled = isModela && config?.enabled === true
         && Array.isArray(config.tools) && config.tools.includes('modela-memoria');
+      const referralsEnabled = (sharedEnabled || modelaEnabled) && config.exportsPaused !== true;
+      const referral = await referralRuntime;
+      const referralKindFor = entry => {
+        const kind = entry?.dataset.referralKind;
+        return referral && Object.hasOwn(referral.referralDestinations, kind) ? kind : 'catalog';
+      };
+      const toolReferralKind = referralKindFor(contextualReferral);
       if (sharedEnabled || modelaEnabled) {
         const single = oneTimePackages(config).find(pack => pack.credits === 1);
         const price = single && new Intl.NumberFormat('pt-BR', {
@@ -187,14 +219,15 @@ if (walletButton || referralEntries.length || exportTerms.length) {
               }
             });
           }
-          if (config.purchasesEnabled === true && config.exportsPaused !== true) {
+          if (referralsEnabled) {
             const offer = document.createElement('span');
             offer.className = 'tool-referral-summary';
             const heading = document.createElement('strong');
-            heading.textContent = 'Ganhe 1 crédito cortesia por indicação.';
+            heading.textContent = 'Ganhe créditos por indicação.';
             const link = document.createElement('a');
             const isolated = globalThis.crossOriginIsolated === true;
-            link.href = isModela && !isolated ? '#programa-indicacao' : '/ferramentas/#programa-indicacao';
+            const kind = isModela ? 'modela' : toolReferralKind;
+            link.href = isModela && !isolated ? referralFragment : '/ferramentas/' + (referral?.referralHash(kind) ?? referralFragment);
             if (isolated) {
               link.target = '_blank';
               link.rel = 'noopener';
@@ -202,12 +235,12 @@ if (walletButton || referralEntries.length || exportTerms.length) {
             link.textContent = 'Pegar meu link de indicação';
             const status = document.createElement('span');
             status.setAttribute('role', 'status');
-            offer.append(heading, ' Quando o indicado fizer a primeira exportação, mesmo de cortesia, você ganha 1 crédito para exportar sem pagar. ', link, status);
+            offer.append(heading, ' Quando a nova conta indicada fizer a primeira exportação, mesmo de cortesia, você recebe 1 crédito. ', link, status);
             link.addEventListener('click', event => {
               if (isolated) return;
               event.preventDefault();
               if (isModela) referralEntries[0]?.querySelector('a')?.click();
-              else openSharedReferral(offer);
+              else openSharedReferral(offer, kind);
             });
             notice.append(offer);
           }
@@ -222,19 +255,25 @@ if (walletButton || referralEntries.length || exportTerms.length) {
         walletButton.addEventListener('click', openWallet);
         if (returning) openWallet();
       }
-      if (config?.enabled === true && config?.purchasesEnabled === true &&
-          Array.isArray(config.tools) && config.tools.includes('modela-memoria')) {
+      if (referralsEnabled) {
         const sharedReferralEnabled = config.sharedExportsEnabled === true && !isModela;
         referralEntries.forEach(entry => {
           if (!isModela && !sharedReferralEnabled) return;
           entry.hidden = false;
           if (!sharedReferralEnabled) return;
-          entry.querySelector('a[href$="#programa-indicacao"]')?.addEventListener('click', (event) => {
+          const trigger = entry.matches('a') ? entry : entry.querySelector('a[href*="#programa-indicacao"]');
+          if (globalThis.crossOriginIsolated === true && trigger) {
+            trigger.target = '_blank';
+            trigger.rel = 'noopener';
+            return;
+          }
+          trigger?.addEventListener('click', (event) => {
             event.preventDefault();
-            openSharedReferral(entry);
+            openSharedReferral(entry, referralKindFor(entry));
           });
         });
-        if (sharedReferralEnabled && returningToReferral) openSharedReferral();
+        const returningReferralKind = referralHandoff && referral?.referralKindFromHash(landingHash);
+        if (sharedReferralEnabled && returningReferralKind) openSharedReferral(referralEntries[0], returningReferralKind);
       }
     }).catch(() => {
       pricingUnavailable('Não foi possível consultar os preços agora. Atualize a página ou tente novamente mais tarde.');

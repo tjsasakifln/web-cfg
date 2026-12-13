@@ -218,11 +218,14 @@ def share_panel(path: str, title: str, key: str, related: list[dict], fragment: 
     if fragment:
         heading = "Compartilhe o exemplo da ferramenta"
         text = "Seu colega recebe um link para experimentar com dados de demonstração. O seu trabalho fica no seu dispositivo."
-    referral_path = (
-        "/avaliacao-imoveis-urbanos/inferencia/#programa-indicacao"
-        if key == "modela" else f"{HUB}#programa-indicacao"
-    )
+    direct_referral = key in {"dwg", "bim"}
+    referral_kind = f' data-referral-kind="{key}"' if direct_referral else ""
+    if key == "modela":
+        referral_path = "/avaliacao-imoveis-urbanos/inferencia/#programa-indicacao"
+    else:
+        referral_path = f"{HUB}#programa-indicacao" + (f"-{key}" if direct_referral else "")
     referral_heading = "Indique e continue exportando sem pagar" if paid_export else "Ganhe créditos por indicação"
+    referral_label = "Gerar link pessoal desta ferramenta" if direct_referral else "Gerar meu link de indicação"
     return f'''<section class="tool-share container" aria-labelledby="tool-share-title" data-tool-share data-share-title="{escape(title)}">
 <h2 id="tool-share-title">{heading}</h2>
 <p>{text}</p>
@@ -234,10 +237,10 @@ def share_panel(path: str, title: str, key: str, related: list[dict], fragment: 
 </div>
 <label class="tool-share-manual" hidden>Link da ferramenta<input type="text" value="{escape(copy_url)}" readonly data-share-url></label>
 <p class="tool-share-status" role="status"></p>
-<aside id="programa-indicacao" class="tool-referral-entry" data-referral-entry hidden aria-label="Programa de indicação">
+<aside id="programa-indicacao" class="tool-referral-entry" data-referral-entry{referral_kind} hidden aria-label="Programa de indicação">
 <h3>{referral_heading}</h3>
 <p>Compartilhe seu link pessoal. Quando um colega indicado criar a conta e fizer a primeira exportação, mesmo de cortesia, você ganha 1 crédito para usar nas ferramentas sem pagar. Até 5 créditos por mês.</p>
-<a href="{referral_path}" {cta_attrs('tool-referral-entry-' + key, 'tool_share')}>Gerar meu link de indicação</a>
+<a href="{referral_path}" {cta_attrs('tool-referral-entry-' + key, 'tool_share')}>{referral_label}</a>
 <a href="/termos-de-uso/#creditos-ferramentas">Ver as regras</a>
 </aside>
 {f'<div class="tool-share-related">{more}</div>' if more else ''}
@@ -301,7 +304,7 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
     css = f"{CSS}\n{HUB_CSS}" if path == HUB else ROUTE_CSS.get(path, CSS)
     if path == HUB or key in SOFTWARE_CONTEXT:
         css += '\n<link rel="stylesheet" href="/assets/engineering-software.css"/>'
-    js = JS.replace("showcase.mjs", "showcase.mjs?v=credits20261130") if path == HUB else JS
+    js = JS.replace("showcase.mjs", "showcase.mjs?v=indicacao20261213") if path in {HUB, "/cad/", "/bim/"} else JS
     tags += [meta_tags(path, title, desc, key), css, js]
     return marker(head + "</head>", "head", "\n".join(tags), "</head>") + rest
 
@@ -382,6 +385,10 @@ def catalogue(html: str, data: dict) -> str:
         "DWG", "DXF", "STEP", "IGES", "IFC", "SHP", "GEOJSON", "PDF", "DOCX",
         "XLSX", "CSV", "JPEG", "WEBP", "SVG", "JSON", "TXT",
     ])
+    referral_anchors = "".join(
+        f'<span id="programa-indicacao-{kind}" aria-hidden="true"></span>'
+        for kind in ("dwg", "bim", "planilhas")
+    )
     main = f'''<main id="conteudo" class="tool-showcase">
 <nav class="breadcrumbs container ts-crumb" aria-label="Navegação estrutural"><ol><li><a href="/">Início</a><span aria-hidden="true">/</span></li><li aria-current="page">Ferramentas</li></ol></nav>
 <header class="ts-hero"><div class="container ts-hero-inner">
@@ -389,7 +396,7 @@ def catalogue(html: str, data: dict) -> str:
 <p class="eyebrow">CONFENGE · Ferramentas grátis</p>
 <h1>Ferramentas de engenharia <span>para começar grátis.</span></h1>
 <p data-tool-job>Edite plantas, abra modelos, prepare mapas e confira orçamentos no navegador. Teste com um exemplo ou use seu próprio arquivo.</p>
-<div class="ts-hero-actions"><a class="button button-primary" href="/ferramentas/planilhas/" {cta_attrs('tool-catalog-planilhas', 'tool_intro')}>Abrir planilhas de engenharia</a><a class="ts-hero-link" href="#ts-browser-title" {cta_attrs('tool-catalog-start', 'tool_intro')}>Buscar outras ferramentas</a><button type="button" class="ts-hero-link" id="meus-creditos" hidden>Minha conta e créditos</button></div>
+<div class="ts-hero-actions"><a class="button button-primary" href="/ferramentas/planilhas/" {cta_attrs('tool-catalog-planilhas', 'tool_intro')}>Abrir planilhas de engenharia</a><a class="ts-hero-link" href="#ts-browser-title" {cta_attrs('tool-catalog-start', 'tool_intro')}>Buscar outras ferramentas</a><button type="button" class="ts-hero-link" id="meus-creditos" hidden>Minha conta e créditos</button><a class="ts-hero-link" href="/ferramentas/#programa-indicacao" data-referral-entry hidden {cta_attrs('tool-catalog-indicar', 'tool_intro')}>Ganhar créditos por indicação</a></div>
 <p id="meus-creditos-status" role="status"></p>
 {export_terms(public_intro=True)}
 </div>
@@ -413,7 +420,7 @@ def catalogue(html: str, data: dict) -> str:
 <li><strong>2. Exporte pela primeira vez</strong><p>Entre e confirme seu e-mail para usar suas 2 exportações grátis por mês. As cortesias renovam todo mês, não acumulam e são compartilhadas entre as ferramentas.</p></li>
 <li><strong>3. Exporte novamente com créditos</strong><p>Cada exportação de resultado após a cortesia usa 1 crédito do mesmo saldo. Os projetos editáveis identificados como gratuitos continuam livres. Créditos avulsos não vencem. Você só precisa de saldo quando quiser emitir outro arquivo por créditos.</p></li>
 </ol>
-<p><a href="/conteudos/ferramentas-gratis-creditos-indicacao/">Como usar as ferramentas grátis e ganhar créditos por indicação</a></p>
+<p>{referral_anchors}<a href="/conteudos/ferramentas-gratis-creditos-indicacao/">Como usar as ferramentas grátis e ganhar créditos por indicação</a></p>
 <div class="ts-pricing-heading" id="precos-exportacao"><div><h3>Quanto custa exportar depois da cortesia?</h3><p>Para exportar só de vez em quando, créditos avulsos não exigem assinatura.</p></div><a href="/termos-de-uso/#creditos-ferramentas">Condições de uso dos créditos</a></div>
 <p class="ts-pricing-status" data-credit-pricing-status role="status">As opções de compra aparecem aqui quando estão disponíveis. Você pode continuar usando as ferramentas sem comprar.</p>
 <noscript><p>Ative o JavaScript para consultar preços disponíveis e abrir a carteira. As condições de uso dos créditos podem ser lidas sem JavaScript.</p></noscript>

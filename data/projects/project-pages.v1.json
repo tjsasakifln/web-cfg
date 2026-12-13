@@ -291,7 +291,7 @@
       "route": "/projetos/estruturas/",
       "parent": "/projetos/",
       "breadcrumb": "Estruturas",
-      "title": "Projeto estrutural e fundações para obras",
+      "title": "Projeto estrutural: cálculo de estruturas e fundações",
       "description": "Solicite proposta de projeto estrutural em concreto ou aço. Fundações, memória de cálculo e detalhamento são definidos conforme a fase da obra.",
       "eyebrow": "Prática de estruturas",
       "h1": "Projeto estrutural para obra nova ou intervenção",
@@ -1676,7 +1676,7 @@
         "title": "Viga e pilar em corte",
         "caption": "Barras longitudinais e estribos mais próximos junto ao apoio."
       },
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-13",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
@@ -1684,10 +1684,10 @@
       "description": "Projeto estrutural de concreto armado com cálculo, formas, armações e fundações. Coordenação com arquitetura e instalações, conforme a fase contratada.",
       "eyebrow": "Projeto estrutural",
       "h1": "Projeto estrutural de concreto armado, do cálculo ao detalhamento.",
-      "lead": "A CONFENGE desenvolve o cálculo e o detalhamento de lajes, vigas, pilares, escadas e fundações em concreto armado. Formas, armações e memórias registram a solução e suas interfaces com arquitetura, instalações e execução.",
+      "lead": "A CONFENGE dimensiona lajes, vigas, pilares, escadas e fundações em concreto armado. Você recebe plantas de forma, detalhamento de armaduras e memória de cálculo, com as passagens das instalações coordenadas com a arquitetura.",
       "summary": "Formas, armaduras e memórias compartilham geometria, materiais e critérios de projeto. O detalhamento considera regiões críticas, interferências e condições de execução para orientar o trabalho da equipe de obra.",
       "cta": "Solicitar proposta",
-      "hero_note": "Informe o tipo de obra e a fase necessária. A arquitetura e a sondagem disponíveis ajudam a definir a proposta e os dados que precisam ser obtidos.",
+      "hero_note": "Para preparar a proposta, envie o local, a fase e a arquitetura disponível. Se já tiver sondagem, envie também.",
       "technical_panel": {
         "label": "Concreto armado",
         "title": "Análise estrutural e detalhamento coerentes.",
@@ -1796,7 +1796,11 @@
             "value": "ABNT NBR 6118 para estruturas de concreto, NBR 6120 para ações, NBR 6122 para fundações e NBR 6123 para vento, aplicadas conforme o objeto."
           }
         ],
-        "link_label": "Ver o conteúdo das entregas"
+        "link_label": "Ver o conteúdo das entregas",
+        "proof": {
+          "href": "#figura-viga-armada",
+          "label": "Ver a viga e o pilar em corte, com o detalhamento das armaduras"
+        }
       },
       "method_title": "Do sistema resistente às peças executivas.",
       "method_intro": "O detalhamento conserva o vínculo com as hipóteses do modelo e com as decisões de coordenação.",
@@ -1938,7 +1942,7 @@
     },
     {
       "id": "steel-structure",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-13",
       "route": "/projeto-estrutura-metalica/",
       "parent": "/projetos/",
       "breadcrumb": "Estrutura metálica",
@@ -1946,10 +1950,10 @@
       "description": "Projeto de estrutura metálica para galpões, coberturas, mezaninos e estruturas industriais. Cálculo, ligações, desenhos e interfaces de fabricação e montagem.",
       "eyebrow": "Projeto estrutural",
       "h1": "Projeto de estrutura metálica com cálculo e detalhamento.",
-      "lead": "A CONFENGE elabora projetos de estruturas metálicas para galpões, coberturas, mezaninos, passarelas e estruturas industriais. O trabalho relaciona estabilidade, perfis, ligações e desenhos às condições de fabricação e montagem.",
+      "lead": "Para galpões, coberturas, mezaninos e estruturas industriais, a CONFENGE dimensiona perfis, ligações e bases. Os desenhos de conjunto e os detalhes contratados orientam as interfaces com a fundação, o fabricante e o montador.",
       "summary": "O projeto coordena o comportamento da estrutura com ligações, apoios e condições de montagem. As peças de entrega são definidas conforme a divisão de responsabilidades entre projeto estrutural e detalhamento de fabricação.",
       "cta": "Solicitar proposta",
-      "hero_note": "Conte o uso da estrutura, os vãos e o local da obra, mesmo com dados iniciais parciais. Definimos a fase e o nível de detalhamento na proposta.",
+      "hero_note": "Informe o uso, os vãos que precisa vencer, a cidade e, se já souber, as cargas de equipamentos. A proposta define o que entra no projeto e no detalhamento de fabricação.",
       "technical_panel": {
         "label": "Estruturas metálicas",
         "title": "Estabilidade, ligações e montagem.",
@@ -2058,7 +2062,11 @@
             "value": "ABNT NBR 8800 para perfis laminados e soldados, NBR 14762 para perfis formados a frio e NBR 6120 e NBR 6123 para ações e vento."
           }
         ],
-        "link_label": "Ver o conteúdo das entregas"
+        "link_label": "Ver o conteúdo das entregas",
+        "proof": {
+          "href": "/entregas/#entregas-plate-cap",
+          "label": "Ver a prancha demonstrativa de peças de um projeto"
+        }
       },
       "method_title": "Conceber para resistir, fabricar e montar.",
       "method_intro": "O desenvolvimento mantém compatíveis o modelo analítico, as ligações e a realidade de produção.",

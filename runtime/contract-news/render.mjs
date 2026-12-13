@@ -22,7 +22,7 @@ export const sortedArticles = articles => [...articles].sort((a, b) => Date.pars
 // Títulos até 65 caracteres levam a marca; nos maiores o Google já mostra o nome do site e a marca só empurraria o assunto para o corte.
 export const TITLE_LIMIT = 65;
 export const documentTitle = title => (title + ' | CONFENGE').length <= TITLE_LIMIT ? title + ' | CONFENGE' : title;
-// Short search titles for the news routes flagged in the 09/12/2026 audit.
+// Short search titles for news routes flagged in the December 2026 audits.
 // Match both slug and published headline so a later editorial change expires the
 // override. Other stories keep their full headline instead of automatic truncation.
 const SEARCH_TITLE_OVERRIDES = new Map([
@@ -73,6 +73,30 @@ const SEARCH_TITLE_OVERRIDES = new Map([
   ['valor-do-contrato-de-pavimentacao-em-boa-hora-b15bf8977a930230', [
     'Pavimentação de Boa Hora tem valores divergentes no contrato e no PNCP',
     'Pavimentação em Boa Hora: valor do contrato diverge do PNCP',
+  ]],
+  ['canalizacao-de-aguas-pluviais-em-votupoca-barueri-7c36f2264f52b3fc', [
+    'Barueri contrata drenagem em Votupoca com uma fase vinculada ao Novo PAC',
+    'Barueri: drenagem em Votupoca tem fase ligada ao Novo PAC',
+  ]],
+  ['compra-de-livros-didaticos-da-atica-para-os-anos-iniciais-060121bf1127711d', [
+    'FNDE contrata livros da Editora Ática com prazos de entrega por destino',
+    'FNDE contrata livros da Ática com prazos por destino',
+  ]],
+  ['credenciamento-para-obras-em-predios-nos-municipios-do-ciminas-198fcc3a3973880f', [
+    'CIMINAS credencia Vidi para reformar e ampliar prédios sob demanda',
+    'CIMINAS credencia Vidi para obras em prédios sob demanda',
+  ]],
+  ['obras-de-drenagem-no-riacho-veremos-e-no-rio-poti-242ea32eb733ae3b', [
+    'Crateús contrata duas etapas de drenagem no Riacho Veremos e no Rio Poti',
+    'Crateús contrata drenagem no Riacho Veremos e no Rio Poti',
+  ]],
+  ['projetos-e-construcao-da-nova-sede-administrativa-do-ipiranga-73e3d1ac95b70d6e', [
+    'Nova sede do Ipiranga tem prazo de obra condicionado à aprovação dos projetos',
+    'Prazo da sede do Ipiranga depende da aprovação dos projetos',
+  ]],
+  ['projetos-e-obras-de-abastecimento-de-agua-em-viseu-0daf3a1ff9bf5073', [
+    'Viseu contrata projetos e obras para implantar sistema de abastecimento de água',
+    'Viseu contrata projetos e obras para abastecimento de água',
   ]],
 ]);
 function articleSearchTitle(article) {
