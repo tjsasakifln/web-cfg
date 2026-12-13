@@ -356,13 +356,13 @@ async function assertOversizeMobileProposal() {
     await page.select('#rp-terrain', 'flat-or-gentle');
     await page.tap('#rp-estrutura');
     await page.tap('[data-deadline="45"]');
-    await setInput(page, '#rp-area', 250);
+    await setInput(page, '#rp-area', 1000);
     assert.equal(await page.$eval('#rp-building-type', node => node.value), 'new-residential');
     assert.match(await contents(page, '#rp-review-button'), /Revisar minha contratação/,
       'the standard path stays available at the published area cap');
     assert.match(await contents(page, '#rp-total'), /R\$/);
 
-    await setInput(page, '#rp-area', 282);
+    await setInput(page, '#rp-area', 1000.01);
     assert.match(await contents(page, '#rp-review-button'), /Solicitar proposta para meu caso/);
     assert.equal((await contents(page, '#rp-total')).trim(), 'Sob proposta');
     assert.equal(await page.$eval('#rp-payment-availability', node => node.hidden), true);
@@ -370,11 +370,11 @@ async function assertOversizeMobileProposal() {
     await page.$eval('#mensagem', (node, value) => { node.value = value; }, notes);
     await page.tap('#rp-review-button');
     await page.waitForFunction(() => document.activeElement?.id === 'nome');
-    assert.match(await contents(page, '#rp-eligibility'), /área fora de 50 a 250 m²/);
+    assert.match(await contents(page, '#rp-eligibility'), /área fora de 50 a 1\.000 m²/);
     assert.equal(await page.$eval('#nome', node => Boolean(node.closest('#contato-projetos'))), true);
     assert.equal(await page.$eval('#project_kind', node => node.value), 'custom');
     const message = await page.$eval('#mensagem', node => node.value);
-    for (const expected of [/Área construída: 282\s*m²/, /Pavimentos: 2 pavimentos/, /Casa nova unifamiliar/,
+    for (const expected of [/Área construída: 1\.000,01\s*m²/, /Pavimentos: 2 pavimentos/, /Casa nova unifamiliar/,
       /Plano ou declividade suave/, /Disciplinas: Projeto arquitetônico, Projeto estrutural/, /Prazo desejado: 45 dias/]) {
       assert.match(message, expected);
     }
@@ -406,7 +406,7 @@ async function assertOversizeMobileProposal() {
     assert.equal(callCount('service-checkout'), initialCheckouts);
     assert.equal(creates, initialOrders);
     assert.deepEqual(posts.filter(url => url !== `${base}/api/web/collect`), [],
-      'a 282 m² proposal must not send a lead, quote or checkout before the buyer submits');
+      'an out-of-scope proposal must not send a lead, quote or checkout before the buyer submits');
     checks.push('282m2-mobile-outside-area-cap-prepares-context-without-submission-or-checkout');
   } finally { await page.close(); }
 }

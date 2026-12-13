@@ -21,6 +21,12 @@ No coletor próprio, as duas janelas tiveram eventos gravados em todos os 28 dia
 
 No armazenamento de recibos do site, a janela recente trouxe um pedido real com entrada em Profissionais e três em Projetos prontos, além de 57 provas sintéticas excluídas da contagem de pedidos reais nessa última rota. Esses recibos sustentam a preservação das entradas comerciais. A situação no Warmbly não foi consultada para esse recorte de metadados e rotas.
 
+## Complemento solicitado para Projetos prontos
+
+Na revisão do PR #1013, o fundador solicitou o aviso por e-mail para a qualificação dos pedidos e a contratação online até 1.000 m². A caixa operacional recebeu todos os três avisos anteriores. Dois estavam no spam e foram movidos para a caixa de entrada. O novo aviso tem assunto próprio e direciona ao painel autenticado com o protocolo. Os dados de contato e a mensagem ficam disponíveis na aba Projetos prontos.
+
+A produção já tinha checkout ativo com o teto de 250 m². A oferta revisada permite de 50 a 1.000 m² no mesmo enquadramento de residência unifamiliar nova até dois pavimentos e nas tarifas e prazos vigentes. Orçamentos novos são vinculados à revisão atual das condições. Pedidos já gravados continuam com os valores e as condições que o comprador aceitou. A prova de publicação é a disponibilidade e o orçamento no limite. Os ensaios de checkout usam um provedor controlado.
+
 ## Alterações e verificação
 
 - A autorização do título de busca da Lei 14.133 cobre a substituição exata registrada em `data/editorial/search-title-amendment.v1.json`. O renderer verifica o hash material vigente, o original aprovado e a decisão editorial válida. A aprovação original, a prévia revisada, a manchete, o texto, as fontes, os dispositivos, os dados estruturados e a canônica continuam sendo os da versão editorial.

@@ -10,7 +10,7 @@ e automação. A primeira evidência foi obtida na própria sessão, sem pagamen
 
 A oferta é a elaboração sob encomenda descrita em
 [`service-offer.v1.json`](../../data/projects-ready/service-offer.v1.json),
-versão `2026-11-12-v1`. A seleção e o preço são validados por
+versão `2026-12-13-v2`. A seleção e o preço são validados por
 [`service-policy.cjs`](../../runtime/project-commerce/service-policy.cjs).
 Este registro descreve os formatos aceitos; não cria outro catálogo, desconto,
 preço contratual ou produto de arquivo.
@@ -46,7 +46,7 @@ contratação segundo a área e o prazo escolhidos e fixa o resumo aceito.
 | Quatro disciplinas | Arquitetônico + estrutural + elétrico + hidrossanitário | R$ 4.472,00 |
 
 As mesmas 15 seleções aceitam qualquer prazo inteiro de 15 a 90 dias e área de
-50 a 250 m², com até duas casas decimais. Cada disciplina mantém o mínimo
+50 a 1.000 m², com até duas casas decimais. Cada disciplina mantém o mínimo
 correspondente a até 100 m². O fator de prazo é `0,85 + 13,5 / dias`, aplicado
 por item, com arredondamento monetário antes da soma. Não há desconto de pacote.
 

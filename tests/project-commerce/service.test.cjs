@@ -80,7 +80,7 @@ test('pricing is transparent, per-discipline, monotone for all supported deadlin
   assert.equal(quote({ ...selection(), deadlineDays: 90 }, offer).amountCents, 416000);
   assert.equal(quote(selection(), offer).amountCents, 447200);
   assert.equal(quote({ ...selection(), deadlineDays: 15 }, offer).amountCents, 728000);
-  for (const areaM2 of [50, 50.01, 100, 100.37, 250]) {
+  for (const areaM2 of [50, 50.01, 100, 100.37, 250, 282, 999.99, 1000]) {
     let previous = Infinity;
     for (let deadlineDays = 15; deadlineDays <= 90; deadlineDays++) {
       const q = quote({ ...selection(), areaM2, deadlineDays }, offer);
@@ -122,7 +122,7 @@ test('production cannot reuse a test environment token and a mismatched seller c
 test('out-of-scope inputs, price tampering, stale terms and missing consent cannot create charges', async t => {
   const s = setup(t);
   for (const alteration of [{ amountCents: 1 }, { currency: 'USD' }, { status: 'paid' },
-    { areaM2: 251 }, { areaM2: 100.001 }, { deadlineDays: 14 }, { deadlineDays: 91 },
+    { areaM2: 1000.01 }, { areaM2: 100.001 }, { deadlineDays: 14 }, { deadlineDays: 91 },
     { deadlineDays: 15.5 }, { floors: 3 }, { terrain: 'steep' }, { buildingType: 'renovation' },
     { disciplines: [] }, { disciplines: ['eletrica', 'eletrica'] }, { disciplines: ['solar'] },
     { acceptedTerms: false }, { consent: false }, { termsHash: 'a'.repeat(64) }]) {
@@ -150,8 +150,30 @@ test('concurrent replays persist before charging, preserve terms and authorize o
   assert.equal((await s.app.api(s.event('service-checkout', { ...input, areaM2: 110 }))).statusCode, 409);
   s.config.purchasesEnabled = false;
   s.offer.version = '2026-11-12-v2';
+  s.offer.terms.version = '2026-11-12-v2';
+  s.offer.terms.text += '\nRevisão posterior para novos pedidos.';
   const replay = decoded(await s.app.api(s.event('service-checkout', input)));
   assert.equal(replay.id, order.id); assert.equal(replay.amountCents, order.amountCents);
+  assert.equal(replay.termsVersion, order.termsVersion);
+  assert.equal(replay.termsHash, order.termsHash);
+});
+
+test('the regular checkout starts at the inclusive 1000 square metre boundary', async t => {
+  const s = setup(t);
+  const selectionAtCap = { ...selection(), areaM2: 1000, deadlineDays: 15, floors: 2 };
+  const quoteResponse = await s.app.api(s.event('service-quote', selectionAtCap));
+  assert.equal(quoteResponse.statusCode, 200);
+  const priced = decoded(quoteResponse);
+  assert.equal(priced.amountCents, 7_280_000);
+  const response = await s.app.api(s.event('service-checkout', {
+    ...s.input(), ...selectionAtCap, quoteHash: priced.quoteHash,
+  }));
+  assert.equal(response.statusCode, 201);
+  const order = decoded(response);
+  assert.equal(order.areaM2, 1000);
+  assert.equal(order.amountCents, priced.amountCents);
+  assert.equal(order.status, 'pending');
+  assert.equal(s.counts().creates, 1);
 });
 
 test('the exact reviewed quote prevents price changes without a version bump from silently changing the charge', async t => {

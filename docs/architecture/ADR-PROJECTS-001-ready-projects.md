@@ -100,6 +100,16 @@ Reutiliza os adaptadores de autenticação e Mercado Pago; flags, coleções,
 catálogo, termos e permissões de projetos são independentes de créditos das
 ferramentas. Nenhuma compra das ferramentas é ativada por esta decisão.
 
+## Emenda de 13/12/2026 para a contratação automática
+
+A partir de 13/12/2026, por solicitação expressa do fundador, o limite da
+contratação automática de elaboração sobe para 1.000 m² de área construída
+total na revisão `2026-12-13-v2`. A faixa começa em 50 m² e aplica os prazos
+de 15 a 90 dias, as tarifas e os mínimos por disciplina do contrato vigente.
+A verificação inicial de documentação e enquadramento acompanha cada pedido.
+Cada contratação existente conserva o orçamento e as condições que aceitou.
+O canal de proposta específica segue disponível para demandas fora de escopo.
+
 ## Aprovação por produto
 
 A publicação paga requer um produto real, documentação de origem e direitos,

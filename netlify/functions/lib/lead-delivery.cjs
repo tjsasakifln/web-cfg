@@ -17,6 +17,7 @@ const {
 } = require("./inbound-handoff.cjs");
 
 const NATIVE_OPS_EMAIL = "native_ops_email_v1";
+const READY_PROJECT_OPS_TEMPLATE = "ready_project_ops_email_v1";
 
 function nativeOpsEmailConfigured(env = process.env) {
   return (
@@ -452,12 +453,15 @@ async function deliverResendEmail(record, { env = process.env } = {}) {
     return { channel: "email", status: "skipped", reason: "not_configured" };
   }
 
-  // The native operator alert is intentionally not a forwarded form. Never
-  // include visitor data or a Reply-To, even on provider retry.
-  const subject = (nativeOps
+  const projectAlert = record.ops_alert_template === READY_PROJECT_OPS_TEMPLATE;
+  const subject = (projectAlert
+    ? `Novo pedido de projeto residencial · CONFENGE · ${record.lead_id}`
+    : nativeOps
     ? `Novo pedido no formulário CONFENGE · ${record.lead_id}`
     : `Lead CONFENGE [${record.jornada}] ${record.estagio} · ${record.lead_id}`).slice(0, 120);
-  const text = nativeOps
+  const text = projectAlert
+    ? `Uma solicitação de projeto residencial está disponível para qualificação.\n\nProtocolo: ${record.lead_id}\nConsulte o contato e o pedido no painel autenticado: https://confenge.com.br/ops/#projetos-prontos`
+    : nativeOps
     ? `Um pedido foi registrado pelo site CONFENGE.\nProtocolo: ${record.lead_id}\nAbra a fila autenticada para consultar: https://confenge.com.br/ops/`
     : [
     `Protocolo: ${record.lead_id}`,
@@ -500,7 +504,7 @@ async function deliverResendEmail(record, { env = process.env } = {}) {
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: nativeOps ? undefined : record.email || undefined,
+        reply_to: nativeOps || projectAlert ? undefined : record.email || undefined,
         subject,
         text,
       }),
@@ -904,6 +908,7 @@ async function reconcileEmailDeliveries(store, { now = new Date(), limit = 20, e
 
 module.exports = {
   NATIVE_OPS_EMAIL,
+  READY_PROJECT_OPS_TEMPLATE,
   nativeOpsEmailConfigured,
   nativeOpsEmailEnabled,
   verifyTurnstile,

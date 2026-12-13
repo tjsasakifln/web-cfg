@@ -367,6 +367,7 @@
  $("panel-" + btn.dataset.tab).classList.add("active");
  });
  });
+ if (location.hash === "#projetos-prontos") document.querySelector('[data-tab="projects"]').click();
 
  async function load() {
  showErr("");
@@ -507,8 +508,10 @@
      cell([project.city && project.uf ? project.city + "/" + project.uf : "Município não informado",
        project.lot_width_m && project.lot_depth_m ? project.lot_width_m + " × " + project.lot_depth_m + " m" : "Dimensões não informadas",
        lotLabels[project.lot_status] || "Posse não informada", "Dormitórios: " + (project.bedrooms === "unknown" ? "Não informado" : project.bedrooms || "Não informado"),
-       buildLabels[project.build_when] || "Prazo não informado"].join("\n"));
-     const action = cell((projectStages[lead.commercial_stage] || lead.commercial_stage || "Recebido") + "\n" + (lead.received_at || ""));
+       buildLabels[project.build_when] || "Prazo não informado",
+       lead.mensagem].filter(Boolean).join("\n"));
+     const action = cell([projectStages[lead.commercial_stage] || lead.commercial_stage || "Recebido",
+       lead.received_at, lead.lead_id].filter(Boolean).join("\n"));
      const button = document.createElement("button"); button.type = "button"; button.className = "secondary"; button.textContent = "Atualizar atendimento";
      button.addEventListener("click", () => { $("stage-id").value = lead.lead_id; $("stage-received").value = ""; document.querySelector('[data-tab="leads"]').click(); $("stage-id").focus(); });
      action.append(document.createElement("br"), button); $("projects-body").append(row);

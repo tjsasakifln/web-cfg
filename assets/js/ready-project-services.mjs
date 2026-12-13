@@ -178,14 +178,15 @@ if (form) {
       return { kind: 'input', field: 'rp-area', message: 'Informe a área construída total para continuar.' };
     }
     const conditions = [];
-    if (selection.areaM2 < pricing.areaMin || selection.areaM2 > pricing.areaMax) conditions.push(`área fora de ${pricing.areaMin} a ${pricing.areaMax} m²`);
+    const areaRange = `${number(pricing.areaMin)} a ${number(pricing.areaMax)} m²`;
+    if (selection.areaM2 < pricing.areaMin || selection.areaM2 > pricing.areaMax) conditions.push(`área fora de ${areaRange}`);
     if (![1, 2].includes(selection.floors)) conditions.push('outro número de pavimentos');
     if (selection.buildingType !== 'new-residential') conditions.push('reforma ou outro tipo de obra');
     if (selection.terrain === 'other') conditions.push('terreno inclinado, com contenções ou ainda não definido');
     if (conditions.length) return { kind: 'scope', message: `Sua seleção inclui: ${conditions.join('; ')}. Vamos preparar uma proposta para essas condições. Continue no botão abaixo.` };
     if (!selection.disciplines.length) return { kind: 'input', field: 'rp-arquitetura', message: 'Selecione ao menos uma disciplina para calcular seu projeto.' };
     if (!selection.terrain) return { kind: 'input', field: 'rp-terrain', message: 'Selecione as condições do terreno para revisar a contratação.' };
-    if (!$('rp-area').validity.valid) return { kind: 'input', field: 'rp-area', message: 'Informe a área com até duas casas decimais, entre 50 e 250 m².' };
+    if (!$('rp-area').validity.valid) return { kind: 'input', field: 'rp-area', message: `Informe a área com até duas casas decimais, de ${areaRange}.` };
     return null;
   }
 

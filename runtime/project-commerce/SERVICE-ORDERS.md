@@ -14,7 +14,7 @@ documentos, produção, faturamento, cumprimento e resultado comercial.
 
 ## Preço e escopo
 
-Para residência unifamiliar nova de 50 a 250 m², até dois pavimentos, sistema
+Para residência unifamiliar nova de 50 a 1.000 m², até dois pavimentos, sistema
 convencional e terreno plano ou suave, as taxas de referência para 90 dias são:
 
 | Disciplina | Valor por m² | Mínimo |

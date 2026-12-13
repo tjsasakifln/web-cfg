@@ -24,7 +24,7 @@ function readOffer(filename = OFFER_PATH) {
     o.currency === 'BRL' && o.authorization?.publicPrices === true && o.authorization?.checkout === true,
   'INVALID_SERVICE_OFFER', 503);
   const p = o.pricing;
-  check(p?.areaMin === 50 && p.areaMax === 250 && p.deadlineMin === 15 && p.deadlineMax === 90 &&
+  check(p?.areaMin === 50 && p.areaMax === 1000 && p.deadlineMin === 15 && p.deadlineMax === 90 &&
     Array.isArray(p.disciplines) && p.disciplines.length === 4 &&
     p.disciplines.every(d => ['arquitetura', 'estrutura', 'eletrica', 'hidrossanitario'].includes(d.id) &&
       safeText(d.title, 1, 140) && Number.isSafeInteger(d.rateCents) && d.rateCents > 0 &&

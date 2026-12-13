@@ -69,6 +69,57 @@ test('actual handler persists once, preserves qualification and never exposes pe
   assert.match(wire.message,/frente em metros=10/);
   assert.match(wire.message,/interesse residencial=license/);
 });
+
+test('residential inquiries send one dedicated operator alert after the contact is durable', async t => {
+  const { deliverResendEmail, READY_PROJECT_OPS_TEMPLATE } = require('../../netlify/functions/lib/lead-delivery.cjs');
+  const values = {
+    RESEND_API_KEY: 'fixture-resend-secret',
+    LEAD_NOTIFY_EMAIL: 'tiago.sasaki@confenge.com.br',
+  };
+  const originals = Object.fromEntries(Object.keys(values).map(key => [key, process.env[key]]));
+  Object.assign(process.env, values);
+  const originalFetch = global.fetch;
+  const emails = [];
+  global.fetch = async (url, options) => {
+    assert.equal(url, 'https://api.resend.com/emails');
+    const [saved] = await store.list();
+    assert.equal(saved.ops_alert_template, READY_PROJECT_OPS_TEMPLATE);
+    assert.equal(saved.nome, 'Maria do Vale');
+    assert.equal(saved.email, 'fixture@example.com');
+    assert.equal(saved.telefone.replace(/\D/g, ''), '48988887777');
+    emails.push({ key: options.headers['Idempotency-Key'], payload: JSON.parse(options.body) });
+    return new Response(JSON.stringify({ id: 'ed3f5122-a032-4fef-b1dd-6ab7baf6b4d4' }), {
+      status: 200, headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  t.after(() => {
+    global.fetch = originalFetch;
+    for (const [key, value] of Object.entries(originals)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  });
+  const request = event(payload({ nome: 'Maria do Vale', telefone: '48988887777',
+    mensagem: 'Projeto residencial de dois pavimentos',
+    idempotency_key: 'fe-55555555-5555-4555-8555-555555555555' }));
+  const created = await endpoint.handler(request);
+  assert.equal(created.statusCode, 201, created.body);
+  const { lead_id } = JSON.parse(created.body);
+  assert.equal((await endpoint.handler(request)).statusCode, 200);
+  assert.equal(emails.length, 1);
+  const [sent] = emails;
+  assert.equal(sent.key, 'lead-email/' + lead_id);
+  assert.deepEqual(sent.payload.to, [values.LEAD_NOTIFY_EMAIL]);
+  assert.equal(sent.payload.subject, 'Novo pedido de projeto residencial · CONFENGE · ' + lead_id);
+  assert.match(sent.payload.text, /https:\/\/confenge\.com\.br\/ops\/#projetos-prontos/);
+  assert.ok(sent.payload.text.includes(lead_id));
+  assert.equal(sent.payload.reply_to, undefined);
+  assert.doesNotMatch(JSON.stringify(sent.payload), /fixture@example\.com|Maria do Vale|48988887777|dois pavimentos/);
+
+  const saved = await store.get(lead_id);
+  assert.equal(saved.delivery.email.status, 'ok');
+  assert.equal((await deliverResendEmail(saved)).status, 'ok');
+  assert.deepEqual(emails[1], sent, 'reconciliation uses the same provider idempotency key and payload');
+});
 test('edited qualification with an old request key cannot silently replay an earlier receipt', async () => {
   const input=payload({idempotency_key:'fe-22222222-2222-4222-8222-222222222222'});
   assert.equal((await endpoint.handler(event(input))).statusCode,201);
@@ -137,6 +188,7 @@ test('authenticated residential persist-only never reaches configured external d
   assert.equal(stored.delivery.notify.status, 'skipped');
   assert.equal(stored.delivery.email.status, 'skipped');
   assert.equal(stored.delivery.qa_email, undefined);
+  assert.equal(stored.ops_alert_template, undefined);
   assert.equal(requests, 0);
 
   const qaRequest = event(payload({ idempotency_key: 'synthetic-probe-residential-no-qa-email' }));

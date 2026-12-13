@@ -7,7 +7,7 @@ A solicitação de 12/11/2026 autoriza vender serviços de desenvolvimento de
 projetos por disciplina e prazo. A oferta vigente está em
 `data/projects-ready/service-offer.v1.json`; arquitetura, estrutura, elétrica e
 hidrossanitário podem ser contratados separadamente. O preço é calculado no
-servidor para 15 a 90 dias e área de 50 a 250 m², conforme o enquadramento
+servidor para 15 a 90 dias e área de 50 a 1.000 m², conforme o enquadramento
 informado. A página mantém o formulário para casos que exigem proposta própria.
 
 A configuração, operação financeira e recuperação dos pedidos desse serviço
@@ -53,6 +53,13 @@ contratação ou perda. Qualifique somente após confirmar necessidade, local,
 adequação, decisão e próximo movimento. Contratação não significa recebimento.
 Mantenha proposta, valor contratado e valor recebido nos campos respectivos.
 Pedido de licença e contratação de serviços adicionais são receitas distintas.
+
+O site envia um aviso de novo pedido de projeto residencial ao e-mail
+operacional após gravar uma solicitação real. O assunto identifica a oferta,
+e o corpo leva o protocolo e o link para a aba **Projetos prontos** do
+[OPS](https://confenge.com.br/ops/#projetos-prontos). A consulta autenticada
+mostra o contato, a mensagem original e o protocolo para seguir a qualificação.
+A mesma chave de entrega é usada nas retentativas.
 
 Exportação existente: `scripts/revops/export_leads.mjs`, com origem e autenticação
 configuradas no ambiente privado. A projeção inclui os campos residenciais;
