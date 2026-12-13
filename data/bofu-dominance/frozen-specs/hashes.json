@@ -1,9 +1,9 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "f900651d3467b5e0322ce14c74ecc6b28aa8de61",
-  "recaptured_at": "2026-12-13T02:35:30Z",
-  "recapture_reason": "PR de atribuição GA4: recaptura somente de script.js e js/modules/analytics.js, porque a projeção do GA4 passa a manter utm_* e gclid no page_location e a enviar a origem do referrer externo. Pilares, CSS, robots.txt, sitemaps, redirecionamentos e mapa de conteúdo permanecem iguais; revisão autônoma, sem alegar nova revisão humana. Consolidado no PR #1005 sobre a recaptura do pilar de medições (8a162c1e5).",
+  "baseline_commit": "1a31a00839db2a94b5ce9ddad1ebf7fe7eecb490",
+  "recaptured_at": "2026-12-13T05:30:00Z",
+  "recapture_reason": "PR #1005, consolidação do PR #1007 (atribuição GA4): recaptura somente de script.js e js/modules/analytics.js, porque a projeção do GA4 passa a manter utm_* e gclid no page_location e a enviar a origem do referrer externo, compactada para o orçamento de carga crítica. Encadeada sobre a recaptura do pilar de medições (8a162c1e5). Pilares, CSS, robots.txt, sitemaps, redirecionamentos e mapa de conteúdo permanecem iguais; revisão autônoma, sem alegar nova revisão humana.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
@@ -20,7 +20,7 @@
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-    "script.js": "0df6075f891497b8d197cb66291ac84b19abaa4172d76c82ac843682a8be6946",
+    "script.js": "d47804619f39082d90901ffeeaa0bce556899153e2e2dd1da6cde6720294831b",
     "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
@@ -30,7 +30,7 @@
     "sitemap-index.xml": "95aef908f27c80bb902388c7053fc9ad3e220342bce60b20a03d7bd23e11ffc3",
     "_redirects": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
-    "js/modules/analytics.js": "eaa3571617b6ca8a4a63e45b4ffaea2100178a3cd0d8c0952cb2e63bec816596"
+    "js/modules/analytics.js": "986d1fb5ed670fc07d9db9fea8d809d47bd10f2cc30e62776ba20fd5c7ff6313"
   },
   "previous_baseline_commit": "8a162c1e55f9f280cc109f1101951cd2d653f66f",
   "recapture_history": [
