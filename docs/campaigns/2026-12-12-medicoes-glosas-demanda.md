@@ -97,3 +97,15 @@ Canais: `google`, `youtube`, `whatsapp`, `outro`, `desconhecida`.
 ## Ponte do YouTube
 
 O piloto de Short "Glosa na medição: executou 120 m² e recebeu por 90?" ficou numa pasta Antares isolada (`~/confenge-antares-piloto-glosa`), com pauta validada pela oficina, roteiro, legenda, primeiro quadro e duas prévias renderizadas. O link na descrição de Short não é clicável. O caminho dito e mostrado é confenge.com.br → Menu → Obras públicas → Medições e glosas, conferido no celular em produção em 12/12/2026. Esse caminho só distingue o canal: a entrada aparece como `youtube` em `entries_by_source` da home e nunca é atribuída a um Short específico. O piloto só é ativado depois da voz, da revisão do MP4 e da autorização de Tiago, num espaço de publicação já autorizado.
+
+### Linha de base do canal @confengeengenharia (YouTube Studio, leitura de 12/12/2026)
+
+A API de Analytics devolveu `sem_linhas` para 14/11–11/12, o que não equivale a zero. Os números abaixo foram lidos no Studio (Insights → Conteúdo), com Shorts e vídeos longos separados.
+
+| Formato | Janela | Visualizações | Outras métricas |
+|---|---|---|---|
+| Shorts | 28 dias (14/11–11/12) | 1.500 | 355 visualizações intencionais, 8 marcações "Gostei", 0 inscritos; 22,7% continuaram assistindo e 77,3% ignoraram; origem: feed dos Shorts 82,4% e pesquisa do YouTube 15,8% |
+| Shorts | 7 dias (05–11/12) | 880 | 148 visualizações intencionais, 1 marcação "Gostei", 0 inscritos |
+| Longos | 28 dias | 2 | 0 impressões de miniatura, CTR 0,0%, duração média de 2:34; as 2 visualizações vieram em 11/12, portanto também estão nos 7 dias |
+
+Comparação do piloto: Shorts com a mesma idade, usando a taxa "continuaram assistindo" (base de 22,7%) e as visualizações intencionais. Os Shorts com melhor desempenho em 28 dias são Infiltração na janela (350), Muro de arrimo (288) e Quantidade de piso (254). Entrada no site vinda do YouTube é lida em `entries_by_source`, só no nível do canal.
