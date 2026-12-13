@@ -13,10 +13,14 @@ const events = [];
 let commerceConfig = { enabled: false };
 let mockCommerce = null;
 let legacyCatalogue = false;
+let referralModuleUnavailable = false;
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/assets/js/tool-referral.mjs' && referralModuleUnavailable) {
+    return res.writeHead(503).end();
+  }
   if (url.pathname === '/assets/js/tool-credits.mjs' && mockCommerce !== null) {
     return res.writeHead(200, { 'Content-Type': 'text/javascript' }).end(`
       export const createToolCredits = options => {
@@ -217,6 +221,15 @@ try {
     tools: ['modela-memoria'], packages: [{ id: 'creditos-1', credits: 1, amountCents: 1490 },
       { id: 'creditos-5', credits: 5, amountCents: 5990 }] };
   mockCommerce = true;
+  await loadWithCommerce('/ferramentas/diagnostico-defesa-margem/');
+  await page.waitForSelector('.tool-referral-summary a');
+  assert.equal(await page.$eval('.tool-referral-summary a', el => el.getAttribute('href')),
+    '/ferramentas/#programa-indicacao');
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(({name}) =>
+    new URL(name).pathname === '/assets/js/tool-referral.mjs')), false,
+  'the diagnostic must not download referral code on an ordinary initial visit');
+  await page.click('.tool-referral-summary a');
+  await page.waitForFunction(() => window.referralKind === 'catalog');
   await load('/ferramentas/#programa-indicacao');
   await page.waitForSelector('[data-referral-entry]:not([hidden])');
   const initialTerms = await page.$eval('[data-tool-export-terms]', el => el.textContent);
@@ -359,8 +372,8 @@ try {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('denied'); } } });
     Object.defineProperty(navigator, 'share', { value: undefined });
   });
-  await load('/ferramentas/?ref=first_______0001&cnpj=private-example#ferramenta-ifc-excel');
-  assert.equal(await page.evaluate(() => new URL(location.href).searchParams.has('ref')), false);
+  await load('/ferramentas/?%72ef=first_______0001&cnpj=private-example#ferramenta-ifc-excel');
+  await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
   const key = 'confenge-tool-referral-v1';
   assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).ref, key), 'first_______0001');
   await page.click('[data-tool-card="ifc-excel"] [data-card-share]');
@@ -387,14 +400,35 @@ try {
   assert.equal(trackedShare[0].destination_type, 'external');
   assert.doesNotMatch(JSON.stringify(trackedShare), /private-example|first_______0001/);
   await load('/ferramentas/?ref=other_______0002');
+  await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
   assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).ref, key), 'first_______0001');
   await page.evaluate(k => localStorage.removeItem(k), key);
-  await load('/ferramentas/?ref=first_______0001&ref=other_______0002');
+  await load('/ferramentas/?ref=first_______0001&%72ef=other_______0002');
+  await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
   assert.equal(await page.evaluate(k => localStorage.getItem(k), key), null, 'ambiguous referral must be ignored');
   assert.equal(await page.evaluate(() => location.search), '');
   assert.ok(events.every(e => !/private-example|first_______0001|other_______0002/.test(e.body)),
     'share and referral traffic must not leak query data to analytics');
 
+  await load('/ferramentas/?%72ef=first_______0001&order=redirect-only#meus-creditos');
+  await page.waitForFunction(() => location.search === '');
+  assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).ref, key), 'first_______0001',
+    'wallet return must keep first touch before clearing checkout query values');
+  await page.evaluate(k => localStorage.removeItem(k), key);
+
+  // When the optional module is unavailable, the catalogue still works and
+  // the code is removed from the address without being treated as an invite.
+  referralModuleUnavailable = true;
+  await page.setCacheEnabled(false);
+  try {
+    await load('/ferramentas/?%72ef=first_______0001');
+    await page.waitForFunction(() => !new URLSearchParams(location.search).has('ref'));
+    await page.waitForSelector('[data-tool-search]', { visible: true });
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), key), null);
+  } finally {
+    referralModuleUnavailable = false;
+    await page.setCacheEnabled(true);
+  }
   await load('/ferramentas/?utm_medium=referral&utm_campaign=ferramentas&utm_source=whatsapp&cnpj=private-example');
   const landing = await page.evaluate(() => window.dataLayer?.find(e => e.event === 'page_view'));
   assert.equal(landing?.source_asset_id, 'tool-share-wa');
