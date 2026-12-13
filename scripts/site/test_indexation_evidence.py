@@ -88,13 +88,24 @@ def test_instance_verdict_reads_the_html_it_was_handed_not_the_disk():
 
 def test_instance_verdict_ignores_the_governance_registry():
     """A governance reason_code must not be able to manufacture readiness."""
-    route, html = _sample_route(lambda r: r.startswith("/oportunidades/"))
+    # /oportunidades/ (live-intelligence-opportunity, reason_code
+    # fixture_synthetic) is retired with 410 and no longer ships, so the
+    # property is pinned on its live-intelligence sibling that still does.
+    route, html = _sample_route(lambda r: r == "/analise-cnpj/")
     family = ctx().route_family.get(route)
+    assert family["id"] == "live-intelligence-cnpj-tool", family["id"]
+    governance = json.loads(
+        (ROOT / "data/organic/noindex-governance-registry.json").read_text(encoding="utf-8")
+    )
+    reason = {
+        entry["family_id"]: entry.get("reason_code") for entry in governance["families"]
+    }.get(family["id"])
+    # The registry holds a reason_code for this family; the verdict still has
+    # to come from the page's own evidence, which today lacks a citable source.
+    assert reason, "fixture premise: the family must carry a governance reason_code"
     ready, detail = G.instance_index_ready_for_route(route, html, family, ctx())
-    # live-intelligence-opportunity carries reason_code fixture_synthetic, which
-    # under the old gate made every one of its routes "justified".
     assert not ready
-    assert "official_live" in detail["blocking"], detail["blocking"]
+    assert "citable_source" in detail["blocking"], detail["blocking"]
 
 
 def test_every_subgate_reports_severity_and_applicability():
@@ -176,8 +187,11 @@ def test_a_legacy_entity_named_in_order_to_be_disowned_is_public_safe():
 
 
 def test_archetype_verdict_is_composite_not_only_the_jargon_scan():
-    family = next(f for f in ctx().families if f["id"] == "live-intelligence-opportunity")
+    # The family must ship routes, or the verdict has nothing to sample;
+    # live-intelligence-opportunity no longer ships (/oportunidades/ is 410).
+    family = next(f for f in ctx().families if f["id"] == "live-intelligence-cnpj-tool")
     _, detail = G.archetype_editorial_ready_for_family(family, context=ctx())
+    assert detail["sample"], detail
     names = set(detail["subgates"])
     assert {
         "public_safe",
@@ -296,8 +310,16 @@ def test_home_has_its_own_authority_without_waiving_content_freshness():
     # This timestamp is the substantive home content change in commit
     # 6a9069b406211a6239b579fbc3b5f9b924c65b39 (the pre-fix HTML blob is
     # 8b7a2c7f1c56b7e7ca030e60cd8db861c1697456), not the test/run clock.
-    assert datetime.fromisoformat(modified) >= datetime.fromisoformat("2026-11-11T00:59:32-03:00")
-    assert datetime.fromisoformat(modified).date() <= ctx().today
+    # dateModified may be a calendar date (as the visible <time> is) or a full
+    # timestamp; a date-only value is compared as a date in the site's -03:00.
+    floor = datetime.fromisoformat("2026-11-11T00:59:32-03:00")
+    parsed = datetime.fromisoformat(modified)
+    if parsed.tzinfo is None:
+        assert len(modified) == 10, f"naive timestamp without offset: {modified}"
+        assert parsed.date() >= floor.date(), modified
+    else:
+        assert parsed >= floor, modified
+    assert parsed.date() <= ctx().today
 
     visible_date = datetime.fromisoformat(modified).date().isoformat()
     updates = re.findall(r'<p\b[^>]*data-page-updated[^>]*>.*?</p>\s*', html, re.S)
