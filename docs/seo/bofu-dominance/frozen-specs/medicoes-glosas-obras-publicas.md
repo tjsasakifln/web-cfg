@@ -20,14 +20,14 @@ Recuperar medição, contestar glosa e transformar serviço executado em valor r
 
 | Field | Value |
 |---|---|
-| title | Glosa de pagamento em obra pública: como contestar | CONFENGE |
+| title | Medições e glosa de pagamento em obras públicas | CONFENGE |
 | meta | Glosa é o corte do valor medido pela fiscalização. Veja como contestar item a item pelo critério do contrato, receber a parcela incontroversa e o que enviar. |
 | H1 | Medições, glosas e pagamentos em obras públicas |
 | canonical | https://confenge.com.br/medicoes-glosas-obras-publicas/ |
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, Country, Person, ContactPoint, CollegeOrUniversity, CollectionPage, WebSite, ItemList, ListItem, Service, BreadcrumbList, FAQPage, Question, Answer |
-| og:title | Glosa de pagamento em obra pública: como contestar | CONFENGE |
-| content_sha256 | `d86142472389455adfad768f3debca63373a24677533a233ec7184888fc3d6cd` |
+| og:title | Medições e glosa de pagamento em obras públicas | CONFENGE |
+| content_sha256 | `afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9` |
 | hero CTA |  → `` |
 | when-not-to-hire | True |
 

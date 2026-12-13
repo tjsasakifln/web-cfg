@@ -19,6 +19,8 @@ def test_presentation_preserves_the_complete_factual_main_and_metadata():
     for source, destination in _legacy_redirect_destinations().items():
         transported = transported.replace(f'href="{source}"', f'href="{destination}"')
     assert main(current).replace('Ol%C3%A1%2C%20CONFENGE.', 'Ol%C3%A1%2C%20Tiago.') == transported
+    assert '<title>Reajuste INCC coluna 35: três referências em São Gonçalo do Piauí</title>' in current
+    assert re.findall(r'<meta[^>]*og:title[^>]*>', current) == re.findall(r'<meta[^>]*og:title[^>]*>', original)
     for pattern in (r'<script[^>]*application/ld\+json.*?</script>', r'<link[^>]*canonical[^>]*>', r'<meta[^>]*robots[^>]*>'):
         assert re.findall(pattern, current, re.S) == re.findall(pattern, original, re.S)
     assert 'Biblioteca e provas' not in current

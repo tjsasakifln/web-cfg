@@ -177,7 +177,11 @@ def test_editorial_findings_match_the_current_source_not_a_second_override():
         current = item.get("current_expectation", item["after"])
         if current is not item["after"]:
             assert current["reason"].strip()
-            assert f'datetime="{current["revision_date"]}"' in text
+            # A documented search metadata revision does not change the visible
+            # date of the last editorial revision of the content.
+            expected_content_date = current.get("content_revision_date", current["revision_date"])
+            assert expected_content_date <= current["revision_date"]
+            assert f'datetime="{expected_content_date}"' in text
         assert parser.metas["og:title"] == [current["title"]], item["id"]
         assert parser.metas["description"] == [current["description"]], item["id"]
 

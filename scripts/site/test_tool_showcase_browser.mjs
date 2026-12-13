@@ -24,7 +24,7 @@ const server = createServer(async (req, res) => {
         return ({
         ready: async () => ${mockCommerce},
         open: async options => { window.openedPackageId = options?.packageId; return ${mockCommerce}; },
-        openReferral: async () => { window.referralOpened = (window.referralOpened || 0) + 1; return ${mockCommerce}; }
+        openReferral: async kind => { window.referralOpened = (window.referralOpened || 0) + 1; window.referralKind = kind; return ${mockCommerce}; }
       }); };
       export const exportToolResult = async () => ({ ok: true });`);
   }
@@ -240,7 +240,7 @@ try {
     'choosing a public package only opens the account, without creating a payment');
   assert.equal(await page.$eval('[data-referral-entry] a', el => el.getAttribute('href')),
     '/ferramentas/#programa-indicacao');
-  assert.match(await page.$eval('[data-referral-entry]', el => el.textContent), /primeira exportação, mesmo de cortesia/);
+  assert.match(await page.$eval('#programa-indicacao', el => el.textContent), /primeira exportação, mesmo de cortesia/);
   await page.waitForFunction(() => window.referralOpened === 1);
   assert.equal(await page.evaluate(() => window.sharedWalletOptions?.shared), true);
   await page.click('[data-referral-entry] a');
@@ -283,6 +283,14 @@ try {
   await loadWithCommerce('/cad/');
   assert.doesNotMatch(await page.$eval('.content-lead', el => el.textContent), /sem cadastro/);
   assert.match(await page.$eval('[data-tool-export-terms]', el => el.textContent), /Crédito avulso/);
+  assert.equal(await page.$eval('#programa-indicacao a', el => el.getAttribute('href')), '/ferramentas/#programa-indicacao-dwg');
+  await page.click('#programa-indicacao a');
+  await page.waitForFunction(() => window.referralKind === 'dwg');
+  await load('/ferramentas/#programa-indicacao-bim');
+  await page.waitForFunction(() => window.referralKind === 'bim');
+  await loadWithCommerce('/ferramentas/planilhas/');
+  await page.click('a[data-referral-kind="planilhas"]');
+  await page.waitForFunction(() => window.referralKind === 'planilhas');
   commerceConfig = { ...commerceConfig, packages: [{ id: 'creditos-1', credits: 1, amountCents: 1990 }] };
   await loadWithCommerce('/ferramentas/');
   assert.match(await page.$eval('[data-credit-packages]', el => el.textContent), /R\$\s*19,90/,

@@ -121,11 +121,11 @@
       "slug": "medicoes-glosas-obras-publicas",
       "path": "/medicoes-glosas-obras-publicas/",
       "html_rel": "medicoes-glosas-obras-publicas/index.html",
-      "title": "Glosa de pagamento em obra pública: como contestar | CONFENGE",
+      "title": "Medições e glosa de pagamento em obras públicas | CONFENGE",
       "meta_description": "Glosa é o corte do valor medido pela fiscalização. Veja como contestar item a item pelo critério do contrato, receber a parcela incontroversa e o que enviar.",
       "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
       "canonical": "https://confenge.com.br/medicoes-glosas-obras-publicas/",
-      "og_title": "Glosa de pagamento em obra pública: como contestar | CONFENGE",
+      "og_title": "Medições e glosa de pagamento em obras públicas | CONFENGE",
       "og_url": "https://confenge.com.br/medicoes-glosas-obras-publicas/",
       "h1": "Medições, glosas e pagamentos em obras públicas",
       "schema_types": [
@@ -209,6 +209,11 @@
             "text": "Falar pelo WhatsApp"
           },
           {
+            "position": "pillar_hero",
+            "href": "/casos/medicao-glosa-demonstrativo/",
+            "text": "Ver um dossiê demonstrativo"
+          },
+          {
             "position": "pillar_inline",
             "href": "#captura-pilar",
             "text": "Descrever a medição"
@@ -233,8 +238,8 @@
         "whatsapp_present": true,
         "form_count": 1
       },
-      "content_sha256": "d86142472389455adfad768f3debca63373a24677533a233ec7184888fc3d6cd",
-      "bytes": 49245,
+      "content_sha256": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+      "bytes": 49623,
       "noindex": false
     },
     {

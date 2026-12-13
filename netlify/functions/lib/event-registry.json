@@ -713,7 +713,7 @@
       "consumers": ["netlify/functions/collect.cjs", "netlify/functions/lib/analytics-agg.cjs"],
       "property_allowlist": {
         "tool_id": ["modela-memoria", "shared-wallet"],
-        "destination_kind": ["modela", "catalog"]
+        "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"]
       },
       "semantic": "The authenticated referral panel became visible. Carries only the finite tool and destination category; never account, referral code, balance, invitee, or payment data. Engagement, not a reward."
     },
@@ -725,7 +725,7 @@
       "consumers": ["netlify/functions/collect.cjs", "netlify/functions/lib/analytics-agg.cjs"],
       "property_allowlist": {
         "tool_id": ["modela-memoria", "shared-wallet"],
-        "destination_kind": ["modela", "catalog"],
+        "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"],
         "share_channel": ["copy", "linkedin", "whatsapp", "native"],
         "action_outcome": ["success", "failure", "cancelled", "blocked"]
       },

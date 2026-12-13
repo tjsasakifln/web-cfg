@@ -423,6 +423,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   const opened = await page.evaluate(async ({ referral, shared }) => {
     const { createToolCredits } = await import('/assets/js/tool-credits.mjs');
     const wallet = createToolCredits({ toolId: 'modela-memoria', shared });
+    window.fixtureCreditWallet = wallet;
     return referral ? wallet.openReferral() : wallet.open();
   }, { referral, shared });
   assert.equal(opened, true);
@@ -724,6 +725,20 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   const catalogInvitation = await checkoutPage.$eval('#tool-credits-referral textarea', node => node.value);
   assert.match(catalogInvitation, /^Precisa montar um orçamento com o SINAPI ou dimensionar uma rede de água\?/);
   assert.ok(catalogInvitation.split('\n').includes(`https://confenge.com.br/ferramentas/?ref=${firstRef}`));
+  for (const [kind, route] of [
+    ['dwg', '/cad/#cad-editor'],
+    ['bim', '/bim/#exemplo-ifc'],
+    ['planilhas', '/ferramentas/planilhas/'],
+    ['//outside.example/', '/ferramentas/'],
+  ]) {
+    assert.equal(await checkoutPage.evaluate(kind => window.fixtureCreditWallet.openReferral(kind), kind), true);
+    const expected = new URL(route, 'https://confenge.com.br');
+    expected.searchParams.set('ref', firstRef);
+    assert.equal(await checkoutPage.$eval('#tool-credits-referral input', node => node.value), expected.href);
+  }
+  assert.deepEqual(await checkoutPage.evaluate(() => window.events
+    .filter(([name]) => name === 'tool_referral_panel_view')
+    .map(([, props]) => props.destination_kind)), ['catalog', 'dwg', 'bim', 'planilhas']);
   assert.equal(await checkoutPage.$eval('dialog select', select => select.value), 'pix');
   await checkoutPage.select('dialog select', 'checkout');
   await activateVisibleControl(checkoutPage, 'dialog input[type=checkbox]');

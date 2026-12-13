@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from scripts.contract_analysis import AUTHORIZED_ANALYSIS_ID, AUTHORIZED_CANONICAL_PATH
+from scripts.contract_analysis.approval import approval_rendered_hash_ok
 from scripts.contract_analysis.consume import load_canary
 from scripts.contract_analysis.gate import evaluate_cohort
 from scripts.contract_analysis.handoff import inspect_handoff
@@ -36,6 +37,12 @@ def test_checked_in_canary_matches_current_approval_decision(monkeypatch) -> Non
     record = records[0]
     decision = evaluate_cohort(records)[0]
     expected_html = render_analysis_html(record, decision)
+    assert approval_rendered_hash_ok(record, expected_html) == (True, [])
+    altered_title = expected_html.replace('três referências em São Gonçalo do Piauí</title>', 'outras despesas</title>', 1)
+    altered_body = expected_html.replace('<main id="conteudo">', '<main id="conteudo">Alegação nova.', 1)
+    for altered in (altered_title, altered_body):
+        assert altered != expected_html
+        assert approval_rendered_hash_ok(record, altered) == (False, ['approval_rendered_hash_mismatch'])
     decision, expected_html = apply_rendered_hash_gate(record, decision, expected_html)
     assert "Autoria: <a rel=\"author\"" in expected_html
     assert "Revisão técnica:" not in expected_html
