@@ -19,7 +19,8 @@ QUERY_LEAD = "desonerado e não desonerado"
 # impressions (GSC 05-11/12/2026), so the title now promises the difference the
 # queries ask for. Earlier note: the November GSC observation supports testing a clearer
 # comparison promise; the on-page decision and technical claims stay unchanged.
-CANONICAL_TITLE = "Desonerado e não desonerado no SINAPI: diferença e qual usar | CONFENGE"
+CANONICAL_TITLE = "Desonerado e não desonerado no SINAPI: qual usar? | CONFENGE"
+CANONICAL_DESCRIPTION = "Sem desoneração é o mesmo que não desonerado no SINAPI. Confira qual base usar no orçamento do edital e como alinhar encargos e BDI na proposta."
 SERVICE = "/auditoria-orcamento-licitacao/"
 TITLE_SOFT_MAX = 60
 

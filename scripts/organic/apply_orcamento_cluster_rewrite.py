@@ -811,7 +811,7 @@ def page_empreitada(html: str) -> str:
     )
     inner = f"""
 <div class="answer-box" id="resposta"><span>Qual é a diferença?</span><p>Na <strong>empreitada por preço unitário</strong>, a medição considera as quantidades executadas e aceitas, conforme os itens e critérios contratuais. Na <strong>empreitada por preço global</strong> regida pela Lei 14.133/2021, o pagamento acompanha etapas do cronograma ligadas a metas de resultado; o art. 46, § 9º, veda remunerar por quantidades de itens unitários. A planilha continua útil para orçamento e alterações, mas não muda o regime. Projeto, edital, contrato e matriz de riscos orientam o tratamento de diferenças quantitativas.</p></div>
-<p class="article-intro">Antes de precificar uma obra pública, confira se o projeto permite estimar as quantidades e se o critério de pagamento combina com o regime da minuta. Na execução, separe a variação do serviço originalmente previsto de uma mudança de projeto. Uma quantidade maior, por si só, não demonstra crédito nem obrigação de absorver o custo.</p>
+<p class="article-intro">Antes de fechar o preço, confira se a minuta manda medir por unidade aceita ou por etapa concluída e quem assume o desvio de quantidade. No <a href="#exemplo-calculo">exemplo dos 128 m² a mais</a>, veja como o mesmo desvio entra na memória de medição de cada regime.</p>
 {toc([("#resposta", "Resposta"), ("#regimes", "Regimes"), ("#exemplo-calculo", "Cálculo"), ("#documentos", "Peças"), ("#plano", "Leitura"), ("#erros", "Erros"), ("#fontes", "Fontes")])}
 <section id="regimes"><p class="eyebrow">Execução, medição e orçamento</p>
 <h2>Comparação entre empreitada por preço global e preço unitário</h2>
@@ -831,6 +831,7 @@ def page_empreitada(html: str) -> str:
 </section>
 {callout("Global mal lido vira desconto involuntário.", "Gerir boletim de preço global como se cada metro extra do projeto original fosse aditivo é o caminho inverso: a fiscalização recusa, e a empresa já executou.")}
 {example}
+<p>Se a diferença apareceu no boletim, confira o critério de medição antes de preparar a resposta. Se houve mudança de projeto ou serviço novo, reúna os documentos para a <a href="/aditivos-obras-publicas/#captura-pilar">análise do aditivo</a>.</p>
 <section id="documentos"><p class="eyebrow">Projeto e medição</p>
 <h2>Peças que mostram o regime real</h2>
 {docs([
@@ -1413,7 +1414,7 @@ def _correct_sinapi_reference_guidance(html: str) -> str:
         "SINAPI desonerado e não desonerado diferem nos encargos sociais da mão de obra. Use a versão que o edital fixa (ou a planilha modelo do órgão), alinha BDI e regime da empresa à mesma base e confira data-base, misturar tabelas sem memória de cálculo distorce preço e exequibilidade.":
             "SINAPI desonerado e não desonerado diferem nos encargos sociais da mão de obra. Entenda essa diferença e separe a referência de preço do órgão dos custos da sua proposta, considerando o regime da empresa, o BDI e as regras da licitação.",
         "A decisão exige quatro identificadores reproduzíveis: competência, localidade, base de encargos e versão do relatório mensal. Os valores desta página são premissas sintéticas; os livros CAIXA explicam o método, não publicam preço atual universal.":
-            "Sem desoneração é a denominação equivalente a não desonerado nas publicações SINAPI; com desoneração corresponde à base desonerada. Para comparar as duas, use a mesma competência, UF e composição. Os valores do exemplo abaixo são ilustrativos, não preços oficiais de um mês.",
+            'Para comparar as duas tabelas, confira o mesmo código de composição, UF e competência nos relatórios mensais da CAIXA. No <a href="#exemplo-calculo">exemplo das 185 horas</a>, você pode refazer a conta e ver onde entram os encargos. Os valores são ilustrativos.',
         "Quando edital, planilha modelo ou metodologia do órgão fixam base desonerada":
             "No orçamento de referência, conforme a opção fundamentada do órgão. Na proposta, quando compatível com o regime tributário efetivo da empresa e com os critérios do certame.",
         "Quando o certame fixa base não desonerada (ou a referência oficial do orçamento for essa)":
@@ -1516,6 +1517,7 @@ def _correct_sinapi_reference_guidance(html: str) -> str:
 
 
 def patch_sinapi(html: str) -> str:
+    from scripts.organic.sinapi_snippet import CANONICAL_DESCRIPTION, CANONICAL_TITLE
     from scripts.site.search_metadata import normalize_metadata_html
 
     # The November presentation/link update is distinct from the August
@@ -1528,6 +1530,7 @@ def patch_sinapi(html: str) -> str:
     )
     answer = (
         '<div class="answer-box" id="resposta"><span>Resposta executiva</span><p>'
+        '<strong>Sem desoneração é o mesmo que não desonerado</strong> nas tabelas SINAPI. Com desoneração corresponde à base desonerada. '
         "Separe o orçamento de referência do órgão da planilha de custos da empresa. "
         "A referência da licitação não obriga, por si só, o licitante a adotar um regime tributário diferente do seu. "
         "Em 2026, <strong>desonerado não significa ausência total e genérica da contribuição patronal</strong>: "
@@ -1644,6 +1647,8 @@ def patch_sinapi(html: str) -> str:
     html = sync_article_word_count(
         _correct_sinapi_reference_guidance(html), modified_date=SINAPI_UPDATED
     )
+    html = re.sub(r"<title>.*?</title>", f"<title>{CANONICAL_TITLE}</title>", html, count=1, flags=re.S)
+    html = _replace_attr_tag(html, "name", "description", CANONICAL_DESCRIPTION)
     return normalize_metadata_html(html, "/conteudos/sinapi-desonerado-nao-desonerado/")
 
 
