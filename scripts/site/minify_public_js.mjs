@@ -6,7 +6,8 @@
  * Why: the Lighthouse gate caps critical payload at 153600 gzip content
  * bytes. Source files under assets/js/ stay readable and untouched — this
  * script only rewrites copied publication files, including the explicit
- * tool showcase, referral and offer modules. Authored source files remain untouched.
+ * tool showcase, referral and offer modules and the site-wide navigation
+ * scripts. Authored source files remain untouched.
  *
  * Usage:
  *   node scripts/site/minify_public_js.mjs           # minify _site in place
@@ -31,6 +32,10 @@ export const PUBLIC_MODULE_PATHS = Object.freeze([
   "assets/tool-showcase/showcase.mjs",
   "assets/js/tool-referral.mjs",
   "assets/js/tool-offers.mjs",
+  // Loaded on every public page, so their whitespace counted against each
+  // critical route's payload budget (~1.6 KB gzip together).
+  "assets/portal/public-nav.js",
+  "assets/marketplace/discovery.js",
 ]);
 
 const TERSER_OPTIONS = {

@@ -159,6 +159,8 @@ await checkAsync("publication: only the declared modules join existing JS candid
       "assets/tool-showcase/showcase.mjs",
       "assets/js/tool-referral.mjs",
       "assets/js/tool-offers.mjs",
+      "assets/portal/public-nav.js",
+      "assets/marketplace/discovery.js",
     ]);
     for (const rel of paths) {
       const text = rel.endsWith(".js") ? IIFE_SOURCE : source;
@@ -173,13 +175,22 @@ await checkAsync("publication: only the declared modules join existing JS candid
     assert.equal(await run({ check: true, root }), 0);
     for (const rel of paths) assert.equal(fs.readFileSync(path.join(root, rel), "utf8"), originals.get(rel));
     for (const rel of PUBLIC_MODULE_PATHS) {
-      assert.equal(fs.readFileSync(path.join(root, "_site", rel), "utf8"), await minifySource(rel, source));
+      assert.equal(fs.readFileSync(path.join(root, "_site", rel), "utf8"), await minifySource(rel, originals.get(rel)));
     }
     assert.equal(fs.readFileSync(path.join(root, "_site/assets/js/unrelated.mjs"), "utf8"), source);
     fs.rmSync(path.join(root, "_site", "assets/js/tool-offers.mjs"));
     assert.equal(await run({ check: true, root }), 2, "a missing declared public module must fail closed");
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+await checkAsync("site-wide navigation scripts: compact copies stay valid classic scripts", async () => {
+  for (const name of ["assets/portal/public-nav.js", "assets/marketplace/discovery.js"]) {
+    const source = fs.readFileSync(new URL("../../" + name, import.meta.url), "utf8");
+    const compact = await minifySource(name, source);
+    assert.ok(Buffer.byteLength(compact) < Buffer.byteLength(source) * 0.8, `${name} should shrink`);
+    new vm.Script(compact, { filename: name });
   }
 });
 
