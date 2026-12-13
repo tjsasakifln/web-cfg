@@ -507,7 +507,46 @@
       return safePagePath(url.pathname) || '/404.html';
     } catch (_) { return '/404.html'; }
   };
-  const gaLocation = (path) => `https://confenge.com.br${safePagePath(path) || '/404.html'}`;
+  // GA4 attributes acquisition from the campaign parameters in page_location
+  // and from page_referrer. Only this campaign allowlist survives; every other
+  // query key, the fragment and the referrer path/query are never exported.
+  const GA_CAMPAIGN_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid'];
+  const gaCampaignValue = (key, raw) => {
+    if (typeof raw !== 'string') return '';
+    const value = raw.trim();
+    if (!value || value.length > 100 || /[\u0000-\u001f\u007f<>"'`\\]/.test(value)) return '';
+    if (key === 'gclid') return /^[A-Za-z0-9_-]{10,100}$/.test(value) ? value : '';
+    return looksLikePiiValue(value, key) ? '' : value;
+  };
+  const gaCampaignQuery = () => {
+    try {
+      const params = new URLSearchParams(String((window.location && window.location.search) || ''));
+      const kept = new URLSearchParams();
+      for (const key of GA_CAMPAIGN_PARAMS) {
+        const value = gaCampaignValue(key, params.get(key));
+        if (value) kept.set(key, value);
+      }
+      const query = kept.toString();
+      return query ? `?${query}` : '';
+    } catch (_) { return ''; }
+  };
+  const gaLocation = (path) => `https://confenge.com.br${safePagePath(path) || '/404.html'}${gaCampaignQuery()}`;
+  // External referrer reduced to its origin: the path and query of the
+  // previous site can carry search terms or identifiers and never leave here.
+  const gaReferrer = () => {
+    try {
+      const raw = typeof document !== 'undefined' ? String(document.referrer || '') : '';
+      if (!raw) return '';
+      const url = new URL(raw);
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+      const host = url.hostname.toLowerCase().replace(/\.$/, '');
+      if (!host || host === 'localhost' || /^[\d.]+$/.test(host) || host.includes(':') || host.startsWith('[')) return '';
+      if (host === 'confenge.com.br' || host.endsWith('.confenge.com.br')) return '';
+      if (looksLikePiiValue(host, 'referrer')) return '';
+      return `${url.protocol}//${host}/`;
+    } catch (_) { return ''; }
+  };
+  const gaProjection = (path) => ({ page_location: gaLocation(path), page_referrer: gaReferrer(), page_title: 'CONFENGE' });
   function gaPush() {
     window[GA_QUEUE_NAME] = window[GA_QUEUE_NAME] || [];
     // gtag.js consumes the same Arguments-shaped queue entries as its
@@ -516,7 +555,7 @@
   }
   const sendGaPageView = () => {
     gaManualPagePath = gaCanonicalPath();
-    gaPush('event', 'page_view', { page_location: gaLocation(gaManualPagePath), page_referrer: '', page_title: 'CONFENGE' });
+    gaPush('event', 'page_view', gaProjection(gaManualPagePath));
   };
   const revokeGoogleAnalytics = () => {
     gaGranted = false;
@@ -538,7 +577,7 @@
     gaPush('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gaPush('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gaPush('set', { allow_google_signals: false });
-    gaPush('config', GA_MEASUREMENT_ID, { send_page_view: false, allow_google_signals: false, page_location: gaLocation(gaCanonicalPath()), page_referrer: '', page_title: 'CONFENGE' });
+    gaPush('config', GA_MEASUREMENT_ID, { send_page_view: false, allow_google_signals: false, ...gaProjection(gaCanonicalPath()) });
     sendGaPageView();
     try {
       const script = document.createElement('script');
@@ -554,7 +593,7 @@
     if (!gaGranted || gaConsent() !== 'granted' || !GA_ALLOWED_EVENTS.has(eventName)) return;
     const path = gaCanonicalPath();
     if (eventName === 'page_view' && path === gaManualPagePath) return;
-    gaPush('event', eventName, { page_location: gaLocation(path), page_referrer: '', page_title: 'CONFENGE' });
+    gaPush('event', eventName, gaProjection(path));
   };
   const setGoogleAnalyticsConsent = (choice) => {
     const granted = choice === 'granted' && !analyticsDenied();
