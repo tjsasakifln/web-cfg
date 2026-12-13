@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const DECISION_PATH = "data/ops/third-party-conversion-decision.v1.json";
 
-const CONTRACT = "CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.1";
+const CONTRACT = "CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.2";
 const PROVIDER = "google_analytics_4";
 const MEASUREMENT_ID = "G-MT2G5L4KBR";
 const PROPERTY_ID = "494051528";
@@ -26,6 +26,9 @@ const ALLOWED_EVENTS = Object.freeze([
 ]);
 const ALLOWED_PROPERTIES = Object.freeze([
   "page_location", "page_referrer", "page_title",
+]);
+const CAMPAIGN_PARAMETERS = Object.freeze([
+  "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "gclid",
 ]);
 const FORBIDDEN_EXPORTS = Object.freeze([
   "pii", "raw_url", "query", "fragment", "raw_referrer", "lead_id", "receipt_id",
@@ -159,8 +162,8 @@ export function generatedHtmlErrors(root, required = false) {
 export function validateDecision(decision, hits, options = {}) {
   const errors = [];
   const exists = options.pathExists || (() => false);
-  if (decision.contract !== CONTRACT || decision.schema_version !== "1.1.0") {
-    errors.push("decision contract/schema must be CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.1");
+  if (decision.contract !== CONTRACT || decision.schema_version !== "1.2.0") {
+    errors.push("decision contract/schema must be CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.2");
   }
   if (decision.issue !== "https://github.com/tjsasakifln/web-cfg/issues/247") {
     errors.push("decision must remain bound to web-cfg issue #247");
@@ -208,8 +211,10 @@ export function validateDecision(decision, hits, options = {}) {
     !sameSet(exportPolicy.allowlisted_events, ALLOWED_EVENTS) ||
     !sameSet(exportPolicy.allowlisted_properties, ALLOWED_PROPERTIES) ||
     !sameSet(exportPolicy.forbidden, FORBIDDEN_EXPORTS) ||
-    exportPolicy.page_location_policy !== "canonical_origin_plus_safe_path_without_query_or_fragment" ||
-    exportPolicy.page_referrer_policy !== "empty_string" ||
+    exportPolicy.page_location_policy !== "canonical_origin_plus_safe_path_plus_allowlisted_campaign_parameters_without_fragment" ||
+    !sameSet(exportPolicy.campaign_parameter_allowlist, CAMPAIGN_PARAMETERS) ||
+    exportPolicy.campaign_parameter_value_policy !== "max_100_chars_no_pii_pattern_no_control_or_markup_chars_gclid_url_safe_token" ||
+    exportPolicy.page_referrer_policy !== "external_origin_only_or_empty_string" ||
     exportPolicy.page_title_policy !== "constant_CONFENGE" ||
     exportPolicy.allowlisted_properties_scope !== "explicit_app_parameters_only" ||
     exportPolicy.provider_added_protocol_fields_acknowledged !== true ||
@@ -342,6 +347,11 @@ export function runGate(root = ROOT, options = {}) {
       "send_page_view", "page_location", "page_referrer", "page_title",
     ]) {
       if (!source.includes(literal)) errors.push(`${label} missing GA4 consent contract literal ${literal}`);
+    }
+    for (const param of CAMPAIGN_PARAMETERS) {
+      if (!source.includes(`'${param}'`) && !source.includes(`"${param}"`)) {
+        errors.push(`${label} must declare the campaign parameter allowlist entry ${param}`);
+      }
     }
     if (!source.includes("googletagmanager.com/gtag/js")) {
       errors.push(`${label} missing the reviewed GA4 loader`);
