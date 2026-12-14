@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { assetId, PAGE_SIZE, PREFIX } from './schema.mjs';
+import { assetId, CONQUISTA_SLUG_MIGRATION, PAGE_SIZE, PREFIX, publicArticleSlug } from './schema.mjs';
 
 export const ORIGIN = 'https://confenge.com.br';
 const BRAND_IMAGE = '/assets/og-confenge.jpg';
@@ -16,7 +16,7 @@ export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, chara
 const e = escapeHtml;
 const localDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? DATE.format(new Date(value + 'T12:00:00Z')) : DATE.format(new Date(value));
 const publicationDate = value => TIME.format(new Date(value));
-export const articlePath = article => PREFIX + article.slug + '/';
+export const articlePath = article => PREFIX + publicArticleSlug(article) + '/';
 export const pagePath = page => page === 1 ? PREFIX : PREFIX + 'pagina/' + page + '/';
 export const sortedArticles = articles => [...articles].sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at) || a.slug.localeCompare(b.slug));
 // Títulos até 65 caracteres levam a marca; nos maiores o Google já mostra o nome do site e a marca só empurraria o assunto para o corte.
@@ -233,6 +233,10 @@ export function renderSitemap(snapshot, { news = false, now = new Date() } = {})
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${news ? ' xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"' : ''}>${!news && articles.length ? `<url><loc>${ORIGIN + PREFIX}</loc><lastmod>${e(snapshot.generated_at)}</lastmod></url>` : ''}${rows}</urlset>`;
 }
 export function renderFeed(snapshot) {
-  const rows = sortedArticles(snapshot.articles).slice(0, 30).map(article => `<item><title>${e(article.title)}</title><link>${ORIGIN + articlePath(article)}</link><guid isPermaLink="true">${ORIGIN + articlePath(article)}</guid><description>${e(article.description)}</description><pubDate>${new Date(article.published_at).toUTCString()}</pubDate><category>${e(categoryLabel(article.category))}</category></item>`).join('');
+  const rows = sortedArticles(snapshot.articles).slice(0, 30).map(article => {
+    // Keep the original link as the RSS identity to prevent duplicate items.
+    const guidSlug = article.id === CONQUISTA_SLUG_MIGRATION.id ? CONQUISTA_SLUG_MIGRATION.from : article.slug;
+    return `<item><title>${e(article.title)}</title><link>${ORIGIN + articlePath(article)}</link><guid isPermaLink="true">${ORIGIN + PREFIX + guidSlug + '/'}</guid><description>${e(article.description)}</description><pubDate>${new Date(article.published_at).toUTCString()}</pubDate><category>${e(categoryLabel(article.category))}</category></item>`;
+  }).join('');
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Notícias de obras e contratos públicos | CONFENGE</title><link>${ORIGIN + PREFIX}</link><description>Contratos de obras, projetos e infraestrutura registrados no PNCP.</description><language>pt-BR</language><lastBuildDate>${new Date(snapshot.generated_at).toUTCString()}</lastBuildDate><atom:link href="${ORIGIN + PREFIX}feed.xml" rel="self" type="application/rss+xml"/>${rows}</channel></rss>`;
 }

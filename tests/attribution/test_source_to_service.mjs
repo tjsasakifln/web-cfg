@@ -501,6 +501,22 @@ for (const [origin, destination, cta] of [
   }
 }
 
+const guidesHtml = htmlOf("conteudos/index.html");
+const sequencesPath = "/sequencias-tecnicas/";
+const sequencesAnchor = findAnchor(guidesHtml, (attrs) => attrs.href === sequencesPath);
+if (!sequencesAnchor) fail("sequences_discovery_anchor_missing");
+const sequencesLink = makeEl(sequencesAnchor, "Sequências técnicas");
+const sequencesAnalytics = driveScript({
+  pathname: "/conteudos/", body: bodyAttrs(guidesHtml), hrefEls: [sequencesLink],
+});
+sequencesLink.click();
+await settleAnalyticsFlush();
+if (transitionsOf(sequencesAnalytics.dataLayer).length ||
+    flushedEvents(sequencesAnalytics.fetches).some((event) => event.event === "content_to_service") ||
+    sourceToService.classifyTransition({ origin_path: "/conteudos/", href: sequencesPath }).event === "content_to_service") {
+  fail("sequences_discovery_became_service");
+}
+
 // The same destination in shared navigation must remain a discovery click.
 // These shipped links precede the commercial anchors that the journeys above
 // exercise, so an unscoped href lookup would silently test the wrong action.

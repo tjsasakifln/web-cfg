@@ -48,6 +48,7 @@ const PUBLIC_SURFACE_PREFIXES = Object.freeze([
   "radar/",
   "lei-14133-obras/",
   "nurture/",
+  "sequencias-tecnicas/",
   "imprensa/",
   "defesa-margem-contratos-publicos/",
   "bid-room-licitacoes-obras/",
@@ -1334,12 +1335,13 @@ export const SUITE_GRAPH = Object.freeze({
     producers: [
       "scripts/site/test_nurture_pages.mjs",
       "nurture/",
+      "sequencias-tecnicas/",
       "data/nurture/",
       "netlify/functions/nurture.cjs",
       "netlify/functions/lib/nurture-core.cjs",
     ],
     artifacts: [],
-    surfaces: ["/nurture/", "/casos/", "/imprensa/"],
+    surfaces: ["/sequencias-tecnicas/", "/nurture/sair/", "/casos/", "/imprensa/"],
   },
   "test:ferramentas-footer": {
     producers: ["scripts/site/test_ferramentas_brand_footer.py", "ferramentas/"],

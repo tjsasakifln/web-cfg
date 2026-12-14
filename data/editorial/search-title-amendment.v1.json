@@ -1,0 +1,12 @@
+{
+  "schema": "CONFENGE_EDITORIAL_SEARCH_TITLE_AMENDMENT/1",
+  "page_id": "lei-item-novo-desconto",
+  "url": "/lei-14133-obras/preco-item-novo-desconto-proposta/",
+  "authorized_at": "2026-12-13",
+  "authorization": "docs/campaigns/2026-12-13-fechamento-auditoria-seo.md",
+  "approved_material_hash": "06e13499819375cfcee2bb59499c3d02d49d2c03b3639ab0fa195ddedf205a0f",
+  "current_material_hash": "9f758ae7a157a8327d073eceed20c202a7d873c0617ec4f9d72963b9279c816f",
+  "before": "Item novo no aditivo: preço e relação proposta/orçamento-base | CONFENGE",
+  "after": "Preço de item novo no aditivo (Lei 14.133) | CONFENGE",
+  "new_human_review_claimed": false
+}

@@ -1,9 +1,9 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "57033a7c3bd958f8d52fb9077ca264888f6f2adf",
-  "recaptured_at": "2026-12-13T15:09:01Z",
-  "recapture_reason": "SEO 13/12/2026: atualização do lastmod das páginas de estruturas metálicas e de concreto armado após a revisão do conteúdo, e da data do sitemap.xml no índice. O conjunto e a ordem das URLs, os outros sitemaps, os pilares e os demais arquivos protegidos têm os mesmos bytes do checkpoint anterior. Sem nova revisão humana alegada.",
+  "baseline_commit": "33227544435ba114373176f703efe452d5bdb74d",
+  "recaptured_at": "2026-12-13T22:57:50Z",
+  "recapture_reason": "Atualiza o lastmod da oferta e das condições residenciais após a ampliação autorizada da compra automática até 1.000 m². A recaptura cobre somente o sitemap.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
@@ -20,19 +20,19 @@
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-    "script.js": "d47804619f39082d90901ffeeaa0bce556899153e2e2dd1da6cde6720294831b",
+    "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
     "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
     "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
-    "sitemap.xml": "25fcb3f2b6dbb082dc3de7b867a9864dcb92febefc7bda454cca9421c1a5f889",
-    "sitemap.txt": "2327dc9859c712eadfa6e70cbc12e17d734cfea1edb40ad429ec434d829137f0",
+    "sitemap.xml": "647e0a4932277f4c611adee1caedf8ae1ceb1bed79c4ca001e89391ca819e489",
+    "sitemap.txt": "e899a4b8b161264700d233c15d0b44aed3506aa391f11aaeccc8916fc3ca57db",
     "sitemap-index.xml": "8e58c2bf630f8eb8a53d34e8dc2c9b0ff93d724be4302d24f106405616cbfd25",
-    "_redirects": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9",
+    "_redirects": "2417cb16fe4384b71af80af51017196cbf2478cb2202241357400590ee0660b6",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
-    "js/modules/analytics.js": "986d1fb5ed670fc07d9db9fea8d809d47bd10f2cc30e62776ba20fd5c7ff6313"
+    "js/modules/analytics.js": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2"
   },
-  "previous_baseline_commit": "77a51a35d3c7d89d8c6aafab34eaba7e0ca20fba",
+  "previous_baseline_commit": "85a34fb1f808a097452093daa101b3b3d5e6aa3b",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -5542,41 +5542,161 @@
         },
         "human_review_claimed": false
       }
+    },
+    {
+      "baseline_commit": "57033a7c3bd958f8d52fb9077ca264888f6f2adf",
+      "recaptured_at": "2026-12-13T15:09:01Z",
+      "recapture_reason": "SEO 13/12/2026: atualização do lastmod das páginas de estruturas metálicas e de concreto armado após a revisão do conteúdo, e da data do sitemap.xml no índice. O conjunto e a ordem das URLs, os outros sitemaps, os pilares e os demais arquivos protegidos têm os mesmos bytes do checkpoint anterior. Sem nova revisão humana alegada.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "d47804619f39082d90901ffeeaa0bce556899153e2e2dd1da6cde6720294831b",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "25fcb3f2b6dbb082dc3de7b867a9864dcb92febefc7bda454cca9421c1a5f889",
+        "sitemap.txt": "2327dc9859c712eadfa6e70cbc12e17d734cfea1edb40ad429ec434d829137f0",
+        "sitemap-index.xml": "8e58c2bf630f8eb8a53d34e8dc2c9b0ff93d724be4302d24f106405616cbfd25",
+        "_redirects": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "986d1fb5ed670fc07d9db9fea8d809d47bd10f2cc30e62776ba20fd5c7ff6313"
+      },
+      "previous_baseline_commit": "77a51a35d3c7d89d8c6aafab34eaba7e0ca20fba",
+      "recapture_evidence": {
+        "kind": "structural-service-lastmod",
+        "base_commit": "77a51a35d3c7d89d8c6aafab34eaba7e0ca20fba",
+        "source_commit": "57033a7c3bd958f8d52fb9077ca264888f6f2adf",
+        "sitemap_pages_commit": "ba5151289ef96787956e990e4287ed4508f2510a",
+        "changed_protected_paths": [
+          "sitemap.xml",
+          "sitemap-index.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "0683d6948ff76a60d5991190cb39d9474e4b1e0a10591174a548be5e0808ba57",
+            "current": "25fcb3f2b6dbb082dc3de7b867a9864dcb92febefc7bda454cca9421c1a5f889"
+          },
+          "sitemap-index.xml": {
+            "previous": "95aef908f27c80bb902388c7053fc9ad3e220342bce60b20a03d7bd23e11ffc3",
+            "current": "8e58c2bf630f8eb8a53d34e8dc2c9b0ff93d724be4302d24f106405616cbfd25"
+          }
+        },
+        "page_lastmod_changes": {
+          "https://confenge.com.br/projeto-estrutura-metalica/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-13"
+          },
+          "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-13"
+          }
+        },
+        "index_lastmod_changes": {
+          "https://confenge.com.br/sitemap.xml": {
+            "previous": "2026-12-12",
+            "current": "2026-12-13"
+          }
+        },
+        "human_review_claimed": false
+      }
+    },
+    {
+      "baseline_commit": "85a34fb1f808a097452093daa101b3b3d5e6aa3b",
+      "recaptured_at": "2026-12-13T22:47:31Z",
+      "recapture_reason": "Migração autorizada da inscrição para /sequencias-tecnicas/. Os hashes vinculam os redirecionamentos exatos, a descoberta nos dois sitemaps e a classificação de navegação no coletor. O registro é de conferência técnica pelo Codex.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "fb6c3b1b3cc9acf1c635c9ec5936f84bfd59dd664534ffcd78ea60c5bc6e802f",
+        "sitemap.txt": "e899a4b8b161264700d233c15d0b44aed3506aa391f11aaeccc8916fc3ca57db",
+        "sitemap-index.xml": "8e58c2bf630f8eb8a53d34e8dc2c9b0ff93d724be4302d24f106405616cbfd25",
+        "_redirects": "2417cb16fe4384b71af80af51017196cbf2478cb2202241357400590ee0660b6",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2"
+      },
+      "previous_baseline_commit": "57033a7c3bd958f8d52fb9077ca264888f6f2adf",
+      "recapture_evidence": {
+        "kind": "technical-sequences-url-migration",
+        "base_commit": "ecbb4bf261999f82866dc599b560d8eef1349673",
+        "source_commit": "85a34fb1f808a097452093daa101b3b3d5e6aa3b",
+        "decision_record": "docs/campaigns/2026-12-13-fechamento-auditoria-seo.md",
+        "changed_protected_paths": [
+          "script.js",
+          "js/modules/analytics.js",
+          "sitemap.xml",
+          "sitemap.txt",
+          "_redirects"
+        ],
+        "changed_protected_hashes": {
+          "script.js": {
+            "previous": "d47804619f39082d90901ffeeaa0bce556899153e2e2dd1da6cde6720294831b",
+            "current": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c"
+          },
+          "js/modules/analytics.js": {
+            "previous": "986d1fb5ed670fc07d9db9fea8d809d47bd10f2cc30e62776ba20fd5c7ff6313",
+            "current": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2"
+          },
+          "sitemap.xml": {
+            "previous": "25fcb3f2b6dbb082dc3de7b867a9864dcb92febefc7bda454cca9421c1a5f889",
+            "current": "fb6c3b1b3cc9acf1c635c9ec5936f84bfd59dd664534ffcd78ea60c5bc6e802f"
+          },
+          "sitemap.txt": {
+            "previous": "2327dc9859c712eadfa6e70cbc12e17d734cfea1edb40ad429ec434d829137f0",
+            "current": "e899a4b8b161264700d233c15d0b44aed3506aa391f11aaeccc8916fc3ca57db"
+          },
+          "_redirects": {
+            "previous": "d7d91ef2d64d2bf424abf3bc35af8a981ee5d36d4b2e978f9e1a005c2eb6dcd9",
+            "current": "2417cb16fe4384b71af80af51017196cbf2478cb2202241357400590ee0660b6"
+          }
+        },
+        "human_review_claimed": false
+      }
     }
   ],
   "recapture_evidence": {
-    "kind": "structural-service-lastmod",
-    "base_commit": "77a51a35d3c7d89d8c6aafab34eaba7e0ca20fba",
-    "source_commit": "57033a7c3bd958f8d52fb9077ca264888f6f2adf",
-    "sitemap_pages_commit": "ba5151289ef96787956e990e4287ed4508f2510a",
+    "kind": "ready-projects-area-sitemap-lastmod",
+    "base_commit": "de7b290664ee2d1eb8cf86814fe9f6996b0438b6",
+    "source_commit": "33227544435ba114373176f703efe452d5bdb74d",
+    "decision_record": "docs/architecture/ADR-PROJECTS-001-ready-projects.md",
     "changed_protected_paths": [
-      "sitemap.xml",
-      "sitemap-index.xml"
+      "sitemap.xml"
     ],
     "changed_protected_hashes": {
       "sitemap.xml": {
-        "previous": "0683d6948ff76a60d5991190cb39d9474e4b1e0a10591174a548be5e0808ba57",
-        "current": "25fcb3f2b6dbb082dc3de7b867a9864dcb92febefc7bda454cca9421c1a5f889"
-      },
-      "sitemap-index.xml": {
-        "previous": "95aef908f27c80bb902388c7053fc9ad3e220342bce60b20a03d7bd23e11ffc3",
-        "current": "8e58c2bf630f8eb8a53d34e8dc2c9b0ff93d724be4302d24f106405616cbfd25"
-      }
-    },
-    "page_lastmod_changes": {
-      "https://confenge.com.br/projeto-estrutura-metalica/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-13"
-      },
-      "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-13"
-      }
-    },
-    "index_lastmod_changes": {
-      "https://confenge.com.br/sitemap.xml": {
-        "previous": "2026-12-12",
-        "current": "2026-12-13"
+        "previous": "fb6c3b1b3cc9acf1c635c9ec5936f84bfd59dd664534ffcd78ea60c5bc6e802f",
+        "current": "647e0a4932277f4c611adee1caedf8ae1ceb1bed79c4ca001e89391ca819e489"
       }
     },
     "human_review_claimed": false

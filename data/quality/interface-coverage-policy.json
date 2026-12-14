@@ -144,7 +144,7 @@
       },
       {
         "family_id": "nurture",
-        "route": "/nurture/",
+        "route": "/sequencias-tecnicas/",
         "reason": "indexable nurture capture surface"
       },
       {

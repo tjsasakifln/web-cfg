@@ -48,6 +48,7 @@
  .service-facts dt { font-weight:650; }
  .service-facts dd { margin:0; white-space:pre-wrap; }
  .service-request { border-top:1px solid var(--line); padding-top:.75rem; margin-top:.75rem; }
+ #project-lead-message { white-space:pre-wrap; overflow-wrap:anywhere; }
  #service-order-terms { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; }
  #service-order-detail h4 { margin-bottom:.5rem; }
  </style>
@@ -136,6 +137,11 @@
  <p>Os dados de contato são exibidos somente depois da consulta autenticada.</p>
  <button type="button" id="btn-project-contacts">Mostrar contatos e qualificação</button>
  <button type="button" id="btn-project-export" class="secondary" disabled>Exportar registros privados</button>
+ <section id="project-lead-detail" hidden aria-labelledby="project-lead-heading">
+ <h4 id="project-lead-heading" tabindex="-1">Mensagem do pedido</h4>
+ <p id="project-lead-reference" class="muted"></p>
+ <p id="project-lead-message" aria-live="polite"></p>
+ </section>
  <div style="overflow:auto;margin-top:1rem">
  <table><caption>Solicitações reais da oferta de projetos prontos</caption>
  <thead><tr><th>Contato</th><th>Interesse</th><th>Terreno e construção</th><th>Atendimento</th></tr></thead>
@@ -206,6 +212,7 @@
  let projectContacts = [];
  let projectReport = null;
  let projectRevision = 0;
+ let projectDetailSequence = 0;
  let serviceEpoch = 0, serviceListSequence = 0, serviceDetailSequence = 0;
  const projectKinds = { license: "Licença de projeto", adaptation: "Adaptação ao terreno", complementary: "Projetos complementares", custom: "Projeto sob medida" };
  const projectStages = { lead_persisted: "Recebido", contacted: "Contato realizado", qualified: "Qualificado", meeting: "Reunião", proposal: "Proposta", won: "Contrato", lost: "Encerrado" };
@@ -216,6 +223,7 @@
    projectRevision++;
    projectContacts = []; projectReport = null;
    $("projects-body").replaceChildren(); $("btn-project-export").disabled = true;
+   clearProjectDetail();
    resetServiceOrders();
  });
 
@@ -367,6 +375,7 @@
  $("panel-" + btn.dataset.tab).classList.add("active");
  });
  });
+ if (location.hash === "#projetos-prontos") document.querySelector('[data-tab="projects"]').click();
 
  async function load() {
  showErr("");
@@ -375,6 +384,7 @@
  projectReport = null;
  $("projects-body").textContent = "";
  $("btn-project-export").disabled = true;
+ clearProjectDetail();
  resetServiceOrders();
  sessionStorage.setItem(tokenKey, token());
  void loadServiceOrders();
@@ -489,10 +499,34 @@
  }
  }
 
+ function clearProjectDetail() {
+   $("project-lead-detail").hidden = true;
+   $("project-lead-reference").textContent = "";
+   $("project-lead-message").textContent = "";
+ }
+
+ async function loadProjectDetail(leadId) {
+   const revision = projectRevision;
+   const requestToken = token();
+   const sequence = ++projectDetailSequence;
+   const current = () => revision === projectRevision && sequence === projectDetailSequence && requestToken === token();
+   $("project-lead-reference").textContent = leadId;
+   $("project-lead-message").textContent = "Consultando pedido…";
+   $("project-lead-detail").hidden = false;
+   $("project-lead-heading").focus();
+   try {
+     const { lead } = await api("lead", { qs: "&family=ready_projects&pii=1&id=" + encodeURIComponent(leadId) });
+     if (current()) $("project-lead-message").textContent = lead.mensagem || "Pedido sem mensagem adicional.";
+   } catch (error) {
+     if (current()) $("project-lead-message").textContent = String(error.message || error);
+   }
+ }
+
  $("btn-load").addEventListener("click", load);
  $("btn-project-contacts").addEventListener("click", async () => {
  showErr(""); projectContacts = []; $("projects-body").replaceChildren(); $("btn-project-export").disabled = true;
  const revision = ++projectRevision;
+ clearProjectDetail();
  const requestToken = token();
  try {
    const result = await api("leads", { qs: "&pii=1&kind=real&family=ready_projects" });
@@ -507,11 +541,18 @@
      cell([project.city && project.uf ? project.city + "/" + project.uf : "Município não informado",
        project.lot_width_m && project.lot_depth_m ? project.lot_width_m + " × " + project.lot_depth_m + " m" : "Dimensões não informadas",
        lotLabels[project.lot_status] || "Posse não informada", "Dormitórios: " + (project.bedrooms === "unknown" ? "Não informado" : project.bedrooms || "Não informado"),
-       buildLabels[project.build_when] || "Prazo não informado"].join("\n"));
-     const action = cell((projectStages[lead.commercial_stage] || lead.commercial_stage || "Recebido") + "\n" + (lead.received_at || ""));
+       buildLabels[project.build_when] || "Prazo não informado"].filter(Boolean).join("\n"));
+     const action = cell([projectStages[lead.commercial_stage] || lead.commercial_stage || "Recebido",
+       lead.received_at, lead.lead_id].filter(Boolean).join("\n"));
+     const detail = document.createElement("button");
+     detail.type = "button";
+     detail.className = "secondary";
+     detail.textContent = "Ver pedido";
+     detail.setAttribute("aria-controls", "project-lead-detail");
+     detail.addEventListener("click", () => { void loadProjectDetail(lead.lead_id); });
      const button = document.createElement("button"); button.type = "button"; button.className = "secondary"; button.textContent = "Atualizar atendimento";
      button.addEventListener("click", () => { $("stage-id").value = lead.lead_id; $("stage-received").value = ""; document.querySelector('[data-tab="leads"]').click(); $("stage-id").focus(); });
-     action.append(document.createElement("br"), button); $("projects-body").append(row);
+     action.append(document.createElement("br"), detail, document.createElement("br"), button); $("projects-body").append(row);
    }
    if (!projectContacts.length) { const row = document.createElement("tr"); const cell = document.createElement("td"); cell.colSpan = 4; cell.textContent = "Nenhuma solicitação real recebida nesta oferta."; row.append(cell); $("projects-body").append(row); }
    $("btn-project-export").disabled = false;

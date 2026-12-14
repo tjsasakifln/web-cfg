@@ -1111,6 +1111,11 @@
       "parent": "/"
     },
     {
+      "prefix": "/sequencias-tecnicas/",
+      "parent": "/",
+      "exact": true
+    },
+    {
       "prefix": "/compatibilizacao-projetos-engenharia/",
       "parent": "/servicos/",
       "exact": true

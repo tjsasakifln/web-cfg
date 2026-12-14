@@ -177,3 +177,13 @@ Fica fora desta decisão a causa das falhas de aquisição (PNCP fora do ar,
 coletor e radar), que pertence ao `extra-cli`. A reserva absorve até três
 dias dessas falhas; uma interrupção mais longa continua visível e exige a
 correção na origem.
+
+## Migração pontual da notícia de Conquista em 13/12/2026
+
+O contrato 329/2026 do CIMINAS tem como endereço público a iluminação do
+Cemitério Madre Paulina. O slug longo da primeira publicação continua no
+snapshot e redireciona com 301 e com os parâmetros da consulta. A canônica, o
+índice, os sitemaps e o link do RSS usam o novo caminho. O identificador do
+item no RSS e o identificador de atribuição continuam estáveis. Essa projeção
+exata aplica-se à notícia da contratação indicada. A reversão acompanha o
+revert do PR que introduz a projeção.

@@ -20,6 +20,7 @@ const interest = { kind: 'license', product_id: null, city: 'Florianópolis', uf
 const fixture = { lead_id: 'lead_project_ops_fixture', record_kind: 'real', intent: 'ready_project_interest',
   route_family: 'ready_projects', project_interest: { ...interest, forbidden: 'not-for-export' },
   nome: 'Contato de ensaio', email: 'contato@example.com', received_at: new Date().toISOString(),
+  mensagem: 'Casa de dois pavimentos, área solicitada de 282 m².',
   commercial_stage: 'qualified', proposal_value: 123, stage_history: [] };
 const call = (action, query = {}, token = process.env.OPS_TOKEN) => handler({ httpMethod: 'GET',
   headers: { origin: 'https://confenge.com.br', 'x-forwarded-for': '198.51.100.99',
@@ -38,8 +39,35 @@ test('qualification and contact only through authenticated private DTO', async (
   assert.doesNotMatch(summary.body, /@example|Florianópolis|Contato de ensaio|not-for-export/);
   const detail = JSON.parse((await call('lead', { id: fixture.lead_id, pii: '1' })).body).lead;
   assert.equal(detail.email, fixture.email);
+  assert.equal(detail.mensagem, '[present]');
   assert.deepEqual(detail.project_interest, interest);
   assert.equal((await call('leads', { family: 'unrecognized' })).statusCode, 400);
+});
+
+test('original request is available only in the authenticated real project detail', async () => {
+  const query = { id: fixture.lead_id, pii: '1', family: 'ready_projects' };
+  const unauthorized = await call('lead', query, '');
+  assert.equal(unauthorized.statusCode, 401);
+  assert.doesNotMatch(unauthorized.body, /282 m²/);
+  const listing = await call('leads', { family: query.family, pii: '1' });
+  assert.equal(JSON.parse(listing.body).leads[0].mensagem, '[present]');
+  const summary = await call('lead', { ...query, pii: '0' });
+  assert.equal(JSON.parse(summary.body).lead.mensagem, undefined);
+  const detail = await call('lead', query);
+  assert.equal(detail.statusCode, 200);
+  assert.equal(detail.headers['Cache-Control'], 'no-store');
+  assert.equal(JSON.parse(detail.body).lead.mensagem, fixture.mensagem);
+  assert.equal((await call('lead', { ...query, family: 'unrecognized' })).statusCode, 400);
+  const store = new FileStore(dir);
+  for (const record of [
+    { ...fixture, lead_id: 'synthetic_project_detail', record_kind: 'synthetic' },
+    { ...fixture, lead_id: 'unrelated_project_detail', route_family: 'contact', intent: null, project_interest: null },
+  ]) {
+    await store.put(record, { onlyIfNew: true });
+    const denied = await call('lead', { ...query, id: record.lead_id });
+    assert.equal(denied.statusCode, 404);
+    assert.doesNotMatch(denied.body, /282 m²/);
+  }
 });
 
 test('report excludes probes and distinguishes manual money from payment facts', async () => {

@@ -469,10 +469,10 @@ const PII_SCAN = /@|\+\d{10,15}|mensagem|message_body|"(?:nome|name|full_name|cn
 
   // 7. The e-mail-sequence and offer/payment flows point at these documents, so
   //    the documents have to cover them.
-  const nurtureHtml = read("nurture/index.html");
+  const nurtureHtml = read("sequencias-tecnicas/index.html");
   const nurtureUsesPolicy = /href="\/privacidade\/"/.test(nurtureHtml) && /type="email"/.test(nurtureHtml);
   if (!nurtureUsesPolicy) fail("nurture_page_shape_changed");
-  else if (!/href="\/nurture\/"/.test(privacyHtml)) fail("nurture_flow_uncovered");
+  else if (!/href="\/sequencias-tecnicas\/"/.test(privacyHtml)) fail("nurture_flow_uncovered");
   else pass("nurture_flow_covered");
   const acceptanceStoresRawIp =
     /user_agent:\s*\(event\.headers/.test(acceptanceSource) &&

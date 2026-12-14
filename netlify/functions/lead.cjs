@@ -34,6 +34,7 @@ const {
   deliverAll,
   deliverResendEmail,
   NATIVE_OPS_EMAIL,
+  READY_PROJECT_OPS_TEMPLATE,
   nativeOpsEmailEnabled,
   deliverQaEmail,
   deliveryTimeoutMs,
@@ -914,6 +915,10 @@ exports.handler = async (event) => {
   }
   record.retention = retentionPolicy();
   record.handoff = initialHandoff(process.env, record);
+  if (record.record_kind === "real" && record.route_family === "ready_projects" && record.project_interest) {
+    // The durable template also binds the payload used by delivery reconciliation.
+    record.ops_alert_template = READY_PROJECT_OPS_TEMPLATE;
+  }
   if (nativeOpsEmailEnabled(record)) {
     // Stamp before the durable write so the existing bounded retry mechanism
     // can recover the exact alert without changing how older records were sent.

@@ -422,7 +422,7 @@ export function buildInventory() {
   // and nurture trees are not visitor surfaces), kept apart from the capture
   // surfaces and never added to declared_ctas.
   const tool_forms = files
-    .filter((relative) => !/^(?:piloto|nurture)\//.test(relative))
+    .filter((relative) => relative !== "sequencias-tecnicas/index.html" && !/^(?:piloto|nurture)\//.test(relative))
     .flatMap((relative) => toolForms(fs.readFileSync(path.join(root, relative), "utf8"), routeFromFile(relative)));
   const problems = [...derived.problems];
   for (const entry of surfaces) {

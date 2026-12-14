@@ -692,9 +692,17 @@ exports.handler = async (event) => {
     if (!store) return json(503, { ok: false, error: "store_unavailable" }, origin);
     const id = String(qs.id || "");
     if (!id) return json(400, { ok: false, error: "id_required" }, origin);
+    if (qs.family && qs.family !== "ready_projects") {
+      return json(400, { ok: false, error: "unknown_family_filter" }, origin);
+    }
     const rec = await store.get(id);
-    if (!rec) return json(404, { ok: false, error: "not_found" }, origin);
-    return json(200, { ok: true, lead: redactLeadForExport(rec, { includePii: qs.pii === "1" }) }, origin);
+    if (!rec || (qs.family && (!isReadyProjectLead(rec) || !isCommercialReal(rec)))) {
+      return json(404, { ok: false, error: "not_found" }, origin);
+    }
+    const includePii = qs.pii === "1";
+    const lead = redactLeadForExport(rec, { includePii });
+    if (qs.family === "ready_projects" && includePii) lead.mensagem = rec.mensagem || null;
+    return json(200, { ok: true, lead }, origin);
   }
 
   if (action === "stage" && event.httpMethod === "POST") {

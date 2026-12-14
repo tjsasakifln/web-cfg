@@ -379,6 +379,7 @@ const measuredPages = interfaceCoverage.lighthouse.pages.filter((path) => !seoEx
 // A page that the snapshot measured under an SEO exemption (it was noindex
 // then) has no historical SEO verdict to inherit. Once it becomes indexable
 // it leaves the historical matrix and needs fresh CI measurement instead.
+// A migrated canonical URL needs its own fresh evidence as well.
 const historicalSeoExempt = new Set(committedSummary.coverage.seo_exempt_pages || []);
 const historicalMeasuredPages = measuredPages.filter((path) =>
   (committedSummary.coverage.pages || []).includes(path) && !historicalSeoExempt.has(path));
@@ -391,12 +392,13 @@ assert.deepEqual(
   [
     "/profissionais/",
     ...engineeringSoftwareMeasuredPages,
+    "/sequencias-tecnicas/",
     "/ferramentas/analises-de-obra/",
     "/conteudos/laudo-de-reforma/",
     "/ferramentas/converter-shp-geojson/",
     "/ferramentas/medir-planta-pdf/workbench/",
   ],
-  "CI must measure the engineering software families and the previously added routes outside the historical matrix",
+  "CI must measure each current addition and migrated canonical outside the historical matrix",
 );
 const expectedRows = historicalMeasuredPages.flatMap((path) =>
   CRITICAL_MONEY_PATHS.has(path)

@@ -153,6 +153,53 @@ test('ordinary sitemap keeps historical articles; news sitemap uses original pub
   } finally { await app.close(); }
 });
 
+test('the Conquista article has one canonical URL and preserves old links and attribution', async () => {
+  const oldSlug = 'revitalizacao-e-melhoria-de-pracas-canteiros-passeios-logradouros-e-demais-espacos-publico-bc4185bb6865f0de';
+  const oldPath = PREFIX + oldSlug + '/';
+  const newPath = PREFIX + 'iluminacao-cemiterio-madre-paulina-bc4185bb6865f0de/';
+  const id = '19493732000199-2-000329/2026';
+  const item = article(1, {
+    id,
+    slug: oldSlug,
+    title: 'CIMINAS contrata iluminação do Cemitério Madre Paulina em Conquista',
+  });
+  item.facts.id = id;
+  item.facts.source_url = 'https://pncp.gov.br/app/contratos/19493732000199/2026/329';
+  const snapshot = publication([item]);
+  const app = await setup(snapshot);
+  const query = '?utm_source=owned&utm_campaign=noticias&origem=portal%20local';
+  try {
+    assert.equal(validateRenderedPublication(snapshot, { now: NOW }).articles, 1);
+    for (const path of [oldPath, oldPath.slice(0, -1)]) {
+      const response = await fetch(app.origin + path + query, { redirect: 'manual', method: 'HEAD' });
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get('location'), newPath + query);
+    }
+    const response = await fetch(app.origin + newPath + query, { redirect: 'manual' });
+    const html = await response.text();
+    const canonical = 'https://confenge.com.br' + newPath;
+    assert.equal(response.status, 200);
+    assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'));
+    assert.ok(html.includes('<meta property="og:url" content="' + canonical + '">'));
+    assert.ok(html.includes('<title>Conquista: contrato de iluminação do Cemitério Madre Paulina</title>'));
+    assert.ok(html.includes('data-asset-id="news-bc4185bb6865f0de"'));
+    assert.ok(html.includes(item.facts.source_url));
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    assert.equal(graph.find(entry => entry['@type'] === 'NewsArticle').mainEntityOfPage, canonical);
+    for (const endpoint of ['', 'sitemap.xml', 'news-sitemap.xml']) {
+      const text = await (await fetch(app.origin + PREFIX + endpoint)).text();
+      assert.ok(text.includes(newPath), endpoint);
+      assert.ok(!text.includes(oldPath), endpoint);
+    }
+    const feed = await (await fetch(app.origin + PREFIX + 'feed.xml')).text();
+    assert.ok(feed.includes('<link>' + canonical + '</link>'));
+    assert.ok(feed.includes('<guid isPermaLink="true">https://confenge.com.br' + oldPath + '</guid>'));
+    assert.throws(() => validatePublication(publication([item, article(2, {
+      slug: newPath.slice(PREFIX.length, -1),
+    })]), { now: NOW }), /reserved_public_slug/);
+  } finally { await app.close(); }
+});
+
 test('all text fields are escaped, JSON-LD cannot terminate its script, exact decimal rendering preserves cents', () => {
   const malicious = '</script><script>alert("x")</script> & <img src=x onerror=alert(1)>';
   const item = article(1, { title: malicious, description: malicious, lead: malicious, paragraphs: [malicious], category: '<x> & y' });

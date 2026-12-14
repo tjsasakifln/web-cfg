@@ -40,7 +40,7 @@ const report = buildInventory();
 const tools = report.tool_forms;
 assert.ok(Array.isArray(tools) && tools.length >= 7, `tool forms census: ${tools.length}`);
 assert.ok(tools.every((form) => form.kind === "tool_form"));
-assert.equal(tools.filter((form) => form.route.startsWith("/piloto/") || form.route.startsWith("/nurture/")).length, 0, "visitor pages only");
+assert.equal(tools.filter((form) => ["/piloto/", "/nurture/", "/sequencias-tecnicas/"].some(prefix => form.route.startsWith(prefix))).length, 0, "visitor pages only");
 // Tool forms never inflate the recorded CTA contract.
 assert.equal(report.coverage.declared_ctas, report.contract.expected_declared_ctas);
 assert.ok(!report.surfaces.some((surface) => surface.forms.some((form) => form.kind === "tool_form")));

@@ -18,6 +18,7 @@ const { handler } = require('../../netlify/functions/ops.cjs');
 await new FileStore(storeDir).put({
   lead_id: 'lead_project_browser_validation', record_kind: 'real', intent: 'ready_project_interest',
   nome: 'Pessoa de validação', email: 'contato@example.com', telefone: '48988887777',
+  mensagem: 'Casa de dois pavimentos, área solicitada de 282 m².',
   received_at: new Date().toISOString(), commercial_stage: 'qualified',
   route_family: 'ready_projects', estagio: 'projetos-prontos', jornada: 'projeto',
   landing_page: '/projetos-prontos/', project_interest: {
@@ -49,8 +50,8 @@ try {
   browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   const page = await browser.newPage();
   const errors = []; page.on('pageerror', error => errors.push(error.message));
-  await page.goto(`http://127.0.0.1:${server.address().port}/ops/`);
-  await page.click('[data-tab="projects"]');
+  await page.goto(`http://127.0.0.1:${server.address().port}/ops/#projetos-prontos`);
+  assert.equal(await page.$eval('#panel-projects', el => el.classList.contains('active')), true);
   await page.click('#btn-project-contacts');
   await page.waitForFunction(() => !document.querySelector('#error').hidden);
   assert.equal(await page.$eval('#projects-body', el => el.textContent.includes('contato@example.com')), false);
@@ -60,13 +61,18 @@ try {
   await page.click('#btn-project-contacts');
   await page.waitForFunction(() => document.querySelector('#projects-body').textContent.includes('Florianópolis/SC'));
   assert.equal(await page.$eval('#projects-body', el => el.textContent.includes('contato@example.com')), true);
+  assert.doesNotMatch(await page.$eval('#projects-body', el => el.textContent), /282 m²/);
+  assert.match(await page.$eval('#projects-body', el => el.textContent), /lead_project_browser_validation/);
   assert.equal(await page.$eval('#btn-project-export', el => el.disabled), false);
+  await page.click('#projects-body button[aria-controls="project-lead-detail"]');
+  await page.waitForFunction(() => document.querySelector('#project-lead-message').textContent.includes('282 m²'));
+  assert.equal(await page.$eval('#project-lead-detail', el => el.hidden), false);
   for (const [label, width, height] of [['desktop', 1365, 1000], ['mobile', 390, 844]]) {
     await page.setViewport({ width, height });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
     await page.screenshot({ path: path.join(output, label + '.png'), fullPage: true });
   }
-  await page.click('#projects-body button');
+  await page.click('#projects-body button:not([aria-controls])');
   assert.equal(await page.$eval('#stage-id', el => el.value), 'lead_project_browser_validation');
   assert.equal(await page.$eval('#panel-leads', el => el.classList.contains('active')), true);
   await page.click('[data-tab="projects"]');
@@ -77,6 +83,8 @@ try {
   await page.$eval('#token', el => { el.value = ''; el.dispatchEvent(new Event('input')); });
   releaseContacts(); await page.waitForNetworkIdle({ idleTime: 150 });
   assert.equal(await page.$eval('#projects-body', el => el.textContent), '');
+  assert.equal(await page.$eval('#project-lead-detail', el => el.hidden), true);
+  assert.equal(await page.$eval('#project-lead-message', el => el.textContent), '');
   assert.equal(await page.$eval('#btn-project-export', el => el.disabled), true);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ ok: true, source: publicRoot === root ? 'source' : 'public-artifact', checks: ['unauthenticated_denied', 'private_qualification_visible', 'export_available', 'desktop_mobile_no_overflow', 'existing_stage_editor_reused', 'no_script_errors'], screenshots: output }));

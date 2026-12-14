@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "servico-x/index.html": page(CAPTURE_WITH_HINT),
         pinned: page(CAPTURE_WITH_HINT),
         "piloto/x/index.html": page(CAPTURE_WITH_HINT),
-        "nurture/index.html": page('<form id="nurture-form" data-capture-form method="post" action="/x"><input name="email"/></form>'),
+        "sequencias-tecnicas/index.html": page('<form id="nurture-form" data-capture-form method="post" action="/x"><input name="email"/></form>'),
         "index.html": page(HOME_LIKE.replace("<noscript>", "").replace("</noscript>", "").replace(
             '<p class="form-hint form-nojs-note">já tem</p>', "")),
         "ferramentas/t/index.html": page(TOOL_FORM),
@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory() as tmp:
         target.write_text(html, encoding="utf-8")
     pending = {rel for rel, _path, _new in afn.pending_changes(root)}
     check(pending == {"servico-x/index.html"}, "scope_excludes_hash_bound_piloto_nurture_home_and_tool_forms", pending)
-    check(afn.excluded(pinned) and afn.excluded("piloto/x/index.html") and afn.excluded("nurture/index.html") and afn.excluded("index.html"), "excluded_predicate")
+    check(afn.excluded(pinned) and afn.excluded("piloto/x/index.html") and afn.excluded("sequencias-tecnicas/index.html") and afn.excluded("index.html"), "excluded_predicate")
     check(not afn.excluded("servico-x/index.html"), "excluded_predicate_allows_in_scope")
 
     # --check reports and exits 1 without writing; --write applies; second --write is a no-op.

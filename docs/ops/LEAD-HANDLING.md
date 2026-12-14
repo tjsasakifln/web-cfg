@@ -74,6 +74,11 @@ peças, nesta ordem:
    e o campo `sla_breaches` (`needs_contact` após `LEAD_SLA_HOURS`, default
    4 h). Nenhum consumidor envia esse alerta; a checagem é humana.
 
+Os novos pedidos reais de Projetos prontos usam o assunto
+`Novo pedido de projeto residencial · CONFENGE · <lead_id>`. O corpo contém
+o protocolo e o link para a aba autenticada de qualificação. O registro fixa
+o modelo na captura para que as retentativas retomem a mesma mensagem.
+
 Opcional (decisão do fundador): configurar `OPS_WEBHOOK_URL` com
 `OPS_WEBHOOK_ALLOWED_HOSTS` (allowlist obrigatória em produção, o body carrega
 contato) para um canal push. Não usar o inbound do Warmbly como esse canal.
