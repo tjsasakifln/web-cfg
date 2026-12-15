@@ -1676,12 +1676,12 @@
         "title": "Viga e pilar em corte",
         "caption": "Barras longitudinais e estribos mais próximos junto ao apoio."
       },
-      "modified_at": "2026-12-13",
+      "modified_at": "2026-12-15",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
       "title": "Projeto estrutural de concreto armado",
-      "description": "Projeto estrutural de concreto armado com cálculo, formas, armações e fundações. Coordenação com arquitetura e instalações, conforme a fase contratada.",
+      "description": "Projeto estrutural de concreto armado para casas e edifícios: cálculo, formas, armações e fundações. Para casa nova, R$ 12,90/m² com ART, no simulador.",
       "eyebrow": "Projeto estrutural",
       "h1": "Projeto estrutural de concreto armado, do cálculo ao detalhamento.",
       "lead": "A CONFENGE dimensiona lajes, vigas, pilares, escadas e fundações em concreto armado. Você recebe plantas de forma, detalhamento de armaduras e memória de cálculo, com as passagens das instalações coordenadas com a arquitetura.",
@@ -1808,6 +1808,16 @@
         "Arquitetura, levantamento ou modelo, sondagens disponíveis e quadro de cargas ou usos especiais."
       ],
       "questions": [
+        {
+          "question": "Quanto custa o projeto estrutural de uma casa?",
+          "answer": "Para casa nova térrea ou sobrado de até dois pavimentos, em terreno plano ou de declividade suave, o projeto estrutural custa R$ 12,90 por m² em 90 dias, com mínimo de R$ 1.290,00 e ART de projeto incluída. Uma casa de 150 m² sai por R$ 1.935,00; em 30 dias, por R$ 2.515,50. O simulador mostra o valor para a sua área e o seu prazo antes do pagamento. Edifícios, subsolos, contenções e outros casos recebem proposta própria.",
+          "links": [
+            {
+              "href": "/projetos-prontos/#monte-seu-projeto",
+              "label": "Calcular o projeto estrutural da casa"
+            }
+          ]
+        },
         {
           "question": "Por que arquitetura e informações do solo são solicitadas?",
           "answer": "A arquitetura orienta vãos, níveis, uso e posição dos elementos. As informações do solo sustentam a definição das fundações. Você pode iniciar a conversa com os documentos existentes; a proposta identifica os dados adicionais necessários para desenvolver o projeto."
