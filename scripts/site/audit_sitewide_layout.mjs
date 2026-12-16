@@ -24,6 +24,8 @@ import {
 } from "./interface_coverage.mjs";
 import { renderedLayoutFindings } from "./rendered_layout_truth.mjs";
 
+const LATE_STYLESHEET_WINDOW_MS = 15000;
+
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const PORT = Number(process.env.LAYOUT_AUDIT_PORT || 8796);
 const CHROME = resolveChromePath();
@@ -549,7 +551,11 @@ async function auditWorker() {
       }, width);
       let rendered = await measureLayout();
       if (rendered.some(({ code }) => code === "stylesheet_unloaded")) {
-        styleDeadline = Math.max(styleDeadline, Date.now() + 5000);
+        // 15 s, not 5 s: on a loaded CI runner the 3D modeler's WebGL start
+        // keeps the main thread busy and its late 45 KB 778.css was seen
+        // unparsed after 5 s twice at 1440 px (PR #1016). A missing or empty
+        // sheet still fails closed, only later.
+        styleDeadline = Math.max(styleDeadline, Date.now() + LATE_STYLESHEET_WINDOW_MS);
       }
       while (rendered.some(({ code }) => code === "stylesheet_unloaded") && Date.now() < styleDeadline) {
         if (!await waitForStyles()) break;
