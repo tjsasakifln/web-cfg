@@ -2,7 +2,7 @@
 /**
  * Operator proof of the request alert, run on the host with the runtime env:
  *
- *   sudo -u confenge-deploy bash -c 'set -a; . /etc/confenge-web/runtime.env; set +a; \
+ *   sudo bash -c 'set -a; . /etc/confenge-web/runtime.env; set +a; \
  *     node /opt/confenge-web/current/netlify/functions/lib/lead-alert-test.cjs --send'
  *
  * It sends the exact residential-request template that a real request
