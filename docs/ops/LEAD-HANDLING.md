@@ -36,6 +36,29 @@ Os formulários continuam persistindo. A fila de referência é a aba
 `GET /api/web/ops?action=leads&kind=real`. Concilie pedidos antigos nessa
 fila e nos canais diretos. Não faça replay automático do histórico.
 
+## Aviso de pedido sem Warmbly (16/12/2026)
+
+O Warmbly está desativado. Em produção, `CONFENGE_INBOUND_WEBHOOK_URL`,
+`CONFENGE_INBOUND_WEBHOOK_SECRET` e `CONFENGE_INBOUND_ALLOWED_HOSTS` ficam
+vazios e `CONFENGE_INBOUND_RETIRED=1`: a transferência nasce `SKIPPED`
+(`not_configured`), não há tentativa que termine em `DEAD`, e a prontidão do
+runtime passa a exigir só o aviso por e-mail (`LEAD_NOTIFY_EMAIL` na
+`@confenge.com.br` e `RESEND_API_KEY`). Sem a marcação explícita, URL vazia
+continua reprovando a prontidão. O aviso de pedido é o e-mail Resend para
+`LEAD_NOTIFY_EMAIL`, com cópia para os endereços de `LEAD_NOTIFY_CC` (no máximo
+dois, inválidos e repetidos descartados). Fora do modo nativo, o aviso leva
+nome, contato, dados da casa e mensagem, e o `Reply-To` é o e-mail do cliente.
+
+Prova do aviso, no servidor, sem gravar pedido nem métrica:
+
+```bash
+sudo -u confenge-deploy bash -c 'set -a; . /etc/confenge-web/runtime.env; set +a; node /opt/confenge-web/current/netlify/functions/lib/lead-alert-test.cjs --send'
+```
+
+Ele envia o modelo de projeto residencial com assunto `[TESTE DO AVISO]` e um
+solicitante fictício. Sem `--send`, só mostra destinatários mascarados e
+assunto. Depois confira a caixa de entrada e o spam de cada destinatário.
+
 Com `LEAD_NATIVE_OPS_EMAIL=1`, sem URL Warmbly e com
 `LEAD_NOTIFY_EMAIL` configurado para uma caixa única `@confenge.com.br`,
 o formulário público emite um aviso por Resend para cada novo pedido real

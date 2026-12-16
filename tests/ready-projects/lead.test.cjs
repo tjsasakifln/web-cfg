@@ -75,6 +75,7 @@ test('residential inquiries send one dedicated operator alert after the contact 
   const values = {
     RESEND_API_KEY: 'fixture-resend-secret',
     LEAD_NOTIFY_EMAIL: 'tiago.sasaki@confenge.com.br',
+    LEAD_NOTIFY_CC: 'founder-inbox@example.org, not-an-address, tiago.sasaki@confenge.com.br',
   };
   const originals = Object.fromEntries(Object.keys(values).map(key => [key, process.env[key]]));
   Object.assign(process.env, values);
@@ -108,12 +109,16 @@ test('residential inquiries send one dedicated operator alert after the contact 
   assert.equal(emails.length, 1);
   const [sent] = emails;
   assert.equal(sent.key, 'lead-email/' + lead_id);
-  assert.deepEqual(sent.payload.to, [values.LEAD_NOTIFY_EMAIL]);
+  assert.deepEqual(sent.payload.to, [values.LEAD_NOTIFY_EMAIL, 'founder-inbox@example.org'],
+    'the personal copy is added once; invalid and duplicate entries are dropped');
   assert.equal(sent.payload.subject, 'Novo pedido de projeto residencial · CONFENGE · ' + lead_id);
   assert.match(sent.payload.text, /https:\/\/confenge\.com\.br\/ops\/#projetos-prontos/);
   assert.ok(sent.payload.text.includes(lead_id));
-  assert.equal(sent.payload.reply_to, undefined);
-  assert.doesNotMatch(JSON.stringify(sent.payload), /fixture@example\.com|Maria do Vale|48988887777|dois pavimentos/);
+  assert.equal(sent.payload.reply_to, 'fixture@example.com', 'Responder goes straight to the requester');
+  assert.match(sent.payload.text, /Nome: Maria do Vale/);
+  assert.match(sent.payload.text, /WhatsApp: 48988887777|WhatsApp: .*98888-?7777/);
+  assert.match(sent.payload.text, /Município do terreno: Florianópolis\/SC/);
+  assert.match(sent.payload.text, /Mensagem: Projeto residencial de dois pavimentos/);
 
   const saved = await store.get(lead_id);
   assert.equal(saved.delivery.email.status, 'ok');

@@ -219,6 +219,16 @@ function inboundHandoffReadiness(env) {
         code: "native_ops_email_config_invalid",
       };
     }
+    if (result.skip === true && result.reason === "not_configured" && env.CONFENGE_INBOUND_RETIRED === "1") {
+      // Warmbly transport explicitly retired (16/12/2026): the request alert is
+      // the Resend e-mail to the company inbox, so readiness requires exactly
+      // that and refuses a half-removed webhook secret.
+      const ok =
+        !String(env.CONFENGE_INBOUND_WEBHOOK_SECRET || "").trim() &&
+        /^[a-z0-9._+-]+@confenge\.com\.br$/i.test(String(env.LEAD_NOTIFY_EMAIL || "").trim()) &&
+        String(env.RESEND_API_KEY || "").trim().length >= 8;
+      return { ok, code: ok ? "ok" : "email_alert_config_invalid" };
+    }
     return {
       ok: result.ok === true && result.blocked !== true && result.skip !== true,
       code: result.reason || "inbound_handoff_config_invalid",

@@ -1676,12 +1676,12 @@
         "title": "Viga e pilar em corte",
         "caption": "Barras longitudinais e estribos mais próximos junto ao apoio."
       },
-      "modified_at": "2026-12-13",
+      "modified_at": "2026-12-15",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
       "title": "Projeto estrutural de concreto armado",
-      "description": "Projeto estrutural de concreto armado com cálculo, formas, armações e fundações. Coordenação com arquitetura e instalações, conforme a fase contratada.",
+      "description": "Projeto estrutural de concreto armado para casas e edifícios: cálculo, formas, armações e fundações. Para casa nova, preço por m² e prazo no simulador.",
       "eyebrow": "Projeto estrutural",
       "h1": "Projeto estrutural de concreto armado, do cálculo ao detalhamento.",
       "lead": "A CONFENGE dimensiona lajes, vigas, pilares, escadas e fundações em concreto armado. Você recebe plantas de forma, detalhamento de armaduras e memória de cálculo, com as passagens das instalações coordenadas com a arquitetura.",
@@ -1817,8 +1817,8 @@
           "answer": "As plantas de forma apresentam a geometria, os níveis e as dimensões dos elementos. O detalhamento de armaduras apresenta barras, posições, ancoragens e emendas dos elementos contratados. São peças complementares, relacionadas à mesma solução estrutural e à fase de desenvolvimento."
         },
         {
-          "question": "Preciso do projeto estrutural de uma casa. Como contrato?",
-          "answer": "Para casa nova unifamiliar de até dois pavimentos, nas condições da contratação online, você escolhe o projeto estrutural, define o prazo e vê o valor antes de pagar. Reforma, ampliação, subsolo, contenção, piscina e outros usos recebem proposta a partir da arquitetura e das informações do terreno.",
+          "question": "Quanto custa o projeto estrutural de uma casa?",
+          "answer": "Para casa nova unifamiliar de até dois pavimentos, nas condições da contratação online, o preço é por metro quadrado, com um valor mínimo e ART de projeto incluída. Você informa a área, escolhe o prazo de 15 a 90 dias e vê o valor antes de pagar. Reforma, ampliação, subsolo, contenção, piscina e outros usos recebem proposta a partir da arquitetura e das informações do terreno.",
           "links": [
             {
               "href": "/projetos-prontos/#monte-seu-projeto",

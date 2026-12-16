@@ -33,7 +33,7 @@ const INVENTORY = buildFunctionInventory();
 
 test("inventory discovers every current file and every top-level handler automatically", () => {
   const inventory = INVENTORY;
-  assert.equal(inventory.file_count, 60);
+  assert.equal(inventory.file_count, 61);
   assert.equal(inventory.function_count, 25);
   assert.equal(inventory.validation.ok, true);
   assert.equal(inventory.validation.loaded_handlers, 25);
@@ -43,7 +43,7 @@ test("inventory discovers every current file and every top-level handler automat
   );
   assert.equal(
     inventory.files.filter((entry) => entry.role === "support_library").length,
-    33,
+    34,
   );
   for (const name of ["market-radar-client", "market-radar-dates", "market-radar-worker"]) {
     assert.ok(inventory.files.some((entry) =>
@@ -59,6 +59,12 @@ test("inventory discovers every current file and every top-level handler automat
     inventory.files.some((entry) =>
       entry.path === "netlify/functions/lib/qa-email.cjs"
       && entry.role === "support_library"),
+  );
+  assert.ok(
+    inventory.files.some((entry) =>
+      entry.path === "netlify/functions/lib/lead-alert-test.cjs"
+      && entry.role === "support_library"),
+    "the operator alert test stays a library, never an HTTP function",
   );
   assert.equal(
     inventory.files.filter((entry) => entry.role === "bundled_data").length,

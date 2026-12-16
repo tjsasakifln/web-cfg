@@ -122,8 +122,10 @@ GUIDES = [
         "description": "Faça a conta da sua casa: área equivalente vezes CUB, os itens que o CUB não cobre, a reserva para imprevistos e quando trocar a estimativa por um orçamento detalhado.",
         "image": IMG_ORC,
         "image_alt": ALT_ORC,
-        "search": "quanto custa construir uma casa custo de construção por m2 casa 100 m2 120 m2 térrea sobrado quanto custa o metro quadrado construir casa estimativa cub orçamento",
-        "toc": [("conta", "A conta em três partes"), ("exemplo", "Exemplo de 120 m²"), ("variacao", "O que mais muda o custo"), ("orcamento", "Quando orçar")],
+        "modified": "2026-12-15",
+        "modified_label": "15 de dezembro de 2026",
+        "search": "quanto custa construir uma casa custo de construção por m2 casa 100 m2 120 m2 térrea sobrado quanto custa o metro quadrado construir casa estimativa cub orçamento quanto custa projeto de casa preço projeto arquitetônico estrutural elétrico hidrossanitário",
+        "toc": [("conta", "A conta em três partes"), ("exemplo", "Exemplo de 120 m²"), ("projeto", "Quanto custa o projeto"), ("variacao", "O que mais muda o custo"), ("orcamento", "Quando orçar")],
         "body": """
 <section id="conta">
 <h2>A conta em três partes</h2>
@@ -149,6 +151,21 @@ GUIDES = [
 <tr><th scope="row">Total estimado</th><td></td><td>440.000</td></tr>
 </tbody></table></div>
 <p>O custo por metro quadrado da casa pronta, neste exemplo, fica perto de 3.670 por m², bem acima do CUB usado na primeira linha. É a diferença que costuma pegar de surpresa quem estima só pela área.</p>
+</section>
+<section id="projeto">
+<h2>Quanto custa o projeto da casa</h2>
+<p>Na tabela, a linha de projetos usa um valor ilustrativo de mercado que inclui aprovações. Para a mesma casa térrea de 120 m², os quatro projetos da CONFENGE custam R$ 4.992,00 em 90 dias, com ART de cada disciplina:</p>
+<div class="table-scroll"><table>
+<caption>Projeto da casa de 120 m² em 90 dias, valores em reais</caption>
+<thead><tr><th scope="col">Disciplina</th><th scope="col">Preço por m²</th><th scope="col">Valor</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arquitetônico</th><td>14,90</td><td>1.788,00</td></tr>
+<tr><th scope="row">Estrutural e fundações</th><td>12,90</td><td>1.548,00</td></tr>
+<tr><th scope="row">Elétrico</th><td>6,90</td><td>828,00</td></tr>
+<tr><th scope="row">Hidrossanitário</th><td>6,90</td><td>828,00</td></tr>
+<tr><th scope="row">Total</th><td>41,60</td><td>4.992,00</td></tr>
+</tbody></table></div>
+<p>As taxas e os prazos da prefeitura ficam à parte. Prazo menor aumenta o valor: em 30 dias, a mesma casa fica em R$ 6.489,60. Você pode contratar uma disciplina só e ver o valor para a sua área no <a href="/projetos-prontos/#monte-seu-projeto">simulador de projeto de casa</a>.</p>
 </section>
 <section id="variacao">
 <h2>O que mais muda o custo</h2>
