@@ -40,8 +40,11 @@ fila e nos canais diretos. Não faça replay automático do histórico.
 
 O Warmbly está desativado. Em produção, `CONFENGE_INBOUND_WEBHOOK_URL`,
 `CONFENGE_INBOUND_WEBHOOK_SECRET` e `CONFENGE_INBOUND_ALLOWED_HOSTS` ficam
-vazios: a transferência nasce `SKIPPED` (`not_configured`) e não há tentativa
-que termine em `DEAD`. O aviso de pedido é o e-mail Resend para
+vazios e `CONFENGE_INBOUND_RETIRED=1`: a transferência nasce `SKIPPED`
+(`not_configured`), não há tentativa que termine em `DEAD`, e a prontidão do
+runtime passa a exigir só o aviso por e-mail (`LEAD_NOTIFY_EMAIL` na
+`@confenge.com.br` e `RESEND_API_KEY`). Sem a marcação explícita, URL vazia
+continua reprovando a prontidão. O aviso de pedido é o e-mail Resend para
 `LEAD_NOTIFY_EMAIL`, com cópia para os endereços de `LEAD_NOTIFY_CC` (no máximo
 dois, inválidos e repetidos descartados). Fora do modo nativo, o aviso leva
 nome, contato, dados da casa e mensagem, e o `Reply-To` é o e-mail do cliente.

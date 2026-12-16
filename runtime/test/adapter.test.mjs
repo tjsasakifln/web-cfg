@@ -268,6 +268,33 @@ test("native inbound readiness requires an explicitly configured internal alert 
   ]) assert.equal(inbound({ ...base, ...override }).ok, false);
 });
 
+test("a retired Warmbly transport is ready only with the e-mail alert configured", () => {
+  const base = isolatedTestEnv({
+    NODE_ENV: "production",
+    RUNTIME_PROFILE: "netcup-production",
+    RUNTIME_PORT: "18100",
+    CONFENGE_INBOUND_WEBHOOK_URL: "",
+    CONFENGE_INBOUND_WEBHOOK_SECRET: "",
+    CONFENGE_INBOUND_RETIRED: "1",
+    LEAD_NOTIFY_EMAIL: "ops@confenge.com.br",
+    LEAD_NOTIFY_CC: "founder-inbox@example.org",
+    RESEND_API_KEY: "re_retired_fixture",
+  });
+  const registry = { definitions: [{}], loadedCount: 1, errors: [] };
+  const inbound = (env) => evaluateReadiness(
+    loadRuntimeConfig({ env, nodeVersion: "v22.23.2" }),
+    registry,
+    { deep: false },
+  ).checks.find(({ name }) => name === "inbound_handoff_config");
+  assert.deepEqual(inbound(base), { name: "inbound_handoff_config", ok: true, code: "ok" });
+  assert.equal(inbound({ ...base, CONFENGE_INBOUND_RETIRED: "" }).ok, false, "unset transport without the explicit flag stays not ready");
+  for (const override of [
+    { LEAD_NOTIFY_EMAIL: "external@example.com" },
+    { RESEND_API_KEY: "" },
+    { CONFENGE_INBOUND_WEBHOOK_SECRET: "half-removed" },
+  ]) assert.deepEqual(inbound({ ...base, ...override }), { name: "inbound_handoff_config", ok: false, code: "email_alert_config_invalid" });
+});
+
 test("runtime logs never echo PII embedded in an unmatched URL path", async (t) => {
   const fixture = await startFixtureRuntime();
   t.after(() => fixture.runtime.shutdown("test"));
