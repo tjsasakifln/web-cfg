@@ -99,6 +99,8 @@ def main() -> int:
             "LEAD_STORE_HTTP_GET_IDEMPOTENCY_URL",
             "LEAD_FROM_EMAIL",
             "LEAD_NOTIFY_EMAIL",
+            "LEAD_NOTIFY_CC",
+            "CONFENGE_INBOUND_RETIRED",
             "NURTURE_RATE_WINDOW_MS",
             "NURTURE_RATE_MAX_IP",
             "NURTURE_RATE_MAX_FP",
