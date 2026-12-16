@@ -427,43 +427,105 @@ const RESEND_IDEMPOTENCY_ERRORS = Object.freeze({
   concurrent_idempotent_requests: { reason: "concurrent_idempotent", retryable: true },
 });
 
-/**
- * Resend transactional email (CONFENGE domain).
- *
- * The payload is a pure function of the stored record and the env destination
- * (from/to): nothing time-varying (no `new Date()`), otherwise the
- * Idempotency-Key would be rejected on retry. A changed LEAD_NOTIFY_EMAIL /
- * LEAD_FROM_EMAIL inside the 24 h window therefore surfaces as
- * reason=payload_mismatch, not as a silent second e-mail.
- */
-async function deliverResendEmail(record, { env = process.env } = {}) {
-  const skip = skipNonReal(record, "email");
-  if (skip) return skip;
-  const nativeOps = record.ops_alert_mode === NATIVE_OPS_EMAIL;
-  if (nativeOps && !nativeOpsEmailEnabled(record, env)) {
-    return { channel: "email", status: "skipped", reason: "native_ops_disabled" };
-  }
-  const apiKey = nativeOps ? String(env.RESEND_API_KEY || "").trim() : env.RESEND_API_KEY;
-  const to = nativeOps
-    ? String(env.LEAD_NOTIFY_EMAIL).trim()
-    : env.LEAD_NOTIFY_EMAIL || env.OPS_EMAIL || "tiago.sasaki@confenge.com.br";
-  const from =
-    env.LEAD_FROM_EMAIL || "CONFENGE Leads <leads@confenge.com.br>";
-  if (!apiKey) {
-    return { channel: "email", status: "skipped", reason: "not_configured" };
-  }
+const EMAIL_ADDRESS = /^[^\s@<>,;"]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/i;
+const MAX_NOTIFY_RECIPIENTS = 3;
 
+/**
+ * Where the operator alert goes. LEAD_NOTIFY_EMAIL stays the primary company
+ * inbox; LEAD_NOTIFY_CC (comma-separated, from the host env only) adds the
+ * founder's personal inbox so a request is seen even when the company mailbox
+ * is not open. Invalid or duplicate entries are dropped, never sent.
+ */
+function leadNotifyRecipients(env = process.env, { nativeOps = false } = {}) {
+  const primary = nativeOps
+    ? String(env.LEAD_NOTIFY_EMAIL).trim()
+    : String(env.LEAD_NOTIFY_EMAIL || env.OPS_EMAIL || "tiago.sasaki@confenge.com.br").trim();
+  if (nativeOps) return [primary];
+  const recipients = [primary];
+  for (const raw of String(env.LEAD_NOTIFY_CC || "").split(",")) {
+    const address = raw.trim();
+    if (!address || !EMAIL_ADDRESS.test(address)) continue;
+    if (recipients.some((known) => known.toLowerCase() === address.toLowerCase())) continue;
+    recipients.push(address);
+    if (recipients.length >= MAX_NOTIFY_RECIPIENTS) break;
+  }
+  return recipients;
+}
+
+const READY_PROJECT_LABELS = Object.freeze({
+  kind: { license: "projeto pronto", adaptation: "adaptação de projeto pronto", complementary: "projetos complementares", custom: "projeto sob medida" },
+  lot_status: { owned: "já tem o terreno", buying: "está comprando", searching: "procurando terreno", unknown: "não informado" },
+  bedrooms: { "2": "2", "3": "3", other: "outro número", unknown: "não informado" },
+  build_when: { "0_6m": "até 6 meses", "6_12m": "de 6 a 12 meses", over_12m: "mais de 12 meses", unknown: "não informado" },
+});
+
+function readyProjectLabel(field, value) {
+  return (READY_PROJECT_LABELS[field] && READY_PROJECT_LABELS[field][value]) || value;
+}
+
+function readyProjectInterestLines(interest) {
+  if (!interest || typeof interest !== "object") return [];
+  const lot = interest.lot_width_m && interest.lot_depth_m
+    ? `${interest.lot_width_m} m × ${interest.lot_depth_m} m`
+    : interest.lot_width_m
+    ? `frente de ${interest.lot_width_m} m`
+    : null;
+  const place = [interest.city, interest.uf].filter(Boolean).join("/");
+  return [
+    interest.kind ? `Interesse: ${readyProjectLabel("kind", interest.kind)}` : null,
+    interest.product_id ? `Projeto consultado: ${interest.product_id}` : null,
+    place ? `Município do terreno: ${place}` : null,
+    lot ? `Terreno: ${lot}` : null,
+    interest.lot_status ? `Situação do terreno: ${readyProjectLabel("lot_status", interest.lot_status)}` : null,
+    interest.bedrooms ? `Dormitórios: ${readyProjectLabel("bedrooms", interest.bedrooms)}` : null,
+    interest.build_when ? `Quer construir em: ${readyProjectLabel("build_when", interest.build_when)}` : null,
+  ].filter(Boolean);
+}
+
+/**
+ * Pure builder of the operator alert (recipients, reply-to, subject, text).
+ * Shared by the capture path, the drain retry and the ops test CLI, so the
+ * test message is byte-for-byte the template a real request receives.
+ */
+function buildLeadAlertEmail(record, { env = process.env, nativeOps = false } = {}) {
+  const to = leadNotifyRecipients(env, { nativeOps });
   const projectAlert = record.ops_alert_template === READY_PROJECT_OPS_TEMPLATE;
   const subject = (projectAlert
     ? `Novo pedido de projeto residencial · CONFENGE · ${record.lead_id}`
     : nativeOps
     ? `Novo pedido no formulário CONFENGE · ${record.lead_id}`
     : `Lead CONFENGE [${record.jornada}] ${record.estagio} · ${record.lead_id}`).slice(0, 120);
-  const text = projectAlert
-    ? `Uma solicitação de projeto residencial está disponível para qualificação.\n\nProtocolo: ${record.lead_id}\nConsulte o contato e o pedido no painel autenticado: https://confenge.com.br/ops/#projetos-prontos`
-    : nativeOps
-    ? `Um pedido foi registrado pelo site CONFENGE.\nProtocolo: ${record.lead_id}\nAbra a fila autenticada para consultar: https://confenge.com.br/ops/`
-    : [
+  if (nativeOps) {
+    return {
+      to,
+      reply_to: undefined,
+      subject,
+      text: `Um pedido foi registrado pelo site CONFENGE.\nProtocolo: ${record.lead_id}\nAbra a fila autenticada para consultar: https://confenge.com.br/ops/`,
+    };
+  }
+  const reply_to = record.email || undefined;
+  if (projectAlert) {
+    const text = [
+      "Novo pedido de projeto residencial pelo site. Responda a este e-mail para falar com o cliente.",
+      "",
+      `Protocolo: ${record.lead_id}`,
+      `Recebido: ${record.received_at}`,
+      `Nome: ${record.nome}`,
+      record.telefone ? `WhatsApp: ${record.telefone}` : null,
+      record.email ? `E-mail: ${record.email}` : null,
+      ...readyProjectInterestLines(record.project_interest),
+      record.landing_page ? `Página: ${record.landing_page}` : null,
+      record.utm_source ? `utm_source: ${record.utm_source}` : null,
+      record.utm_campaign ? `utm_campaign: ${record.utm_campaign}` : null,
+      record.mensagem ? `Mensagem: ${record.mensagem}` : null,
+      "",
+      "Painel: https://confenge.com.br/ops/#projetos-prontos",
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
+    return { to, reply_to, subject, text };
+  }
+  const text = [
     `Protocolo: ${record.lead_id}`,
     `Recebido: ${record.received_at}`,
     `Jornada: ${record.jornada}`,
@@ -488,6 +550,32 @@ async function deliverResendEmail(record, { env = process.env } = {}) {
   ]
     .filter((l) => l !== null)
     .join("\n");
+  return { to, reply_to, subject, text };
+}
+
+/**
+ * Resend transactional email (CONFENGE domain).
+ *
+ * The payload is a pure function of the stored record and the env destination
+ * (from/to): nothing time-varying (no `new Date()`), otherwise the
+ * Idempotency-Key would be rejected on retry. A changed LEAD_NOTIFY_EMAIL /
+ * LEAD_FROM_EMAIL inside the 24 h window therefore surfaces as
+ * reason=payload_mismatch, not as a silent second e-mail.
+ */
+async function deliverResendEmail(record, { env = process.env } = {}) {
+  const skip = skipNonReal(record, "email");
+  if (skip) return skip;
+  const nativeOps = record.ops_alert_mode === NATIVE_OPS_EMAIL;
+  if (nativeOps && !nativeOpsEmailEnabled(record, env)) {
+    return { channel: "email", status: "skipped", reason: "native_ops_disabled" };
+  }
+  const apiKey = nativeOps ? String(env.RESEND_API_KEY || "").trim() : env.RESEND_API_KEY;
+  const from =
+    env.LEAD_FROM_EMAIL || "CONFENGE Leads <leads@confenge.com.br>";
+  if (!apiKey) {
+    return { channel: "email", status: "skipped", reason: "not_configured" };
+  }
+  const { to, reply_to, subject, text } = buildLeadAlertEmail(record, { env, nativeOps });
 
   const idempotencyKey = emailIdempotencyKey(record);
   const deadline = monotonicNow() + deliveryTimeoutMs();
@@ -503,8 +591,8 @@ async function deliverResendEmail(record, { env = process.env } = {}) {
       },
       body: JSON.stringify({
         from,
-        to: [to],
-        reply_to: nativeOps || projectAlert ? undefined : record.email || undefined,
+        to,
+        reply_to,
         subject,
         text,
       }),
@@ -909,6 +997,8 @@ async function reconcileEmailDeliveries(store, { now = new Date(), limit = 20, e
 module.exports = {
   NATIVE_OPS_EMAIL,
   READY_PROJECT_OPS_TEMPLATE,
+  buildLeadAlertEmail,
+  leadNotifyRecipients,
   nativeOpsEmailConfigured,
   nativeOpsEmailEnabled,
   verifyTurnstile,
