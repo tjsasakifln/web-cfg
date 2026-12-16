@@ -281,7 +281,11 @@ async function auditWorker() {
       // DOMContentLoaded does not guarantee that linked stylesheets have been
       // parsed. A lazy app may also insert new links after the initial CSSOM
       // check. Leave a single bounded window to sample the styled document.
-      const styleDeadline = Date.now() + 5000;
+      // A link inserted late by a lazy chunk loader (e.g. the 3D modeler's
+      // 778.css) gets its own bounded window from the moment it is first
+      // seen unloaded, so a busy CI worker cannot fail it merely because the
+      // initial window was spent before the chunk was requested.
+      let styleDeadline = Date.now() + 5000;
       const waitForStyles = () => page.waitForFunction(
         () => [...document.querySelectorAll('link[rel="stylesheet"]')].every((link) => {
           if (!link.sheet) return false;
@@ -544,6 +548,9 @@ async function auditWorker() {
         return problems;
       }, width);
       let rendered = await measureLayout();
+      if (rendered.some(({ code }) => code === "stylesheet_unloaded")) {
+        styleDeadline = Math.max(styleDeadline, Date.now() + 5000);
+      }
       while (rendered.some(({ code }) => code === "stylesheet_unloaded") && Date.now() < styleDeadline) {
         if (!await waitForStyles()) break;
         await settleLayout();

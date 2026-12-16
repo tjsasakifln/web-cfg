@@ -129,11 +129,11 @@
         "accepted": true
       },
       "current_expectation": {
-        "revision_date": "2026-12-13",
-        "content_revision_date": "2026-12-13",
-        "reason": "O título identifica a seção e mantém a intenção de contratar um projeto de casa online.",
-        "title": "Projetos prontos: projeto de casa online | CONFENGE",
-        "description": "Transforme sua planta ou rascunho em projeto para o seu terreno. Escolha arquitetura, estrutura, elétrica ou hidráulica, de 15 a 90 dias. Pague pelo Mercado Pago."
+        "revision_date": "2026-12-15",
+        "content_revision_date": "2026-12-15",
+        "reason": "As buscas de quem compra pedem projeto de casa online e quanto custa o projeto da casa. O título nomeia o preço por m² e o prazo; a descrição mostra os valores publicados de cada disciplina.",
+        "title": "Projeto de casa online: preço por m² e prazo | CONFENGE",
+        "description": "Quanto custa o projeto da casa: arquitetônico R$ 14,90/m², estrutural R$ 12,90/m², elétrico e hidrossanitário R$ 6,90/m², com ART. Calcule pela área."
       }
     },
     {

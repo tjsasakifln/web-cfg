@@ -79,7 +79,7 @@ GUIDES = [
 <p>Se o IFC e os DWGs das disciplinas não conversam entre si, a <a href="/compatibilizacao-projetos-engenharia/">compatibilização de projetos</a> confere as interfaces e organiza as correções. Para conversar sobre o seu modelo, <a href="{WHATSAPP}">fale com a CONFENGE pelo WhatsApp</a>.</p>
 """,
         "aside": [("/cad/guias/escala-e-unidade-do-dwg/", "Conferir a unidade e a escala do DWG"), ("/bim/guias/dwg-para-ifc-paredes/", "O caminho inverso: DWG para paredes IFC")],
-        "tool_backlinks": [("ferramentas/plantas-cortes-ifc/index.html", "Precisa do desenho em DWG? Veja <a href=\"/conteudos/ifc-para-dwg/\">como passar a planta do IFC para DWG</a>.")],
+        "tool_backlinks": [("ferramentas/plantas-cortes-ifc/index.html", "Precisa do desenho em DWG? Veja <a href=\"/conteudos/ifc-para-dwg/\">como passar a planta do IFC para DWG</a> e abra o resultado no <a href=\"/cad/\" data-event-name=\"cta_click\" data-cta-id=\"ifc-plantas-para-editor-dwg\" data-cta-position=\"related_resources\">editor de DWG online</a> para conferir camadas e cotas.")],
     },
     {
         "slug": "cronograma-fisico-financeiro-obra-privada",
