@@ -186,8 +186,14 @@ try {
     return !state.operation && state.properties_visible===false && state.viewport_size[0]>=width*.7;
   },{timeout:15000});
   await waitForUsefulViewport();
+  // Let the host finish its compact-entry adjustment (polled every 700 ms)
+  // before the visitor's own menu choice, so the check below isolates the
+  // contract instead of racing the adjustment itself.
+  await new Promise(resolve=>setTimeout(resolve,1500));
+  await waitForUsefulViewport();
   // A native menu choice must survive the host's regular state polling.
   await act({op:'action',name:'toggle_properties'});
+  await frame.waitForFunction(async()=>(await window.ocsControl.request({op:'state'})).properties_visible===true,{timeout:15000});
   await new Promise(resolve=>setTimeout(resolve,1600));
   assert.equal((await state()).properties_visible,true,'Host closed manually reopened Properties');
   await act({op:'action',name:'toggle_properties'});
