@@ -49,12 +49,15 @@
         "title": "Revisar o pacote para seu uso previsto",
         "body": "A conferência final verifica coerência entre as peças, revisões, formatos e responsabilidades. A emissão identifica a etapa, as conclusões e as orientações necessárias à finalidade contratada."
       }
-    ]
+    ],
+    "response_note": "Retorno em até 2 dias úteis após a solicitação, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+    "response_note_short": "Retorno em até 2 dias úteis.",
+    "team_note": "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados, legal e tecnicamente, de acordo com a necessidade de cada cliente."
   },
   "pages": [
     {
       "id": "projects-hub",
-      "modified_at": "2026-11-28",
+      "modified_at": "2026-12-16",
       "route": "/projetos/",
       "breadcrumb": "Projetos",
       "title": "Projetos de engenharia e coordenação técnica",
@@ -287,7 +290,7 @@
     },
     {
       "id": "structures",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/projetos/estruturas/",
       "parent": "/projetos/",
       "breadcrumb": "Estruturas",
@@ -458,7 +461,7 @@
     },
     {
       "id": "installations",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/projetos/instalacoes/",
       "parent": "/projetos/",
       "breadcrumb": "Instalações",
@@ -622,7 +625,7 @@
     },
     {
       "id": "infrastructure",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-12-16",
       "route": "/projetos/infraestrutura/",
       "parent": "/projetos/",
       "breadcrumb": "Infraestrutura",
@@ -798,7 +801,7 @@
           "body": "Confrontamos a resposta com os desenhos, modelos e memoriais atualizados e registramos o que foi incorporado ou segue pendente."
         }
       ],
-      "modified_at": "2026-11-28",
+      "modified_at": "2026-12-16",
       "route": "/projetos/coordenacao-multidisciplinar/",
       "parent": "/projetos/",
       "breadcrumb": "Coordenação multidisciplinar",
@@ -967,7 +970,7 @@
     },
     {
       "id": "buildings",
-      "modified_at": "2026-11-28",
+      "modified_at": "2026-12-16",
       "route": "/edificacoes/",
       "breadcrumb": "Edificações",
       "title": "Projetos de engenharia para edificações",
@@ -1299,7 +1302,8 @@
           "label": "Serviços",
           "title": "Outras frentes de engenharia"
         }
-      ]
+      ],
+      "modified_at": "2026-12-16"
     },
     {
       "id": "company",
@@ -1484,11 +1488,12 @@
       ],
       "deliverables_title": "O que você recebe em cada contratação.",
       "deliverables_intro": "Você sabe o que será feito, quem responde e como usar o resultado.",
-      "proposal_body": "Envie a finalidade, a fase, o local e as referências que já possui, mesmo incompletas. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta."
+      "proposal_body": "Envie a finalidade, a fase, o local e as referências que já possui, mesmo incompletas. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.",
+      "modified_at": "2026-12-16"
     },
     {
       "id": "project-outsourcing",
-      "modified_at": "2026-11-11",
+      "modified_at": "2026-12-16",
       "route": "/terceirizacao-projetos-engenharia/",
       "parent": "/projetos/",
       "breadcrumb": "Terceirização de projetos",
@@ -1676,7 +1681,7 @@
         "title": "Viga e pilar em corte",
         "caption": "Barras longitudinais e estribos mais próximos junto ao apoio."
       },
-      "modified_at": "2026-12-15",
+      "modified_at": "2026-12-16",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
@@ -1938,11 +1943,16 @@
           "title": "Emitir formas, armações e memória",
           "body": "Plantas de forma, detalhamento de armaduras e memória saem coerentes entre si, com a revisão identificada para a fase contratada."
         }
-      ]
+      ],
+      "online_offer": {
+        "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave, sem subsolo, piscina ou contenções especiais? Simule o valor do projeto estrutural conforme a área e o prazo e contrate online.",
+        "label": "Simular o valor do projeto estrutural",
+        "href": "/projetos-prontos/#monte-seu-projeto"
+      }
     },
     {
       "id": "steel-structure",
-      "modified_at": "2026-12-13",
+      "modified_at": "2026-12-16",
       "route": "/projeto-estrutura-metalica/",
       "parent": "/projetos/",
       "breadcrumb": "Estrutura metálica",
@@ -2189,7 +2199,7 @@
     },
     {
       "id": "electrical-project",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/projeto-eletrico/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto elétrico",
@@ -2432,11 +2442,16 @@
           "title": "Emitir unifilares, plantas e memorial",
           "body": "Diagramas unifilares, plantas, quadros de cargas, memorial e especificações saem coerentes entre si, com a revisão identificada."
         }
-      ]
+      ],
+      "online_offer": {
+        "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave, sem subsolo, piscina ou contenções especiais? Simule o valor do projeto elétrico conforme a área e o prazo e contrate online.",
+        "label": "Simular o valor do projeto elétrico",
+        "href": "/projetos-prontos/#monte-seu-projeto"
+      }
     },
     {
       "id": "plumbing-project",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/projeto-hidrossanitario/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto hidrossanitário",
@@ -2679,12 +2694,17 @@
           "title": "Emitir plantas, isométricos e memorial",
           "body": "Plantas, isométricos, memórias e especificações saem coerentes entre si, com a revisão identificada."
         }
-      ]
+      ],
+      "online_offer": {
+        "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave, sem subsolo, piscina ou contenções especiais? Simule o valor do projeto hidrossanitário conforme a área e o prazo e contrate online.",
+        "label": "Simular o valor do projeto hidrossanitário",
+        "href": "/projetos-prontos/#monte-seu-projeto"
+      }
     },
     {
       "id": "foundation-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/projeto-de-fundacoes/",
       "parent": "/projetos/estruturas/",
       "breadcrumb": "Projeto de fundações",
@@ -2950,7 +2970,7 @@
     {
       "id": "structural-strengthening",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/reforco-estrutural/",
       "parent": "/projetos/estruturas/",
       "breadcrumb": "Reforço estrutural",
@@ -3197,7 +3217,7 @@
     {
       "id": "structural-report",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/laudo-estrutural/",
       "parent": "/projetos/estruturas/",
       "breadcrumb": "Laudo estrutural",
@@ -3209,7 +3229,7 @@
       "lead": "A CONFENGE elabora laudo estrutural de edificações existentes. O documento registra a vistoria, o levantamento e a verificação necessários para responder a uma pergunta definida: se a estrutura suporta um novo uso, se um dano compromete a segurança ou o que precisa ser feito antes de reformar.",
       "summary": "O laudo é pedido quando aparecem fissuras e deformações, quando se quer instalar uma carga nova, ampliar ou mudar o uso, na compra de um imóvel ou quando administradora, seguradora ou órgão público solicita uma avaliação da estabilidade. A exigência recebida, quando existe, orienta o conteúdo.",
       "cta": "Solicitar proposta",
-      "hero_note": "Informe o município, o tipo de imóvel, a pergunta que o laudo precisa responder e os documentos disponíveis. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico.",
+      "hero_note": "Informe o município, o tipo de imóvel, a pergunta que o laudo precisa responder e os documentos disponíveis.",
       "technical_panel": {
         "label": "Laudo estrutural",
         "title": "Pergunta, evidência e conclusão.",
@@ -3362,7 +3382,9 @@
         }
       ],
       "requirements": [
-        "Pergunta que o laudo precisa responder, exigência recebida de terceiros, projetos existentes, fotos e histórico de reformas ou ocorrências."
+        "Pergunta que o laudo precisa responder, exigência recebida de terceiros, projetos existentes, fotos e histórico de reformas ou ocorrências.",
+        "Município, endereço do imóvel e tipo de estrutura: casa, edifício, galpão, laje, muro ou fundação.",
+        "Quem vai receber o laudo, como síndico, comprador, banco, prefeitura ou juízo, e o prazo desejado."
       ],
       "questions": [
         {
@@ -3442,12 +3464,20 @@
       ],
       "service_type": "Laudo estrutural de edificação existente",
       "proposal_title": "Conte qual decisão depende da condição da estrutura.",
-      "proposal_body": "Envie o município, o tipo de imóvel, o que foi observado ou solicitado e os documentos que existem. A CONFENGE retorna com as perguntas necessárias para definir vistoria, levantamento, entregas e condições da proposta."
+      "proposal_body": "Envie o município, o tipo de imóvel, o que foi observado ou solicitado e os documentos que existem. A CONFENGE retorna com as perguntas necessárias para definir vistoria, levantamento, entregas e condições da proposta.",
+      "replace_shared_requirements": true,
+      "inputs_intro": "Município, tipo de imóvel, a pergunta que o laudo precisa responder e as fotos ou documentos disponíveis já permitem iniciar a conversa. A CONFENGE indica o que mais é preciso para formar o escopo.",
+      "contact_fields": [
+        "Município",
+        "Tipo de imóvel ou estrutura",
+        "Pergunta que o laudo precisa responder",
+        "Fotos ou documentos disponíveis"
+      ]
     },
     {
       "id": "fire-protection-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/projeto-prevencao-incendio/",
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de prevenção de incêndio",
@@ -3700,7 +3730,7 @@
     {
       "id": "lightning-protection-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-05",
+      "modified_at": "2026-12-16",
       "route": "/projeto-spda/",
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de SPDA",

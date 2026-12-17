@@ -17,6 +17,7 @@ import html
 import json
 import sys
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlsplit
@@ -28,8 +29,24 @@ if str(ROOT) not in sys.path:
 from scripts.site.public_footer import render_public_footer  # noqa: E402
 from scripts.site.navigation_discovery import render_navigation, render_discovery_bar
 from scripts.site.shell_nav import load_brand  # noqa: E402
+from scripts.site.credential_registry import claims_for_surface, load_registry  # noqa: E402
 
 DATA = ROOT / "data/projects/project-pages.v1.json"
+# Hero authority line (competitive benchmark of 2026-12-16): the technical leadership,
+# titles, registry and analysed volume come from the credential registry and
+# appear only on routes the registry lists in projection_surfaces.  Each claim
+# uses one explicit wording that must stay in its allowed_wording list.
+TRUST_WORDING = (
+    ("person-titles-civil-sst", "Engenheiro Civil e Engenheiro de Segurança do Trabalho"),
+    ("person-crea-active", "Registro profissional ativo no CREA"),
+    ("person-analyzed-volume", "Mais de R$ 700 milhões em obras e projetos analisados"),
+)
+SPECIALIST_ROUTE = "/especialista/tiago-jun-sasaki/"
+
+
+@lru_cache(maxsize=1)
+def _credential_registry() -> dict[str, Any]:
+    return load_registry()
 SITE = "https://confenge.com.br"
 
 
@@ -166,10 +183,27 @@ def _local_proposal_cta(page: dict[str, Any], *, position: str, css: str) -> str
     )
 
 
+DEFAULT_CONTACT_FIELDS = ("Finalidade", "Fase", "Local", "Documentos disponíveis")
+
+
+def _contact_fields(page: dict[str, Any]) -> tuple[str, ...]:
+    return tuple(page.get("contact_fields") or DEFAULT_CONTACT_FIELDS)
+
+
+def _contact_fields_sentence(page: dict[str, Any]) -> str:
+    fields = [
+        field if field[:2].isupper() else field[0].lower() + field[1:]
+        for field in _contact_fields(page)
+    ]
+    if len(fields) == 1:
+        return fields[0]
+    return ", ".join(fields[:-1]) + " e " + fields[-1]
+
+
 def _whatsapp_href(page: dict[str, Any]) -> str:
     message = (
         "Olá. Quero solicitar uma proposta para " + _contact_context(page)
-        + ". Posso informar finalidade, fase, local e documentos disponíveis."
+        + ". Posso informar " + _contact_fields_sentence(page) + "."
     )
     return f"https://wa.me/5548988344559?text={quote(message, safe='')}"
 
@@ -339,6 +373,63 @@ def _figure(figure: dict[str, Any]) -> str:
     )
 
 
+def _trust_line(page: dict[str, Any]) -> str:
+    """Name the technical leadership and its projectable credentials, after the company line."""
+    by_id = {
+        str(claim["id"]): claim
+        for claim in claims_for_surface(_credential_registry(), page["route"])
+    }
+    person = by_id.get("person-legal-name")
+    if not person or not person.get("allowed_wording"):
+        return ""
+    parts: list[str] = []
+    for cid, wording in TRUST_WORDING:
+        claim = by_id.get(cid)
+        if not claim:
+            continue
+        if wording not in (claim.get("allowed_wording") or []):
+            raise ValueError(f"trust_wording_not_allowed:{cid}")
+        text = wording.rstrip(".")
+        # Mid-sentence wordings start in lower case; acronyms keep their case.
+        if cid != "person-titles-civil-sst" and not text[:2].isupper():
+            text = text[0].lower() + text[1:]
+        parts.append(f'<span data-credential-id="{esc(cid)}">{esc(text)}</span>')
+    if not parts:
+        return ""
+    name = esc(person["allowed_wording"][0])
+    head = parts[0] if parts and "person-titles-civil-sst" in parts[0] else ""
+    rest = parts[1:] if head else parts
+    sentence = f'Liderança técnica: <a href="{SPECIALIST_ROUTE}" data-credential-id="person-legal-name">{name}</a>'
+    if head:
+        sentence += f", {head}"
+    if rest:
+        sentence += ", com " + " e ".join(rest)
+    return f'<p class="pp-trust">{sentence}.</p>'
+
+
+def _team_line(page: dict[str, Any]) -> str:
+    """The company comes first; the person is its technical leadership (founder, 2026-12-17)."""
+    note = (page.get("team_note") or "").strip()
+    return f'<p class="pp-team">{esc(note)}</p>' if note else ""
+
+
+def _response_note(page: dict[str, Any], *, short: bool = False) -> str:
+    note = page.get("response_note_short" if short else "response_note")
+    return f'<p class="pp-response">{esc(note)}</p>' if note else ""
+
+
+def _online_offer(page: dict[str, Any]) -> str:
+    offer = page.get("online_offer")
+    if not offer:
+        return ""
+    return (
+        f'<div class="pp-online-offer"><p>{esc(offer["text"])}</p>'
+        f'<a class="pp-text-link" href="{esc(offer["href"])}" data-event-name="offer_cta_click" '
+        f'{_contact_attrs(page)} data-cta-id="{esc(page["id"])}-online-offer" '
+        f'data-cta-position="hero-online-offer">{esc(offer["label"])} {_icon("arrow")}</a></div>'
+    )
+
+
 def _hero_side(page: dict[str, Any]) -> str:
     panel = _technical_panel(page["technical_panel"])
     if "figure" not in page:
@@ -381,7 +472,7 @@ def _render_section(key: str, page: dict[str, Any]) -> str:
         return f'''<section class="pp-section pp-section--rule" id="metodo" aria-labelledby="method-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('method_kicker', 'Desenvolvimento'))}</p><h2 id="method-title">{esc(page['method_title'])}</h2><p>{esc(page['method_intro'])}</p></header><ol class="pp-method">{_method(page)}</ol></div></section>'''
     if key == "inputs":
         requirements = "".join(f"<li>{esc(item)}</li>" for item in page["requirements"])
-        return f'''<section class="pp-section pp-section--soft" id="insumos" aria-labelledby="inputs-title"><div class="pp-container pp-inputs"><div><p class="pp-kicker">Para preparar a proposta</p><h2 id="inputs-title">Comece com as informações que já possui.</h2><p>Finalidade, fase, local e documentos disponíveis já permitem iniciar a conversa. A CONFENGE ajuda a identificar as informações adicionais necessárias para formar o escopo.</p></div><ul>{requirements}</ul></div></section>'''
+        return f'''<section class="pp-section pp-section--soft" id="insumos" aria-labelledby="inputs-title"><div class="pp-container pp-inputs"><div><p class="pp-kicker">Para preparar a proposta</p><h2 id="inputs-title">Comece com as informações que já possui.</h2><p>{esc(page.get('inputs_intro', 'Finalidade, fase, local e documentos disponíveis já permitem iniciar a conversa. A CONFENGE ajuda a identificar as informações adicionais necessárias para formar o escopo.'))}</p></div><ul>{requirements}</ul></div></section>'''
     if key == "responsibility":
         return f'''<section class="pp-section" id="responsabilidade" aria-labelledby="responsibility-title"><div class="pp-container pp-responsibility"><div><p class="pp-kicker">Responsabilidade técnica</p><h2 id="responsibility-title">{esc(page.get('responsibility_title', 'Responsáveis definidos para o objeto contratado.'))}</h2></div><p>{esc(page.get('responsibility_body', 'A proposta identifica objeto, disciplinas, autoria, interfaces e condições de campo. A responsabilidade técnica e as formalidades profissionais são confirmadas para as atividades efetivamente contratadas.'))}</p></div></section>'''
     if key == "leadership":
@@ -415,14 +506,14 @@ def _contact_section(page: dict[str, Any]) -> str:
     email_subject = quote("Solicitação de proposta de engenharia", safe="")
     email_body = quote(
         "Olá, equipe CONFENGE.\n\nQuero solicitar uma proposta para " + whatsapp_context
-        + ".\n\nFinalidade:\nFase:\nLocal:\nDocumentos disponíveis:\n",
+        + ".\n\n" + "".join(f"{field}:\n" for field in _contact_fields(page)),
         safe="",
     )
     email = (
         "mailto:tiago.sasaki@confenge.com.br?subject=" + email_subject
         + "&amp;body=" + email_body
     )
-    return f'''<section class="pp-section pp-section--cta" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container pp-cta"><div><p class="pp-kicker">Solicite uma proposta</p><h2 id="proposal-title">{esc(page.get('proposal_title', 'Conte o que precisa projetar ou decidir.'))}</h2><p>{esc(page.get('proposal_body', 'Envie a finalidade, a fase, o local e as referências que já possui. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.'))}</p></div><div class="pp-cta__actions"><a class="pp-button pp-button--light" href="{_proposal_href()}" data-event-name="project_cta_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-final" data-cta-position="final">{FORM_PROPOSAL_LABEL} {_icon('arrow')}</a><a class="pp-whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-whatsapp" data-cta-position="final">Conversar pelo WhatsApp</a><div class="pp-direct"><a href="{email}" data-event-name="email_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-email" data-cta-position="final">Enviar por e-mail</a><a href="tel:+5548988344559" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-phone" data-cta-position="final">Ligar: (48) 98834-4559</a></div></div></div></section>'''
+    return f'''<section class="pp-section pp-section--cta" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container pp-cta"><div><p class="pp-kicker">Solicite uma proposta</p><h2 id="proposal-title">{esc(page.get('proposal_title', 'Conte o que precisa projetar ou decidir.'))}</h2><p>{esc(page.get('proposal_body', 'Envie a finalidade, a fase, o local e as referências que já possui. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.'))}</p>{_response_note(page, short=True)}</div><div class="pp-cta__actions"><a class="pp-button pp-button--light" href="{_proposal_href()}" data-event-name="project_cta_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-final" data-cta-position="final">{FORM_PROPOSAL_LABEL} {_icon('arrow')}</a><a class="pp-whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-whatsapp" data-cta-position="final">Conversar pelo WhatsApp</a><div class="pp-direct"><a href="{email}" data-event-name="email_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-email" data-cta-position="final">Enviar por e-mail</a><a href="tel:+5548988344559" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-phone" data-cta-position="final">Ligar: (48) 98834-4559</a></div></div></div></section>'''
 
 
 def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
@@ -461,7 +552,8 @@ def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
 <div class="pp-container pp-hero__grid"><div class="pp-hero__copy">
 <p class="pp-eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
 <p class="pp-lead">{esc(page['lead'])}</p>
-<div class="pp-actions">{_local_proposal_cta(page, position="hero", css="pp-button")}<a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div></div>
+<div class="pp-actions">{_local_proposal_cta(page, position="hero", css="pp-button")}<a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div>
+{_response_note(page)}{_team_line(page)}{_trust_line(page)}{_online_offer(page)}</div>
 {_hero_side(page)}
 <div class="pp-hero__support">
 <p class="pp-summary">{esc(page['summary'])}</p>
@@ -489,9 +581,15 @@ def render_pages() -> dict[str, str]:
         page["published_at"] = source.get("published_at", payload["published_at"])
         page["modified_at"] = source.get("modified_at", payload["modified_at"])
         page["method"] = source.get("method", shared["method"])
-        page["requirements"] = [
-            *shared["requirements"], *source.get("requirements", [])
-        ]
+        page["response_note"] = source.get("response_note", shared.get("response_note"))
+        page["team_note"] = source.get("team_note", shared.get("team_note"))
+        page["response_note_short"] = source.get(
+            "response_note_short", shared.get("response_note_short")
+        )
+        base_requirements = (
+            [] if source.get("replace_shared_requirements") else shared["requirements"]
+        )
+        page["requirements"] = [*base_requirements, *source.get("requirements", [])]
         page["section_order"] = list(source.get(
             "section_order", shared["default_section_order"]
         ))
