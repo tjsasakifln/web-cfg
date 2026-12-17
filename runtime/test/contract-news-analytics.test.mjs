@@ -304,6 +304,32 @@ test('news integration preserves the approved shared bundle and uses the existin
   assert.deepEqual(proof.pillars, expectedPillars, 'only the medições pillar may change');
   assert.equal(gate.expected_sha256_previous, previous);
   assert.equal(gate.expected_sha256, expectedPillars[switchedPillar]);
+
+  // The 2026-12-17 opening review changes only Reequilíbrio: H1, purchase
+  // questions and conditions. Price, form, events and Medições stay put.
+  const openingKind = 'pillar-opening-visitor-decision';
+  const openingIndex = checkpoints.findIndex(entry => entry.recapture_evidence?.kind === openingKind);
+  if (openingIndex !== -1) {
+    assert.ok(openingIndex > proofIndex, 'the opening review must follow the Medições proof review');
+    assert.equal(checkpoints.findLastIndex(entry => entry.recapture_evidence?.kind === openingKind), openingIndex);
+    const opening = checkpoints[openingIndex];
+    const openingParent = checkpoints[openingIndex - 1];
+    const openingEvidence = opening.recapture_evidence;
+    const openingPillar = 'reequilibrio-obras-publicas';
+    const openingPath = `${openingPillar}/index.html`;
+    const before = expectedPillars[openingPillar];
+    const after = opening.pillars[openingPillar];
+    assert.notEqual(after, before);
+    assert.equal(openingEvidence.source_commit, opening.baseline_commit);
+    assert.equal(opening.previous_baseline_commit, openingParent.baseline_commit);
+    assert.equal(openingEvidence.human_review_claimed, false);
+    assert.deepEqual(openingParent.pillars, expectedPillars);
+    assert.deepEqual(openingEvidence.changed_protected_paths, [openingPath]);
+    assert.deepEqual(openingEvidence.changed_protected_hashes, { [openingPath]: { previous: before, current: after } });
+    assert.deepEqual(opening.forbidden, { ...openingParent.forbidden, [openingPath]: after });
+    expectedPillars[openingPillar] = after;
+    assert.deepEqual(opening.pillars, expectedPillars, 'only the reequilíbrio pillar may change');
+  }
   assert.deepEqual(frozen.pillars, expectedPillars, 'no unreviewed pillar may drift');
   for (const [pillar, digest] of Object.entries(expectedPillars)) {
     assert.equal(createHash('sha256').update(readFileSync(new URL(`${pillar}/index.html`, root))).digest('hex'), digest);
