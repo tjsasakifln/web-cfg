@@ -1,7 +1,7 @@
 format: frozen_patch_v1
 slug: reequilibrio-obras-publicas
 path: reequilibrio-obras-publicas/index.html
-content_sha256: 9f78ef1b3bf07d6553bdfde8f2725937713524d07b25ee74929c4ad18c53912c
+content_sha256: 0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e
 earliest_safe_action_at: 2026-09-16
 corresponding_issue: 128
 html_mutation_authorized: false
