@@ -22,7 +22,7 @@ Decidir se cabe reequilíbrio agora e estruturar evento, matriz de riscos, nexo 
 |---|---|
 | title | Reequilíbrio econômico-financeiro de obra pública | CONFENGE |
 | meta | Dossiê de reequilíbrio econômico-financeiro para a empresa contratada: evento, matriz de riscos, nexo com o contrato e demonstração do impacto. |
-| H1 | Reequilíbrio econômico-financeiro de obra pública |
+| H1 | Pedido de reequilíbrio pronto para o órgão conferir |
 | canonical | https://confenge.com.br/reequilibrio-obras-publicas/ |
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, Country, ContactPoint, Person, CollegeOrUniversity, CollectionPage, WebSite, ItemList, ListItem, Service, BreadcrumbList, FAQPage, Question, Answer |
