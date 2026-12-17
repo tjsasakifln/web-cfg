@@ -189,6 +189,11 @@
 .svc-open__lead{max-width:52ch;margin:0 0 1.25rem;color:var(--text)}
 .svc-open__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.75rem;margin:0 0 .85rem}
 .svc-open__note{max-width:56ch;margin:0;font-size:var(--text-caption);color:var(--text)}
+.svc-open__response{max-width:56ch;margin:0 0 .4rem;font-weight:600;color:var(--ink)}
+.svc-open__team{max-width:56ch;margin:0 0 .35rem;font-size:var(--text-caption);line-height:1.55;color:var(--text)}
+.svc-open__trust{max-width:56ch;margin:0 0 .85rem;font-size:var(--text-caption);line-height:1.55;color:var(--text)}
+.svc-open__trust a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+.sec--dark .svc-open__response{margin:0 0 1rem;color:inherit}
 .svc-chain{margin:1.25rem 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--rule-strong)}
 @media (min-width:700px){.svc-chain{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.5rem}}
 .svc-chain div{padding:.85rem 0;border-bottom:1px solid var(--rule);min-width:0}
