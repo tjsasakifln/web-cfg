@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-17T04:44:44.750Z",
+  "measured_at": "2026-12-17T03:57:27.472Z",
   "measured_on": "2026-12-17",
-  "commit_sha": "863e9ad769cf6796af068f57b65c3b6f9f2c4e80",
+  "commit_sha": "0aa22afe4d25687544f9491ddca0ed6cd8ae1105",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -27,7 +27,7 @@
     "assets/home-10x.css": "dd2dc598121e4964d1a27be8004c031c96e08f518c30f53290414e24a0d1f5c1",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/ready-project-services.mjs": "b97810a1dff7982bfcf03fb3c24dc32ba43b0e0b25505ef9f0f1981e216bc495",
-    "assets/project-practices.css": "9cb8d6142572e599ed98ee11adbda8bda6db150ee9ecf8df27242dcffcc5b669",
+    "assets/project-practices.css": "b30fa84e9f77d8890abec2f361e02abbb3248739fe92d06eeca84217f53e125a",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-wide.svg": "c500e4c6b5fdfb13f8748b1d0d65e925d0277d115034f2c60d2bf5b6b63ac361",
     "assets/ready-projects.css": "9df6a685f8576279ecace667ec0a961e2dda4e098529824952100bc28f526d40",
@@ -67,7 +67,7 @@
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "11743608f289b7bd8f71bf7e9e5431edca6aa9addb6c2cc2af1eaa10792a996f",
     "projetos-prontos/index.html": "dc28966ff15a050c9defd98741bb1d39851c48fc4e8482f6ed4fa20b4114723f",
-    "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+    "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
     "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
@@ -3112,7 +3112,7 @@
     },
     {
       "route": "/reequilibrio-obras-publicas/",
-      "html_sha256": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+      "html_sha256": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
       "measured_on": "2026-12-17",
       "viewports": {
         "1366x768": {
@@ -3128,7 +3128,7 @@
                 "width": 1200,
                 "height": 20
               },
-              "text": "Reequilíbrio econômico-financeiro de obra pública"
+              "text": "Causalidade, prova e impacto econômico"
             },
             "h1": {
               "selector": "h1",
@@ -3140,7 +3140,7 @@
                 "width": 1200,
                 "height": 50
               },
-              "text": "Seu pedido de reequilíbrio instruído com prova e cálculo"
+              "text": "Reequilíbrio econômico-financeiro de obra pública"
             },
             "lead": {
               "selector": ".content-lead",
@@ -3158,19 +3158,19 @@
               "selector": ".hero-deliverable",
               "box": {
                 "top": 380,
-                "bottom": 488,
+                "bottom": 542,
                 "left": 83,
                 "right": 621,
                 "width": 538,
-                "height": 108
+                "height": 162
               },
-              "text": "Você recebe o dossiê que liga o evento à matriz de riscos, amarra cada fato da cronologia à sua prova e calcula o impacto por item e período, com o texto técnico que instrui o pedido. Se faltar prova, ele diz exatamente o que reunir antes d"
+              "text": "A CONFENGE analisa o evento que alterou a execução, sua relação com a matriz de riscos e os custos efetivamente afetados. A documentação conecta cronologia, evidências e memória de cálculo para distinguir reequilíbrio de reajuste, repactuaç"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 512,
-                "bottom": 556,
+                "top": 566,
+                "bottom": 610,
                 "left": 83,
                 "right": 290,
                 "width": 207,
@@ -3184,8 +3184,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 512,
-                "bottom": 556,
+                "top": 566,
+                "bottom": 610,
                 "left": 83,
                 "right": 290,
                 "width": 207,
@@ -3208,31 +3208,31 @@
               "selector": ".eyebrow",
               "box": {
                 "top": 139,
-                "bottom": 178,
+                "bottom": 159,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 39
+                "height": 20
               },
-              "text": "Reequilíbrio econômico-financeiro de obra pública"
+              "text": "Causalidade, prova e impacto econômico"
             },
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 190,
-                "bottom": 290,
+                "top": 171,
+                "bottom": 271,
                 "left": 18,
                 "right": 372,
                 "width": 353,
                 "height": 100
               },
-              "text": "Seu pedido de reequilíbrio instruído com prova e cálculo"
+              "text": "Reequilíbrio econômico-financeiro de obra pública"
             },
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 304,
-                "bottom": 460,
+                "top": 284,
+                "bottom": 440,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3243,20 +3243,20 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 480,
-                "bottom": 624,
+                "top": 460,
+                "bottom": 652,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 144
+                "height": 192
               },
-              "text": "Você recebe o dossiê que liga o evento à matriz de riscos, amarra cada fato da cronologia à sua prova e calcula o impacto por item e período, com o texto técnico que instrui o pedido. Se faltar prova, ele diz exatamente o que reunir antes d"
+              "text": "A CONFENGE analisa o evento que alterou a execução, sua relação com a matriz de riscos e os custos efetivamente afetados. A documentação conecta cronologia, evidências e memória de cálculo para distinguir reequilíbrio de reajuste, repactuaç"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 648,
-                "bottom": 692,
+                "top": 676,
+                "bottom": 720,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3270,8 +3270,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 648,
-                "bottom": 692,
+                "top": 676,
+                "bottom": 720,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3292,14 +3292,14 @@
         "ok": true,
         "reason": "cada_campo_acrescenta_palavra_de_conteudo",
         "eyebrow_new": [
-          "economico",
-          "financeiro",
-          "obra",
-          "publica"
+          "causalidade",
+          "impacto",
+          "prova"
         ],
         "lead_new": [
           "aniversario",
           "aumento",
+          "calculo",
           "cobre",
           "consumindo",
           "contrato",
@@ -3312,6 +3312,7 @@
           "margem",
           "narrativa",
           "nexo",
+          "pedido",
           "proposta",
           "reajuste"
         ]

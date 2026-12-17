@@ -26,6 +26,35 @@ import { renderedLayoutFindings } from "./rendered_layout_truth.mjs";
 
 const LATE_STYLESHEET_WINDOW_MS = 15000;
 
+// Link and resource-timing state of every stylesheet, recorded only when a
+// sheet stays unparsed, so a CI-only failure says whether the request was
+// never issued, never finished, failed or finished but did not parse.
+function stylesheetDiagnostics(page) {
+  return page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].map((link) => {
+    let rules = null;
+    try {
+      rules = link.sheet ? link.sheet.cssRules.length : null;
+    } catch {
+      rules = "unreadable";
+    }
+    const entry = performance.getEntriesByName(link.href).at(-1);
+    return {
+      href: link.getAttribute("href"),
+      has_sheet: Boolean(link.sheet),
+      rules,
+      chunk_loading: link.hasAttribute("data-webpack") || [...link.attributes].some((attr) => attr.name.startsWith("data-") && attr.value === "1"),
+      resource: entry
+        ? {
+            response_status: entry.responseStatus ?? null,
+            transfer_size: entry.transferSize,
+            duration_ms: Math.round(entry.duration),
+            response_end_ms: Math.round(entry.responseEnd),
+          }
+        : null,
+    };
+  })).catch((error) => ({ error: String(error && error.message || error).slice(0, 120) }));
+}
+
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const PORT = Number(process.env.LAYOUT_AUDIT_PORT || 8796);
 const CHROME = resolveChromePath();
@@ -561,6 +590,29 @@ async function auditWorker() {
         if (!await waitForStyles()) break;
         await settleLayout();
         rendered = await measureLayout();
+      }
+      if (rendered.some(({ code }) => code === "stylesheet_unloaded")) {
+        // One reload, then a fresh window. Under the CI census load a lazy CSS
+        // chunk request was occasionally lost (never parsed after 15 s, not
+        // reproducible locally in 48 loads). A genuinely broken or empty sheet
+        // fails the second load too, and its link/resource state is recorded.
+        const firstLoad = await stylesheetDiagnostics(page);
+        await page.reload({ waitUntil: "domcontentloaded", timeout: Number(process.env.LAYOUT_AUDIT_TIMEOUT || 30000) });
+        styleDeadline = Date.now() + LATE_STYLESHEET_WINDOW_MS;
+        await waitForStyles();
+        await settleLayout();
+        rendered = await measureLayout();
+        while (rendered.some(({ code }) => code === "stylesheet_unloaded") && Date.now() < styleDeadline) {
+          if (!await waitForStyles()) break;
+          await settleLayout();
+          rendered = await measureLayout();
+        }
+        const unloaded = rendered.find(({ code }) => code === "stylesheet_unloaded");
+        if (unloaded) {
+          unloaded.reloaded = true;
+          unloaded.first_load = firstLoad;
+          unloaded.second_load = await stylesheetDiagnostics(page);
+        }
       }
       issues.push(...rendered);
       const clippedHeadings = await page.evaluate(headingTextClippingFindings);
