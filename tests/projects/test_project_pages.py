@@ -156,9 +156,14 @@ class TestProjectPages(unittest.TestCase):
         # The analysed-volume credential is the only BRL amount these pages may carry.
         for page in self.pages:
             route = page["route"]
-            main = self.rendered[route].split("<main", 1)[1]
-            main = re.sub(r'<span data-credential-id="person-analyzed-volume">[^<]*</span>', "", main)
-            plain = unescape(re.sub(r"<[^>]+>", " ", main))
+            volume = (
+                '<span data-credential-id="person-analyzed-volume">'
+                "mais de R$ 700 milhões em obras e projetos analisados</span>"
+            )
+            source = self.rendered[route]
+            if route != "/empresa/":
+                self.assertEqual(1, source.count(volume), route)
+            plain = unescape(re.sub(r"<[^>]+>", " ", source.replace(volume, "", 1)))
             self.assertNotIn("R$", plain, route)
             self.assertNotIn("/m²", plain, route)
         for route in (
@@ -446,15 +451,51 @@ class TestProjectPages(unittest.TestCase):
         # Private registry identifiers never reach these pages.
         from scripts.site.credential_registry import PRIVATE_PERSONAL_CREDENTIAL_IDS
 
-        private_values = []
+        private_values = set()
         for cid in PRIVATE_PERSONAL_CREDENTIAL_IDS:
             claim = claims[cid]
             self.assertEqual([], claim["projection_surfaces"])
-            private_values.extend(re.findall(r"\d[\d.-]{4,}\d", " ".join(claim["allowed_wording"])))
-        self.assertGreaterEqual(len(private_values), 2)
+            found = re.findall(r"\d[\d.-]{4,}\d", " ".join(claim["allowed_wording"]))
+            self.assertTrue(found, cid)
+            for value in found:
+                digits = re.sub(r"\D", "", value)
+                private_values.update({value, digits, re.split(r"-", value)[0].replace(".", "")})
         for page in self.pages:
             for value in private_values:
                 self.assertNotIn(value, self.rendered[page["route"]])
+
+    def test_trust_line_projects_only_registered_wordings(self) -> None:
+        renderer = load_renderer()
+        page = {"route": "/projeto-spda/"}
+        claims = [
+            {"id": "person-legal-name", "entity": "person", "status": "VERIFIED", "revoked": False,
+             "allowed_wording": ["Tiago Jun Sasaki"], "projection_surfaces": ["/projeto-spda/"]},
+            {"id": "person-analyzed-volume", "entity": "person", "status": "SELF_ATTESTED", "revoked": False,
+             "allowed_wording": ["Mais de R$ 700 milhões em obras e projetos analisados"],
+             "projection_surfaces": ["/projeto-spda/"]},
+        ]
+        original = renderer._credential_registry
+        try:
+            renderer._credential_registry = lambda: {"claims": claims}
+            line = renderer._trust_line(page)
+            self.assertIn("Coordenação técnica de", line)
+            self.assertIn("com <span data-credential-id=\"person-analyzed-volume\">mais de R$ 700", line)
+            self.assertNotIn("person-crea-active", line)
+            claims[1]["status"] = "WITHHELD"
+            self.assertEqual("", renderer._trust_line(page))
+            claims[1]["status"] = "SELF_ATTESTED"
+            claims[1]["allowed_wording"] = ["Outro texto"]
+            with self.assertRaises(ValueError):
+                renderer._trust_line(page)
+            claims[0]["allowed_wording"] = []
+            self.assertEqual("", renderer._trust_line(page))
+            self.assertEqual("", renderer._trust_line({"route": "/sem-superficie/"}))
+        finally:
+            renderer._credential_registry = original
+        self.assertEqual("município", renderer._contact_fields_sentence({"contact_fields": ["Município"]}))
+        self.assertEqual(
+            "ART e local", renderer._contact_fields_sentence({"contact_fields": ["ART", "Local"]})
+        )
 
     def test_discipline_heroes_reach_the_online_house_calculator(self) -> None:
         offer = json.loads((ROOT / "data/projects-ready/service-offer.v1.json").read_text(encoding="utf-8"))
@@ -462,6 +503,8 @@ class TestProjectPages(unittest.TestCase):
         area = f"{pricing['areaMin']} a {pricing['areaMax']:,} m²".replace(",", ".")
         self.assertEqual(2, offer["scope"]["maxFloors"])
         self.assertIn("declividade suave", offer["scope"]["description"])
+        for exclusion in ("subsolo", "piscina", "contenções especiais"):
+            self.assertIn(exclusion, offer["scope"]["description"])
         offered = {"/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"}
         for page in self.pages:
             route = page["route"]
@@ -472,7 +515,10 @@ class TestProjectPages(unittest.TestCase):
                     continue
                 block = hero.split('class="pp-online-offer"', 1)[1].split("</div>", 1)[0]
                 text = unescape(re.sub(r"<[^>]+>", " ", block))
-                for condition in ("unifamiliar nova", "dois pavimentos", area, "declividade suave", "área e o prazo"):
+                for condition in (
+                    "unifamiliar nova", "dois pavimentos", area, "declividade suave",
+                    "sem subsolo, piscina ou contenções especiais", "área e o prazo",
+                ):
                     self.assertIn(condition, text)
                 parser = ProjectHTMLParser()
                 parser.feed(block)

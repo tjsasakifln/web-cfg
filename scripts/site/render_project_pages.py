@@ -191,7 +191,12 @@ def _contact_fields(page: dict[str, Any]) -> tuple[str, ...]:
 
 
 def _contact_fields_sentence(page: dict[str, Any]) -> str:
-    fields = [field.lower() for field in _contact_fields(page)]
+    fields = [
+        field if field[:2].isupper() else field[0].lower() + field[1:]
+        for field in _contact_fields(page)
+    ]
+    if len(fields) == 1:
+        return fields[0]
     return ", ".join(fields[:-1]) + " e " + fields[-1]
 
 
@@ -385,7 +390,8 @@ def _trust_line(page: dict[str, Any]) -> str:
         if wording not in (claim.get("allowed_wording") or []):
             raise ValueError(f"trust_wording_not_allowed:{cid}")
         text = wording.rstrip(".")
-        if cid != "person-titles-civil-sst":
+        # Mid-sentence wordings start in lower case; acronyms keep their case.
+        if cid != "person-titles-civil-sst" and not text[:2].isupper():
             text = text[0].lower() + text[1:]
         parts.append(f'<span data-credential-id="{esc(cid)}">{esc(text)}</span>')
     if not parts:
