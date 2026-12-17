@@ -1,7 +1,7 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "6208ee29118ed558175874fcded15d92db4c309d",
+  "baseline_commit": "dbc6278e00e3f4f08d53a6df8177cad42fe6d303",
   "recaptured_at": "2026-12-17T12:00:00Z",
   "recapture_reason": "SEO 14/12/2026, auditoria pedida pelo fundador, integrada ao main de 17/12: lastmod dos guias de curva ABC e de cronograma físico-financeiro (obra pública e privada), que passam a oferecer os modelos em Excel. O sitemap-index.xml mantém os bytes do main. O conjunto e a ordem das URLs, os outros sitemaps, os pilares e os demais arquivos protegidos têm os mesmos bytes do checkpoint anterior. Sem nova revisão humana alegada.",
   "html_mutation": false,
@@ -5958,7 +5958,7 @@
   "recapture_evidence": {
     "kind": "seo-audit-guide-lastmod",
     "base_commit": "6208ee29118ed558175874fcded15d92db4c309d",
-    "source_commit": "6208ee29118ed558175874fcded15d92db4c309d",
+    "source_commit": "dbc6278e00e3f4f08d53a6df8177cad42fe6d303",
     "decision_record": "docs/campaigns/2026-12-14-auditoria-seo-concorrencia.md",
     "changed_protected_paths": [
       "sitemap.xml"
