@@ -16,6 +16,14 @@ from zoneinfo import ZoneInfo
 
 PREFIX = "/noticias/contratos-publicos/"
 EDITORIAL_VERSION = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\.[1-9][0-9]*")
+# Mirrors CONQUISTA_SLUG_MIGRATION in runtime/contract-news/schema.mjs (a test
+# keeps them equal). The renderer keeps the old permalink as the RSS <guid> of
+# this one migrated article so readers do not see it twice; every other item
+# must keep guid == link.
+FEED_GUID_MIGRATIONS = {
+    "iluminacao-cemiterio-madre-paulina-bc4185bb6865f0de":
+        "revitalizacao-e-melhoria-de-pracas-canteiros-passeios-logradouros-e-demais-espacos-publico-bc4185bb6865f0de",
+}
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "n": "http://www.google.com/schemas/sitemap-news/0.9"}
 
 
@@ -234,6 +242,12 @@ def canonical_article_url(value: str, base: str) -> bool:
                 and value.startswith(base + PREFIX))
 
 
+def expected_feed_guid(link: str, base: str) -> str:
+    slug = urlsplit(link).path[len(PREFIX):].rstrip("/")
+    previous = FEED_GUID_MIGRATIONS.get(slug)
+    return base + PREFIX + previous + "/" if previous else link
+
+
 def verify(base: str, *, now: datetime | None = None, expected_editorial_version: str | None = None) -> dict:
     if base != "https://confenge.com.br":
         raise VerificationError("unexpected_public_origin")
@@ -293,7 +307,7 @@ def verify(base: str, *, now: datetime | None = None, expected_editorial_version
                 raise ValueError
         except (ValueError, TypeError):
             raise VerificationError("news_feed_dates_invalid") from None
-        if link in feed_metadata or link not in urls or not canonical_article_url(link, base) or item.findtext("guid", "") != link:
+        if link in feed_metadata or link not in urls or not canonical_article_url(link, base) or item.findtext("guid", "") != expected_feed_guid(link, base):
             raise VerificationError("news_feed_urls_invalid")
         feed_metadata[link] = {"date": date, "title": item.findtext("title", "")}
     articles = [url for url in urls if url != base + PREFIX]
