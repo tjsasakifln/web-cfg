@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-17T04:15:01.904Z",
+  "measured_at": "2026-12-17T04:44:44.750Z",
   "measured_on": "2026-12-17",
-  "commit_sha": "067d716fb89d5280efbded047fc988284f9367a2",
+  "commit_sha": "863e9ad769cf6796af068f57b65c3b6f9f2c4e80",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -67,7 +67,7 @@
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "11743608f289b7bd8f71bf7e9e5431edca6aa9addb6c2cc2af1eaa10792a996f",
     "projetos-prontos/index.html": "dc28966ff15a050c9defd98741bb1d39851c48fc4e8482f6ed4fa20b4114723f",
-    "reequilibrio-obras-publicas/index.html": "9f78ef1b3bf07d6553bdfde8f2725937713524d07b25ee74929c4ad18c53912c",
+    "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
     "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
@@ -3112,7 +3112,7 @@
     },
     {
       "route": "/reequilibrio-obras-publicas/",
-      "html_sha256": "9f78ef1b3bf07d6553bdfde8f2725937713524d07b25ee74929c4ad18c53912c",
+      "html_sha256": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
       "measured_on": "2026-12-17",
       "viewports": {
         "1366x768": {
@@ -3958,22 +3958,22 @@
               "selector": "h1",
               "box": {
                 "top": 234,
-                "bottom": 372,
+                "bottom": 326,
                 "left": 83,
-                "right": 502,
-                "width": 419,
-                "height": 137
+                "right": 553,
+                "width": 470,
+                "height": 92
               },
               "text": "Diretoria Fracionada para o Mercado Público"
             },
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 388,
-                "bottom": 445,
+                "top": 342,
+                "bottom": 399,
                 "left": 83,
-                "right": 630,
-                "width": 547,
+                "right": 655,
+                "width": 572,
                 "height": 58
               },
               "text": "Uma rotina semanal de decisão sem o custo de montar uma diretoria interna."
@@ -3981,11 +3981,11 @@
             "substance": {
               "selector": ".offer-proof-line",
               "box": {
-                "top": 459,
-                "bottom": 506,
+                "top": 413,
+                "bottom": 460,
                 "left": 83,
-                "right": 609,
-                "width": 526,
+                "right": 633,
+                "width": 550,
                 "height": 47
               },
               "text": "Você confere o método antes de contratar: preço, escopo e prazo das ofertas publicadas e quatro ferramentas públicas abrem sem cadastro."
@@ -3993,11 +3993,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 711,
-                "bottom": 755,
+                "top": 665,
+                "bottom": 709,
                 "left": 83,
-                "right": 322,
-                "width": 239,
+                "right": 324,
+                "width": 241,
                 "height": 44
               },
               "text": "Falar sobre a operação"
@@ -4008,11 +4008,11 @@
               "text": "Falar sobre a operação",
               "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20conhecer%20a%20Diretoria%20Fracionada%20para%20o%20Mercado%20P%C3%BAblico%20e%20entender%20se%20encaixa%20na%20nossa%20opera%C3%A7%C3%A3o.",
               "box": {
-                "top": 711,
-                "bottom": 755,
+                "top": 665,
+                "bottom": 709,
                 "left": 83,
-                "right": 322,
-                "width": 239,
+                "right": 324,
+                "width": 241,
                 "height": 44
               }
             }
