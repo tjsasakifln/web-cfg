@@ -52,12 +52,13 @@ nome, contato, dados da casa e mensagem, e o `Reply-To` é o e-mail do cliente.
 Prova do aviso, no servidor, sem gravar pedido nem métrica:
 
 ```bash
-sudo -u confenge-deploy bash -c 'set -a; . /etc/confenge-web/runtime.env; set +a; node /opt/confenge-web/current/netlify/functions/lib/lead-alert-test.cjs --send'
+sudo bash -c 'set -a; . /etc/confenge-web/runtime.env; set +a; node /opt/confenge-web/current/netlify/functions/lib/lead-alert-test.cjs --send'
 ```
 
 Ele envia o modelo de projeto residencial com assunto `[TESTE DO AVISO]` e um
-solicitante fictício. Sem `--send`, só mostra destinatários mascarados e
-assunto. Depois confira a caixa de entrada e o spam de cada destinatário.
+solicitante fictício. Rode como root: o `runtime.env` só é legível pelo root
+(como `confenge-deploy` o comando responde `resend_not_configured` e não envia).
+Sem `--send`, só mostra destinatários mascarados e assunto. Depois confira a caixa de entrada e o spam de cada destinatário.
 
 Com `LEAD_NATIVE_OPS_EMAIL=1`, sem URL Warmbly e com
 `LEAD_NOTIFY_EMAIL` configurado para uma caixa única `@confenge.com.br`,
