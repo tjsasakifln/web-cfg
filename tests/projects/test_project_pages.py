@@ -7,7 +7,7 @@ import unittest
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/projects/project-pages.v1.json"
@@ -110,7 +110,9 @@ class TestProjectPages(unittest.TestCase):
             parser.feed(questions)
             self.assertEqual(paths, [link["href"] for link in parser.links])
             self.assertTrue(all((ROOT / path.strip("/") / "index.html").is_file() for path in paths))
-            self.assertIn('"dateModified":"2026-11-28"', source)
+            modified = next(page for page in self.pages if page["route"] == route)["modified_at"]
+            self.assertGreaterEqual(modified, "2026-11-28")
+            self.assertIn(f'"dateModified":"{modified}"', source)
         coordination = self.rendered["/projetos/coordenacao-multidisciplinar/"]
         self.assertIn("acompanha as decisões ao longo das revisões", coordination)
         self.assertIn("A compatibilização cruza as peças disponíveis", coordination)
@@ -151,8 +153,19 @@ class TestProjectPages(unittest.TestCase):
                 self.assertNotIn("—", questions)
                 self.assertNotIn("–", questions)
         # The house offer keeps its own published price: discipline pages link to it, never repeat it.
-        for route in ("/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"):
-            self.assertNotIn("R$", self.rendered[route])
+        # The analysed-volume credential is the only BRL amount these pages may carry.
+        for page in self.pages:
+            route = page["route"]
+            volume = (
+                '<span data-credential-id="person-analyzed-volume">'
+                "mais de R$ 700 milhões em obras e projetos analisados</span>"
+            )
+            source = self.rendered[route]
+            if route != "/empresa/":
+                self.assertEqual(1, source.count(volume), route)
+            plain = unescape(re.sub(r"<[^>]+>", " ", source.replace(volume, "", 1)))
+            self.assertNotIn("R$", plain, route)
+            self.assertNotIn("/m²", plain, route)
         for route in (
             "/projeto-estrutural-concreto-armado/",
             "/projeto-estrutura-metalica/",
@@ -405,6 +418,147 @@ class TestProjectPages(unittest.TestCase):
                 )
                 if "responsibility" in section_order:
                     self.assertIn("Responsabilidade técnica", plain)
+
+    def test_hero_puts_company_before_leadership_and_response_time(self) -> None:
+        registry = json.loads((ROOT / "data/site/credential-registry.json").read_text(encoding="utf-8"))
+        claims = {claim["id"]: claim for claim in registry["claims"]}
+        thanks = (ROOT / "obrigado.html").read_text(encoding="utf-8")
+        thanks_plain = " ".join(re.sub(r"<[^>]+>", " ", thanks).split())
+        # The promise shown before the form is the one the receipt page keeps.
+        self.assertIn("retorno em até 2 dias úteis", thanks_plain)
+        for page in self.pages:
+            route = page["route"]
+            with self.subTest(route=route):
+                source = self.rendered[route]
+                hero = source.split('<section class="pp-hero"', 1)[1].split("</section>", 1)[0]
+                contact = source.split('id="contato-projetos"', 1)[1].split("</section>", 1)[0]
+                self.assertIn("Retorno em até 2 dias úteis", hero)
+                self.assertIn("Retorno em até 2 dias úteis", contact)
+                listed = route in claims["person-analyzed-volume"]["projection_surfaces"]
+                team_text = "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados"
+                self.assertIn(f'<p class="pp-team">{team_text}', hero)
+                self.assertNotIn("emitidos com ART", hero)
+                if route == "/empresa/":
+                    # The company page already carries a full leadership section.
+                    self.assertFalse(listed)
+                    self.assertNotIn('class="pp-trust"', hero)
+                    continue
+                self.assertTrue(listed, route)
+                self.assertIn('class="pp-trust"', hero)
+                self.assertIn('href="/especialista/tiago-jun-sasaki/"', hero)
+                for cid in ("person-titles-civil-sst", "person-crea-active", "person-analyzed-volume"):
+                    self.assertIn(f'data-credential-id="{cid}"', hero)
+                    self.assertIn(route, claims[cid]["projection_surfaces"])
+                self.assertIn("mais de R$ 700 milhões em obras e projetos analisados", hero)
+                self.assertNotRegex(hero, r"(?i)autodeclarad|self[.-]attested")
+                # The company comes first; the person is its technical leadership, not the company.
+                self.assertLess(hero.index('class="pp-team"'), hero.index('class="pp-trust"'))
+                self.assertNotIn(route, claims["service-art-nf"]["projection_surfaces"])
+                self.assertIn("Liderança técnica:", hero)
+                self.assertNotIn("Coordenação técnica de", hero)
+        # Private registry identifiers never reach these pages.
+        from scripts.site.credential_registry import PRIVATE_PERSONAL_CREDENTIAL_IDS
+
+        private_values = set()
+        for cid in PRIVATE_PERSONAL_CREDENTIAL_IDS:
+            claim = claims[cid]
+            self.assertEqual([], claim["projection_surfaces"])
+            found = re.findall(r"\d[\d.-]{4,}\d", " ".join(claim["allowed_wording"]))
+            self.assertTrue(found, cid)
+            for value in found:
+                digits = re.sub(r"\D", "", value)
+                private_values.update({value, digits, re.split(r"-", value)[0].replace(".", "")})
+        for page in self.pages:
+            for value in private_values:
+                self.assertNotIn(value, self.rendered[page["route"]])
+
+    def test_trust_line_projects_only_registered_wordings(self) -> None:
+        renderer = load_renderer()
+        page = {"route": "/projeto-spda/"}
+        claims = [
+            {"id": "person-legal-name", "entity": "person", "status": "VERIFIED", "revoked": False,
+             "allowed_wording": ["Tiago Jun Sasaki"], "projection_surfaces": ["/projeto-spda/"]},
+            {"id": "person-analyzed-volume", "entity": "person", "status": "SELF_ATTESTED", "revoked": False,
+             "allowed_wording": ["Mais de R$ 700 milhões em obras e projetos analisados"],
+             "projection_surfaces": ["/projeto-spda/"]},
+        ]
+        original = renderer._credential_registry
+        try:
+            renderer._credential_registry = lambda: {"claims": claims}
+            line = renderer._trust_line(page)
+            self.assertIn("Liderança técnica:", line)
+            self.assertEqual("", renderer._team_line({"team_note": "  "}))
+            self.assertEqual("", renderer._team_line({}))
+            self.assertEqual(
+                '<p class="pp-team">A &amp; B &lt;x&gt;</p>',
+                renderer._team_line({"team_note": " A & B <x> "}),
+            )
+            self.assertIn("com <span data-credential-id=\"person-analyzed-volume\">mais de R$ 700", line)
+            self.assertNotIn("person-crea-active", line)
+            claims[1]["status"] = "WITHHELD"
+            self.assertEqual("", renderer._trust_line(page))
+            claims[1]["status"] = "SELF_ATTESTED"
+            claims[1]["allowed_wording"] = ["Outro texto"]
+            with self.assertRaises(ValueError):
+                renderer._trust_line(page)
+            claims[0]["allowed_wording"] = []
+            self.assertEqual("", renderer._trust_line(page))
+            self.assertEqual("", renderer._trust_line({"route": "/sem-superficie/"}))
+        finally:
+            renderer._credential_registry = original
+        self.assertEqual("município", renderer._contact_fields_sentence({"contact_fields": ["Município"]}))
+        self.assertEqual(
+            "ART e local", renderer._contact_fields_sentence({"contact_fields": ["ART", "Local"]})
+        )
+
+    def test_discipline_heroes_reach_the_online_house_calculator(self) -> None:
+        offer = json.loads((ROOT / "data/projects-ready/service-offer.v1.json").read_text(encoding="utf-8"))
+        pricing = offer["pricing"]
+        area = f"{pricing['areaMin']} a {pricing['areaMax']:,} m²".replace(",", ".")
+        self.assertEqual(2, offer["scope"]["maxFloors"])
+        self.assertIn("declividade suave", offer["scope"]["description"])
+        for exclusion in ("subsolo", "piscina", "contenções especiais"):
+            self.assertIn(exclusion, offer["scope"]["description"])
+        offered = {"/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"}
+        for page in self.pages:
+            route = page["route"]
+            hero = self.rendered[route].split('<section class="pp-hero"', 1)[1].split("</section>", 1)[0]
+            with self.subTest(route=route):
+                if route not in offered:
+                    self.assertNotIn("pp-online-offer", hero)
+                    continue
+                block = hero.split('class="pp-online-offer"', 1)[1].split("</div>", 1)[0]
+                text = unescape(re.sub(r"<[^>]+>", " ", block))
+                for condition in (
+                    "unifamiliar nova", "dois pavimentos", area, "declividade suave",
+                    "sem subsolo, piscina ou contenções especiais", "área e o prazo",
+                ):
+                    self.assertIn(condition, text)
+                parser = ProjectHTMLParser()
+                parser.feed(block)
+                (link,) = parser.links
+                self.assertEqual("/projetos-prontos/#monte-seu-projeto", link["href"])
+                self.assertEqual("offer_cta_click", link.get("data-event-name"))
+                self.assertEqual(route, link.get("data-origem"))
+                self.assertEqual(page["id"], link.get("data-route-family"))
+        ready = (ROOT / "projetos-prontos/index.html").read_text(encoding="utf-8")
+        self.assertIn('id="monte-seu-projeto"', ready)
+
+    def test_structural_report_asks_for_report_inputs_and_states_region_once(self) -> None:
+        source = self.rendered["/laudo-estrutural/"]
+        inputs = source.split('id="insumos"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("projeto precisa sustentar", inputs)
+        self.assertIn("Quem vai receber o laudo", inputs)
+        channels = " ".join(re.findall(r'href="((?:https://wa\.me|mailto:)[^"]+)"', source))
+        decoded = unquote(unescape(channels))
+        self.assertIn("pergunta que o laudo precisa responder", decoded.lower())
+        for text in (inputs, decoded):
+            self.assertNotRegex(text.lower(), r"\bfase\b")
+        plain = re.sub(r"<[^>]+>", " ", source.split("<main", 1)[1])
+        self.assertEqual(1, plain.count("A vistoria presencial é realizada na Grande Florianópolis"))
+        # Other pages keep the project fields.
+        electrical = unquote(self.rendered["/projeto-eletrico/"])
+        self.assertIn("finalidade, fase, local e documentos disponíveis", electrical)
 
     def test_css_has_mobile_focus_and_reduced_motion_contracts(self) -> None:
         css = (ROOT / "assets/project-practices.css").read_text(encoding="utf-8")

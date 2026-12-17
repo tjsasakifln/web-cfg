@@ -119,6 +119,8 @@ https://confenge.netlify.app/*  https://confenge.com.br/:splat  301!
 /sobre  /especialista/tiago-jun-sasaki/  301
 /sobre-nos  /especialista/tiago-jun-sasaki/  301
 /about  /especialista/tiago-jun-sasaki/  301
+/especialista/  /especialista/tiago-jun-sasaki/  301!
+/especialista/index.html  /especialista/tiago-jun-sasaki/  301!
 /services  /servicos-obras-publicas/  301
 /contact  /#contato  301
 /nurture/  /sequencias-tecnicas/  301!
