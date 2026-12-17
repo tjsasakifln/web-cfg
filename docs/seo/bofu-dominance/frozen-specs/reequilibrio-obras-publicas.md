@@ -27,7 +27,7 @@ Decidir se cabe reequilíbrio agora e estruturar evento, matriz de riscos, nexo 
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, Country, ContactPoint, Person, CollegeOrUniversity, CollectionPage, WebSite, ItemList, ListItem, Service, BreadcrumbList, FAQPage, Question, Answer |
 | og:title | Reequilíbrio econômico-financeiro de obra pública | CONFENGE |
-| content_sha256 | `0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e` |
+| content_sha256 | `5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e` |
 | hero CTA |  → `` |
 | when-not-to-hire | True |
 
