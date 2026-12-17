@@ -296,7 +296,7 @@ def test_services_hub_is_corporate_indexable_and_price_free() -> None:
     html = SERVICES.read_text(encoding="utf-8")
     assert 'content="index,follow" name="robots"' in html
     assert 'href="https://confenge.com.br/servicos/" rel="canonical"' in html
-    assert "Serviços de engenharia para a decisão que você precisa tomar" in html
+    assert "Serviços de engenharia para projetar e decidir" in html
     assert "Escolha a sua situação e veja o que a CONFENGE entrega" in html
     ids = re.findall(r'\sid="([^"]+)"', html)
     assert len(ids) == len(set(ids))

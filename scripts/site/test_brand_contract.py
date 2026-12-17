@@ -206,7 +206,7 @@ def test_offer_pages_exist_with_canonical():
 
 def test_service_directory_names_distinct_jobs_in_rendered_copy_and_schema():
     page = (ROOT / "servicos" / "index.html").read_text(encoding="utf-8")
-    assert 'id="services-title">Serviços de engenharia para a decisão que você precisa tomar</h1>' in page
+    assert 'id="services-title">Serviços de engenharia para projetar e decidir</h1>' in page
     graph = []
     for text in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', page):
         graph.extend(json.loads(text).get("@graph", []))
