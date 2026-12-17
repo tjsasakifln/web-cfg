@@ -7,7 +7,7 @@ import unittest
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/projects/project-pages.v1.json"
@@ -153,18 +153,14 @@ class TestProjectPages(unittest.TestCase):
                 self.assertNotIn("—", questions)
                 self.assertNotIn("–", questions)
         # The house offer keeps its own published price: discipline pages link to it, never repeat it.
-        offer = json.loads((ROOT / "data/projects-ready/service-offer.v1.json").read_text(encoding="utf-8"))
-        amounts = set()
-        for discipline in offer["pricing"]["disciplines"]:
-            for cents in (discipline["rateCents"], discipline["minCents"]):
-                reais, centavos = divmod(cents, 100)
-                amounts.add(f"{reais:,}".replace(",", ".") + f",{centavos:02d}")
-                amounts.add(f"{reais:,}".replace(",", "."))
-        for route in ("/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"):
-            plain = re.sub(r"<[^>]+>", " ", self.rendered[route])
-            self.assertNotIn("/m²", plain.replace("por m²", ""))
-            for amount in amounts:
-                self.assertNotRegex(plain, rf"R\$\s*{re.escape(amount)}(?![\d.,])", route)
+        # The analysed-volume credential is the only BRL amount these pages may carry.
+        for page in self.pages:
+            route = page["route"]
+            main = self.rendered[route].split("<main", 1)[1]
+            main = re.sub(r'<span data-credential-id="person-analyzed-volume">[^<]*</span>', "", main)
+            plain = unescape(re.sub(r"<[^>]+>", " ", main))
+            self.assertNotIn("R$", plain, route)
+            self.assertNotIn("/m²", plain, route)
         for route in (
             "/projeto-estrutural-concreto-armado/",
             "/projeto-estrutura-metalica/",
@@ -445,29 +441,64 @@ class TestProjectPages(unittest.TestCase):
                 for cid in ("person-titles-civil-sst", "person-crea-active", "person-analyzed-volume"):
                     self.assertIn(f'data-credential-id="{cid}"', hero)
                     self.assertIn(route, claims[cid]["projection_surfaces"])
-                self.assertIn("Mais de R$ 700 milhões em obras e projetos analisados", hero)
+                self.assertIn("mais de R$ 700 milhões em obras e projetos analisados", hero)
                 self.assertNotRegex(hero, r"(?i)autodeclarad|self.attested")
         # Private registry identifiers never reach these pages.
+        from scripts.site.credential_registry import PRIVATE_PERSONAL_CREDENTIAL_IDS
+
+        private_values = []
+        for cid in PRIVATE_PERSONAL_CREDENTIAL_IDS:
+            claim = claims[cid]
+            self.assertEqual([], claim["projection_surfaces"])
+            private_values.extend(re.findall(r"\d[\d.-]{4,}\d", " ".join(claim["allowed_wording"])))
+        self.assertGreaterEqual(len(private_values), 2)
         for page in self.pages:
-            self.assertNotIn("166954", self.rendered[page["route"]])
+            for value in private_values:
+                self.assertNotIn(value, self.rendered[page["route"]])
 
     def test_discipline_heroes_reach_the_online_house_calculator(self) -> None:
-        for route in ("/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"):
+        offer = json.loads((ROOT / "data/projects-ready/service-offer.v1.json").read_text(encoding="utf-8"))
+        pricing = offer["pricing"]
+        area = f"{pricing['areaMin']} a {pricing['areaMax']:,} m²".replace(",", ".")
+        self.assertEqual(2, offer["scope"]["maxFloors"])
+        self.assertIn("declividade suave", offer["scope"]["description"])
+        offered = {"/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"}
+        for page in self.pages:
+            route = page["route"]
+            hero = self.rendered[route].split('<section class="pp-hero"', 1)[1].split("</section>", 1)[0]
             with self.subTest(route=route):
-                hero = self.rendered[route].split('<section class="pp-hero"', 1)[1].split("</section>", 1)[0]
-                self.assertIn('class="pp-online-offer"', hero)
-                self.assertIn('href="/projetos-prontos/#monte-seu-projeto"', hero)
-                self.assertIn("de 50 a 1.000 m²", hero)
+                if route not in offered:
+                    self.assertNotIn("pp-online-offer", hero)
+                    continue
+                block = hero.split('class="pp-online-offer"', 1)[1].split("</div>", 1)[0]
+                text = unescape(re.sub(r"<[^>]+>", " ", block))
+                for condition in ("unifamiliar nova", "dois pavimentos", area, "declividade suave", "área e o prazo"):
+                    self.assertIn(condition, text)
+                parser = ProjectHTMLParser()
+                parser.feed(block)
+                (link,) = parser.links
+                self.assertEqual("/projetos-prontos/#monte-seu-projeto", link["href"])
+                self.assertEqual("offer_cta_click", link.get("data-event-name"))
+                self.assertEqual(route, link.get("data-origem"))
+                self.assertEqual(page["id"], link.get("data-route-family"))
         ready = (ROOT / "projetos-prontos/index.html").read_text(encoding="utf-8")
         self.assertIn('id="monte-seu-projeto"', ready)
 
     def test_structural_report_asks_for_report_inputs_and_states_region_once(self) -> None:
         source = self.rendered["/laudo-estrutural/"]
         inputs = source.split('id="insumos"', 1)[1].split("</section>", 1)[0]
-        self.assertNotIn("decisão que o projeto precisa sustentar", inputs)
+        self.assertNotIn("projeto precisa sustentar", inputs)
         self.assertIn("Quem vai receber o laudo", inputs)
+        channels = " ".join(re.findall(r'href="((?:https://wa\.me|mailto:)[^"]+)"', source))
+        decoded = unquote(unescape(channels))
+        self.assertIn("pergunta que o laudo precisa responder", decoded.lower())
+        for text in (inputs, decoded):
+            self.assertNotRegex(text.lower(), r"\bfase\b")
         plain = re.sub(r"<[^>]+>", " ", source.split("<main", 1)[1])
         self.assertEqual(1, plain.count("A vistoria presencial é realizada na Grande Florianópolis"))
+        # Other pages keep the project fields.
+        electrical = unquote(self.rendered["/projeto-eletrico/"])
+        self.assertIn("finalidade, fase, local e documentos disponíveis", electrical)
 
     def test_css_has_mobile_focus_and_reduced_motion_contracts(self) -> None:
         css = (ROOT / "assets/project-practices.css").read_text(encoding="utf-8")

@@ -42,8 +42,8 @@ de ranking não foi auditada.
    (Gomide), páginas por cidade (Periton, 54 cidades; Nero), calculadora de fato
    regulatório novo (Exxata, escala 6x1).
 
-**Lacunas do mercado, que são abertura para a CONFENGE.** Nenhuma empresa de
-perícia publica preço ou faixa, orçamento instantâneo, laudo de exemplo ou
+**Lacunas do mercado, que são abertura para a CONFENGE.** Nos sites da amostra,
+lidos sem executar JavaScript, nenhuma empresa de perícia publica preço ou faixa, orçamento instantâneo, laudo de exemplo ou
 agendamento online. Nenhuma consultoria de pleitos publica caso com valor
 recuperado nem isca baixável (planilha de reequilíbrio, checklist de pleito).
 Nos complementares, contadores aparecem zerados e seções de depoimento vazias.
@@ -61,12 +61,12 @@ Nos complementares, contadores aparecem zerados e seções de depoimento vazias.
 | # | Lacuna | Evidência | Tratamento |
 |---|---|---|---|
 | 1 | Prova social: zero depoimentos, avaliações, logos e casos reais | `/casos/` só tem demonstrativos; `data/commercial/real-proof-registry.v1.json` com 0 em todas as categorias | Depende de cliente real autorizado. Não se preenche com ficção. |
-| 2 | Único número de autoridade escondido | "Mais de R$ 700 milhões em obras e projetos analisados" só em `/especialista/tiago-jun-sasaki/` | **Este PR**, nas 17 páginas de projeto e laudo |
+| 2 | Único número de autoridade escondido | "Mais de R$ 700 milhões em obras e projetos analisados" só em `/especialista/tiago-jun-sasaki/` e `/confianca/` | **Este PR**, nas 17 páginas da família de projetos (projetos, laudo estrutural, edificações e como trabalhamos; `/empresa/` já tem seção de liderança) |
 | 3 | Responsável técnico fora do herói das páginas de serviço | Formação e registro só no rodapé da página ou em `/especialista/` | **Este PR** |
-| 4 | Nenhum prazo de resposta antes do formulário | "A CONFENGE retorna com as perguntas necessárias" | **Este PR**: "Retorno em até 2 dias úteis", o mesmo prazo de `/obrigado.html` |
-| 5 | Página de disciplina não aproveita a calculadora | Concreto armado, elétrico e hidrossanitário só citam a oferta de casa na FAQ | **Este PR**: chamada no herói para a calculadora, sem repetir o preço |
-| 6 | Texto de projeto vazando no laudo e ressalva de região repetida | `/laudo-estrutural/`: "decisão que o projeto precisa sustentar"; Grande Florianópolis 2 vezes | **Este PR** |
-| 7 | `/especialista/` responde 403 | nginx sem índice no diretório | **Este PR**: 301 para a página do especialista |
+| 4 | Nenhum prazo de resposta antes do formulário | "A CONFENGE retorna com as perguntas necessárias" | **Este PR**: "Retorno em até 2 dias úteis com a leitura do caso, o que será entregue e o que falta para a proposta", o prazo e o conteúdo que `/obrigado.html` já promete |
+| 5 | Página de disciplina não aproveita a calculadora | Concreto armado, elétrico e hidrossanitário só citam a oferta de casa na FAQ | **Este PR**: chamada no herói para a calculadora, com as condições da oferta (unifamiliar nova, até dois pavimentos, 50 a 1.000 m², terreno plano ou de declividade suave) e sem repetir o preço |
+| 6 | Texto de projeto vazando no laudo e ressalva de região repetida | `/laudo-estrutural/`: "decisão que o projeto precisa sustentar" e "fase" nos insumos, no WhatsApp e no e-mail; Grande Florianópolis 2 vezes | **Este PR**: insumos e mensagens próprios de laudo; a região fica na resposta sobre vistoria |
+| 7 | `/especialista/` responde 403 | nginx sem índice no diretório | **Este PR**: 301 para a página do especialista. O nginx da Netcup é gerado de `_redirects`; a regra exata vira `^/especialista/?$` e cobre o caminho sem barra |
 | 8 | H1 descritivo, sem resultado | Home: "Projetos, laudos e revisão técnica."; `/reequilibrio-obras-publicas/` só nomeia o serviço | Próximo PR |
 | 9 | Sem preço nem prazo em PGR, laudo estrutural e inspeção | FAQ do PGR responde "Quanto custa?" com "o orçamento considera…" | Depende de autorização de preço do fundador |
 | 10 | Perícia e avaliação sem as credenciais que já temos | CPTEC/TJSC e pós-graduação em avaliações e perícias estão VERIFIED no registro, sem superfície | Próximo PR |

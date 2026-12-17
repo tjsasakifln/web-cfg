@@ -50,7 +50,8 @@
         "body": "A conferência final verifica coerência entre as peças, revisões, formatos e responsabilidades. A emissão identifica a etapa, as conclusões e as orientações necessárias à finalidade contratada."
       }
     ],
-    "response_note": "Retorno em até 2 dias úteis, com o serviço indicado, o que será entregue e o que falta para a proposta."
+    "response_note": "Retorno em até 2 dias úteis com a leitura do caso, o que será entregue e o que falta para a proposta.",
+    "response_note_short": "Retorno em até 2 dias úteis."
   },
   "pages": [
     {
@@ -1943,8 +1944,8 @@
         }
       ],
       "online_offer": {
-        "text": "Casa nova de até dois pavimentos, de 50 a 1.000 m²? O projeto estrutural tem preço por m² calculado na hora e contratação online.",
-        "label": "Calcular o preço do projeto estrutural",
+        "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave? Simule o valor do projeto estrutural conforme a área e o prazo e contrate online.",
+        "label": "Simular o valor do projeto estrutural",
         "href": "/projetos-prontos/#monte-seu-projeto"
       }
     },
@@ -2442,8 +2443,8 @@
         }
       ],
       "online_offer": {
-        "text": "Casa nova de até dois pavimentos, de 50 a 1.000 m²? O projeto elétrico tem preço por m² calculado na hora e contratação online.",
-        "label": "Calcular o preço do projeto elétrico",
+        "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave? Simule o valor do projeto elétrico conforme a área e o prazo e contrate online.",
+        "label": "Simular o valor do projeto elétrico",
         "href": "/projetos-prontos/#monte-seu-projeto"
       }
     },
@@ -2694,8 +2695,8 @@
         }
       ],
       "online_offer": {
-        "text": "Casa nova de até dois pavimentos, de 50 a 1.000 m²? O projeto hidrossanitário tem preço por m² calculado na hora e contratação online.",
-        "label": "Calcular o preço do projeto hidrossanitário",
+        "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave? Simule o valor do projeto hidrossanitário conforme a área e o prazo e contrate online.",
+        "label": "Simular o valor do projeto hidrossanitário",
         "href": "/projetos-prontos/#monte-seu-projeto"
       }
     },
@@ -3463,7 +3464,14 @@
       "service_type": "Laudo estrutural de edificação existente",
       "proposal_title": "Conte qual decisão depende da condição da estrutura.",
       "proposal_body": "Envie o município, o tipo de imóvel, o que foi observado ou solicitado e os documentos que existem. A CONFENGE retorna com as perguntas necessárias para definir vistoria, levantamento, entregas e condições da proposta.",
-      "replace_shared_requirements": true
+      "replace_shared_requirements": true,
+      "inputs_intro": "Município, tipo de imóvel, a pergunta que o laudo precisa responder e as fotos ou documentos disponíveis já permitem iniciar a conversa. A CONFENGE indica o que mais é preciso para formar o escopo.",
+      "contact_fields": [
+        "Município",
+        "Tipo de imóvel ou estrutura",
+        "Pergunta que o laudo precisa responder",
+        "Fotos e documentos disponíveis"
+      ]
     },
     {
       "id": "fire-protection-project",
