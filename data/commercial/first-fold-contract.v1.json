@@ -217,7 +217,7 @@
       "measurement": {
         "date": "2026-12-17",
         "viewport": "1366x768",
-        "finding": "H1 de y=181 a y=231; substância técnica de y=380 a y=542; ação primária inteira de y=566 a y=610 em 1366x768, e de y=676 a y=720 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=181 a y=231; substância técnica de y=380 a y=488; ação primária inteira de y=512 a y=556 em 1366x768, e de y=648 a y=692 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -832,15 +832,16 @@
           "route": "/reequilibrio-obras-publicas/",
           "ok": true,
           "eyebrow_adds": [
-            "causalidade",
-            "impacto",
-            "prova"
+            "economico",
+            "financeiro",
+            "obra",
+            "publica"
           ],
           "lead_adds": [
             "aniversario",
             "aumento",
-            "calculo",
-            "cobre"
+            "cobre",
+            "consumindo"
           ]
         },
         {
@@ -1237,14 +1238,14 @@
         {
           "route": "/reequilibrio-obras-publicas/",
           "content_words": [
-            "afetados",
-            "alterou",
-            "analisa",
-            "calculo",
-            "conecta",
-            "confenge",
+            "amarra",
+            "calcula",
             "cronologia",
-            "custos"
+            "dossie",
+            "evento",
+            "exatamente",
+            "faltar",
+            "fato"
           ]
         },
         {
