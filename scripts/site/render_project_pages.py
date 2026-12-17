@@ -399,12 +399,34 @@ def _trust_line(page: dict[str, Any]) -> str:
     name = esc(person["allowed_wording"][0])
     head = parts[0] if parts and "person-titles-civil-sst" in parts[0] else ""
     rest = parts[1:] if head else parts
-    sentence = f'Coordenação técnica de <a href="{SPECIALIST_ROUTE}" data-credential-id="person-legal-name">{name}</a>'
+    sentence = f'Liderança técnica: <a href="{SPECIALIST_ROUTE}" data-credential-id="person-legal-name">{name}</a>'
     if head:
         sentence += f", {head}"
     if rest:
         sentence += ", com " + " e ".join(rest)
     return f'<p class="pp-trust">{sentence}.</p>'
+
+
+def _team_line(page: dict[str, Any]) -> str:
+    """The company comes first: who delivers, then who leads (founder, 2026-12-17)."""
+    note = page.get("team_note")
+    if not note:
+        return ""
+    art = next(
+        (
+            claim
+            for claim in claims_for_surface(_credential_registry(), page["route"])
+            if claim["id"] == "service-art-nf"
+        ),
+        None,
+    )
+    art_html = ""
+    if art:
+        wording = "Serviços técnicos emitidos com ART e nota fiscal"
+        if wording not in (art.get("allowed_wording") or []):
+            raise ValueError("team_wording_not_allowed:service-art-nf")
+        art_html = f' <span data-credential-id="service-art-nf">{esc(wording)}.</span>'
+    return f'<p class="pp-team">{esc(note)}{art_html}</p>'
 
 
 def _response_note(page: dict[str, Any], *, short: bool = False) -> str:
@@ -547,7 +569,7 @@ def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
 <p class="pp-eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
 <p class="pp-lead">{esc(page['lead'])}</p>
 <div class="pp-actions">{_local_proposal_cta(page, position="hero", css="pp-button")}<a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div>
-{_response_note(page)}{_trust_line(page)}{_online_offer(page)}</div>
+{_response_note(page)}{_team_line(page)}{_trust_line(page)}{_online_offer(page)}</div>
 {_hero_side(page)}
 <div class="pp-hero__support">
 <p class="pp-summary">{esc(page['summary'])}</p>
@@ -576,6 +598,9 @@ def render_pages() -> dict[str, str]:
         page["modified_at"] = source.get("modified_at", payload["modified_at"])
         page["method"] = source.get("method", shared["method"])
         page["response_note"] = source.get("response_note", shared.get("response_note"))
+        page["team_note"] = None if source["route"] == "/empresa/" else source.get(
+            "team_note", shared.get("team_note")
+        )
         page["response_note_short"] = source.get(
             "response_note_short", shared.get("response_note_short")
         )

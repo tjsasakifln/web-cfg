@@ -448,6 +448,14 @@ class TestProjectPages(unittest.TestCase):
                     self.assertIn(route, claims[cid]["projection_surfaces"])
                 self.assertIn("mais de R$ 700 milhões em obras e projetos analisados", hero)
                 self.assertNotRegex(hero, r"(?i)autodeclarad|self.attested")
+                # The company comes first; the person is its technical leadership, not the company.
+                team = hero.index('class="pp-team"')
+                self.assertLess(team, hero.index('class="pp-trust"'))
+                self.assertIn("A CONFENGE atua nacionalmente com profissionais selecionados", hero)
+                self.assertIn('data-credential-id="service-art-nf"', hero)
+                self.assertIn(route, claims["service-art-nf"]["projection_surfaces"])
+                self.assertIn("Liderança técnica:", hero)
+                self.assertNotIn("Coordenação técnica de", hero)
         # Private registry identifiers never reach these pages.
         from scripts.site.credential_registry import PRIVATE_PERSONAL_CREDENTIAL_IDS
 
@@ -478,7 +486,7 @@ class TestProjectPages(unittest.TestCase):
         try:
             renderer._credential_registry = lambda: {"claims": claims}
             line = renderer._trust_line(page)
-            self.assertIn("Coordenação técnica de", line)
+            self.assertIn("Liderança técnica:", line)
             self.assertIn("com <span data-credential-id=\"person-analyzed-volume\">mais de R$ 700", line)
             self.assertNotIn("person-crea-active", line)
             claims[1]["status"] = "WITHHELD"
