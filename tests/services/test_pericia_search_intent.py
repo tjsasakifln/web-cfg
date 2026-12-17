@@ -47,8 +47,16 @@ def test_labor_route_points_to_the_published_specialist_page_for_responsibility(
     proposal = document.split('id="proposta-tecnica"', 1)[1].split("</section>", 1)[0]
     assert "<b>Responsabilidade.</b>" in proposal
     assert 'href="/especialista/tiago-jun-sasaki/"' in proposal
-    # The route is not a projection surface for professional titles.
-    assert "Engenheiro de Segurança do Trabalho" not in document
+    # Professional titles appear only inside the registry-backed hero line,
+    # and only because the registry lists this route as a projection surface.
+    registry = json.loads((ROOT / "data/site/credential-registry.json").read_text(encoding="utf-8"))
+    titles = next(c for c in registry["claims"] if c["id"] == "person-titles-civil-sst")
+    assert f"/{LABOR}/" in titles["projection_surfaces"]
+    trust_match = re.search(r'<p class="svc-open__trust">.*?</p>', document, re.DOTALL)
+    assert trust_match
+    trust = trust_match.group(0)
+    assert document.count("Engenheiro de Segurança do Trabalho") == 1
+    assert "Engenheiro de Segurança do Trabalho" in trust
     contact = document.split('id="contato-assistencia-tecnica-pericia-trabalhista"', 1)[1]
     assert "a finalidade, o município e o prazo desejado" not in contact
 

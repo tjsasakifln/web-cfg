@@ -21,6 +21,34 @@ if str(ROOT) not in sys.path:
 from scripts.pseo.html_shell import breadcrumb_jsonld, breadcrumbs_html  # noqa: E402
 from scripts.site.public_ia import breadcrumb_trail  # noqa: E402
 from scripts.site.shell_nav import load_brand, sync_text  # noqa: E402
+from scripts.site.credential_registry import claims_for_surface, load_registry  # noqa: E402
+
+# Hero trust line (competitive benchmark of 2026-12-16, extended from the
+# project pages to the expert-witness and valuation pages): the coordinator and
+# each credential come from the credential registry and appear only on routes
+# the registry lists in projection_surfaces.  Each claim uses one explicit
+# wording that must stay in its allowed_wording list.  The first entry is the
+# appositive title, the second the court registration; the rest follow "com".
+TRUST_APPOSITIVES = (
+    ("person-titles-civil-sst", "Engenheiro Civil e Engenheiro de Segurança do Trabalho"),
+    ("person-cptec-registration", "Perito cadastrado no CPTEC/TJSC nas especialidades Civil e Segurança do Trabalho"),
+)
+TRUST_ATTRIBUTES = (
+    ("person-postgrad-valuations", "pós-graduação em Avaliações de Imóveis Urbanos e Perícias"),
+    ("person-crea-active", "Registro profissional ativo no CREA"),
+    ("person-analyzed-volume", "Mais de R$ 700 milhões em obras e projetos analisados"),
+)
+# Wordings that keep their capital letters mid-sentence (formal titles).
+TRUST_KEEP_CASE = frozenset({"person-titles-civil-sst"})
+SPECIALIST_ROUTE = "/especialista/tiago-jun-sasaki/"
+_REGISTRY_CACHE: dict | None = None
+
+
+def credential_registry() -> dict:
+    global _REGISTRY_CACHE
+    if _REGISTRY_CACHE is None:
+        _REGISTRY_CACHE = load_registry()
+    return _REGISTRY_CACHE
 
 
 def section_by_id(document: str, section_id: str) -> str:
@@ -184,6 +212,55 @@ def contextual_form_attributes(
     return " ".join(f'{name}="{esc(value)}"' for name, value in attributes.items())
 
 
+def _trust_span(cid: str, wording: str, claim: dict) -> str:
+    if wording not in (claim.get("allowed_wording") or []):
+        raise ValueError(f"trust_wording_not_allowed:{cid}")
+    text = wording.rstrip(".")
+    if not text:
+        raise ValueError(f"trust_wording_empty:{cid}")
+    acronym = len(text) > 1 and text[0].isupper() and text[1].isupper()
+    if cid not in TRUST_KEEP_CASE and not acronym:
+        text = text[0].lower() + text[1:]
+    return f'<span data-credential-id="{esc(cid)}">{esc(text)}</span>'
+
+
+def render_trust_line(page: dict) -> str:
+    """Present the company first, then its technical leadership as an attribute.
+
+    Founder direction (2026-12-17): the page speaks of a company, not of one
+    person.  The page's team_note says how CONFENGE staffs the work across the
+    country; only then come the leadership credentials, as a property of the
+    company.
+    """
+    route = f'/{page["route"]}/'
+    by_id = {str(claim["id"]): claim for claim in claims_for_surface(credential_registry(), route)}
+    person = by_id.get("person-legal-name")
+    if not person or not person.get("allowed_wording"):
+        return ""
+    appositives = [_trust_span(cid, wording, by_id[cid]) for cid, wording in TRUST_APPOSITIVES if cid in by_id]
+    attributes = [_trust_span(cid, wording, by_id[cid]) for cid, wording in TRUST_ATTRIBUTES if cid in by_id]
+    if not appositives and not attributes:
+        return ""
+    team = esc(page.get("team_note") or "")
+    name = esc(person["allowed_wording"][0])
+    leadership = (
+        f'Liderança técnica: <a href="{SPECIALIST_ROUTE}" '
+        f'data-credential-id="person-legal-name">{name}</a>'
+    )
+    for part in appositives:
+        leadership += f", {part}"
+    if attributes:
+        joined = attributes[0] if len(attributes) == 1 else ", ".join(attributes[:-1]) + " e " + attributes[-1]
+        leadership += f", com {joined}"
+    team_html = f'<p class="svc-open__team">{team}</p>\n' if team else ""
+    return f'{team_html}<p class="svc-open__trust">{leadership}.</p>\n'
+
+
+def render_response_note(page: dict, *, short: bool = False) -> str:
+    note = page.get("response_note_short" if short else "response_note")
+    return f'<p class="svc-open__response">{esc(note)}</p>\n' if note else ""
+
+
 def render_hero(page: dict, document: str) -> str:
     hero = page["hero"]
     contact_id = page["contact_id"]
@@ -212,13 +289,13 @@ def render_hero(page: dict, document: str) -> str:
     hero_detail_after = ""
     if proof_link := hero.get("proof_link"):
         proof_href = esc(local_bridge_href(proof_link["href"]))
-        hero_detail_after = f'<p class="svc-open__note"><a class="text-link" href="{proof_href}">{esc(proof_link["label"])}</a>.</p>\n'
+        hero_detail_after = f'<p class="svc-open__note"><a class="text-link" href="{proof_href}">{esc(proof_link["label"])}</a></p>\n'
     if proof := hero.get("proof"):
         proof_href = esc(local_bridge_href(proof["href"]))
         proof_image = esc(local_bridge_href(proof["image"]))
         hero_detail_before = ""
         hero_detail_after = (
-            f'<p class="svc-open__note"><a class="text-link" href="{proof_href}">{esc(proof["link_label"])}</a>.</p>\n'
+            f'<p class="svc-open__note"><a class="text-link" href="{proof_href}">{esc(proof["link_label"])}</a></p>\n'
             + value
         )
         side = f'''<aside class="aside-note" aria-labelledby="service-signal-title" data-service-hero-proof>
@@ -252,7 +329,7 @@ def render_hero(page: dict, document: str) -> str:
 {hero_detail_before}<div class="svc-open__actions">
 {actions}
 </div>
-{hero_detail_after}{first_contact}{channels_note}
+{render_response_note(page)}{hero_detail_after}{render_trust_line(page)}{first_contact}{channels_note}
 </div>
 {side}
 </div></div>
@@ -561,7 +638,7 @@ def render_contact(page: dict, document: str) -> str:
         boundary += f' <a href="/privacidade/">{privacy_label}</a>.'
     return f'''<section aria-labelledby="contact-title" class="sec sec--dark" data-journey="{esc(page['journey'])}" data-section-archetype="cta_formal" id="{esc(contact_id)}">
 <div class="container"><div class="capture-grid">
-<div><span class="t-kicker">Próximo passo</span><h2 class="t-editorial" id="contact-title">{esc(contact['title'])}</h2><p data-form-value>{esc(contact['intro'])}</p><h3>Fale com a CONFENGE</h3>{channels}{calm}{revision}</div>
+<div><span class="t-kicker">Próximo passo</span><h2 class="t-editorial" id="contact-title">{esc(contact['title'])}</h2><p data-form-value>{esc(contact['intro'])}</p>{render_response_note(page, short=True)}<h3>Fale com a CONFENGE</h3>{channels}{calm}{revision}</div>
 <aside aria-label="Informações para a proposta"><h3>Informações que ajudam a preparar a proposta</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{boundary}</p></aside>
 </div></div>
 </section>'''
