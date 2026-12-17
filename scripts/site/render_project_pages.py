@@ -32,7 +32,7 @@ from scripts.site.shell_nav import load_brand  # noqa: E402
 from scripts.site.credential_registry import claims_for_surface, load_registry  # noqa: E402
 
 DATA = ROOT / "data/projects/project-pages.v1.json"
-# Hero authority line (competitive benchmark of 2026-12-16): the coordinator,
+# Hero authority line (competitive benchmark of 2026-12-16): the technical leadership,
 # titles, registry and analysed volume come from the credential registry and
 # appear only on routes the registry lists in projection_surfaces.  Each claim
 # uses one explicit wording that must stay in its allowed_wording list.
@@ -374,7 +374,7 @@ def _figure(figure: dict[str, Any]) -> str:
 
 
 def _trust_line(page: dict[str, Any]) -> str:
-    """Name the technical coordinator and the projectable credentials above the fold."""
+    """Name the technical leadership and its projectable credentials, after the company line."""
     by_id = {
         str(claim["id"]): claim
         for claim in claims_for_surface(_credential_registry(), page["route"])
@@ -408,25 +408,9 @@ def _trust_line(page: dict[str, Any]) -> str:
 
 
 def _team_line(page: dict[str, Any]) -> str:
-    """The company comes first: who delivers, then who leads (founder, 2026-12-17)."""
-    note = page.get("team_note")
-    if not note:
-        return ""
-    art = next(
-        (
-            claim
-            for claim in claims_for_surface(_credential_registry(), page["route"])
-            if claim["id"] == "service-art-nf"
-        ),
-        None,
-    )
-    art_html = ""
-    if art:
-        wording = "Serviços técnicos emitidos com ART e nota fiscal"
-        if wording not in (art.get("allowed_wording") or []):
-            raise ValueError("team_wording_not_allowed:service-art-nf")
-        art_html = f' <span data-credential-id="service-art-nf">{esc(wording)}.</span>'
-    return f'<p class="pp-team">{esc(note)}{art_html}</p>'
+    """The company comes first; the person is its technical leadership (founder, 2026-12-17)."""
+    note = (page.get("team_note") or "").strip()
+    return f'<p class="pp-team">{esc(note)}</p>' if note else ""
 
 
 def _response_note(page: dict[str, Any], *, short: bool = False) -> str:
@@ -598,9 +582,7 @@ def render_pages() -> dict[str, str]:
         page["modified_at"] = source.get("modified_at", payload["modified_at"])
         page["method"] = source.get("method", shared["method"])
         page["response_note"] = source.get("response_note", shared.get("response_note"))
-        page["team_note"] = None if source["route"] == "/empresa/" else source.get(
-            "team_note", shared.get("team_note")
-        )
+        page["team_note"] = source.get("team_note", shared.get("team_note"))
         page["response_note_short"] = source.get(
             "response_note_short", shared.get("response_note_short")
         )
