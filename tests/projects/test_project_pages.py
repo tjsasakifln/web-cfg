@@ -110,7 +110,9 @@ class TestProjectPages(unittest.TestCase):
             parser.feed(questions)
             self.assertEqual(paths, [link["href"] for link in parser.links])
             self.assertTrue(all((ROOT / path.strip("/") / "index.html").is_file() for path in paths))
-            self.assertIn('"dateModified":"2026-11-28"', source)
+            modified = next(page for page in self.pages if page["route"] == route)["modified_at"]
+            self.assertGreaterEqual(modified, "2026-11-28")
+            self.assertIn(f'"dateModified":"{modified}"', source)
         coordination = self.rendered["/projetos/coordenacao-multidisciplinar/"]
         self.assertIn("acompanha as decisões ao longo das revisões", coordination)
         self.assertIn("A compatibilização cruza as peças disponíveis", coordination)
@@ -151,8 +153,18 @@ class TestProjectPages(unittest.TestCase):
                 self.assertNotIn("—", questions)
                 self.assertNotIn("–", questions)
         # The house offer keeps its own published price: discipline pages link to it, never repeat it.
+        offer = json.loads((ROOT / "data/projects-ready/service-offer.v1.json").read_text(encoding="utf-8"))
+        amounts = set()
+        for discipline in offer["pricing"]["disciplines"]:
+            for cents in (discipline["rateCents"], discipline["minCents"]):
+                reais, centavos = divmod(cents, 100)
+                amounts.add(f"{reais:,}".replace(",", ".") + f",{centavos:02d}")
+                amounts.add(f"{reais:,}".replace(",", "."))
         for route in ("/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"):
-            self.assertNotIn("R$", self.rendered[route])
+            plain = re.sub(r"<[^>]+>", " ", self.rendered[route])
+            self.assertNotIn("/m²", plain.replace("por m²", ""))
+            for amount in amounts:
+                self.assertNotRegex(plain, rf"R\$\s*{re.escape(amount)}(?![\d.,])", route)
         for route in (
             "/projeto-estrutural-concreto-armado/",
             "/projeto-estrutura-metalica/",
@@ -405,6 +417,57 @@ class TestProjectPages(unittest.TestCase):
                 )
                 if "responsibility" in section_order:
                     self.assertIn("Responsabilidade técnica", plain)
+
+    def test_hero_names_coordinator_credentials_and_response_time(self) -> None:
+        registry = json.loads((ROOT / "data/site/credential-registry.json").read_text(encoding="utf-8"))
+        claims = {claim["id"]: claim for claim in registry["claims"]}
+        thanks = (ROOT / "obrigado.html").read_text(encoding="utf-8")
+        thanks_plain = " ".join(re.sub(r"<[^>]+>", " ", thanks).split())
+        # The promise shown before the form is the one the receipt page keeps.
+        self.assertIn("retorno em até 2 dias úteis", thanks_plain)
+        for page in self.pages:
+            route = page["route"]
+            with self.subTest(route=route):
+                source = self.rendered[route]
+                hero = source.split('<section class="pp-hero"', 1)[1].split("</section>", 1)[0]
+                contact = source.split('id="contato-projetos"', 1)[1].split("</section>", 1)[0]
+                self.assertIn("Retorno em até 2 dias úteis", hero)
+                self.assertIn("Retorno em até 2 dias úteis", contact)
+                listed = route in claims["person-analyzed-volume"]["projection_surfaces"]
+                if route == "/empresa/":
+                    # The company page already carries a full leadership section.
+                    self.assertFalse(listed)
+                    self.assertNotIn('class="pp-trust"', hero)
+                    continue
+                self.assertTrue(listed, route)
+                self.assertIn('class="pp-trust"', hero)
+                self.assertIn('href="/especialista/tiago-jun-sasaki/"', hero)
+                for cid in ("person-titles-civil-sst", "person-crea-active", "person-analyzed-volume"):
+                    self.assertIn(f'data-credential-id="{cid}"', hero)
+                    self.assertIn(route, claims[cid]["projection_surfaces"])
+                self.assertIn("Mais de R$ 700 milhões em obras e projetos analisados", hero)
+                self.assertNotRegex(hero, r"(?i)autodeclarad|self.attested")
+        # Private registry identifiers never reach these pages.
+        for page in self.pages:
+            self.assertNotIn("166954", self.rendered[page["route"]])
+
+    def test_discipline_heroes_reach_the_online_house_calculator(self) -> None:
+        for route in ("/projeto-estrutural-concreto-armado/", "/projeto-eletrico/", "/projeto-hidrossanitario/"):
+            with self.subTest(route=route):
+                hero = self.rendered[route].split('<section class="pp-hero"', 1)[1].split("</section>", 1)[0]
+                self.assertIn('class="pp-online-offer"', hero)
+                self.assertIn('href="/projetos-prontos/#monte-seu-projeto"', hero)
+                self.assertIn("de 50 a 1.000 m²", hero)
+        ready = (ROOT / "projetos-prontos/index.html").read_text(encoding="utf-8")
+        self.assertIn('id="monte-seu-projeto"', ready)
+
+    def test_structural_report_asks_for_report_inputs_and_states_region_once(self) -> None:
+        source = self.rendered["/laudo-estrutural/"]
+        inputs = source.split('id="insumos"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("decisão que o projeto precisa sustentar", inputs)
+        self.assertIn("Quem vai receber o laudo", inputs)
+        plain = re.sub(r"<[^>]+>", " ", source.split("<main", 1)[1])
+        self.assertEqual(1, plain.count("A vistoria presencial é realizada na Grande Florianópolis"))
 
     def test_css_has_mobile_focus_and_reduced_motion_contracts(self) -> None:
         css = (ROOT / "assets/project-practices.css").read_text(encoding="utf-8")

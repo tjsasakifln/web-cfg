@@ -28,8 +28,18 @@ if str(ROOT) not in sys.path:
 from scripts.site.public_footer import render_public_footer  # noqa: E402
 from scripts.site.navigation_discovery import render_navigation, render_discovery_bar
 from scripts.site.shell_nav import load_brand  # noqa: E402
+from scripts.site.credential_registry import claims_for_surface, load_registry  # noqa: E402
 
 DATA = ROOT / "data/projects/project-pages.v1.json"
+# Hero authority line (competitive benchmark of 2026-12-16): the coordinator,
+# titles, registry and analysed volume come from the credential registry and
+# appear only on routes the registry lists in projection_surfaces.
+TRUST_CLAIM_IDS = (
+    "person-titles-civil-sst",
+    "person-crea-active",
+    "person-analyzed-volume",
+)
+SPECIALIST_ROUTE = "/especialista/tiago-jun-sasaki/"
 SITE = "https://confenge.com.br"
 
 
@@ -339,6 +349,47 @@ def _figure(figure: dict[str, Any]) -> str:
     )
 
 
+def _trust_line(page: dict[str, Any]) -> str:
+    """Name the technical coordinator and the projectable credentials above the fold."""
+    registry = load_registry()
+    by_id = {
+        str(claim["id"]): claim
+        for claim in claims_for_surface(registry, page["route"])
+    }
+    if "person-legal-name" not in by_id:
+        return ""
+    name = esc(by_id["person-legal-name"]["allowed_wording"][0])
+    items = [
+        f'<span data-credential-id="{esc(cid)}">{esc(min(by_id[cid]["allowed_wording"], key=len))}</span>'
+        for cid in TRUST_CLAIM_IDS
+        if cid in by_id
+    ]
+    if not items:
+        return ""
+    return (
+        f'<p class="pp-trust">Coordenação técnica: <a href="{SPECIALIST_ROUTE}" '
+        f'data-credential-id="person-legal-name">{name}</a>. '
+        + ". ".join(items)
+        + ".</p>"
+    )
+
+
+def _response_note(page: dict[str, Any]) -> str:
+    note = page.get("response_note")
+    return f'<p class="pp-response">{esc(note)}</p>' if note else ""
+
+
+def _online_offer(page: dict[str, Any]) -> str:
+    offer = page.get("online_offer")
+    if not offer:
+        return ""
+    return (
+        f'<p class="pp-online-offer">{esc(offer["text"])} '
+        f'<a class="pp-text-link" href="{esc(offer["href"])}" data-cta-id="{esc(page["id"])}-online-offer" '
+        f'data-cta-position="hero">{esc(offer["label"])} {_icon("arrow")}</a></p>'
+    )
+
+
 def _hero_side(page: dict[str, Any]) -> str:
     panel = _technical_panel(page["technical_panel"])
     if "figure" not in page:
@@ -422,7 +473,7 @@ def _contact_section(page: dict[str, Any]) -> str:
         "mailto:tiago.sasaki@confenge.com.br?subject=" + email_subject
         + "&amp;body=" + email_body
     )
-    return f'''<section class="pp-section pp-section--cta" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container pp-cta"><div><p class="pp-kicker">Solicite uma proposta</p><h2 id="proposal-title">{esc(page.get('proposal_title', 'Conte o que precisa projetar ou decidir.'))}</h2><p>{esc(page.get('proposal_body', 'Envie a finalidade, a fase, o local e as referências que já possui. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.'))}</p></div><div class="pp-cta__actions"><a class="pp-button pp-button--light" href="{_proposal_href()}" data-event-name="project_cta_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-final" data-cta-position="final">{FORM_PROPOSAL_LABEL} {_icon('arrow')}</a><a class="pp-whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-whatsapp" data-cta-position="final">Conversar pelo WhatsApp</a><div class="pp-direct"><a href="{email}" data-event-name="email_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-email" data-cta-position="final">Enviar por e-mail</a><a href="tel:+5548988344559" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-phone" data-cta-position="final">Ligar: (48) 98834-4559</a></div></div></div></section>'''
+    return f'''<section class="pp-section pp-section--cta" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container pp-cta"><div><p class="pp-kicker">Solicite uma proposta</p><h2 id="proposal-title">{esc(page.get('proposal_title', 'Conte o que precisa projetar ou decidir.'))}</h2><p>{esc(page.get('proposal_body', 'Envie a finalidade, a fase, o local e as referências que já possui. A CONFENGE retorna com as perguntas necessárias para definir disciplinas, entregas e condições da proposta.'))}</p>{_response_note(page)}</div><div class="pp-cta__actions"><a class="pp-button pp-button--light" href="{_proposal_href()}" data-event-name="project_cta_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-final" data-cta-position="final">{FORM_PROPOSAL_LABEL} {_icon('arrow')}</a><a class="pp-whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-whatsapp" data-cta-position="final">Conversar pelo WhatsApp</a><div class="pp-direct"><a href="{email}" data-event-name="email_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-email" data-cta-position="final">Enviar por e-mail</a><a href="tel:+5548988344559" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-phone" data-cta-position="final">Ligar: (48) 98834-4559</a></div></div></div></section>'''
 
 
 def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
@@ -461,7 +512,8 @@ def _render(page: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
 <div class="pp-container pp-hero__grid"><div class="pp-hero__copy">
 <p class="pp-eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
 <p class="pp-lead">{esc(page['lead'])}</p>
-<div class="pp-actions">{_local_proposal_cta(page, position="hero", css="pp-button")}<a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div></div>
+<div class="pp-actions">{_local_proposal_cta(page, position="hero", css="pp-button")}<a class="pp-text-link" href="{esc(_whatsapp_href(page))}" target="_blank" rel="noopener" data-event-name="whatsapp_click" {_contact_attrs(page)} data-cta-id="{esc(page['id'])}-hero-whatsapp" data-cta-position="hero">Conversar pelo WhatsApp</a></div>
+{_response_note(page)}{_trust_line(page)}{_online_offer(page)}</div>
 {_hero_side(page)}
 <div class="pp-hero__support">
 <p class="pp-summary">{esc(page['summary'])}</p>
@@ -489,9 +541,11 @@ def render_pages() -> dict[str, str]:
         page["published_at"] = source.get("published_at", payload["published_at"])
         page["modified_at"] = source.get("modified_at", payload["modified_at"])
         page["method"] = source.get("method", shared["method"])
-        page["requirements"] = [
-            *shared["requirements"], *source.get("requirements", [])
-        ]
+        page["response_note"] = source.get("response_note", shared.get("response_note"))
+        base_requirements = (
+            [] if source.get("replace_shared_requirements") else shared["requirements"]
+        )
+        page["requirements"] = [*base_requirements, *source.get("requirements", [])]
         page["section_order"] = list(source.get(
             "section_order", shared["default_section_order"]
         ))
