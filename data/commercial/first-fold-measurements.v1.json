@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-17T05:04:43.944Z",
+  "measured_at": "2026-12-17T12:02:59.707Z",
   "measured_on": "2026-12-17",
-  "commit_sha": "ea684dd6cc9071ef626f1535075a92b1fff7e8dc",
+  "commit_sha": "e5ce1be72c335bcec3362545e4cc1ceffde8f53d",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -16,7 +16,7 @@
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
     "assets/editorial-article.css": "badd0b4ca1867e237a115fafe452e2f86fdeaab79c21381cb85162690aa623f4",
-    "assets/editorial.css": "6095306c05e6ee08de01f7c7804eac47d1e9149040b57e278b333349527f87fa",
+    "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/figures3d/laje-trelicada-1120.avif": "0ad05f55524efc16ab95f9328be00ed036516a3d09b09f94f8ea71e6b94d0348",
     "assets/figures3d/laje-trelicada-1120.webp": "5e08bb471185e1a03d5b9e35099813207e2cfcc05440c3b53400378cc3677570",
@@ -36,7 +36,7 @@
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "avaliacao-imoveis-urbanos/index.html": "07598a44cbfb3284866e533ea5e3b2f820f568feb53a4a076924b0b11408a6b5",
+    "avaliacao-imoveis-urbanos/index.html": "63d2cac0c78067d15162d88e6da7c3a62ab2062517343938676caf6793484979",
     "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -332,7 +332,7 @@
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
-      "html_sha256": "07598a44cbfb3284866e533ea5e3b2f820f568feb53a4a076924b0b11408a6b5",
+      "html_sha256": "63d2cac0c78067d15162d88e6da7c3a62ab2062517343938676caf6793484979",
       "measured_on": "2026-12-17",
       "viewports": {
         "1366x768": {
