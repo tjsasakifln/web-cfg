@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-17T06:01:26.124Z",
+  "measured_at": "2026-12-17T05:04:43.944Z",
   "measured_on": "2026-12-17",
-  "commit_sha": "2dd15c7d65a1e4d891f1af3ef99dc9b8647168b5",
+  "commit_sha": "ea684dd6cc9071ef626f1535075a92b1fff7e8dc",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -16,7 +16,7 @@
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
     "assets/editorial-article.css": "badd0b4ca1867e237a115fafe452e2f86fdeaab79c21381cb85162690aa623f4",
-    "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
+    "assets/editorial.css": "6095306c05e6ee08de01f7c7804eac47d1e9149040b57e278b333349527f87fa",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/figures3d/laje-trelicada-1120.avif": "0ad05f55524efc16ab95f9328be00ed036516a3d09b09f94f8ea71e6b94d0348",
     "assets/figures3d/laje-trelicada-1120.webp": "5e08bb471185e1a03d5b9e35099813207e2cfcc05440c3b53400378cc3677570",
@@ -36,7 +36,7 @@
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "avaliacao-imoveis-urbanos/index.html": "63d2cac0c78067d15162d88e6da7c3a62ab2062517343938676caf6793484979",
+    "avaliacao-imoveis-urbanos/index.html": "07598a44cbfb3284866e533ea5e3b2f820f568feb53a4a076924b0b11408a6b5",
     "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -67,7 +67,7 @@
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "11743608f289b7bd8f71bf7e9e5431edca6aa9addb6c2cc2af1eaa10792a996f",
     "projetos-prontos/index.html": "dc28966ff15a050c9defd98741bb1d39851c48fc4e8482f6ed4fa20b4114723f",
-    "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+    "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
     "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
@@ -332,7 +332,7 @@
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
-      "html_sha256": "63d2cac0c78067d15162d88e6da7c3a62ab2062517343938676caf6793484979",
+      "html_sha256": "07598a44cbfb3284866e533ea5e3b2f820f568feb53a4a076924b0b11408a6b5",
       "measured_on": "2026-12-17",
       "viewports": {
         "1366x768": {
@@ -3112,7 +3112,7 @@
     },
     {
       "route": "/reequilibrio-obras-publicas/",
-      "html_sha256": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+      "html_sha256": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
       "measured_on": "2026-12-17",
       "viewports": {
         "1366x768": {
@@ -3128,7 +3128,7 @@
                 "width": 1200,
                 "height": 20
               },
-              "text": "Causalidade, prova e impacto econômico"
+              "text": "Reequilíbrio econômico-financeiro de obra pública"
             },
             "h1": {
               "selector": "h1",
@@ -3140,7 +3140,7 @@
                 "width": 1200,
                 "height": 50
               },
-              "text": "Reequilíbrio econômico-financeiro de obra pública"
+              "text": "Seu pedido de reequilíbrio instruído com prova e cálculo"
             },
             "lead": {
               "selector": ".content-lead",
@@ -3158,19 +3158,19 @@
               "selector": ".hero-deliverable",
               "box": {
                 "top": 380,
-                "bottom": 542,
+                "bottom": 488,
                 "left": 83,
                 "right": 621,
                 "width": 538,
-                "height": 162
+                "height": 108
               },
-              "text": "A CONFENGE analisa o evento que alterou a execução, sua relação com a matriz de riscos e os custos efetivamente afetados. A documentação conecta cronologia, evidências e memória de cálculo para distinguir reequilíbrio de reajuste, repactuaç"
+              "text": "Você recebe o dossiê que liga o evento à matriz de riscos, amarra cada fato da cronologia à sua prova e calcula o impacto por item e período, com o texto técnico que instrui o pedido. Se faltar prova, ele diz exatamente o que reunir antes d"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 566,
-                "bottom": 610,
+                "top": 512,
+                "bottom": 556,
                 "left": 83,
                 "right": 290,
                 "width": 207,
@@ -3184,8 +3184,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 566,
-                "bottom": 610,
+                "top": 512,
+                "bottom": 556,
                 "left": 83,
                 "right": 290,
                 "width": 207,
@@ -3208,31 +3208,31 @@
               "selector": ".eyebrow",
               "box": {
                 "top": 139,
-                "bottom": 159,
+                "bottom": 178,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 20
+                "height": 39
               },
-              "text": "Causalidade, prova e impacto econômico"
+              "text": "Reequilíbrio econômico-financeiro de obra pública"
             },
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 190,
+                "bottom": 290,
                 "left": 18,
                 "right": 372,
                 "width": 353,
                 "height": 100
               },
-              "text": "Reequilíbrio econômico-financeiro de obra pública"
+              "text": "Seu pedido de reequilíbrio instruído com prova e cálculo"
             },
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 440,
+                "top": 304,
+                "bottom": 460,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3243,20 +3243,20 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 460,
-                "bottom": 652,
+                "top": 480,
+                "bottom": 624,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 192
+                "height": 144
               },
-              "text": "A CONFENGE analisa o evento que alterou a execução, sua relação com a matriz de riscos e os custos efetivamente afetados. A documentação conecta cronologia, evidências e memória de cálculo para distinguir reequilíbrio de reajuste, repactuaç"
+              "text": "Você recebe o dossiê que liga o evento à matriz de riscos, amarra cada fato da cronologia à sua prova e calcula o impacto por item e período, com o texto técnico que instrui o pedido. Se faltar prova, ele diz exatamente o que reunir antes d"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 676,
-                "bottom": 720,
+                "top": 648,
+                "bottom": 692,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3270,8 +3270,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 676,
-                "bottom": 720,
+                "top": 648,
+                "bottom": 692,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3292,14 +3292,14 @@
         "ok": true,
         "reason": "cada_campo_acrescenta_palavra_de_conteudo",
         "eyebrow_new": [
-          "causalidade",
-          "impacto",
-          "prova"
+          "economico",
+          "financeiro",
+          "obra",
+          "publica"
         ],
         "lead_new": [
           "aniversario",
           "aumento",
-          "calculo",
           "cobre",
           "consumindo",
           "contrato",
@@ -3312,7 +3312,6 @@
           "margem",
           "narrativa",
           "nexo",
-          "pedido",
           "proposta",
           "reajuste"
         ]

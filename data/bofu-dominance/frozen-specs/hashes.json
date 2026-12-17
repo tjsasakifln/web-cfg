@@ -1,14 +1,14 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "2613b1348e9deedb94b7ed83d86ae19dbbb57ee6",
-  "recaptured_at": "2026-12-17T02:17:01Z",
-  "recapture_reason": "Benchmark de concorrentes de 16/12/2026: /especialista/ deixa de responder 403 com redirect forçado para a página do especialista em _redirects, e o lastmod das 18 páginas da família de projetos sobe para 2026-12-16 no sitemap.xml, com a data do sitemap.xml no índice. O conjunto e a ordem das URLs, os outros sitemaps, os pilares e os demais arquivos protegidos têm os mesmos bytes do checkpoint anterior. Sem nova revisão humana alegada.",
+  "baseline_commit": "1b3d3a2af63fa3acd521636cc4b9bf6c4b0ff64e",
+  "recaptured_at": "2026-12-17T04:42:41Z",
+  "recapture_reason": "Benchmark de 16/12/2026 e pedido do fundador de 17/12/2026 (zero tom defensivo): /reequilibrio-obras-publicas/ abre pelo resultado, com o H1 'Seu pedido de reequilíbrio instruído com prova e cálculo' e o nome do serviço no sobretítulo, papéis de jurídico e órgão descritos como trabalho conjunto e dúvidas de compra (investimento, documento faltante, prazo até a proposta) com o preço, o prazo e o retorno já publicados. Title, descrição, canônica, robots, preço, prazo, formulário e eventos inalterados. Revisão adversarial pelo Gemini; sem nova revisão humana alegada.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
     "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
-    "reequilibrio-obras-publicas": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+    "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
     "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
@@ -16,7 +16,7 @@
   "forbidden": {
     "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
-    "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+    "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
@@ -32,7 +32,7 @@
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
     "js/modules/analytics.js": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2"
   },
-  "previous_baseline_commit": "e1af37d556c1157b7bf53dc4e26d0204257769a3",
+  "previous_baseline_commit": "2613b1348e9deedb94b7ed83d86ae19dbbb57ee6",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -5808,117 +5808,166 @@
         },
         "human_review_claimed": false
       }
+    },
+    {
+      "baseline_commit": "2613b1348e9deedb94b7ed83d86ae19dbbb57ee6",
+      "recaptured_at": "2026-12-17T02:17:01Z",
+      "recapture_reason": "Benchmark de concorrentes de 16/12/2026: /especialista/ deixa de responder 403 com redirect forçado para a página do especialista em _redirects, e o lastmod das 18 páginas da família de projetos sobe para 2026-12-16 no sitemap.xml, com a data do sitemap.xml no índice. O conjunto e a ordem das URLs, os outros sitemaps, os pilares e os demais arquivos protegidos têm os mesmos bytes do checkpoint anterior. Sem nova revisão humana alegada.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "0f697f70e194201594653fa92453e92bd6ba3f145a87723edc0f0ecc9ab5f4c0",
+        "sitemap.txt": "e899a4b8b161264700d233c15d0b44aed3506aa391f11aaeccc8916fc3ca57db",
+        "sitemap-index.xml": "4a292a265ff3527afb84bb896aa8fd20093a27aecd7d700141052051dfd1949c",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2"
+      },
+      "previous_baseline_commit": "e1af37d556c1157b7bf53dc4e26d0204257769a3",
+      "recapture_evidence": {
+        "kind": "competitor-benchmark-project-hero",
+        "base_commit": "69328d8c08f4e2ba45e8a0202464201b3801bec8",
+        "source_commit": "2613b1348e9deedb94b7ed83d86ae19dbbb57ee6",
+        "decision_record": "docs/strategy/research/2026-12-16-benchmark-concorrentes-copy-conversao.md",
+        "changed_protected_paths": [
+          "_redirects",
+          "sitemap-index.xml",
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "_redirects": {
+            "previous": "2417cb16fe4384b71af80af51017196cbf2478cb2202241357400590ee0660b6",
+            "current": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb"
+          },
+          "sitemap-index.xml": {
+            "previous": "8ff115d1ecf4bc800be126655453684bb0fc3b71e0553c1f95bba683f92e0c73",
+            "current": "4a292a265ff3527afb84bb896aa8fd20093a27aecd7d700141052051dfd1949c"
+          },
+          "sitemap.xml": {
+            "previous": "8b509ae84475bdb0660ec88ef6dd80fa6b0853e312825f7c0ed6798cd9ee3ee8",
+            "current": "0f697f70e194201594653fa92453e92bd6ba3f145a87723edc0f0ecc9ab5f4c0"
+          }
+        },
+        "redirect_rules_added": [
+          "/especialista/  /especialista/tiago-jun-sasaki/  301!",
+          "/especialista/index.html  /especialista/tiago-jun-sasaki/  301!"
+        ],
+        "url_lastmod_changes": {
+          "https://confenge.com.br/como-trabalhamos/": {
+            "previous": "2026-11-11",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/edificacoes/": {
+            "previous": "2026-11-28",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/empresa/": {
+            "previous": "2026-11-11",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/laudo-estrutural/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projeto-de-fundacoes/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projeto-eletrico/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projeto-estrutura-metalica/": {
+            "previous": "2026-12-13",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
+            "previous": "2026-12-15",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projeto-hidrossanitario/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projeto-prevencao-incendio/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projeto-spda/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projetos/": {
+            "previous": "2026-11-28",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projetos/coordenacao-multidisciplinar/": {
+            "previous": "2026-11-28",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projetos/estruturas/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projetos/infraestrutura/": {
+            "previous": "2026-11-11",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/projetos/instalacoes/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/reforco-estrutural/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-16"
+          },
+          "https://confenge.com.br/terceirizacao-projetos-engenharia/": {
+            "previous": "2026-11-11",
+            "current": "2026-12-16"
+          }
+        },
+        "index_lastmod_changes": {
+          "https://confenge.com.br/sitemap.xml": {
+            "previous": "2026-12-15",
+            "current": "2026-12-16"
+          }
+        },
+        "url_set_and_order_unchanged": true,
+        "human_review_claimed": false
+      }
     }
   ],
   "recapture_evidence": {
-    "kind": "competitor-benchmark-project-hero",
-    "base_commit": "69328d8c08f4e2ba45e8a0202464201b3801bec8",
-    "source_commit": "2613b1348e9deedb94b7ed83d86ae19dbbb57ee6",
-    "decision_record": "docs/strategy/research/2026-12-16-benchmark-concorrentes-copy-conversao.md",
+    "kind": "pillar-opening-visitor-decision",
+    "base_commit": "a25bb5e7da26e5bc72f2b238ecc2032147b0ef7f",
+    "source_commit": "1b3d3a2af63fa3acd521636cc4b9bf6c4b0ff64e",
     "changed_protected_paths": [
-      "_redirects",
-      "sitemap-index.xml",
-      "sitemap.xml"
+      "reequilibrio-obras-publicas/index.html"
     ],
     "changed_protected_hashes": {
-      "_redirects": {
-        "previous": "2417cb16fe4384b71af80af51017196cbf2478cb2202241357400590ee0660b6",
-        "current": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb"
-      },
-      "sitemap-index.xml": {
-        "previous": "8ff115d1ecf4bc800be126655453684bb0fc3b71e0553c1f95bba683f92e0c73",
-        "current": "4a292a265ff3527afb84bb896aa8fd20093a27aecd7d700141052051dfd1949c"
-      },
-      "sitemap.xml": {
-        "previous": "8b509ae84475bdb0660ec88ef6dd80fa6b0853e312825f7c0ed6798cd9ee3ee8",
-        "current": "0f697f70e194201594653fa92453e92bd6ba3f145a87723edc0f0ecc9ab5f4c0"
+      "reequilibrio-obras-publicas/index.html": {
+        "previous": "0dc8d661cd8395029573118a6162dffaeec25473db742085b2ca9f880265833e",
+        "current": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e"
       }
     },
-    "redirect_rules_added": [
-      "/especialista/  /especialista/tiago-jun-sasaki/  301!",
-      "/especialista/index.html  /especialista/tiago-jun-sasaki/  301!"
-    ],
-    "url_lastmod_changes": {
-      "https://confenge.com.br/como-trabalhamos/": {
-        "previous": "2026-11-11",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/edificacoes/": {
-        "previous": "2026-11-28",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/empresa/": {
-        "previous": "2026-11-11",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/laudo-estrutural/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projeto-de-fundacoes/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projeto-eletrico/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projeto-estrutura-metalica/": {
-        "previous": "2026-12-13",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
-        "previous": "2026-12-15",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projeto-hidrossanitario/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projeto-prevencao-incendio/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projeto-spda/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projetos/": {
-        "previous": "2026-11-28",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projetos/coordenacao-multidisciplinar/": {
-        "previous": "2026-11-28",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projetos/estruturas/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projetos/infraestrutura/": {
-        "previous": "2026-11-11",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/projetos/instalacoes/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/reforco-estrutural/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-16"
-      },
-      "https://confenge.com.br/terceirizacao-projetos-engenharia/": {
-        "previous": "2026-11-11",
-        "current": "2026-12-16"
-      }
-    },
-    "index_lastmod_changes": {
-      "https://confenge.com.br/sitemap.xml": {
-        "previous": "2026-12-15",
-        "current": "2026-12-16"
-      }
-    },
-    "url_set_and_order_unchanged": true,
     "human_review_claimed": false
   }
 }
