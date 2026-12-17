@@ -662,11 +662,29 @@ jobs:
           mkdir -p build/reports
           proof="build/reports/ready-project-contact-proof-$EXPECTED_SHA.json"
           if [ -f _site/projetos-prontos/index.html ]; then
-            node scripts/site/synthetic_lead_probe.mjs https://confenge.com.br > "$proof"
+            # The probe prints only aggregate booleans and a receipt hash. Keep
+            # its result visible when it fails, so a rollback names its cause.
+            probe_status=0
+            node scripts/site/synthetic_lead_probe.mjs https://confenge.com.br > "$proof" || probe_status=$?
           else
+            probe_status=0
             printf '%s\n' '{"state":"NOT_PUBLISHED","reason":"project_offer_not_in_release"}' > "$proof"
           fi
           cat "$proof"
+          if [ "$probe_status" -ne 0 ]; then
+            python3 - "$proof" <<'PY' || true
+          import json, sys
+          try:
+              value = json.loads(open(sys.argv[1]).read().strip().splitlines()[-1])
+          except (OSError, ValueError, IndexError):
+              print("::error title=Project request proof::probe exited without a JSON result")
+              raise SystemExit(0)
+          failed = sorted(k for k, v in (value.get("checks") or {}).items() if v is not True)
+          detail = value.get("reason") or ",".join(failed) or "unknown"
+          print(f"::error title=Project request proof::{value.get('state')}: {detail}")
+          PY
+            exit "$probe_status"
+          fi
       - name: Confirm accepted release still matches main
         id: accepted_matches_main
         env:
