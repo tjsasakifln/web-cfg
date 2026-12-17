@@ -229,6 +229,28 @@ class PublicVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(VERIFY.VerificationError, "feed_article_mismatch"):
             self.verify()
 
+    def test_feed_guid_keeps_old_permalink_only_for_declared_slug_migration(self):
+        code = "import { CONQUISTA_SLUG_MIGRATION as m } from './runtime/contract-news/schema.mjs'; process.stdout.write(JSON.stringify(m));"
+        migration = json.loads(subprocess.run(["node", "--input-type=module", "-e", code], cwd=ROOT,
+                                              capture_output=True, text=True, check=True, timeout=20).stdout)
+        self.assertEqual(VERIFY.FEED_GUID_MIGRATIONS, {migration["to"]: migration["from"]})
+        snapshot = fixture()
+        snapshot["articles"][0]["id"] = migration["id"]
+        snapshot["articles"][0]["facts"]["id"] = migration["id"]
+        snapshot["articles"][0]["slug"] = migration["from"]
+        pages = rendered(snapshot)
+        new_url = BASE + PREFIX + migration["to"] + "/"
+        old_url = BASE + PREFIX + migration["from"] + "/"
+        self.assertIn("<guid isPermaLink=\"true\">" + old_url + "</guid>", pages[BASE + PREFIX + "feed.xml"][0])
+        self.assertEqual(VERIFY.expected_feed_guid(new_url, BASE), old_url)
+        self.assertEqual(VERIFY.expected_feed_guid(URL, BASE), URL)
+        pages[new_url] = pages.pop(URL)
+        with patch.object(VERIFY, "fetch", side_effect=lambda url: pages[url]):
+            self.assertEqual(VERIFY.verify(BASE, now=NOW)["verified_article"]["url"], new_url)
+        self.change(BASE + PREFIX + "feed.xml", "<guid isPermaLink=\"true\">" + URL, "<guid isPermaLink=\"true\">" + old_url)
+        with self.assertRaisesRegex(VERIFY.VerificationError, "news_feed_urls_invalid"):
+            self.verify()
+
     def test_empty_archive_is_verified_as_empty_with_noindex(self):
         self.pages = copy.deepcopy(self.empty)
         result = self.verify()
