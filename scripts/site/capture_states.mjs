@@ -282,7 +282,7 @@ export async function prepareFullPageCapture(page, state) {
       fonts: document.fonts?.status || "loaded",
       // Images inside a closed <details> (or otherwise not rendered) never
       // reach the screenshot and lazy ones never start loading there.
-      pendingImages: [...document.images].filter((image) => !image.complete && image.getClientRects().length > 0).length,
+      pendingImages: [...document.images].filter((image) => !image.complete && (image.checkVisibility ? image.checkVisibility() : image.getClientRects().length > 0)).length,
     }));
     if (assetState.fonts === "loaded" && assetState.pendingImages === 0) break;
     await wait(config.sampleIntervalMs);
