@@ -112,7 +112,7 @@ def section(doc: dict) -> str:
             f'adaptado ao seu terreno e às regras do seu município.</p></div>'
             + "".join(groups)
             + f'<p class="rp-small">Plantas ilustrativas, desenhadas pela CONFENGE com recuo frontal de {a["frontSetbackM"]} m '
-            f'e taxa de ocupação de até {round(a["maxOccupancy"] * 100)}%, com acabamento visual gerado por IA. '
+            f'e taxa de ocupação de até {round(a["maxOccupancy"] * 100)}%, e acabamento visual meramente ilustrativo, sem valor de projeto executivo. '
             f'Áreas aproximadas de construção. Recuos, afastamentos e índices do seu município podem exigir adaptação. '
             f'O desconto vale para a área e os pavimentos do modelo; o projeto da piscina não está incluído.</p></div></section>\n{END}')
 
