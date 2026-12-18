@@ -280,7 +280,9 @@ export async function prepareFullPageCapture(page, state) {
   while (performance.now() <= assetDeadline) {
     assetState = await page.evaluate(() => ({
       fonts: document.fonts?.status || "loaded",
-      pendingImages: [...document.images].filter((image) => !image.complete).length,
+      // Images inside a closed <details> (or otherwise not rendered) never
+      // reach the screenshot and lazy ones never start loading there.
+      pendingImages: [...document.images].filter((image) => !image.complete && image.getClientRects().length > 0).length,
     }));
     if (assetState.fonts === "loaded" && assetState.pendingImages === 0) break;
     await wait(config.sampleIntervalMs);
