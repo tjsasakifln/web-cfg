@@ -34,7 +34,7 @@
 .rp-lot>summary::-webkit-details-marker{display:none}
 .rp-lot>summary::after{content:"+";font-size:1.4rem;line-height:1;color:#2d6f2d;margin-left:auto}
 .rp-lot[open]>summary::after{content:"−"}
-.rp-lot>summary:focus-visible{outline:3px solid #2d6f2d;outline-offset:2px}
+.rp-lot>summary:focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring)}
 .rp-lot-size{font-size:1.15rem;font-weight:720;color:#071a31}.rp-lot-meta{color:#5d6a7a;font-size:.9rem}
 .rp-standards{display:grid;gap:1.6rem;padding:0 1.25rem 1.4rem}
 .rp-standard h3{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:#2d6f2d;margin:0 0 .7rem}
