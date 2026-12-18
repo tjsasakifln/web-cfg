@@ -5,7 +5,7 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "scanned": 264,
+        "scanned": 355,
         "pages_with_hits": 0,
         "error_count": 0
       }
@@ -14,14 +14,14 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "sitemap_locs": 264
+        "sitemap_locs": 355
       }
     },
     "brand_shell": {
       "ok": true,
       "findings": [],
       "stats": {
-        "scanned": 71,
+        "scanned": 162,
         "org_description": "Engenharia, perícias e inteligência técnica: projetos de estruturas, instalações",
         "footer": "Engenharia, perícias e inteligência técnica para empreendimentos privados e públ"
       }
@@ -39,13 +39,6 @@
         {
           "gate": "conversion",
           "path": "cad/guias/escala-e-unidade-do-dwg/index.html",
-          "reason": "missing_journey_signal",
-          "excerpt": "",
-          "severity": "warn"
-        },
-        {
-          "gate": "conversion",
-          "path": "cad/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
@@ -73,6 +66,69 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/alvara-de-construcao-como-tirar/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/apr-analise-preliminar-de-risco/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/arquivo-dxf-o-que-e/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/arquivo-step-como-abrir/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/art-crea-o-que-e/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/aterramento-eletrico-tn-tt/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/bdi-obra-privada/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/boletim-medicao-obra-privada/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/btu-ar-condicionado-por-m2/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/cadastro-profissional-engenharia-confenge/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
@@ -80,7 +136,49 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/calculo-luminotecnico/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/calha-telhado-dimensionamento/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/caminho-critico-cronograma-exemplo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/capacidade-carga-estaca/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/carta-psicrometrica-como-ler/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/cat-acervo-tecnico-empresa-ou-profissional/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/como-avaliar-imovel-para-venda/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
@@ -108,7 +206,126 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/como-dimensionar-disjuntor/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/como-ler-projeto-estrutural/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/composicao-custo-unitario/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/coordenadas-utm-o-que-sao/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/corte-e-aterro-calculo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/cronograma-fisico-financeiro-obra-privada/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/cub-custo-unitario-basico/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/declividade-terreno-calculo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/dimensionamento-caixa-dagua/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/ferramentas-gratis-creditos-indicacao/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/formula-de-manning-exemplo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/fossa-septica-sumidouro-dimensionamento/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/fundacao-de-casa-qual-escolher/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/geojson-o-que-e/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/georreferenciamento-de-imovel/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/habite-se-como-tirar/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/ifc-para-dwg/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/impugnacao-laudo-pericial-engenharia/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
@@ -122,7 +339,105 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/infiltracao-apartamento-vizinho/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/inspecao-predial-e-obrigatoria/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/inspecao-predial-nbr-16747/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/laudo-de-reforma/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/laudo-de-vistoria-imovel/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/laudo-tecnico-engenharia/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/mei-pequena-empresa-precisa-de-pgr/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/modelo-laudo-avaliacao-imovel/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/momento-de-inercia-figura-composta/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/muro-de-arrimo-calculo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/patologias-construcao-civil/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/pericia-engenharia-condominio/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/pgr-construcao-civil-nr-18/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/piso-ceramico-soltando/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/planilha-orcamentaria-obra/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
@@ -136,6 +451,20 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/plano-manutencao-predial-nbr-5674/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/ptam-ou-laudo-de-avaliacao/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/quando-compatibilizar-projetos/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
@@ -143,7 +472,161 @@
         },
         {
           "gate": "conversion",
+          "path": "conteudos/quanto-custa-construir-casa/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/queda-de-tensao-calculo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/quesitos-pericia-insalubridade-periculosidade/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/radier-o-que-e/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/recarga-veiculo-eletrico-condominio/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/reforma-em-condominio-sindico/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/reforma-tributaria-reequilibrio-contrato-obra/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
           "path": "conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/riscos-psicossociais-pgr-nr-1/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/shapefile-como-abrir/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/sondagem-spt-como-ler/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/tabela-sinapi-como-consultar/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/taxa-de-aco-concreto-armado/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/termo-de-referencia-projeto-basico-obra/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/termo-recebimento-provisorio-definitivo-obra/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/traco-de-concreto/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/trelica-metodo-dos-nos/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/trinca-na-parede/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/umidade-na-parede/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/vazao-tubulacao-calculo/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/vicio-construtivo-prazos/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/vistoria-entrega-chaves-checklist/index.html",
+          "reason": "missing_journey_signal",
+          "excerpt": "",
+          "severity": "warn"
+        },
+        {
+          "gate": "conversion",
+          "path": "conteudos/volume-de-concreto-calculo/index.html",
           "reason": "missing_journey_signal",
           "excerpt": "",
           "severity": "warn"
@@ -227,7 +710,7 @@
         }
       ],
       "stats": {
-        "scanned": 264,
+        "scanned": 355,
         "onpage_capture_scanned": 5,
         "journeys": [
           "contrato",
@@ -236,16 +719,16 @@
         ],
         "profiles": {
           "service_pillar": 13,
-          "priced_offer": 12,
-          "commercial_content": 231,
+          "priced_offer": 13,
+          "commercial_content": 321,
           "trust_or_legal": 8
         },
         "main_cta": {
-          "covered": 256,
-          "total": 256,
+          "covered": 347,
+          "total": 347,
           "coverage": 1.0,
           "exempt": 8,
-          "public_scanned": 264
+          "public_scanned": 355
         },
         "on_page_capture": {
           "covered": 13,
@@ -253,8 +736,8 @@
           "coverage": 1.0
         },
         "priced_offer_capture": {
-          "covered": 12,
-          "total": 12,
+          "covered": 13,
+          "total": 13,
           "coverage": 1.0
         },
         "capture_route_channels": {
@@ -282,8 +765,8 @@
           "undeclared_routes": 0
         },
         "terminal_action": {
-          "covered": 256,
-          "total": 256,
+          "covered": 347,
+          "total": 347,
           "coverage": 1.0,
           "exempt_trust_or_legal": 8,
           "registered_debt": 0
@@ -359,7 +842,7 @@
           "warn_before_date": false
         },
         "errors": 0,
-        "warnings": 28
+        "warnings": 97
       }
     },
     "legacy_entity": {
@@ -374,8 +857,8 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "pages": 64,
-        "pairs": 2016,
+        "pages": 155,
+        "pairs": 11935,
         "threshold": 0.55
       }
     },
@@ -402,32 +885,18 @@
           "reason": "declared_query_conflict_controlled",
           "excerpt": "Keep both outside the index and do not create or redirect a keyword variant.",
           "severity": "warn"
-        },
-        {
-          "gate": "semantic_query_ownership",
-          "path": "criterion_variants_compete_with_event_owner",
-          "reason": "declared_query_conflict_controlled",
-          "excerpt": "Retain the current index boundary until distinct Brazilian demand is observed.",
-          "severity": "warn"
-        },
-        {
-          "gate": "semantic_query_ownership",
-          "path": "payment_delay_edge_variants",
-          "reason": "declared_query_conflict_controlled",
-          "excerpt": "Keep one indexable owner and treat juros/certidão as supporting edge cases.",
-          "severity": "warn"
         }
       ],
       "stats": {
         "contract": "data/organic/medicoes-glosas-query-ownership.v1.json",
         "cluster": "medicoes-pagamentos",
-        "discovered_routes": 19,
-        "classified_routes": 19,
+        "discovered_routes": 20,
+        "classified_routes": 20,
         "coverage": 1.0,
-        "indexable": 10,
-        "retain_noindex": 8,
-        "intents": 10,
-        "declared_conflicts": 5,
+        "indexable": 14,
+        "retain_noindex": 5,
+        "intents": 14,
+        "declared_conflicts": 3,
         "overlaps": [
           "aditivos",
           "atrasos-prorrogacao",
@@ -437,7 +906,7 @@
         ],
         "automatic_public_mutation": false,
         "errors": 0,
-        "warnings": 5
+        "warnings": 3
       }
     },
     "bofu_buyer_decision_map": {
@@ -589,28 +1058,21 @@
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_public_safe_failed",
-          "excerpt": "family=editorial-library 1/6 sampled pages fail: machine pattern faq_doc_caso_de",
+          "excerpt": "family=editorial-library 2/6 sampled pages fail: machine pattern faq_doc_caso_de; machine pattern faq_doc_caso_de",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=editorial-library 2/6 sampled pages fail: /conteudos/como-contratar-engenheiro/: 1 concrete specifics (min 3); /conteudos/recuperar-contrato-obra-publica-problematico/: 2 concrete specifics (min 3)",
-          "severity": "warn"
-        },
-        {
-          "gate": "archetype_editorial_ready",
-          "path": "conteudos/index.html",
-          "reason": "archetype_caveats_preserved_failed",
-          "excerpt": "family=editorial-library 2/6 sampled pages fail: /conteudos/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried; /conteudos/gestao-contrato-obra-publica-indicadores/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "excerpt": "family=editorial-library 1/6 sampled pages fail: /conteudos/patologias-construcao-civil/: 1 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_named_gate_verdict_failed",
-          "excerpt": "family=editorial-library 1/6 sampled pages fail: seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite",
+          "excerpt": "family=editorial-library 2/6 sampled pages fail: seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite; seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite",
           "severity": "warn"
         },
         {
@@ -671,14 +1133,14 @@
         },
         {
           "gate": "archetype_editorial_ready",
-          "path": "nurture/index.html",
+          "path": "nurture/sair/index.html",
           "reason": "archetype_substantive_failed",
           "excerpt": "family=nurture 1/2 sampled pages fail: /nurture/sair/: 93 words",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
-          "path": "nurture/index.html",
+          "path": "nurture/sair/index.html",
           "reason": "archetype_specific_value_failed",
           "excerpt": "family=nurture 1/2 sampled pages fail: /nurture/sair/: 0 concrete specifics (min 3)",
           "severity": "warn"
@@ -909,6 +1371,13 @@
         },
         {
           "gate": "archetype_editorial_ready",
+          "path": "assistencia-tecnica-pericial-engenharia/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=assistencia-tecnica-pericial-engenharia 1/1 sampled pages fail: /assistencia-tecnica-pericial-engenharia/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
           "path": "seguranca-trabalho-apoio-tecnico/index.html",
           "reason": "archetype_answer_first_failed",
           "excerpt": "family=seguranca-trabalho-apoio-tecnico 1/1 sampled pages fail: /seguranca-trabalho-apoio-tecnico/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
@@ -967,14 +1436,14 @@
           "gate": "archetype_editorial_ready",
           "path": "como-trabalhamos/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=engineering-projects-commercial-architecture 6/6 sampled pages fail: /como-trabalhamos/: 0 concrete specifics (min 3); /laudo-estrutural/: 0 concrete specifics (min 3)",
+          "excerpt": "family=engineering-projects-commercial-architecture 5/6 sampled pages fail: /como-trabalhamos/: 2 concrete specifics (min 3); /laudo-estrutural/: 2 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "como-trabalhamos/index.html",
           "reason": "archetype_caveats_preserved_failed",
-          "excerpt": "family=engineering-projects-commercial-architecture 2/6 sampled pages fail: /laudo-estrutural/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried; /projeto-prevencao-incendio/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "excerpt": "family=engineering-projects-commercial-architecture 5/6 sampled pages fail: /como-trabalhamos/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried; /laudo-estrutural/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
           "severity": "warn"
         },
         {
@@ -987,8 +1456,8 @@
         {
           "gate": "archetype_editorial_ready",
           "path": "avaliacao-imoveis-urbanos/index.html",
-          "reason": "archetype_specific_value_failed",
-          "excerpt": "family=avaliacao-imoveis-urbanos 1/1 sampled pages fail: /avaliacao-imoveis-urbanos/: 1 concrete specifics (min 3)",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=avaliacao-imoveis-urbanos 1/1 sampled pages fail: /avaliacao-imoveis-urbanos/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
           "severity": "warn"
         },
         {
@@ -1002,7 +1471,7 @@
           "gate": "archetype_editorial_ready",
           "path": "ferramentas/converter-shp-geojson/index.html",
           "reason": "archetype_substantive_failed",
-          "excerpt": "family=ferramentas-modelos-mapas-vistoria 4/6 sampled pages fail: /ferramentas/criador-tour-360/: 290 words; /ferramentas/diagrama-fluxo-de-obra/: 213 words",
+          "excerpt": "family=ferramentas-modelos-mapas-vistoria 3/6 sampled pages fail: /ferramentas/diagrama-fluxo-de-obra/: 240 words; /ferramentas/geoportal/: 265 words",
           "severity": "warn"
         },
         {
@@ -1156,8 +1625,8 @@
       "stats": {
         "schema": "indexation-evidence-v1",
         "families": 73,
-        "archetype_ready": 15,
-        "archetype_not_ready": 58,
+        "archetype_ready": 14,
+        "archetype_not_ready": 59,
         "materially_rejected": [],
         "materially_rejected_blocking": [],
         "materially_rejected_debt_tracked": [],
@@ -1321,16 +1790,15 @@
             "ready": false,
             "sample": [
               "/conteudos/",
-              "/conteudos/como-contratar-engenheiro/",
-              "/conteudos/defesa-processo-sancionador-contrato-publico/",
-              "/conteudos/gestao-contrato-obra-publica-indicadores/",
-              "/conteudos/orcamento-sigiloso-licitacao-obra/",
-              "/conteudos/recuperar-contrato-obra-publica-problematico/"
+              "/conteudos/clausula-matriz-risco-abusiva-edital/",
+              "/conteudos/demolicao-nao-prevista-obra-publica/",
+              "/conteudos/infiltracao-apartamento-vizinho/",
+              "/conteudos/patologias-construcao-civil/",
+              "/conteudos/reequilibrio-apos-fim-do-contrato/"
             ],
             "blocking": [
               "public_safe",
               "specific_value",
-              "caveats_preserved",
               "named_gate_verdict"
             ],
             "material": []
@@ -1382,8 +1850,8 @@
           "nurture": {
             "ready": false,
             "sample": [
-              "/nurture/",
-              "/nurture/sair/"
+              "/nurture/sair/",
+              "/sequencias-tecnicas/"
             ],
             "blocking": [
               "substantive",
@@ -1744,11 +2212,13 @@
             "material": []
           },
           "assistencia-tecnica-pericial-engenharia": {
-            "ready": true,
+            "ready": false,
             "sample": [
               "/assistencia-tecnica-pericial-engenharia/"
             ],
-            "blocking": [],
+            "blocking": [
+              "caveats_preserved"
+            ],
             "material": []
           },
           "seguranca-trabalho-apoio-tecnico": {
@@ -1836,7 +2306,7 @@
               "/avaliacao-imoveis-urbanos/"
             ],
             "blocking": [
-              "specific_value"
+              "answer_first"
             ],
             "material": []
           },
@@ -2032,9 +2502,37 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "conteudos/index.html",
+          "path": "conteudos/arquivo-dxf-o-que-e/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/ blocking=freshness",
+          "excerpt": "/conteudos/arquivo-dxf-o-que-e/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/arquivo-step-como-abrir/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/arquivo-step-como-abrir/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/aterramento-eletrico-tn-tt/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/aterramento-eletrico-tn-tt/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/bdi-obra-privada/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/bdi-obra-privada/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/btu-ar-condicionado-por-m2/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/btu-ar-condicionado-por-m2/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -2046,9 +2544,44 @@
         },
         {
           "gate": "instance_index_ready",
+          "path": "conteudos/calculadora-de-tijolos-por-m2/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/calculadora-de-tijolos-por-m2/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/calculo-luminotecnico/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/calculo-luminotecnico/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/calha-telhado-dimensionamento/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/calha-telhado-dimensionamento/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
           "path": "conteudos/caminho-critico-cronograma-exemplo/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/caminho-critico-cronograma-exemplo/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/capacidade-carga-estaca/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/capacidade-carga-estaca/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/carta-psicrometrica-como-ler/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/carta-psicrometrica-como-ler/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -2067,9 +2600,86 @@
         },
         {
           "gate": "instance_index_ready",
+          "path": "conteudos/como-dimensionar-disjuntor/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/como-dimensionar-disjuntor/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/como-ler-projeto-estrutural/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/como-ler-projeto-estrutural/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
           "path": "conteudos/comparar-propostas-execucao-obra/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/comparar-propostas-execucao-obra/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/composicao-custo-unitario/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/composicao-custo-unitario/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/converter-dwg-para-pdf/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/converter-dwg-para-pdf/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/converter-kml-shp/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/converter-kml-shp/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/coordenadas-utm-o-que-sao/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/coordenadas-utm-o-que-sao/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/corte-e-aterro-calculo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/corte-e-aterro-calculo/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/cronograma-de-obra-excel/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/cronograma-de-obra-excel/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/cronograma-fisico-financeiro-obra-privada/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/cronograma-fisico-financeiro-obra-privada/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/diario-de-obra-excel/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/diario-de-obra-excel/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/dimensionamento-caixa-dagua/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/dimensionamento-caixa-dagua/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -2088,9 +2698,135 @@
         },
         {
           "gate": "instance_index_ready",
+          "path": "conteudos/formula-de-manning-exemplo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/formula-de-manning-exemplo/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/fossa-septica-sumidouro-dimensionamento/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/fossa-septica-sumidouro-dimensionamento/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/fundacao-de-casa-qual-escolher/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/fundacao-de-casa-qual-escolher/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/geojson-o-que-e/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/geojson-o-que-e/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/ifc-para-dwg/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/ifc-para-dwg/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/inspecao-predial-nbr-16747/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/inspecao-predial-nbr-16747/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
           "path": "conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/matriz-de-riscos-reequilibrio-economico-financeiro/ blocking=named_gate_verdict",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/modelo-memorial-descritivo-obra/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/modelo-memorial-descritivo-obra/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/momento-de-inercia-figura-composta/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/momento-de-inercia-figura-composta/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/muro-de-arrimo-calculo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/muro-de-arrimo-calculo/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/patologias-construcao-civil/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/patologias-construcao-civil/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/pgr-construcao-civil-nr-18/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/pgr-construcao-civil-nr-18/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/piso-ceramico-soltando/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/piso-ceramico-soltando/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/planilha-demanda-eletrica-residencial/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/planilha-demanda-eletrica-residencial/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/planilha-orcamentaria-obra/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/planilha-orcamentaria-obra/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/planilha-quantitativo-materiais/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/planilha-quantitativo-materiais/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/quanto-custa-construir-casa/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/quanto-custa-construir-casa/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/queda-de-tensao-calculo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/queda-de-tensao-calculo/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/radier-o-que-e/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/radier-o-que-e/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -2105,6 +2841,76 @@
           "path": "conteudos/revisar-ou-refazer-orcamento-obra/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/revisar-ou-refazer-orcamento-obra/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/shapefile-como-abrir/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/shapefile-como-abrir/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/sondagem-spt-como-ler/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/sondagem-spt-como-ler/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/taxa-de-aco-concreto-armado/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/taxa-de-aco-concreto-armado/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/traco-de-concreto/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/traco-de-concreto/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/trelica-metodo-dos-nos/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/trelica-metodo-dos-nos/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/trinca-na-parede/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/trinca-na-parede/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/umidade-na-parede/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/umidade-na-parede/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/vazao-tubulacao-calculo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/vazao-tubulacao-calculo/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/vistoria-entrega-chaves-checklist/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/vistoria-entrega-chaves-checklist/ blocking=citable_source",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
+          "path": "conteudos/volume-de-concreto-calculo/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/conteudos/volume-de-concreto-calculo/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -2139,14 +2945,14 @@
           "gate": "instance_index_ready",
           "path": "ferramentas/criador-tour-360/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/ferramentas/criador-tour-360/ blocking=freshness,citable_source,archetype_completeness",
+          "excerpt": "/ferramentas/criador-tour-360/ blocking=freshness,citable_source",
           "severity": "warn"
         },
         {
           "gate": "instance_index_ready",
           "path": "ferramentas/croqui-de-obra/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/ferramentas/croqui-de-obra/ blocking=freshness,citable_source,archetype_completeness",
+          "excerpt": "/ferramentas/croqui-de-obra/ blocking=freshness,citable_source",
           "severity": "warn"
         },
         {
@@ -2641,13 +3447,6 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "nurture/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/nurture/ blocking=freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
           "path": "parcerias-engenharia/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/parcerias-engenharia/ blocking=freshness",
@@ -2697,6 +3496,13 @@
         },
         {
           "gate": "instance_index_ready",
+          "path": "sequencias-tecnicas/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/sequencias-tecnicas/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
           "path": "servicos-obras-publicas/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/servicos-obras-publicas/ blocking=freshness",
@@ -2719,24 +3525,24 @@
       ],
       "stats": {
         "schema": "indexation-evidence-v1",
-        "scanned": 395,
-        "noindex": 131,
-        "instance_index_ready": 161,
+        "scanned": 481,
+        "noindex": 126,
+        "instance_index_ready": 204,
         "index_ready_but_noindex": [],
-        "indexable_without_evidence": 103,
+        "indexable_without_evidence": 151,
         "indexable_publication_holds": [],
         "noindex_without_reason": [],
         "candidate_noindex_pending_family_activation": [],
         "blocking_subgates": {
-          "freshness": 137,
-          "named_gate_verdict": 82,
-          "public_safe": 72,
-          "citable_source": 61,
-          "archetype_completeness": 45,
-          "self_canonical": 28,
+          "freshness": 136,
+          "citable_source": 110,
+          "named_gate_verdict": 77,
+          "public_safe": 67,
+          "archetype_completeness": 43,
+          "self_canonical": 30,
           "record_specific_content": 17,
-          "no_cannibalization": 11,
-          "not_redirect_source": 7,
+          "not_redirect_source": 9,
+          "no_cannibalization": 8,
           "materially_distinct_grain": 6,
           "official_live": 2
         }

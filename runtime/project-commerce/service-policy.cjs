@@ -30,6 +30,12 @@ function readOffer(filename = OFFER_PATH) {
       safeText(d.title, 1, 140) && Number.isSafeInteger(d.rateCents) && d.rateCents > 0 &&
       Number.isSafeInteger(d.minCents) && d.minCents > 0) && new Set(p.disciplines.map(d => d.id)).size === 4,
   'INVALID_SERVICE_OFFER', 503);
+  const pm = p.planModels;
+  check(pm === undefined || (plain(pm) && Number.isInteger(pm.discountPercent) && pm.discountPercent > 0 &&
+    pm.discountPercent < 100 && plain(pm.models) && Object.entries(pm.models).every(([id, m]) =>
+      /^\d{1,2}x\d{1,2}-[a-z]+-[a-z]+-\d{2,4}$/.test(id) && plain(m) && Number.isSafeInteger(m.areaM2) &&
+      m.areaM2 >= p.areaMin && m.areaM2 <= p.areaMax && [1, 2].includes(m.floors))),
+  'INVALID_SERVICE_OFFER', 503);
   check(safeText(o.terms?.text, 100, 50_000) && safeText(o.terms?.version, 1, 80) &&
     o.terms.url === '/projetos-prontos/condicoes/' && safeText(o.supplier?.legalName, 1, 250) &&
     o.supplier.registration === '52.407.089/0001-09' && safeText(o.supplier.email, 5, 254) &&
@@ -59,9 +65,16 @@ function validateSelection(input, offer) {
     input.deadlineDays >= p.deadlineMin && input.deadlineDays <= p.deadlineMax &&
     [1, 2].includes(input.floors) && input.buildingType === 'new-residential' && input.terrain === 'flat-or-gentle',
   'OUTSIDE_SERVICE_SCOPE', 422);
-  return { areaM2: input.areaM2, deadlineDays: input.deadlineDays, floors: input.floors,
+  const selection = { areaM2: input.areaM2, deadlineDays: input.deadlineDays, floors: input.floors,
     buildingType: input.buildingType, terrain: input.terrain,
     disciplines: p.disciplines.filter(d => input.disciplines.includes(d.id)).map(d => d.id) };
+  if (input.modelId === undefined) return selection;
+  // A published plan model is discounted only with the model's own area and
+  // floors; any other combination is an ordinary custom project.
+  const model = typeof input.modelId === 'string' && p.planModels && Object.hasOwn(p.planModels.models, input.modelId) ?
+    p.planModels.models[input.modelId] : null;
+  check(model && model.areaM2 === input.areaM2 && model.floors === input.floors, 'INVALID_REQUEST', 422);
+  return { ...selection, modelId: input.modelId };
 }
 
 function quote(input, offer) {
@@ -70,8 +83,10 @@ function quote(input, offer) {
   const areaHundredths = Math.round(s.areaM2 * 100);
   const items = offer.pricing.disciplines.filter(d => s.disciplines.includes(d.id)).map(d => {
     const baseAmountCents = Math.max(d.minCents, roundRatio(areaHundredths * d.rateCents, 100));
-    const amountCents = roundRatio(baseAmountCents * (85 * s.deadlineDays + 1350), 100 * s.deadlineDays);
-    return { id: d.id, title: d.title, baseAmountCents, amountCents };
+    const listAmountCents = roundRatio(baseAmountCents * (85 * s.deadlineDays + 1350), 100 * s.deadlineDays);
+    if (!s.modelId) return { id: d.id, title: d.title, baseAmountCents, amountCents: listAmountCents };
+    const off = 100 - offer.pricing.planModels.discountPercent;
+    return { id: d.id, title: d.title, baseAmountCents, listAmountCents, amountCents: roundRatio(listAmountCents * off, 100) };
   });
   const result = { ...s, items, amountCents: items.reduce((total, item) => total + item.amountCents, 0), currency: 'BRL',
     pricingVersion: offer.version, termsVersion: terms.version, termsHash: terms.sha256 };
@@ -80,7 +95,7 @@ function quote(input, offer) {
   return { ...result, quoteHash: sha(canonicalJson(result)) };
 }
 
-const SELECTION_KEYS = ['areaM2', 'deadlineDays', 'disciplines', 'floors', 'buildingType', 'terrain'];
+const SELECTION_KEYS = ['areaM2', 'deadlineDays', 'disciplines', 'floors', 'buildingType', 'terrain', 'modelId'];
 const CHECKOUT_KEYS = [...SELECTION_KEYS, 'requestId', 'receiptToken', 'name', 'email', 'phone', 'city', 'state',
   'reference', 'acceptedTerms', 'consent', 'pricingVersion', 'termsVersion', 'termsHash', 'quoteHash'];
 function normalizeCheckout(input) {
