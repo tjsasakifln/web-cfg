@@ -83,6 +83,7 @@ GUIDES = [
     },
     {
         "slug": "cronograma-fisico-financeiro-obra-privada",
+        "modified": "2026-12-14",
         "bridge": "quantitativos-orcamento-obras",
         "theme": "Planejamento de obras",
         "stage": "antes",
@@ -117,6 +118,8 @@ GUIDES = [
 <tr><th scope="row">Avanço previsto</th><td></td><td>10%</td><td>25%</td><td>48%</td><td>69%</td><td>87%</td><td>100%</td></tr>
 </tbody></table></div>
 <p>O mês 3 concentra o maior desembolso, R$ 69 mil, porque estrutura, alvenaria e instalações correm juntas. É nesse mês que o caixa ou a parcela do financiamento precisa estar disponível. A linha de avanço previsto, quando posta em gráfico, forma a curva em S: começo lento, meio acelerado e acabamento mais lento.</p>
+<p><a class="button button-secondary" href="/assets/modelos/cronograma-fisico-financeiro-confenge.xlsx" download data-event-name="cta_click" data-cta-id="cronograma-fisico-financeiro-baixar-modelo" data-cta-position="article_body">Baixar cronograma físico-financeiro em Excel (.xlsx)</a></p>
+<p>O modelo traz este exemplo pronto, com espaço para 20 etapas e 12 meses. Ele confere se cada etapa foi distribuída por inteiro, calcula o desembolso, o acumulado e o avanço de cada mês, aponta o mês de maior desembolso e desenha a curva S prevista e a medida.</p>
 </section>
 <section id="acompanhar">
 <h2>Compare o previsto com o medido a cada mês</h2>
