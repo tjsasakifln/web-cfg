@@ -55,18 +55,18 @@ A descrição abre no topo, com a abertura já adaptada ao vídeo e as duas ofer
 
 ### Prédios tortos de Santos
 
-- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=predios-tortos-santos-longo&utm_term=descricao`
-- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=predios-tortos-santos-longo&utm_term=comentario-fixado#fundacao`
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=predios-tortos-santos-short&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=predios-tortos-santos-short&utm_term=comentario-fixado#fundacao`
 
 ### Pode tirar uma parede do apartamento?
 
-- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=tirar-parede-longo&utm_term=descricao`
-- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=tirar-parede-longo&utm_term=comentario-fixado#parede`
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=tirar-parede-short&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=tirar-parede-short&utm_term=comentario-fixado#parede`
 
 ### Muro de arrimo em declive
 
-- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=muro-de-arrimo-longo&utm_term=descricao`
-- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=muro-de-arrimo-longo&utm_term=comentario-fixado#muro-de-arrimo`
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=muro-de-arrimo-short&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=muro-de-arrimo-short&utm_term=comentario-fixado#muro-de-arrimo`
 
 ### Casa container
 
