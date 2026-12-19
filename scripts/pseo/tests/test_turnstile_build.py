@@ -255,6 +255,7 @@ ISSUE_440_CAPTURE_ROUTES = {
     "medicoes-glosas-obras-publicas/index.html",
     "profissionais/index.html",
     "projetos-prontos/index.html",
+    "projeto-estrutural-residencial/index.html",
     "reequilibrio-obras-publicas/index.html",
     "servicos-obras-publicas/index.html",
 }

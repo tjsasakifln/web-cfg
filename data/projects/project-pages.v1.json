@@ -290,7 +290,7 @@
     },
     {
       "id": "structures",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-19",
       "route": "/projetos/estruturas/",
       "parent": "/projetos/",
       "breadcrumb": "Estruturas",
@@ -453,6 +453,11 @@
           "route": "/projetos/coordenacao-multidisciplinar/",
           "label": "Integração",
           "title": "Coordenação multidisciplinar"
+        },
+        {
+          "route": "/projeto-estrutural-residencial/",
+          "label": "Casa",
+          "title": "Projeto estrutural residencial"
         }
       ],
       "service_type": "Projeto estrutural",
@@ -1681,7 +1686,7 @@
         "title": "Viga e pilar em corte",
         "caption": "Barras longitudinais e estribos mais próximos junto ao apoio."
       },
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-19",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
@@ -1913,6 +1918,11 @@
           "route": "/reforco-estrutural/",
           "label": "Estrutura existente",
           "title": "Projeto de reforço estrutural"
+        },
+        {
+          "route": "/projeto-estrutural-residencial/",
+          "label": "Casa",
+          "title": "Projeto estrutural residencial"
         }
       ],
       "service_type": "Projeto estrutural de concreto armado",

@@ -59,6 +59,7 @@ PUBLIC_TOP_DIRS = frozenset(
         "empresa",
         "terceirizacao-projetos-engenharia",
         "projeto-estrutural-concreto-armado",
+        "projeto-estrutural-residencial",
         "projeto-estrutura-metalica",
         "projeto-eletrico",
         "projeto-hidrossanitario",

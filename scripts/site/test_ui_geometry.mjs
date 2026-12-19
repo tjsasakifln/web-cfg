@@ -1927,6 +1927,24 @@ async function main() {
   }
 
   try {
+    const stepped = (next, name) => layoutFindingsFromHtml(`<!doctype html>
+      <html lang="pt-BR"><body><main>
+      <form method="post" action="/.netlify/functions/lead" data-capture-form>
+      <label>Tema <select ${name}><option>Laje</option></select></label>${next}
+      <fieldset style="display:none"><label>Nome <input name="nome"></label><button type="submit">Enviar</button></fieldset>
+      </form>
+      <aside class="contact-float"><a href="https://wa.me/5548988344559">WhatsApp</a></aside>
+      </main></body></html>`);
+    const button = '<button type="button" data-brief-next>Continuar</button>';
+    if ((await stepped(button, 'name="tema"')).includes("broken_form")) throw new Error("stepped capture with a way forward was rejected");
+    if (!(await stepped("", 'name="tema"')).includes("broken_form")) throw new Error("stepped capture without a way forward passed");
+    if (!(await stepped(button, "")).includes("broken_form")) throw new Error("stepped capture without a named control passed");
+    ok("fixture_stepped_capture_needs_a_way_forward");
+  } catch (e) {
+    fail("fixture_stepped_capture_needs_a_way_forward", e.message || e);
+  }
+
+  try {
     const gatedForm = await layoutFindingsFromHtml(`<!doctype html>
       <html lang="pt-BR"><body><main>
       <div id="resultado" hidden></div>

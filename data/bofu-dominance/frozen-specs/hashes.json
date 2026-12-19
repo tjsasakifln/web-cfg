@@ -1,9 +1,9 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "55bf32586be515aec1d91028467da37807b5a90d",
-  "recaptured_at": "2026-12-18T22:00:00Z",
-  "recapture_reason": "Modelos de planta por terreno em /projetos-prontos/ (PR #1023, pedido do fundador de 18/12/2026): a página e as condições foram atualizadas em 18/12, e o lastmod de /projetos-prontos/ e de /projetos-prontos/condicoes/ passa a 2026-12-18 no sitemap.xml, com o sitemap-index.xml acompanhando a data máxima. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+  "baseline_commit": "5cb7bc874753614ce299ec75e034ec92161e334e",
+  "recaptured_at": "2026-12-19T12:00:00Z",
+  "recapture_reason": "Página /projeto-estrutural-residencial/ (pedido do fundador de 19/12/2026): a URL nova entra no sitemap.xml e no sitemap.txt, o sitemap-index.xml acompanha a data máxima, e o lastmod de /projetos/estruturas/ e de /projeto-estrutural-concreto-armado/ passa a 2026-12-19 pelo link interno novo. analytics.js e script.js recebem só o destino de serviço da rota. Nenhum pilar protegido é alterado.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
@@ -20,19 +20,19 @@
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-    "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
+    "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
     "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
     "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
-    "sitemap.xml": "dda800aeaaa624cdafd74644e4ba2076e7c096324e75d56d8fe5f7d8e42f2253",
-    "sitemap.txt": "e899a4b8b161264700d233c15d0b44aed3506aa391f11aaeccc8916fc3ca57db",
-    "sitemap-index.xml": "8ec9711ee8e374635870a969d13c6f415de0ff1646797d12a42eb4b772fe756c",
+    "sitemap.xml": "02ec93100b34aa4c5d45e1f8d0684d8d82bcd0458515272fb7038ea88ac4af81",
+    "sitemap.txt": "c066922f78010a5ff6eacd09c6a5ef0d51534b0faec7cbb0e2a68632e6089f21",
+    "sitemap-index.xml": "47481082a4f622d77b2310d486e7e42e97c873351b03feca8f5f5a9fae8fa88c",
     "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
-    "js/modules/analytics.js": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2"
+    "js/modules/analytics.js": "9f56631c8501a7654a5fe116b5414694ff6f761dfa3ff337d3d17ac91666a877"
   },
-  "previous_baseline_commit": "c9ffca2d1400f52e7bf19692205a634745185e77",
+  "previous_baseline_commit": "55bf32586be515aec1d91028467da37807b5a90d",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -6067,37 +6067,110 @@
         "index_lastmod_changes": {},
         "human_review_claimed": false
       }
+    },
+    {
+      "baseline_commit": "55bf32586be515aec1d91028467da37807b5a90d",
+      "recaptured_at": "2026-12-18T22:00:00Z",
+      "recapture_reason": "Modelos de planta por terreno em /projetos-prontos/ (PR #1023, pedido do fundador de 18/12/2026): a página e as condições foram atualizadas em 18/12, e o lastmod de /projetos-prontos/ e de /projetos-prontos/condicoes/ passa a 2026-12-18 no sitemap.xml, com o sitemap-index.xml acompanhando a data máxima. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "dda800aeaaa624cdafd74644e4ba2076e7c096324e75d56d8fe5f7d8e42f2253",
+        "sitemap.txt": "e899a4b8b161264700d233c15d0b44aed3506aa391f11aaeccc8916fc3ca57db",
+        "sitemap-index.xml": "8ec9711ee8e374635870a969d13c6f415de0ff1646797d12a42eb4b772fe756c",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2"
+      },
+      "previous_baseline_commit": "c9ffca2d1400f52e7bf19692205a634745185e77",
+      "recapture_evidence": {
+        "kind": "ready-projects-plan-models-lastmod",
+        "base_commit": "5c7537999184a07b9229a67ad61114a6514c02ca",
+        "source_commit": "55bf32586be515aec1d91028467da37807b5a90d",
+        "decision_record": "docs/campaigns/2026-12-18-modelos-de-planta-por-terreno.md",
+        "changed_protected_paths": [
+          "sitemap-index.xml",
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "bf25cff6f62f201ea66b45421ca52c3dfdf92ea266c11030a5fad77e2c9e27c7",
+            "current": "dda800aeaaa624cdafd74644e4ba2076e7c096324e75d56d8fe5f7d8e42f2253"
+          },
+          "sitemap-index.xml": {
+            "previous": "4a292a265ff3527afb84bb896aa8fd20093a27aecd7d700141052051dfd1949c",
+            "current": "8ec9711ee8e374635870a969d13c6f415de0ff1646797d12a42eb4b772fe756c"
+          }
+        },
+        "page_lastmod_changes": {
+          "https://confenge.com.br/projetos-prontos/": {
+            "previous": "2026-12-15",
+            "current": "2026-12-18"
+          },
+          "https://confenge.com.br/projetos-prontos/condicoes/": {
+            "previous": "2026-12-13",
+            "current": "2026-12-18"
+          }
+        },
+        "human_review_claimed": false
+      }
     }
   ],
   "recapture_evidence": {
-    "kind": "ready-projects-plan-models-lastmod",
-    "base_commit": "5c7537999184a07b9229a67ad61114a6514c02ca",
-    "source_commit": "55bf32586be515aec1d91028467da37807b5a90d",
-    "decision_record": "docs/campaigns/2026-12-18-modelos-de-planta-por-terreno.md",
+    "kind": "structural-residential-route",
+    "base_commit": "67273a27eb7a1c6be0a7b304873e0160f05c6554",
+    "source_commit": "5cb7bc874753614ce299ec75e034ec92161e334e",
+    "decision_record": "docs/campaigns/2026-12-19-projeto-estrutural-residencial-youtube.md",
     "changed_protected_paths": [
+      "js/modules/analytics.js",
+      "script.js",
       "sitemap-index.xml",
+      "sitemap.txt",
       "sitemap.xml"
     ],
     "changed_protected_hashes": {
+      "script.js": {
+        "previous": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
+        "current": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584"
+      },
       "sitemap.xml": {
-        "previous": "bf25cff6f62f201ea66b45421ca52c3dfdf92ea266c11030a5fad77e2c9e27c7",
-        "current": "dda800aeaaa624cdafd74644e4ba2076e7c096324e75d56d8fe5f7d8e42f2253"
+        "previous": "dda800aeaaa624cdafd74644e4ba2076e7c096324e75d56d8fe5f7d8e42f2253",
+        "current": "02ec93100b34aa4c5d45e1f8d0684d8d82bcd0458515272fb7038ea88ac4af81"
+      },
+      "sitemap.txt": {
+        "previous": "e899a4b8b161264700d233c15d0b44aed3506aa391f11aaeccc8916fc3ca57db",
+        "current": "c066922f78010a5ff6eacd09c6a5ef0d51534b0faec7cbb0e2a68632e6089f21"
       },
       "sitemap-index.xml": {
-        "previous": "4a292a265ff3527afb84bb896aa8fd20093a27aecd7d700141052051dfd1949c",
-        "current": "8ec9711ee8e374635870a969d13c6f415de0ff1646797d12a42eb4b772fe756c"
-      }
-    },
-    "page_lastmod_changes": {
-      "https://confenge.com.br/projetos-prontos/": {
-        "previous": "2026-12-15",
-        "current": "2026-12-18"
+        "previous": "8ec9711ee8e374635870a969d13c6f415de0ff1646797d12a42eb4b772fe756c",
+        "current": "47481082a4f622d77b2310d486e7e42e97c873351b03feca8f5f5a9fae8fa88c"
       },
-      "https://confenge.com.br/projetos-prontos/condicoes/": {
-        "previous": "2026-12-13",
-        "current": "2026-12-18"
+      "js/modules/analytics.js": {
+        "previous": "caeeb15cba2b8b66419955b2956df020be4129b3536755fa8613937e1d81acb2",
+        "current": "9f56631c8501a7654a5fe116b5414694ff6f761dfa3ff337d3d17ac91666a877"
       }
     },
+    "added_urls": [
+      "https://confenge.com.br/projeto-estrutural-residencial/"
+    ],
     "human_review_claimed": false
   }
 }

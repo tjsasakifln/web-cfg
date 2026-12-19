@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 361
+    "expected_declared_ctas": 387
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
-    "active_capture_routes": 43,
-    "declared_ctas": 361,
+    "active_capture_routes": 44,
+    "declared_ctas": 387,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -6896,6 +6896,473 @@
           "boundary": "O envio não gera cobrança ou compromisso de contratação.",
           "event_semantics": [
             "cta_click"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/projeto-estrutural-residencial/",
+      "file": "projeto-estrutural-residencial/index.html",
+      "family_id": "structural-residential-offer",
+      "family_profile": "priced_offer",
+      "terminal_action": "capture_form",
+      "forms": [
+        {
+          "action": "/.netlify/functions/lead",
+          "cta_id": "structural-residential-submit",
+          "form_contract": "next-state/v1",
+          "profile": "service_fit_review",
+          "runtime_profile": "shared_lead_form_v1",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "submit_label": "Solicitar proposta",
+          "current_label": "Solicitar proposta",
+          "useful_next_state": "O protocolo confirma o registro da solicitação. A CONFENGE retorna para conversar sobre a necessidade e preparar a proposta.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "pre_form_value": "Conte sua necessidade e indique um canal para retorno. Você pode começar com as informações que já tiver.",
+          "pre_form_value_visible": true,
+          "field_purpose": {
+            "visible_text": "Obrigatórios: nome, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.",
+            "visible": true,
+            "required": [
+              "nome",
+              "consentimento",
+              "email_or_whatsapp"
+            ],
+            "optional": [
+              "bot-field",
+              "tema",
+              "telefone",
+              "email"
+            ]
+          },
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio. Dados usados apenas para este retorno; retenção de até 730 dias. A exclusão pode ser pedida pelos canais da Política de Privacidade , com o protocolo.",
+          "boundary_visible": true,
+          "privacy_link_visible": true,
+          "event_semantics": [
+            "lead_form_start",
+            "lead_form_submit",
+            "lead_form_success",
+            "lead_persisted"
+          ],
+          "runtime_states": {
+            "initial": "Formulário disponível com instruções, campos mínimos e limites visíveis.",
+            "validation_error": "Informe e-mail ou WhatsApp para retorno; valores preenchidos inválidos são recusados explicitamente.",
+            "turnstile_error": "Sem validação Turnstile, o servidor não grava o pedido e nenhum protocolo é emitido.",
+            "loading": "Enviando…",
+            "error": "Não foi possível registrar no servidor. Use o WhatsApp para não perder o contato — o protocolo só aparece após gravação confirmada.",
+            "success": "Após resposta persistida, exibe protocolo no próprio formulário quando data-success-inline=true; nos demais casos redireciona para a confirmação da jornada.",
+            "receipt": "lead_id ou receipt_id opaco, exibido como protocolo na confirmação."
+          },
+          "turnstile_ready": true,
+          "turnstile_token_forwarding": true,
+          "receipt_required": true,
+          "contact_constraints_ready": true,
+          "form_whatsapp_relationship": "parallel_talk_path",
+          "shared_runtime_selectors_ready": true,
+          "shared_runtime_journey_ready": true,
+          "standalone_runtime_ready": true
+        }
+      ],
+      "actions": [
+        {
+          "cta_id": "project-header",
+          "position": "header",
+          "href": "#contato-projetos",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Solicitar proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "project-header-mobile",
+          "position": "mobile-menu",
+          "href": "#contato-projetos",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Solicitar proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-hero-whatsapp",
+          "position": "hero",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-hero-form",
+          "position": "hero",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta em 3 passos",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-offer-project-simulator",
+          "position": "hero-offer",
+          "href": "/projetos-prontos/#monte-seu-projeto",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Calcular o preço",
+          "useful_next_state": "Abre o simulador residencial para escolher área, disciplinas e prazo, antes de revisar a contratação.",
+          "actual_receipt": "Simulação local; a abertura não registra pedido, pagamento ou recibo.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-offer-review-form",
+          "position": "hero-offer",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir segunda opinião",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-offer-review-whatsapp",
+          "position": "hero-offer",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20uma%20segunda%20opini%C3%A3o%20sobre%20um%20projeto%20estrutural%20que%20recebi.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "#contato-projetos",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-price-simulator",
+          "position": "price",
+          "href": "/projetos-prontos/#monte-seu-projeto",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Calcular com a minha área",
+          "useful_next_state": "Abre o simulador residencial para escolher área, disciplinas e prazo, antes de revisar a contratação.",
+          "actual_receipt": "Simulação local; a abertura não registra pedido, pagamento ou recibo.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-price-form",
+          "position": "price",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Minha obra é diferente",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-steel-frame-whatsapp",
+          "position": "topic",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20um%20projeto%20estrutural%20em%20steel%20frame.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-steel-frame-form",
+          "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-laje-trelicada-whatsapp",
+          "position": "topic",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20um%20projeto%20estrutural%20para%20uma%20casa%20com%20laje%20treli%C3%A7ada.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-laje-trelicada-form",
+          "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-casa-terrea-whatsapp",
+          "position": "topic",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20um%20projeto%20estrutural%20para%20uma%20casa%20t%C3%A9rrea.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-casa-terrea-form",
+          "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-fundacao-whatsapp",
+          "position": "topic",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20definir%20a%20funda%C3%A7%C3%A3o%20da%20minha%20casa.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-fundacao-form",
+          "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-parede-whatsapp",
+          "position": "topic",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20verificar%20se%20posso%20tirar%20uma%20parede.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-parede-form",
+          "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-muro-de-arrimo-whatsapp",
+          "position": "topic",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20um%20projeto%20de%20muro%20de%20arrimo.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-muro-de-arrimo-form",
+          "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-casa-container-whatsapp",
+          "position": "topic",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20um%20projeto%20estrutural%20para%20uma%20casa%20container.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-casa-container-form",
+          "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-contact-whatsapp",
+          "position": "form-alternative",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Prefiro o WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-contact-email",
+          "position": "form-alternative",
+          "href": "mailto:tiago.sasaki@confenge.com.br?subject=Projeto%20estrutural%20residencial",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Enviar por e-mail",
+          "useful_next_state": "Abre o cliente de e-mail com assunto e contexto para continuar o enquadramento.",
+          "actual_receipt": "Rascunho local de e-mail; não existe receipt do servidor antes do envio.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "email_click"
           ]
         }
       ]

@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 353,
-  "static_url_count": 353,
+  "url_count": 356,
+  "static_url_count": 356,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -19,7 +19,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 353,
+  "unique_paths": 356,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -288,6 +288,7 @@
     "https://confenge.com.br/projeto-eletrico/",
     "https://confenge.com.br/projeto-estrutura-metalica/",
     "https://confenge.com.br/projeto-estrutural-concreto-armado/",
+    "https://confenge.com.br/projeto-estrutural-residencial/",
     "https://confenge.com.br/projeto-hidrossanitario/",
     "https://confenge.com.br/projeto-prevencao-incendio/",
     "https://confenge.com.br/projeto-spda/",
@@ -378,7 +379,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 291,
+    "core": 294,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

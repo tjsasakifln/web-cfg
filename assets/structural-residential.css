@@ -1,0 +1,93 @@
+/* Residential structural landing page. Scoped with sl-*; base comes from pp-*. */
+.sl-hero{padding-block:clamp(.5rem,1.5vw,1.25rem) clamp(2rem,4vw,3.5rem)}
+.sl-hero__top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.6fr);gap:1rem clamp(2rem,5vw,5rem);align-items:end}
+.sl-hero h1{margin-bottom:.9rem;max-width:24ch}
+.sl-hero .pp-lead{margin:0;font-size:clamp(1.08rem,1.6vw,1.3rem)}
+.sl-hero__actions{display:grid;gap:.35rem;justify-items:stretch;text-align:center}
+.sl-hero__actions .pp-response{margin:0;font-weight:500;font-size:.92rem;color:var(--pp-muted)}
+.sl-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--pp-accent-dark);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.sl-link:hover{color:var(--pp-ink)}
+.pp-button--outline{background:#fff;color:var(--pp-accent-dark)}
+.sl-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:clamp(1.25rem,2.5vw,2rem)}
+.sl-offer{display:flex;flex-direction:column;padding:clamp(1.1rem,2vw,1.7rem);border:1px solid var(--pp-line);border-top:4px solid var(--pp-accent);background:#fff}
+.sl-offer h2{margin:0 0 .6rem;font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.2;letter-spacing:-.02em}
+.sl-offer p{margin:0 0 .8rem;color:var(--pp-ink-2);line-height:1.55}
+.sl-offer .sl-price strong{display:block;color:var(--pp-ink);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.02em}
+.sl-offer__links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin:auto 0 0!important}
+.sl-match{margin-top:1.4rem}
+.sl-match__text{min-height:3rem;margin:.7rem 0 0;line-height:1.5}
+.sl-match__link{color:var(--pp-accent-dark);font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.sl-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.sl-chips a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .9rem;border:1px solid var(--pp-line);color:var(--pp-ink);font-weight:650;font-size:.92rem;text-decoration:none}
+.sl-chips a:hover{border-color:var(--pp-accent)}
+.sl-chips a[aria-current]{border-color:var(--pp-accent);background:var(--pp-accent);color:#fff}
+.sl-hero .pp-trust{max-width:none;margin-top:1rem}
+.sl-head{max-width:760px;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.sl-head h2,.sl-faq h2,.sl-contact h2{margin:0 0 .8rem;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.sl-head p{margin:0;color:var(--pp-ink-2);font-size:1.05rem;line-height:1.6}
+.sl-price-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5vw,4rem)}
+.sl-price-grid>div{min-width:0}.sl-table-wrap{max-width:100%;overflow-x:auto}
+.sl-table{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums}
+.sl-table caption{padding-bottom:.7rem;text-align:left;font-weight:700}
+.sl-table :is(th,td){padding:.9rem .7rem;border:1px solid var(--pp-line);text-align:right;white-space:nowrap}
+.sl-table th:first-child{text-align:left}
+.sl-table thead th{background:var(--pp-ink);color:#fff}
+.sl-small{color:var(--pp-muted);font-size:.92rem;line-height:1.6}
+.sl-small a{color:var(--pp-accent-dark);text-decoration:underline}
+.sl-criteria h3{margin:0 0 .5rem;font-size:1.15rem}
+.sl-criteria ul{margin:0 0 1.4rem;padding-left:1.2rem;line-height:1.65}
+.sl-criteria p{margin:0;line-height:1.6;color:var(--pp-ink-2)}
+.sl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin:1.75rem 0 0}
+.sl-topic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:.4rem clamp(1.5rem,5vw,4rem);padding-block:clamp(1.6rem,3vw,2.5rem);border-top:1px solid var(--pp-line);scroll-margin-top:1rem}
+.sl-topic h3{grid-column:1/-1;margin:0 0 .5rem;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.2;letter-spacing:-.02em}
+.sl-topic p{margin:0 0 .8rem;line-height:1.65}
+.sl-topic ul{margin:0;padding-left:1.2rem;line-height:1.65}
+.sl-topic__scope p{margin-bottom:.3rem}
+.sl-topic__terms{color:var(--pp-muted)}
+.sl-topic .sl-topic__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;grid-column:1/-1;margin:.4rem 0 0}
+.sl-topic:target{box-shadow:-6px 0 0 -2px var(--pp-accent)}
+.sl-compare-grid,.sl-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start}
+.sl-figures{margin-top:1.25rem}
+.sl-compare{height:100%;box-sizing:border-box;padding:clamp(1.1rem,2.2vw,1.8rem);border:1px solid var(--pp-line);background:#fff}
+.sl-compare h3{margin:0 0 .8rem;font-size:1.3rem}
+.sl-compare__change{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0 0 1.2rem}
+.sl-compare__change b{margin-right:.35rem;color:var(--pp-muted);font-weight:600}
+.sl-measure{margin-bottom:1.1rem}
+.sl-measure p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;margin:0 0 .4rem}
+.sl-measure__row{display:grid;grid-template-columns:3.8rem 1fr;align-items:center;font-size:.85rem;color:var(--pp-muted);line-height:1.6}
+.sl-bar{display:block;width:100%;height:12px}
+.sl-bar__track{fill:#e3e8ea}.sl-bar__before{fill:#6b7f89}.sl-bar__after{fill:var(--pp-accent)}
+.sl-compare .sl-small{margin:0}
+.sl-faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:1rem clamp(2rem,6vw,6rem)}
+.sl-faq details{border-top:1px solid var(--pp-line)}
+.sl-faq details:last-child{border-bottom:1px solid var(--pp-line)}
+.sl-faq summary{padding:1rem 0;min-height:24px;font-weight:700;cursor:pointer}
+.sl-faq details p{margin:0 0 1.2rem;line-height:1.65;color:var(--pp-ink-2)}
+.sl-contact{background:var(--pp-soft)}
+.sl-contact__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:start}
+.sl-contact__grid>div>p{line-height:1.65}
+.sl-form{padding:clamp(1rem,2.4vw,2rem);border:1px solid var(--pp-line);background:#fff;scroll-margin-top:1rem}
+.sl-form fieldset{min-width:0;margin:0 0 1rem;padding:0;border:0}
+.sl-form legend{padding:0;margin-bottom:1rem;font-size:1.25rem;font-weight:750;line-height:1.3}
+.sl-form legend:focus{outline:0}
+.sl-form[data-brief-ready] .sl-step:not(.is-active){display:none}
+.sl-form:not([data-brief-ready]) :is(.sl-step__nav [type=button],.sl-progress){display:none}
+.sl-honeypot{position:absolute;left:-9999px}
+.sl-progress{display:flex;gap:.5rem;margin:0 0 1.2rem;padding:0;list-style:none;scroll-margin-top:1rem}
+.sl-progress li{flex:1;padding-top:.45rem;border-top:4px solid #d5dddf;color:var(--pp-muted);font-size:.85rem;font-weight:650}
+.sl-progress :is(.is-active,.is-done){border-color:var(--pp-accent);color:var(--pp-ink)}
+.sl-form .field+.field{margin-top:1rem}.sl-form .sl-fields .field{margin-top:0}
+.no-js .sl-form [type=submit]{display:none}
+.sl-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.sl-wide{grid-column:1/-1}
+.sl-form .field{margin:0;min-width:0}
+.sl-form .field label{display:block;margin-bottom:.35rem;font-weight:650}
+.sl-form .field label span{font-weight:400}
+.sl-form .field :is(input,select,textarea){width:100%;box-sizing:border-box}
+.sl-form .consent{margin:1rem 0}
+.sl-step__nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;margin:1.3rem 0 0}
+.sl-form button{font:inherit;font-weight:740;cursor:pointer}
+.sl-back{min-height:48px;padding:.5rem .8rem;border:0;background:none;color:var(--pp-accent-dark);text-decoration:underline;text-underline-offset:.22em}
+.sl-related-title{margin:0 0 1.2rem;font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.02em}
+@media(max-width:840px){.sl-hero__top,.sl-price-grid,.sl-topic,.sl-faq,.sl-contact__grid,.sl-compare-grid,.sl-figures,.sl-offers{grid-template-columns:minmax(0,1fr)}.sl-hero h1{margin-bottom:.6rem}.sl-hero .pp-eyebrow{margin-bottom:.25rem;font-size:.8rem}.sl-hero__actions .pp-response{display:none}.sl-hero .pp-lead{font-size:1rem;line-height:1.45}.sl-match__text{margin-top:.4rem;min-height:0}.sl-hero{padding-top:1rem}.sl-hero__top{gap:.7rem}.sl-offers{gap:.75rem;margin-top:.5rem}.sl-offer{padding:.75rem .9rem}.sl-offer h2{margin-bottom:.1rem;font-size:1.08rem}.sl-offer p{margin-bottom:.5rem;font-size:.95rem;line-height:1.4}.sl-offer .sl-price strong{font-size:1.35rem}.sl-offer__links .pp-button{min-height:46px}body[data-project-page="structural-residential"] :is(.nav-discovery-region,.pp-breadcrumb){display:none}}
+@media(max-width:520px){.sl-fields{grid-template-columns:minmax(0,1fr)}.sl-table{font-size:.86rem}.sl-table :is(th,td){padding:.75rem .35rem}.sl-topic__actions .pp-button,.sl-step__nav .pp-button,.sl-actions .pp-button,.sl-offer__links .pp-button{width:100%;box-sizing:border-box}}

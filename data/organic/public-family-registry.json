@@ -1,6 +1,6 @@
 {
   "schema_version": "public-family-registry-v1",
-  "as_of": "2026-11-29",
+  "as_of": "2026-12-19",
   "owner_issue": 300,
   "fail_closed": true,
   "purpose": "Declaração versionada das famílias públicas indexáveis de confenge.com.br. O gate de conversão é fail-closed: toda rota indexável varrida por _conversion_files() precisa pertencer a uma família declarada aqui, e a ação terminal declarada é conferida contra o HTML renderizado. Rota indexável sem família reprova o CI.",
@@ -1902,6 +1902,52 @@
         "declared_at": "2026-09-26",
         "owner_issue": 20260926
       }
+    },
+    {
+      "id": "structural-residential-offer",
+      "visitor_job": "Chegar de um vídeo ou de uma busca sobre estrutura de casa, reconhecer o próprio tema, comparar projeto completo e segunda opinião e pedir proposta ou calcular o preço.",
+      "profile": "priced_offer",
+      "terminal_action": "capture_form",
+      "match": {
+        "routes": [
+          "/projeto-estrutural-residencial/"
+        ]
+      },
+      "value_first_header_cta": {
+        "mode": "local_fragment_before_contact",
+        "label": "Solicitar proposta",
+        "href": "#contato-projetos",
+        "desktop_cta_id": "project-header",
+        "mobile_cta_id": "project-header-mobile",
+        "journey": "projeto",
+        "tema": "projeto estrutural residencial"
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-12-19",
+      "owner_issue": 61,
+      "debt": [],
+      "index_evidence": {
+        "substrate": "first_party_publication",
+        "not_applicable": [
+          "official_live",
+          "citable_source"
+        ],
+        "reason": "Oferta própria de projeto estrutural residencial. O preço publicado é o da disciplina estrutura, já autorizado em 12/11/2026 e lido da oferta no momento da geração. A segunda opinião segue por proposta, sem preço público.",
+        "authority": [
+          "docs/architecture/ADR-PROJECTS-001-ready-projects.md",
+          "data/corporate/intent-family-matrix.v1.json",
+          "data/projects-ready/service-offer.v1.json"
+        ],
+        "declared_at": "2026-12-19",
+        "owner_issue": 61
+      },
+      "intent_family": "projetar_revisar_compatibilizar",
+      "canonical_service_family": "engineering_projects_coordination",
+      "nucleus_id": "building_engineering_documentation"
     },
     {
       "id": "engineering-projects-commercial-architecture",
