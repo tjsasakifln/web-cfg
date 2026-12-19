@@ -1,0 +1,113 @@
+"""Contract of /projeto-estrutural-residencial/: price, offers, topics and form."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import unittest
+from urllib.parse import parse_qs, urlsplit
+
+from scripts.site import render_structural_residential as renderer
+
+ROOT = renderer.ROOT
+
+
+class StructuralResidentialPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.data = json.loads(renderer.DATA.read_text(encoding="utf-8"))
+        cls.offer = renderer.load_offer()
+        cls.target, cls.source = renderer.build()
+
+    def test_rendered_page_is_current(self) -> None:
+        self.assertEqual(self.source, self.target.read_text(encoding="utf-8"))
+
+    def test_editorial_data_never_types_a_price(self) -> None:
+        self.assertNotIn("R$", renderer.DATA.read_text(encoding="utf-8"))
+
+    def test_every_published_price_comes_from_the_authorized_offer(self) -> None:
+        expected = {
+            renderer.brl(renderer.structural_price_cents(area, days, self.offer))
+            for area in (*renderer.TABLE_AREAS, self.offer["pricing"]["areaMin"])
+            for days in renderer.TABLE_DAYS
+        }
+        rate = next(d for d in self.offer["pricing"]["disciplines"] if d["id"] == "estrutura")["rateCents"]
+        expected.add(renderer.brl(rate))
+        found = set(re.findall(r"R\$ [\d.]+,\d{2}", self.source))
+        self.assertTrue(found)
+        self.assertLessEqual(found, expected)
+
+    def test_price_rule_matches_the_offer_formula(self) -> None:
+        self.assertEqual(129000, renderer.structural_price_cents(100, 90, self.offer))
+        self.assertEqual(129000, renderer.structural_price_cents(50, 90, self.offer))
+        self.assertEqual(277350, renderer.structural_price_cents(200, 60, self.offer))
+        self.assertEqual(167700, renderer.structural_price_cents(70, 30, self.offer))
+        self.assertEqual(451500, renderer.structural_price_cents(200, 15, self.offer))
+
+    def test_unauthorized_offer_cannot_be_rendered(self) -> None:
+        original = renderer.OFFER
+        broken = json.loads(original.read_text(encoding="utf-8"))
+        broken["authorization"]["publicPrices"] = False
+
+        class Stub:
+            @staticmethod
+            def read_text(encoding: str) -> str:
+                return json.dumps(broken)
+
+        renderer.OFFER = Stub()
+        try:
+            with self.assertRaises(ValueError):
+                renderer.load_offer()
+        finally:
+            renderer.OFFER = original
+
+    def test_first_fold_has_two_offers_and_a_direct_whatsapp(self) -> None:
+        hero = self.source.split('class="pp-hero sl-hero"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(2, hero.count('<article class="sl-offer"'))
+        self.assertIn("Projeto estrutural completo com ART", hero)
+        self.assertIn("Segunda opinião estrutural", hero)
+        self.assertLess(hero.index("https://wa.me/"), hero.index("sl-offers"))
+
+    def test_second_opinion_has_no_invented_price(self) -> None:
+        card = self.source.split('id="oferta-revisao"', 1)[1].split("</article>", 1)[0]
+        self.assertNotIn("R$", card)
+        self.assertIn("Preço por proposta", card)
+
+    def test_each_topic_has_anchor_whatsapp_and_form_context(self) -> None:
+        for topic in self.data["topics"]:
+            with self.subTest(topic=topic["id"]):
+                block = self.source.split(f'<article class="sl-topic" id="{topic["id"]}"', 1)[1].split("</article>", 1)[0]
+                link = html.unescape(re.search(r'href="(https://wa\.me/[^"]+)"', block).group(1))
+                self.assertIn(topic["whatsapp"], parse_qs(urlsplit(link).query)["text"][0])
+                self.assertIn(f'data-brief-topic="{topic["id"]}"', block)
+                self.assertIn(f'href="#{topic["id"]}"', self.source)
+
+    def test_form_keeps_the_shared_contract_and_three_steps(self) -> None:
+        form = self.source.split('id="formulario-contato"', 1)[1].split("</form>", 1)[0]
+        self.assertEqual(3, form.count("<fieldset"))
+        names = set(re.findall(r'\bname="([^"]+)"', form))
+        self.assertLessEqual(
+            {n for n in names if not n.startswith("data")},
+            {"diagnostico-confenge", "offer_id", "terms_id", "form-name", "estagio", "jornada", "asset_id",
+             "source_asset_id", "route_family", "cta_id", "origem", "landing_page", "tema", "mensagem", "bot-field",
+             "nome", "telefone", "email", "consentimento"},
+        )
+        for control in re.findall(r"<(?:input|select|textarea)\b[^>]*data-brief=[^>]*>", form):
+            self.assertNotIn(" name=", control)
+
+    def test_comparisons_are_calculated_and_labelled(self) -> None:
+        self.assertEqual(-51, renderer.change_percent(5.0, 3.5, 2))
+        self.assertEqual(-76, renderer.change_percent(5.0, 3.5, 4))
+        self.assertEqual(-49, renderer.change_percent(40, 50, -3))
+        self.assertEqual(25, renderer.change_percent(40, 50, 1))
+        for text in ("51% a menos", "76% a menos", "49% a menos", "25% a mais"):
+            self.assertIn(text, self.source)
+        self.assertEqual(4, self.source.count("Exemplo demonstrativo."))
+
+    def test_no_testimonial_or_registry_number_is_published(self) -> None:
+        self.assertNotRegex(self.source.lower(), r"depoimento|cliente satisfeito|crea[-/ ]?sc?\s*n?[º°]?\s*\d")
+
+
+if __name__ == "__main__":
+    unittest.main()

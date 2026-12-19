@@ -5,7 +5,7 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "scanned": 355,
+        "scanned": 356,
         "pages_with_hits": 0,
         "error_count": 0
       }
@@ -14,7 +14,7 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "sitemap_locs": 355
+        "sitemap_locs": 356
       }
     },
     "brand_shell": {
@@ -710,7 +710,7 @@
         }
       ],
       "stats": {
-        "scanned": 355,
+        "scanned": 356,
         "onpage_capture_scanned": 5,
         "journeys": [
           "contrato",
@@ -719,16 +719,16 @@
         ],
         "profiles": {
           "service_pillar": 13,
-          "priced_offer": 13,
+          "priced_offer": 14,
           "commercial_content": 321,
           "trust_or_legal": 8
         },
         "main_cta": {
-          "covered": 347,
-          "total": 347,
+          "covered": 348,
+          "total": 348,
           "coverage": 1.0,
           "exempt": 8,
-          "public_scanned": 355
+          "public_scanned": 356
         },
         "on_page_capture": {
           "covered": 13,
@@ -736,13 +736,13 @@
           "coverage": 1.0
         },
         "priced_offer_capture": {
-          "covered": 13,
-          "total": 13,
+          "covered": 14,
+          "total": 14,
           "coverage": 1.0
         },
         "capture_route_channels": {
-          "covered": 43,
-          "total": 43,
+          "covered": 44,
+          "total": 44,
           "coverage": 1.0,
           "exemptions": [
             {
@@ -760,13 +760,13 @@
         "family_registry": {
           "path": "data/organic/public-family-registry.json",
           "schema_version": "public-family-registry-v1",
-          "families": 73,
+          "families": 74,
           "fail_closed": true,
           "undeclared_routes": 0
         },
         "terminal_action": {
-          "covered": 347,
-          "total": 347,
+          "covered": 348,
+          "total": 348,
           "coverage": 1.0,
           "exempt_trust_or_legal": 8,
           "registered_debt": 0
@@ -1427,6 +1427,13 @@
         },
         {
           "gate": "archetype_editorial_ready",
+          "path": "projeto-estrutural-residencial/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=structural-residential-offer 1/1 sampled pages fail: /projeto-estrutural-residencial/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
           "path": "como-trabalhamos/index.html",
           "reason": "archetype_public_safe_failed",
           "excerpt": "family=engineering-projects-commercial-architecture 1/6 sampled pages fail: abandoned entity in visible copy: 'AVCB'",
@@ -1624,9 +1631,9 @@
       ],
       "stats": {
         "schema": "indexation-evidence-v1",
-        "families": 73,
+        "families": 74,
         "archetype_ready": 14,
-        "archetype_not_ready": 59,
+        "archetype_not_ready": 60,
         "materially_rejected": [],
         "materially_rejected_blocking": [],
         "materially_rejected_debt_tracked": [],
@@ -2270,6 +2277,16 @@
             "blocking": [
               "answer_first",
               "specific_value"
+            ],
+            "material": []
+          },
+          "structural-residential-offer": {
+            "ready": false,
+            "sample": [
+              "/projeto-estrutural-residencial/"
+            ],
+            "blocking": [
+              "caveats_preserved"
             ],
             "material": []
           },
@@ -3525,9 +3542,9 @@
       ],
       "stats": {
         "schema": "indexation-evidence-v1",
-        "scanned": 481,
+        "scanned": 482,
         "noindex": 126,
-        "instance_index_ready": 204,
+        "instance_index_ready": 205,
         "index_ready_but_noindex": [],
         "indexable_without_evidence": 151,
         "indexable_publication_holds": [],

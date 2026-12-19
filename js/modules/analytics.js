@@ -56,6 +56,7 @@
     '/edificacoes/': 'engineering-projects-buildings',
     '/terceirizacao-projetos-engenharia/': 'engineering-projects-outsourcing',
     '/projeto-estrutural-concreto-armado/': 'structural-project-concrete',
+    '/projeto-estrutural-residencial/': 'structural-project-residential',
     '/projeto-estrutura-metalica/': 'structural-project-steel',
     '/projeto-eletrico/': 'installation-project-electrical',
     '/projeto-hidrossanitario/': 'installation-project-hydrosanitary',

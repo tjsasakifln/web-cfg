@@ -108,6 +108,7 @@
     "/engenharia-condominios/": "Engenharia para condomínios",
     "/terceirizacao-projetos-engenharia/": "Terceirização de projetos",
     "/projeto-estrutural-concreto-armado/": "Projeto estrutural em concreto armado",
+    "/projeto-estrutural-residencial/": "Projeto estrutural residencial",
     "/projeto-estrutura-metalica/": "Projeto de estrutura metálica",
     "/projeto-eletrico/": "Projeto elétrico",
     "/projeto-hidrossanitario/": "Projeto hidrossanitário",
@@ -882,6 +883,11 @@
       "exact": true
     },
     {
+      "prefix": "/projeto-estrutural-residencial/",
+      "parent": "/projetos/estruturas/",
+      "exact": true
+    },
+    {
       "prefix": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "exact": true
@@ -1205,6 +1211,10 @@
     },
     {
       "prefix": "/terceirizacao-projetos-engenharia/",
+      "href": "/projetos/"
+    },
+    {
+      "prefix": "/projeto-estrutural-residencial/",
       "href": "/projetos/"
     },
     {

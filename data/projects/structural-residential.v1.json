@@ -1,0 +1,171 @@
+{
+  "schema": "confenge.structural-residential-page/1",
+  "decision_state": "EXECUTE_NOW",
+  "price_authority": "data/projects-ready/service-offer.v1.json",
+  "price_note": "Nenhum preço é escrito neste arquivo. O gerador calcula os valores a partir da oferta autorizada, disciplina estrutura. A segunda opinião estrutural não tem preço público autorizado e segue por proposta.",
+  "page": {
+    "id": "structural-residential",
+    "route": "/projeto-estrutural-residencial/",
+    "parent": "/projetos/estruturas/",
+    "breadcrumb": "Projeto estrutural residencial",
+    "title": "Projeto estrutural residencial: preço e prazo",
+    "description": "Projeto estrutural de casa com ART, preço por m² e prazo definidos, ou segunda opinião sobre o projeto que você recebeu. Fale direto com a engenharia.",
+    "service_type": "Projeto estrutural residencial",
+    "whatsapp_context": "projeto estrutural residencial",
+    "published_at": "2026-12-19",
+    "modified_at": "2026-12-19",
+    "eyebrow": "Projeto estrutural",
+    "h1": "Projeto estrutural residencial, do cálculo à ART",
+    "lead": "Vigas, pilares, lajes e fundação calculados para a sua casa e o seu terreno. Se você já tem um projeto, revisamos antes da obra.",
+    "response_note": "Retorno em até 2 dias úteis."
+  },
+  "default_match": {
+    "label": "Veio de um vídeo?",
+    "text": "Vá direto ao seu tema."
+  },
+  "needs": [
+    {"id": "projeto", "label": "Projeto estrutural novo"},
+    {"id": "revisao", "label": "Segunda opinião sobre um projeto"},
+    {"id": "existente", "label": "Reforma ou estrutura existente"}
+  ],
+  "phases": [
+    "Ainda estou planejando",
+    "Tenho o projeto de arquitetura",
+    "Tenho o projeto estrutural",
+    "A obra já começou",
+    "A construção já existe"
+  ],
+  "topics": [
+    {
+      "id": "steel-frame",
+      "chip": "Steel frame",
+      "subject": "steel frame",
+      "keywords": ["steel"],
+      "need": "projeto",
+      "title": "Casa em steel frame: a parede também é estrutura",
+      "body": "Os perfis leves de aço levam o peso e o vento até a fundação. Por isso, abrir uma janela maior ou mudar uma parede de lugar também muda o cálculo.",
+      "items": ["Perfis e espaçamento dos montantes", "Travamento contra o vento e ancoragens", "Fundação e encontro com as instalações"],
+      "terms": "Preço e prazo na proposta, conforme a arquitetura e o fornecedor do sistema.",
+      "whatsapp": "Quero um projeto estrutural em steel frame."
+    },
+    {
+      "id": "laje-trelicada",
+      "chip": "Laje treliçada",
+      "subject": "laje treliçada com isopor",
+      "keywords": ["laje", "isopor", "trelicada"],
+      "need": "projeto",
+      "title": "Laje treliçada com isopor: quem trabalha é o aço com o concreto",
+      "body": "O isopor ocupa o espaço onde o concreto pouco ajudaria. A resistência vem das vigotas, da armadura e da capa, e o vão decide quase tudo.",
+      "items": ["Sentido das vigotas e altura da laje", "Armadura adicional e capa de concreto", "Escoramento e cargas que chegam às vigas"],
+      "terms": "Na casa nova, a laje faz parte do projeto estrutural completo, com o preço por m² desta página.",
+      "whatsapp": "Quero um projeto estrutural para uma casa com laje treliçada."
+    },
+    {
+      "id": "casa-terrea",
+      "chip": "Casa térrea",
+      "subject": "casa térrea",
+      "keywords": ["casa-terrea", "terrea", "planta-de-casa", "quartos"],
+      "need": "projeto",
+      "title": "Casa térrea: a planta boa é a que também fecha na estrutura",
+      "body": "Mesmo sem segundo andar, vãos de sala, caixa-d’água, telhado e solo mudam vigas e fundação. Resolver isso no desenho evita decidir no canteiro.",
+      "items": ["Posição de pilares e vigas junto com a planta", "Fundação conforme os dados do solo", "Pranchas para o construtor orçar e executar"],
+      "terms": "Preço por m² desta página, com contratação online para as casas que atendem aos critérios.",
+      "whatsapp": "Quero um projeto estrutural para uma casa térrea."
+    },
+    {
+      "id": "fundacao",
+      "chip": "Fundação",
+      "subject": "fundação da casa",
+      "keywords": ["sapata", "estaca", "fundac", "predios", "santos", "recalque"],
+      "need": "projeto",
+      "title": "Sapata ou estaca? O solo responde antes do orçamento",
+      "body": "Duas casas iguais podem pedir fundações diferentes. A sondagem mostra a resistência em cada profundidade, e o cálculo compara as opções para o seu terreno.",
+      "items": ["Leitura da sondagem e das cargas da casa", "Tipo, dimensão e profundidade da fundação", "Detalhes de armação para execução"],
+      "terms": "Na casa nova, a fundação faz parte do projeto estrutural completo. A sondagem é contratada à parte.",
+      "whatsapp": "Quero definir a fundação da minha casa."
+    },
+    {
+      "id": "parede",
+      "chip": "Tirar uma parede",
+      "subject": "retirada de parede",
+      "keywords": ["parede"],
+      "need": "existente",
+      "title": "Antes de tirar a parede, descubra o que ela segura",
+      "body": "Em prédios de alvenaria estrutural, a parede é o apoio da laje de cima. A verificação identifica o sistema e define se a abertura é possível e qual reforço ela pede.",
+      "items": ["Identificação do sistema construtivo", "Verificação da abertura e do reforço", "Documento técnico e ART para apresentar ao condomínio"],
+      "terms": "Preço e prazo na proposta, conforme os projetos existentes e a visita necessária.",
+      "whatsapp": "Quero verificar se posso tirar uma parede."
+    },
+    {
+      "id": "muro-de-arrimo",
+      "chip": "Muro de arrimo",
+      "subject": "muro de arrimo",
+      "keywords": ["muro", "arrimo"],
+      "need": "projeto",
+      "title": "Muro de arrimo: a água pesa tanto quanto a terra",
+      "body": "O muro precisa resistir ao empurrão do solo sem tombar, deslizar ou afundar. Sem drenagem, a água acumulada soma um esforço que o muro não foi feito para receber.",
+      "items": ["Altura, tipo de muro e fundação", "Estabilidade e armadura", "Drenagem atrás do muro"],
+      "terms": "Preço e prazo na proposta, conforme a altura, o solo e o que está próximo do muro.",
+      "whatsapp": "Quero um projeto de muro de arrimo."
+    },
+    {
+      "id": "casa-container",
+      "chip": "Casa container",
+      "subject": "casa container",
+      "keywords": ["container"],
+      "need": "projeto",
+      "title": "Casa container: cada corte tira uma parte da estrutura",
+      "body": "As chapas laterais ajudam a caixa a ficar rígida. Portas, janelas e módulos unidos pedem reforços calculados, além de apoios nos pontos certos.",
+      "items": ["Reforço das aberturas e da união de módulos", "Apoios, fundação e ancoragem", "Encontro com isolamento e instalações"],
+      "terms": "Preço e prazo na proposta, conforme os módulos e os recortes.",
+      "whatsapp": "Quero um projeto estrutural para uma casa container."
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "vao",
+      "title": "Mudar o apoio da laje",
+      "before_label": "Vão de 5,00 m",
+      "after_label": "Vão de 3,50 m",
+      "before": 5.0,
+      "after": 3.5,
+      "measures": [
+        {"label": "Momento na vigota", "exponent": 2},
+        {"label": "Deformação da vigota", "exponent": 4}
+      ],
+      "note": "Mesma carga e mesma vigota, biapoiada. A mudança leva carga a outras vigas, que são verificadas no mesmo projeto."
+    },
+    {
+      "id": "altura",
+      "title": "Aumentar a altura da viga",
+      "before_label": "Viga de 40 cm",
+      "after_label": "Viga de 50 cm",
+      "before": 40,
+      "after": 50,
+      "measures": [
+        {"label": "Deformação da viga", "exponent": -3},
+        {"label": "Volume de concreto", "exponent": 1}
+      ],
+      "note": "Mesma largura, mesmo vão e mesma carga, em regime elástico. O projeto compara o ganho de rigidez com o concreto a mais e o pé-direito."
+    }
+  ],
+  "figures": [
+    {"asset": "viga-armada", "height": 534, "alt": "Encontro de pilar e viga de concreto armado, com as barras longitudinais e os estribos da viga expostos", "title": "Viga e pilar em corte", "caption": "As barras e os estribos que a prancha precisa mostrar ao armador."},
+    {"asset": "laje-trelicada", "height": 400, "alt": "Corte de laje treliçada com vigotas, blocos de isopor, armadura e capa de concreto", "title": "Laje treliçada em corte", "caption": "Vigotas, enchimento de isopor e capa de concreto."}
+  ],
+  "faq": [
+    {"q": "O preço inclui a ART?", "a": "Sim. O projeto estrutural contratado online inclui a ART ou RRT de elaboração, as pranchas em PDF e DWG e duas rodadas de ajustes consolidados antes da conclusão."},
+    {"q": "Preciso ter o projeto de arquitetura?", "a": "O cálculo parte de uma arquitetura definida. Se você ainda não tem, pode contratar a arquitetura junto, no mesmo simulador e com um prazo só."},
+    {"q": "Preciso de sondagem?", "a": "A fundação depende de dados suficientes do solo. A sondagem é contratada à parte, e você pode pedir o orçamento do projeto antes de fazê-la."},
+    {"q": "Vocês atendem a minha cidade?", "a": "O projeto é desenvolvido a distância para obras em todo o Brasil. Antes do início, confirmamos o local, a documentação e as exigências profissionais da região."},
+    {"q": "O que recebo na segunda opinião?", "a": "Um relatório com a prancha, a revisão, a evidência e a prioridade de cada ponto, e a recomendação do que corrigir ou perguntar ao autor do projeto."}
+  ],
+  "related": [
+    {"route": "/projeto-estrutural-concreto-armado/", "label": "Sistema", "title": "Projeto estrutural em concreto armado"},
+    {"route": "/projeto-de-fundacoes/", "label": "Fundações", "title": "Projeto de fundações"},
+    {"route": "/reforco-estrutural/", "label": "Estrutura existente", "title": "Projeto de reforço estrutural"},
+    {"route": "/laudo-estrutural/", "label": "Estrutura existente", "title": "Laudo estrutural"},
+    {"route": "/conteudos/como-ler-projeto-estrutural/", "label": "Leitura", "title": "Como ler um projeto estrutural"},
+    {"route": "/conteudos/fundacao-de-casa-qual-escolher/", "label": "Leitura", "title": "Fundação de casa: qual escolher"}
+  ]
+}
