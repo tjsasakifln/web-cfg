@@ -128,15 +128,15 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
 <p class="pp-lead">{esc(page['lead'])}</p>
 <p class="sl-match__text"><strong data-topic-match-label>{esc(default['label'])}</strong> <a class="sl-match__link" href="#temas" data-topic-match-link>{esc(default['text'])}</a></p></div>
 <div class="sl-hero__actions">{_whatsapp(page, GENERIC_MESSAGE, "Falar no WhatsApp", cta="hero-whatsapp", position="hero", css="pp-button sl-wa")}
-{_form_cta(page, "Pedir proposta em 3 passos", cta="hero-form", position="hero", css="sl-link", need="projeto")}
+{_form_cta(page, "Pedir proposta em 3 passos", cta="hero-form", position="hero", css="sl-link", need="")}
 <p class="pp-response">{esc(page['response_note'])}</p></div></div>
 <div class="sl-offers">
 <article class="sl-offer" aria-labelledby="oferta-projeto"><h2 id="oferta-projeto">Projeto completo com ART</h2>
-<p class="sl-price"><strong>{brl(discipline['rateCents'])}/m²</strong> <span>em {pricing['deadlineMax']} dias, com mínimo de {brl(minimum)}</span></p>
-<p>Casa nova em sistema convencional, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos. Em menos tempo, até {pricing['deadlineMin']} dias, o preço sobe.</p>
-<p class="sl-offer__links"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="offer-project-simulator", position="hero-offer")}>Calcular o preço</a><a class="sl-link" href="#preco-e-prazo">Ver condições</a></p></article>
+<p class="sl-price" data-rate-price><strong>A partir de {brl(discipline['rateCents'])}/m²</strong> <span>em {pricing['deadlineMax']} dias, com mínimo de {brl(minimum)}</span></p>
+<p data-rate-scope>Casa nova em sistema convencional, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos. Em menos tempo, até {pricing['deadlineMin']} dias, o preço sobe.</p>
+<p class="sl-offer__links"><a class="pp-button" data-rate-cta href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="offer-project-simulator", position="hero-offer")}>Calcular o preço</a><a class="sl-link" href="#preco-e-prazo">Ver condições</a></p></article>
 <article class="sl-offer" aria-labelledby="oferta-revisao"><h2 id="oferta-revisao">Segunda opinião estrutural</h2>
-<p class="sl-price"><strong>Preço por proposta</strong> <span>conforme as pranchas e a fase da obra</span></p>
+<p class="sl-price"><strong>Preço por proposta</strong> <span>com prazo combinado, conforme as pranchas e a fase da obra</span></p>
 <p>Para quem já tem as pranchas. Você recebe um relatório com os pontos a corrigir e a prioridade de cada um.</p>
 <p class="sl-offer__links">{_form_cta(page, "Pedir segunda opinião", cta="offer-review-form", position="hero-offer", css="pp-button pp-button--outline", need="revisao", tema="segunda opinião estrutural")}{_whatsapp(page, REVIEW_MESSAGE, "Falar no WhatsApp", cta="offer-review-whatsapp", position="hero-offer", css="sl-link", tema="segunda opinião estrutural")}</p></article>
 </div>
@@ -163,7 +163,7 @@ def _price_section(data: dict[str, Any], offer: dict[str, Any]) -> str:
 <h3>Para qual casa vale este preço</h3><ul><li>Casa nova para uma família, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos</li><li>Sistema construtivo convencional, como concreto armado e alvenaria</li><li>Terreno plano ou com declive suave</li></ul>
 <p>Steel frame, container, contenção, subsolo, piscina e reforma recebem proposta própria, com o escopo da sua obra.</p>
 <h3 id="criterios-revisao">Quando pedir a segunda opinião</h3><ul><li>Você tem as pranchas da estrutura, mesmo sem o memorial de cálculo</li><li>A obra ainda não começou ou já está em andamento</li><li>Você quer saber o que perguntar ao autor, que continua responsável pelo projeto</li></ul></div></div>
-<p class="sl-actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="price-simulator", position="price")}>Calcular com a minha área</a>{_form_cta(page, "Minha obra é diferente", cta="price-form", position="price", css="sl-link", need="projeto")}</p>
+<p class="sl-actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="price-simulator", position="price")}>Calcular com a minha área</a>{_form_cta(page, "Minha obra é diferente", cta="price-form", position="price", css="sl-link", need="")}</p>
 </div></section>'''
 
 

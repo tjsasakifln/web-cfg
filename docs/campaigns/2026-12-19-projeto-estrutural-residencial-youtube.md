@@ -13,7 +13,7 @@ Quem assistiu a um vídeo sobre steel frame, laje, fundação ou reforma chega c
 | Recomendação | Entrega |
 |---|---|
 | Continuidade com o vídeo | `/projeto-estrutural-residencial/`, com sete temas em âncoras. `utm_content` escolhe o tema, a mensagem e o campo do formulário. |
-| Oferta e preço de entrada | Duas ofertas na abertura. O projeto completo mostra preço por m², mínimo, prazo e critérios lidos de `data/projects-ready/service-offer.v1.json`. A segunda opinião mostra entrega e critérios e segue por proposta. Temas fora da tarifa por m² avisam isso na abertura. |
+| Oferta e preço de entrada | Duas ofertas na abertura. O projeto completo mostra preço por m², mínimo, prazo e critérios lidos de `data/projects-ready/service-offer.v1.json`. A segunda opinião mostra entrega e critérios e segue por proposta. Nos temas fora da tarifa por m², a abertura troca o valor por "Preço por proposta". |
 | Contato sem fricção | WhatsApp direto com mensagem do tema e formulário de três passos. |
 | Prova técnica | Dois comparativos calculados, duas figuras 3D, um projeto demonstrativo e a linha de credenciais do registro. |
 | Links nos vídeos | Links completos abaixo, para descrição e comentário fixado. |

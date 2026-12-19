@@ -46,21 +46,36 @@ const wa = (page, selector) => page.$eval(selector, link => new URL(link.href).s
 const label = page => page.$eval('[data-topic-match-label]', node => node.textContent);
 
 try {
-  // Steel frame video on a phone: the fold says it is priced by proposal.
+  // Steel frame video on a phone: the rate per m² does not apply, so the first
+  // card shows the proposal route instead of the amount.
   let page = await open('?utm_source=youtube&utm_medium=video&utm_content=steel-frame-longo');
-  assert.equal(await label(page), 'Você veio do vídeo sobre steel frame. O preço sai por proposta.');
+  assert.equal(await label(page), 'Você veio do vídeo sobre steel frame.');
   assert.match(await wa(page, '.sl-hero__actions .sl-wa'), /Vi o vídeo de vocês sobre steel frame\./);
   assert.match(await wa(page, 'a[data-cta-id$="offer-review-whatsapp"]'), /steel frame\. Quero uma segunda opinião/);
   const prices = await page.$$eval('.sl-offer .sl-price strong', nodes => nodes.map(n => n.getBoundingClientRect().bottom));
   assert.equal(prices.length, 2);
+  const rateCard = () => page.$eval('.sl-offer', card => card.textContent);
+  assert.match(await rateCard(), /Preço por proposta/);
+  assert.doesNotMatch(await rateCard(), /R\$/);
+  assert.equal(await page.$eval('[data-rate-cta]', a => a.getAttribute('href')), '#formulario-contato');
   assert.ok(prices.every(bottom => bottom <= 812), `both offers in the phone fold: ${prices}`);
 
   // A topic opened by its anchor replaces the context without claiming a video.
   await page.evaluate(() => { location.hash = '#muro-de-arrimo'; });
   await page.waitForFunction(() => document.querySelector('[data-topic-link="muro-de-arrimo"]').hasAttribute('aria-current'));
-  assert.equal(await label(page), 'Seu tema: muro de arrimo. O preço sai por proposta.');
+  assert.equal(await label(page), 'Seu tema: muro de arrimo.');
   assert.doesNotMatch(await wa(page, '.sl-hero__actions .sl-wa'), /vídeo/);
   assert.equal(await page.$eval('[name="tema"]', n => n.value), 'muro de arrimo');
+
+  // A conventional topic brings the published rate and its simulator back.
+  await page.evaluate(() => { location.hash = '#casa-terrea'; });
+  await page.waitForFunction(() => /A partir de R\$/.test(document.querySelector('.sl-offer').textContent));
+  assert.match(await page.$eval('[data-rate-cta]', a => a.getAttribute('href')), /^\/projetos-prontos\//);
+
+  // A general button keeps the service of the topic that brought the visitor.
+  page = await open('?utm_source=youtube&utm_content=tirar-parede-longo');
+  await page.click('a[data-cta-id$="hero-form"]');
+  assert.equal(await page.$eval('#brief-need', n => n.value), 'existente');
 
   // Three steps: click, Enter, back, validation, then one request.
   page = await open('?utm_source=youtube&utm_content=laje-de-isopor-longo');

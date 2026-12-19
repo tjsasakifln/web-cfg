@@ -16,7 +16,7 @@ export function readTopics(root) {
     keywords: (node.dataset.topicKeywords || '').split(' ').filter(Boolean),
     message: node.dataset.topicMessage,
     ownProposal: 'topicOwnProposal' in node.dataset,
-    label: node.querySelector('h3')?.textContent || '',
+    terms: node.querySelector('.sl-topic__terms')?.textContent || '',
   }));
 }
 
@@ -83,19 +83,39 @@ export function initStructuralResidential(doc, win) {
     link.href = `${WHATSAPP}?text=${encodeURIComponent(whatsappMessage(topic, video, request))}`;
   };
 
+  // The rate per m² covers conventional new houses. For any other topic the
+  // first card shows that topic's own terms instead of a price it cannot use.
+  const rate = ['price', 'scope', 'cta'].map(part => doc.querySelector(`[data-rate-${part}]`));
+  const [ratePrice, rateScope, rateCta] = rate;
+  const original = { nodes: rate.map(node => node.innerHTML), href: rateCta.getAttribute('href'), ctaId: rateCta.dataset.ctaId };
+  function applyRate(topic) {
+    rate.forEach((node, index) => { node.innerHTML = original.nodes[index]; });
+    rateCta.setAttribute('href', original.href);
+    rateCta.dataset.ctaId = original.ctaId;
+    if (!topic?.ownProposal) return;
+    ratePrice.querySelector('strong').textContent = 'Preço por proposta';
+    ratePrice.querySelector('span').textContent = `para ${topic.subject}`;
+    rateScope.textContent = topic.terms;
+    rateCta.textContent = 'Pedir proposta';
+    rateCta.setAttribute('href', '#formulario-contato');
+    rateCta.dataset.ctaId = `${form.dataset.assetId}-offer-project-form`;
+  }
+
   // First fold and direct channels. Only the video's own topic is announced as
   // "your video"; a topic opened by its anchor is just the topic being read.
   function applyTopic(topic) {
     const seen = fromVideo && (!topic || topic === videoTopic);
     if (topic) {
       const intro = seen ? `Você veio do vídeo sobre ${topic.subject}.` : `Seu tema: ${topic.subject}.`;
-      doc.querySelector('[data-topic-match-label]').textContent = topic.ownProposal ? `${intro} O preço sai por proposta.` : intro;
+      doc.querySelector('[data-topic-match-label]').textContent = intro;
       const matchLink = doc.querySelector('[data-topic-match-link]');
       matchLink.textContent = 'Veja o que o projeto define.';
       matchLink.href = `#${topic.id}`;
       topicSelect.value = topic.id;
       needSelect.value = topic.need;
       syncTema();
+      applyRate(topic);
+      doc.querySelector('a[data-event-name="project_cta_click"][data-cta-position="hero"]').dataset.tema = topic.subject;
     }
     doc.querySelectorAll('[data-topic-link]').forEach(chip => {
       if (chip.dataset.topicLink === topic?.id) chip.setAttribute('aria-current', 'true');
@@ -118,7 +138,8 @@ export function initStructuralResidential(doc, win) {
   topicSelect.addEventListener('change', syncTema);
 
   doc.querySelectorAll('[data-brief-need]').forEach(link => link.addEventListener('click', () => {
-    needSelect.value = link.dataset.briefNeed;
+    // A general button keeps the service already chosen for the topic.
+    if (link.dataset.briefNeed) needSelect.value = link.dataset.briefNeed;
     if (link.dataset.briefTopic) topicSelect.value = link.dataset.briefTopic;
     syncTema();
     show(1, false);
