@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-17T12:02:59.707Z",
-  "measured_on": "2026-12-17",
-  "commit_sha": "e5ce1be72c335bcec3362545e4cc1ceffde8f53d",
+  "measured_at": "2026-12-19T04:48:12.106Z",
+  "measured_on": "2026-12-19",
+  "commit_sha": "a5dcad0b853c66264a1b753a804ec45f7e944c85",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -26,14 +26,16 @@
     "assets/figures3d/laje-trelicada-840.webp": "b2429b904b675f13e4878484f0ccfe73b01ed5c975f393bf6154122fc296b07f",
     "assets/home-10x.css": "dd2dc598121e4964d1a27be8004c031c96e08f518c30f53290414e24a0d1f5c1",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
-    "assets/js/ready-project-services.mjs": "b97810a1dff7982bfcf03fb3c24dc32ba43b0e0b25505ef9f0f1981e216bc495",
+    "assets/js/ready-project-services.mjs": "9b180f04e79ac9ffafe631a0ff7ffd3b219ce2cf199301ea11fa1b293dfb9f97",
+    "assets/js/structural-residential.mjs": "51a555c58c3bbc2433c2ed101f62d1a0d625d3812b93fbf073fa2dc824ca49ce",
     "assets/project-practices.css": "b30fa84e9f77d8890abec2f361e02abbb3248739fe92d06eeca84217f53e125a",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-wide.svg": "c500e4c6b5fdfb13f8748b1d0d65e925d0277d115034f2c60d2bf5b6b63ac361",
-    "assets/ready-projects.css": "9df6a685f8576279ecace667ec0a961e2dda4e098529824952100bc28f526d40",
+    "assets/ready-projects.css": "99572d2dbacc9745ea10f79dd30cd605af7c50ee78d799bfc95dfb3678653142",
     "assets/report-capture.css": "669b93f113f417ba6a8175d9d0ab0dd846a19e991245ad9f2f1ebea48d8c0552",
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
+    "assets/structural-residential.css": "975a6189f50f43bbb67828e4584f5b976489a56b590918875cfce4c9c0baa213",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "avaliacao-imoveis-urbanos/index.html": "63d2cac0c78067d15162d88e6da7c3a62ab2062517343938676caf6793484979",
@@ -66,9 +68,10 @@
     "index.html": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "11743608f289b7bd8f71bf7e9e5431edca6aa9addb6c2cc2af1eaa10792a996f",
-    "projetos-prontos/index.html": "dc28966ff15a050c9defd98741bb1d39851c48fc4e8482f6ed4fa20b4114723f",
+    "projeto-estrutural-residencial/index.html": "198ad3e5414c22e3491b8807504daf223b15395fbc4d9cc706a86ff0b34ecf40",
+    "projetos-prontos/index.html": "6871925772151c47bc5d1bb9a5798d27f39a45b86bf88eb9c405856056421956",
     "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
-    "script.js": "98d3d65c5af1ffac0f01df93328aacba724b0eb85d063ffda9e11303034edf7c",
+    "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
@@ -127,7 +130,7 @@
     {
       "route": "/",
       "html_sha256": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -333,7 +336,7 @@
     {
       "route": "/avaliacao-imoveis-urbanos/",
       "html_sha256": "63d2cac0c78067d15162d88e6da7c3a62ab2062517343938676caf6793484979",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -521,7 +524,7 @@
     {
       "route": "/conteudos/laudo-de-reforma/",
       "html_sha256": "378622b32216ec2b9535ed17c4302b29e74b484848439d7d033041bc3e0d647c",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -707,9 +710,195 @@
       }
     },
     {
+      "route": "/projeto-estrutural-residencial/",
+      "html_sha256": "198ad3e5414c22e3491b8807504daf223b15395fbc4d9cc706a86ff0b34ecf40",
+      "measured_on": "2026-12-19",
+      "viewports": {
+        "1366x768": {
+          "viewport": "1366x768",
+          "roles": {
+            "eyebrow": {
+              "selector": ".eyebrow",
+              "box": {
+                "top": 200,
+                "bottom": 217,
+                "left": 73,
+                "right": 911,
+                "width": 838,
+                "height": 17
+              },
+              "text": "Engenharia para sua casa"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 229,
+                "bottom": 338,
+                "left": 73,
+                "right": 812,
+                "width": 739,
+                "height": 109
+              },
+              "text": "Projeto estrutural residencial, do cálculo à ART"
+            },
+            "lead": {
+              "selector": ".hero-lead",
+              "box": {
+                "top": 353,
+                "bottom": 412,
+                "left": 73,
+                "right": 833,
+                "width": 760,
+                "height": 59
+              },
+              "text": "Vigas, pilares, lajes e fundação calculados para a sua casa. Se já tem um projeto, revisamos antes da obra."
+            },
+            "substance": {
+              "selector": ".offer-substance",
+              "box": {
+                "top": 650,
+                "bottom": 706,
+                "left": 101,
+                "right": 645,
+                "width": 544,
+                "height": 56
+              },
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 15 dias, o preço sobe."
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 344,
+                "bottom": 394,
+                "left": 979,
+                "right": 1293,
+                "width": 314,
+                "height": 50
+              },
+              "text": "Falar no WhatsApp"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Falar no WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+              "box": {
+                "top": 344,
+                "bottom": 394,
+                "left": 979,
+                "right": 1293,
+                "width": 314,
+                "height": 50
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        },
+        "390x844": {
+          "viewport": "390x844",
+          "roles": {
+            "eyebrow": {
+              "selector": ".eyebrow",
+              "box": {
+                "top": 81,
+                "bottom": 99,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 18
+              },
+              "text": "Engenharia para sua casa"
+            },
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 103,
+                "bottom": 207,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 104
+              },
+              "text": "Projeto estrutural residencial, do cálculo à ART"
+            },
+            "lead": {
+              "selector": ".hero-lead",
+              "box": {
+                "top": 217,
+                "bottom": 287,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 70
+              },
+              "text": "Vigas, pilares, lajes e fundação calculados para a sua casa. Se já tem um projeto, revisamos antes da obra."
+            },
+            "substance": {
+              "selector": ".offer-substance",
+              "box": {
+                "top": 528,
+                "bottom": 592,
+                "left": 29,
+                "right": 361,
+                "width": 331,
+                "height": 64
+              },
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 15 dias, o preço sobe."
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 328,
+                "bottom": 378,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 50
+              },
+              "text": "Falar no WhatsApp"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Falar no WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+              "box": {
+                "top": 328,
+                "bottom": 378,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 50
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        }
+      },
+      "category_repetition": {
+        "ok": true,
+        "reason": "cada_campo_acrescenta_palavra_de_conteudo",
+        "eyebrow_new": [
+          "casa",
+          "engenharia"
+        ],
+        "lead_new": [
+          "calculados",
+          "fundacao",
+          "lajes",
+          "obra",
+          "pilares",
+          "revisamos",
+          "vigas"
+        ]
+      }
+    },
+    {
       "route": "/projetos-prontos/",
-      "html_sha256": "dc28966ff15a050c9defd98741bb1d39851c48fc4e8482f6ed4fa20b4114723f",
-      "measured_on": "2026-12-17",
+      "html_sha256": "6871925772151c47bc5d1bb9a5798d27f39a45b86bf88eb9c405856056421956",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -898,7 +1087,7 @@
     {
       "route": "/entregas/",
       "html_sha256": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1096,7 +1285,7 @@
     {
       "route": "/servicos-obras-publicas/",
       "html_sha256": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1289,7 +1478,7 @@
     {
       "route": "/problemas-que-resolvemos/",
       "html_sha256": "11743608f289b7bd8f71bf7e9e5431edca6aa9addb6c2cc2af1eaa10792a996f",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1479,7 +1668,7 @@
     {
       "route": "/diagnostico-b2g-expansao/",
       "html_sha256": "f1f1f3e783f6385ba821bd920cd9ec69f64d0046fb5258ba903b4fa4c6d045a8",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1681,7 +1870,7 @@
     {
       "route": "/diagnostico-pre-licitacao/",
       "html_sha256": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1889,7 +2078,7 @@
     {
       "route": "/auditoria-orcamento-licitacao/",
       "html_sha256": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2098,7 +2287,7 @@
     {
       "route": "/bid-room-licitacoes-obras/",
       "html_sha256": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2298,7 +2487,7 @@
     {
       "route": "/defesa-margem-contratos-publicos/",
       "html_sha256": "f14cad8a429d2e132210ba1d8f4f2d09b35b9f43df791d70915451678a76e8be",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2499,7 +2688,7 @@
     {
       "route": "/medicoes-glosas-obras-publicas/",
       "html_sha256": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2703,7 +2892,7 @@
     {
       "route": "/aditivos-obras-publicas/",
       "html_sha256": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2909,7 +3098,7 @@
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
       "html_sha256": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3113,7 +3302,7 @@
     {
       "route": "/reequilibrio-obras-publicas/",
       "html_sha256": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3320,7 +3509,7 @@
     {
       "route": "/defesa-tecnica-contratos-publicos/",
       "html_sha256": "6cb61a11618f9e1df87d89327fb1565fca99710dc3d71eef4f19c09aca8a1f8b",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3521,7 +3710,7 @@
     {
       "route": "/diagnostico-b2g-360/",
       "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3734,7 +3923,7 @@
     {
       "route": "/acompanhamento-contratos-obras/",
       "html_sha256": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3937,7 +4126,7 @@
     {
       "route": "/diretoria-b2g/",
       "html_sha256": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4130,7 +4319,7 @@
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
       "html_sha256": "e172945064ab8cb01ad2e9afeaea7544e1de56c9b45cb0a994b1bb22b89e3f00",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4332,7 +4521,7 @@
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
       "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4534,7 +4723,7 @@
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
       "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4738,7 +4927,7 @@
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
       "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4942,7 +5131,7 @@
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
       "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5147,7 +5336,7 @@
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
       "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5347,7 +5536,7 @@
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
       "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5553,7 +5742,7 @@
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
       "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
-      "measured_on": "2026-12-17",
+      "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",

@@ -65,6 +65,11 @@ def find_form_field(html: str, field_id: str) -> re.Match[str] | None:
     )
 
 
+def is_hidden_input(field: re.Match[str] | None) -> bool:
+    """A hidden input is never shown or announced, so it takes no label."""
+    return bool(field and re.search(r"\btype=[\"']hidden[\"']", field.group(0), re.I))
+
+
 def has_accessible_label(html: str, field_id: str) -> bool:
     field = find_form_field(html, field_id)
     if not field:
@@ -300,7 +305,8 @@ def check_page_with_census(path: Path) -> tuple[list[str], int]:
             errors.append("expected some aria-labels")
     elif "<form" in html:
         for field in ("nome", "empresa", "email", "telefone", "mensagem"):
-            if find_form_field(html, field) and not has_accessible_label(html, field):
+            control = find_form_field(html, field)
+            if control and not is_hidden_input(control) and not has_accessible_label(html, field):
                 errors.append(f"form field labeling: {field}")
         if find_form_field(html, "consentimento") and not has_accessible_label(html, "consentimento"):
             errors.append("form field labeling: consentimento")

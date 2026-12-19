@@ -424,6 +424,11 @@
         "seo_exempt_reason": "The reconstruction workspace is noindex. The indexable BIM hub describes its purpose and links to it."
       },
       {
+        "family_id": "structural-residential-offer",
+        "route": "/projeto-estrutural-residencial/",
+        "reason": "Single-route landing page with the three-step request over the shared persistent lead form."
+      },
+      {
         "family_id": "ready_projects",
         "route": "/projetos-prontos/",
         "reason": "Single-route residential-project enquiry surface with the shared persistent lead form."

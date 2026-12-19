@@ -173,7 +173,7 @@
     "test:report-model-ui": "node scripts/site/test_report_model_ui.mjs",
     "test:deliverables-hub-ui": "node scripts/site/test_deliverables_hub_ui.mjs",
     "test:event-semantics": "node scripts/site/test_event_semantics.mjs",
-    "test:project-pages": "python3 scripts/site/render_project_pages.py --check && python3 scripts/site/render_institutional_service_pages.py && python3 -m pytest tests/projects tests/services -q",
+    "test:project-pages": "python3 scripts/site/render_project_pages.py --check && python3 scripts/site/render_structural_residential.py --check && node --test tests/projects/structural-residential.test.mjs && python3 scripts/site/render_institutional_service_pages.py && python3 -m pytest tests/projects tests/services -q",
     "audit:deliverables-live": "node scripts/site/audit_deliverables_live.mjs",
     "test:deliverables-live-audit": "node --test scripts/site/test_deliverables_live_audit.mjs",
     "test:site-excellence": "python3 -m pytest scripts/site/test_site_excellence.py -q",

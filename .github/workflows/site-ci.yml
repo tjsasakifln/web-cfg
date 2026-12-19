@@ -256,6 +256,7 @@ jobs:
           node tests/ready-projects/ops-browser.mjs
           node tests/project-commerce/orders-browser.mjs
           node tests/project-commerce/service-browser.mjs
+          node tests/projects/structural-residential-browser.mjs
       - name: Consent and third-party policy on the generated public artifact
         run: PUBLIC_ARTIFACT_REQUIRED=1 node scripts/site/third_party_analytics_gate.mjs
       - name: Tool catalogue, SEO and share images in the gated artifact
