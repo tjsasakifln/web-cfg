@@ -30,17 +30,33 @@ const server = http.createServer(async (req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const base = `http://127.0.0.1:${server.address().port}${route}`;
+const origin = `http://127.0.0.1:${server.address().port}/`;
+const base = origin + route.slice(1);
 const browser = await puppeteer.launch({ executablePath: resolveChromePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 
 const open = async (query, width = 375, height = 812) => {
   const page = await browser.newPage();
   page.errors = [];
   page.on('pageerror', error => page.errors.push(String(error)));
+  // Same boundary as the other browser suites: no third party. The release
+  // build carries the real anti-abuse key, and that widget rightly holds robots.
+  await page.setRequestInterception(true);
+  page.on('request', request => (/^(data|blob):/.test(request.url()) || request.url().startsWith(origin) ? request.continue() : request.abort()));
   await page.setViewport({ width, height });
   await page.goto(base + query, { waitUntil: 'load' });
   await page.waitForSelector('#formulario-contato[data-brief-ready]');
   return page;
+};
+// In-page links scroll smoothly, so a click waits until its target stops moving.
+const press = async (page, selector) => {
+  await page.$eval(selector, node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForFunction(query => {
+    const { top } = document.querySelector(query).getBoundingClientRect();
+    const still = window.lastTop === top ? (window.stillFrames || 0) + 1 : 0;
+    Object.assign(window, { lastTop: top, stillFrames: still });
+    return still >= 5;
+  }, {}, selector);
+  await page.click(selector);
 };
 const wa = (page, selector) => page.$eval(selector, link => new URL(link.href).searchParams.get('text'));
 const label = page => page.$eval('[data-topic-match-label]', node => node.textContent);
@@ -74,13 +90,13 @@ try {
 
   // A general button keeps the service of the topic that brought the visitor.
   page = await open('?utm_source=youtube&utm_content=tirar-parede-longo');
-  await page.click('a[data-cta-id$="hero-form"]');
+  await press(page, 'a[data-cta-id$="hero-form"]');
   assert.equal(await page.$eval('#brief-need', n => n.value), 'existente');
 
   // So does the proposal button of the first card, even after another choice.
-  await page.click('a[data-cta-id$="offer-review-form"]');
+  await press(page, 'a[data-cta-id$="offer-review-form"]');
   assert.equal(await page.$eval('#brief-need', n => n.value), 'revisao');
-  await page.click('[data-rate-cta]');
+  await press(page, '[data-rate-cta]');
   assert.equal(await page.$eval('#brief-need', n => n.value), 'existente');
 
   // Three steps: click, Enter, back, validation, then one request.
@@ -88,21 +104,21 @@ try {
   // The longer card, with the published rate, must also leave room for both.
   assert.ok(await page.$$eval('.sl-offer .sl-price strong', nodes => nodes.every(n => n.getBoundingClientRect().bottom <= 812)));
   const active = () => page.$eval('.sl-step.is-active', n => n.dataset.briefStep);
-  await page.click('[data-brief-step="1"] [data-brief-next]');
+  await press(page, '[data-brief-step="1"] [data-brief-next]');
   assert.equal(await active(), '2');
   await page.type('#brief-city', 'Joinville');
   await page.keyboard.press('Enter');
   assert.equal(await active(), '3');
-  await page.click('[data-brief-step="3"] [data-brief-back]');
+  await press(page, '[data-brief-step="3"] [data-brief-back]');
   assert.equal(await active(), '2');
-  await page.click('[data-brief-step="2"] [data-brief-next]');
-  await page.click('[data-brief-step="3"] [type=submit]');
+  await press(page, '[data-brief-step="2"] [data-brief-next]');
+  await press(page, '[data-brief-step="3"] [type=submit]');
   await page.waitForFunction(() => document.querySelector('#form-status').textContent.trim());
   assert.equal(leads.length, 0);
   await page.type('#nome', 'Pessoa de Teste');
   await page.type('#telefone', '(48) 99999-0000');
-  await page.click('#consentimento');
-  await page.click('[data-brief-step="3"] [type=submit]');
+  await press(page, '#consentimento');
+  await press(page, '[data-brief-step="3"] [type=submit]');
   await page.waitForFunction(() => /CFG-TESTE/.test(document.querySelector('#form-status').textContent));
   assert.equal(leads.length, 1);
   assert.equal(leads[0].mensagem, 'Necessidade: Projeto estrutural novo\nTema: Laje treliçada\nLocal da obra: Joinville\nOrigem: YouTube (laje-de-isopor-longo)');

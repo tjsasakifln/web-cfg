@@ -395,6 +395,7 @@ assert.deepEqual(
     "/sequencias-tecnicas/",
     "/ferramentas/analises-de-obra/",
     "/conteudos/laudo-de-reforma/",
+    "/projeto-estrutural-residencial/",
     "/ferramentas/converter-shp-geojson/",
     "/ferramentas/medir-planta-pdf/workbench/",
   ],
