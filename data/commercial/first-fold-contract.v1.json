@@ -90,6 +90,11 @@
       }
     },
     {
+      "route": "/projeto-estrutural-residencial/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
       "route": "/projetos-prontos/",
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
