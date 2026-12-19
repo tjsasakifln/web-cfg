@@ -44,7 +44,9 @@ DATA = ROOT / "data/projects/structural-residential.v1.json"
 OFFER = ROOT / "data/projects-ready/service-offer.v1.json"
 WHATSAPP = "https://wa.me/5548988344559"
 FORM_ID = "formulario-contato"
-TABLE_AREAS = (70, 100, 150, 200)
+TABLE_AREAS = (70, 100, 120, 150, 200, 250, 300)
+CALC_AREA = 150
+CALC_DAYS = 60
 TABLE_DAYS = (90, 60, 30, 15)
 # The next-state contract (render_cta_form_next_state.mjs) owns the form hints and
 # this mark; the strings below repeat its canonical output so both --check agree.
@@ -62,6 +64,13 @@ def structural_price_cents(area_m2: int, days: int, offer: dict[str, Any]) -> in
 def brl(cents: int) -> str:
     whole, fraction = divmod(cents, 100)
     return f"R$ {whole:,}".replace(",", ".") + f",{fraction:02d}"
+
+
+def entry_prices(offer: dict[str, Any]) -> dict[str, str]:
+    """Public entry price: the rate at the longest deadline and its minimum."""
+    pricing = offer["pricing"]
+    rate = next(d for d in pricing["disciplines"] if d["id"] == "estrutura")["rateCents"]
+    return {"rate": brl(rate), "min": brl(structural_price_cents(pricing["areaMin"], pricing["deadlineMax"], offer))}
 
 
 def change_percent(before: float, after: float, exponent: int) -> int:
@@ -145,25 +154,57 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
 </div></section>'''
 
 
+def _table(caption: str, head: list[str], rows: list[list[str]], css: str = "") -> str:
+    header = "".join(f'<th scope="col">{esc(cell)}</th>' for cell in head)
+    body = "".join(
+        f'<tr><th scope="row">{esc(row[0])}</th>' + "".join(f"<td>{esc(cell)}</td>" for cell in row[1:]) + "</tr>" for row in rows
+    )
+    return (
+        f'<div class="sl-table-wrap" tabindex="0" role="region" aria-label="{esc(caption)}"><table class="sl-table{css}">'
+        f"<caption>{esc(caption)}</caption><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
+
+
+def _calculator(page: dict[str, Any], offer: dict[str, Any]) -> str:
+    """Area and deadline to price. Same formula as the checkout, which quotes again."""
+    pricing = offer["pricing"]
+    discipline = next(d for d in pricing["disciplines"] if d["id"] == "estrutura")
+    data = {
+        "rate-cents": discipline["rateCents"], "min-cents": discipline["minCents"],
+        "area-min": pricing["areaMin"], "area-max": pricing["areaMax"],
+    }
+    attrs = " ".join(f'data-{key}="{value}"' for key, value in data.items())
+    options = "".join(f'<option value="{d}"{" selected" if d == CALC_DAYS else ""}>{d} dias</option>' for d in TABLE_DAYS)
+    return f'''<div class="sl-calc" data-price-calc {attrs}><h3>Calcule para a sua casa</h3>
+<div class="sl-calc__fields"><div class="field"><label for="calc-area">Área total, em m²</label><input id="calc-area" inputmode="decimal" autocomplete="off" maxlength="8" value="{CALC_AREA}" aria-describedby="calc-hint calc-total"/></div>
+<div class="field"><label for="calc-days">Prazo</label><select id="calc-days">{options}</select></div></div>
+<p class="sl-calc__context"><span data-calc-context>{CALC_AREA} m² em {CALC_DAYS} dias</span></p>
+<p class="sl-calc__total" id="calc-total" role="status" aria-live="polite"><strong data-calc-total>{brl(structural_price_cents(CALC_AREA, CALC_DAYS, offer))}</strong></p>
+<p class="sl-small" id="calc-hint">Some as áreas dos dois pavimentos, se for sobrado. Casa nova em sistema convencional, com ART incluída.</p>
+<p class="sl-actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="price-simulator", position="price")}>Contratar no simulador</a></p></div>'''
+
+
 def _price_section(data: dict[str, Any], offer: dict[str, Any]) -> str:
     page = data["page"]
     pricing = offer["pricing"]
-    head = "".join(f'<th scope="col">{days} dias</th>' for days in TABLE_DAYS)
-    rows = "".join(
-        f'<tr><th scope="row">{area} m²</th>'
-        + "".join(f"<td>{brl(structural_price_cents(area, days, offer))}</td>" for days in TABLE_DAYS)
-        + "</tr>"
-        for area in TABLE_AREAS
+    entry = entry_prices(offer)
+
+    def price(area: int, days: int) -> str:
+        return brl(structural_price_cents(area, days, offer))
+
+    table = _table(
+        "Tabela de preço do projeto estrutural de casa nova, com ART",
+        ["Área", *(f"{days} dias" for days in TABLE_DAYS)],
+        [[f"{area} m²", *(price(area, days) for days in TABLE_DAYS)] for area in TABLE_AREAS],
     )
     return f'''<section class="pp-section pp-section--soft" id="preco-e-prazo" aria-labelledby="price-title"><div class="pp-container">
-<header class="sl-head"><h2 id="price-title">Quanto custa e quando fica pronto</h2><p>O preço muda com a área e com o prazo que você escolhe. O total aparece antes do pagamento.</p></header>
-<div class="sl-price-grid"><div><div class="sl-table-wrap" tabindex="0" role="region" aria-label="Preços por área e prazo"><table class="sl-table"><caption>Projeto estrutural de casa nova, com ART</caption><thead><tr><th scope="col">Área</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
-<p class="sl-small">Prazos de {pricing['deadlineMin']} a {pricing['deadlineMax']} dias corridos. O início e a data final são confirmados por escrito depois do pagamento e dos documentos completos. Leia as <a href="/projetos-prontos/condicoes/">condições da contratação</a>.</p></div>
-<div class="sl-criteria"><h3>O que está incluído</h3><ul><li>Fundações e estrutura dimensionadas e detalhadas</li><li>Pranchas em PDF e arquivos editáveis em DWG</li><li>ART de elaboração, o registro do responsável no CREA</li><li>Duas rodadas de ajustes</li></ul>
-<h3>Para qual casa vale este preço</h3><ul><li>Casa nova para uma família, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos</li><li>Sistema construtivo convencional, como concreto armado e alvenaria</li><li>Terreno plano ou com declive suave</li></ul>
-<p>Steel frame, container, contenção, subsolo, piscina e reforma recebem proposta própria, com o escopo da sua obra.</p>
-<h3 id="criterios-revisao">Quando pedir a segunda opinião</h3><ul><li>Você tem as pranchas da estrutura, mesmo sem o memorial de cálculo</li><li>A obra ainda não começou ou já está em andamento</li><li>Você quer saber o que perguntar ao autor, que continua responsável pelo projeto</li></ul></div></div>
-<p class="sl-actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="price-simulator", position="price")}>Calcular com a minha área</a>{_form_cta(page, "Minha obra é diferente", cta="price-form", position="price", css="sl-link", need="")}</p>
+<header class="sl-head"><h2 id="price-title">Quanto custa um projeto estrutural residencial</h2><p>O valor do projeto estrutural parte de {entry['rate']} por m² em {pricing['deadlineMax']} dias, com mínimo de {entry['min']}. Uma casa de 150 m² sai por {price(150, 90)} em 90 dias ou {price(150, 30)} em 30 dias, com ART.</p></header>
+<div class="sl-price-grid"><div>{table}
+<p class="sl-small">Até 100 m² vale o valor mínimo de cada prazo, por isso as primeiras linhas são iguais. A contratação online vai até {pricing['areaMax']:,} m². Prazos em dias corridos, com início e data final confirmados por escrito depois do pagamento e dos documentos completos. Leia as <a href="/projetos-prontos/condicoes/">condições da contratação</a>.</p></div>
+{_calculator(page, offer)}</div>
+<div class="sl-criteria"><div><h3>Para qual casa vale este preço</h3><ul><li>Casa nova para uma família, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos</li><li>Sistema construtivo convencional, como concreto armado e alvenaria</li><li>Terreno plano ou com declive suave</li></ul></div>
+<div><h3>O que pede proposta própria</h3><p>Steel frame, container, contenção, subsolo, piscina, terreno inclinado e reforma. O valor depende do sistema, do solo e do que já existe no local.</p><p>{_form_cta(page, "Pedir proposta para minha obra", cta="price-form", position="price", css="sl-link", need="")}</p></div>
+<div><h3 id="criterios-revisao">Quando pedir a segunda opinião</h3><ul><li>Você tem as pranchas da estrutura, mesmo sem o memorial de cálculo</li><li>A obra ainda não começou ou já está em andamento</li><li>Você quer saber o que perguntar ao autor, que continua responsável pelo projeto</li></ul></div></div>
 </div></section>'''
 
 
@@ -182,8 +223,8 @@ def _topics(data: dict[str, Any]) -> str:
         )
     return (
         '<section class="pp-section" id="temas" aria-labelledby="topics-title"><div class="pp-container">'
-        '<header class="sl-head"><h2 id="topics-title">Da dúvida do vídeo ao projeto da sua obra</h2>'
-        '<p>Cada tema pede um cálculo diferente. Vá direto ao seu.</p></header>'
+        '<header class="sl-head"><h2 id="topics-title">Projeto estrutural para cada tipo de casa e de obra</h2>'
+        '<p>Cada caso pede um cálculo diferente. Vá direto ao seu.</p></header>'
         + "".join(blocks) + "</div></section>"
     )
 
@@ -232,12 +273,51 @@ def _figure(figure: dict[str, Any]) -> str:
 
 def _proof(data: dict[str, Any]) -> str:
     comparisons = "".join(_comparison(item) for item in data["comparisons"])
-    figures = "".join(_figure(figure) for figure in data["figures"])
     return f'''<section class="pp-section pp-section--soft" id="antes-e-depois" aria-labelledby="proof-title"><div class="pp-container">
 <header class="sl-head"><h2 id="proof-title">O que muda quando a estrutura é calculada</h2><p>Duas decisões comuns em casas, antes e depois do cálculo. Toda melhoria tem um efeito em outro ponto, e o projeto mostra os dois lados.</p></header>
 <div class="sl-compare-grid">{comparisons}</div>
+</div></section>'''
+
+
+def _deliverables(data: dict[str, Any]) -> str:
+    block = data["deliverables"]
+    table = _table(
+        "As peças do projeto e para que servem", ["Peça", "O que mostra", "Para que serve na obra"],
+        [[i["name"], i["content"], i["use"]] for i in block["items"]], " sl-table--text",
+    )
+    figures = "".join(_figure(figure) for figure in data["figures"])
+    return f'''<section class="pp-section pp-section--soft" id="o-que-vem" aria-labelledby="deliverables-title"><div class="pp-container">
+<header class="sl-head"><h2 id="deliverables-title">{esc(block["title"])}</h2><p>{esc(block["lead"])}</p></header>
+{table}
 <div class="sl-figures">{figures}</div>
-<p class="sl-actions"><a class="sl-link" href="/casos/demonstrativo-projeto-privado/">Ver um projeto privado demonstrativo, com as peças da entrega</a></p>
+<p class="sl-actions"><a class="sl-link" href="/casos/demonstrativo-projeto-privado/">Ver um exemplo de projeto, com as peças da entrega</a></p>
+</div></section>'''
+
+
+def _floors(data: dict[str, Any]) -> str:
+    block = data["floors"]
+    table = _table(
+        "Estrutura de casa térrea e de sobrado", ["Parte", "Casa térrea", "Sobrado"],
+        [[i["name"], i["one"], i["two"]] for i in block["rows"]], " sl-table--text",
+    )
+    return f'''<section class="pp-section" id="terrea-ou-sobrado" aria-labelledby="floors-title"><div class="pp-container">
+<header class="sl-head"><h2 id="floors-title">{esc(block["title"])}</h2><p>{esc(block["lead"])}</p></header>
+{table}
+</div></section>'''
+
+
+def _hiring(data: dict[str, Any]) -> str:
+    page, quotes, process = data["page"], data["quotes"], data["process"]
+    table = _table(
+        "Perguntas para comparar orçamentos", ["Pergunte", "Na contratação online da CONFENGE"],
+        [[i["ask"], i["answer"]] for i in quotes["rows"]], " sl-table--text",
+    )
+    steps = "".join(f'<li><strong>{esc(i["name"])}</strong> {esc(i["text"])}</li>' for i in process["steps"])
+    return f'''<section class="pp-section" id="comparar-orcamentos" aria-labelledby="quotes-title"><div class="pp-container">
+<header class="sl-head"><h2 id="quotes-title">{esc(quotes["title"])}</h2><p>{esc(quotes["lead"])}</p></header>
+<div class="sl-price-grid"><div>{table}</div>
+<div class="sl-process"><h3>{esc(process["title"])}</h3><ol>{steps}</ol>
+<p class="sl-actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="compare-simulator", position="compare")}>Contratar no simulador</a> {_form_cta(page, "Pedir proposta", cta="compare-form", position="compare", css="sl-link", need="")}</p></div></div>
 </div></section>'''
 
 
@@ -303,15 +383,50 @@ def _form(data: dict[str, Any]) -> str:
 </form></div></section>'''
 
 
+def _structured_data(page: dict[str, Any], crumbs: list[dict[str, str]], offer: dict[str, Any]) -> str:
+    """Add the online offer to the shared graph, with its floor and its limits.
+
+    The rate is a starting price, so it is a `minPrice` per square metre and never
+    an `Offer.price`, which a reader could take for the price of the whole project.
+    """
+    pricing = offer["pricing"]
+    discipline = next(d for d in pricing["disciplines"] if d["id"] == "estrutura")
+    minimum = structural_price_cents(pricing["areaMin"], pricing["deadlineMax"], offer)
+    entry = entry_prices(offer)
+    payload = json.loads(_jsonld(page, crumbs))
+    service = next(node for node in payload["@graph"] if node["@type"] == "Service")
+    service["termsOfService"] = f"{SITE}/projetos-prontos/condicoes/"
+    service["offers"] = {
+        "@type": "Offer",
+        "name": "Projeto estrutural de casa nova em sistema convencional",
+        "description": f"A partir de {entry['rate']}/m² em {pricing['deadlineMax']} dias, com mínimo de {entry['min']}, para casa nova de até dois pavimentos.",
+        "url": f"{SITE}/projetos-prontos/#monte-seu-projeto",
+        "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": offer["currency"],
+            "minPrice": discipline["rateCents"] / 100,
+            "unitCode": "MTK",
+            "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MTK"},
+            "eligibleQuantity": {
+                "@type": "QuantitativeValue", "minValue": pricing["areaMin"], "maxValue": pricing["areaMax"], "unitCode": "MTK",
+            },
+            "eligibleTransactionVolume": {"@type": "PriceSpecification", "priceCurrency": offer["currency"], "minPrice": minimum / 100},
+        },
+    }
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
 def render(data: dict[str, Any], offer: dict[str, Any], by_route: dict[str, dict[str, Any]]) -> str:
-    page = data["page"]
+    page = dict(data["page"])
+    page["description"] = page["description"].format(**entry_prices(offer))
+    data = {**data, "page": page}
     route = page["route"]
     crumbs = _crumbs(page, by_route)
     index = "".join(
         f'<a href="#{anchor}">{label}</a>'
         for anchor, label in (
-            ("preco-e-prazo", "Preço e prazo"), ("temas", "Temas"), ("antes-e-depois", "Antes e depois"),
-            ("duvidas", "Dúvidas"), ("contato-projetos", "Proposta"),
+            ("preco-e-prazo", "Preço e prazo"), ("temas", "Temas"), ("o-que-vem", "O que vem no projeto"),
+            ("comparar-orcamentos", "Comparar orçamentos"), ("duvidas", "Dúvidas"), ("contato-projetos", "Proposta"),
         )
     )
     related = (
@@ -338,7 +453,7 @@ def render(data: dict[str, Any], offer: dict[str, Any], by_route: dict[str, dict
 <link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/assets/project-practices.css"/><link rel="stylesheet" href="/assets/structural-residential.css"/>
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script defer src="/script.js"></script><script type="module" src="/assets/js/structural-residential.mjs"></script>
-<script type="application/ld+json">{_jsonld(page, crumbs)}</script>
+<script type="application/ld+json">{_structured_data(page, crumbs, offer)}</script>
 </head>
 <body data-content-cluster="engineering-projects" data-project-page="{esc(page['id'])}">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -350,7 +465,10 @@ def render(data: dict[str, Any], offer: dict[str, Any], by_route: dict[str, dict
 <nav class="pp-index pp-container" aria-label="Nesta página">{index}</nav>
 {_price_section(data, offer)}
 {_topics(data)}
+{_deliverables(data)}
+{_floors(data)}
 {_proof(data)}
+{_hiring(data)}
 {_faq(data)}
 {_form(data)}
 {related}

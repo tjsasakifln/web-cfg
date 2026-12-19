@@ -2,14 +2,14 @@
   "schema": "confenge.structural-residential-page/1",
   "decision_state": "EXECUTE_NOW",
   "price_authority": "data/projects-ready/service-offer.v1.json",
-  "price_note": "Nenhum preço é escrito neste arquivo. O gerador calcula os valores a partir da oferta autorizada, disciplina estrutura. A segunda opinião estrutural não tem preço público autorizado e segue por proposta.",
+  "price_note": "Nenhum preço é escrito neste arquivo. As marcações {rate} e {min} são preenchidas pelo gerador, que calcula os valores a partir da oferta autorizada, disciplina estrutura. A segunda opinião estrutural não tem preço público autorizado e segue por proposta.",
   "page": {
     "id": "structural-residential",
     "route": "/projeto-estrutural-residencial/",
     "parent": "/projetos/estruturas/",
     "breadcrumb": "Projeto estrutural residencial",
-    "title": "Projeto estrutural residencial: preço e prazo",
-    "description": "Projeto estrutural de casa com ART, preço por m² e prazo definidos, ou segunda opinião sobre o projeto que você recebeu. Fale direto com a engenharia.",
+    "title": "Projeto estrutural residencial: valor por m²",
+    "description": "Projeto estrutural residencial de casa nova térrea ou sobrado: a partir de {rate}/m² em 90 dias, mínimo de {min}, com ART. Veja a tabela por área.",
     "service_type": "Projeto estrutural residencial",
     "whatsapp_context": "projeto estrutural residencial",
     "published_at": "2026-12-19",
@@ -20,8 +20,8 @@
     "response_note": "Retorno em até 2 dias úteis."
   },
   "default_match": {
-    "label": "Veio de um vídeo?",
-    "text": "Vá direto ao seu tema."
+    "label": "Já tem um tema?",
+    "text": "Vá direto a ele."
   },
   "needs": [
     {"id": "projeto", "label": "Projeto estrutural novo"},
@@ -134,8 +134,14 @@
       "before": 5.0,
       "after": 3.5,
       "measures": [
-        {"label": "Esforço que dobra a vigota (momento)", "exponent": 2},
-        {"label": "Quanto a vigota enverga", "exponent": 4}
+        {
+          "label": "Esforço que dobra a vigota (momento)",
+          "exponent": 2
+        },
+        {
+          "label": "Quanto a vigota enverga",
+          "exponent": 4
+        }
       ],
       "note": "Cálculo teórico, com a mesma carga, a mesma vigota e apoio simples nas duas pontas, sem fissuração nem efeito do tempo. A mudança leva carga a outras vigas, que são verificadas no mesmo projeto."
     },
@@ -147,8 +153,14 @@
       "before": 40,
       "after": 50,
       "measures": [
-        {"label": "Quanto a viga enverga", "exponent": -3},
-        {"label": "Volume de concreto", "exponent": 1}
+        {
+          "label": "Quanto a viga enverga",
+          "exponent": -3
+        },
+        {
+          "label": "Volume de concreto",
+          "exponent": 1
+        }
       ],
       "note": "Cálculo teórico de viga retangular, com a mesma largura, o mesmo vão e a mesma carga, sem fissuração nem efeito do tempo. O projeto compara o ganho com o concreto a mais e o pé-direito."
     }
@@ -158,9 +170,13 @@
     {"asset": "laje-trelicada", "height": 400, "alt": "Corte de laje treliçada com vigotas, blocos de isopor, armadura e capa de concreto", "title": "Laje treliçada em corte", "caption": "Vigotas, enchimento de isopor e capa de concreto."}
   ],
   "faq": [
+    {"q": "O valor é o mesmo para casa térrea e sobrado?", "a": "Sim, para a mesma área total. No sobrado, some os dois pavimentos: 75 m² embaixo e 75 m² em cima são 150 m². O preço online muda só com a área e o prazo."},
     {"q": "O preço inclui a ART?", "a": "Sim. A ART é o registro, no CREA, de quem responde pelo cálculo. O projeto contratado online inclui a ART de elaboração, as pranchas em PDF e DWG e duas rodadas de ajustes antes da conclusão."},
     {"q": "Preciso ter o projeto de arquitetura?", "a": "O cálculo parte de uma arquitetura definida. Se você ainda não tem, pode contratar a arquitetura junto, no mesmo simulador e com um prazo só."},
-    {"q": "Preciso de sondagem?", "a": "A fundação é calculada com os dados do solo. Se você ainda não tem a sondagem, peça o orçamento assim mesmo: a proposta indica o ensaio necessário e como ele entra no projeto."},
+    {"q": "Preciso de sondagem?", "a": "A fundação é calculada com os dados do solo. O preço do projeto não inclui esse ensaio. Se você ainda não tem a sondagem, fale com a equipe: indicamos qual pedir e quando ela entra no projeto."},
+    {"q": "Casa pequena precisa de projeto estrutural?", "a": "O cálculo não depende do tamanho. Uma casa térrea pequena também apoia no solo, sustenta telhado e caixa-d’água e pode trincar se a fundação ceder. Já os documentos pedidos para aprovar a obra variam conforme o município."},
+    {"q": "Qual é a diferença entre o projeto arquitetônico e o estrutural?", "a": "O arquitetônico define os ambientes, as medidas, as aberturas e a aparência da casa. O estrutural calcula a fundação, os pilares, as vigas e as lajes que sustentam essa arquitetura. Um depende do outro, e mudanças na planta voltam ao cálculo."},
+    {"q": "Arquiteto pode assinar projeto estrutural?", "a": "O cálculo de estruturas é atividade da engenharia civil, e a Lei 12.378/2010 também inclui estruturas entre os campos da arquitetura. Os dois conselhos divergem sobre o limite. Antes de contratar, confira a atribuição do profissional, o registro do serviço (ART no CREA ou RRT no CAU) e o que a prefeitura pede. Na CONFENGE, um engenheiro civil assina o projeto estrutural, com ART."},
     {"q": "Vocês atendem a minha cidade?", "a": "O projeto de casa nova é desenvolvido a distância, para obras em todo o Brasil. Em reforma ou estrutura existente, a visita entra na proposta quando for necessária. Antes do início, confirmamos o local, a documentação e as exigências profissionais da região."},
     {"q": "O que recebo na segunda opinião?", "a": "Um relatório que aponta a prancha, explica cada ponto, define a prioridade e recomenda o que corrigir ou perguntar ao autor do projeto."}
   ],
@@ -171,5 +187,49 @@
     {"route": "/laudo-estrutural/", "label": "Estrutura existente", "title": "Laudo estrutural"},
     {"route": "/conteudos/como-ler-projeto-estrutural/", "label": "Leitura", "title": "Como ler um projeto estrutural"},
     {"route": "/conteudos/fundacao-de-casa-qual-escolher/", "label": "Leitura", "title": "Fundação de casa: qual escolher"}
-  ]
+  ],
+  "deliverables": {
+    "title": "O que vem no projeto estrutural de uma casa",
+    "lead": "O projeto estrutural define o que sustenta a casa: fundação, pilares, vigas e lajes. Ele parte da arquitetura e do solo e chega à obra em pranchas, cada uma com um uso.",
+    "items": [
+      {"name": "Fundação", "content": "Posição, tipo, dimensões e armação de cada elemento, conforme os dados do solo", "use": "Marcar no terreno, escavar e concretar"},
+      {"name": "Formas", "content": "Posição e medidas de pilares, vigas e lajes em cada pavimento", "use": "Montar as formas e conferir com a arquitetura"},
+      {"name": "Armações", "content": "Barras, estribos, posições e emendas de cada peça", "use": "Comprar, cortar, dobrar e montar o aço"},
+      {"name": "Especificações", "content": "Resistência do concreto, tipo de aço e cobrimento das barras", "use": "Pedir o material certo e conferir na entrega"},
+      {"name": "ART de elaboração", "content": "Registro, no CREA, de quem responde pelo projeto", "use": "Saber quem assina e o que foi contratado"}
+    ]
+  },
+  "floors": {
+    "title": "Casa térrea e sobrado: o que muda na estrutura",
+    "lead": "O segundo pavimento muda o caminho das cargas. O preço por m² continua o mesmo, e a área é a soma dos pavimentos.",
+    "rows": [
+      {"name": "Laje", "one": "Pode ser só de forro ou cobertura", "two": "A laje entre os pavimentos recebe pessoas, móveis e paredes"},
+      {"name": "Pilares e vigas", "one": "Levam o telhado, a caixa-d’água e as paredes", "two": "Levam também o andar de cima, e a posição dos pilares precisa servir às duas plantas"},
+      {"name": "Escada", "one": "Não há", "two": "A abertura na laje e o apoio da escada entram no cálculo"},
+      {"name": "Vento", "one": "Costuma pesar menos", "two": "Pesa mais com a altura e entra na verificação da estabilidade"},
+      {"name": "Fundação", "one": "Recebe cargas menores, e o solo decide o tipo", "two": "Recebe cargas maiores, e o solo também decide o tipo"}
+    ]
+  },
+  "quotes": {
+    "title": "O que conferir antes de fechar um projeto estrutural",
+    "lead": "Dois orçamentos só se comparam quando entregam a mesma coisa. Faça estas perguntas a qualquer empresa. Ao lado, a resposta da nossa contratação online.",
+    "rows": [
+      {"ask": "A fundação está no preço?", "answer": "Sim, calculada com os dados da sondagem. Se você ainda não fez o ensaio, indicamos qual pedir."},
+      {"ask": "As armações vêm detalhadas?", "answer": "Sim. A estrutura é dimensionada e detalhada, com as especificações."},
+      {"ask": "Em que formato recebo?", "answer": "Pranchas em PDF e desenhos editáveis em DWG."},
+      {"ask": "Quem assina?", "answer": "Engenheiro habilitado, com a ART de elaboração incluída."},
+      {"ask": "Posso pedir ajustes?", "answer": "Duas rodadas antes da conclusão. Corrigir erro do projeto não gasta rodada."},
+      {"ask": "Quando o prazo começa?", "answer": "Com o pagamento confirmado e os documentos completos, em até três dias úteis, com a data final por escrito."},
+      {"ask": "O que não entra no preço?", "answer": "Sondagem, levantamento e visita em campo, taxas, aprovação na prefeitura e execução da obra."}
+    ]
+  },
+  "process": {
+    "title": "Como funciona a contratação",
+    "steps": [
+      {"name": "Calcule e contrate", "text": "Informe a área e o prazo no simulador. O total aparece antes do pagamento."},
+      {"name": "Receba a lista de documentos", "text": "Em até dois dias úteis depois do pagamento, dizemos o que enviar: a arquitetura, os dados do solo e os documentos do terreno."},
+      {"name": "Confirme o início", "text": "Em até três dias úteis de cada envio, conferimos os documentos, o local e as exigências profissionais. Você recebe por escrito a data final ou a lista do que falta. Se não pudermos atender, você recebe o valor de volta."},
+      {"name": "Confira e peça ajustes", "text": "Você usa as duas rodadas de ajustes e recebe as pranchas finais com a ART."}
+    ]
+  }
 }

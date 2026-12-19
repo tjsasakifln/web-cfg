@@ -115,6 +115,19 @@ try {
   assert.equal(leads[0].tema, 'laje treliçada com isopor');
   assert.deepEqual(page.errors, []);
 
+  // The calculator answers as the visitor types, and says what is out of range.
+  page = await open('');
+  const total = () => page.$eval('[data-calc-total]', node => node.textContent.replace(/\s/g, ' '));
+  assert.equal(await total(), 'R$ 2.080,13');
+  await page.$eval('#calc-area', node => { node.value = ''; });
+  await page.type('#calc-area', '200');
+  await page.select('#calc-days', '15');
+  assert.equal(await total(), 'R$ 4.515,00');
+  await page.type('#calc-area', '0');
+  assert.equal(await total(), 'Informe uma área de 50 a 1.000 m².');
+  assert.equal(await page.$eval('#calc-area', node => node.getAttribute('aria-invalid')), 'true');
+  assert.deepEqual(page.errors, []);
+
   // No sideways scroll on the narrowest phones.
   page = await open('', 320, 640);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

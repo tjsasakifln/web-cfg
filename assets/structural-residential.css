@@ -34,9 +34,23 @@
 .sl-table thead th{background:var(--pp-ink);color:#fff}
 .sl-small{color:var(--pp-muted);font-size:.92rem;line-height:1.6}
 .sl-small a{color:var(--pp-accent-dark);text-decoration:underline}
-.sl-criteria h3{margin:0 0 .5rem;font-size:1.15rem}
-.sl-criteria ul{margin:0 0 1.4rem;padding-left:1.2rem;line-height:1.65}
-.sl-criteria p{margin:0;line-height:1.6;color:var(--pp-ink-2)}
+.sl-table--text :is(th,td){text-align:left;white-space:normal;vertical-align:top;line-height:1.5}
+.sl-criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem clamp(1.5rem,4vw,3rem);margin-top:clamp(1.5rem,3vw,2.5rem)}
+.sl-criteria h3,.sl-process h3{margin:0 0 .5rem;font-size:1.15rem}
+.sl-criteria ul{margin:0;padding-left:1.2rem;line-height:1.65}
+.sl-criteria p{margin:0;line-height:1.6;color:var(--pp-ink-2)}.sl-criteria p+p{margin-top:.75rem}
+.sl-calc{padding:clamp(1.1rem,2.2vw,1.8rem);border:1px solid var(--pp-line);border-top:4px solid var(--pp-accent);background:#fff;align-self:start}
+.sl-calc h3{margin:0 0 1rem;font-size:1.3rem}
+.sl-calc__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:end}
+.sl-calc .field{margin:0;min-width:0}.sl-calc .field label{display:block;margin-bottom:.35rem;font-weight:650}
+.sl-calc .field :is(input,select){width:100%;height:48px;padding:0 .7rem;box-sizing:border-box}
+.sl-table-wrap+.sl-small{margin-top:.9rem}
+.sl-calc__context{min-height:1.5rem;margin:1.1rem 0 0;font-weight:650;color:var(--pp-ink-2)}
+.sl-calc__total{min-height:3rem;margin:0 0 .4rem}
+.sl-calc__total strong{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sl-calc.is-invalid .sl-calc__total strong{font-size:1.1rem;letter-spacing:0}
+.no-js .sl-calc__fields{display:none}
+.sl-process ol{margin:0;padding-left:1.3rem;line-height:1.6}.sl-process li+li{margin-top:.9rem}.sl-process li strong{display:block}
 .sl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin:1.75rem 0 0}
 .sl-topic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:.4rem clamp(1.5rem,5vw,4rem);padding-block:clamp(1.6rem,3vw,2.5rem);border-top:1px solid var(--pp-line);scroll-margin-top:1rem}
 .sl-topic h3{grid-column:1/-1;margin:0 0 .5rem;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.2;letter-spacing:-.02em}
@@ -89,5 +103,5 @@
 .sl-form button{font:inherit;font-weight:740;cursor:pointer}
 .sl-back{min-height:48px;padding:.5rem .8rem;border:0;background:none;color:var(--pp-accent-dark);text-decoration:underline;text-underline-offset:.22em}
 .sl-related-title{margin:0 0 1.2rem;font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.02em}
-@media(max-width:840px){.sl-hero__top,.sl-price-grid,.sl-topic,.sl-faq,.sl-contact__grid,.sl-compare-grid,.sl-figures,.sl-offers{grid-template-columns:minmax(0,1fr)}.sl-hero h1{margin-bottom:.6rem}.sl-hero .pp-eyebrow{margin-bottom:.25rem;font-size:.8rem}.sl-hero__actions .pp-response{display:none}.sl-hero .pp-lead{font-size:1rem;line-height:1.45}.sl-match__text{margin-top:.4rem;min-height:0}.sl-hero{padding-top:1rem}.sl-hero__top{gap:.7rem}.sl-offers{gap:.75rem;margin-top:.5rem}.sl-offer{padding:.75rem .9rem}.sl-offer h2{margin-bottom:.1rem;font-size:1.08rem}.sl-offer p{margin-bottom:.5rem;font-size:.95rem;line-height:1.4}.sl-offer .sl-price strong{font-size:1.35rem}.sl-offer__links .pp-button{min-height:46px}body[data-project-page="structural-residential"] :is(.nav-discovery-region,.pp-breadcrumb){display:none}}
-@media(max-width:520px){.sl-fields{grid-template-columns:minmax(0,1fr)}.sl-table{font-size:.86rem}.sl-table :is(th,td){padding:.75rem .35rem}.sl-topic__actions .pp-button,.sl-step__nav .pp-button,.sl-actions .pp-button,.sl-offer__links .pp-button{width:100%;box-sizing:border-box}}
+@media(max-width:840px){.sl-hero__top,.sl-price-grid,.sl-topic,.sl-faq,.sl-contact__grid,.sl-compare-grid,.sl-figures,.sl-offers,.sl-criteria{grid-template-columns:minmax(0,1fr)}.sl-hero h1{margin-bottom:.6rem}.sl-hero .pp-eyebrow{margin-bottom:.25rem;font-size:.8rem}.sl-hero__actions .pp-response{display:none}.sl-hero .pp-lead{font-size:1rem;line-height:1.45}.sl-match__text{margin-top:.4rem;min-height:0}.sl-hero{padding-top:1rem}.sl-hero__top{gap:.7rem}.sl-offers{gap:.75rem;margin-top:.5rem}.sl-offer{padding:.75rem .9rem}.sl-offer h2{margin-bottom:.1rem;font-size:1.08rem}.sl-offer p{margin-bottom:.5rem;font-size:.95rem;line-height:1.4}.sl-offer .sl-price strong{font-size:1.35rem}.sl-offer__links .pp-button{min-height:46px}body[data-project-page="structural-residential"] :is(.nav-discovery-region,.pp-breadcrumb){display:none}}
+@media(max-width:520px){.sl-fields{grid-template-columns:minmax(0,1fr)}.sl-table{font-size:.86rem}.sl-table :is(th,td){padding:.75rem .35rem}.sl-table:not(.sl-table--text){font-size:.8rem;letter-spacing:-.02em}.sl-table:not(.sl-table--text) :is(th,td){padding:.75rem .2rem}.sl-topic__actions .pp-button,.sl-step__nav .pp-button,.sl-actions .pp-button,.sl-offer__links .pp-button{width:100%;box-sizing:border-box}}
