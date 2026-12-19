@@ -135,7 +135,7 @@ class ContingencyTests(unittest.TestCase):
 
     # F4: transient inference failures
     def test_a_transient_api_failure_is_retried_once(self):
-        client = ScriptedClient(failures=[("research", NewsError("openai_http_503"))])
+        client = ScriptedClient(failures=[("research", NewsError("anthropic_http_503"))])
 
         result = self.run_pipeline(fact(), client=client)
 
@@ -144,20 +144,37 @@ class ContingencyTests(unittest.TestCase):
         self.assertEqual(self.ledger()["budget"][str(NOW.date())]["calls"], 5)
 
     def test_a_permanent_api_failure_is_not_retried(self):
-        client = ScriptedClient(failures=[("research", NewsError("openai_http_401"))])
+        client = ScriptedClient(failures=[("research", NewsError("anthropic_http_401"))])
 
         result = self.run_pipeline(fact(), client=client)
 
         self.assertEqual(result["published"], 0)
         self.assertEqual([s for s, _ in client.calls], ["research"])
 
+    def test_an_account_failure_spends_neither_the_contract_nor_the_day(self):
+        client = ScriptedClient(failures=[("research", NewsError("anthropic_credit_exhausted"))])
+
+        failed = self.run_pipeline(fact(1), fact(2), client=client)
+
+        self.assertEqual(failed["rejections"], ["anthropic_credit_exhausted"])
+        self.assertEqual(len(client.calls), 1)
+        budget = self.ledger()["budget"][str(NOW.date())]
+        self.assertEqual((budget["attempts"], budget["calls"]), (0, 0))
+        self.assertEqual(self.run_pipeline(fact(1), fact(2))["published"], 1)
+
+    def test_contracts_spent_by_the_former_provider_outage_get_one_new_attempt(self):
+        self.run_pipeline(fact(), client=ScriptedClient(failures=[("research", NewsError("openai_agents_turn_failed"))]))
+        refused = self.run_pipeline(fact(), client=ScriptedClient(failures=[("research", NewsError("anthropic_refusal"))]))
+        self.assertEqual(refused["attempted"], 1)
+        self.assertEqual(self.run_pipeline(fact())["attempted"], 0)
+
     def test_two_transient_failures_end_the_attempt(self):
-        client = ScriptedClient(failures=[("analyze", NewsError("openai_agents_timeout")),
-                                          ("analyze", NewsError("openai_agents_timeout"))])
+        client = ScriptedClient(failures=[("analyze", NewsError("anthropic_timeout")),
+                                          ("analyze", NewsError("anthropic_timeout"))])
 
         result = self.run_pipeline(fact(), client=client)
 
-        self.assertEqual(result["rejections"], ["openai_agents_timeout"])
+        self.assertEqual(result["rejections"], ["anthropic_timeout"])
 
     # F3/F5/F6: supply, inference or scheduling fail for a whole day
     def test_a_second_new_story_of_the_day_is_held_in_reserve(self):

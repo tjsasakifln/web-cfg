@@ -182,7 +182,7 @@ class ReleaseGateTests(unittest.TestCase):
                      "Run the currently deployed publisher", "Verify public archive and article metadata"):
             step = workflow.split("      - name: " + name, 1)[1].split("      - ", 1)[0]
             self.assertIn("if: steps.release.outputs.ready == 'true'", step)
-        self.assertLess(workflow.index("scripts/ops/contract_news_release.py"), workflow.index("NEWS_OPENAI_KEY:"))
+        self.assertLess(workflow.index("scripts/ops/contract_news_release.py"), workflow.index("NEWS_ANTHROPIC_KEY:"))
         self.assertIn("steps.live.outputs.sha", workflow)
         self.assertIn("Check out the accepted production revision", workflow)
         self.assertLess(workflow.index("Resolve the release serving production"),

@@ -1236,7 +1236,7 @@ def test_same_inputs_produce_identical_tarball(tmp_path: Path) -> None:
         "scripts/contract_news/__main__.py",
         "scripts/contract_news/pipeline.py",
         "scripts/contract_news/core.py",
-        "scripts/contract_news/openai_client.py",
+        "scripts/contract_news/anthropic_client.py",
         "scripts/storage/lib.cjs",
         "scripts/storage/retention.mjs",
         "scripts/site/shell_nav.py",
