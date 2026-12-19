@@ -62,6 +62,41 @@ export function composeBrief(values, search = '') {
   ].filter(([, value]) => value).map(([label, value]) => `${label}: ${String(value).trim()}`).join('\n').slice(0, 2000);
 }
 
+/** Same integer rounding as the checkout, which always quotes again on the server. */
+export function structuralPriceCents(pricing, areaText, days) {
+  let text = String(areaText).trim();
+  // "1.000" is a thousand in Brazil, the way this page writes it.
+  if (/^[1-9]\.\d{3}(,\d{1,2})?$/.test(text)) text = text.replace('.', '');
+  text = text.replace(',', '.');
+  if (!/^\d{1,4}(\.\d{1,2})?$/.test(text)) return null;
+  const area = Math.round(Number(text) * 100);
+  if (area < pricing.areaMin * 100 || area > pricing.areaMax * 100) return null;
+  const base = Math.max(pricing.minCents, Math.floor((area * pricing.rateCents + 50) / 100));
+  return Math.floor((base * (85 * days + 1350) + 50 * days) / (100 * days));
+}
+
+function initCalculator(doc) {
+  const box = doc.querySelector('[data-price-calc]');
+  if (!box) return;
+  const pricing = Object.fromEntries(['rateCents', 'minCents', 'areaMin', 'areaMax'].map(key => [key, Number(box.dataset[key])]));
+  const area = box.querySelector('#calc-area');
+  const days = box.querySelector('#calc-days');
+  const total = box.querySelector('[data-calc-total]');
+  const context = box.querySelector('[data-calc-context]');
+  const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const update = () => {
+    const cents = structuralPriceCents(pricing, area.value, Number(days.value));
+    area.setAttribute('aria-invalid', String(cents === null));
+    box.classList.toggle('is-invalid', cents === null);
+    context.textContent = cents === null ? '' : `${area.value.trim()} m² em ${days.value} dias`;
+    total.textContent = cents === null ? `Informe uma área de ${pricing.areaMin} a ${pricing.areaMax.toLocaleString('pt-BR')} m².` : money.format(cents / 100);
+  };
+  area.addEventListener('input', update);
+  days.addEventListener('change', update);
+  // The page already states the first price; only a restored field needs a new one.
+  if (area.value !== area.defaultValue || !days.selectedOptions[0].defaultSelected) update();
+}
+
 export function initStructuralResidential(doc, win) {
   const { search, hash } = win.location;
   const topics = readTopics(doc);
@@ -202,5 +237,6 @@ export function initStructuralResidential(doc, win) {
 }
 
 if (typeof document !== 'undefined' && document.querySelector('[data-brief-step]')) {
+  initCalculator(document);
   initStructuralResidential(document, window);
 }

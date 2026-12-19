@@ -127,6 +127,36 @@ class StructuralResidentialPageTests(unittest.TestCase):
             self.assertIn(text, self.source)
         self.assertEqual(4, self.source.count("Exemplo demonstrativo."))
 
+    def test_structured_offer_is_a_floor_with_its_limits(self) -> None:
+        payload = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.source, re.S).group(1))
+        service = next(node for node in payload["@graph"] if node["@type"] == "Service")
+        offer, spec = service["offers"], service["offers"]["priceSpecification"]
+        pricing = self.offer["pricing"]
+        rate = next(d for d in pricing["disciplines"] if d["id"] == "estrutura")
+        self.assertNotIn("price", offer)
+        self.assertNotIn("price", spec)
+        self.assertEqual(("BRL", "MTK", rate["rateCents"] / 100), (spec["priceCurrency"], spec["unitCode"], spec["minPrice"]))
+        self.assertEqual(rate["minCents"] / 100, spec["eligibleTransactionVolume"]["minPrice"])
+        self.assertEqual((pricing["areaMin"], pricing["areaMax"]), (spec["eligibleQuantity"]["minValue"], spec["eligibleQuantity"]["maxValue"]))
+        self.assertNotIn("FAQPage", self.source)
+
+    def test_search_snippet_and_headings_answer_the_price_query(self) -> None:
+        description = html.unescape(re.search(r'<meta name="description" content="([^"]+)"', self.source).group(1))
+        for value in renderer.entry_prices(self.offer).values():
+            self.assertIn(value, description)
+        self.assertLessEqual(len(description), 160)
+        self.assertEqual(1, self.source.count("<h1"))
+        headings = " ".join(re.findall(r"<h2[^>]*>(.*?)</h2>", self.source))
+        for text in ("Quanto custa um projeto estrutural residencial", "Casa térrea e sobrado", "O que vem no projeto estrutural"):
+            self.assertIn(text, headings)
+
+    def test_calculator_starts_with_the_authorized_price(self) -> None:
+        calc = self.source.split("data-price-calc", 1)[1].split("</section>", 1)[0]
+        price = renderer.brl(renderer.structural_price_cents(renderer.CALC_AREA, renderer.CALC_DAYS, self.offer))
+        self.assertIn(f"<strong data-calc-total>{price}</strong>", calc)
+        # Without JavaScript the amount still says which house it is for.
+        self.assertIn(f"{renderer.CALC_AREA} m² em {renderer.CALC_DAYS} dias</span>", calc)
+
     def test_no_testimonial_or_registry_number_is_published(self) -> None:
         self.assertNotRegex(self.source.lower(), r"depoimento|cliente satisfeito|crea[-/ ]?sc?\s*n?[º°]?\s*\d")
 

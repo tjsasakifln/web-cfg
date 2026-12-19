@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 387
+    "expected_declared_ctas": 389
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 44,
-    "declared_ctas": 387,
+    "declared_ctas": 389,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -7093,7 +7093,7 @@
           "href": "/projetos-prontos/#monte-seu-projeto",
           "stage": "calculate",
           "commitment": "low",
-          "current_label": "Calcular com a minha área",
+          "current_label": "Contratar no simulador",
           "useful_next_state": "Abre o simulador residencial para escolher área, disciplinas e prazo, antes de revisar a contratação.",
           "actual_receipt": "Simulação local; a abertura não registra pedido, pagamento ou recibo.",
           "field_purpose": "not_applicable",
@@ -7108,7 +7108,7 @@
           "href": "#formulario-contato",
           "stage": "request_fit_review",
           "commitment": "medium",
-          "current_label": "Minha obra é diferente",
+          "current_label": "Pedir proposta para minha obra",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
@@ -7322,6 +7322,37 @@
         {
           "cta_id": "structural-residential-casa-container-form",
           "position": "topic",
+          "href": "#formulario-contato",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Pedir proposta",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click",
+            "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-compare-simulator",
+          "position": "compare",
+          "href": "/projetos-prontos/#monte-seu-projeto",
+          "stage": "calculate",
+          "commitment": "low",
+          "current_label": "Contratar no simulador",
+          "useful_next_state": "Abre o simulador residencial para escolher área, disciplinas e prazo, antes de revisar a contratação.",
+          "actual_receipt": "Simulação local; a abertura não registra pedido, pagamento ou recibo.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-compare-form",
+          "position": "compare",
           "href": "#formulario-contato",
           "stage": "request_fit_review",
           "commitment": "medium",
