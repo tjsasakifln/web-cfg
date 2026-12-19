@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 316
+    "expected_declared_ctas": 361
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 43,
-    "declared_ctas": 316,
+    "declared_ctas": 361,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -6981,6 +6981,681 @@
           "commitment": "low",
           "current_label": "Calcular por área e disciplina ↗",
           "useful_next_state": "Abre o destino declarado por “Calcular por área e disciplina ↗” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-popular-terrea-50",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-popular-terrea-72",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-popular-sobrado-80",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-medio-terrea-87",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-medio-terrea-102",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-medio-sobrado-165",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-luxo-terrea-99",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-luxo-terrea-106",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x20-luxo-sobrado-179",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-popular-terrea-63",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-popular-terrea-76",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-popular-sobrado-105",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-medio-terrea-95",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-medio-terrea-110",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-medio-sobrado-176",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-luxo-terrea-105",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-luxo-terrea-128",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-10x25-luxo-sobrado-196",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-popular-terrea-68",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-popular-terrea-83",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-popular-sobrado-111",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-medio-terrea-111",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-medio-terrea-128",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-medio-sobrado-206",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-luxo-terrea-126",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-luxo-terrea-151",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x25-luxo-sobrado-224",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-popular-terrea-73",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-popular-terrea-88",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-popular-sobrado-117",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-medio-terrea-117",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-medio-terrea-134",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-medio-sobrado-215",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-luxo-terrea-132",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-luxo-terrea-158",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-12x30-luxo-sobrado-241",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-popular-terrea-77",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-popular-terrea-93",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-popular-sobrado-124",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-medio-terrea-151",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-medio-terrea-170",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-medio-sobrado-264",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-luxo-terrea-176",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-luxo-terrea-205",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",
+          "event_semantics": [
+            "project_cta_click"
+          ]
+        },
+        {
+          "cta_id": "ready-projects-model-15x30-luxo-sobrado-314",
+          "position": "plan-models",
+          "href": "#monte-seu-projeto",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar com 15% de desconto",
+          "useful_next_state": "Abre o destino declarado por “Contratar com 15% de desconto” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "O envio registra uma consulta, sem cobrança ou obrigação de contratar.",

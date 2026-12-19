@@ -418,3 +418,34 @@ test('operational readiness stays behind existing OPS authorization and never ex
     }
   }
 });
+
+test('a published plan model takes 15% off each discipline only with its own area and floors', async () => {
+  const offer = readOffer();
+  const models = offer.pricing.planModels.models;
+  assert.equal(offer.pricing.planModels.discountPercent, 15);
+  const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/ready-projects/plan-models.v1.json'), 'utf8'));
+  assert.deepEqual(Object.keys(models).sort(), catalog.models.map(m => m.id).sort(),
+    'every published model is priced by the server offer');
+  for (const m of catalog.models) assert.deepEqual(models[m.id], { areaM2: m.areaM2, floors: m.floors });
+  const base = { ...selection(), areaM2: 87, floors: 1, deadlineDays: 90,
+    disciplines: ['arquitetura', 'estrutura', 'eletrica', 'hidrossanitario'] };
+  const list = quote(base, offer);
+  const model = quote({ ...base, modelId: '10x20-medio-terrea-87' }, offer);
+  assert.equal(model.modelId, '10x20-medio-terrea-87');
+  for (const [i, item] of model.items.entries()) {
+    assert.equal(item.listAmountCents, list.items[i].amountCents);
+    assert.equal(item.amountCents, Math.round(list.items[i].amountCents * 0.85));
+  }
+  assert.equal(model.amountCents, model.items.reduce((sum, item) => sum + item.amountCents, 0));
+  assert.notEqual(model.quoteHash, list.quoteHash, 'the discount is bound to the reviewed quote');
+  for (const tampered of [{ areaM2: 120 }, { floors: 2 }, { modelId: 'inexistente' }, { modelId: 87 }]) {
+    assert.throws(() => quote({ ...base, modelId: '10x20-medio-terrea-87', ...tampered }, offer), /INVALID_REQUEST/);
+  }
+  const { estimateProject } = await import('../../assets/js/ready-project-services.mjs');
+  const html = fs.readFileSync(path.join(__dirname, '../../projetos-prontos/index.html'), 'utf8');
+  const seed = JSON.parse(/<script type="application\/json" id="rp-pricing">([^<]+)<\/script>/.exec(html)[1]);
+  const browser = estimateProject(seed, { ...base, modelId: '10x20-medio-terrea-87' });
+  assert.deepEqual(browser.items.map(i => i.amountCents), model.items.map(i => i.amountCents),
+    'the browser preview shows exactly what the server charges');
+  assert.equal(estimateProject(seed, { ...base, areaM2: 90, modelId: '10x20-medio-terrea-87' }), null);
+});

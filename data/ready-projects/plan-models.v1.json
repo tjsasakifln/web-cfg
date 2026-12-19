@@ -1,0 +1,861 @@
+{
+ "schema": "CONFENGE_READY_PROJECT_PLAN_MODELS/1.0.0",
+ "owner": "web-cfg",
+ "route": "/projetos-prontos/",
+ "kind": "demonstrative_reference_models",
+ "assumptions": {
+  "frontSetbackM": 5,
+  "maxOccupancy": 0.7,
+  "minWindowClearanceM": 1.5,
+  "note": "Plantas de referência projetadas pela CONFENGE e humanizadas por IA a partir do desenho técnico validado. Não substituem o projeto para o terreno."
+ },
+ "lots": [
+  {
+   "id": "10x20",
+   "widthM": 10,
+   "depthM": 20,
+   "class": "Médio"
+  },
+  {
+   "id": "10x25",
+   "widthM": 10,
+   "depthM": 25,
+   "class": "Médio"
+  },
+  {
+   "id": "12x25",
+   "widthM": 12,
+   "depthM": 25,
+   "class": "Amplo"
+  },
+  {
+   "id": "12x30",
+   "widthM": 12,
+   "depthM": 30,
+   "class": "Amplo"
+  },
+  {
+   "id": "15x30",
+   "widthM": 15,
+   "depthM": 30,
+   "class": "Grande"
+  }
+ ],
+ "standards": [
+  {
+   "id": "popular",
+   "label": "Popular"
+  },
+  {
+   "id": "medio",
+   "label": "Médio"
+  },
+  {
+   "id": "luxo",
+   "label": "Luxo"
+  }
+ ],
+ "models": [
+  {
+   "id": "10x20-popular-terrea-50",
+   "lot": "10x20",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 50,
+   "program": "2 quartos",
+   "features": [
+    "2 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-popular-terrea-50.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-popular-terrea-50-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "10x20-popular-terrea-72",
+   "lot": "10x20",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 72,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-popular-terrea-72.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-popular-terrea-72-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "10x20-popular-sobrado-80",
+   "lot": "10x20",
+   "standard": "popular",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 80,
+   "program": "2 quartos",
+   "features": [
+    "2 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-popular-sobrado-80.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-popular-sobrado-80-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "10x20-medio-terrea-87",
+   "lot": "10x20",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 87,
+   "program": "2 quartos (1 suíte)",
+   "features": [
+    "2 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-medio-terrea-87.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-medio-terrea-87-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "10x20-medio-terrea-102",
+   "lot": "10x20",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 102,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-medio-terrea-102.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-medio-terrea-102-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "10x20-medio-sobrado-165",
+   "lot": "10x20",
+   "standard": "medio",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 165,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-medio-sobrado-165.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-medio-sobrado-165-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "10x20-luxo-terrea-99",
+   "lot": "10x20",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 99,
+   "program": "2 suítes",
+   "features": [
+    "2 suítes",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-luxo-terrea-99.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-luxo-terrea-99-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "10x20-luxo-terrea-106",
+   "lot": "10x20",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 106,
+   "program": "2 suítes + escritório",
+   "features": [
+    "2 suítes + escritório",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-luxo-terrea-106.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-luxo-terrea-106-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "10x20-luxo-sobrado-179",
+   "lot": "10x20",
+   "standard": "luxo",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 179,
+   "program": "3 suítes",
+   "features": [
+    "3 suítes",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x20-luxo-sobrado-179.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x20-luxo-sobrado-179-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "10x25-popular-terrea-63",
+   "lot": "10x25",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 63,
+   "program": "2 quartos",
+   "features": [
+    "2 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-popular-terrea-63.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-popular-terrea-63-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "10x25-popular-terrea-76",
+   "lot": "10x25",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 76,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-popular-terrea-76.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-popular-terrea-76-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "10x25-popular-sobrado-105",
+   "lot": "10x25",
+   "standard": "popular",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 105,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-popular-sobrado-105.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-popular-sobrado-105-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "10x25-medio-terrea-95",
+   "lot": "10x25",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 95,
+   "program": "2 quartos (1 suíte)",
+   "features": [
+    "2 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-medio-terrea-95.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-medio-terrea-95-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "10x25-medio-terrea-110",
+   "lot": "10x25",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 110,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-medio-terrea-110.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-medio-terrea-110-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "10x25-medio-sobrado-176",
+   "lot": "10x25",
+   "standard": "medio",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 176,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-medio-sobrado-176.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-medio-sobrado-176-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "10x25-luxo-terrea-105",
+   "lot": "10x25",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 105,
+   "program": "2 suítes",
+   "features": [
+    "2 suítes",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-luxo-terrea-105.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-luxo-terrea-105-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "10x25-luxo-terrea-128",
+   "lot": "10x25",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 128,
+   "program": "3 suítes",
+   "features": [
+    "3 suítes",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-luxo-terrea-128.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-luxo-terrea-128-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "10x25-luxo-sobrado-196",
+   "lot": "10x25",
+   "standard": "luxo",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 196,
+   "program": "3 suítes + escritório",
+   "features": [
+    "3 suítes + escritório",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/10x25-luxo-sobrado-196.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/10x25-luxo-sobrado-196-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "12x25-popular-terrea-68",
+   "lot": "12x25",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 68,
+   "program": "2 quartos",
+   "features": [
+    "2 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-popular-terrea-68.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-popular-terrea-68-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "12x25-popular-terrea-83",
+   "lot": "12x25",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 83,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-popular-terrea-83.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-popular-terrea-83-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "12x25-popular-sobrado-111",
+   "lot": "12x25",
+   "standard": "popular",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 111,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-popular-sobrado-111.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-popular-sobrado-111-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "12x25-medio-terrea-111",
+   "lot": "12x25",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 111,
+   "program": "2 quartos (1 suíte)",
+   "features": [
+    "2 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-medio-terrea-111.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-medio-terrea-111-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "12x25-medio-terrea-128",
+   "lot": "12x25",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 128,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-medio-terrea-128.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-medio-terrea-128-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "12x25-medio-sobrado-206",
+   "lot": "12x25",
+   "standard": "medio",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 206,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-medio-sobrado-206.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-medio-sobrado-206-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "12x25-luxo-terrea-126",
+   "lot": "12x25",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 126,
+   "program": "2 suítes",
+   "features": [
+    "2 suítes",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-luxo-terrea-126.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-luxo-terrea-126-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "12x25-luxo-terrea-151",
+   "lot": "12x25",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 151,
+   "program": "3 suítes",
+   "features": [
+    "3 suítes",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-luxo-terrea-151.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-luxo-terrea-151-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "12x25-luxo-sobrado-224",
+   "lot": "12x25",
+   "standard": "luxo",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 224,
+   "program": "3 suítes",
+   "features": [
+    "3 suítes",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x25-luxo-sobrado-224.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x25-luxo-sobrado-224-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "12x30-popular-terrea-73",
+   "lot": "12x30",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 73,
+   "program": "2 quartos",
+   "features": [
+    "2 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x30-popular-terrea-73.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-popular-terrea-73-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "12x30-popular-terrea-88",
+   "lot": "12x30",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 88,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x30-popular-terrea-88.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-popular-terrea-88-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "12x30-popular-sobrado-117",
+   "lot": "12x30",
+   "standard": "popular",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 117,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x30-popular-sobrado-117.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-popular-sobrado-117-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "12x30-medio-terrea-117",
+   "lot": "12x30",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 117,
+   "program": "2 quartos (1 suíte)",
+   "features": [
+    "2 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x30-medio-terrea-117.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-medio-terrea-117-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "12x30-medio-terrea-134",
+   "lot": "12x30",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 134,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x30-medio-terrea-134.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-medio-terrea-134-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "12x30-medio-sobrado-215",
+   "lot": "12x30",
+   "standard": "medio",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 215,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/12x30-medio-sobrado-215.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-medio-sobrado-215-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "12x30-luxo-terrea-132",
+   "lot": "12x30",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 132,
+   "program": "2 suítes",
+   "features": [
+    "2 suítes",
+    "garagem coberta",
+    "varanda gourmet",
+    "piscina"
+   ],
+   "pool": true,
+   "image": "/assets/projetos-prontos/plantas/12x30-luxo-terrea-132.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-luxo-terrea-132-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "12x30-luxo-terrea-158",
+   "lot": "12x30",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 158,
+   "program": "3 suítes",
+   "features": [
+    "3 suítes",
+    "garagem coberta",
+    "varanda gourmet",
+    "piscina"
+   ],
+   "pool": true,
+   "image": "/assets/projetos-prontos/plantas/12x30-luxo-terrea-158.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-luxo-terrea-158-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "12x30-luxo-sobrado-241",
+   "lot": "12x30",
+   "standard": "luxo",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 241,
+   "program": "3 suítes + escritório",
+   "features": [
+    "3 suítes + escritório",
+    "garagem coberta",
+    "varanda gourmet",
+    "piscina"
+   ],
+   "pool": true,
+   "image": "/assets/projetos-prontos/plantas/12x30-luxo-sobrado-241.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/12x30-luxo-sobrado-241-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "15x30-popular-terrea-77",
+   "lot": "15x30",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 77,
+   "program": "2 quartos",
+   "features": [
+    "2 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/15x30-popular-terrea-77.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-popular-terrea-77-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "15x30-popular-terrea-93",
+   "lot": "15x30",
+   "standard": "popular",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 93,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/15x30-popular-terrea-93.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-popular-terrea-93-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "15x30-popular-sobrado-124",
+   "lot": "15x30",
+   "standard": "popular",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 124,
+   "program": "3 quartos",
+   "features": [
+    "3 quartos",
+    "vaga descoberta"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/15x30-popular-sobrado-124.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-popular-sobrado-124-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "15x30-medio-terrea-151",
+   "lot": "15x30",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 151,
+   "program": "2 quartos (1 suíte)",
+   "features": [
+    "2 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/15x30-medio-terrea-151.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-medio-terrea-151-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "15x30-medio-terrea-170",
+   "lot": "15x30",
+   "standard": "medio",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 170,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/15x30-medio-terrea-170.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-medio-terrea-170-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "15x30-medio-sobrado-264",
+   "lot": "15x30",
+   "standard": "medio",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 264,
+   "program": "3 quartos (1 suíte)",
+   "features": [
+    "3 quartos (1 suíte)",
+    "garagem coberta",
+    "varanda gourmet"
+   ],
+   "pool": false,
+   "image": "/assets/projetos-prontos/plantas/15x30-medio-sobrado-264.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-medio-sobrado-264-ampliada.webp",
+   "variant": "sobrado"
+  },
+  {
+   "id": "15x30-luxo-terrea-176",
+   "lot": "15x30",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 176,
+   "program": "2 suítes",
+   "features": [
+    "2 suítes",
+    "garagem coberta",
+    "varanda gourmet",
+    "piscina"
+   ],
+   "pool": true,
+   "image": "/assets/projetos-prontos/plantas/15x30-luxo-terrea-176.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-luxo-terrea-176-ampliada.webp",
+   "variant": "terrea"
+  },
+  {
+   "id": "15x30-luxo-terrea-205",
+   "lot": "15x30",
+   "standard": "luxo",
+   "typology": "terrea",
+   "floors": 1,
+   "areaM2": 205,
+   "program": "3 suítes",
+   "features": [
+    "3 suítes",
+    "garagem coberta",
+    "varanda gourmet",
+    "piscina"
+   ],
+   "pool": true,
+   "image": "/assets/projetos-prontos/plantas/15x30-luxo-terrea-205.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-luxo-terrea-205-ampliada.webp",
+   "variant": "terrea-ampla"
+  },
+  {
+   "id": "15x30-luxo-sobrado-314",
+   "lot": "15x30",
+   "standard": "luxo",
+   "typology": "sobrado",
+   "floors": 2,
+   "areaM2": 314,
+   "program": "3 suítes + escritório",
+   "features": [
+    "3 suítes + escritório",
+    "garagem coberta",
+    "varanda gourmet",
+    "piscina"
+   ],
+   "pool": true,
+   "image": "/assets/projetos-prontos/plantas/15x30-luxo-sobrado-314.webp",
+   "imageFull": "/assets/projetos-prontos/plantas/15x30-luxo-sobrado-314-ampliada.webp",
+   "variant": "sobrado"
+  }
+ ]
+}

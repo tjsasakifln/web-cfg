@@ -8,15 +8,26 @@ const number = value => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 
 const $ = id => document.getElementById(id);
 const form = typeof document === 'undefined' ? null : $('rp-service-form');
 
+// A published plan model keeps its discount only with its own area and floors.
+export function planModel(pricing, selection) {
+  const models = pricing?.planModels?.models;
+  const model = selection.modelId && models && Object.hasOwn(models, selection.modelId) ? models[selection.modelId] : null;
+  return model && model.areaM2 === selection.areaM2 && model.floors === selection.floors ? model : null;
+}
+
 export function estimateProject(pricing, selection) {
   const area = Math.round(selection.areaM2 * 100);
   const days = selection.deadlineDays;
   if (!Number.isSafeInteger(area) || Math.abs(selection.areaM2 * 100 - area) > 0.000001 || area < pricing.areaMin * 100 || area > pricing.areaMax * 100 ||
       !Number.isInteger(days) || days < pricing.deadlineMin || days > pricing.deadlineMax) return null;
+  const model = planModel(pricing, selection);
+  if (selection.modelId && !model) return null;
   const items = pricing.disciplines.filter(d => selection.disciplines.includes(d.id)).map(d => {
     const baseAmountCents = Math.max(d.minCents, Math.floor((area * d.rateCents + 50) / 100));
-    const amountCents = Math.floor((baseAmountCents * (85 * days + 1350) + 50 * days) / (100 * days));
-    return { id: d.id, title: d.title, baseAmountCents, amountCents };
+    const listAmountCents = Math.floor((baseAmountCents * (85 * days + 1350) + 50 * days) / (100 * days));
+    if (!model) return { id: d.id, title: d.title, baseAmountCents, amountCents: listAmountCents };
+    const off = 100 - pricing.planModels.discountPercent;
+    return { id: d.id, title: d.title, baseAmountCents, listAmountCents, amountCents: Math.floor((listAmountCents * off + 50) / 100) };
   });
   return { items, amountCents: items.reduce((total, item) => total + item.amountCents, 0) };
 }
@@ -45,7 +56,9 @@ function listItems(node, items) {
   node.replaceChildren();
   for (const item of items) {
     const row = element('li');
-    row.append(element('span', item.title), element('strong', money(item.amountCents)));
+    const price = element('strong', money(item.amountCents));
+    if (item.listAmountCents > item.amountCents) price.prepend(element('s', money(item.listAmountCents), 'rp-list-price'), ' ');
+    row.append(element('span', item.title), price);
     node.append(row);
   }
 }
@@ -165,11 +178,17 @@ if (form) {
   let supportBusy = false;
   let orderSequence = 0;
 
-  const select = () => ({
-    areaM2: Number($('rp-area').value), deadlineDays: Number($('rp-deadline').value),
-    disciplines: [...form.querySelectorAll('input[name="disciplines"]:checked')].map(input => input.value),
-    floors: Number($('rp-floors').value), buildingType: $('rp-building-type').value, terrain: $('rp-terrain').value,
-  });
+  let chosenModel = '';
+  let chosenModelLabel = '';
+  const select = () => {
+    const selection = {
+      areaM2: Number($('rp-area').value), deadlineDays: Number($('rp-deadline').value),
+      disciplines: [...form.querySelectorAll('input[name="disciplines"]:checked')].map(input => input.value),
+      floors: Number($('rp-floors').value), buildingType: $('rp-building-type').value, terrain: $('rp-terrain').value,
+    };
+    // Editing area or floors turns the choice into a custom project without the model discount.
+    return chosenModel && planModel(pricing, { ...selection, modelId: chosenModel }) ? { ...selection, modelId: chosenModel } : selection;
+  };
   const sameSelection = () => confirmed && confirmedSelection === JSON.stringify(select());
 
   function eligibility(selection) {
@@ -226,6 +245,12 @@ if (form) {
     const saving = selected ? selected.amountCents - selected.items.reduce((total, item) => total + item.baseAmountCents, 0) : 0;
     $('rp-savings').textContent = needsProposal ? 'O valor e o prazo serão definidos na proposta para o seu caso.' : saving > 0 ? `Com 90 dias, este projeto fica ${money(saving)} mais econômico.` :
       selected?.items.length ? 'Você escolheu o menor valor desta faixa de prazo.' : 'O total é a soma das disciplinas escolhidas.';
+    const modelNote = $('rp-model-note');
+    if (modelNote) {
+      const discount = pricing.planModels?.discountPercent;
+      modelNote.hidden = !selection.modelId || needsProposal;
+      modelNote.textContent = selection.modelId ? `${chosenModelLabel}: ${discount}% de desconto em cada disciplina.` : '';
+    }
     $('rp-included-note').hidden = needsProposal;
     $('rp-payment-availability').hidden = needsProposal;
     message($('rp-eligibility'), issue?.message);
@@ -596,6 +621,17 @@ if (form) {
   for (const link of document.querySelectorAll('[data-select-discipline]')) link.addEventListener('click', () => {
     const requested = link.dataset.selectDiscipline;
     for (const input of form.querySelectorAll('input[name="disciplines"]')) input.checked = input.value === requested;
+    invalidate();
+  });
+  // A plan model only pre-fills area and floors; the visitor still reviews
+  // disciplines, deadline and terrain before any order is created.
+  for (const link of document.querySelectorAll('[data-select-model]')) link.addEventListener('click', () => {
+    chosenModel = link.dataset.selectModel;
+    chosenModelLabel = link.dataset.modelLabel || 'Modelo de planta';
+    const area = Number(link.dataset.area);
+    if (Number.isFinite(area) && area > 0) $('rp-area').value = String(area);
+    if (['1', '2'].includes(link.dataset.floors)) $('rp-floors').value = link.dataset.floors;
+    $('rp-building-type').value = 'new-residential';
     invalidate();
   });
   $('rp-review-button').addEventListener('click', review);

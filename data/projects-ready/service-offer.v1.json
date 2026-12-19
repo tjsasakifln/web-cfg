@@ -1,6 +1,6 @@
 {
   "schema": "confenge.project-service-offer/1",
-  "version": "2026-12-13-v2",
+  "version": "2026-12-18-v1",
   "currency": "BRL",
   "authorization": {
     "state": "EXECUTE_NOW",
@@ -44,7 +44,194 @@
         "rateCents": 690,
         "minCents": 69000
       }
-    ]
+    ],
+    "planModels": {
+      "discountPercent": 15,
+      "catalog": "/data/ready-projects/plan-models.v1.json",
+      "rule": "Desconto por disciplina quando o pedido parte de um modelo publicado, com a área e os pavimentos do modelo.",
+      "models": {
+        "10x20-popular-terrea-50": {
+          "areaM2": 50,
+          "floors": 1
+        },
+        "10x20-popular-terrea-72": {
+          "areaM2": 72,
+          "floors": 1
+        },
+        "10x20-popular-sobrado-80": {
+          "areaM2": 80,
+          "floors": 2
+        },
+        "10x20-medio-terrea-87": {
+          "areaM2": 87,
+          "floors": 1
+        },
+        "10x20-medio-terrea-102": {
+          "areaM2": 102,
+          "floors": 1
+        },
+        "10x20-medio-sobrado-165": {
+          "areaM2": 165,
+          "floors": 2
+        },
+        "10x20-luxo-terrea-99": {
+          "areaM2": 99,
+          "floors": 1
+        },
+        "10x20-luxo-terrea-106": {
+          "areaM2": 106,
+          "floors": 1
+        },
+        "10x20-luxo-sobrado-179": {
+          "areaM2": 179,
+          "floors": 2
+        },
+        "10x25-popular-terrea-63": {
+          "areaM2": 63,
+          "floors": 1
+        },
+        "10x25-popular-terrea-76": {
+          "areaM2": 76,
+          "floors": 1
+        },
+        "10x25-popular-sobrado-105": {
+          "areaM2": 105,
+          "floors": 2
+        },
+        "10x25-medio-terrea-95": {
+          "areaM2": 95,
+          "floors": 1
+        },
+        "10x25-medio-terrea-110": {
+          "areaM2": 110,
+          "floors": 1
+        },
+        "10x25-medio-sobrado-176": {
+          "areaM2": 176,
+          "floors": 2
+        },
+        "10x25-luxo-terrea-105": {
+          "areaM2": 105,
+          "floors": 1
+        },
+        "10x25-luxo-terrea-128": {
+          "areaM2": 128,
+          "floors": 1
+        },
+        "10x25-luxo-sobrado-196": {
+          "areaM2": 196,
+          "floors": 2
+        },
+        "12x25-popular-terrea-68": {
+          "areaM2": 68,
+          "floors": 1
+        },
+        "12x25-popular-terrea-83": {
+          "areaM2": 83,
+          "floors": 1
+        },
+        "12x25-popular-sobrado-111": {
+          "areaM2": 111,
+          "floors": 2
+        },
+        "12x25-medio-terrea-111": {
+          "areaM2": 111,
+          "floors": 1
+        },
+        "12x25-medio-terrea-128": {
+          "areaM2": 128,
+          "floors": 1
+        },
+        "12x25-medio-sobrado-206": {
+          "areaM2": 206,
+          "floors": 2
+        },
+        "12x25-luxo-terrea-126": {
+          "areaM2": 126,
+          "floors": 1
+        },
+        "12x25-luxo-terrea-151": {
+          "areaM2": 151,
+          "floors": 1
+        },
+        "12x25-luxo-sobrado-224": {
+          "areaM2": 224,
+          "floors": 2
+        },
+        "12x30-popular-terrea-73": {
+          "areaM2": 73,
+          "floors": 1
+        },
+        "12x30-popular-terrea-88": {
+          "areaM2": 88,
+          "floors": 1
+        },
+        "12x30-popular-sobrado-117": {
+          "areaM2": 117,
+          "floors": 2
+        },
+        "12x30-medio-terrea-117": {
+          "areaM2": 117,
+          "floors": 1
+        },
+        "12x30-medio-terrea-134": {
+          "areaM2": 134,
+          "floors": 1
+        },
+        "12x30-medio-sobrado-215": {
+          "areaM2": 215,
+          "floors": 2
+        },
+        "12x30-luxo-terrea-132": {
+          "areaM2": 132,
+          "floors": 1
+        },
+        "12x30-luxo-terrea-158": {
+          "areaM2": 158,
+          "floors": 1
+        },
+        "12x30-luxo-sobrado-241": {
+          "areaM2": 241,
+          "floors": 2
+        },
+        "15x30-popular-terrea-77": {
+          "areaM2": 77,
+          "floors": 1
+        },
+        "15x30-popular-terrea-93": {
+          "areaM2": 93,
+          "floors": 1
+        },
+        "15x30-popular-sobrado-124": {
+          "areaM2": 124,
+          "floors": 2
+        },
+        "15x30-medio-terrea-151": {
+          "areaM2": 151,
+          "floors": 1
+        },
+        "15x30-medio-terrea-170": {
+          "areaM2": 170,
+          "floors": 1
+        },
+        "15x30-medio-sobrado-264": {
+          "areaM2": 264,
+          "floors": 2
+        },
+        "15x30-luxo-terrea-176": {
+          "areaM2": 176,
+          "floors": 1
+        },
+        "15x30-luxo-terrea-205": {
+          "areaM2": 205,
+          "floors": 1
+        },
+        "15x30-luxo-sobrado-314": {
+          "areaM2": 314,
+          "floors": 2
+        }
+      }
+    }
   },
   "scope": {
     "buildingType": "new-residential",
@@ -74,8 +261,8 @@
     "serviceLocation": "Atendimento online ou no local do cliente, mediante agendamento."
   },
   "terms": {
-    "version": "2026-12-13-v2",
+    "version": "2026-12-18-v1",
     "url": "/projetos-prontos/condicoes/",
-    "text": "CONDIÇÕES DA CONTRATAÇÃO DE PROJETOS RESIDENCIAIS\n\n1. Objeto. O pedido corresponde à elaboração sob encomenda das disciplinas selecionadas, para uma residência unifamiliar nova de 50 a 1.000 m², até dois pavimentos, sistema convencional, terreno plano ou de declividade suave, sem contenções especiais, subsolo ou piscina. Não é a compra de um arquivo pronto com entrega imediata. A área informada é a soma das áreas construídas de todos os pavimentos.\n\n2. Entregas. A disciplina arquitetônica inclui implantação, plantas, cortes, fachadas, cobertura e documentação gráfica para análise de aprovação. A estrutural inclui fundações e estrutura convencional, dimensionamento, detalhamento e especificações, conforme os dados de solo e a arquitetura validados. A elétrica inclui pontos, circuitos, quadros, diagramas, dimensionamento e especificações. A hidrossanitária inclui água fria, esgoto sanitário e águas pluviais, dimensionamento e especificações. As pranchas são entregues em PDF e os desenhos em DWG. Incluem-se compatibilização entre as disciplinas contratadas, ART ou RRT de elaboração por profissional habilitado e duas rodadas de ajustes consolidados antes da conclusão, dentro do programa, área e solução contratados. Correção de erro do projeto não consome essas rodadas.\n\n3. Referências e terreno. O cliente pode enviar links de sites, imagens de revista, fotos ou esboços próprios como referência de necessidades e preferências. A solução é desenvolvida para o terreno e as regras aplicáveis. A reprodução ou alteração de projeto protegido de terceiros depende da autorização do titular. A compra não transfere direitos sobre projetos de terceiros. Documentos e arquivos são recebidos pelo atendimento após o pedido, em canal informado pela CONFENGE.\n\n4. Verificação inicial. Em até dois dias úteis após a confirmação do pagamento, a CONFENGE envia a lista específica de insumos necessários para o pedido. A conferência considera área, município, documentos do terreno, restrições urbanísticas, normas do condomínio quando houver, atribuições e formalidades profissionais. Em até três dias úteis após cada envio de documentos pelo cliente, a equipe confirma por escrito o início e a data final do pedido ou informa as pendências específicas que ainda impedem o início. Recebida a documentação completa, o início e a data final são confirmados nesse mesmo prazo de até três dias úteis. Se a demanda não se enquadrar nas condições contratadas ou não puder ser atendida, o cliente escolhe entre uma nova proposta, sem obrigação de aceitá-la, ou cancelamento com devolução integral. Nenhum serviço adicional é cobrado sem orçamento e aceite prévios.\n\n5. Prazo. O prazo escolhido, de 15 a 90 dias corridos, cobre a entrega de todas as disciplinas incluídas no mesmo pedido. Com o pagamento confirmado e os documentos completos, o prazo de elaboração começa até o terceiro dia útil após o recebimento completo; a comunicação por escrito registra esse início e a data final. Os documentos completos abrangem os documentos do terreno, o programa e os dados necessários ao pedido. Pendências reais devem ser informadas de forma específica em até três dias úteis de cada envio, sem adiamento genérico do início. Quando arquitetura e complementares forem contratados juntos, a elaboração e a consolidação da arquitetura pela CONFENGE integram o prazo escolhido; não são condição prévia para iniciar a contagem nem geram prazo adicional para as demais disciplinas. A arquitetura consolidada fornecida pelo cliente é necessária somente quando houver contratação de complementares sem o projeto arquitetônico. Para o projeto de fundações, são necessários dados geotécnicos suficientes. A contagem pode ser suspensa somente enquanto a CONFENGE aguarda documentos ou decisões que dependam do cliente, com comunicação por escrito identificando a pendência e seus efeitos na data final. Atrasos internos da CONFENGE não suspendem o prazo. Mudança de escopo somente altera preço ou prazo mediante orçamento e aceite prévios. Prazos de análise de prefeitura, condomínio e outros terceiros não integram o prazo de elaboração. A contratação não garante aprovação administrativa.\n\n6. Preço e pagamento. Cada disciplina tem preço próprio, calculado a partir da área, do valor mínimo e do prazo. O total exibido antes do pagamento é a soma das disciplinas selecionadas. O pagamento é realizado no ambiente seguro do Mercado Pago, conforme os meios e condições que ele disponibilizar. O eventual parcelamento e seus custos devem ser conferidos no Mercado Pago antes de confirmar. O retorno ao site não é comprovante de aprovação: o pedido é confirmado após consulta do servidor ao provedor.\n\n7. Itens não incluídos. Levantamento topográfico, sondagem, visita ou levantamento em campo, taxas públicas, licenças, protocolo e acompanhamento de aprovação em órgãos ou condomínio, execução e responsabilidade técnica de execução e gerenciamento da obra. Reformas, regularizações, uso multifamiliar, estruturas especiais, contenções, subsolos e piscinas requerem proposta própria. A CONFENGE informa as providências necessárias para a continuidade do projeto.\n\n8. Cancelamento e atendimento. Nas contratações pela internet, o consumidor pode exercer o direito legal de arrependimento no prazo de sete dias da contratação, nos termos do Código de Defesa do Consumidor. O pedido pode ser apresentado pelo canal de atendimento ou pela função de solicitação do pedido, sem motivo obrigatório. A solicitação gera um protocolo e é analisada pela equipe; o estorno somente é confirmado quando processado pelo provedor. Permanecem preservados os demais direitos legais.\n\n9. Uso e responsabilidade. A entrega é destinada ao imóvel identificado no pedido e à finalidade contratada. Mudanças de terreno, área, programa ou solução após a validação podem exigir novo orçamento. A execução deve observar o projeto concluído, as aprovações e o responsável técnico de execução. Os dados do pedido são tratados conforme a Política de Privacidade da CONFENGE para execução contratual, atendimento e obrigações legais."
+    "text": "CONDIÇÕES DA CONTRATAÇÃO DE PROJETOS RESIDENCIAIS\n\n1. Objeto. O pedido corresponde à elaboração sob encomenda das disciplinas selecionadas, para uma residência unifamiliar nova de 50 a 1.000 m², até dois pavimentos, sistema convencional, terreno plano ou de declividade suave, sem contenções especiais, subsolo ou piscina. Não é a compra de um arquivo pronto com entrega imediata. A área informada é a soma das áreas construídas de todos os pavimentos.\n\n2. Entregas. A disciplina arquitetônica inclui implantação, plantas, cortes, fachadas, cobertura e documentação gráfica para análise de aprovação. A estrutural inclui fundações e estrutura convencional, dimensionamento, detalhamento e especificações, conforme os dados de solo e a arquitetura validados. A elétrica inclui pontos, circuitos, quadros, diagramas, dimensionamento e especificações. A hidrossanitária inclui água fria, esgoto sanitário e águas pluviais, dimensionamento e especificações. As pranchas são entregues em PDF e os desenhos em DWG. Incluem-se compatibilização entre as disciplinas contratadas, ART ou RRT de elaboração por profissional habilitado e duas rodadas de ajustes consolidados antes da conclusão, dentro do programa, área e solução contratados. Correção de erro do projeto não consome essas rodadas.\n\n3. Referências e terreno. O cliente pode enviar links de sites, imagens de revista, fotos ou esboços próprios como referência de necessidades e preferências. A solução é desenvolvida para o terreno e as regras aplicáveis. O modelo de planta escolhido é o ponto de partida da arquitetura e é adaptado ao terreno, às regras aplicáveis e aos ajustes previstos no pedido. Nos modelos com piscina, o projeto da piscina não está incluído e requer proposta própria. A reprodução ou alteração de projeto protegido de terceiros depende da autorização do titular. A compra não transfere direitos sobre projetos de terceiros. Documentos e arquivos são recebidos pelo atendimento após o pedido, em canal informado pela CONFENGE.\n\n4. Verificação inicial. Em até dois dias úteis após a confirmação do pagamento, a CONFENGE envia a lista específica de insumos necessários para o pedido. A conferência considera área, município, documentos do terreno, restrições urbanísticas, normas do condomínio quando houver, atribuições e formalidades profissionais. Em até três dias úteis após cada envio de documentos pelo cliente, a equipe confirma por escrito o início e a data final do pedido ou informa as pendências específicas que ainda impedem o início. Recebida a documentação completa, o início e a data final são confirmados nesse mesmo prazo de até três dias úteis. Se a demanda não se enquadrar nas condições contratadas ou não puder ser atendida, o cliente escolhe entre uma nova proposta, sem obrigação de aceitá-la, ou cancelamento com devolução integral. Nenhum serviço adicional é cobrado sem orçamento e aceite prévios.\n\n5. Prazo. O prazo escolhido, de 15 a 90 dias corridos, cobre a entrega de todas as disciplinas incluídas no mesmo pedido. Com o pagamento confirmado e os documentos completos, o prazo de elaboração começa até o terceiro dia útil após o recebimento completo; a comunicação por escrito registra esse início e a data final. Os documentos completos abrangem os documentos do terreno, o programa e os dados necessários ao pedido. Pendências reais devem ser informadas de forma específica em até três dias úteis de cada envio, sem adiamento genérico do início. Quando arquitetura e complementares forem contratados juntos, a elaboração e a consolidação da arquitetura pela CONFENGE integram o prazo escolhido; não são condição prévia para iniciar a contagem nem geram prazo adicional para as demais disciplinas. A arquitetura consolidada fornecida pelo cliente é necessária somente quando houver contratação de complementares sem o projeto arquitetônico. Para o projeto de fundações, são necessários dados geotécnicos suficientes. A contagem pode ser suspensa somente enquanto a CONFENGE aguarda documentos ou decisões que dependam do cliente, com comunicação por escrito identificando a pendência e seus efeitos na data final. Atrasos internos da CONFENGE não suspendem o prazo. Mudança de escopo somente altera preço ou prazo mediante orçamento e aceite prévios. Prazos de análise de prefeitura, condomínio e outros terceiros não integram o prazo de elaboração. A contratação não garante aprovação administrativa.\n\n6. Preço e pagamento. Cada disciplina tem preço próprio, calculado a partir da área, do valor mínimo e do prazo. O total exibido antes do pagamento é a soma das disciplinas selecionadas. Quando o pedido parte de um modelo de planta publicado em /projetos-prontos/, com a área e o número de pavimentos do modelo, cada disciplina recebe 15% de desconto sobre o preço calculado; o desconto aparece no resumo antes do pagamento. O pagamento é realizado no ambiente seguro do Mercado Pago, conforme os meios e condições que ele disponibilizar. O eventual parcelamento e seus custos devem ser conferidos no Mercado Pago antes de confirmar. O retorno ao site não é comprovante de aprovação: o pedido é confirmado após consulta do servidor ao provedor.\n\n7. Itens não incluídos. Levantamento topográfico, sondagem, visita ou levantamento em campo, taxas públicas, licenças, protocolo e acompanhamento de aprovação em órgãos ou condomínio, execução e responsabilidade técnica de execução e gerenciamento da obra. Reformas, regularizações, uso multifamiliar, estruturas especiais, contenções, subsolos e piscinas requerem proposta própria. A CONFENGE informa as providências necessárias para a continuidade do projeto.\n\n8. Cancelamento e atendimento. Nas contratações pela internet, o consumidor pode exercer o direito legal de arrependimento no prazo de sete dias da contratação, nos termos do Código de Defesa do Consumidor. O pedido pode ser apresentado pelo canal de atendimento ou pela função de solicitação do pedido, sem motivo obrigatório. A solicitação gera um protocolo e é analisada pela equipe; o estorno somente é confirmado quando processado pelo provedor. Permanecem preservados os demais direitos legais.\n\n9. Uso e responsabilidade. A entrega é destinada ao imóvel identificado no pedido e à finalidade contratada. Mudanças de terreno, área, programa ou solução após a validação podem exigir novo orçamento. A execução deve observar o projeto concluído, as aprovações e o responsável técnico de execução. Os dados do pedido são tratados conforme a Política de Privacidade da CONFENGE para execução contratual, atendimento e obrigações legais."
   }
 }
