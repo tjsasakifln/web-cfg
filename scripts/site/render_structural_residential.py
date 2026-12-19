@@ -124,17 +124,17 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
     default = data["default_match"]
     return f'''<section class="pp-hero sl-hero" aria-labelledby="page-title"><div class="pp-container">
 <div class="sl-hero__top"><div>
-<p class="pp-eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
-<p class="pp-lead">{esc(page['lead'])}</p>
+<p class="pp-eyebrow eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
+<p class="pp-lead hero-lead">{esc(page['lead'])}</p>
 <p class="sl-match__text"><strong data-topic-match-label>{esc(default['label'])}</strong> <a class="sl-match__link" href="#temas" data-topic-match-link>{esc(default['text'])}</a></p></div>
-<div class="sl-hero__actions">{_whatsapp(page, GENERIC_MESSAGE, "Falar no WhatsApp", cta="hero-whatsapp", position="hero", css="pp-button sl-wa")}
+<div class="sl-hero__actions">{_whatsapp(page, GENERIC_MESSAGE, "Falar no WhatsApp", cta="hero-whatsapp", position="hero", css="pp-button button-primary sl-wa")}
 {_form_cta(page, "Pedir proposta em 3 passos", cta="hero-form", position="hero", css="sl-link", need="")}
 <p class="pp-response">{esc(page['response_note'])}</p></div></div>
 <div class="sl-offers">
 <article class="sl-offer" aria-labelledby="oferta-projeto"><h2 id="oferta-projeto">Projeto completo com ART</h2>
 <p class="sl-price" data-rate-price><strong>A partir de {brl(discipline['rateCents'])}/m²</strong> <span>em {pricing['deadlineMax']} dias, com mínimo de {brl(minimum)}</span></p>
-<p data-rate-scope>Casa nova em sistema convencional, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos. Em menos tempo, até {pricing['deadlineMin']} dias, o preço sobe.</p>
-<p class="sl-offer__links"><a class="pp-button" data-rate-cta href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="offer-project-simulator", position="hero-offer")}>Calcular o preço</a><a class="sl-link" href="#preco-e-prazo">Ver condições</a></p></article>
+<p class="offer-substance" data-rate-scope>Casa nova em sistema convencional, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos. Em menos tempo, até {pricing['deadlineMin']} dias, o preço sobe.</p>
+<p class="sl-offer__links"><a class="pp-button pp-button--outline" data-rate-cta href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="offer-project-simulator", position="hero-offer")}>Calcular o preço</a><a class="sl-link" href="#preco-e-prazo">Ver condições</a></p></article>
 <article class="sl-offer" aria-labelledby="oferta-revisao"><h2 id="oferta-revisao">Segunda opinião estrutural</h2>
 <p class="sl-price"><strong>Preço por proposta</strong> <span>com prazo combinado, conforme as pranchas e a fase da obra</span></p>
 <p>Para quem já tem as pranchas. Você recebe um relatório com os pontos a corrigir e a prioridade de cada um.</p>
