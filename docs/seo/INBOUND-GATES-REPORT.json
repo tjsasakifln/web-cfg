@@ -1428,6 +1428,13 @@
         {
           "gate": "archetype_editorial_ready",
           "path": "projeto-estrutural-residencial/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=structural-residential-offer 1/1 sampled pages fail: /projeto-estrutural-residencial/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "projeto-estrutural-residencial/index.html",
           "reason": "archetype_caveats_preserved_failed",
           "excerpt": "family=structural-residential-offer 1/1 sampled pages fail: /projeto-estrutural-residencial/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
           "severity": "warn"
@@ -2286,6 +2293,7 @@
               "/projeto-estrutural-residencial/"
             ],
             "blocking": [
+              "answer_first",
               "caveats_preserved"
             ],
             "material": []

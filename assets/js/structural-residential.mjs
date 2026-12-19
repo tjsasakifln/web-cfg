@@ -15,6 +15,7 @@ export function readTopics(root) {
     need: node.dataset.topicNeed,
     keywords: (node.dataset.topicKeywords || '').split(' ').filter(Boolean),
     message: node.dataset.topicMessage,
+    ownProposal: 'topicOwnProposal' in node.dataset,
     label: node.querySelector('h3')?.textContent || '',
   }));
 }
@@ -38,9 +39,13 @@ export function matchTopic(topics, search, hash = '') {
 
 export const cameFromVideo = search => plain(new URLSearchParams(search).get('utm_source')) === 'youtube';
 
-export function whatsappMessage(topic, fromVideo) {
-  const origin = fromVideo ? `Vi o vídeo de vocês sobre ${topic.subject}. ` : '';
-  return `Olá, CONFENGE. ${origin}${topic.message}`;
+const REVIEW = 'Quero uma segunda opinião sobre um projeto estrutural que recebi.';
+const CLOSING = 'Quero falar sobre o projeto estrutural da minha casa.';
+
+/** One sentence about where the person came from, plus what they want. */
+export function whatsappMessage(topic, fromVideo, request = topic?.message || CLOSING) {
+  const origin = fromVideo ? (topic ? `Vi o vídeo de vocês sobre ${topic.subject}. ` : 'Vi um vídeo de vocês no YouTube. ') : '';
+  return `Olá, CONFENGE. ${origin}${request}`;
 }
 
 export function composeBrief(values, search = '') {
@@ -50,7 +55,7 @@ export function composeBrief(values, search = '') {
     ['Necessidade', values.need],
     ['Tema', values.topic],
     ['Local da obra', place],
-    ['Área', values.area ? `${values.area} m²` : ''],
+    ['Área', values.area ? `${String(values.area).replace(/\s*m(?:²|2)?\s*$/i, '')} m²` : ''],
     ['Fase', values.phase],
     ['Origem', cameFromVideo(search) ? `YouTube${content ? ` (${content})` : ''}` : ''],
     ['Detalhes', values.notes],
@@ -66,36 +71,56 @@ export function initStructuralResidential(doc, win) {
   };
 
   const topicSelect = form.querySelector('[data-brief="topic"]');
-  const setNeed = id => {
-    const radio = form.querySelector(`[data-brief="need"][value="${id}"]`);
-    if (radio) form.querySelectorAll('[data-brief="need"]').forEach(input => { input.checked = input === radio; });
+  const needSelect = form.querySelector('[data-brief="need"]');
+  const temaField = form.querySelector('[name="tema"]');
+  const generalTema = temaField.value;
+  const fromVideo = cameFromVideo(search);
+  const videoTopic = matchTopic(topics, search);
+  const syncTema = () => {
+    temaField.value = topics.find(item => item.id === topicSelect.value)?.subject || generalTema;
+  };
+  const setHref = (link, topic, video, request) => {
+    link.href = `${WHATSAPP}?text=${encodeURIComponent(whatsappMessage(topic, video, request))}`;
   };
 
-  // First fold and direct channel.
-  const topic = matchTopic(topics, search, hash);
-  if (topic) {
-    const fromVideo = cameFromVideo(search);
-    doc.querySelector('[data-topic-match-label]').textContent = fromVideo ? `Você veio do vídeo sobre ${topic.subject}.` : `Seu tema: ${topic.subject}.`;
-    const matchLink = doc.querySelector('[data-topic-match-link]');
-    matchLink.textContent = 'Veja o que o projeto define.';
-    matchLink.href = `#${topic.id}`;
-    doc.querySelector(`[data-topic-link="${topic.id}"]`)?.setAttribute('aria-current', 'true');
+  // First fold and direct channels. Only the video's own topic is announced as
+  // "your video"; a topic opened by its anchor is just the topic being read.
+  function applyTopic(topic) {
+    const seen = fromVideo && (!topic || topic === videoTopic);
+    if (topic) {
+      const intro = seen ? `Você veio do vídeo sobre ${topic.subject}.` : `Seu tema: ${topic.subject}.`;
+      doc.querySelector('[data-topic-match-label]').textContent = topic.ownProposal ? `${intro} O preço sai por proposta.` : intro;
+      const matchLink = doc.querySelector('[data-topic-match-link]');
+      matchLink.textContent = 'Veja o que o projeto define.';
+      matchLink.href = `#${topic.id}`;
+      topicSelect.value = topic.id;
+      needSelect.value = topic.need;
+      syncTema();
+    }
+    doc.querySelectorAll('[data-topic-link]').forEach(chip => {
+      if (chip.dataset.topicLink === topic?.id) chip.setAttribute('aria-current', 'true');
+      else chip.removeAttribute('aria-current');
+    });
+    if (!topic && !fromVideo) return;
     for (const position of ['hero', 'form-alternative']) {
       const link = doc.querySelector(`a[data-event-name="whatsapp_click"][data-cta-position="${position}"]`);
-      link.href = `${WHATSAPP}?text=${encodeURIComponent(whatsappMessage(topic, fromVideo))}`;
-      link.dataset.tema = topic.subject;
+      setHref(link, topic, seen);
+      if (topic) link.dataset.tema = topic.subject;
     }
-    if (fromVideo) {
-      const own = doc.querySelector(`[data-topic="${topic.id}"] a[data-event-name="whatsapp_click"]`);
-      own.href = `${WHATSAPP}?text=${encodeURIComponent(whatsappMessage(topic, true))}`;
-    }
-    topicSelect.value = topic.id;
-    setNeed(topic.need);
+    setHref(doc.querySelector('a[data-event-name="whatsapp_click"][data-cta-position="hero-offer"]'), topic, seen, REVIEW);
   }
+  applyTopic(matchTopic(topics, search, hash));
+  if (fromVideo && videoTopic) setHref(doc.querySelector(`[data-topic="${videoTopic.id}"] a[data-event-name="whatsapp_click"]`), videoTopic, true);
+  win.addEventListener('hashchange', () => {
+    const opened = matchTopic(topics, '', win.location.hash);
+    if (opened) applyTopic(opened);
+  });
+  topicSelect.addEventListener('change', syncTema);
 
   doc.querySelectorAll('[data-brief-need]').forEach(link => link.addEventListener('click', () => {
-    setNeed(link.dataset.briefNeed);
+    needSelect.value = link.dataset.briefNeed;
     if (link.dataset.briefTopic) topicSelect.value = link.dataset.briefTopic;
+    syncTema();
     show(1, false);
   }));
 
@@ -118,16 +143,15 @@ export function initStructuralResidential(doc, win) {
   }
   const move = number => {
     show(number);
-    track('lead_form_step', { form_step: number, destination_type: 'form' });
+    track('lead_form_step', { form_step: number, destination_type: 'form', route_family: form.dataset.routeFamily });
   };
   form.querySelectorAll('[data-brief-next]').forEach(button => button.addEventListener('click', () => move(Math.min(3, current + 1))));
   form.querySelectorAll('[data-brief-back]').forEach(button => button.addEventListener('click', () => move(Math.max(1, current - 1))));
-  form.querySelectorAll('[data-brief="need"]').forEach(input => input.addEventListener('change', () => setNeed(input.value)));
 
   const values = () => {
     const read = key => (form.querySelector(`[data-brief="${key}"]`)?.value || '').trim();
     return {
-      need: form.querySelector('[data-brief="need"]:checked')?.dataset.briefLabel || '',
+      need: needSelect.selectedOptions[0]?.textContent || '',
       topic: topicSelect.value ? topicSelect.selectedOptions[0].textContent : '',
       city: read('city'), uf: read('uf'), area: read('area'), phase: read('phase'), notes: read('notes'),
     };
@@ -144,10 +168,12 @@ export function initStructuralResidential(doc, win) {
       return;
     }
     form.querySelector('[data-brief-output]').value = composeBrief(values(), search);
-    const chosen = topics.find(item => item.id === topicSelect.value);
-    if (chosen) form.querySelector('[name="tema"]').value = chosen.subject;
+    syncTema();
   }, true);
 
+  // Later steps hold required fields that are hidden here; native validation
+  // would block Enter in silence. The shared runtime validates on submit.
+  form.noValidate = true;
   form.dataset.briefReady = 'true';
   show(1, false);
 }

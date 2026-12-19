@@ -45,7 +45,7 @@ OFFER = ROOT / "data/projects-ready/service-offer.v1.json"
 WHATSAPP = "https://wa.me/5548988344559"
 FORM_ID = "formulario-contato"
 TABLE_AREAS = (70, 100, 150, 200)
-TABLE_DAYS = (90, 60, 30)
+TABLE_DAYS = (90, 60, 30, 15)
 # The next-state contract (render_cta_form_next_state.mjs) owns the form hints and
 # this mark; the strings below repeat its canonical output so both --check agree.
 OPTIONAL = ' <span class="optional-mark">opcional</span>'
@@ -131,13 +131,13 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
 {_form_cta(page, "Pedir proposta em 3 passos", cta="hero-form", position="hero", css="sl-link", need="projeto")}
 <p class="pp-response">{esc(page['response_note'])}</p></div></div>
 <div class="sl-offers">
-<article class="sl-offer" aria-labelledby="oferta-projeto"><h2 id="oferta-projeto">Projeto estrutural completo com ART</h2>
+<article class="sl-offer" aria-labelledby="oferta-projeto"><h2 id="oferta-projeto">Projeto completo com ART</h2>
 <p class="sl-price"><strong>{brl(discipline['rateCents'])}/m²</strong> <span>em {pricing['deadlineMax']} dias, com mínimo de {brl(minimum)}</span></p>
-<p>Para casa nova de {pricing['areaMin']} a {pricing['areaMax']:,} m², com até dois pavimentos. Você escolhe o prazo, de {pricing['deadlineMin']} a {pricing['deadlineMax']} dias.</p>
+<p>Casa nova em sistema convencional, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos. Em menos tempo, até {pricing['deadlineMin']} dias, o preço sobe.</p>
 <p class="sl-offer__links"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="offer-project-simulator", position="hero-offer")}>Calcular o preço</a><a class="sl-link" href="#preco-e-prazo">Ver condições</a></p></article>
 <article class="sl-offer" aria-labelledby="oferta-revisao"><h2 id="oferta-revisao">Segunda opinião estrutural</h2>
 <p class="sl-price"><strong>Preço por proposta</strong> <span>conforme as pranchas e a fase da obra</span></p>
-<p>Para quem já recebeu um projeto e quer conferir antes de contratar ou construir. Você recebe um relatório com os pontos e a prioridade de cada um.</p>
+<p>Para quem já tem as pranchas. Você recebe um relatório com os pontos a corrigir e a prioridade de cada um.</p>
 <p class="sl-offer__links">{_form_cta(page, "Pedir segunda opinião", cta="offer-review-form", position="hero-offer", css="pp-button pp-button--outline", need="revisao", tema="segunda opinião estrutural")}{_whatsapp(page, REVIEW_MESSAGE, "Falar no WhatsApp", cta="offer-review-whatsapp", position="hero-offer", css="sl-link", tema="segunda opinião estrutural")}</p></article>
 </div>
 <div class="sl-match"><ul class="sl-chips" aria-label="Temas desta página">{chips}</ul></div>
@@ -157,11 +157,12 @@ def _price_section(data: dict[str, Any], offer: dict[str, Any]) -> str:
     )
     return f'''<section class="pp-section pp-section--soft" id="preco-e-prazo" aria-labelledby="price-title"><div class="pp-container">
 <header class="sl-head"><h2 id="price-title">Quanto custa e quando fica pronto</h2><p>O preço muda com a área e com o prazo que você escolhe. O total aparece antes do pagamento.</p></header>
-<div class="sl-price-grid"><div><table class="sl-table"><caption>Projeto estrutural de casa nova, com ART</caption><thead><tr><th scope="col">Área</th>{head}</tr></thead><tbody>{rows}</tbody></table>
+<div class="sl-price-grid"><div><div class="sl-table-wrap" tabindex="0" role="region" aria-label="Preços por área e prazo"><table class="sl-table"><caption>Projeto estrutural de casa nova, com ART</caption><thead><tr><th scope="col">Área</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <p class="sl-small">Prazos de {pricing['deadlineMin']} a {pricing['deadlineMax']} dias corridos. O início e a data final são confirmados por escrito depois do pagamento e dos documentos completos. Leia as <a href="/projetos-prontos/condicoes/">condições da contratação</a>.</p></div>
-<div class="sl-criteria"><h3>O que está incluído</h3><ul><li>Fundações e estrutura dimensionadas e detalhadas</li><li>Pranchas em PDF e desenhos em DWG</li><li>ART ou RRT de elaboração</li><li>Duas rodadas de ajustes consolidados</li></ul>
-<h3>Para qual casa vale este preço</h3><ul><li>Residência unifamiliar nova, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos</li><li>Sistema construtivo convencional</li><li>Terreno plano ou com declive suave</li></ul>
-<p>Steel frame, container, contenção, subsolo, piscina e reforma recebem proposta própria, com o escopo da sua obra.</p></div></div>
+<div class="sl-criteria"><h3>O que está incluído</h3><ul><li>Fundações e estrutura dimensionadas e detalhadas</li><li>Pranchas em PDF e arquivos editáveis em DWG</li><li>ART de elaboração, o registro do responsável no CREA</li><li>Duas rodadas de ajustes</li></ul>
+<h3>Para qual casa vale este preço</h3><ul><li>Casa nova para uma família, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos</li><li>Sistema construtivo convencional, como concreto armado e alvenaria</li><li>Terreno plano ou com declive suave</li></ul>
+<p>Steel frame, container, contenção, subsolo, piscina e reforma recebem proposta própria, com o escopo da sua obra.</p>
+<h3 id="criterios-revisao">Quando pedir a segunda opinião</h3><ul><li>Você tem as pranchas da estrutura, mesmo sem o memorial de cálculo</li><li>A obra ainda não começou ou já está em andamento</li><li>Você quer saber o que perguntar ao autor, que continua responsável pelo projeto</li></ul></div></div>
 <p class="sl-actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="price-simulator", position="price")}>Calcular com a minha área</a>{_form_cta(page, "Minha obra é diferente", cta="price-form", position="price", css="sl-link", need="projeto")}</p>
 </div></section>'''
 
@@ -173,7 +174,7 @@ def _topics(data: dict[str, Any]) -> str:
         items = "".join(f"<li>{esc(item)}</li>" for item in topic["items"])
         blocks.append(
             f'<article class="sl-topic" id="{esc(topic["id"])}" data-topic="{esc(topic["id"])}" data-topic-subject="{esc(topic["subject"])}" '
-            f'data-topic-need="{esc(topic["need"])}" data-topic-keywords="{esc(" ".join(topic["keywords"]))}" data-topic-message="{esc(topic["whatsapp"])}">'
+            f'data-topic-need="{esc(topic["need"])}"{" data-topic-own-proposal" if topic.get("own_proposal") else ""} data-topic-keywords="{esc(" ".join(topic["keywords"]))}" data-topic-message="{esc(topic["whatsapp"])}">'
             f'<h3>{esc(topic["title"])}</h3><div class="sl-topic__body"><p>{esc(topic["body"])}</p><p class="sl-topic__terms">{esc(topic["terms"])}</p></div>'
             f'<div class="sl-topic__scope"><p><strong>O projeto define</strong></p><ul>{items}</ul></div>'
             f'<p class="sl-topic__actions">{_whatsapp(page, topic["whatsapp"], "Falar no WhatsApp", cta=topic["id"] + "-whatsapp", position="topic", css="pp-button sl-wa", tema=topic["subject"])}'
@@ -260,12 +261,9 @@ def _form(data: dict[str, Any]) -> str:
     pid, route = page["id"], page["route"]
     wa = esc(whatsapp_href(GENERIC_MESSAGE))
     mail = "mailto:tiago.sasaki@confenge.com.br?subject=" + quote("Projeto estrutural residencial", safe="")
-    needs = "".join(
-        f'<label class="sl-choice"><input type="radio" data-brief="need" data-brief-group="need" value="{esc(n["id"])}" data-brief-label="{esc(n["label"])}"{" checked" if i == 0 else ""}/><span>{esc(n["label"])}</span></label>'
-        for i, n in enumerate(data["needs"])
-    )
+    needs = _options([(n["id"], n["label"]) for n in data["needs"]])
     topics = _options([(t["id"], t["chip"]) for t in data["topics"]] + [("outro", "Outro tema")], "Selecione, se quiser")
-    phases = _options([(p, p) for p in data["phases"]])
+    phases = _options([(p, p) for p in data["phases"]], "Selecione, se quiser")
     ufs = _options([(uf, uf) for uf in UFS], "Selecione")
     return f'''<section class="pp-section sl-contact" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container sl-contact__grid">
 <div><h2 id="proposal-title">Conte sua obra em três passos</h2><p>Não precisa ter tudo pronto. Com a cidade, a área e a fase, a equipe já sabe o que perguntar e o que propor.</p>
@@ -280,7 +278,7 @@ def _form(data: dict[str, Any]) -> str:
 <div class="sl-honeypot" aria-hidden="true"><label for="project-website">Não preencha este campo</label><input id="project-website" name="bot-field" tabindex="-1" autocomplete="off"/></div>
 <ol class="sl-progress" aria-hidden="true"><li data-brief-progress="1">Obra</li><li data-brief-progress="2">Local</li><li data-brief-progress="3">Contato</li></ol>
 <fieldset class="sl-step is-active" data-brief-step="1"><legend tabindex="-1">1. O que você precisa?</legend>
-<div class="sl-choices">{needs}</div>
+<div class="field"><label for="brief-need">Serviço{OPTIONAL}</label><select id="brief-need" data-brief="need">{needs}</select></div>
 <div class="field"><label for="brief-topic">Tema{OPTIONAL}</label><select id="brief-topic" data-brief="topic">{topics}</select></div>
 <p class="sl-step__nav"><button class="pp-button" type="button" data-brief-next>Continuar</button></p></fieldset>
 <fieldset class="sl-step" data-brief-step="2"><legend tabindex="-1">2. Onde é a obra e em que fase está?</legend>

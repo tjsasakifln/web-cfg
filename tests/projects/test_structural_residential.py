@@ -34,9 +34,30 @@ class StructuralResidentialPageTests(unittest.TestCase):
         }
         rate = next(d for d in self.offer["pricing"]["disciplines"] if d["id"] == "estrutura")["rateCents"]
         expected.add(renderer.brl(rate))
-        found = set(re.findall(r"R\$ [\d.]+,\d{2}", self.source))
+        body = re.sub(r'<[^>]*data-credential-id="person-analyzed-volume"[^>]*>[^<]*', "", self.source)
+        found = set(re.findall(r"R\$\s*[\d.]+(?:,\d+)?", body))
         self.assertTrue(found)
         self.assertLessEqual(found, expected)
+
+    def test_each_table_cell_matches_its_area_and_deadline(self) -> None:
+        table = self.source.split('<table class="sl-table">', 1)[1].split("</table>", 1)[0]
+        days = [int(d) for d in re.findall(r'<th scope="col">(\d+) dias</th>', table)]
+        self.assertEqual(list(renderer.TABLE_DAYS), days)
+        self.assertIn(self.offer["pricing"]["deadlineMin"], days)
+        rows = re.findall(r'<th scope="row">(\d+) m²</th>(.*?)</tr>', table)
+        self.assertEqual(len(renderer.TABLE_AREAS), len(rows))
+        for area, cells in rows:
+            self.assertEqual(
+                [renderer.brl(renderer.structural_price_cents(int(area), d, self.offer)) for d in days],
+                re.findall(r"<td>([^<]+)</td>", cells),
+            )
+
+    def test_topics_outside_the_rate_say_so(self) -> None:
+        for topic in self.data["topics"]:
+            block = self.source.split(f'id="{topic["id"]}"', 1)[1].split("</article>", 1)[0]
+            own = bool(topic.get("own_proposal"))
+            self.assertEqual(own, "data-topic-own-proposal" in block, topic["id"])
+            self.assertEqual(own, "na proposta" in topic["terms"], topic["id"])
 
     def test_price_rule_matches_the_offer_formula(self) -> None:
         self.assertEqual(129000, renderer.structural_price_cents(100, 90, self.offer))
@@ -65,7 +86,7 @@ class StructuralResidentialPageTests(unittest.TestCase):
     def test_first_fold_has_two_offers_and_a_direct_whatsapp(self) -> None:
         hero = self.source.split('class="pp-hero sl-hero"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(2, hero.count('<article class="sl-offer"'))
-        self.assertIn("Projeto estrutural completo com ART", hero)
+        self.assertIn("Projeto completo com ART", hero)
         self.assertIn("Segunda opinião estrutural", hero)
         self.assertLess(hero.index("https://wa.me/"), hero.index("sl-offers"))
 

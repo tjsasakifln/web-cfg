@@ -13,10 +13,10 @@ Quem assistiu a um vídeo sobre steel frame, laje, fundação ou reforma chega c
 | Recomendação | Entrega |
 |---|---|
 | Continuidade com o vídeo | `/projeto-estrutural-residencial/`, com sete temas em âncoras. `utm_content` escolhe o tema, a mensagem e o campo do formulário. |
-| Oferta e preço de entrada | Duas ofertas na abertura. O projeto completo mostra preço por m², mínimo, prazo e critérios lidos de `data/projects-ready/service-offer.v1.json`. A segunda opinião segue por proposta. |
+| Oferta e preço de entrada | Duas ofertas na abertura. O projeto completo mostra preço por m², mínimo, prazo e critérios lidos de `data/projects-ready/service-offer.v1.json`. A segunda opinião mostra entrega e critérios e segue por proposta. Temas fora da tarifa por m² avisam isso na abertura. |
 | Contato sem fricção | WhatsApp direto com mensagem do tema e formulário de três passos. |
 | Prova técnica | Dois comparativos calculados, duas figuras 3D, um projeto demonstrativo e a linha de credenciais do registro. |
-| Links nos vídeos | Tabela abaixo, para descrição e comentário fixado. |
+| Links nos vídeos | Links completos abaixo, para descrição e comentário fixado. |
 
 ## Limites de publicação
 
@@ -26,19 +26,52 @@ Quem assistiu a um vídeo sobre steel frame, laje, fundação ou reforma chega c
 
 ## Links rastreáveis
 
-Base: `https://confenge.com.br/projeto-estrutural-residencial/`. Troque `descricao` por `comentario-fixado` em `utm_term` no comentário.
+A descrição abre no topo, com a abertura já adaptada ao vídeo e as duas ofertas visíveis. O comentário fixado abre direto na âncora do tema. `utm_term` separa os dois na leitura. O teste `tests/projects/structural-residential.test.mjs` lê esta lista e confere cada destino.
 
-| Vídeo | Parâmetros |
-|---|---|
-| Steel frame vale a pena? | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=steel-frame-longo&utm_term=descricao` |
-| Laje de isopor: por que ela não cai? | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=laje-de-isopor-longo&utm_term=descricao` |
-| Laje com isopor (Short) | `?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=laje-de-isopor-short&utm_term=descricao` |
-| Planta de casa 3 quartos | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=casa-terrea-3-quartos-longo&utm_term=descricao` |
-| Sapata ou estaca? | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=sapata-ou-estaca-longo&utm_term=descricao` |
-| Prédios tortos de Santos | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=predios-tortos-santos-longo&utm_term=descricao` |
-| Pode tirar uma parede do apartamento? | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=tirar-parede-longo&utm_term=descricao` |
-| Muro de arrimo em declive | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=muro-de-arrimo-longo&utm_term=descricao` |
-| Casa container | `?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=casa-container-longo&utm_term=descricao` |
+### Steel frame vale a pena?
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=steel-frame-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=steel-frame-longo&utm_term=comentario-fixado#steel-frame`
+
+### Laje de isopor: por que ela não cai?
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=laje-de-isopor-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=laje-de-isopor-longo&utm_term=comentario-fixado#laje-trelicada`
+
+### Laje com isopor (Short)
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=laje-de-isopor-short&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=shorts&utm_content=laje-de-isopor-short&utm_term=comentario-fixado#laje-trelicada`
+
+### Planta de casa 3 quartos
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=casa-terrea-3-quartos-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=casa-terrea-3-quartos-longo&utm_term=comentario-fixado#casa-terrea`
+
+### Sapata ou estaca?
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=sapata-ou-estaca-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=sapata-ou-estaca-longo&utm_term=comentario-fixado#fundacao`
+
+### Prédios tortos de Santos
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=predios-tortos-santos-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=predios-tortos-santos-longo&utm_term=comentario-fixado#fundacao`
+
+### Pode tirar uma parede do apartamento?
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=tirar-parede-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=tirar-parede-longo&utm_term=comentario-fixado#parede`
+
+### Muro de arrimo em declive
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=muro-de-arrimo-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=muro-de-arrimo-longo&utm_term=comentario-fixado#muro-de-arrimo`
+
+### Casa container
+
+- Descrição: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=casa-container-longo&utm_term=descricao`
+- Comentário fixado: `https://confenge.com.br/projeto-estrutural-residencial/?utm_source=youtube&utm_medium=video&utm_campaign=longos&utm_content=casa-container-longo&utm_term=comentario-fixado#casa-container`
 
 A troca nos vídeos é uma ação pública e só acontece com a página em produção e com autorização do fundador.
 

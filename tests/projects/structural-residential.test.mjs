@@ -22,6 +22,23 @@ test('each video link reaches its own topic', () => {
   ]) assert.equal(find(content), id, content);
 });
 
+test('every link published in the campaign document reaches its topic', () => {
+  const doc = fs.readFileSync('docs/campaigns/2026-12-19-projeto-estrutural-residencial-youtube.md', 'utf8');
+  const links = [...doc.matchAll(/`(https:\/\/confenge\.com\.br\/projeto-estrutural-residencial\/\?[^`]+)`/g)].map(m => new URL(m[1]));
+  assert.equal(links.length, 18);
+  for (let i = 0; i < links.length; i += 2) {
+    const [description, pinned] = [links[i], links[i + 1]];
+    assert.equal(description.hash, '');
+    assert.equal(description.searchParams.get('utm_content'), pinned.searchParams.get('utm_content'));
+    assert.equal(`#${matchTopic(topics, description.search)?.id}`, pinned.hash, description.href);
+    assert.deepEqual([description, pinned].map(u => u.searchParams.get('utm_term')), ['descricao', 'comentario-fixado']);
+  }
+});
+
+test('a compound name beats a shared word', () => {
+  assert.equal(find('casa-terrea-steel-frame'), 'steel-frame');
+});
+
 test('unknown content keeps the general page and an anchor wins over the campaign', () => {
   assert.equal(find('medicao-de-obra-publica'), null);
   assert.equal(matchTopic(topics, '', ''), null);
@@ -40,10 +57,13 @@ test('only YouTube traffic is told it came from a video', () => {
   assert.equal(cameFromVideo('?utm_source=google'), false);
   assert.match(whatsappMessage(topic, true), /Vi o vídeo de vocês sobre steel frame\./);
   assert.doesNotMatch(whatsappMessage(topic, false), /vídeo/);
+  assert.match(whatsappMessage(null, true), /Vi um vídeo de vocês no YouTube\./);
+  assert.match(whatsappMessage(topic, true, 'Quero uma segunda opinião.'), /steel frame\. Quero uma segunda opinião\.$/);
 });
 
 test('the brief skips empty answers and stays within the server limit', () => {
-  assert.equal(composeBrief({ need: 'Projeto estrutural novo', city: 'Joinville', uf: 'SC', area: '' }),
+  assert.equal(composeBrief({ need: 'Projeto estrutural novo', city: 'Joinville', uf: 'SC', area: '', phase: '' }),
     'Necessidade: Projeto estrutural novo\nLocal da obra: Joinville/SC');
+  assert.equal(composeBrief({ area: '150 m²' }), 'Área: 150 m²');
   assert.ok(composeBrief({ notes: 'x'.repeat(5000) }).length <= 2000);
 });
