@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-19T04:46:43.231Z",
+  "measured_at": "2026-12-19T04:48:12.106Z",
   "measured_on": "2026-12-19",
-  "commit_sha": "58577fc9f2c86de231a9c7268426cb7d0732877a",
+  "commit_sha": "a5dcad0b853c66264a1b753a804ec45f7e944c85",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -35,7 +35,7 @@
     "assets/report-capture.css": "669b93f113f417ba6a8175d9d0ab0dd846a19e991245ad9f2f1ebea48d8c0552",
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
-    "assets/structural-residential.css": "1007f77fda6372b86cd8a5ff37240d8ef5bc777b054355339929f380c9f321d2",
+    "assets/structural-residential.css": "975a6189f50f43bbb67828e4584f5b976489a56b590918875cfce4c9c0baa213",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "avaliacao-imoveis-urbanos/index.html": "63d2cac0c78067d15162d88e6da7c3a62ab2062517343938676caf6793484979",
@@ -68,7 +68,7 @@
     "index.html": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "11743608f289b7bd8f71bf7e9e5431edca6aa9addb6c2cc2af1eaa10792a996f",
-    "projeto-estrutural-residencial/index.html": "51ad6f703bf03ae359738012ba6694c58a7385ed466e0403780327c41a2823ee",
+    "projeto-estrutural-residencial/index.html": "198ad3e5414c22e3491b8807504daf223b15395fbc4d9cc706a86ff0b34ecf40",
     "projetos-prontos/index.html": "6871925772151c47bc5d1bb9a5798d27f39a45b86bf88eb9c405856056421956",
     "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
     "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
@@ -711,18 +711,29 @@
     },
     {
       "route": "/projeto-estrutural-residencial/",
-      "html_sha256": "51ad6f703bf03ae359738012ba6694c58a7385ed466e0403780327c41a2823ee",
+      "html_sha256": "198ad3e5414c22e3491b8807504daf223b15395fbc4d9cc706a86ff0b34ecf40",
       "measured_on": "2026-12-19",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
           "roles": {
-            "eyebrow": null,
+            "eyebrow": {
+              "selector": ".eyebrow",
+              "box": {
+                "top": 200,
+                "bottom": 217,
+                "left": 73,
+                "right": 911,
+                "width": 838,
+                "height": 17
+              },
+              "text": "Engenharia para sua casa"
+            },
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 233,
-                "bottom": 342,
+                "top": 229,
+                "bottom": 338,
                 "left": 73,
                 "right": 812,
                 "width": 739,
@@ -730,23 +741,80 @@
               },
               "text": "Projeto estrutural residencial, do cálculo à ART"
             },
-            "lead": null,
-            "substance": null,
-            "primary_action": null
+            "lead": {
+              "selector": ".hero-lead",
+              "box": {
+                "top": 353,
+                "bottom": 412,
+                "left": 73,
+                "right": 833,
+                "width": 760,
+                "height": 59
+              },
+              "text": "Vigas, pilares, lajes e fundação calculados para a sua casa. Se já tem um projeto, revisamos antes da obra."
+            },
+            "substance": {
+              "selector": ".offer-substance",
+              "box": {
+                "top": 650,
+                "bottom": 706,
+                "left": 101,
+                "right": 645,
+                "width": 544,
+                "height": 56
+              },
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 15 dias, o preço sobe."
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 344,
+                "bottom": 394,
+                "left": 979,
+                "right": 1293,
+                "width": 314,
+                "height": 50
+              },
+              "text": "Falar no WhatsApp"
+            }
           },
-          "primary_actions_in_fold": [],
+          "primary_actions_in_fold": [
+            {
+              "text": "Falar no WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+              "box": {
+                "top": 344,
+                "bottom": 394,
+                "left": 979,
+                "right": 1293,
+                "width": 314,
+                "height": 50
+              }
+            }
+          ],
           "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         },
         "390x844": {
           "viewport": "390x844",
           "roles": {
-            "eyebrow": null,
+            "eyebrow": {
+              "selector": ".eyebrow",
+              "box": {
+                "top": 81,
+                "bottom": 99,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 18
+              },
+              "text": "Engenharia para sua casa"
+            },
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 81,
-                "bottom": 185,
+                "top": 103,
+                "bottom": 207,
                 "left": 14,
                 "right": 376,
                 "width": 362,
@@ -754,20 +822,77 @@
               },
               "text": "Projeto estrutural residencial, do cálculo à ART"
             },
-            "lead": null,
-            "substance": null,
-            "primary_action": null
+            "lead": {
+              "selector": ".hero-lead",
+              "box": {
+                "top": 217,
+                "bottom": 287,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 70
+              },
+              "text": "Vigas, pilares, lajes e fundação calculados para a sua casa. Se já tem um projeto, revisamos antes da obra."
+            },
+            "substance": {
+              "selector": ".offer-substance",
+              "box": {
+                "top": 528,
+                "bottom": 592,
+                "left": 29,
+                "right": 361,
+                "width": 331,
+                "height": 64
+              },
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 15 dias, o preço sobe."
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 328,
+                "bottom": 378,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 50
+              },
+              "text": "Falar no WhatsApp"
+            }
           },
-          "primary_actions_in_fold": [],
+          "primary_actions_in_fold": [
+            {
+              "text": "Falar no WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+              "box": {
+                "top": 328,
+                "bottom": 378,
+                "left": 14,
+                "right": 376,
+                "width": 362,
+                "height": 50
+              }
+            }
+          ],
           "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
       "category_repetition": {
-        "ok": false,
-        "reason": "eyebrow_vazio",
-        "eyebrow_new": [],
-        "lead_new": []
+        "ok": true,
+        "reason": "cada_campo_acrescenta_palavra_de_conteudo",
+        "eyebrow_new": [
+          "casa",
+          "engenharia"
+        ],
+        "lead_new": [
+          "calculados",
+          "fundacao",
+          "lajes",
+          "obra",
+          "pilares",
+          "revisamos",
+          "vigas"
+        ]
       }
     },
     {

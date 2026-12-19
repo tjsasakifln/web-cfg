@@ -92,12 +92,11 @@
     {
       "route": "/projeto-estrutural-residencial/",
       "surface_class": "money_hub",
-      "evidence_state": "MEASURED_FAIL",
+      "evidence_state": "MEASURED_PASS",
       "measurement": {
         "date": "2026-12-19",
-        "viewport": "390x844",
-        "finding": "H1 de y=233 a y=342 em 1366x768; nenhuma substância técnica visível na dobra em 1366x768 nem em 390x844",
-        "blocker": "EXECUTE_NOW 2026-09-09: corrigir e medir; o congelamento editorial não autoriza manter uma falha pública"
+        "viewport": "1366x768",
+        "finding": "H1 de y=229 a y=338; substância técnica de y=650 a y=706; ação primária inteira de y=344 a y=394 em 1366x768, e de y=328 a y=378 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -430,8 +429,8 @@
         {
           "route": "/projeto-estrutural-residencial/",
           "primary_actions_in_fold": {
-            "1366x768": 0,
-            "390x844": 0
+            "1366x768": 1,
+            "390x844": 1
           }
         },
         {
@@ -666,9 +665,17 @@
         },
         {
           "route": "/projeto-estrutural-residencial/",
-          "ok": false,
-          "eyebrow_adds": [],
-          "lead_adds": []
+          "ok": true,
+          "eyebrow_adds": [
+            "casa",
+            "engenharia"
+          ],
+          "lead_adds": [
+            "calculados",
+            "fundacao",
+            "lajes",
+            "obra"
+          ]
         },
         {
           "route": "/projetos-prontos/",
@@ -1106,7 +1113,16 @@
         },
         {
           "route": "/projeto-estrutural-residencial/",
-          "content_words": []
+          "content_words": [
+            "casa",
+            "convencional",
+            "dias",
+            "dois",
+            "nova",
+            "pavimentos",
+            "preco",
+            "sistema"
+          ]
         },
         {
           "route": "/projetos-prontos/",
