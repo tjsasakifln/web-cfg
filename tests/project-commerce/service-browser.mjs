@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto';
 import puppeteer from 'puppeteer-core';
 import { resolveChromePath } from '../../scripts/site/resolve_chrome.mjs';
+import { steadyClicks } from '../steady-click.mjs';
 
 const require = createRequire(import.meta.url);
 const { createServiceHttp } = require('../../runtime/project-commerce/service-http.cjs');
@@ -134,7 +135,7 @@ async function setInput(page, selector, value) {
   await page.keyboard.press('Backspace'); await page.type(selector, String(value));
 }
 async function newPage(suffix = '', viewport = { width: 1440, height: 1000 }) {
-  const page = await browser.newPage(); currentPage = page;
+  const page = steadyClicks(await browser.newPage()); currentPage = page;
   page.setDefaultTimeout(15000);
   await page.setViewport(viewport);
   page.on('pageerror', error => errors.push(error.message));
