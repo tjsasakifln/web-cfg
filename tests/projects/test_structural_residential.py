@@ -115,7 +115,8 @@ class StructuralResidentialPageTests(unittest.TestCase):
              "nome", "telefone", "email", "consentimento"},
         )
         for control in re.findall(r"<(?:input|select|textarea)\b[^>]*data-brief=[^>]*>", form):
-            self.assertNotIn(" name=", control)
+            # Only the topic has a name: it is the shared `tema` field.
+            self.assertEqual('data-brief="topic"' in control, ' name="tema"' in control, control)
 
     def test_comparisons_are_calculated_and_labelled(self) -> None:
         self.assertEqual(-51, renderer.change_percent(5.0, 3.5, 2))

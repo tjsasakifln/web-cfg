@@ -262,7 +262,9 @@ def _form(data: dict[str, Any]) -> str:
     wa = esc(whatsapp_href(GENERIC_MESSAGE))
     mail = "mailto:tiago.sasaki@confenge.com.br?subject=" + quote("Projeto estrutural residencial", safe="")
     needs = _options([(n["id"], n["label"]) for n in data["needs"]])
-    topics = _options([(t["id"], t["chip"]) for t in data["topics"]] + [("outro", "Outro tema")], "Selecione, se quiser")
+    # The topic is the shared `tema` field, so the answer is sent even by a plain POST.
+    general = page["whatsapp_context"]
+    topics = _options([(general, "Selecione, se quiser")] + [(t["subject"], t["chip"]) for t in data["topics"]] + [(f"{general}, outro tema", "Outro tema")])
     phases = _options([(p, p) for p in data["phases"]], "Selecione, se quiser")
     ufs = _options([(uf, uf) for uf in UFS], "Selecione")
     return f'''<section class="pp-section sl-contact" id="contato-projetos" aria-labelledby="proposal-title"><div class="pp-container sl-contact__grid">
@@ -274,12 +276,12 @@ def _form(data: dict[str, Any]) -> str:
 <p class="form-hint" data-field-purpose>Obrigatórios: nome, um canal de retorno (WhatsApp ou e-mail) e o consentimento; os demais campos são opcionais. WhatsApp aceita DDD e 10 ou 11 dígitos; e-mail precisa de domínio e extensão completos.</p>
 <noscript><p class="form-hint form-nojs-note">Sem JavaScript, este formulário não envia. Use o <a href="{wa}">WhatsApp</a> ou o <a href="{esc(mail)}">e-mail</a> ao lado.</p></noscript>
 <input type="hidden" name="offer_id" value=""/><input type="hidden" name="terms_id" value=""/><input type="hidden" name="form-name" value="diagnostico-confenge"/><input type="hidden" id="estagio" name="estagio" value="projeto, revisão ou compatibilização"/><input type="hidden" id="jornada-hidden" name="jornada" value="projeto"/>
-<input type="hidden" name="asset_id" value="{pid}"/><input type="hidden" name="source_asset_id" value="{pid}"/><input type="hidden" name="route_family" value="{pid}"/><input type="hidden" name="cta_id" value="{pid}-submit"/><input type="hidden" name="origem" value="{route}"/><input type="hidden" name="landing_page" value="{SITE}{route}"/><input type="hidden" name="tema" value="{esc(page['whatsapp_context'])}"/><input type="hidden" name="mensagem" value="" data-brief-output/>
+<input type="hidden" name="asset_id" value="{pid}"/><input type="hidden" name="source_asset_id" value="{pid}"/><input type="hidden" name="route_family" value="{pid}"/><input type="hidden" name="cta_id" value="{pid}-submit"/><input type="hidden" name="origem" value="{route}"/><input type="hidden" name="landing_page" value="{SITE}{route}"/><input type="hidden" name="mensagem" value="" data-brief-output/>
 <div class="sl-honeypot" aria-hidden="true"><label for="project-website">Não preencha este campo</label><input id="project-website" name="bot-field" tabindex="-1" autocomplete="off"/></div>
 <ol class="sl-progress" aria-hidden="true"><li data-brief-progress="1">Obra</li><li data-brief-progress="2">Local</li><li data-brief-progress="3">Contato</li></ol>
 <fieldset class="sl-step is-active" data-brief-step="1"><legend tabindex="-1">1. O que você precisa?</legend>
 <div class="field"><label for="brief-need">Serviço{OPTIONAL}</label><select id="brief-need" data-brief="need">{needs}</select></div>
-<div class="field"><label for="brief-topic">Tema{OPTIONAL}</label><select id="brief-topic" data-brief="topic">{topics}</select></div>
+<div class="field"><label for="brief-topic">Tema{OPTIONAL}</label><select id="brief-topic" name="tema" data-brief="topic">{topics}</select></div>
 <p class="sl-step__nav"><button class="pp-button" type="button" data-brief-next>Continuar</button></p></fieldset>
 <fieldset class="sl-step" data-brief-step="2"><legend tabindex="-1">2. Onde é a obra e em que fase está?</legend>
 <div class="sl-fields"><div class="field"><label for="brief-city">Cidade{OPTIONAL}</label><input id="brief-city" data-brief="city" autocomplete="address-level2" maxlength="80"/></div>

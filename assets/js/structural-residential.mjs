@@ -72,13 +72,8 @@ export function initStructuralResidential(doc, win) {
 
   const topicSelect = form.querySelector('[data-brief="topic"]');
   const needSelect = form.querySelector('[data-brief="need"]');
-  const temaField = form.querySelector('[name="tema"]');
-  const generalTema = temaField.value;
   const fromVideo = cameFromVideo(search);
   const videoTopic = matchTopic(topics, search);
-  const syncTema = () => {
-    temaField.value = topics.find(item => item.id === topicSelect.value)?.subject || generalTema;
-  };
   const setHref = (link, topic, video, request) => {
     link.href = `${WHATSAPP}?text=${encodeURIComponent(whatsappMessage(topic, video, request))}`;
   };
@@ -87,11 +82,21 @@ export function initStructuralResidential(doc, win) {
   // first card shows that topic's own terms instead of a price it cannot use.
   const rate = ['price', 'scope', 'cta'].map(part => doc.querySelector(`[data-rate-${part}]`));
   const [ratePrice, rateScope, rateCta] = rate;
-  const original = { nodes: rate.map(node => node.innerHTML), href: rateCta.getAttribute('href'), ctaId: rateCta.dataset.ctaId };
+  const original = { nodes: rate.map(node => node.innerHTML), href: rateCta.getAttribute('href'), ctaId: rateCta.dataset.ctaId, tema: rateCta.dataset.tema };
+  let current = 1;
+  let rateTopic = null;
+  rateCta.addEventListener('click', () => {
+    if (!rateTopic) return;
+    topicSelect.value = rateTopic.subject;
+    needSelect.value = rateTopic.need;
+    show(1, false);
+  });
   function applyRate(topic) {
     rate.forEach((node, index) => { node.innerHTML = original.nodes[index]; });
     rateCta.setAttribute('href', original.href);
     rateCta.dataset.ctaId = original.ctaId;
+    rateCta.dataset.tema = original.tema;
+    rateTopic = topic?.ownProposal ? topic : null;
     if (!topic?.ownProposal) return;
     ratePrice.querySelector('strong').textContent = 'Preço por proposta';
     ratePrice.querySelector('span').textContent = `para ${topic.subject}`;
@@ -99,6 +104,7 @@ export function initStructuralResidential(doc, win) {
     rateCta.textContent = 'Pedir proposta';
     rateCta.setAttribute('href', '#formulario-contato');
     rateCta.dataset.ctaId = `${form.dataset.assetId}-offer-project-form`;
+    rateCta.dataset.tema = topic.subject;
   }
 
   // First fold and direct channels. Only the video's own topic is announced as
@@ -111,9 +117,8 @@ export function initStructuralResidential(doc, win) {
       const matchLink = doc.querySelector('[data-topic-match-link]');
       matchLink.textContent = 'Veja o que o projeto define.';
       matchLink.href = `#${topic.id}`;
-      topicSelect.value = topic.id;
+      topicSelect.value = topic.subject;
       needSelect.value = topic.need;
-      syncTema();
       applyRate(topic);
       doc.querySelector('a[data-event-name="project_cta_click"][data-cta-position="hero"]').dataset.tema = topic.subject;
     }
@@ -135,19 +140,17 @@ export function initStructuralResidential(doc, win) {
     const opened = matchTopic(topics, '', win.location.hash);
     if (opened) applyTopic(opened);
   });
-  topicSelect.addEventListener('change', syncTema);
 
   doc.querySelectorAll('[data-brief-need]').forEach(link => link.addEventListener('click', () => {
     // A general button keeps the service already chosen for the topic.
     if (link.dataset.briefNeed) needSelect.value = link.dataset.briefNeed;
-    if (link.dataset.briefTopic) topicSelect.value = link.dataset.briefTopic;
-    syncTema();
+    const chosen = topics.find(item => item.id === link.dataset.briefTopic);
+    if (chosen) topicSelect.value = chosen.subject;
     show(1, false);
   }));
 
   // Three steps.
   const steps = [...form.querySelectorAll('[data-brief-step]')];
-  let current = 1;
   function show(number, focus = true) {
     current = number;
     steps.forEach((step, index) => step.classList.toggle('is-active', index + 1 === number));
@@ -173,7 +176,7 @@ export function initStructuralResidential(doc, win) {
     const read = key => (form.querySelector(`[data-brief="${key}"]`)?.value || '').trim();
     return {
       need: needSelect.selectedOptions[0]?.textContent || '',
-      topic: topicSelect.value ? topicSelect.selectedOptions[0].textContent : '',
+      topic: topicSelect.selectedIndex > 0 ? topicSelect.selectedOptions[0].textContent : '',
       city: read('city'), uf: read('uf'), area: read('area'), phase: read('phase'), notes: read('notes'),
     };
   };
@@ -189,7 +192,6 @@ export function initStructuralResidential(doc, win) {
       return;
     }
     form.querySelector('[data-brief-output]').value = composeBrief(values(), search);
-    syncTema();
   }, true);
 
   // Later steps hold required fields that are hidden here; native validation

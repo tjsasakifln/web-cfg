@@ -77,8 +77,16 @@ try {
   await page.click('a[data-cta-id$="hero-form"]');
   assert.equal(await page.$eval('#brief-need', n => n.value), 'existente');
 
+  // So does the proposal button of the first card, even after another choice.
+  await page.click('a[data-cta-id$="offer-review-form"]');
+  assert.equal(await page.$eval('#brief-need', n => n.value), 'revisao');
+  await page.click('[data-rate-cta]');
+  assert.equal(await page.$eval('#brief-need', n => n.value), 'existente');
+
   // Three steps: click, Enter, back, validation, then one request.
   page = await open('?utm_source=youtube&utm_content=laje-de-isopor-longo');
+  // The longer card, with the published rate, must also leave room for both.
+  assert.ok(await page.$$eval('.sl-offer .sl-price strong', nodes => nodes.every(n => n.getBoundingClientRect().bottom <= 812)));
   const active = () => page.$eval('.sl-step.is-active', n => n.dataset.briefStep);
   await page.click('[data-brief-step="1"] [data-brief-next]');
   assert.equal(await active(), '2');

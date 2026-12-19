@@ -221,7 +221,7 @@ export async function renderedLayoutFindings(page, options = {}) {
 
             const hasVisibleSubmit = enabledSubmitControls.some(actionable);
             const hasReachableMultistepSubmit = enabledSubmitControls.length > 0
-              && [...form.querySelectorAll("[data-form-next]")].some(actionable);
+              && [...form.querySelectorAll("[data-form-next], [data-brief-next]")].some(actionable);
             usable = hasVisibleSubmit || hasReachableMultistepSubmit;
           } finally {
             if (restore) restore();
