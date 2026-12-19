@@ -19,6 +19,7 @@ from __future__ import annotations
 from search_gap_common import cta, tools_box, whatsapp_line
 
 ESTRUTURAL = "/projeto-estrutural-concreto-armado/"
+RESIDENCIAL = "/projeto-estrutural-residencial/"
 FUNDACOES = "/projeto-de-fundacoes/"
 ELETRICO = "/projeto-eletrico/"
 REVISAO = "/revisao-tecnica-projetos-engenharia/"
@@ -227,7 +228,7 @@ GUIDES = [
             "Tire as dúvidas do projeto antes da concretagem",
             "Envie as pranchas e a revisão em uso. A revisão técnica aponta o que falta, o que diverge da arquitetura e o que precisa voltar ao projetista antes da obra.",
             REVISAO, "Solicitar revisão técnica do projeto", "guia-ler-estrutural-revisao",
-            f'Se a obra ainda não tem projeto, o <a href="{ESTRUTURAL}">projeto estrutural de concreto armado</a> entrega locação, formas, armações e memória.',
+            f'Se a sua casa ainda não tem projeto, veja o que vem e quanto custa o <a href="{RESIDENCIAL}">projeto estrutural residencial</a>. Para as demais obras, veja o <a href="{ESTRUTURAL}">projeto estrutural de concreto armado</a>.',
             "o projeto da sua obra",
         ),
         "aside": [("/conteudos/taxa-de-aco-concreto-armado/", "Taxa de aço no concreto armado"), ("/conteudos/traco-de-concreto/", "Traço de concreto: classe por uso")],
@@ -377,7 +378,7 @@ GUIDES = [
             "Escolha a fundação com projeto",
             "Envie a sondagem, a arquitetura e o endereço. O projeto de fundações define o tipo, a cota, as dimensões e as armaduras, com locação e memória para a obra.",
             FUNDACOES, "Ver o projeto de fundações", "guia-fundacao-casa-projeto",
-            f'A fundação e a estrutura são calculadas em conjunto quando o <a href="{ESTRUTURAL}">projeto estrutural de concreto armado</a> também faz parte do escopo.',
+            f'Na casa nova, a fundação e a estrutura são calculadas juntas no <a href="{RESIDENCIAL}">projeto estrutural residencial</a>, com preço por m².',
             "a fundação da sua casa",
         ),
         "aside": [("/conteudos/radier-o-que-e/", "Radier: o que é e quando usar"), ("/conteudos/sondagem-spt-como-ler/", "Sondagem SPT: como ler")],
