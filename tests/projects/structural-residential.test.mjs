@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { cameFromVideo, composeBrief, matchTopic, whatsappMessage } from '../../assets/js/structural-residential.mjs';
+import { estimateProject } from '../../assets/js/ready-project-services.mjs';
+import { cameFromVideo, composeBrief, matchTopic, structuralPriceCents, whatsappMessage } from '../../assets/js/structural-residential.mjs';
 
 const data = JSON.parse(fs.readFileSync('data/projects/structural-residential.v1.json', 'utf8'));
 const topics = data.topics.map(t => ({ ...t, message: t.whatsapp }));
@@ -66,4 +67,19 @@ test('the brief skips empty answers and stays within the server limit', () => {
     'Necessidade: Projeto estrutural novo\nLocal da obra: Joinville/SC');
   assert.equal(composeBrief({ area: '150 m²' }), 'Área: 150 m²');
   assert.ok(composeBrief({ notes: 'x'.repeat(5000) }).length <= 2000);
+});
+
+test('the calculator repeats the checkout price for every area and deadline', () => {
+  const { pricing } = JSON.parse(fs.readFileSync('data/projects-ready/service-offer.v1.json', 'utf8'));
+  const { rateCents, minCents } = pricing.disciplines.find(d => d.id === 'estrutura');
+  const own = { rateCents, minCents, areaMin: pricing.areaMin, areaMax: pricing.areaMax };
+  for (const areaM2 of [50, 99.99, 100, 100.01, 137.35, 150, 333.33, 1000]) {
+    for (let days = pricing.deadlineMin; days <= pricing.deadlineMax; days += 1) {
+      const checkout = estimateProject(pricing, { areaM2, deadlineDays: days, disciplines: ['estrutura'] }).amountCents;
+      assert.equal(structuralPriceCents(own, String(areaM2).replace('.', ','), days), checkout, `${areaM2} m² ${days}`);
+    }
+  }
+  assert.equal(structuralPriceCents(own, '1.000', 90), structuralPriceCents(own, '1000,00', 90));
+  assert.equal(structuralPriceCents(own, '1.000,00', 90), 1290000);
+  for (const area of ['', '49,99', '1000,01', '1.500', '1.00', '0.500', 'abc', '150 m²', '-80']) assert.equal(structuralPriceCents(own, area, 90), null, area);
 });
