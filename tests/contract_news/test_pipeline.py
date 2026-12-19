@@ -302,7 +302,6 @@ class PipelineTests(unittest.TestCase):
         ledger_path = self.settings.state_dir / "ledger.json"
         reservations, payloads = [], {}
         class ObservingClient(FakeClient):
-            agent_ids = {stage: "agent_test_" + stage for stage in ("research", "analyze", "generate", "review")}
             def call(self, stage, facts, rendered=None):
                 reservations.append(json.loads(ledger_path.read_text())["budget"]["2026-11-18"]["calls"])
                 payloads[stage] = copy.deepcopy(rendered)
@@ -314,7 +313,6 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(payloads["review"]["subject"], editorial_draft(fact())["subject"])
         self.assertEqual(payloads["review"]["research"], payloads["generate"]["research"])
         self.assertEqual(payloads["review"]["analysis"], payloads["generate"]["analysis"])
-        self.assertEqual(result["agent_ids"], ObservingClient.agent_ids)
         self.assertEqual(result["editorial_version"], EDITORIAL_VERSION)
 
     def test_missing_editorial_context_uses_no_paid_attempt_and_enrichment_can_resume(self):
@@ -480,7 +478,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_rejections_also_exhaust_attempt_budget(self):
         items = [fact(seq=i) for i in range(1, 12)]
-        client = FakeClient(failure=NewsError("openai_timeout"))
+        client = FakeClient(failure=NewsError("anthropic_timeout"))
         for _ in range(6):
             self.run_pipeline(items, client)
         self.assertEqual(len(client.calls), 6)
@@ -495,7 +493,7 @@ class PipelineTests(unittest.TestCase):
     def test_disabled_missing_key_and_stop_do_not_publish(self):
         off = Settings(self.settings.state_dir, self.settings.output_dir)
         self.assertEqual(generate(document(fact()), off, now=NOW)["status"], "disabled")
-        with self.assertRaisesRegex(NewsError, "missing_openai_api_key"):
+        with self.assertRaisesRegex(NewsError, "missing_anthropic_api_key"):
             generate(document(fact()), self.settings, now=NOW)
         self.settings.state_dir.mkdir()
         (self.settings.state_dir / "STOP").touch()

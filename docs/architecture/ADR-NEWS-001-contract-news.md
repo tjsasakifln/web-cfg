@@ -26,7 +26,7 @@ Extrair um texto não comprova leitura completa: anexos indisponíveis ou parcia
 precisam conservar esse estado. O texto extraído permanece privado; a projeção
 pública conserva apenas referências e metadados necessários à conferência.
 
-`web-cfg` responde pela seleção editorial, redação pela API OpenAI, verificações,
+`web-cfg` responde pela seleção editorial, redação pela API da Anthropic, verificações,
 publicação, navegação e atribuição. O pedido atual autoriza a rotina automática;
 não se atribui revisão humana a cada texto. A conferência automática combina
 limites determinísticos e revisão independente do texto contra os fatos.
@@ -56,6 +56,17 @@ inferência em fato observado, vistoria, parecer profissional ou entrevista.
 A redação pode reescrever o objeto e normalizar sua apresentação, preservando
 os fatos originais e as fontes. A evidência de criação e uso dos agentes depende
 da execução e da consulta dos IDs; implantar código não basta para comprová-la.
+
+## Troca de provedor em 19/12/2026
+
+Decisão do fundador, EXECUTE_NOW: a inferência passa da OpenAI para a Anthropic,
+depois que a falta de saldo interrompeu as publicações a partir de 13/12/2026.
+As quatro etapas, as instruções, os esquemas, as cotas e as travas editoriais não
+mudam. Deixam de existir agentes salvos na plataforma, seus IDs e o registro
+privado: cada etapa é uma requisição independente à Messages API, com prazo de
+180 segundos. Esta seção prevalece sobre as menções a agentes salvos e sessões
+acima e abaixo. Falha de conta (saldo ou chave) não consome a tentativa do
+contrato nem a cota do dia. Reversão: reverter o commit e repor `OPENAI_API_KEY`.
 
 ## Publicação e recuperação
 

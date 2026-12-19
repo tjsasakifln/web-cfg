@@ -22,7 +22,7 @@ from .core import (
     validate_analysis, validate_draft, validate_input, validate_publication,
     validate_research, validate_review, within_editorial_window,
 )
-from .agents_client import AgentsClient
+from .anthropic_client import AnthropicClient
 from .editorial import editorial_ready
 
 LEDGER_SCHEMA = "confenge.contract-news-ledger/v1"
@@ -32,9 +32,15 @@ CALLS_PER_ARTICLE = len(EDITORIAL_STAGES)
 CALLS_PER_REPAIR = 2
 # Approved stories held for days when supply, inference or scheduling fail.
 RESERVE_MAX_AGE = timedelta(days=5)
-NON_VERDICT_PREFIXES = ("openai_", "daily_", "publication_disabled", "render_gate")
-TRANSIENT_ERRORS = frozenset({"openai_agents_timeout", "openai_transport_error", "openai_agents_session_failed",
-                              "openai_invalid_json", "openai_missing_structured_text"})
+NON_VERDICT_PREFIXES = ("anthropic_", "daily_", "publication_disabled", "render_gate")
+TRANSIENT_ERRORS = frozenset({"anthropic_timeout", "anthropic_transport_error", "anthropic_http_429",
+                              "anthropic_invalid_json", "anthropic_missing_structured_text"})
+# The account, not the contract, is at fault: end the round and leave the contract
+# and the day's quotas untouched. In 13-19/12/2026 an empty balance at the former
+# provider used up the single attempt of every candidate, hence the legacy code.
+ACCOUNT_ERRORS = frozenset({"anthropic_credit_exhausted", "anthropic_http_401", "anthropic_http_402",
+                            "anthropic_http_403"})
+LEGACY_ACCOUNT_ERROR = "openai_agents_turn_failed"
 REPAIR_GUIDANCE = {
     "missing_source_attribution": "Atribua os fatos ao PNCP de forma explícita no texto, citando o portal pelo nome.",
     "uncontrolled_numeric_or_markup_claim": "Remova ou corrija números e datas que não aparecem nas fontes; "
@@ -59,7 +65,7 @@ class Settings:
     max_per_day: int = 6
     max_calls_per_day: int = 12
     max_attempts_per_record: int = 1
-    timeout: int = 120
+    timeout: int = 180
     model: str | None = None
     # Contingencies (off in the library, on in the production CLI):
     repairs_per_attempt: int = 0      # rewrite a rejected draft from the same research
@@ -68,7 +74,7 @@ class Settings:
     release_from_hour: int = 18       # Sao Paulo hour from which the reserve may cover the day
 
     def validate(self) -> None:
-        for value, maximum in ((self.max_per_run, 2), (self.max_per_day, 6), (self.max_calls_per_day, 12), (self.max_attempts_per_record, 2), (self.timeout, 120)):
+        for value, maximum in ((self.max_per_run, 2), (self.max_per_day, 6), (self.max_calls_per_day, 12), (self.max_attempts_per_record, 2), (self.timeout, 180)):
             if type(value) is not int or not 1 <= value <= maximum:
                 raise NewsError("invalid_operational_limit")
         for value, maximum in ((self.repairs_per_attempt, 1), (self.transient_retries, 1), (self.reserve_max, 4), (self.release_from_hour, 23)):
@@ -130,16 +136,6 @@ def _attempt_key(fact_fingerprint: str) -> str:
 
 def _needs_editorial_refresh(row: dict) -> bool:
     return row.get("editorial_version") != EDITORIAL_VERSION
-
-
-def _agent_diagnostics(client: Any) -> dict:
-    """Expose verified platform identifiers only, never client configuration."""
-    identifiers = getattr(client, "agent_ids", None)
-    if (not isinstance(identifiers, dict) or set(identifiers) != set(EDITORIAL_STAGES)
-            or any(not isinstance(value, str) or not re.fullmatch(r"(?:ag|agent)_[A-Za-z0-9_-]{1,150}", value)
-                   for value in identifiers.values())):
-        return {}
-    return {"agent_ids": {stage: identifiers[stage] for stage in EDITORIAL_STAGES}}
 
 
 def _load_ledger(settings: Settings, now: datetime) -> dict:
@@ -325,7 +321,7 @@ def _call_stage(settings: Settings, ledger: dict, clock: Any, client: Any, stage
             return client.call(stage, *args)
         except NewsError as exc:
             code = str(exc)
-            transient = code in TRANSIENT_ERRORS or code == "openai_http_429" or code.startswith("openai_http_5")
+            transient = code in TRANSIENT_ERRORS or code.startswith("anthropic_http_5")
             budget = _day_budget(ledger, clock())
             if not transient or retry == settings.transient_retries or budget["calls"] >= settings.max_calls_per_day:
                 raise
@@ -399,7 +395,7 @@ def release_reserve(settings: Settings, *, now: datetime | None = None, force: b
 
 
 def generate(document: Any, settings: Settings, *, api_key: str = "", client: Any = None, now: datetime | None = None, dry_run: bool = False, clock: Any = None) -> dict:
-    """One bounded execution. Tests inject a client; the CLI always uses OpenAI."""
+    """One bounded execution. Tests inject a client; the CLI always uses Anthropic."""
     settings.validate()
     if now is not None and clock is not None:
         raise NewsError("ambiguous_clock")
@@ -414,7 +410,7 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
     if _stopped(settings):
         return {"status": "disabled", "calls": 0, "published": 0}
     if client is None and not api_key:
-        raise NewsError("missing_openai_api_key")
+        raise NewsError("missing_anthropic_api_key")
     settings.state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     os.chmod(settings.state_dir, 0o700)
     lock_fd = os.open(settings.state_dir / ".lock", os.O_CREAT | os.O_RDWR, 0o600)
@@ -428,7 +424,7 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
         initial_calls = sum(row["calls"] for row in ledger["budget"].values())
         processed = published = new_published = unchanged = reserved = 0
         rejections = list(input_rejections)
-        client = client or AgentsClient(api_key, model=settings.model, timeout=settings.timeout, state_dir=settings.state_dir)
+        client = client or AnthropicClient(api_key, model=settings.model, timeout=settings.timeout)
         today = editorial_day(now)
         daily_target_met = any(editorial_day(timestamp(row["article"]["published_at"])) == today
                                for row in ledger["articles"].values())
@@ -490,6 +486,8 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
             attempt = ledger["attempts"].get(attempt_key, {"count": 0})
             if not isinstance(attempt, dict) or type(attempt.get("count")) is not int or attempt["count"] < 0:
                 raise NewsError("invalid_attempt_ledger")
+            if attempt.get("error") == LEGACY_ACCOUNT_ERROR:
+                attempt = {"count": 0}
             if attempt["count"] >= settings.max_attempts_per_record:
                 continue
             if processed >= settings.max_per_run or budget["attempts"] >= settings.max_per_day or budget["publications"] >= settings.max_per_day or budget["calls"] + CALLS_PER_ARTICLE > settings.max_calls_per_day:
@@ -572,6 +570,13 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
                 ledger["attempts"][attempt_key].update(status="rejected", error=code)
                 _save_ledger(settings, ledger)
                 rejections.append(code)
+                if code in ACCOUNT_ERRORS:
+                    ledger["attempts"][attempt_key]["count"] = attempt["count"]
+                    budget = _day_budget(ledger, clock())
+                    for counter in ("attempts", "calls"):
+                        budget[counter] = max(0, budget[counter] - 1)
+                    _save_ledger(settings, ledger)
+                    break
         reserve_report = {}
         if settings.reserve_max and not _stopped(settings):
             reserve_report = _release_from_reserve(settings, ledger, clock())
@@ -593,7 +598,7 @@ def generate(document: Any, settings: Settings, *, api_key: str = "", client: An
             "unchanged": unchanged, "attempted": processed,
             "calls": sum(row["calls"] for row in ledger["budget"].values()) - initial_calls, "rejections": rejections,
             "snapshot_sha256": pointer["sha256"] if pointer else None,
-            "editorial_version": EDITORIAL_VERSION, **_agent_diagnostics(client),
+            "editorial_version": EDITORIAL_VERSION,
         }
     finally:
         os.close(lock_fd)

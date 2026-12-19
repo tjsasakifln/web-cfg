@@ -1,6 +1,5 @@
-"""Versioned configurations for the four saved OpenAI editorial agents.
+"""Versioned configurations for the four editorial stages on the Anthropic API.
 
-Deployed configurations are created and read back through the Agents API.
 No agent has publication tools: the application owns the acceptance boundary.
 """
 
@@ -190,23 +189,13 @@ vistoria ou opinião humana que não fazem parte desta reportagem documental.
 """
 
 
-def profile(stage, name, instructions, schema, model="gpt-6.2-astra", effort="medium"):
-    return {
-        "name": name,
-        "model": model,
-        "instructions": instructions,
-        "reasoning": {"effort": effort},
-        "text": {"format": {"type": "json_schema", "schema": schema}, "verbosity": "medium"},
-        "tools": [],
-        "multi_agent": {"enabled": False},
-        "metadata": {"application": "confenge-contract-news", "stage": stage, "editorial_version": VERSION},
-    }
+def profile(instructions, schema, model="claude-sonnet-5-5", effort="medium"):
+    return {"model": model, "effort": effort, "instructions": instructions, "schema": schema}
 
 
 AGENT_PROFILES = {
-    "research": profile("research", "CONFENGE | Apuração documental", RESEARCH, RESEARCH_SCHEMA),
-    "analyze": profile("analyze", "CONFENGE | Análise técnica", ANALYZE, ANALYSIS_SCHEMA),
-    "generate": profile("generate", "CONFENGE | Redação jornalística", WRITE, DRAFT_SCHEMA,
-                        model="gpt-6.2-sol", effort="high"),
-    "review": profile("review", "CONFENGE | Revisão editorial", REVIEW, REVIEW_SCHEMA),
+    "research": profile(RESEARCH, RESEARCH_SCHEMA),
+    "analyze": profile(ANALYZE, ANALYSIS_SCHEMA),
+    "generate": profile(WRITE, DRAFT_SCHEMA),
+    "review": profile(REVIEW, REVIEW_SCHEMA),
 }

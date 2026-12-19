@@ -17,7 +17,7 @@ def inspect_env(path: Path) -> dict:
     try:
         for line in path.read_text().splitlines():
             match = re.match(r"(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=\s*(.*)$", line.strip())
-            if match and any(token in match[1] for token in ("OPENAI", "DATABASE_URL", "PGHOST", "PGUSER", "RADAR")):
+            if match and any(token in match[1] for token in ("ANTHROPIC", "DATABASE_URL", "PGHOST", "PGUSER", "RADAR")):
                 keys[match[1]] = bool(match[2].strip().strip("\"'"))
         result["configured_names"] = keys
     except (OSError, UnicodeError):
