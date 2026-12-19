@@ -322,7 +322,10 @@ function loadLocalAnalytics(event) {
   const namespace = opened.backend.namespace("analytics-events");
   const events = [];
   const cutoff = Date.now() - 14 * 864e5;
-  for (const row of namespace.list()) {
+  // Each event is written once, on arrival. Reading the whole retained history
+  // blocked the single runtime process past the proxy limit, so older files are
+  // skipped before opening. The extra day tolerates a client clock running ahead.
+  for (const row of namespace.list({ modifiedSince: cutoff - 864e5 })) {
     const data = row.value;
     if (!data || !Array.isArray(data.events)) continue;
     for (const analyticsEvent of data.events) {
