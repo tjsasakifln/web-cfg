@@ -466,6 +466,16 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(NewsError):
             generate(document(fact(), at=NOW + timedelta(days=1)), self.settings, client=FakeClient(), now=NOW)
 
+    def test_late_collection_does_not_stop_the_news_but_a_stale_confirmation_does(self):
+        envelope = document(fact())
+        envelope["source_as_of"] = (NOW - timedelta(days=7)).isoformat()
+        self.assertEqual(generate(envelope, self.settings, client=FakeClient(), now=NOW)["published"], 1)
+        for name, age in (("source_as_of", timedelta(days=7, minutes=1)), ("generated_at", timedelta(hours=27))):
+            envelope = document(fact())
+            envelope[name] = (NOW - age).isoformat()
+            with self.subTest(name), self.assertRaisesRegex(NewsError, f"stale_or_future_{name}"):
+                generate(envelope, self.settings, client=FakeClient(), now=NOW)
+
     def test_daily_and_execution_caps_hold_across_multiple_runs(self):
         items = [fact(seq=i, value=str(1000000 + i)) for i in range(1, 10)]
         client = FakeClient()

@@ -174,6 +174,13 @@ do timer passa a constar em `docs/ops/CONTRACT-NEWS.md`. A oferta de
 contratações com documentos suficientes continua a cargo do produtor no
 `extra-cli`. Reversão: reverter o PR.
 
+Complemento de 20/12/2026 (decisão do fundador, EXECUTE_NOW, mesma frente e
+alavancas; evidência em 14 dias: rodadas perdidas por idade da base). A coleta
+de contratos é assíncrona e não condiciona a geração de notícias. A base
+coletada, que só propõe candidatos, é aceita com até sete dias, em vez de 26
+horas. A confirmação de cada contrato no PNCP, na própria rodada, continua
+obrigatória e com o prazo de 26 horas. Reversão: reverter o PR.
+
 A reserva não publica dado velho. Cada notícia guardada foi aprovada contra
 fatos verificados há menos de 26 horas, pelas mesmas quatro etapas e pelo
 mesmo gate de renderização. Ela expira cinco dias após a aprovação, sai

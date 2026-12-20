@@ -18,6 +18,7 @@ PUBLICATION_SCHEMA = "confenge.contract-news-publication/v1"
 POINTER_SCHEMA = "confenge.contract-news-pointer/v1"
 CATEGORIES = ("obras", "saneamento", "infraestrutura", "projetos", "manutencao")
 EDITORIAL_LOOKBACK_DAYS = 14
+COLLECTION_MAX_AGE = timedelta(days=7)
 EDITORIAL_TIMEZONE = ZoneInfo("America/Sao_Paulo")
 EDITORIAL_EXCLUSIONS = r"\b(medicamentos?|merenda|alimenticios|software|licencas? de uso|eventos? artisticos?|combustiveis|infraestrutura virtualizada|mainframe)\b"
 EDITORIAL_RULES = (
@@ -163,9 +164,11 @@ def validate_fact(record: Any, now: datetime | None = None, *, fresh: bool = Fal
 def validate_input(document: Any, now: datetime) -> tuple[list[dict], list[str]]:
     if not isinstance(document, dict) or document.get("schema") != FACTS_SCHEMA or document.get("producer") != "extra-cli":
         raise NewsError("invalid_facts_contract")
-    for name in ("generated_at", "source_as_of"):
+    # The facts are read live from PNCP in this round; the collected base behind
+    # them only proposes candidates, so a late crawl must not stop the news.
+    for name, maximum in (("generated_at", timedelta(hours=26)), ("source_as_of", COLLECTION_MAX_AGE)):
         at = timestamp(document.get(name), name)
-        if at > now + timedelta(minutes=5) or now - at > timedelta(hours=26):
+        if at > now + timedelta(minutes=5) or now - at > maximum:
             raise NewsError(f"stale_or_future_{name}")
     records = document.get("records")
     if not isinstance(records, list) or len(records) > MAX_RECORDS:
