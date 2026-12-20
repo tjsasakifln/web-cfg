@@ -620,7 +620,15 @@ class DurableJsonNamespace {
     return this.backend.withExclusiveLock(() => this._deleteUnlocked(key));
   }
 
-  list({ prefix = "", rejectTemps = false } = {}) {
+  /**
+   * modifiedSince (ms) skips, without opening them, records last written before
+   * that instant. It is for append-only history whose caller needs a recent
+   * window; type, symlink and permission checks still cover every entry.
+   */
+  list({ prefix = "", rejectTemps = false, modifiedSince = null } = {}) {
+    if (modifiedSince !== null && !Number.isFinite(modifiedSince)) {
+      fail("STORE_LIST_OPTION_INVALID", "modifiedSince must be a finite timestamp");
+    }
     if (!this.exists) return [];
     checkDirectory(this.dir);
     const out = [];
@@ -639,7 +647,12 @@ class DurableJsonNamespace {
         fail("STORE_CORRUPT", "unexpected entry in storage namespace", { file: name });
       }
       const digest = name.slice(0, 64);
-      const envelope = this._readFile(path.join(this.dir, name), digest);
+      const file = path.join(this.dir, name);
+      if (modifiedSince !== null) {
+        const stat = safeFileStat(file);
+        if (!stat || stat.mtimeMs < modifiedSince) continue;
+      }
+      const envelope = this._readFile(file, digest);
       if (!prefix || envelope.key.startsWith(prefix)) out.push({ key: envelope.key, value: envelope.value });
     }
     return out.sort((a, b) => a.key.localeCompare(b.key));

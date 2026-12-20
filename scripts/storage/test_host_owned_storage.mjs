@@ -517,6 +517,53 @@ try {
   assert(await malformedRetentionStore.get("lead_retention_missing"), "missing timestamp was silently deleted");
   assert(await malformedRetentionStore.get("lead_retention_invalid"), "invalid timestamp was silently deleted");
 
+  // A recent-window listing must skip old history without opening it, keep every
+  // recent record, and leave the default full listing as strict as before.
+  const historyRoot = privateDir("confenge-history-");
+  cleanup.push(historyRoot);
+  const history = new HostFileBackend(historyRoot).namespace("analytics-events");
+  const dayMs = 864e5;
+  const historyEvent = (path_, ageDays) => ({
+    events: [{ event: "page_view", path: path_, sid: `sid-${ageDays}`, ts: new Date(Date.now() - ageDays * dayMs).toISOString() }],
+  });
+  for (const [key, ageDays] of [["recent", 1], ["edge", 13.9], ["old", 40]]) {
+    history.put(key, historyEvent(`/${key}/`, ageDays));
+    const at = new Date(Date.now() - ageDays * dayMs);
+    fs.utimesSync(history.pathForKey(key), at, at);
+  }
+  const windowKeys = history.list({ modifiedSince: Date.now() - 15 * dayMs }).map((row) => row.key);
+  assert(JSON.stringify(windowKeys) === '["edge","recent"]', "recent window listing is wrong", windowKeys);
+  assert(history.list().length === 3, "default listing stopped reading the whole history");
+  const oldAt = new Date(Date.now() - 40 * dayMs);
+  fs.writeFileSync(history.pathForKey("old"), "unreadable", { mode: FILE_MODE });
+  fs.utimesSync(history.pathForKey("old"), oldAt, oldAt);
+  assert(history.list({ modifiedSince: Date.now() - 15 * dayMs }).length === 2, "old record was opened");
+  let fullListCode = null;
+  try { history.list(); } catch (err) { fullListCode = err.code; }
+  assert(fullListCode === "STORE_CORRUPT", "full listing no longer reports corruption", fullListCode);
+  let windowOptionCode = null;
+  try { history.list({ modifiedSince: "yesterday" }); } catch (err) { windowOptionCode = err.code; }
+  assert(windowOptionCode === "STORE_LIST_OPTION_INVALID", "invalid window was accepted", windowOptionCode);
+  const historyEnv = { CONFENGE_STORAGE_BACKEND: "filesystem", CONFENGE_STORAGE_DIR: historyRoot, OPS_TOKEN: "history-window-token-0123456789" };
+  const previousEnv = Object.fromEntries(Object.keys(historyEnv).map((name) => [name, process.env[name]]));
+  Object.assign(process.env, historyEnv);
+  try {
+    const summary = await ops.handler({
+      httpMethod: "GET",
+      headers: { authorization: `Bearer ${historyEnv.OPS_TOKEN}` },
+      queryStringParameters: { action: "analytics_summary" },
+    });
+    const body = JSON.parse(summary.body);
+    assert(summary.statusCode === 200 && body.events_loaded === 2, "analytics summary lost or reopened events", {
+      status: summary.statusCode, events_loaded: body.events_loaded, error: body.error,
+    });
+  } finally {
+    for (const [name, value] of Object.entries(previousEnv)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  }
+
   // Consistent snapshot/checksum and restore only into a new directory.
   const backupRoot = privateDir("confenge-backups-");
   cleanup.push(backupRoot);
