@@ -85,6 +85,11 @@ repetição pode consultar o PNCP uma segunda vez, dentro do mesmo limite por
 tentativa. Causas duradouras, como `stale_or_invalid_radar_clock`, não são
 repetidas.
 
+A coleta de contratos roda em horário próprio e seu atraso não impede a geração.
+A base coletada serve só para propor candidatos e é aceita com até sete dias;
+cada contrato é confirmado no PNCP na própria rodada. `stale_or_invalid_radar_clock`
+passa a indicar coleta parada há mais de uma semana.
+
 Falhas da fonte ou da Anthropic conservam as notícias já publicadas. Mudanças
 materiais aceitas conservam URL e data original, atualizando a data de
 modificação. O acervo não expira quando uma notícia deixa de ser recente.
