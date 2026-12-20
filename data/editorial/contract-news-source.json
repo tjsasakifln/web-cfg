@@ -1,7 +1,7 @@
 {
   "schema": "confenge.contract-news-source/v1",
   "repository": "tjsasakifln/extra-cli",
-  "producer_commit": "67abd63bae39b3be32a0f141690c3d6a8b0917f9",
+  "producer_commit": "6ecad65dd2ed3dfb44e3577400beb02547f318a5",
   "fact_contract": "confenge.contract-news-facts/v1",
-  "producer_pull_request": "https://github.com/tjsasakifln/extra-cli/pull/587"
+  "producer_pull_request": "https://github.com/tjsasakifln/extra-cli/pull/594"
 }
