@@ -145,7 +145,7 @@ jobs:
         if: steps.release.outputs.ready == 'true'
         env:
           NEWS_RELEASE_SHA: ${{ steps.live.outputs.sha }}
-          NEWS_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NEWS_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
@@ -173,8 +173,8 @@ jobs:
           digest="$(sha256sum "$RUNNER_TEMP/contract-news-producer.tar.gz" | cut -d ' ' -f 1)"
           [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
           key_arg=''
-          if [ -n "$NEWS_OPENAI_KEY" ]; then
-            printf '%s' "$NEWS_OPENAI_KEY" > "$RUNNER_TEMP/news-ssh/api-key"
+          if [ -n "$NEWS_ANTHROPIC_KEY" ]; then
+            printf '%s' "$NEWS_ANTHROPIC_KEY" > "$RUNNER_TEMP/news-ssh/api-key"
             scp -F "$config" "$RUNNER_TEMP/news-ssh/api-key" "$target:$upload/api-key"
             key_arg="--key-file '$upload/api-key'"
           fi

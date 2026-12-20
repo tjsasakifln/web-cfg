@@ -226,7 +226,7 @@ class OperationsTests(unittest.TestCase):
 
     def test_missing_key_fails_before_state_creation_or_worker(self):
         self.args.key_file = None
-        with patch.object(ops, "process_json") as worker, self.assertRaisesRegex(ops.RunError, "missing_openai_api_key"):
+        with patch.object(ops, "process_json") as worker, self.assertRaisesRegex(ops.RunError, "missing_anthropic_api_key"):
             ops.run(self.args)
         self.assertFalse(self.args.state.exists())
         worker.assert_not_called()
@@ -245,14 +245,14 @@ class OperationsTests(unittest.TestCase):
     def test_runtime_key_is_literal_and_never_executes_shell(self):
         marker = self.root / "shell-must-not-run"
         literal = f"$(touch {marker})"
-        self.runtime_env.write_text(f'export OPENAI_API_KEY="{literal}"\nIGNORED_SECRET=hidden\n')
-        self.assertEqual(ops.runtime_settings(self.runtime_env), {"OPENAI_API_KEY": literal})
+        self.runtime_env.write_text(f'export ANTHROPIC_API_KEY="{literal}"\nIGNORED_SECRET=hidden\n')
+        self.assertEqual(ops.runtime_settings(self.runtime_env), {"ANTHROPIC_API_KEY": literal})
         self.args.key_file = None
         with patch.object(ops, "process_json", side_effect=self.fake_worker):
             result = ops.run(self.args)
         self.assertEqual(result["calls"], 0)
         self.assertFalse(marker.exists())
-        self.assertEqual(self.workers[-1]["env"]["OPENAI_API_KEY"], literal)
+        self.assertEqual(self.workers[-1]["env"]["ANTHROPIC_API_KEY"], literal)
         self.assertNotIn(literal, json.dumps(result))
 
     def test_private_lock_blocks_concurrent_round_before_unpack_or_workers(self):
@@ -310,10 +310,10 @@ class OperationsTests(unittest.TestCase):
                 patch.object(ops, "process_json", side_effect=self.fake_worker):
             result = ops.run(self.args)
         source, producer, publisher = self.workers
-        self.assertNotIn("OPENAI_API_KEY", source["env"])
-        self.assertNotIn("OPENAI_API_KEY", producer["env"])
+        self.assertNotIn("ANTHROPIC_API_KEY", source["env"])
+        self.assertNotIn("ANTHROPIC_API_KEY", producer["env"])
         self.assertNotIn("INHERITED_SECRET", publisher["env"])
-        self.assertEqual(publisher["env"]["OPENAI_API_KEY"], KEY)
+        self.assertEqual(publisher["env"]["ANTHROPIC_API_KEY"], KEY)
         self.assertEqual(publisher["env"]["CONFENGE_NEWS_RELEASE_SHA"], WEB_SHA)
         self.assertEqual(producer["timeout"], 480)
         self.assertEqual(publisher["timeout"], 1200)
@@ -369,7 +369,7 @@ class OperationsTests(unittest.TestCase):
         with patch.object(ops, "process_json", side_effect=self.fake_worker):
             self.assertNotIn("producer_retried", ops.run(self.args))
 
-    def test_release_change_after_facts_stops_before_openai(self):
+    def test_release_change_after_facts_stops_before_inference(self):
         def switch_release(command, cwd, env, timeout):
             result = self.fake_worker(command, cwd, env, timeout)
             if "scripts.public_exports.contract_news" in command:
@@ -641,7 +641,7 @@ class ReserveFallbackTests(unittest.TestCase):
                                         "--output-dir", str(self.state / "public")])
         self.assertEqual(cwd, self.release)
         self.assertEqual(env["CONFENGE_NEWS_RELEASE_SHA"], WEB_SHA)
-        self.assertNotIn("OPENAI_API_KEY", env)
+        self.assertNotIn("ANTHROPIC_API_KEY", env)
 
     def test_disabled_publication_never_releases(self):
         code, value, seen = self.main("--expected-release", WEB_SHA, "--bundle", "/x", "--bundle-sha256", "0" * 64,

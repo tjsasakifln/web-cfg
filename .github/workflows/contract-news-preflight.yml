@@ -31,7 +31,7 @@ jobs:
           NEWS_DEPLOY_USER: ${{ secrets.NETCUP_DEPLOY_USER }}
           NEWS_SSH_PRIVATE_KEY: ${{ secrets.NETCUP_SSH_PRIVATE_KEY }}
           NEWS_SSH_KNOWN_HOSTS: ${{ secrets.NETCUP_SSH_KNOWN_HOSTS }}
-          NEWS_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NEWS_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -euo pipefail
           test -n "$NEWS_DEPLOY_HOST"
@@ -47,10 +47,10 @@ jobs:
           printf '%s\n' "$NEWS_SSH_PRIVATE_KEY" > "$RUNNER_TEMP/news-ssh/key"
           printf '%s\n' "$NEWS_SSH_KNOWN_HOSTS" > "$RUNNER_TEMP/news-ssh/known_hosts"
           chmod 0600 "$RUNNER_TEMP/news-ssh/key" "$RUNNER_TEMP/news-ssh/known_hosts"
-          if [ -n "$NEWS_OPENAI_KEY" ]; then
-            echo 'OPENAI_API_KEY configured in Actions: true'
+          if [ -n "$NEWS_ANTHROPIC_KEY" ]; then
+            echo 'ANTHROPIC_API_KEY configured in Actions: true'
           else
-            echo 'OPENAI_API_KEY configured in Actions: false'
+            echo 'ANTHROPIC_API_KEY configured in Actions: false'
           fi
           ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             -o "UserKnownHostsFile=$RUNNER_TEMP/news-ssh/known_hosts" \

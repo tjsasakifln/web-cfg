@@ -24,7 +24,7 @@ def main() -> int:
     create.add_argument("--max-per-day", type=int, default=6)
     create.add_argument("--max-calls-per-day", type=int, default=12)
     create.add_argument("--max-attempts-per-record", type=int, default=1)
-    create.add_argument("--timeout", type=int, default=120)
+    create.add_argument("--timeout", type=int, default=180)
     for command in (create, reserve := commands.add_parser("release-reserve")):
         # Contingencies for days without a new story (ADR-NEWS-001, 30/11/2026).
         command.add_argument("--reserve-max", type=int, default=3)
@@ -66,7 +66,7 @@ def main() -> int:
                 reserve_max=args.reserve_max, release_from_hour=args.release_from_hour,
             )
             result = generate(read_json(args.input, MAX_INPUT_BYTES), settings,
-                              api_key=os.environ.get("OPENAI_API_KEY", ""), dry_run=args.dry_run)
+                              api_key=os.environ.get("ANTHROPIC_API_KEY", ""), dry_run=args.dry_run)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
         return 0
     except (NewsError, OSError):

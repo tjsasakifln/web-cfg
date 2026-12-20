@@ -33,22 +33,29 @@ checkout operacional de `extra-cli` é modificado pelo workflow editorial.
 ## Configuração privada
 
 Usa os mesmos segredos de SSH da publicação Netcup, com `known_hosts` fixado.
-A chave OpenAI é obtida de `OPENAI_API_KEY` no ambiente protegido do GitHub ou
-de `OPENAI_API_KEY` no arquivo privado `/etc/confenge-web/runtime.env`, quando
-legível pelo usuário de publicação. A chave não é argumento de processo, não
-entra no repositório e não aparece em saídas ou snapshots. Quando transmitida
-por SSH, usa arquivo temporário privado, removido ao término.
+A chave da Anthropic é obtida de `ANTHROPIC_API_KEY` no ambiente protegido
+`netcup-production` do GitHub ou no arquivo privado
+`/etc/confenge-web/runtime.env`, quando legível pelo usuário de publicação. A
+chave não é argumento de processo, não entra no repositório e não aparece em
+saídas ou snapshots. Quando transmitida por SSH, usa arquivo temporário privado,
+removido ao término. Para cadastrar ou trocar (o valor é pedido sem eco):
 
-Sem chave disponível, a rotina termina com `missing_openai_api_key`; isso não é
-uma publicação concluída. Não há texto fictício como substituição.
+```sh
+gh secret set ANTHROPIC_API_KEY --env netcup-production --repo tjsasakifln/web-cfg
+```
 
-As configurações opcionais no arquivo privado são `CONFENGE_NEWS_MODEL`, padrão
-`gpt-6-luna`, e `CONFENGE_NEWS_NODE`, padrão `node`. O modelo precisa suportar
-Responses com o formato JSON estrito usado pelo consumidor. Para
-[`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna), o cliente
-envia `reasoning.effort=none` na redação e na revisão, mantendo os limites de
-tokens e tempo. Outros modelos configurados não recebem essa opção. Não há
-troca de modelo nem nova tentativa paga após uma falha.
+Sem chave disponível, a rotina termina com `missing_anthropic_api_key`; isso não
+é uma publicação concluída. Não há texto fictício como substituição.
+
+As configurações opcionais no arquivo privado são `CONFENGE_NEWS_MODEL`, que
+substitui o modelo das quatro etapas (padrão em `agent_profiles.py`), e
+`CONFENGE_NEWS_NODE`, padrão `node`. O modelo precisa aceitar saída estruturada
+na Messages API.
+
+Saldo esgotado ou chave recusada aparecem em `rejections` como
+`anthropic_credit_exhausted` ou `anthropic_http_401/402/403`. Nesses casos a
+rodada termina na primeira falha, sem gastar a tentativa do contrato nem a cota
+do dia: reposto o saldo, a rodada seguinte retoma os mesmos contratos.
 
 ## Estado durável e limites
 
@@ -61,7 +68,7 @@ troca de modelo nem nova tentativa paga após uma falha.
 | Novidades | publicadas no PNCP nos últimos 7 dias e pertinentes à engenharia |
 | Geração por execução | até 2 tentativas |
 | Geração por dia em São Paulo | até 6 tentativas e 6 publicações |
-| Chamadas OpenAI por dia | até 12, reservadas antes do pedido pago |
+| Chamadas de inferência por dia | até 12, reservadas antes do pedido pago |
 | Repetição automática do mesmo conteúdo | uma tentativa por impressão digital material |
 | Geração e revisão | duas chamadas separadas; sem ferramentas do modelo |
 | Publicação | validação do HTML real, snapshot imutável e ponteiro atômico |
@@ -78,7 +85,7 @@ repetição pode consultar o PNCP uma segunda vez, dentro do mesmo limite por
 tentativa. Causas duradouras, como `stale_or_invalid_radar_clock`, não são
 repetidas.
 
-Falhas da fonte ou da OpenAI conservam as notícias já publicadas. Mudanças
+Falhas da fonte ou da Anthropic conservam as notícias já publicadas. Mudanças
 materiais aceitas conservam URL e data original, atualizando a data de
 modificação. O acervo não expira quando uma notícia deixa de ser recente.
 
@@ -117,7 +124,7 @@ código. `published` só conta aceitações; `verified_articles` corresponde à
 validação da projeção. O passo seguinte consulta o domínio público, verifica o
 índice, sitemap do acervo, sitemap de notícias recentes, RSS e uma notícia real.
 Arquivo vazio recebe `noindex` e contagem zero. Uma execução vazia não comprova
-geração real pela OpenAI.
+geração real pela Anthropic.
 
 `producer_summary` permite diagnosticar uma rodada vazia sem abrir registros
 privados: `official_requests` conta detalhes consultados no PNCP,

@@ -156,7 +156,7 @@ def unpack_producer(bundle: Path, digest: str, expected_sha: str, destination: P
 
 def runtime_settings(path: Path) -> dict[str, str]:
     """Parse only this feature's settings; never execute shell assignments."""
-    keys = {"OPENAI_API_KEY", "CONFENGE_NEWS_MODEL", "CONFENGE_NEWS_NODE", "CONFENGE_NEWS_ENABLED"}
+    keys = {"ANTHROPIC_API_KEY", "CONFENGE_NEWS_MODEL", "CONFENGE_NEWS_NODE", "CONFENGE_NEWS_ENABLED"}
     result = {}
     if not path.is_file() or not os.access(path, os.R_OK):
         return result
@@ -276,9 +276,9 @@ def run(args: argparse.Namespace) -> dict:
         return {"status": "disabled", "published": 0, "calls": 0}
     if (args.state / "private/STOP").exists():
         return {"status": "disabled", "published": 0, "calls": 0}
-    api_key = key_from_file(args.key_file) or settings.get("OPENAI_API_KEY", "")
+    api_key = key_from_file(args.key_file) or settings.get("ANTHROPIC_API_KEY", "")
     if not api_key:
-        raise RunError("missing_openai_api_key")
+        raise RunError("missing_anthropic_api_key")
     args.state.mkdir(parents=True, exist_ok=True, mode=0o755)
     private, public = args.state / "private", args.state / "public"
     for path in (args.state, private, public):
@@ -341,7 +341,7 @@ def run(args: argparse.Namespace) -> dict:
                 exported = process_json(export, producer, env, 480)
             source_summary = producer_summary(exported, facts)
             approved_release(args.current, args.expected_release)
-            env.update(OPENAI_API_KEY=api_key, CONFENGE_NEWS_ENABLED="1",
+            env.update(ANTHROPIC_API_KEY=api_key, CONFENGE_NEWS_ENABLED="1",
                        CONFENGE_NEWS_RELEASE_LINK=str(args.current), CONFENGE_NEWS_RELEASE_SHA=args.expected_release)
             for key in ("CONFENGE_NEWS_MODEL", "CONFENGE_NEWS_NODE"):
                 if settings.get(key):

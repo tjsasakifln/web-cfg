@@ -5,13 +5,11 @@ pelo `extra-cli`. Aquisição, identidade, confirmação oficial e extração de
 continuam no produtor. O site recebe os fatos e um contexto documental vinculado
 ao contrato; não consulta o banco operacional nem mantém um coletor PNCP.
 
-## Quatro agentes salvos
+## Quatro etapas editoriais
 
-As configurações versionadas estão em `agent_profiles.py`. Na execução habilitada,
-`AgentsClient` procura ou cria quatro agentes na plataforma OpenAI e consulta suas
-configurações novamente antes de iniciar a primeira sessão. O registro privado
-`agents-registry.json` conserva IDs e hashes das configurações. Uma resposta de
-criação perdida exige reconciliação; não dispara outra criação às cegas.
+As configurações versionadas estão em `agent_profiles.py`. `AnthropicClient` faz
+uma requisição independente por etapa à Messages API, com saída estruturada pelo
+esquema da etapa e sem ferramentas.
 
 | Etapa | Trabalho | Condição de avanço |
 | --- | --- | --- |
@@ -20,16 +18,12 @@ criação perdida exige reconciliação; não dispara outra criação às cegas.
 | Redação jornalística | Produzir manchete, texto, resumo, contexto e análise em português correto | Estrutura editorial, fontes e números verificáveis |
 | Revisão editorial | Confrontar o artigo com os documentos originais | Exatidão, qualidade, valor técnico, rastreabilidade e prontidão aprovados |
 
-Cada etapa usa uma sessão independente do agente correspondente. A revisão recebe
-fontes originais, apuração, análise e artigo; a saída dos demais agentes não é
-prova. Os agentes não têm ferramentas de publicação. A aplicação controla a
-aceitação e a promoção do conteúdo.
+A revisão recebe fontes originais, apuração, análise e artigo; a saída das demais
+etapas não é prova. A aplicação controla a aceitação e a promoção do conteúdo.
 
 Os modelos e esforços padrão são definidos por etapa em `agent_profiles.py`.
 `CONFENGE_NEWS_MODEL`, quando informado, substitui o modelo das quatro etapas.
 Não há substituição automática por um gerador simples em caso de indisponibilidade.
-A criação e o uso real dos agentes precisam ser comprovados pelos IDs consultados
-e pela execução concluída; código presente no repositório não comprova esses atos.
 
 ## Operação
 
@@ -58,13 +52,13 @@ Cada PDF legível pode contribuir com até 64.000 caracteres. O produtor recusa
 textos maiores, preserva os limites de tamanho e páginas por PDF e informa a
 cobertura da extração. O texto aceito permanece restrito à apuração.
 
-`--dry-run` confere entrada, atualidade e seleção sem criar arquivos, usar chave,
-provisionar agentes ou iniciar sessões. Para gerar, o serviço precisa de
-`CONFENGE_NEWS_ENABLED=1` e `OPENAI_API_KEY` no ambiente privado.
+`--dry-run` confere entrada, atualidade e seleção sem criar arquivos, usar chave
+ou chamar a API. Para gerar, o serviço precisa de
+`CONFENGE_NEWS_ENABLED=1` e `ANTHROPIC_API_KEY` no ambiente privado.
 `CONFENGE_NEWS_NODE` pode indicar o executável Node; o padrão é `node`.
 
 Estado privado: `/var/lib/confenge-web/contract-news/private`, modo `0700`;
-ledger e registro de agentes com modo `0600`. A leitura pública usa
+ledger com modo `0600`. A leitura pública usa
 `/var/lib/confenge-web/contract-news/public`, com snapshots `0644`.
 O servidor lê somente a segunda pasta, indicada por `CONFENGE_NEWS_DIR`.
 Nenhuma chave entra em argumentos, snapshots, erros ou registros de orçamento.
@@ -90,16 +84,15 @@ sessões, portanto o teto efetivo é de três artigos por dia quando todas as et
 são aprovadas. Rejeições, correções e migrações consomem as mesmas cotas.
 `--max-per-run`, `--max-per-day` e `--max-calls-per-day` podem reduzir os limites.
 
-O contador `calls` mede sessões de inferência reservadas, não requisições HTTP de
-consulta de agentes ou acompanhamento de sessões. Cada tentativa e sessão é
+O contador `calls` mede chamadas de inferência reservadas. Cada tentativa e sessão é
 registrada antes do pedido pago. Falhas e timeouts conservam a reserva, pois o
 serviço remoto pode já ter processado a solicitação. Um contrato só começa se
 houver espaço para as quatro etapas no orçamento do dia.
 
-Cada sessão tem prazo máximo de 120 segundos; cada requisição HTTP, até 45
-segundos. Parte do prazo da sessão é reservada ao cancelamento de trabalho
-incompleto. `--timeout` pode reduzir o prazo. A geração tem limite externo de
-1.200 segundos; o produtor, 480 segundos; o job do Actions, 35 minutos.
+Cada chamada tem prazo de 180 segundos; `--timeout` pode reduzi-lo. A geração tem
+limite externo de 1.200 segundos; o produtor, 480 segundos; o job do Actions, 45
+minutos. Saldo esgotado ou chave recusada encerram a rodada sem gastar a
+tentativa do contrato nem a cota do dia.
 
 Cada combinação de impressão digital factual e `EDITORIAL_VERSION` admite uma
 tentativa por padrão. Nova consulta, relógio ou hash bruto sem mudança material
@@ -171,7 +164,7 @@ a versão ativa já aceita mesmo durante a validação de outra versão de `main
 A meta é ao menos uma notícia inédita por dia civil em São Paulo. O resultado
 informa `new_published` e `daily_target_met`; revisões não contam para a meta.
 Um workflow concluído não comprova
-publicação: conferir `published`, `editorial_version`, `agent_ids`, rejeições e
+publicação: conferir `published`, `editorial_version`, rejeições e
 a notícia servida.
 
 ```sh
@@ -193,7 +186,7 @@ npm run test:contract-news:browser
 
 As verificações cobrem migração de ledger legado, URL e data preservadas,
 idempotência, cotas, virada do dia, reserva anterior à sessão, falhas entre
-etapas, fontes, revisão reprovada, registro dos agentes, integridade do snapshot,
+etapas, fontes, revisão reprovada, integridade do snapshot,
 recuperação, renderização real e versão editorial servida.
 
 Objetivo e responsabilidades estão em
