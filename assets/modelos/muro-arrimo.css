@@ -1,0 +1,33 @@
+.wall-calc .material-calc-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.article-main > .wall-calc { margin-block: 0 clamp(2rem, 4vw, 3rem); }
+.wall-calc label { font-size: 1rem; line-height: 1.4; }
+.wall-calc input { min-height: 48px; scroll-margin-block: 140px; }
+.wall-calc input[aria-invalid="true"] { border-color: #a61b1b; box-shadow: 0 0 0 1px #a61b1b; }
+.wall-calc button { min-height: 48px; }
+.wall-field { display: grid; align-content: start; gap: .375rem; }
+.wall-hint { margin: 0; font-size: .875rem; line-height: 1.45; color: #40505f; }
+.wall-error { margin: 0; font-size: .9375rem; line-height: 1.45; font-weight: 650; color: #a61b1b; }
+.wall-error:empty { display: none; }
+.wall-advanced { border-block: 1px solid #c9d3dd; }
+.wall-advanced summary { min-height: 48px; padding: .75rem 0; box-sizing: border-box; cursor: pointer; font-weight: 700; color: #041631; }
+.wall-advanced .material-calc-grid { padding: .25rem 0 1rem; }
+.wall-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1.25rem 0 .75rem; padding: 0; list-style: none; scroll-margin-block: 100px 16px; }
+.wall-results li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: .25rem; min-width: 0; margin: 0; padding: .875rem; border-top: .25rem solid #71859a; background: #edf4fb; color: #041631; }
+.wall-results li::before, .wall-results li::marker { content: none; }
+.wall-results li:nth-child(2) { border-color: #2d6f2d; }
+.wall-results li:nth-child(3) { border-color: #1459a5; }
+.wall-results span { display: block; min-width: 0; overflow-wrap: break-word; line-height: 1.4; }
+.wall-case { font-weight: 700; }
+.wall-total { font-size: 1.375rem; font-weight: 760; }
+.wall-parts { font-size: .875rem; color: #40505f; }
+/* Só para leitor de tela: os três quadros já mostram o resultado. */
+.wall-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.wall-calc { position: relative; }
+@media (max-width: 640px) {
+  .wall-results { grid-template-columns: minmax(0, 1fr); }
+  .wall-results { gap: .5rem; }
+  .wall-results li { grid-template: auto auto / minmax(0, 1fr) auto; grid-row: auto; align-items: baseline; gap: .125rem .75rem; padding: .625rem .875rem; }
+  .wall-results .wall-total { text-align: end; }
+  .wall-results [data-saida$="-metro"] { grid-area: 2 / 2; font-size: .875rem; text-align: end; }
+  .wall-results .wall-parts { grid-area: 2 / 1; text-align: start; }
+}

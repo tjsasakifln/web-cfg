@@ -22,19 +22,76 @@ def decision_estr(heading: str, text: str, tool_href: str, tool_label: str, cta_
 """
 
 
+def wall_field(name: str, label: str, value: str, hint: str = "") -> str:
+    described = (f"muro-{name}-dica " if hint else "") + f"muro-{name}-erro"
+    hint_html = f'<p class="wall-hint" id="muro-{name}-dica">{hint}</p>' if hint else ""
+    return (
+        f'<div class="wall-field"><label for="muro-{name}">{label}</label>'
+        f'<input id="muro-{name}" name="{name}" inputmode="decimal" autocomplete="off" maxlength="8" value="{value}" aria-describedby="{described}"/>'
+        f'{hint_html}<p class="wall-error" id="muro-{name}-erro" role="alert"></p></div>'
+    )
+
+
+def wall_result(key: str, case: str, total: str, per_metre: str, parts: str) -> str:
+    return (
+        f'<li><span class="wall-case">{case}</span>'
+        f'<span class="wall-total" data-saida="{key}-total">{total}</span>'
+        f'<span data-saida="{key}-metro">{per_metre} kN por metro</span>'
+        f'<span class="wall-parts" data-saida="{key}-partes">{parts}</span></li>'
+    )
+
+
+# Os valores publicados no HTML são os do exemplo (3 m × 10 m), iguais aos que
+# assets/modelos/muro-arrimo.mjs calcula. tests/muro-arrimo.test.mjs confere.
+WALL_CALCULATOR = f"""
+<section id="calculadora" class="material-calc wall-calc" data-calculadora-muro>
+<h2>Calculadora: quanto o terreno empurra o seu muro</h2>
+<p>Informe a altura e o comprimento. Os três resultados mudam enquanto você digita: com o terreno seco, com um carro parado em cima e com água acumulada atrás do muro.</p>
+<form novalidate>
+<div class="material-calc-grid">
+{wall_field("altura", "Altura do muro (m)", "3", "Do pé do muro até o nível do terreno de cima.")}
+{wall_field("comprimento", "Comprimento do muro (m)", "10")}
+</div>
+<details class="wall-advanced">
+<summary>Opções avançadas: solo, carga e nível da água</summary>
+<div class="material-calc-grid">
+{wall_field("gama", "Peso do solo (kN/m³)", "18")}
+{wall_field("gamaSaturado", "Solo encharcado (kN/m³)", "20")}
+{wall_field("atrito", "Ângulo de atrito (graus)", "30")}
+{wall_field("sobrecarga", "Carga em cima (kPa)", "10", "10 kPa equivalem a cerca de 1 tonelada por m², valor comum para carro.")}
+{wall_field("agua", "Altura da água (m)", "", "Atrás do muro, a partir do pé. Em branco, a água vai até o topo.")}
+</div>
+</details>
+<button class="button button-primary" type="submit" disabled>Calcular o empurrão</button>
+</form>
+<ul class="wall-results" aria-label="Empurrão do terreno sobre o muro inteiro">
+{wall_result("seco", "Seco", "27 toneladas", "27", "Só o solo.")}
+{wall_result("carro", "Com carro", "37 toneladas", "37", "Solo: 27 t. Carga em cima: 10 t.")}
+{wall_result("agua", "Com água", "60 toneladas", "60", "Água: 45 t. Solo: 15 t.")}
+</ul>
+<p class="wall-status" data-status role="status"></p>
+<noscript><p>Os números acima são de um muro de 3 m de altura e 10 m de comprimento. Ative o JavaScript para calcular com as medidas do seu.</p></noscript>
+<p>O resultado é a força horizontal sobre o muro inteiro, com 1 tonelada valendo cerca de 10 kN. A conta usa o método de Rankine para terreno plano em cima, parede vertical e solo sem coesão, como areia. O caso com água não soma o carro. Para construir ou reforçar o muro, um engenheiro usa esse empurrão com a sondagem do terreno e responde pelo projeto, com ART.</p>
+</section>"""
+
+
 GUIDES = [
     {
         "slug": "muro-de-arrimo-calculo",
         "bridge": "projeto-estrutural-concreto-armado",
         "theme": "Estruturas e fundações",
         "stage": "antes",
-        "title": "Muro de arrimo: tipos, cálculo do empuxo e drenagem",
-        "h1": "Muro de arrimo: tipos, cálculo do empuxo e as verificações do projeto",
-        "description": "Calcule o empuxo de um muro de arrimo de 3 m pelo método de Rankine, veja as quatro verificações de estabilidade, os tipos de muro e por que a drenagem decide a vida dele.",
+        "title": "Muro de arrimo: calculadora de empuxo, tipos e drenagem",
+        "h1": "Muro de arrimo: calculadora do empuxo, tipos e verificações",
+        "description": "Informe a altura do muro de arrimo e veja quanto o terreno empurra: seco, com carro em cima e com água atrás. Depois confira a conta passo a passo.",
+        "modified": "2026-12-20",
+        "modified_label": "20 de dezembro de 2026",
+        "head": '<link rel="stylesheet" href="/assets/modelos/alvenaria.css"/>\n<link rel="stylesheet" href="/assets/modelos/muro-arrimo.css"/>\n<script type="module" src="/assets/modelos/muro-arrimo.mjs"></script>',
         "image": "/assets/tool-showcase/analise-de-viga-continua.jpg",
         "image_alt": "Ilustração de análise estrutural da CONFENGE",
-        "search": "muro de arrimo como calcular cálculo empuxo rankine tipos de muro de arrimo gravidade concreto armado bloco drenagem barbacã muro de arrimo trinca caindo o que fazer verificação tombamento deslizamento",
-        "toc": [("tipos", "Tipos de muro"), ("empuxo", "Cálculo do empuxo"), ("verificacoes", "As verificações"), ("drenagem", "Drenagem"), ("alerta", "Sinais de problema")],
+        "search": "muro de arrimo calculadora de muro de arrimo como calcular cálculo empuxo rankine tipos de muro de arrimo gravidade concreto armado bloco drenagem barbacã muro de arrimo trinca caindo o que fazer verificação tombamento deslizamento",
+        "toc": [("tipos", "Tipos de muro"), ("empuxo", "A conta passo a passo"), ("verificacoes", "As verificações"), ("drenagem", "Drenagem"), ("alerta", "Sinais de problema")],
+        "opening": WALL_CALCULATOR,
         "body": """
 <section id="tipos">
 <h2>Tipos de muro de arrimo</h2>
@@ -55,7 +112,7 @@ GUIDES = [
 <li>Ea = 0,5 × 0,333 × 18 × 3² = 27,0 kN por metro de muro, aplicado a H/3 = 1,0 m da base.</li>
 <li>Com uma sobrecarga de 10 kPa no terreno, como um carro estacionado: Ka × q × H = 0,333 × 10 × 3 = 10,0 kN/m, aplicado a 1,5 m. Empuxo total de 37,0 kN/m.</li>
 </ul>
-<p>Se o dreno falhar e o solo ficar saturado até o topo, a água acrescenta ½ × 10 × 3² = 45 kN/m de pressão hidrostática, mais que o empuxo do solo. É por isso que a drenagem não é detalhe.</p>
+<p>Se o dreno falhar e o solo ficar saturado até o topo, a água acrescenta ½ × 10 × 3² = 45 kN/m de pressão hidrostática, mais que o empuxo do solo. O solo encharcado, com 20 kN/m³, fica aliviado pela água e passa a empurrar 0,5 × 0,333 × (20 − 10) × 3² = 15 kN/m. A soma chega a 60 kN/m, contra 27 no terreno seco. É por isso que a drenagem não é detalhe.</p>
 </section>
 <section id="verificacoes">
 <h2>As quatro verificações de estabilidade</h2>
@@ -83,13 +140,13 @@ GUIDES = [
 </section>
 """,
         "tools": tools_box(
-            "Calcule o empuxo do seu caso na",
+            "Registre a conta em Excel na",
             [("/ferramentas/planilhas/muro-empuxo-ativo/", "planilha de empuxo ativo pelo modelo de Rankine"), ("/ferramentas/memorial-de-calculo/", "registre a conta no memorial de cálculo")],
         ),
         "decision": decision_estr(
-            "Calcule o empuxo do seu muro",
-            "Informe a altura, o solo e a sobrecarga e veja o empuxo e o ponto de aplicação, a base para dimensionar o muro.",
-            "/ferramentas/planilhas/muro-empuxo-ativo/", "Calcular o empuxo do muro", "guia-muro-arrimo-planilha",
+            "Leve a conta do seu muro para uma planilha",
+            "A planilha de empuxo ativo mostra também a altura em que a força age, usada na verificação de tombamento, para o terreno sem água.",
+            "/ferramentas/planilhas/muro-empuxo-ativo/", "Abrir a planilha de empuxo", "guia-muro-arrimo-planilha",
             "o seu muro de arrimo",
         ),
         "aside": [("/conteudos/capacidade-carga-estaca/", "Capacidade de carga de estacas"), ("/conteudos/radier-o-que-e/", "Radier: o que é e quando usar")],

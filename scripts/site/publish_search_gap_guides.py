@@ -352,6 +352,8 @@ def build(template: str, g: dict) -> str:
         '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>")
     if not g["tools"]:
         out = out.replace('<link href="/assets/article-tools.css" rel="stylesheet"/>\n', "")
+    if g.get("head"):
+        sub(r"</head>", g["head"] + "\n</head>", count=1)
     sub(r'data-analytics-surface="[^"]*"', f'data-analytics-surface="content-{slug}"')
     sub(r'<li aria-current="page">.*?</li>', f'<li aria-current="page">{esc(g["h1"])}</li>')
     sub(r'<p class="eyebrow">[^<]*</p>\n<h1>.*?</h1>\n<p class="content-lead">.*?</p>',
@@ -368,7 +370,8 @@ def build(template: str, g: dict) -> str:
              f'data-cta-id="guia-{slug}-compartilhar" data-cta-position="article_body">Compartilhar este guia no WhatsApp</a></p>')
     article = (
         '<article class="article-main">\n'
-        f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>'
+        + (g["opening"].strip() + "\n" if g.get("opening") else "")
+        + f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>'
         f'{focus_scroll_tables(g["body"].strip())}\n{share}\n'
         + (g["tools"] + "\n" if g["tools"] else "")
         + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n</article>'
