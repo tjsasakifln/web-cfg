@@ -8,8 +8,8 @@ Nos guias do gerador `publish_search_gap_guides.py`, os links entram no cartão
 "Veja também". Nos demais artigos, `apply` cria ou refaz um cartão próprio na
 lateral. Rodar de novo produz os mesmos bytes.
 
-`laudo-de-reforma` e `fiscal-nao-assina-medicao-obra-publica` não entram como
-origem: os bytes dessas páginas estão presos a evidências já aprovadas.
+`laudo-de-reforma`, `fiscal-nao-assina-medicao-obra-publica` e
+`atraso-na-medicao-obra-publica` não entram como origem: os bytes dessas páginas estão presos a evidências já aprovadas.
 
     python3 -m scripts.site.related_guide_links          # confere
     python3 -m scripts.site.related_guide_links --write  # aplica
@@ -66,8 +66,8 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "quesitos-pericia-insalubridade-periculosidade", "ptam-ou-laudo-de-avaliacao", "vicio-construtivo-prazos",
         "modelo-laudo-avaliacao-imovel")),
     "juros-atraso-pagamento-contrato-administrativo": ("Juros por atraso no pagamento do contrato", (
-        "atraso-na-medicao-obra-publica", "atraso-pagamento-contrato-publico-suspender",
-        "pagamento-parcial-etapa-empreitada-global")),
+        "atraso-pagamento-contrato-publico-suspender", "pagamento-parcial-etapa-empreitada-global",
+        "reajuste-repactuacao-reequilibrio-diferenca")),
     "laudo-de-vistoria-imovel": ("Laudo de vistoria de imóvel", (
         "vistoria-entrega-chaves-checklist", "como-avaliar-imovel-para-venda", "infiltracao-apartamento-vizinho",
         "preco-laudo-tecnico", "habite-se-como-tirar")),
@@ -90,7 +90,7 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "quesitos-pericia-insalubridade-periculosidade", "pgr-obrigatorio", "apr-analise-preliminar-de-risco",
         "nr-1-inventario-de-riscos")),
     "pagamento-contrato-publico-certidao-vencida": ("Pagamento com certidão vencida", (
-        "atraso-pagamento-contrato-publico-suspender", "atraso-na-medicao-obra-publica",
+        "atraso-pagamento-contrato-publico-suspender",
         "impedimento-de-licitar-construtora", "pagamento-parcial-etapa-empreitada-global")),
     "patologias-construcao-civil": ("Patologias na construção civil", (
         "infiltracao-apartamento-vizinho", "inspecao-predial-nbr-16747", "plano-manutencao-predial-nbr-5674",
