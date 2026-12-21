@@ -8989,6 +8989,15 @@
       "nojs_degradation": "none"
     },
     {
+      "route": "/conteudos/traco-de-concreto/",
+      "form_id": "",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "",
+      "method": "get",
+      "nojs_degradation": "noscript_note"
+    },
+    {
       "route": "/ferramentas/analises-de-obra/",
       "form_id": "formulario",
       "form_class": "",

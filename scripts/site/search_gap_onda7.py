@@ -32,6 +32,8 @@ CONSULTA = "Consulta feita em 7 de dezembro de 2026."
 ABNT = "https://www.abntcatalogo.com.br/"
 IMG_HIDRO = "/assets/og-confenge.jpg"
 IMG_HIDRO_ALT = "CONFENGE Engenharia: inteligência técnica"
+UNESP_TRACOS = "https://wwwp.feb.unesp.br/pbastos/site_paulo/Artigo%20Tracos%20Concreto-Paulo%20Bastos.pdf"
+IFSC_ESGOTO = "https://repositorio.ifsc.edu.br/items/fb4b10c8-675d-4f4b-a0a3-b727aba16f49"
 PRYSMIAN = "https://br.prysmian.com/sites/default/files/atoms/files/Guia_de_Dimensionamento-Baixa_Tensao_Rev9.pdf"
 
 
@@ -53,6 +55,53 @@ def decision(heading: str, text: str, href: str, label: str, cta_id: str, servic
 """
 
 
+def mix_field(name: str, label: str, value: str) -> str:
+    return (
+        f'<div class="wall-field"><label for="traco-{name}">{label}</label>'
+        f'<input id="traco-{name}" name="{name}" inputmode="decimal" autocomplete="off" maxlength="8" value="{value}" aria-describedby="traco-{name}-erro"/>'
+        f'<p class="wall-error" id="traco-{name}-erro" role="alert"></p></div>'
+    )
+
+
+def mix_result(key: str, case: str, total: str, parts: str) -> str:
+    return (
+        f'<li><span class="wall-case">{case}</span>'
+        f'<span class="wall-total" data-saida="{key}-total">{total}</span>'
+        f'<span class="wall-parts" data-saida="{key}-partes">{parts}</span></li>'
+    )
+
+
+# Os números publicados são os do exemplo (10 m × 1 m × 8 cm, perda de 5%), iguais
+# aos de assets/modelos/traco-concreto.mjs. tests/traco-concreto.test.mjs confere.
+MIX_CALCULATOR = f"""
+<section id="calculadora" class="material-calc wall-calc mix-calc" data-calculadora-traco>
+<h2>Calculadora: materiais para calçada e piso sem função estrutural</h2>
+<p>Informe as medidas e veja quanto comprar de cimento, areia e brita. Laje, viga, pilar e sapata seguem o fck do projeto e não entram nesta conta.</p>
+<form novalidate>
+<div class="material-calc-grid">
+{mix_field("comprimento", "Comprimento (m)", "10")}
+{mix_field("largura", "Largura (m)", "1")}
+{mix_field("espessura", "Espessura (cm)", "8")}
+{mix_field("perda", "Perda (%)", "5")}
+<div class="wall-field"><label for="traco-cimento">Cimento</label><select id="traco-cimento" name="cimento"><option value="f" selected>CP II-F-32</option><option value="e">CP II-E-32</option></select></div>
+<div class="wall-field"><label for="traco-media">Resistência média aos 28 dias</label><select id="traco-media" name="media"><option value="20">20 MPa</option><option value="25">25 MPa</option><option value="30" selected>30 MPa</option><option value="35">35 MPa</option></select></div>
+</div>
+<button class="button button-primary" type="submit" disabled>Calcular os materiais</button>
+</form>
+<ul class="wall-results" aria-label="Materiais para o volume informado">
+{mix_result("cimento", "Cimento", "7 sacos", "303 kg, em sacos de 50 kg")}
+{mix_result("areia", "Areia seca", "0,49 m³", "28 latas de 18 L")}
+{mix_result("brita", "Brita 1", "0,48 m³", "27 latas de 18 L")}
+{mix_result("agua", "Água", "160 L", "no máximo, com areia seca")}
+</ul>
+<p><strong data-saida="volume">0,84 m³ de concreto, já com a perda.</strong> <span data-saida="receita">Por saco de cimento: 4,5 latas de areia, 4,4 de brita 1, 1,5 de água e 630 ml de aditivo plastificante.</span></p>
+<p data-saida="uso">Medido em lata, o fck esperado fica perto de 18 MPa: serve como C15, sem função estrutural.</p>
+<p class="wall-status" data-status role="status"></p>
+<noscript><p>Os números acima são de uma calçada de 10 m por 1 m com 8 cm de espessura. Ative o JavaScript para calcular com as suas medidas.</p></noscript>
+<p>Os traços vêm de um estudo de dosagem da UNESP, com areia grossa seca, brita 1 e aditivo plastificante. Outros materiais pedem ajuste e ensaio. Com areia úmida, use menos água e conte o inchamento da areia.</p>
+</section>"""
+
+
 GUIDES = [
     # ------------------------------------------------------------------ E13
     {
@@ -63,18 +112,55 @@ GUIDES = [
         "theme": "Estruturas",
         "stage": "durante",
         "reason": "Grupo com mais sugestões sem página na pesquisa Antares de 07/12/2026 (traço para laje, viga, pilar, sapata, piso e 25 MPa); entrega a classe por uso e a conta de materiais por m³ e leva ao projeto estrutural.",
-        "title": "Traço de concreto: classe por uso e conta de materiais",
-        "h1": "Traço de concreto: qual classe usar em laje, viga, pilar e sapata e como calcular os materiais",
-        "description": "Traço de concreto para laje, viga, pilar, sapata e piso: a classe mínima por ambiente, quando o concreto pode ser medido em volume e a conta de cimento, areia, brita e água por m³.",
+        "title": "Traço de concreto: tabela em latas e calculadora",
+        "h1": "Traço de concreto: tabela em latas, calculadora de materiais e classe por uso",
+        "description": "Tabela de traço de concreto em latas de 18 L para 20, 25, 30 e 35 MPa, calculadora de cimento, areia e brita e a classe certa para laje, viga, pilar, sapata, piso e calçada.",
+        "modified": "2026-12-21",
+        "modified_label": "21 de dezembro de 2026",
         "image": "/assets/tool-showcase/secao-de-concreto-armado.jpg",
         "image_alt": "Ilustração da ferramenta de seção de concreto armado da CONFENGE",
-        "search": "traço de concreto para laje viga pilar coluna sapata baldrame piso calçada traço 25 mpa fck 20 25 30 traço 1 2 3 quantos sacos de cimento por m3 meio traço betoneira concreto virado na obra usinado relação água cimento",
-        "toc": [("resposta", "A resposta curta"), ("classe", "Classe por uso"), ("preparo", "Obra ou usina"), ("conta", "Conta de materiais"), ("rendimento", "Rendimento de um saco"), ("fontes", "Fontes")],
+        "search": "tabela de traço de concreto em latas calculadora de concreto traço de concreto para laje viga pilar coluna sapata baldrame piso calçada traço 25 mpa fck 20 25 30 traço 1 2 3 quantos sacos de cimento por m3 meio traço betoneira concreto virado na obra usinado relação água cimento",
+        "head": '<link rel="stylesheet" href="/assets/modelos/alvenaria.css"/>\n<link rel="stylesheet" href="/assets/modelos/muro-arrimo.css"/>\n<link rel="stylesheet" href="/assets/modelos/traco-concreto.css"/>\n<script type="module" src="/assets/modelos/traco-concreto.mjs"></script>',
+        "opening": MIX_CALCULATOR,
+        "toc": [("resposta", "A resposta curta"), ("latas", "Tabela em latas"), ("usos", "Qual usar em cada parte"), ("classe", "Classe por uso"), ("preparo", "Obra ou usina"), ("conta", "Conta de materiais"), ("rendimento", "Rendimento de um saco"), ("fontes", "Fontes")],
         "body": f"""
 <section id="resposta">
 <h2>A resposta curta</h2>
 <p>O traço não começa na proporção de cimento, areia e brita. Começa na <strong>resistência característica (fck)</strong> e na <strong>relação água/cimento</strong> que o projeto estrutural exige para o ambiente da obra. O traço é a receita que atinge essas duas metas com os materiais disponíveis. Por isso a mesma proporção "1:2:3" dá concretos diferentes em obras diferentes: depende do cimento, da umidade da areia, da brita e, principalmente, da água.</p>
 <p>Para laje, viga, pilar e sapata de concreto armado em área urbana, a classe usual é C25 ou superior. Nessa faixa, o concreto precisa ser dosado com cimento e agregados medidos em massa, ou comprado de central dosadora. A lata de 18 litros fica para concretos sem função estrutural.</p>
+</section>
+<section id="latas">
+<h2>Tabela de traço de concreto em latas de 18 litros</h2>
+<p>As quantidades abaixo são para um saco de cimento de 50 kg, com areia grossa seca, brita 1 e 630 ml de aditivo plastificante. Sem o aditivo, a mesma água deixa o concreto mais seco, e completar com água derruba a resistência.</p>
+<div class="table-scroll"><table>
+<caption>Traço para um saco de cimento, em latas de 18 L (Barboza e Bastos, UNESP)</caption>
+<thead><tr><th scope="col">Resistência média aos 28 dias</th><th scope="col">Cimento</th><th scope="col">Areia (latas)</th><th scope="col">Brita 1 (latas)</th><th scope="col">Água (latas)</th><th scope="col">Cimento por m³</th><th scope="col">fck esperado medindo em lata</th></tr></thead>
+<tbody>
+<tr><th scope="row">20 MPa</th><td>CP II-E-32</td><td>6,5</td><td>5,8</td><td>2,0</td><td>269 kg</td><td>8 MPa</td></tr>
+<tr><th scope="row">20 MPa</th><td>CP II-F-32</td><td>5,5</td><td>5,1</td><td>1,8</td><td>305 kg</td><td>8 MPa</td></tr>
+<tr><th scope="row">25 MPa</th><td>CP II-E-32</td><td>5,9</td><td>5,4</td><td>1,8</td><td>292 kg</td><td>13 MPa</td></tr>
+<tr><th scope="row">25 MPa</th><td>CP II-F-32</td><td>5,1</td><td>4,8</td><td>1,6</td><td>329 kg</td><td>13 MPa</td></tr>
+<tr><th scope="row">30 MPa</th><td>CP II-E-32</td><td>5,5</td><td>5,1</td><td>1,6</td><td>317 kg</td><td>18 MPa</td></tr>
+<tr><th scope="row">30 MPa</th><td>CP II-F-32</td><td>4,5</td><td>4,4</td><td>1,5</td><td>361 kg</td><td>18 MPa</td></tr>
+<tr><th scope="row">35 MPa</th><td>CP II-E-32</td><td>5,0</td><td>4,7</td><td>1,5</td><td>344 kg</td><td>23 MPa</td></tr>
+<tr><th scope="row">35 MPa</th><td>CP II-F-32</td><td>4,2</td><td>4,2</td><td>1,4</td><td>386 kg</td><td>23 MPa</td></tr>
+</tbody>
+</table></div>
+<p><strong>Traço de 25 MPa não é concreto C25.</strong> Os 25 MPa da tabela são a média dos corpos de prova em laboratório. O fck do projeto é o valor que 95% do concreto precisa atingir: fck = média − 1,65 × desvio-padrão. Com os agregados medidos em lata, o desvio adotado é de 7 MPa, e a conta dá 25 − 11,55 = 13,45 MPa. No mesmo estudo, 13 obras de pequeno porte tiveram o concreto ensaiado e nenhuma atingiu fck de 20 MPa.</p>
+<p>Por isso, mesmo quando a última coluna passa de 15 MPa, o preparo em lata fica limitado a C10 e C15.</p>
+</section>
+<section id="usos">
+<h2>Qual concreto usar em cada parte da obra</h2>
+<div class="table-scroll"><table>
+<caption>Ponto de partida por uso, em área urbana (classe II)</caption>
+<thead><tr><th scope="col">Uso</th><th scope="col">Referência</th><th scope="col">Como preparar</th></tr></thead>
+<tbody>
+<tr><th scope="row">Laje, viga, pilar e coluna</th><td>C25 ou o fck maior do projeto</td><td>Concreto usinado ou dosado em massa</td></tr>
+<tr><th scope="row">Sapata, baldrame e radier</th><td>C25 ou o fck maior do projeto</td><td>Concreto usinado ou dosado em massa</td></tr>
+<tr><th scope="row">Piso de garagem ou com carga</th><td>fck, espessura e juntas do projeto do piso</td><td>Conforme a classe definida</td></tr>
+<tr><th scope="row">Calçada de pedestres e piso sem carga</th><td>C15 ou a regra da prefeitura</td><td>Tabela em latas, com controle da água</td></tr>
+</tbody>
+</table></div>
 </section>
 <section id="classe">
 <h2>Classe mínima por ambiente</h2>
@@ -127,6 +213,7 @@ GUIDES = [
 </section>
 """
         + fontes([
+            (UNESP_TRACOS, "Marcos R. Barboza e Paulo Sérgio Bastos, Traços de concreto para obras de pequeno porte, UNESP Bauru, tabelas 3 e 5"),
             (ABNT, "ABNT NBR 6118, Projeto de estruturas de concreto, edição vigente, tabela 7.1 (catálogo ABNT)"),
             (ABNT, "ABNT NBR 12655, Concreto de cimento Portland: preparo, controle, recebimento e aceitação, edição vigente (catálogo ABNT)"),
         ], "As massas específicas e o teor de ar do exemplo são valores adotados para ilustrar a conta."),
@@ -156,10 +243,12 @@ GUIDES = [
         "title": "Como ler um projeto estrutural: pranchas e armaduras",
         "h1": "Como ler um projeto estrutural: locação, formas, armaduras e notas da prancha",
         "description": "Roteiro para ler um projeto estrutural de concreto armado: a ordem das pranchas, o que cada uma mostra, como decodificar uma posição como N1 4 barras de 10 mm e o que conferir nas notas antes de executar.",
+        "modified": "2026-12-21",
+        "modified_label": "21 de dezembro de 2026",
         "image": "/assets/tool-showcase/secao-de-concreto-armado.jpg",
         "image_alt": "Ilustração da ferramenta de seção de concreto armado da CONFENGE",
         "search": "como ler projeto estrutural como interpretar projeto de fundação planta de forma planta de locação de pilares armação de viga como ler ferragem n1 bitola espaçamento c 15 cobrimento fck notas da prancha detalhamento de armadura tabela de aço",
-        "toc": [("ordem", "A ordem das pranchas"), ("locacao", "Locação e fundação"), ("formas", "Formas"), ("armacao", "Armação"), ("notas", "Notas da prancha"), ("conferir", "Antes de executar")],
+        "toc": [("ordem", "A ordem das pranchas"), ("locacao", "Locação e fundação"), ("formas", "Formas"), ("siglas", "Siglas e símbolos"), ("armacao", "Armação"), ("notas", "Notas da prancha"), ("conferir", "Antes de executar")],
         "body": """
 <section id="ordem">
 <h2>A ordem das pranchas</h2>
@@ -181,6 +270,24 @@ GUIDES = [
 <section id="formas">
 <h2>Planta de formas</h2>
 <p>A planta de formas mostra as vigas (V1, V2…) com a seção escrita como largura × altura, por exemplo <strong>V4 14×40</strong>: 14 cm de largura e 40 cm de altura total, contando a laje. As lajes (L1, L2…) trazem a espessura (h = 10 cm) e o tipo: maciça, treliçada ou nervurada. Linhas tracejadas indicam peças abaixo do plano do desenho; os níveis aparecem em relação a uma referência fixada na prancha. Furos e rebaixos previstos para tubulação estão nessa planta: furo que não está desenhado não foi verificado no cálculo.</p>
+</section>
+<section id="siglas">
+<h2>Siglas e símbolos do projeto estrutural</h2>
+<div class="table-scroll"><table>
+<caption>O que significam as abreviações mais comuns nas pranchas</caption>
+<thead><tr><th scope="col">Na prancha</th><th scope="col">Significado</th></tr></thead>
+<tbody>
+<tr><th scope="row">P, V e L</th><td>Pilar, viga e laje, seguidos do número da peça</td></tr>
+<tr><th scope="row">S, B e E</th><td>Sapata, bloco de coroamento e estaca</td></tr>
+<tr><th scope="row">N</th><td>Posição da barra: barras com o mesmo N são iguais</td></tr>
+<tr><th scope="row">C</th><td>Comprimento total da barra, dobras incluídas, em geral em centímetros</td></tr>
+<tr><th scope="row">c/</th><td>Espaçamento entre barras: c/15 é uma barra a cada 15 cm</td></tr>
+<tr><th scope="row">h</th><td>Espessura da laje ou altura da peça</td></tr>
+<tr><th scope="row">fck</th><td>Resistência característica do concreto, em MPa</td></tr>
+<tr><th scope="row">CA-50 e CA-60</th><td>Aço com escoamento característico de 500 e de 600 MPa</td></tr>
+</tbody>
+</table></div>
+<p>Cada escritório pode usar siglas próprias. Quando houver legenda na prancha, ela prevalece.</p>
 </section>
 <section id="armacao">
 <h2>Como decodificar a armação</h2>
@@ -479,19 +586,31 @@ GUIDES = [
         "theme": "Instalações hidrossanitárias",
         "stage": "antes",
         "reason": "Grupos fossa séptica e sumidouro da pesquisa Antares de 07/12/2026 (43 sugestões sem página); entrega o cálculo pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969, e leva ao projeto hidrossanitário.",
-        "title": "Fossa séptica e sumidouro: dimensionamento pela NBR 17076",
-        "search_title": "Fossa séptica e sumidouro: dimensionamento pela NBR 17076",
-        "h1": "Fossa séptica e sumidouro: como dimensionar pela NBR 17076:2024",
-        "description": "Como calcular o volume do tanque séptico e a área do sumidouro pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969: fórmula, tabelas, distâncias mínimas e exemplo para uma casa de 5 pessoas.",
+        "title": "Fossa séptica, filtro e sumidouro: cálculo e medidas",
+        "search_title": "Fossa séptica, filtro e sumidouro: cálculo e medidas",
+        "h1": "Fossa séptica, filtro e sumidouro: como dimensionar pela NBR 17076:2024",
+        "description": "Veja o que fazem a fossa, o filtro e o sumidouro e calcule o tamanho de cada um pela NBR 17076:2024, com tabelas, distâncias mínimas e o exemplo de uma casa de 5 pessoas.",
+        "modified": "2026-12-21",
+        "modified_label": "21 de dezembro de 2026",
         "image": IMG_HIDRO,
         "image_alt": IMG_HIDRO_ALT,
-        "search": "fossa séptica e sumidouro como dimensionar tamanho da fossa séptica para 5 pessoas cálculo do volume do tanque séptico nbr 17076 nbr 7229 substituída nbr 13969 sumidouro distância do poço teste de percolação quanto custa fossa séptica biodigestor",
-        "toc": [("norma", "Qual norma vale"), ("volume", "Volume do tanque"), ("exemplo", "Exemplo de 5 pessoas"), ("geometria", "Medidas mínimas"), ("sumidouro", "Sumidouro"), ("distancias", "Distâncias mínimas"), ("fontes", "Fontes")],
+        "search": "fossa filtro e sumidouro o que é sumidouro filtro anaeróbio dimensionamento fossa séptica e sumidouro como dimensionar tamanho da fossa séptica para 5 pessoas cálculo do volume do tanque séptico nbr 17076 nbr 7229 substituída nbr 13969 sumidouro distância do poço teste de percolação quanto custa fossa séptica biodigestor",
+        "toc": [("norma", "Qual norma vale"), ("conjunto", "O que cada um faz"), ("volume", "Volume da fossa"), ("exemplo", "Exemplo de 5 pessoas"), ("geometria", "Medidas mínimas"), ("filtro", "Volume do filtro"), ("sumidouro", "Sumidouro"), ("distancias", "Distâncias mínimas"), ("fontes", "Fontes")],
         "body": f"""
 <section id="norma">
 <h2>Qual norma vale</h2>
 <p>A <strong>NBR 17076:2024</strong>, Projeto de sistema de tratamento de esgoto de menor porte, substituiu a NBR 7229, de tanques sépticos, e a NBR 13969, de unidades complementares e disposição final. A edição em vigor é a primeira, de 26 de abril de 2024, com versão corrigida de 6 de maio de 2025. Ela vale para sistemas locais com vazão diária de até 12.000 L e carga orgânica de até 3,80 kg de DBO por dia, ou seja, casas, pequenos condomínios e empreendimentos sem rede coletora.</p>
 <p>A fórmula do tanque séptico tem a mesma estrutura da NBR 7229 e as tabelas residenciais repetem os mesmos valores. No destino do efluente, a nova norma exige sumidouros em uso alternado, com pelo menos duas unidades.</p>
+</section>
+<section id="conjunto">
+<h2>Fossa, filtro e sumidouro: o que cada um faz</h2>
+<ol>
+<li><strong>Caixa de gordura:</strong> recebe a pia da cozinha e segura a gordura que entupiria o restante do sistema.</li>
+<li><strong>Fossa séptica (tanque séptico):</strong> tanque estanque onde os sólidos decantam e formam o lodo, retirado nas limpezas.</li>
+<li><strong>Filtro anaeróbio:</strong> tanque com brita ou outro meio suporte. O líquido que sai da fossa entra por baixo, sobe pelo material e perde parte da matéria orgânica dissolvida.</li>
+<li><strong>Sumidouro:</strong> poço sem fundo impermeável que infiltra no solo o líquido já tratado. Ele não trata o esgoto: é o destino final.</li>
+</ol>
+<p>O filtro não substitui o sumidouro, nem o contrário. Um melhora o líquido; o outro dá destino a ele. A necessidade do filtro sai do destino escolhido, do solo, da altura do lençol e da exigência da prefeitura ou do órgão ambiental. Consulte essa regra antes de comprar as peças.</p>
 </section>
 <section id="volume">
 <h2>Volume do tanque séptico</h2>
@@ -555,6 +674,13 @@ GUIDES = [
 </ul>
 <p>Água de chuva, de piscina e de lavagem de caixa d'água não podem ir para o sistema (4.7.2).</p>
 </section>
+<section id="filtro">
+<h2>Volume do filtro anaeróbio</h2>
+<p>O Anexo D da NBR 17076 calcula o volume útil do filtro por:</p>
+<p><strong>Vu = Iv × N × q × T</strong></p>
+<p>N e q são os mesmos da fossa. Iv compensa o volume ocupado pelo meio suporte: vale 1,6 quando o material ainda não está definido. T é o tempo de detenção do filtro, que depende da vazão e da temperatura. Até 1.500 L por dia, T é de 1,17 dia com o mês mais frio abaixo de 15 °C, 1,00 dia entre 15 e 25 °C e 0,92 dia acima de 25 °C.</p>
+<p><strong>Na mesma casa de 5 pessoas</strong>, com o mês mais frio entre 15 e 25 °C: Vu = 1,6 × 5 × 130 × 1,00 = 1.040 L, cerca de 1,0 m³. A altura útil mínima é de 1,20 m. Um filtro cilíndrico de 1,10 m de diâmetro interno com 1,20 m de altura útil tem 1,14 m³ e atende.</p>
+</section>
 <section id="sumidouro">
 <h2>Sumidouro</h2>
 <p>O Anexo K dimensiona o sumidouro pela área de infiltração:</p>
@@ -587,7 +713,8 @@ GUIDES = [
 </section>
 """
         + fontes([
-            (ABNT, "ABNT NBR 17076:2024, Projeto de sistema de tratamento de esgoto de menor porte: requisitos, versão corrigida de 06/05/2025, itens 4.7.2, 5.1.2, 5.11, Anexo A e Anexo K (catálogo ABNT)"),
+            (ABNT, "ABNT NBR 17076:2024, Projeto de sistema de tratamento de esgoto de menor porte: requisitos, versão corrigida de 06/05/2025, itens 4.7.2, 5.1.2, 5.11, Anexo A, Anexo D e Anexo K (catálogo ABNT)"),
+            (IFSC_ESGOTO, "Vitor Quintino Ocker, Aplicação da ABNT NBR 17076:2024 em projetos de tratamento local de esgoto, IFSC, 2025: dimensionamento do filtro anaeróbio pelo Anexo D"),
         ], "A taxa de infiltração do exemplo de sumidouro é hipotética; a do seu terreno vem do teste de percolação."),
         "tools": tools_box(
             "Estime a vazão de esgoto da edificação na",

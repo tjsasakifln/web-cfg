@@ -1,0 +1,8 @@
+.mix-calc .wall-results { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mix-calc .wall-results li { grid-row: span 3; }
+.mix-calc select { width: 100%; min-height: 48px; box-sizing: border-box; font: inherit; }
+@media (max-width: 640px) {
+  .mix-calc .wall-results { grid-template-columns: minmax(0, 1fr); }
+  .mix-calc .wall-results li { grid-row: auto; }
+  .mix-calc .wall-results .wall-parts { grid-column: 1 / -1; }
+}

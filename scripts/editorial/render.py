@@ -822,6 +822,10 @@ def render_page(page: dict[str, Any]) -> str:
     """
     from scripts.site.article_tool_links import apply as apply_tool_links
 
+    from scripts.site.related_guide_links import apply as apply_related_links
+
     html = _render_page_shell(page)
     url = page.get("url") or ""
+    if url.startswith("/conteudos/") and url.count("/") == 3:
+        html = apply_related_links(html, url.strip("/").rsplit("/", 1)[-1])
     return apply_tool_links(html, url) if url else html

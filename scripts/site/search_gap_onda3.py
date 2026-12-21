@@ -335,8 +335,10 @@ GUIDES = [
         "stage": "antes",
         "title": "Taxa de aço no concreto armado: kg/m³ e peso por bitola",
         "search_title": "Taxa de aço no concreto armado: kg/m³ e peso por bitola",
-        "h1": "Taxa de aço no concreto armado: como calcular e peso das barras por bitola",
-        "description": "Calcule a taxa de aço em kg por m³ de concreto, veja o peso por metro de cada bitola de CA-50 e CA-60 e as ordens de grandeza usadas em estimativas de lajes, vigas e pilares.",
+        "h1": "Taxa de aço no concreto armado e tabela de peso do aço por metro",
+        "description": "Tabela de peso do aço por metro e por barra de 12 m, de 4,2 a 32 mm, e a conta da taxa de aço em kg por m³ de concreto para estimar lajes, vigas, pilares e sapatas.",
+        "modified": "2026-12-21",
+        "modified_label": "21 de dezembro de 2026",
         "image": "/assets/tool-showcase/secao-de-concreto-armado.jpg",
         "image_alt": "Ilustração da análise de seção de concreto armado da CONFENGE",
         "search": "taxa de aço por m3 de concreto como calcular taxa de armadura kg/m3 viga pilar laje sapata radier peso do aço por metro bitola tabela ca-50 ca-60 quantos kg de ferro por m3",
@@ -351,17 +353,20 @@ GUIDES = [
 <p>A massa por metro de uma barra é a área da seção vezes a massa específica do aço, 7.850 kg/m³. Na prática: kg/m = 0,00617 × d², aproximadamente, com d em milímetros.</p>
 <div class="table-scroll"><table>
 <caption>Massa nominal por metro das bitolas usuais</caption>
-<thead><tr><th scope="col">Bitola (mm)</th><th scope="col">kg/m</th><th scope="col">Barra de 12 m (kg)</th></tr></thead>
+<thead><tr><th scope="col">Bitola (mm)</th><th scope="col">kg/m</th><th scope="col">Barra de 12 m (kg)</th><th scope="col">Barras inteiras por tonelada</th></tr></thead>
 <tbody>
-<tr><th scope="row">5,0</th><td>0,154</td><td>1,85</td></tr>
-<tr><th scope="row">6,3</th><td>0,245</td><td>2,94</td></tr>
-<tr><th scope="row">8,0</th><td>0,395</td><td>4,74</td></tr>
-<tr><th scope="row">10,0</th><td>0,617</td><td>7,40</td></tr>
-<tr><th scope="row">12,5</th><td>0,963</td><td>11,56</td></tr>
-<tr><th scope="row">16,0</th><td>1,578</td><td>18,94</td></tr>
-<tr><th scope="row">20,0</th><td>2,466</td><td>29,59</td></tr>
-<tr><th scope="row">25,0</th><td>3,853</td><td>46,24</td></tr>
+<tr><th scope="row">4,2</th><td>0,109</td><td>1,31</td><td>764</td></tr>
+<tr><th scope="row">5,0</th><td>0,154</td><td>1,85</td><td>541</td></tr>
+<tr><th scope="row">6,3</th><td>0,245</td><td>2,94</td><td>340</td></tr>
+<tr><th scope="row">8,0</th><td>0,395</td><td>4,74</td><td>210</td></tr>
+<tr><th scope="row">10,0</th><td>0,617</td><td>7,40</td><td>135</td></tr>
+<tr><th scope="row">12,5</th><td>0,963</td><td>11,56</td><td>86</td></tr>
+<tr><th scope="row">16,0</th><td>1,578</td><td>18,94</td><td>52</td></tr>
+<tr><th scope="row">20,0</th><td>2,466</td><td>29,59</td><td>33</td></tr>
+<tr><th scope="row">25,0</th><td>3,853</td><td>46,24</td><td>21</td></tr>
+<tr><th scope="row">32,0</th><td>6,313</td><td>75,76</td><td>13</td></tr>
 </tbody></table></div>
+<p><strong>Exemplo de compra:</strong> 30 barras de 10 mm com 12 m pesam 30 × 12 × 0,617 = 222 kg. A conta inversa confere a entrega: 222 kg de 10 mm são 222 ÷ 0,617 = 360 m. A massa real pode variar dentro da tolerância da norma do aço, a NBR 7480.</p>
 </section>
 <section id="calcular">
 <h2>Como calcular a taxa de um elemento</h2>

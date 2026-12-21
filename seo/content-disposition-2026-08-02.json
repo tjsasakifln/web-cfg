@@ -2107,7 +2107,7 @@
     {
       "slug": "piso-ceramico-soltando",
       "path": "/conteudos/piso-ceramico-soltando/",
-      "title": "Piso cerâmico soltando ou estufando: causas e reparo",
+      "title": "Piso estufado ou soltando: é perigoso? Causas e o que fazer",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
@@ -2587,7 +2587,7 @@
     {
       "slug": "traco-de-concreto",
       "path": "/conteudos/traco-de-concreto/",
-      "title": "Traço de concreto: classe por uso e conta de materiais",
+      "title": "Traço de concreto: tabela em latas e calculadora",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Grupo com mais sugestões sem página na pesquisa Antares de 07/12/2026 (traço para laje, viga, pilar, sapata, piso e 25 MPa); entrega a classe por uso e a conta de materiais por m³ e leva ao projeto estrutural."
@@ -2627,7 +2627,7 @@
     {
       "slug": "fossa-septica-sumidouro-dimensionamento",
       "path": "/conteudos/fossa-septica-sumidouro-dimensionamento/",
-      "title": "Fossa séptica e sumidouro: dimensionamento pela NBR 17076",
+      "title": "Fossa séptica, filtro e sumidouro: cálculo e medidas",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Grupos fossa séptica e sumidouro da pesquisa Antares de 07/12/2026 (43 sugestões sem página); entrega o cálculo pela NBR 17076:2024, que substituiu a NBR 7229 e a NBR 13969, e leva ao projeto hidrossanitário."
@@ -2651,7 +2651,7 @@
     {
       "slug": "aterramento-eletrico-tn-tt",
       "path": "/conteudos/aterramento-eletrico-tn-tt/",
-      "title": "Aterramento elétrico: esquemas TN e TT e o fio terra",
+      "title": "Esquema de aterramento TN-S, TN-C-S e TT: diferenças",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Grupo aterramento da pesquisa Antares de 07/12/2026 (24 sugestões sem página: TN-S, TN-C-S, TT, haste, fio terra, neutro e terra); entrega os esquemas e o dimensionamento do condutor de proteção pela NBR 5410 e leva ao projeto elétrico."
