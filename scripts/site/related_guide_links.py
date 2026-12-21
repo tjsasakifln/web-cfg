@@ -8,6 +8,9 @@ Nos guias do gerador `publish_search_gap_guides.py`, os links entram no cartão
 "Veja também". Nos demais artigos, `apply` cria ou refaz um cartão próprio na
 lateral. Rodar de novo produz os mesmos bytes.
 
+`laudo-de-reforma` e `fiscal-nao-assina-medicao-obra-publica` não entram como
+origem: os bytes dessas páginas estão presos a evidências já aprovadas.
+
     python3 -m scripts.site.related_guide_links          # confere
     python3 -m scripts.site.related_guide_links --write  # aplica
 """
@@ -29,7 +32,7 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "arquivo-dxf-o-que-e", "ifc-para-dwg", "converter-dwg-para-pdf")),
     "art-crea-o-que-e": ("ART do CREA: o que é e quem emite", (
         "cat-acervo-tecnico-empresa-ou-profissional", "alvara-de-construcao-como-tirar", "habite-se-como-tirar",
-        "como-contratar-engenheiro", "laudo-de-reforma")),
+        "como-contratar-engenheiro")),
     "bdi-obra-privada": ("BDI em obra privada", (
         "bdi-obra-publica", "composicao-custo-unitario", "planilha-orcamentaria-obra", "cub-custo-unitario-basico",
         "tributos-bdi-obra-publica")),
@@ -45,7 +48,7 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
     "corte-e-aterro-calculo": ("Corte e aterro: como calcular", (
         "declividade-terreno-calculo", "coordenadas-utm-o-que-sao", "quanto-custa-construir-casa")),
     "criterio-de-medicao-nao-previsto-contrato": ("Critério de medição não previsto no contrato", (
-        "prova-de-medicao-diario-de-obra-fotos", "fiscal-nao-assina-medicao-obra-publica",
+        "prova-de-medicao-diario-de-obra-fotos",
         "divergencia-quantitativo-medicao-as-built", "cronograma-fisico-financeiro-obra-publica")),
     "data-base-orcamento-reajuste-obra-publica": ("Data-base do orçamento e reajuste", (
         "sinapi-desonerado-nao-desonerado", "cub-custo-unitario-basico", "orcamento-sigiloso-licitacao-obra",
@@ -64,13 +67,13 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "modelo-laudo-avaliacao-imovel")),
     "juros-atraso-pagamento-contrato-administrativo": ("Juros por atraso no pagamento do contrato", (
         "atraso-na-medicao-obra-publica", "atraso-pagamento-contrato-publico-suspender",
-        "pagamento-parcial-etapa-empreitada-global", "fiscal-nao-assina-medicao-obra-publica")),
+        "pagamento-parcial-etapa-empreitada-global")),
     "laudo-de-vistoria-imovel": ("Laudo de vistoria de imóvel", (
         "vistoria-entrega-chaves-checklist", "como-avaliar-imovel-para-venda", "infiltracao-apartamento-vizinho",
         "preco-laudo-tecnico", "habite-se-como-tirar")),
     "laudo-tecnico-engenharia": ("Laudo técnico de engenharia", (
         "preco-laudo-tecnico", "piso-ceramico-soltando", "vicio-construtivo-prazos",
-        "inspecao-predial-e-obrigatoria", "laudo-de-reforma")),
+        "inspecao-predial-e-obrigatoria")),
     "lei-14133-prazos-limites-obras": ("Lei 14.133: prazos e limites em obras", (
         "limite-aditivo-25-50-obra-publica", "garantia-proposta-licitacao-obra",
         "termo-recebimento-provisorio-definitivo-obra", "recurso-inabilitacao-tecnica-licitacao",
@@ -118,8 +121,7 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
     "trelica-metodo-dos-nos": ("Treliça pelo método dos nós", (
         "momento-de-inercia-figura-composta", "calha-telhado-dimensionamento", "taxa-de-aco-concreto-armado")),
     "trinca-na-parede": ("Trinca na parede: quando preocupar", (
-        "piso-ceramico-soltando", "vicio-construtivo-prazos", "vistoria-entrega-chaves-checklist",
-        "laudo-de-reforma", "inspecao-predial-nbr-16747")),
+        "piso-ceramico-soltando", "vicio-construtivo-prazos", "vistoria-entrega-chaves-checklist", "inspecao-predial-nbr-16747")),
     "umidade-na-parede": ("Umidade na parede: causas", (
         "infiltracao-apartamento-vizinho", "piso-ceramico-soltando", "calha-telhado-dimensionamento",
         "como-avaliar-imovel-para-venda")),
@@ -133,7 +135,7 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "dimensionamento-caixa-dagua", "habite-se-como-tirar", "alvara-de-construcao-como-tirar",
         "quanto-custa-construir-casa")),
     "piso-ceramico-soltando": ("Piso soltando ou estufado", (
-        "vicio-construtivo-prazos", "vistoria-entrega-chaves-checklist", "laudo-de-reforma",
+        "vicio-construtivo-prazos", "vistoria-entrega-chaves-checklist",
         "reforma-em-condominio-sindico")),
     "calculadora-de-tijolos-por-m2": ("Calculadora de tijolos por m²", (
         "planilha-quantitativo-materiais", "planilha-orcamento-reforma-passo-a-passo", "quanto-custa-construir-casa")),
