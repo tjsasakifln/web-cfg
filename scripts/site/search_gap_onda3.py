@@ -82,6 +82,7 @@ GUIDES = [
         "theme": "Estruturas e fundações",
         "stage": "antes",
         "title": "Muro de arrimo: calculadora de empuxo, tipos e drenagem",
+        "search_title": "Muro de arrimo: calculadora de empuxo, tipos e drenagem",
         "h1": "Muro de arrimo: calculadora do empuxo, tipos e verificações",
         "description": "Informe a altura do muro de arrimo e veja quanto o terreno empurra: seco, com carro em cima e com água atrás. Depois confira a conta passo a passo.",
         "modified": "2026-12-20",

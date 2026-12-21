@@ -117,7 +117,7 @@
     "test:asaas-production": "node tests/offers/asaas-production/test_asaas_production.mjs",
     "test:delivery-gate-contract": "node tests/offers/test_delivery_gate_contract.mjs",
     "offers:render": "node scripts/offers/render.cjs",
-    "test:article-pillar-form": "python3 scripts/site/apply_article_pillar_form.py --check && python3 scripts/site/test_apply_article_pillar_form.py",
+    "test:article-pillar-form": "python3 scripts/site/apply_article_pillar_form.py --check && python3 scripts/site/test_apply_article_pillar_form.py && python3 -m scripts.site.related_guide_links",
     "test:knowledge-funnel": "python3 -m pytest tests/knowledge_funnel -q",
     "knowledge-funnel:walk": "python3 -m scripts.knowledge_funnel walk",
     "knowledge-funnel:validate": "python3 -m scripts.knowledge_funnel validate",

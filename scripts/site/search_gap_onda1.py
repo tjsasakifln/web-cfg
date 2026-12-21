@@ -275,7 +275,7 @@ GUIDES = [
         "bridge": "inspecao-diagnostico-edificacoes",
         "theme": "Patologias e inspeção",
         "stage": "durante",
-        "title": "Piso estufado ou soltando: é perigoso? Causas e o que fazer",
+        "title": "Piso estufado: é perigoso? Causas e o que fazer",
         "h1": "Piso estufado ou soltando: se é perigoso, por que acontece e o que fazer",
         "description": "Piso cerâmico ou porcelanato estufou? Veja o risco imediato, o que fazer no mesmo dia, as causas mais comuns, o teste do som oco e como reparar sem o problema voltar.",
         "modified": "2026-12-21",

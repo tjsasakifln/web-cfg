@@ -2,7 +2,7 @@
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
   "baseline_commit": "0a8747f96de716f90f8934e926a919ab117ed645",
-  "recaptured_at": "2026-12-21T23:00:00Z",
+  "recaptured_at": "2026-12-21T22:31:00Z",
   "recapture_reason": "Seis guias reforçados e calculadora de traço (pedido do fundador de 21/12/2026): o lastmod dessas rotas passa a 2026-12-21 no sitemap.xml e o sitemap-index.xml acompanha a data máxima. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
   "html_mutation": false,
   "pillars": {
