@@ -318,6 +318,33 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "garantia-proposta-licitacao-obra",
         "recurso-inabilitacao-tecnica-licitacao",
     )),
+    # Lote de 22/12/2026 (Ubersuggest e vidIQ)
+    "ltcat-o-que-e": ("LTCAT: o que é e validade", (
+        "nr-15-insalubridade", "nr-1-inventario-de-riscos", "pgr-obrigatorio",
+        "quesitos-pericia-insalubridade-periculosidade")),
+    "nr-16-periculosidade": ("Periculosidade: quem tem direito", (
+        "nr-15-insalubridade", "quesitos-pericia-insalubridade-periculosidade", "ltcat-o-que-e",
+        "impugnacao-laudo-pericial-engenharia")),
+    "avcb-clcb-o-que-e": ("AVCB e CLCB: diferença e validade", (
+        "habite-se-como-tirar", "alvara-de-construcao-como-tirar", "inspecao-predial-nbr-16747",
+        "plano-manutencao-predial-nbr-5674")),
+    "hidrante-de-incendio": ("Hidrante: pressão e reserva", (
+        "dimensionamento-caixa-dagua", "inspecao-predial-nbr-16747", "plano-manutencao-predial-nbr-5674")),
+    "laudo-spda": ("Laudo de SPDA: o que exigir", (
+        "aterramento-eletrico-tn-tt", "inspecao-predial-nbr-16747", "plano-manutencao-predial-nbr-5674",
+        "laudo-tecnico-engenharia")),
+    "nbr-9050-acessibilidade": ("NBR 9050: rampa e banheiro", (
+        "habite-se-como-tirar", "alvara-de-construcao-como-tirar", "declividade-terreno-calculo")),
+    "tipos-de-laje": ("Tipos de laje comparados", (
+        "como-ler-projeto-estrutural", "taxa-de-aco-concreto-armado", "traco-de-concreto", "trinca-na-parede")),
+    "laje-nervurada": ("Laje nervurada: vão e medidas", (
+        "como-ler-projeto-estrutural", "taxa-de-aco-concreto-armado", "momento-de-inercia-figura-composta")),
+    "sapata-de-fundacao": ("Sapata: tipos e cálculo", (
+        "fundacao-de-casa-qual-escolher", "radier-o-que-e", "capacidade-carga-estaca", "trinca-na-parede")),
+    "junta-de-dilatacao": ("Junta de dilatação: distância", (
+        "trinca-na-parede", "como-ler-projeto-estrutural", "taxa-de-aco-concreto-armado")),
+    "projeto-as-built": ("Projeto as built: o que deve conter", (
+        "habite-se-como-tirar", "termo-recebimento-provisorio-definitivo-obra", "vistoria-entrega-chaves-checklist")),
 }
 
 

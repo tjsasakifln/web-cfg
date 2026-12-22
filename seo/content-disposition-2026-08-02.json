@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 30,
-    "manter": 189,
+    "manter": 200,
     "consolidar": 3
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2762,6 +2762,94 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "NR-15 e insalubridade têm 40,5 mil buscas mensais cada no Ubersuggest Brasil; o site só tinha o modelo de quesitos. Entrega graus por anexo, a dose de ruído resolvida por dois métodos e leva à assistência em perícia trabalhista."
+    },
+    {
+      "slug": "ltcat-o-que-e",
+      "path": "/conteudos/ltcat-o-que-e/",
+      "title": "LTCAT: o que é, validade e quem assina",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "LTCAT tem 18,1 mil buscas mensais no Ubersuggest Brasil e 'o que é o LTCAT', 8,1 mil com dificuldade 16. Entrega a lista de conferência do art. 276 da IN 128, a regra de atualização e a conta do NEN em jornada longa, e leva à elaboração ou revisão do laudo."
+    },
+    {
+      "slug": "nr-16-periculosidade",
+      "path": "/conteudos/nr-16-periculosidade/",
+      "title": "Periculosidade: quem tem direito e a conta",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Periculosidade tem 27,1 mil buscas mensais no Ubersuggest Brasil com dificuldade 19, e páginas de autoridade modesta aparecem na primeira página. Entrega o quadro de quem tem direito, as distâncias da NR-16 e a conta do adicional, e leva à assistência técnica na perícia."
+    },
+    {
+      "slug": "avcb-clcb-o-que-e",
+      "path": "/conteudos/avcb-clcb-o-que-e/",
+      "title": "AVCB e CLCB: diferença, validade e regras",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "AVCB tem 18,1 mil buscas mensais no Ubersuggest Brasil com dificuldade 7 e 17 mil no vidIQ. O Search Console já mostrava o site para a consulta sem página própria. Entrega o enquadramento AVCB ou CLCB com exemplo e leva ao projeto de prevenção de incêndio."
+    },
+    {
+      "slug": "hidrante-de-incendio",
+      "path": "/conteudos/hidrante-de-incendio/",
+      "title": "Hidrante: pressão, vazão e reserva",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Hidrante tem 18,1 mil buscas mensais no Ubersuggest Brasil com dificuldade 13 e 'hidrante de recalque', 1,9 mil com dificuldade 9. Entrega pressão, vazão, reserva e um exemplo de prédio com reservatório no telhado, e leva ao projeto de incêndio."
+    },
+    {
+      "slug": "laudo-spda",
+      "path": "/conteudos/laudo-spda/",
+      "title": "Laudo de SPDA: validade e o que exigir",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "SPDA tem 12,1 mil buscas mensais no Ubersuggest Brasil e 14,3 mil no vidIQ; 'laudos spda' tem mil com dificuldade 13 e anúncio caro. Entrega o que o laudo prova na NBR 5419:2026, o mito dos 10 ohms e a conta das descidas, e leva ao projeto de SPDA."
+    },
+    {
+      "slug": "nbr-9050-acessibilidade",
+      "path": "/conteudos/nbr-9050-acessibilidade/",
+      "title": "NBR 9050: rampa, banheiro e medidas",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NBR 9050 tem 22,2 mil buscas mensais no Ubersuggest Brasil com dificuldade 14 e 'banheiro pcd nbr 9050', 590. Entrega as medidas do sanitário e a conta completa da rampa com patamares, e leva à revisão técnica de projetos."
+    },
+    {
+      "slug": "tipos-de-laje",
+      "path": "/conteudos/tipos-de-laje/",
+      "title": "Tipos de laje: qual usar e quanto pesa",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Laje pré-moldada tem 18,1 mil buscas mensais no Ubersuggest Brasil com dificuldade 11 e 'tipos de laje', 2,4 mil com dificuldade 9; no vidIQ, 'laje' tem procura muito alta. Compara cargas de maciça e treliçada nas vigas e leva ao projeto estrutural."
+    },
+    {
+      "slug": "laje-nervurada",
+      "path": "/conteudos/laje-nervurada/",
+      "title": "Laje nervurada: vão, espessura e medidas",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Laje nervurada tem 6,6 mil buscas mensais no Ubersuggest Brasil com dificuldade 18, e 'vão máximo' e 'espessura' aparecem com dificuldade 12 a 15. Entrega as medidas mínimas e o efeito do eletroduto na mesa, e leva ao projeto estrutural."
+    },
+    {
+      "slug": "sapata-de-fundacao",
+      "path": "/conteudos/sapata-de-fundacao/",
+      "title": "Sapata de fundação: tipos e cálculo da área",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Sapata tem 9,9 mil buscas mensais no Ubersuggest Brasil com dificuldade 19, 'sapata corrida' 1,9 mil e 'sapata isolada' 1,6 mil com dificuldade 14. Entrega o cálculo da área e o efeito do solo no volume, e leva ao projeto de fundações."
+    },
+    {
+      "slug": "junta-de-dilatacao",
+      "path": "/conteudos/junta-de-dilatacao/",
+      "title": "Junta de dilatação: distância e largura",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Junta de dilatação tem 4,4 mil buscas mensais no Ubersuggest Brasil com dificuldade 9. Separa os limites por sistema construtivo, corrige a regra dos 30 metros e calcula a abertura, e leva ao projeto estrutural."
+    },
+    {
+      "slug": "projeto-as-built",
+      "path": "/conteudos/projeto-as-built/",
+      "title": "As built: o que é e o que deve conter",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "As built tem 12,1 mil buscas mensais no Ubersuggest Brasil com dificuldade 11 e 'projeto as built', 880 com dificuldade 12. Entrega o que especificar, a conta do erro de medição e a conferência no recebimento, e leva ao levantamento do construído."
     }
   ],
   "notes": [
