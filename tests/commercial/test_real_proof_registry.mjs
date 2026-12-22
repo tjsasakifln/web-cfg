@@ -101,6 +101,8 @@ assert.ok(
 assert.ok(unregisteredClientClaimProblems("<p>A cliente recuperou R$ 50 mil.</p>", "fixture.html").length > 0);
 assert.ok(unregisteredClientClaimProblems("<p>A cliente teve economia de 20%.</p>", "fixture.html").length > 0);
 assert.ok(unregisteredClientClaimProblems("<p>A empresa ficou com margem 15% maior.</p>", "fixture.html").length > 0);
+assert.ok(unregisteredClientClaimProblems("<p>A construtora venceu a licitação com a CONFENGE.</p>", "fixture.html").length > 0);
+assert.deepEqual(unregisteredClientClaimProblems("<p>A empresa parou porque a vigência venceu.</p>", "fixture.html"), [], "expired term is not a client victory");
 assert.deepEqual(unregisteredClientClaimProblems("<p>Não há resultado de cliente publicado.</p>", "fixture.html"), []);
 assert.deepEqual(
   unregisteredClientClaimProblems(
