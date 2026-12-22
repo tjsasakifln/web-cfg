@@ -129,7 +129,7 @@ def test_public_mutations_and_baseline_drift_fail_closed():
     drift = copy.deepcopy(contract)
     drift["gsc_baseline"]["current_country_device"]["returned_cluster_set"][
         "impressions"
-    ] = 1
+    ] = 2
     assert "gsc_current_baseline_drift" in _reasons(drift)
 
     window_drift = copy.deepcopy(contract)
