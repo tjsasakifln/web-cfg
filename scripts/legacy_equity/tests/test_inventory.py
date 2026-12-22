@@ -117,11 +117,11 @@ def test_execute_set_names_a_review_date_for_every_hold():
     assert {row["review_date"] for row in execute["holds"]} == {current_deadline}
 
 
-def test_hold_review_date_is_valid_on_its_deadline_and_expires_afterwards():
+def test_hold_survives_its_review_date_and_stays_closed():
     from datetime import date, timedelta
 
-    # Isolated expired fixture retains the cutoff independently of the
-    # present inventory. Date changes never disable stale HOLD failures.
+    # Decisão do dono de 2026-12-21: a retenção não vence por calendário.
+    # Passada a data, nada muda: a URL segue fechada e sem destino.
     deadline = date(2026, 1, 15)
     data = load_inventory()
     data["meta"]["hold_review_date"] = deadline.isoformat()
@@ -130,8 +130,11 @@ def test_hold_review_date_is_valid_on_its_deadline_and_expires_afterwards():
             entry["review_date"] = deadline.isoformat()
     assert validate_inventory(data, today=deadline)["ok"]
     report = validate_inventory(data, today=deadline + timedelta(days=1))
-    assert not report["ok"]
-    assert any("review_date is already stale" in item for item in report["errors"])
+    assert report["ok"], report["errors"]
+    hold = next(e for e in data["entries"] if e["action"] == "HOLD_TARGET_NOT_READY")
+    hold["review_date"] = "sem data"
+    report = validate_inventory(data, today=deadline)
+    assert any("requires an ISO review_date" in item for item in report["errors"])
 
 
 def test_current_hold_review_covers_every_url():

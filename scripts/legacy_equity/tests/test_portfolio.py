@@ -43,13 +43,12 @@ def test_every_hold_is_classified_exactly_once():
     assert any(item.startswith("unclassified_hold:") for item in report["fails"])
 
 
-def test_review_date_is_valid_on_its_deadline_and_expires_afterwards():
+def test_hold_review_date_does_not_expire_but_must_be_a_date():
     data = load_json(CLASS_PATH)
     execute = load_json(EXECUTE_SET_PATH)
     from datetime import date, timedelta
 
-    # An isolated expired fixture proves the cutoff without pinning today's
-    # inventory review date or changing the production HOLD decisions.
+    # Decisão do dono de 2026-12-21: a data registra a decisão e não vence.
     fixture_deadline = date(2026, 1, 15)
     data["hold_review_date"] = fixture_deadline.isoformat()
     for hold in execute["holds"]:
@@ -57,8 +56,9 @@ def test_review_date_is_valid_on_its_deadline_and_expires_afterwards():
 
     assert evaluate_portfolio(data, execute, today=fixture_deadline)["ok"]
     report = evaluate_portfolio(data, execute, today=fixture_deadline + timedelta(days=1))
-    assert not report["ok"]
-    assert "hold_review_date_stale" in report["fails"]
+    assert report["ok"], report["fails"]
+    data["hold_review_date"] = "sem data"
+    assert "hold_review_date" in evaluate_portfolio(data, execute)["fails"]
 
 
 def test_capability_ids_and_required_content_are_fail_closed():

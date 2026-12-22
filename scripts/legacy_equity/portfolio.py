@@ -86,12 +86,10 @@ def evaluate_portfolio(
     ):
         fails.append("class_vocabulary")
     try:
-        review_date = date.fromisoformat(data.get("hold_review_date", ""))
+        # Registro da última decisão; não vence por calendário (dono, 2026-12-21).
+        date.fromisoformat(data.get("hold_review_date", ""))
     except (TypeError, ValueError):
         fails.append("hold_review_date")
-        review_date = None
-    if review_date and review_date < (today or date.today()):
-        fails.append("hold_review_date_stale")
 
     raw_capabilities = data.get("capabilities")
     if not isinstance(raw_capabilities, list):
