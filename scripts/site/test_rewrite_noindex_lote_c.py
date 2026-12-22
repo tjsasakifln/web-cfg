@@ -119,6 +119,18 @@ def _recuperacao() -> list[str]:
     return [f"{num(necessaria, 1)} m² por dia", f"{num(catorze, 1)} m² por dia", "12 pedreiros", "13 pedreiros", *semanas]
 
 
+def _vigencia() -> list[str]:
+    assinatura, ordem = date(2026, 3, 2), date(2026, 3, 30)
+    fim_vigencia = assinatura + timedelta(days=360)
+    fim_obra = ordem + timedelta(days=270)
+    novo_fim = fim_obra + timedelta(days=75)
+    return [
+        *map(dia, (assinatura, ordem, fim_vigencia, fim_obra, novo_fim)),
+        f"{(fim_vigencia - fim_obra).days} dias",
+        f"{(novo_fim - fim_vigencia).days} dias",
+    ]
+
+
 GUIAS = {
     "pedido-prorrogacao-prazo-antes-vencimento": _justificativa,
     "reprogramacao-cronograma-obra-publica": _apostila,
@@ -126,15 +138,15 @@ GUIAS = {
     "atraso-projeto-executivo-obra-publica": _projeto_executivo,
     "interferencia-concessionaria-obra-publica-atraso": _interferencia,
     "plano-recuperacao-obra-atrasada": _recuperacao,
+    "prazo-vigencia-prazo-execucao-contrato-obra": _vigencia,
 }
-# Seguem em noindex: quatro com consolidação proposta, uma presa à issue 127 e
-# uma que depende de aprovação no registro editorial.
+# Seguem em noindex: quatro com consolidação proposta e uma que
+# depende de aprovação no registro editorial.
 RETIDOS = (
     "conteudos/como-provar-atraso-obra-publica",
     "conteudos/frente-de-servico-nao-liberada-obra",
     "conteudos/notificacao-impacto-prazo-custo-obra",
     "conteudos/recuperar-contrato-obra-publica-problematico",
-    "conteudos/prazo-vigencia-prazo-execucao-contrato-obra",
     "lei-14133-obras/atraso-imputavel-administracao",
 )
 RESIDUO = (

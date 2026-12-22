@@ -1,10 +1,10 @@
 # Reescrita dos artigos em noindex, lote C: atraso, prazo e paralisação
 
-**Data:** 2026-12-21 · **Estado:** EXECUTE_NOW (seis guias reescritos, com `index,follow`) e VALIDATE (quatro consolidações, uma página travada e uma aprovação editorial)
+**Data:** 2026-12-21 · **Estado:** EXECUTE_NOW (sete guias reescritos, com `index,follow`) e VALIDATE (quatro consolidações e uma aprovação editorial)
 **Frente:** INBOUND ENGINE · **Tempo até a evidência:** 14 a 28 dias depois da indexação · **Alavancas:** distribuição e confiança · **ADR afetada:** nenhuma.
 Pauta de origem: `docs/campaigns/2026-12-21-pauta-reescrita-noindex.md` (sessão de integração).
 
-Este lote altera só seis `index.html`, o teste `scripts/site/test_rewrite_noindex_lote_c.py` e este registro. Hub, sitemaps, `_redirects`, matriz de disposição e hashes ficam para a integração dos quatro lotes. O merge depende do OK de Tiago.
+Este lote altera sete `index.html`, o teste `scripts/site/test_rewrite_noindex_lote_c.py`, este registro e, por decisão de Tiago em 21/12/2026, a trava da issue 127 para a página de vigência (contrato, gate e dois testes). Hub, sitemaps, `_redirects`, matriz de disposição e hashes ficam para a integração dos quatro lotes. O merge depende do OK de Tiago.
 
 ## Tarefa do visitante e hipótese
 
@@ -22,7 +22,7 @@ Volume mensal e dificuldade (SD) são do Ubersuggest, Brasil, 21/12/2026. "Sem v
 | `/conteudos/atraso-projeto-executivo-obra-publica/` | Reescrita, `index` | projeto executivo lei 14133 | 20 | 7 | Projeto executivo na Lei 14.133: quem faz e atraso \| CONFENGE | `projeto-basico-incompleto-obra-publica` |
 | `/conteudos/interferencia-concessionaria-obra-publica-atraso/` | Reescrita, `index` | interferências em obras | Sem volume | 12 | Interferências em obras: rede no caminho e prazo \| CONFENGE | `matriz-de-riscos-obra-publica` e `atraso-obra-culpa-administracao` |
 | `/conteudos/plano-recuperacao-obra-atrasada/` | Reescrita, `index` | atraso na obra | 50 | 22 | Atraso na obra: plano de recuperação com cálculo \| CONFENGE | `resposta-notificacao-atraso-obra-publica` |
-| `/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/` | Travada, segue `noindex` | contrato por escopo | 390 | 14 | Proposto: Contrato por escopo: vigência e prazo de execução \| CONFENGE | dossiê e `atraso-imputavel-administracao` |
+| `/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/` | Reescrita, `index`, trava encerrada | contrato por escopo | 390 | 14 | Contrato por escopo: vigência e prazo de execução \| CONFENGE | dossiê e `atraso-imputavel-administracao` |
 | `/lei-14133-obras/atraso-imputavel-administracao/` | Texto preparado abaixo, segue `noindex` | atraso imputável à Administração | Sem volume | n/d | Proposto: Atraso imputável à Administração: Lei 14.133 \| CONFENGE | `atraso-obra-culpa-administracao` |
 | `/conteudos/como-provar-atraso-obra-publica/` | Consolidação proposta, segue `noindex` | n/a | n/a | n/a | n/a | `atraso-obra-culpa-administracao` |
 | `/conteudos/frente-de-servico-nao-liberada-obra/` | Consolidação proposta, segue `noindex` | n/a | n/a | n/a | n/a | `interferencia-concessionaria-obra-publica-atraso` |
@@ -42,7 +42,7 @@ A pesquisa usou cerca de 20 consultas, o teto da pauta. A página de resultados 
 
 ## O que cada guia entrega
 
-Todos os exemplos são hipotéticos e estão rotulados assim. O teste do lote refaz as seis contas e confere os números na página.
+Todos os exemplos são hipotéticos e estão rotulados assim. O teste do lote refaz as sete contas e confere os números na página.
 
 | Guia | Artefato | Conta do exemplo |
 | --- | --- | --- |
@@ -51,6 +51,7 @@ Todos os exemplos são hipotéticos e estão rotulados assim. O teste do lote re
 | Obra paralisada | Linha do tempo legal, roteiro do primeiro dia, tabela de custos | 64 dias = R$ 132.325,33; desmobilizar compensa a partir de 33 dias úteis |
 | Projeto executivo | Tabela de responsável por regime, controle de pranchas | Atrasos de 28, 7 e 35 dias somam 70; efeito no término, 28 |
 | Interferências | Tabela de leitura do risco, registro de frente não liberada | 52 dias de espera; 34 com serviço livre; impacto de 18 |
+| Vigência e execução | Tabela dos dois prazos, linha do tempo, roteiro de registro | 360 dias de vigência e 270 de execução; com 75 dias de paralisação, a obra passa 13 dias da vigência original |
 | Plano de recuperação | Conta de equipe, comparação de opções, meta semanal | 2.600 m² em 22 dias úteis: de 8 para 13 pedreiros, com perda de 10% |
 
 Os textos seguem o `docs/editorial/AIDA-STANDARD.md`, sem rótulo visível: resposta e erro comum abrem, a conta sustenta o interesse, e o convite pede os documentos do caso.
@@ -68,13 +69,18 @@ Nenhuma foi implementada. As páginas seguem em `noindex`.
 
 Os três últimos destinos são guias deste lote: publicar o 301 só depois que eles estiverem no ar com `index`.
 
-## Página travada: vigência e execução
+## Vigência e execução: trava da issue 127 encerrada
 
-`/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/` está em `KEEP_NOINDEX` em `data/editorial/striking-distance-noindex.v1.json`, com `approve_cli_indexable: false`, por causa da issue 127, que manda não mudar texto, robots nem sitemap das páginas irmãs durante a medição. Testes do repositório exigem esse estado. A pauta não registrava a trava. A página não foi alterada.
+`/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/` estava em `KEEP_NOINDEX` em `data/editorial/striking-distance-noindex.v1.json` por causa da issue 127. **Em 21/12/2026, Tiago decidiu encerrar a trava para essa rota.** A página tem o maior volume do lote depois de "termo de apostilamento" e já aparecia no Search Console com 18 impressões na posição 7,0.
 
-É a perda de maior volume do lote: "contrato por escopo" tem 390 buscas (SD 14), "vigência do contrato", 720 (SD 12, com outros tipos de contrato), e a página já aparece no Search Console com 18 impressões na posição 7,0.
+- **O que mudou no gate:** o teto passou de uma para duas páginas liberadas. A nova base de aprovação vale só para essa rota, e um teste impede que outra página a use. `/conteudos/aditivo-qualitativo-quantitativo/` segue retida.
+- **Revisão independente:** um agente separado do autor reprovou a primeira versão em quatro pontos. Os quatro foram corrigidos, e a segunda leitura, da página inteira, aprovou o hash `sha256:39d2fee2…`. Não houve revisão humana manual, e o registro diz isso.
+- **Efeito da aprovação por hash:** qualquer mudança no HTML da página, inclusive de cabeçalho, rodapé ou imagem social, exige nova revisão e novo registro. A integração não deve regravar esse arquivo.
+- **Medição:** a página da chuva deixa de ser a única da família em teste. A comparação dela com o período anterior precisa considerar a entrada desta em 21/12/2026.
+- **Melhorias opcionais para a próxima revisão:** trocar "Na data do contrato" por "Na assinatura ou publicação"; dizer que a multa de mora segue o edital ou o contrato; dizer que o Acórdão 1674/2014 é anterior à lei e foi mantido no manual do TCU.
+- **Registros antigos:** `data/organic/post-cutover-market-capture-2026-08-27.json` é um retrato datado e ficou como estava. A issue 127 no GitHub não foi comentada.
 
-O HTML novo está pronto, com a mesma regra dos outros seis, em `lote-c-prazo-vigencia-PROPOSTA.html`, na pasta de notas das sessões. **Decisão de Tiago:** encerrar a trava da issue 127 para essa URL. Com o sim, a integração troca o arquivo, atualiza o contrato de `striking-distance` e os testes que exigem `noindex`.
+A revisão também melhorou os outros seis guias: a condição de a contratada não ter culpa entrou onde o art. 115, § 5º, é resumido como resposta, e a primeira coluna das tabelas passou a ser cabeçalho de linha para leitor de tela.
 
 ## Texto preparado: atraso imputável à Administração
 
@@ -124,13 +130,13 @@ A página é gerada de `data/editorial/pages/lei-atraso-administracao.json`. Nad
 
 1. Tiago ler e aceitar este texto. O estado atual no registro é `EDITORIAL_REVIEWED`.
 2. Passar o texto para o JSON da página e regenerar o registro e o HTML. O hash do material muda, e a aprovação precisa citar o novo.
-3. Trocar o link relacionado, que hoje aponta para a página de vigência em `noindex`, por `/conteudos/atraso-obra-culpa-administracao/`, enquanto a trava existir.
+3. Manter o link relacionado para a página de vigência, agora indexável, com o título novo dela.
 4. Tiago aprovar, em nome próprio, por `scripts/editorial/approve_cli.py`, com as quatro fontes da página (`lei-14133-art115-prazo`, `lei-14133-art111`, `lei-14133-art137-prazo`, `lei-14133-planalto`), a lista de conferência completa e o hash novo.
 5. A liberação para indexação é um passo separado (`--indexable`), sujeito ao limite de páginas em teste.
 
 ## Fontes conferidas em 21/12/2026
 
-- Lei nº 14.133/2021, texto compilado no Planalto: arts. 6º, XVII, XXV, XXVI e XXXIII; 14, § 4º; 18, § 3º; 22; 46; 96, § 2º; 97; 103; 111; 115; 123; 124; 125; 131; 132; 136; 137.
+- Lei nº 14.133/2021, texto compilado no Planalto: arts. 6º, XV, XVII, XXV, XXVI e XXXIII; 14, § 4º; 18, § 3º; 22; 46; 91, § 4º; 96, § 2º; 97; 103; 107; 111; 115; 123; 124; 125; 131; 132; 136; 137; 162.
 - TCU, manual de licitações e contratos: itens 5.11.5 e 6.3, com a transcrição da Orientação Normativa AGU nº 92/2024.
 - Consolidação das Leis do Trabalho, art. 59, no Planalto: limite de duas horas extras por dia.
 
@@ -141,14 +147,15 @@ O PDF de orientação da CGE-CE não abriu e não foi usado como fonte.
 - `scripts/site/test_rewrite_noindex_lote_c.py`: contas, cabeça da página, dados estruturados, links, travas e ausência de preço de oferta.
 - Testes de texto público, vocabulário de controle e solução integral, além de `lint_editorial_copy.py`: passam.
 - `scripts/site/test_article_word_counts.py`: o teste unitário passa; o censo dos artigos publicados exige `_site`, que este lote não gera, e fica para a integração.
-- As seis páginas foram abertas em 360 e 1280 px: sem rolagem lateral da página e sem erro de script.
+- `test_acquisition_delta.py::test_sitemap_hygiene_and_robots` falha neste ramo, e só por isto: as sete páginas indexáveis ainda não estão no sitemap. Passa a valer quando a integração gerar os sitemaps.
+- As sete páginas foram abertas em 360 e 1280 px: sem rolagem lateral da página e sem erro de script.
 
 ## Pendências da integração
 
-1. `seo/content-disposition-2026-08-02.json` e matriz: seis URLs para indexável; as quatro consolidações, se aprovadas, com `_redirects`, inventário de URLs legadas e canônica.
+1. `seo/content-disposition-2026-08-02.json` e matriz: sete URLs para indexável; as quatro consolidações, se aprovadas, com `_redirects`, inventário de URLs legadas e canônica.
 2. Hub `/conteudos/`, esquema do diretório, sitemaps pelo gerador oficial e `data/organic/sitemap-hygiene.json`.
 3. Censo de `test_search_metadata.py`, baselines de vocabulário e hashes.
-4. Imagens sociais `/assets/conteudos/<slug>.jpg`: trazem impresso o título antigo. Refazer as seis.
+4. Imagens sociais `/assets/conteudos/<slug>.jpg`: trazem impresso o título antigo. Refazer as sete, com o mesmo nome de arquivo. `content-index.json` (V057) também traz o título antigo da página de vigência.
 5. "Termo de apostilamento" pertence a `reprogramacao-cronograma-obra-publica`. O lote de aditivos deve apontar para ela, e não disputar o termo.
 6. Suíte completa e `build:site`, que a pauta reservou para a integração.
 
