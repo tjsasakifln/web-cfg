@@ -301,7 +301,7 @@ GUIDES = [
     ("Concreto armado", "Definida pelo cálculo", "30 m é regra histórica"),
     ("Alvenaria estrutural", "Até 24 m em planta", "Pode mudar com avaliação mais precisa (NBR 16868-1)"),
     ("Paredes de concreto", "Até 30 m em planta", "Referência da edição de 2022 da NBR 16055, que também admite avaliação; confira a edição de 2026"),
-    ("Fachada com cerâmica", "Horizontais a cada 3 m e verticais a cada 6 m", "Juntas de movimentação do revestimento (NBR 13755)"),
+    ("Fachada com cerâmica", "A cada 3 m na altura e a cada 6 m na largura", "Juntas de movimentação do revestimento (NBR 13755)"),
 ])}
 {figura("junta-de-dilatacao", "Dois blocos de um prédio com um vão contínuo entre eles e setas de dilatação em sentidos opostos", "A separação precisa ser contínua. Um único ponto rígido basta para transmitir o esforço.")}
 </section>
@@ -405,7 +405,7 @@ GUIDES = [
 <p>Imagine oito cômodos em sequência, cada um medido com trena e erro de até 1 cm.</p>
 {tabela("Erro acumulado em oito medidas", ["Método", "Conta", "Erro no comprimento total"], [
     ("Em cadeia, pior caso", "8 × 1 cm", "<strong>8 cm</strong>"),
-    ("Em cadeia, erros aleatórios", "√8 × 1 cm", "2,8 cm"),
+    ("Em cadeia, erros aleatórios", "raiz quadrada de 8 × 1 cm", "2,8 cm"),
     ("Com medida geral de controle", "Uma medida de ponta a ponta", "Cerca de 1 cm"),
 ])}
 <p>Oito centímetros bastam para um armário não caber ou para uma viga aparecer desalinhada do pilar. Um levantamento confiável fecha as medidas parciais contra uma dimensão geral, mede diagonais para revelar cômodos fora de esquadro e liga os pavimentos por referências comuns. Escâner a laser acelera a captura, mas também precisa de controle e de quem interprete a nuvem de pontos.</p>

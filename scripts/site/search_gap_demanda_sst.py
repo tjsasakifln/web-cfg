@@ -175,7 +175,7 @@ GUIDES = [
     ("Vasilhames em recinto fechado", "Toda a área interna do recinto"),
     ("Enchimento de vasilhames com gás liquefeito", "Raio de 15 m dos bicos de enchimento"),
 ])}
-<p>Repare na diferença entre a terceira e a quarta linha: o mesmo tambor que gera 3 metros de faixa no pátio torna perigoso <strong>todo o interior</strong> de um depósito fechado. Mudar o local de armazenagem pode mudar o enquadramento de um setor inteiro.</p>
+<p>Repare na diferença entre a terceira e a quarta linha: o mesmo tambor que gera 3 metros de faixa no pátio torna perigoso <strong>todo o interior</strong> de um depósito fechado. Mudar o local de armazenagem pode mudar o direito de um setor inteiro.</p>
 <p>Há exclusões. Recipientes de até 5 litros lacrados na fabricação e embalagens certificadas dentro dos limites do Quadro I não caracterizam periculosidade, cumpridas as demais regras. Na conferência, volume, embalagem e distância devem ser registrados com foto, planta e data.</p>
 {meio("A discussão no seu caso é sobre distância, volume ou tempo de exposição?", PERICIA, "Peça análise técnica da periculosidade", "nr-16-periculosidade")}
 </section>
@@ -193,7 +193,7 @@ GUIDES = [
 <h2>O que conferir em um laudo de periculosidade</h2>
 <ol>
 <li><strong>Autor:</strong> engenheiro de segurança do trabalho ou médico do trabalho (CLT, art. 195).</li>
-<li><strong>Enquadramento:</strong> cita anexo, item e alínea, e não apenas “NR-16”.</li>
+<li><strong>Base na norma:</strong> cita anexo, item e alínea, e não apenas “NR-16”.</li>
 <li><strong>Medidas:</strong> informa distância, volume e tensão, com origem do dado.</li>
 <li><strong>Rotina:</strong> descreve tarefa, frequência e tempo de permanência.</li>
 <li><strong>Exclusões:</strong> examina embalagem certificada, extrabaixa tensão e uso eventual.</li>
