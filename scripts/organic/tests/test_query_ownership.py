@@ -35,9 +35,9 @@ def test_contract_classifies_the_complete_existing_cluster():
 
     assert report.ok is True
     assert discovered == classified
-    assert len(discovered) == contract["inventory"]["expected_existing_routes"] == 20
+    assert len(discovered) == contract["inventory"]["expected_existing_routes"] == 21
     assert report.stats["coverage"] == 1.0
-    assert report.stats["indexable"] == 14
+    assert report.stats["indexable"] == 15
     # DEC-B2G-20261129: the glosa checklist moved from noindex to a 301 for the pillar.
     assert report.stats["retain_noindex"] == 5
     assert sum(1 for row in contract["routes"] if row["status"] == "REDIRECT") == 1

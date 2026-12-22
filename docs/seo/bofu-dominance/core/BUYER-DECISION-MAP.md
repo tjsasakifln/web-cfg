@@ -88,7 +88,7 @@ The two URL gaps are deliberately absent from this controllable queue: `bid-read
 | `data/organic/content-service-map.json` | `d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5` |
 | `data/organic/public-family-registry.json` | `c7f6b2c3921436933b4215f86db541be651a09427187c37537650aaefa7ac60e` |
 | `data/bofu-dominance/frozen-specs/query-ownership.json` | `fe4948670e8b1e01fc96cb29e21686e6a78389a3df713044375f79941627c6a2` |
-| `data/organic/medicoes-glosas-query-ownership.v1.json` | `d9f62975d7237b16ac9497683b1b52f3ead232e7a6eed7a1b47e3b2162c6ace8` |
+| `data/organic/medicoes-glosas-query-ownership.v1.json` | `e871efbf083e678150c93fea66129fac5d24815cb9a1cb71e0738cc906edaa4c` |
 | `data/bofu-dominance/core/gsc-live-overlay.v1.json` | `c9ff7ee00fa58fc4e7756a2c1e733c3ff6269272cf6b58a5c378386476470f14` |
 | `data/bofu-dominance/core/issue-state-snapshot.v1.json` | `f7112f325b44e33192c8a85018f60b0d1e7059e6f29a0ab260dcd685249cb877` |
 | `seo/gsc-2026-08-31/manual-page-snapshot.v1.json` | `a9b46acf107e6d4b32aff58fc0afb1f8c7fce5a8be8d3796ff02a6f3fab034ed` |

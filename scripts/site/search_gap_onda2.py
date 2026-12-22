@@ -639,9 +639,9 @@ GUIDES = [
 <h2>Organize o encerramento do contrato</h2>
 <p>O recebimento é o momento de conferir o que ficou pendente: quantidades executadas, aditivos, prazos e pleitos.</p>
 <p>{cta('/acompanhamento-contratos-obras/', 'Ver acompanhamento de contratos', 'guia-recebimento-acompanhamento', primary=True)}</p>
-<p>O <a href="/acompanhamento-contratos-obras/">acompanhamento de contratos de obras públicas</a> organiza a documentação durante a execução e prepara a entrega. Se ainda há reequilíbrio a discutir, veja <a href="/conteudos/reequilibrio-apos-fim-do-contrato/">reequilíbrio depois do fim do contrato</a>. {whatsapp_line('o encerramento do seu contrato')}</p>
+<p>O <a href="/acompanhamento-contratos-obras/">acompanhamento de contratos de obras públicas</a> organiza a documentação durante a execução e prepara a entrega. Se ainda há reequilíbrio a discutir, veja <a href="/conteudos/reequilibrio-antes-da-prorrogacao-contrato/">prazo para pedir reequilíbrio</a>. {whatsapp_line('o encerramento do seu contrato')}</p>
 """,
-        "aside": [("/conteudos/reequilibrio-apos-fim-do-contrato/", "Reequilíbrio depois do fim do contrato"), ("/conteudos/seguro-garantia-execucao-contrato-publico/", "Seguro-garantia de execução")],
+        "aside": [("/conteudos/reequilibrio-antes-da-prorrogacao-contrato/", "Prazo para pedir reequilíbrio"), ("/conteudos/seguro-garantia-execucao-contrato-publico/", "Seguro-garantia de execução")],
         "tool_backlinks": [],
     },
     {

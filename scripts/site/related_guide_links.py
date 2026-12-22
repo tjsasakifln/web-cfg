@@ -145,6 +145,179 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "cronograma-de-obra-excel", "boletim-medicao-obra-privada", "cronograma-fisico-financeiro-obra-privada")),
     "nr-1-inventario-de-riscos": ("NR-1: inventário de riscos", (
         "pgr-obrigatorio", "riscos-psicossociais-pgr-nr-1", "apr-analise-preliminar-de-risco")),
+    # Reescritos e liberados em 21/12/2026 (lotes A a D)
+    "administracao-local-prolongada-obra-publica": ("Administração local de obra", (
+        "administracao-local-orcamento-obra-publica",
+        "bdi-obra-publica",
+        "mobilizacao-desmobilizacao-orcamento-obra",
+    )),
+    "analise-edital-obra-publica-construtora": ("Análise de edital de obra", (
+        "projeto-basico-incompleto-obra-publica",
+        "orcamento-incompleto-edital-obra-publica",
+        "orcamento-sigiloso-licitacao-obra",
+        "recurso-inabilitacao-tecnica-licitacao",
+    )),
+    "ata-reuniao-ordem-servico-obra-publica": ("Ordem de serviço de obra", (
+        "diario-de-obra-pleito-contrato-publico",
+        "gestao-contrato-obra-publica-indicadores",
+        "cronograma-fisico-financeiro-obra-publica",
+    )),
+    "atraso-projeto-executivo-obra-publica": ("Projeto executivo na Lei 14.133", (
+        "projeto-basico-incompleto-obra-publica",
+        "contratacao-integrada-semi-integrada-obra",
+        "termo-de-referencia-projeto-basico-obra",
+    )),
+    "auditoria-contrato-obra-publica-mensal": ("Boletim de medição de obra pública", (
+        "prova-de-medicao-diario-de-obra-fotos",
+        "criterio-de-medicao-nao-previsto-contrato",
+        "medicao-por-evento-obra-publica",
+        "glosa-por-qualidade-obra-publica",
+    )),
+    "clausula-matriz-risco-abusiva-edital": ("Impugnação ao edital de obra", (
+        "matriz-de-riscos-obra-publica",
+        "orcamento-incompleto-edital-obra-publica",
+        "capacidade-tecnica-operacional-profissional-licitacao",
+    )),
+    "compensacao-acrescimo-supressao-aditivo": ("Supressão contratual: limite e conta", (
+        "limite-aditivo-25-50-obra-publica",
+        "aditivo-empreitada-por-preco-global",
+        "lei-14133-prazos-limites-obras",
+    )),
+    "comunicacao-fiscal-contrato-obra-publica": ("Fiscal de contrato: funções", (
+        "gestao-contrato-obra-publica-indicadores",
+        "fiscal-mandou-executar-sem-aditivo",
+        "diario-de-obra-pleito-contrato-publico",
+    )),
+    "consorcio-subcontratacao-obra-publica": ("Consórcio de empresas em licitação", (
+        "capacidade-tecnica-operacional-profissional-licitacao",
+        "cat-acervo-tecnico-empresa-ou-profissional",
+        "contratacao-integrada-semi-integrada-obra",
+    )),
+    "controle-mudancas-obra-publica": ("Controle de mudanças em projetos", (
+        "aditivo-empreitada-por-preco-global",
+        "gestao-contrato-obra-publica-indicadores",
+        "fiscal-mandou-executar-sem-aditivo",
+    )),
+    "curva-abc-reequilibrio-contrato": ("Curva ABC no reequilíbrio", (
+        "curva-abc-orcamento-obra",
+        "reforma-tributaria-reequilibrio-contrato-obra",
+        "matriz-de-riscos-reequilibrio-economico-financeiro",
+    )),
+    "demora-decisao-administracao-contrato-obra": ("Fato da Administração e fato do príncipe", (
+        "atraso-obra-culpa-administracao",
+        "prorrogacao-prazo-obra-publica-documentos",
+        "matriz-de-riscos-reequilibrio-economico-financeiro",
+    )),
+    "documentos-reequilibrio-obra-publica": ("Modelo de pedido de reequilíbrio", (
+        "reajuste-repactuacao-reequilibrio-diferenca",
+        "reforma-tributaria-reequilibrio-contrato-obra",
+        "reequilibrio-economico-financeiro-obra-publica",
+    )),
+    "dosimetria-multa-contrato-administrativo": ("Infrações e sanções na Lei 14.133", (
+        "defesa-processo-sancionador-contrato-publico",
+        "impedimento-de-licitar-construtora",
+        "resposta-notificacao-atraso-obra-publica",
+    )),
+    "erro-de-projeto-gera-aditivo-obra-publica": ("Erro de projeto em obra pública", (
+        "projeto-basico-incompleto-obra-publica",
+        "demolicao-nao-prevista-obra-publica",
+        "limite-aditivo-25-50-obra-publica",
+    )),
+    "evento-previsivel-consequencias-incalculaveis-reequilibrio": ("Teoria da imprevisão", (
+        "reajuste-repactuacao-reequilibrio-diferenca",
+        "matriz-de-riscos-reequilibrio-economico-financeiro",
+        "reequilibrio-economico-financeiro-obra-publica",
+    )),
+    "extincao-contrato-obra-publica-pelo-contratado": ("Rescisão do contrato pela empresa", (
+        "rescisao-unilateral-contrato-obra-publica",
+        "atraso-pagamento-contrato-publico-suspender",
+        "seguro-garantia-execucao-contrato-publico",
+    )),
+    "interferencia-concessionaria-obra-publica-atraso": ("Interferências em obras", (
+        "demolicao-nao-prevista-obra-publica",
+        "matriz-de-riscos-obra-publica",
+        "atraso-obra-culpa-administracao",
+    )),
+    "manutencao-habilitacao-contrato-publico": ("Documentos de habilitação", (
+        "recurso-inabilitacao-tecnica-licitacao",
+        "pagamento-contrato-publico-certidao-vencida",
+        "impedimento-de-licitar-construtora",
+    )),
+    "mudanca-metodo-construtivo-obra-publica-aditivo": ("Mudança de método construtivo", (
+        "contratacao-integrada-semi-integrada-obra",
+        "aditivo-empreitada-por-preco-global",
+        "composicao-propria-preco-obra-publica",
+    )),
+    "multa-atraso-parcial-contrato-publico": ("Multa de mora: base de cálculo", (
+        "resposta-notificacao-atraso-obra-publica",
+        "defesa-processo-sancionador-contrato-publico",
+        "rescisao-unilateral-contrato-obra-publica",
+    )),
+    "ordem-paralisacao-obra-publica-custos": ("Obra pública paralisada", (
+        "atraso-pagamento-contrato-publico-suspender",
+        "prorrogacao-prazo-obra-publica-documentos",
+        "rescisao-unilateral-contrato-obra-publica",
+    )),
+    "pedido-de-reequilibrio-negado": ("Pedido de reequilíbrio negado", (
+        "reequilibrio-economico-financeiro-obra-publica",
+        "data-base-orcamento-reajuste-obra-publica",
+        "reforma-tributaria-reequilibrio-contrato-obra",
+    )),
+    "pedido-prorrogacao-prazo-antes-vencimento": ("Justificativa para prorrogação de prazo", (
+        "prorrogacao-prazo-obra-publica-documentos",
+        "atraso-obra-culpa-administracao",
+        "lei-14133-prazos-limites-obras",
+    )),
+    "plano-recuperacao-obra-atrasada": ("Plano de recuperação de obra atrasada", (
+        "cronograma-de-obra-excel",
+        "cronograma-fisico-financeiro-obra-publica",
+        "resposta-notificacao-atraso-obra-publica",
+    )),
+    "pleito-tecnico-obra-publica": ("Pleito contratual de obra", (
+        "diario-de-obra-pleito-contrato-publico",
+        "gestao-contrato-obra-publica-indicadores",
+        "atraso-obra-culpa-administracao",
+    )),
+    "prazo-vigencia-prazo-execucao-contrato-obra": ("Contrato por escopo: vigência e execução", (
+        "lei-14133-prazos-limites-obras",
+        "prorrogacao-prazo-obra-publica-documentos",
+        "termo-recebimento-provisorio-definitivo-obra",
+    )),
+    "reequilibrio-antes-da-prorrogacao-contrato": ("Prazo para pedir reequilíbrio", (
+        "reajuste-repactuacao-reequilibrio-diferenca",
+        "data-base-orcamento-reajuste-obra-publica",
+        "termo-recebimento-provisorio-definitivo-obra",
+    )),
+    "reprogramacao-cronograma-obra-publica": ("Termo de apostilamento em obra", (
+        "reajuste-repactuacao-reequilibrio-diferenca",
+        "data-base-orcamento-reajuste-obra-publica",
+        "cronograma-fisico-financeiro-obra-publica",
+    )),
+    "servico-executado-sem-termo-aditivo": ("Serviço executado sem termo aditivo", (
+        "fiscal-mandou-executar-sem-aditivo",
+        "aditivo-empreitada-por-preco-global",
+        "demolicao-nao-prevista-obra-publica",
+    )),
+    "servico-nao-previsto-na-planilha-obra-publica": ("Justificativa técnica de aditivo", (
+        "limite-aditivo-25-50-obra-publica",
+        "sinapi-ou-sicro-obra-publica",
+        "demolicao-nao-prevista-obra-publica",
+    )),
+    "subcontratacao-obra-publica-autorizacao": ("Subcontratação na Lei 14.133", (
+        "cat-acervo-tecnico-empresa-ou-profissional",
+        "capacidade-tecnica-operacional-profissional-licitacao",
+        "termo-de-referencia-projeto-basico-obra",
+    )),
+    "troca-responsavel-tecnico-contrato-publico": ("Substituição de responsável técnico", (
+        "art-crea-o-que-e",
+        "cat-acervo-tecnico-empresa-ou-profissional",
+        "capacidade-tecnica-operacional-profissional-licitacao",
+    )),
+    "visita-tecnica-licitacao-obra-publica": ("Visita técnica em licitação", (
+        "projeto-basico-incompleto-obra-publica",
+        "garantia-proposta-licitacao-obra",
+        "recurso-inabilitacao-tecnica-licitacao",
+    )),
 }
 
 

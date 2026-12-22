@@ -52,6 +52,7 @@ https://confenge.com.br/conteudos/aterramento-eletrico-tn-tt/
 https://confenge.com.br/conteudos/atraso-na-medicao-obra-publica/
 https://confenge.com.br/conteudos/atraso-obra-culpa-administracao/
 https://confenge.com.br/conteudos/atraso-pagamento-contrato-publico-suspender/
+https://confenge.com.br/conteudos/atraso-projeto-executivo-obra-publica/
 https://confenge.com.br/conteudos/auditoria-contrato-obra-publica-mensal/
 https://confenge.com.br/conteudos/automacao-cad-bim/
 https://confenge.com.br/conteudos/automatizar-planilhas-de-engenharia/
@@ -135,6 +136,7 @@ https://confenge.com.br/conteudos/impugnacao-laudo-pericial-engenharia/
 https://confenge.com.br/conteudos/infiltracao-apartamento-vizinho/
 https://confenge.com.br/conteudos/inspecao-predial-e-obrigatoria/
 https://confenge.com.br/conteudos/inspecao-predial-nbr-16747/
+https://confenge.com.br/conteudos/interferencia-concessionaria-obra-publica-atraso/
 https://confenge.com.br/conteudos/juros-atraso-pagamento-contrato-administrativo/
 https://confenge.com.br/conteudos/laudo-de-reforma/
 https://confenge.com.br/conteudos/laudo-de-vistoria-imovel/
@@ -159,10 +161,12 @@ https://confenge.com.br/conteudos/nr-18-guarda-corpo/
 https://confenge.com.br/conteudos/nr-35-zona-livre-de-queda/
 https://confenge.com.br/conteudos/orcamento-incompleto-edital-obra-publica/
 https://confenge.com.br/conteudos/orcamento-sigiloso-licitacao-obra/
+https://confenge.com.br/conteudos/ordem-paralisacao-obra-publica-custos/
 https://confenge.com.br/conteudos/pagamento-contrato-publico-certidao-vencida/
 https://confenge.com.br/conteudos/pagamento-parcial-etapa-empreitada-global/
 https://confenge.com.br/conteudos/patologias-construcao-civil/
 https://confenge.com.br/conteudos/pedido-de-reequilibrio-negado/
+https://confenge.com.br/conteudos/pedido-prorrogacao-prazo-antes-vencimento/
 https://confenge.com.br/conteudos/pericia-engenharia-condominio/
 https://confenge.com.br/conteudos/pgr-construcao-civil-nr-18/
 https://confenge.com.br/conteudos/pgr-obrigatorio/
@@ -172,7 +176,9 @@ https://confenge.com.br/conteudos/planilha-orcamentaria-obra/
 https://confenge.com.br/conteudos/planilha-orcamento-reforma-passo-a-passo/
 https://confenge.com.br/conteudos/planilha-quantitativo-materiais/
 https://confenge.com.br/conteudos/plano-manutencao-predial-nbr-5674/
+https://confenge.com.br/conteudos/plano-recuperacao-obra-atrasada/
 https://confenge.com.br/conteudos/pleito-tecnico-obra-publica/
+https://confenge.com.br/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/
 https://confenge.com.br/conteudos/preco-laudo-tecnico/
 https://confenge.com.br/conteudos/preco-unitario-acima-referencia-proposta-global/
 https://confenge.com.br/conteudos/produtividade-sinapi-obra-publica/
@@ -192,6 +198,7 @@ https://confenge.com.br/conteudos/reequilibrio-antes-da-prorrogacao-contrato/
 https://confenge.com.br/conteudos/reequilibrio-economico-financeiro-obra-publica/
 https://confenge.com.br/conteudos/reforma-em-condominio-sindico/
 https://confenge.com.br/conteudos/reforma-tributaria-reequilibrio-contrato-obra/
+https://confenge.com.br/conteudos/reprogramacao-cronograma-obra-publica/
 https://confenge.com.br/conteudos/rescisao-unilateral-contrato-obra-publica/
 https://confenge.com.br/conteudos/resposta-notificacao-atraso-obra-publica/
 https://confenge.com.br/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/
