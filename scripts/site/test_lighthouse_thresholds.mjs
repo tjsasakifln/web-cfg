@@ -398,6 +398,7 @@ assert.deepEqual(
     "/projeto-estrutural-residencial/",
     "/ferramentas/converter-shp-geojson/",
     "/ferramentas/medir-planta-pdf/workbench/",
+    "/conteudos/documentos-reequilibrio-obra-publica/",
   ],
   "CI must measure each current addition and migrated canonical outside the historical matrix",
 );
