@@ -275,14 +275,32 @@ GUIDES = [
         "bridge": "inspecao-diagnostico-edificacoes",
         "theme": "Patologias e inspeção",
         "stage": "durante",
-        "title": "Piso cerâmico soltando ou estufando: causas e reparo",
-        "h1": "Piso cerâmico ou porcelanato soltando: por que estufa e como reparar",
-        "description": "Piso que estufou, soa oco ou desplacou? Veja as causas mais comuns, o teste de percussão, quando o problema é de execução e como evitar que volte depois do reparo.",
+        "title": "Piso estufado: é perigoso? Causas e o que fazer",
+        "h1": "Piso estufado ou soltando: se é perigoso, por que acontece e o que fazer",
+        "description": "Piso cerâmico ou porcelanato estufou? Veja o risco imediato, o que fazer no mesmo dia, as causas mais comuns, o teste do som oco e como reparar sem o problema voltar.",
+        "modified": "2026-12-21",
+        "modified_label": "21 de dezembro de 2026",
         "image": IMG_VISTORIA,
         "image_alt": ALT_VISTORIA,
-        "search": "piso cerâmico soltando estufando porcelanato estufou som oco desplacamento cerâmico causas junta de movimentação argamassa colante dupla colagem como consertar",
-        "toc": [("causas", "Por que o piso solta"), ("teste", "O teste de percussão"), ("reparo", "Como reparar"), ("responsabilidade", "Execução ou uso")],
+        "search": "piso estufado é perigoso o que fazer como consertar piso levantou estourou piso cerâmico soltando estufando porcelanato estufou som oco desplacamento cerâmico causas junta de movimentação argamassa colante dupla colagem como consertar",
+        "toc": [("perigo", "É perigoso?"), ("agora", "O que fazer agora"), ("causas", "Por que o piso solta"), ("teste", "O teste de percussão"), ("reparo", "Como reparar"), ("juntas", "Juntas de movimentação"), ("responsabilidade", "Execução ou uso")],
         "body": """
+<section id="perigo">
+<h2>Piso estufado é perigoso?</h2>
+<p>O risco imediato é de <strong>corte e queda</strong>: a placa levantada pode quebrar de repente, com estalo, e deixar bordas afiadas. O estufamento, sozinho, costuma ser falha do revestimento e não indica que a laje vai cair.</p>
+<p>A avaliação da estrutura passa a ser urgente quando o piso estufado aparece junto com outro sinal: trinca nova na laje, na viga ou na parede, porta que passou a emperrar, piso que afundou ou teto abaulado no andar de baixo. Nesse caso, afaste as pessoas do local e chame um engenheiro.</p>
+</section>
+<section id="agora">
+<h2>O que fazer no mesmo dia</h2>
+<ol>
+<li>Isole a área e tire móveis pesados de cima das placas levantadas.</li>
+<li>Não pise nem tente baixar a placa com peso ou martelo: ela está comprimida e pode estilhaçar.</li>
+<li>Fotografe o conjunto e os detalhes, com data, antes de retirar qualquer peça.</li>
+<li>Procure água: vazamento, umidade na parede próxima ou infiltração vinda do solo.</li>
+<li>Marque as placas de som oco ao redor. A área solta costuma ser maior que a área levantada.</li>
+<li>Em imóvel com garantia, avise a construtora por escrito antes de reparar e guarde algumas placas soltas, com a argamassa no verso.</li>
+</ol>
+</section>
 <section id="causas">
 <h2>Por que o piso estufa ou solta</h2>
 <p>O desplacamento acontece quando as tensões entre a placa, a argamassa e a base superam a resistência da colagem. As causas mais comuns são:</p>
@@ -303,6 +321,11 @@ GUIDES = [
 <section id="reparo">
 <h2>Como reparar sem repetir o problema</h2>
 <p>Retire as placas ocas e uma faixa ao redor, limpe a base, corrija o contrapiso quando necessário e reassente com argamassa adequada ao tipo e ao tamanho da placa, com dupla colagem nas peças grandes. Abra ou refaça as juntas de movimentação no perímetro e nos encontros com pilares, soleiras e mudanças de piso, e preencha com selante flexível. Em área externa, siga a paginação de juntas indicada no projeto ou definida pelo engenheiro.</p>
+</section>
+<section id="juntas">
+<h2>Quando o piso precisa de junta de movimentação</h2>
+<p>A referência da NBR 13753 de 1996 é ter juntas em piso interno com mais de 32 m² ou com um lado acima de 8 m. Em piso externo, o limite cai para 20 m² ou 4 m, porque sol e chuva movimentam mais o revestimento. Uma sala de 5 × 9 m passa nos dois critérios: tem 45 m² e um lado de 9 m. Sem junta, a dilatação se acumula até soltar as placas do meio.</p>
+<p>Os limites estão citados em <a href="https://app.periodikos.com.br/article/587657077f8c9d6e028b4626/pdf/ci-5-4-587657077f8c9d6e028b4626.pdf">artigo técnico da revista Cerâmica Industrial</a>. Confira a edição vigente da norma e o manual do fabricante antes de definir as juntas do reparo.</p>
 </section>
 <section id="responsabilidade">
 <h2>Falha de execução ou de uso?</h2>

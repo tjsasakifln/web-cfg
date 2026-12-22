@@ -22,7 +22,7 @@
   "inventory": {
     "policy": "Every existing route discovered by the bounded slug vocabulary or mapped to the cluster in the canonical service map must have exactly one row below.",
     "discovery": {
-      "exact_paths": ["/medicoes-glosas-obras-publicas/"],
+      "exact_paths": ["/conteudos/auditoria-contrato-obra-publica-mensal/", "/medicoes-glosas-obras-publicas/"],
       "path_tokens": [
         "medicao",
         "medicoes",
@@ -34,7 +34,7 @@
       "service_map": "data/organic/content-service-map.json",
       "service_map_cluster_id": "medicoes-pagamentos"
     },
-    "expected_existing_routes": 20,
+    "expected_existing_routes": 21,
     "success_metric": "100% classified routes; page count is not success"
   },
   "mutation_policy": {
@@ -201,6 +201,15 @@
       "negative_queries": ["medição por evento obra pública", "medição por evento ou quantitativo", "glosa de medição obra pública"],
       "canonical_owner": "/conteudos/criterio-de-medicao-nao-previsto-contrato/",
       "owner_rule": "Own the per-item quantification rule and its unilateral change; the event-versus-quantity model comparison stays with medicao-por-evento."
+    },
+    {
+      "id": "boletim_medicao_obra_publica",
+      "stage": "INFORMATIONAL",
+      "job": "Montar o boletim de medição mensal de um contrato público e conferir quantidades, retenções e saldo antes de enviar ao fiscal.",
+      "representative_queries": ["boletim de medição obra pública", "modelo boletim de medição obra pública", "planilha de medição de obra pública"],
+      "negative_queries": ["boletim de medição obra privada", "glosa de medição obra pública", "critério de medição obra pública"],
+      "canonical_owner": "/conteudos/auditoria-contrato-obra-publica-mensal/",
+      "owner_rule": "Own the public-contract measurement bulletin and its monthly check; the private-works bulletin stays with boletim-medicao-obra-privada and glosa disputes with the pillar."
     },
     {
       "id": "boletim_medicao_obra_privada",
@@ -370,6 +379,14 @@
       "protected_by": {"issue": 128, "mutation_allowed": false, "not_before": "2026-09-16"}
     },
     {
+      "path": "/conteudos/auditoria-contrato-obra-publica-mensal/",
+      "status": "INDEXABLE",
+      "intent_roles": [{"intent_id": "boletim_medicao_obra_publica", "role": "OWNER"}],
+      "semantic_bridge": {"mode": "INFORMATIONAL_TO_SERVICE", "destination": "/medicoes-glosas-obras-publicas/", "rule": "Show how to build and check the monthly bulletin first, then offer a contextual route to the service pillar."},
+      "decision": "Own the public-works measurement bulletin query after the 2026-12-21 rewrite (noindex lote B); moved from contract management to the measurement cluster.",
+      "rollback": "Restore the previous RETAIN_NOINDEX row and robots for this URL only if qualified Brazilian impressions move to a worse route."
+    },
+    {
       "path": "/conteudos/boletim-medicao-obra-privada/",
       "status": "INDEXABLE",
       "intent_roles": [{"intent_id": "boletim_medicao_obra_privada", "role": "OWNER"}],
@@ -453,7 +470,7 @@
       "source": "seo/gsc-2026-08-24/search-analytics-redacted.json",
       "window": {"start": "2026-07-24", "end": "2026-08-20", "provider_max_date": "2026-08-18"},
       "dimensions": ["date", "query_hash", "page", "country", "device"],
-      "returned_cluster_set": {"rows": 0, "clicks": 0, "impressions": 0},
+      "returned_cluster_set": {"rows": 1, "clicks": 0, "impressions": 1},
       "missing_row_semantics": "UNKNOWN_NOT_ZERO",
       "limitation": "Search Analytics returns top rows only; no cluster row in the returned set is not an exhaustive zero."
     },

@@ -28,6 +28,7 @@ def published(g: dict) -> tuple[str, str]:
     """Data de publicação do guia: a da onda, quando declarada, ou a original de 05/12."""
     return g.get("published", PUBLISHED), g.get("published_label", PUBLISHED_LABEL)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from related_guide_links import merge as related_links  # noqa: E402
 from search_gap_common import WHATSAPP, cta  # noqa: E402
 
 
@@ -377,7 +378,7 @@ def build(template: str, g: dict) -> str:
         + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n</article>'
     )
     sub(r'<article class="article-main">.*?</article>', article, count=1)
-    aside_links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in g["aside"])
+    aside_links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in related_links(slug, g["aside"]))
     sub(r'<div class="aside-card aside-compact">.*?</div>',
         f'<div class="aside-card aside-compact"><h2>Veja também</h2>{aside_links}</div>', count=1)
     return out

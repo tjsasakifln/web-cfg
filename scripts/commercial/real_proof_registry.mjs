@@ -18,7 +18,8 @@ const LD_RE = /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?
 const TITLE_RE = /<title>([\s\S]*?)<\/title>/i;
 const H1_RE = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i;
 const PROOF_STATE_RE = /<section\b[^>]*\bdata-proof-state=["']([^"']+)["'][^>]*>([\s\S]*?)<\/section>/i;
-const RESULT_VERBS = /\b(economizou|recuperou|reduziu|aumentou|cresceu|gerou|ganhou|venceu|evitou|recebeu|obteve|conquistou|poupou|melhorou)\b/i;
+// "A vigência venceu" fala de prazo expirado, não de vitória de cliente.
+const RESULT_VERBS = /\b(economizou|recuperou|reduziu|aumentou|cresceu|gerou|ganhou|(?<!\b(?:vig[eê]ncia|prazo|certid[aã]o|garantia)\s)venceu|evitou|recebeu|obteve|conquistou|poupou|melhorou)\b/i;
 const RESULT_DIMENSION = /\b(economia|redu[cç][aã]o|aumento|crescimento|ganho|recupera[cç][aã]o|retorno|receita|margem|prazo|custo|valor)\b/i;
 const RESULT_QUANTITY_OR_COMPARISON = /R\$\s*\d[\d.,]*|\d[\d.,]*\s*(?:%|(?:reais|mil|milh(?:a|ã)o|dias?|meses?|pontos?)\b)|\b(maior|menor|melhor|pior|acima|abaixo)\b/i;
 const CLIENT_SUBJECT = /\b(cliente|construtora|empresa)\b|\b(?:a|uma)\s+contratada\b|\b(?:o|um)\s+contratante\b/i;

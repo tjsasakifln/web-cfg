@@ -469,9 +469,7 @@
       {
         "route": "/conteudos/documentos-reequilibrio-obra-publica/",
         "reason": "article-template representative that preserves the #253 responsive-image regression gate",
-        "image_gate": true,
-        "seo_exempt": true,
-        "seo_exempt_reason": "intentional noindex,follow editorial review surface"
+        "image_gate": true
       }
     ]
   },

@@ -1691,6 +1691,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Rewrite orçamento cluster content pages.")
     parser.add_argument("--slug", action="append", choices=sorted(HANDLERS))
     args = parser.parse_args(argv)
+    from scripts.site.related_guide_links import apply as apply_related_links
+
     handlers = (
         ((slug, HANDLERS[slug]) for slug in args.slug)
         if args.slug
@@ -1699,7 +1701,7 @@ def main(argv: list[str] | None = None) -> int:
     for slug, handler in handlers:
         path = ROOT / "conteudos" / slug / "index.html"
         original = path.read_text(encoding="utf-8")
-        updated = handler(original)
+        updated = apply_related_links(handler(original), slug)
         if 'id="exemplo-calculo"' not in updated:
             raise SystemExit(f"{slug}: missing worked example")
         if "wa.me/5548988344559" not in updated:

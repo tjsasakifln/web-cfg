@@ -163,13 +163,14 @@ def test_editorial_pages_render_with_their_declared_canonical():
             assert LIMIT_DONOR not in html
 
 
-def test_error_project_page_is_not_redirected_and_stays_noindex_when_present():
+def test_error_project_page_is_not_redirected_and_keeps_its_own_canonical():
     assert ERROR_PROJECT not in redirect_rules()
     old_html = ROOT / ERROR_PROJECT.strip("/") / "index.html"
     if old_html.exists():
         html = old_html.read_text(encoding="utf-8", errors="replace")
         tokens = robots_tokens(html)
-        assert {"noindex", "follow"} <= tokens
+        # Reescrita com intenção própria e liberada pelo dono em 2026-12-21 (lote B).
+        assert {"index", "follow"} <= tokens and "noindex" not in tokens
         canonical = re.search(
             r'<link[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\']canonical["\']',
             html,
@@ -179,13 +180,8 @@ def test_error_project_page_is_not_redirected_and_stays_noindex_when_present():
             html,
             re.I,
         )
-        if canonical:
-            # Self-canonical with noindex is coherent; do not point to a competing indexable page.
-            assert ERROR_PROJECT.rstrip("/") in canonical.group(1)
-        for surface in public_surface_paths():
-            text = surface.read_text(encoding="utf-8", errors="replace")
-            if surface.name in {"feed.xml", "sitemap.xml", "sitemap-editorial.xml"}:
-                assert ERROR_PROJECT not in text
+        assert canonical and canonical.group(1) == f"https://confenge.com.br{ERROR_PROJECT}"
+        assert ERROR_PROJECT in (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 
 
 def test_force_noindex_superseded_pages_updates_artifact():

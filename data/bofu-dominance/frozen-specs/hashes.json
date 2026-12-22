@@ -1,9 +1,9 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "39a0ab48e9639f7123fb1202c512bd184c12c81a",
-  "recaptured_at": "2026-12-20T17:00:00Z",
-  "recapture_reason": "Calculadora de empuxo em /conteudos/muro-de-arrimo-calculo/ (pedido do fundador de 20/12/2026): o lastmod da rota passa a 2026-12-20 no sitemap.xml e o sitemap-index.xml acompanha a data máxima. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+  "baseline_commit": "5aa96845f1764d06c5e6cfe5c481357b9f33ece2",
+  "recaptured_at": "2026-12-22T00:14:48Z",
+  "recapture_reason": "34 artigos reescritos saem do noindex (pedido do fundador de 21/12/2026): entram no sitemap.xml e no sitemap.txt, e o sitemap-index.xml acompanha a data máxima. Nenhuma URL sai e nenhum pilar protegido é alterado.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
@@ -25,14 +25,14 @@
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
     "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
-    "sitemap.xml": "4d66fbca258bb3535980e1ef834764e32880ce40cb72840de0207ad6fb869d71",
-    "sitemap.txt": "c066922f78010a5ff6eacd09c6a5ef0d51534b0faec7cbb0e2a68632e6089f21",
-    "sitemap-index.xml": "573c6e473c8b2a8eeecb88235446f59175705a2abf808259fd48e4586b2616d2",
+    "sitemap.xml": "00ed5f5354d35ac4b928f810e94f12fdc8c7700b74887a06b9b8ab5ce7110e4f",
+    "sitemap.txt": "3a94ca486c3b92015970e4a862a5de92cded6c090af24b15d02b841fdb825f19",
+    "sitemap-index.xml": "64c143d1f06787ccf8cf3ace0739cbbf001776d9fb72e5c52f213ddaba3d3d99",
     "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
     "js/modules/analytics.js": "9f56631c8501a7654a5fe116b5414694ff6f761dfa3ff337d3d17ac91666a877"
   },
-  "previous_baseline_commit": "5cb7bc874753614ce299ec75e034ec92161e334e",
+  "previous_baseline_commit": "0a8747f96de716f90f8934e926a919ab117ed645",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -6205,33 +6205,205 @@
         ],
         "human_review_claimed": false
       }
+    },
+    {
+      "baseline_commit": "39a0ab48e9639f7123fb1202c512bd184c12c81a",
+      "recaptured_at": "2026-12-20T17:00:00Z",
+      "recapture_reason": "Calculadora de empuxo em /conteudos/muro-de-arrimo-calculo/ (pedido do fundador de 20/12/2026): o lastmod da rota passa a 2026-12-20 no sitemap.xml e o sitemap-index.xml acompanha a data máxima. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "4d66fbca258bb3535980e1ef834764e32880ce40cb72840de0207ad6fb869d71",
+        "sitemap.txt": "c066922f78010a5ff6eacd09c6a5ef0d51534b0faec7cbb0e2a68632e6089f21",
+        "sitemap-index.xml": "573c6e473c8b2a8eeecb88235446f59175705a2abf808259fd48e4586b2616d2",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "9f56631c8501a7654a5fe116b5414694ff6f761dfa3ff337d3d17ac91666a877"
+      },
+      "previous_baseline_commit": "5cb7bc874753614ce299ec75e034ec92161e334e",
+      "recapture_evidence": {
+        "kind": "retaining-wall-calculator-lastmod",
+        "base_commit": "306586f24019c8c86fb6ee0688dc80177c9c6c43",
+        "source_commit": "39a0ab48e9639f7123fb1202c512bd184c12c81a",
+        "decision_record": "docs/campaigns/2026-12-20-calculadora-muro-arrimo.md",
+        "changed_protected_paths": [
+          "sitemap-index.xml",
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "02ec93100b34aa4c5d45e1f8d0684d8d82bcd0458515272fb7038ea88ac4af81",
+            "current": "4d66fbca258bb3535980e1ef834764e32880ce40cb72840de0207ad6fb869d71"
+          },
+          "sitemap-index.xml": {
+            "previous": "47481082a4f622d77b2310d486e7e42e97c873351b03feca8f5f5a9fae8fa88c",
+            "current": "573c6e473c8b2a8eeecb88235446f59175705a2abf808259fd48e4586b2616d2"
+          }
+        },
+        "page_lastmod_changes": {
+          "https://confenge.com.br/conteudos/muro-de-arrimo-calculo/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-20"
+          }
+        },
+        "human_review_claimed": false
+      }
+    },
+    {
+      "baseline_commit": "0a8747f96de716f90f8934e926a919ab117ed645",
+      "recaptured_at": "2026-12-21T22:31:00Z",
+      "recapture_reason": "Seis guias reforçados e calculadora de traço (pedido do fundador de 21/12/2026): o lastmod dessas rotas passa a 2026-12-21 no sitemap.xml e o sitemap-index.xml acompanha a data máxima. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77",
+        "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "c9a77d2b27a4577bdc3c3f4f766acc1d8a570e649207350d2bcb7406a27eebc8",
+        "sitemap.txt": "c066922f78010a5ff6eacd09c6a5ef0d51534b0faec7cbb0e2a68632e6089f21",
+        "sitemap-index.xml": "64c143d1f06787ccf8cf3ace0739cbbf001776d9fb72e5c52f213ddaba3d3d99",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "9f56631c8501a7654a5fe116b5414694ff6f761dfa3ff337d3d17ac91666a877"
+      },
+      "recapture_evidence": {
+        "kind": "organic-guides-lastmod",
+        "base_commit": "ab1336c09955c2e7ffb1cb8ea6b2997a052f550e",
+        "source_commit": "0a8747f96de716f90f8934e926a919ab117ed645",
+        "decision_record": "docs/campaigns/2026-12-21-salto-organico.md",
+        "changed_protected_paths": [
+          "sitemap-index.xml",
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "4d66fbca258bb3535980e1ef834764e32880ce40cb72840de0207ad6fb869d71",
+            "current": "c9a77d2b27a4577bdc3c3f4f766acc1d8a570e649207350d2bcb7406a27eebc8"
+          },
+          "sitemap-index.xml": {
+            "previous": "573c6e473c8b2a8eeecb88235446f59175705a2abf808259fd48e4586b2616d2",
+            "current": "64c143d1f06787ccf8cf3ace0739cbbf001776d9fb72e5c52f213ddaba3d3d99"
+          }
+        },
+        "page_lastmod_changes": {
+          "https://confenge.com.br/conteudos/aterramento-eletrico-tn-tt/": {
+            "previous": "2026-12-08",
+            "current": "2026-12-21"
+          },
+          "https://confenge.com.br/conteudos/como-ler-projeto-estrutural/": {
+            "previous": "2026-12-07",
+            "current": "2026-12-21"
+          },
+          "https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/": {
+            "previous": "2026-12-07",
+            "current": "2026-12-21"
+          },
+          "https://confenge.com.br/conteudos/piso-ceramico-soltando/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-21"
+          },
+          "https://confenge.com.br/conteudos/taxa-de-aco-concreto-armado/": {
+            "previous": "2026-12-05",
+            "current": "2026-12-21"
+          },
+          "https://confenge.com.br/conteudos/traco-de-concreto/": {
+            "previous": "2026-12-07",
+            "current": "2026-12-21"
+          }
+        },
+        "human_review_claimed": false
+      }
     }
   ],
   "recapture_evidence": {
-    "kind": "retaining-wall-calculator-lastmod",
-    "base_commit": "306586f24019c8c86fb6ee0688dc80177c9c6c43",
-    "source_commit": "39a0ab48e9639f7123fb1202c512bd184c12c81a",
-    "decision_record": "docs/campaigns/2026-12-20-calculadora-muro-arrimo.md",
+    "kind": "organic-guides-release",
+    "base_commit": "0a8747f96de716f90f8934e926a919ab117ed645",
+    "source_commit": "5aa96845f1764d06c5e6cfe5c481357b9f33ece2",
+    "decision_record": "docs/campaigns/2026-12-21-salto-organico.md",
     "changed_protected_paths": [
-      "sitemap-index.xml",
+      "sitemap.txt",
       "sitemap.xml"
     ],
     "changed_protected_hashes": {
       "sitemap.xml": {
-        "previous": "02ec93100b34aa4c5d45e1f8d0684d8d82bcd0458515272fb7038ea88ac4af81",
-        "current": "4d66fbca258bb3535980e1ef834764e32880ce40cb72840de0207ad6fb869d71"
+        "previous": "c9a77d2b27a4577bdc3c3f4f766acc1d8a570e649207350d2bcb7406a27eebc8",
+        "current": "00ed5f5354d35ac4b928f810e94f12fdc8c7700b74887a06b9b8ab5ce7110e4f"
       },
-      "sitemap-index.xml": {
-        "previous": "47481082a4f622d77b2310d486e7e42e97c873351b03feca8f5f5a9fae8fa88c",
-        "current": "573c6e473c8b2a8eeecb88235446f59175705a2abf808259fd48e4586b2616d2"
+      "sitemap.txt": {
+        "previous": "c066922f78010a5ff6eacd09c6a5ef0d51534b0faec7cbb0e2a68632e6089f21",
+        "current": "3a94ca486c3b92015970e4a862a5de92cded6c090af24b15d02b841fdb825f19"
       }
     },
-    "page_lastmod_changes": {
-      "https://confenge.com.br/conteudos/muro-de-arrimo-calculo/": {
-        "previous": "2026-12-05",
-        "current": "2026-12-20"
-      }
-    },
+    "added_urls": [
+      "https://confenge.com.br/conteudos/administracao-local-prolongada-obra-publica/",
+      "https://confenge.com.br/conteudos/analise-edital-obra-publica-construtora/",
+      "https://confenge.com.br/conteudos/ata-reuniao-ordem-servico-obra-publica/",
+      "https://confenge.com.br/conteudos/atraso-projeto-executivo-obra-publica/",
+      "https://confenge.com.br/conteudos/auditoria-contrato-obra-publica-mensal/",
+      "https://confenge.com.br/conteudos/clausula-matriz-risco-abusiva-edital/",
+      "https://confenge.com.br/conteudos/compensacao-acrescimo-supressao-aditivo/",
+      "https://confenge.com.br/conteudos/comunicacao-fiscal-contrato-obra-publica/",
+      "https://confenge.com.br/conteudos/consorcio-subcontratacao-obra-publica/",
+      "https://confenge.com.br/conteudos/controle-mudancas-obra-publica/",
+      "https://confenge.com.br/conteudos/curva-abc-reequilibrio-contrato/",
+      "https://confenge.com.br/conteudos/demora-decisao-administracao-contrato-obra/",
+      "https://confenge.com.br/conteudos/documentos-reequilibrio-obra-publica/",
+      "https://confenge.com.br/conteudos/dosimetria-multa-contrato-administrativo/",
+      "https://confenge.com.br/conteudos/erro-de-projeto-gera-aditivo-obra-publica/",
+      "https://confenge.com.br/conteudos/evento-previsivel-consequencias-incalculaveis-reequilibrio/",
+      "https://confenge.com.br/conteudos/extincao-contrato-obra-publica-pelo-contratado/",
+      "https://confenge.com.br/conteudos/interferencia-concessionaria-obra-publica-atraso/",
+      "https://confenge.com.br/conteudos/manutencao-habilitacao-contrato-publico/",
+      "https://confenge.com.br/conteudos/mudanca-metodo-construtivo-obra-publica-aditivo/",
+      "https://confenge.com.br/conteudos/multa-atraso-parcial-contrato-publico/",
+      "https://confenge.com.br/conteudos/ordem-paralisacao-obra-publica-custos/",
+      "https://confenge.com.br/conteudos/pedido-de-reequilibrio-negado/",
+      "https://confenge.com.br/conteudos/pedido-prorrogacao-prazo-antes-vencimento/",
+      "https://confenge.com.br/conteudos/plano-recuperacao-obra-atrasada/",
+      "https://confenge.com.br/conteudos/pleito-tecnico-obra-publica/",
+      "https://confenge.com.br/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",
+      "https://confenge.com.br/conteudos/reequilibrio-antes-da-prorrogacao-contrato/",
+      "https://confenge.com.br/conteudos/reprogramacao-cronograma-obra-publica/",
+      "https://confenge.com.br/conteudos/servico-executado-sem-termo-aditivo/",
+      "https://confenge.com.br/conteudos/servico-nao-previsto-na-planilha-obra-publica/",
+      "https://confenge.com.br/conteudos/subcontratacao-obra-publica-autorizacao/",
+      "https://confenge.com.br/conteudos/troca-responsavel-tecnico-contrato-publico/",
+      "https://confenge.com.br/conteudos/visita-tecnica-licitacao-obra-publica/"
+    ],
+    "page_lastmod_changes": {},
     "human_review_claimed": false
   }
 }

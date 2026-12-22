@@ -53,6 +53,7 @@ const expectedRoutes = new Set([
   "/conteudos/calculadora-de-tijolos-por-m2/",
   "/conteudos/muro-de-arrimo-calculo/",
   "/conteudos/sinapi-desonerado-nao-desonerado/",
+  "/conteudos/traco-de-concreto/",
   "/ferramentas/analises-de-obra/",
   "/ferramentas/caminho-critico-obra/",
   "/ferramentas/calculadora-de-beiral/",

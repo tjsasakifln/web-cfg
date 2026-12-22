@@ -242,14 +242,24 @@ GUIDES = [
         "theme": "Instalações elétricas",
         "stage": "antes",
         "reason": "Grupo aterramento da pesquisa Antares de 07/12/2026 (24 sugestões sem página: TN-S, TN-C-S, TT, haste, fio terra, neutro e terra); entrega os esquemas e o dimensionamento do condutor de proteção pela NBR 5410 e leva ao projeto elétrico.",
-        "title": "Aterramento elétrico: esquemas TN e TT e o fio terra",
-        "h1": "Aterramento elétrico: esquemas TN-S, TN-C-S e TT, condutor de proteção e haste",
-        "description": "Aterramento elétrico pela NBR 5410: esquemas TN-S, TN-C, TN-C-S, TT e IT, seção do fio terra, eletrodo nas fundações e atuação do DR no esquema TT.",
+        "title": "Esquema de aterramento TN-S, TN-C-S e TT: diferenças",
+        "h1": "Esquema de aterramento: diferenças entre TN-S, TN-C-S e TT, fio terra e haste",
+        "description": "Compare os esquemas de aterramento TN-S, TN-C-S e TT da NBR 5410, veja qual a casa costuma usar, a bitola do fio terra e por que o DR é indispensável no TT.",
+        "modified": "2026-12-21",
+        "modified_label": "21 de dezembro de 2026",
         "image": "/assets/tool-showcase/diagrama-unifilar.jpg",
         "image_alt": "Ilustração da ferramenta de diagrama unifilar da CONFENGE",
         "search": "aterramento elétrico residencial esquema tn-s tn-c tn-c-s tt it nbr 5410 como fazer aterramento haste de aterramento quantas hastes fio terra bitola neutro e terra juntos pode ligar terra no neutro resistência de aterramento dr não funciona sem terra tomada três pinos",
-        "toc": [("letras", "O que as letras dizem"), ("esquemas", "Os esquemas"), ("casa", "Qual a casa usa"), ("condutor", "Seção do fio terra"), ("eletrodo", "Eletrodo e equipotencialização"), ("tt", "TT e o DR"), ("erros", "Erros comuns"), ("fontes", "Fontes")],
+        "toc": [("diferenca", "A diferença"), ("letras", "O que as letras dizem"), ("esquemas", "Os esquemas"), ("casa", "Qual a casa usa"), ("condutor", "Seção do fio terra"), ("eletrodo", "Eletrodo e equipotencialização"), ("tt", "TT e o DR"), ("erros", "Erros comuns"), ("fontes", "Fontes")],
         "body": f"""
+<section id="diferenca">
+<h2>A diferença em três linhas</h2>
+<ul>
+<li><strong>TN-S:</strong> neutro e terra saem do mesmo ponto aterrado e seguem em fios separados por toda a instalação.</li>
+<li><strong>TN-C-S:</strong> neutro e terra chegam juntos em um condutor só, o PEN, e se separam na entrada. Dali em diante, funciona como TN-S.</li>
+<li><strong>TT:</strong> o terra da casa tem eletrodo próprio, sem ligação com o neutro da concessionária. O DR faz o desligamento.</li>
+</ul>
+</section>
 <section id="letras">
 <h2>O que as letras dizem</h2>
 <p>A NBR 5410 classifica a instalação pelo esquema de aterramento, escrito com duas ou três letras:</p>

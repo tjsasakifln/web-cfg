@@ -742,7 +742,8 @@
         "avaliacao-imoveis-urbanos/inferencia/app.mjs",
         "ferramentas/gerador-etp/etp.mjs",
         "assets/js/tool-credits.mjs",
-        "assets/modelos/muro-arrimo.mjs"
+        "assets/modelos/muro-arrimo.mjs",
+        "assets/modelos/traco-concreto.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -1103,7 +1104,8 @@
         "assets/market-radar/radar.mjs",
         "avaliacao-imoveis-urbanos/inferencia/app.mjs",
         "ferramentas/gerador-etp/etp.mjs",
-        "assets/modelos/muro-arrimo.mjs"
+        "assets/modelos/muro-arrimo.mjs",
+        "assets/modelos/traco-concreto.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
