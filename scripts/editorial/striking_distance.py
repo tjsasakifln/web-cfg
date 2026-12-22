@@ -17,7 +17,16 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 DECISIONS_PATH = ROOT / "data" / "editorial" / "striking-distance-noindex.v1.json"
 ALLOWED = frozenset({"REWRITE_THEN_INDEX", "KEEP_NOINDEX", "CONSOLIDATE"})
-CANARY_CAP = 1
+# O dono encerrou em 2026-12-21 a trava da issue 127 para a página de vigência e
+# execução. O teto subiu de uma para duas páginas; a terceira segue retida.
+CANARY_CAP = 2
+OWNER_DELEGATED_BASIS = "owner-delegated review 2026-08-29"
+# Decisão posterior do dono vale só para a rota que ele nomeou.
+OWNER_ROUTE_BASES = {
+    "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/": (
+        "owner decision 2026-12-21: encerrar a trava da issue 127"
+    ),
+}
 APPROVAL_TYPES = frozenset({"NAMED_HUMAN_APPROVAL", "OWNER_DELEGATED_APPROVAL"})
 REQUIRED_OWNER_DELEGATED_REVIEWS = frozenset(
     {
@@ -33,7 +42,7 @@ REQUIRED_OWNER_DELEGATED_REVIEWS = frozenset(
 def load_decisions(path: Path | None = None) -> dict[str, Any]:
     data = json.loads((path or DECISIONS_PATH).read_text(encoding="utf-8"))
     if data.get("canary_cap") != CANARY_CAP:
-        raise ValueError("canary_cap must be 1")
+        raise ValueError(f"canary_cap must be {CANARY_CAP}")
     return data
 
 
@@ -158,7 +167,10 @@ def approval_errors(row: dict[str, Any], root: Path | None = None) -> list[str]:
     if approval_type == "OWNER_DELEGATED_APPROVAL":
         if approval.get("decision_authority") != "owner / Tiago Sasaki":
             errors.append("owner_delegated_decision_authority_mismatch")
-        if approval.get("approval_basis") != "owner-delegated review 2026-08-29":
+        expected_basis = OWNER_ROUTE_BASES.get(
+            str(row.get("path") or ""), OWNER_DELEGATED_BASIS
+        )
+        if approval.get("approval_basis") != expected_basis:
             errors.append("owner_delegated_basis_mismatch")
         if approval.get("manual_human_review") is not False:
             errors.append("owner_delegated_must_not_claim_manual_human_review")
@@ -179,7 +191,7 @@ def approval_errors(row: dict[str, Any], root: Path | None = None) -> list[str]:
 
 
 def may_flip_index(row: dict[str, Any], root: Path | None = None) -> bool:
-    """Only the rewritten canary with a valid hash-bound approval may be indexed."""
+    """Only a rewritten canary with a valid hash-bound approval may be indexed."""
     if row.get("decision") != "REWRITE_THEN_INDEX":
         return False
     if row.get("canary") is not True:
@@ -227,7 +239,7 @@ def evaluate_striking_distance(
             if not live_noindex:
                 fails.append(f"canary_indexed_before_approve:{row.get('path')}")
     if len(indexed_live) > CANARY_CAP:
-        fails.append("more_than_one_indexed")
+        fails.append("indexed_over_cap")
     return {
         "schema_version": "striking-distance-gate-v1",
         "ok": not fails,

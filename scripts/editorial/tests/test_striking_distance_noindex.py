@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.editorial.striking_distance import (
     DECISIONS_PATH,
+    OWNER_ROUTE_BASES,
     approval_errors,
     approval_payload_hash,
     evaluate_striking_distance,
@@ -63,35 +64,44 @@ def _delegated_row(tmp_path: Path) -> dict:
     return row
 
 
-def test_committed_decisions_release_only_the_approved_rain_canary():
+def test_committed_decisions_release_only_the_two_approved_pages():
     data = load_decisions()
-    assert data["canary_cap"] == 1
+    assert data["canary_cap"] == 2
     report = evaluate_striking_distance(data=data)
     assert report["ok"], report["fails"]
-    target = "/conteudos/chuva-prorrogacao-prazo-obra-publica/"
-    assert report["indexed_live"] == [target]
-    assert report["decisions"]["/conteudos/chuva-prorrogacao-prazo-obra-publica/"] == (
-        "REWRITE_THEN_INDEX"
-    )
+    released = [
+        "/conteudos/chuva-prorrogacao-prazo-obra-publica/",
+        "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",
+    ]
+    assert report["indexed_live"] == released
+    for target in released:
+        assert report["decisions"][target] == "REWRITE_THEN_INDEX"
     assert report["decisions"]["/conteudos/aditivo-qualitativo-quantitativo/"] == (
         "KEEP_NOINDEX"
     )
-    assert report["decisions"][
-        "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/"
-    ] == "KEEP_NOINDEX"
     rows = {row["path"]: row for row in data["urls"]}
-    target_html = (ROOT / rows[target]["html"]).read_text(encoding="utf-8")
-    assert is_noindex(target_html) is False
-    assert approval_errors(rows[target]) == []
-    assert may_flip_index(rows[target]) is True
-    for path in (
-        "/conteudos/aditivo-qualitativo-quantitativo/",
-        "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",
-    ):
-        row = rows[path]
-        html = (ROOT / row["html"]).read_text(encoding="utf-8")
-        assert is_noindex(html), row["path"]
-        assert may_flip_index(row) is False
+    for target in released:
+        target_html = (ROOT / rows[target]["html"]).read_text(encoding="utf-8")
+        assert is_noindex(target_html) is False
+        assert approval_errors(rows[target]) == []
+        assert may_flip_index(rows[target]) is True
+        approval = rows[target]["approval"]
+        assert approval["material_author"] != approval["reviewer_executor"]
+        assert approval["manual_human_review"] is False
+    held = rows["/conteudos/aditivo-qualitativo-quantitativo/"]
+    assert is_noindex((ROOT / held["html"]).read_text(encoding="utf-8"))
+    assert may_flip_index(held) is False
+
+
+def test_owner_route_release_does_not_extend_to_another_page(tmp_path: Path):
+    """A decisão de 21/12/2026 nomeia uma rota; as outras não podem usá-la."""
+    row = _delegated_row(tmp_path)
+    row["approval"]["approval_basis"] = OWNER_ROUTE_BASES[
+        "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/"
+    ]
+    row["approval"]["approval_hash"] = approval_payload_hash(row["approval"])
+    assert "owner_delegated_basis_mismatch" in approval_errors(row, tmp_path)
+    assert may_flip_index(row, tmp_path) is False
 
 
 def test_indexed_canary_without_approve_cli_fails_closed():
@@ -102,7 +112,7 @@ def test_indexed_canary_without_approve_cli_fails_closed():
     assert any("unauthorized_index" in f or "canary_indexed" in f for f in report["fails"])
 
 
-def test_second_canary_exceeds_cap():
+def test_third_canary_exceeds_cap():
     data = copy.deepcopy(load_decisions())
     for row in data["urls"]:
         row["canary"] = True

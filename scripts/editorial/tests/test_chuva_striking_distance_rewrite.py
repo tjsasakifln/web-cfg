@@ -203,15 +203,12 @@ def test_release_has_exact_canonical_and_one_sitemap_membership_only():
         assert absolute not in other.read_text(encoding="utf-8"), other
 
 
-def test_issue_127_sisters_remain_noindex_and_out_of_every_sitemap():
+def test_issue_127_held_sister_remains_noindex_and_out_of_every_sitemap():
     sitemap_text = "\n".join(
         path.read_text(encoding="utf-8")
         for path in [ROOT / "sitemap.xml", ROOT / "sitemap.txt", *ROOT.glob("sitemap-*.xml")]
     )
-    for route in (
-        "/conteudos/aditivo-qualitativo-quantitativo/",
-        "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",
-    ):
+    for route in ("/conteudos/aditivo-qualitativo-quantitativo/",):
         html = (ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert re.search(r'<meta content="noindex,follow" name="robots"\s*/?>', html)
         assert f"https://confenge.com.br{route}" not in sitemap_text

@@ -4,9 +4,9 @@
   "decision_state": "VALIDATE",
   "as_of": "2026-08-19",
   "owner": "tiago.sasaki",
-  "canary_cap": 1,
+  "canary_cap": 2,
   "gsc_export": "seo/gsc-2026-08-09",
-  "note": "Demand is a review signal, not an index warrant. HTML generation is not index permission. A valid hash-bound NAMED_HUMAN_APPROVAL or OWNER_DELEGATED_APPROVAL record is required before the single authorized robots flip.",
+  "note": "Demand is a review signal, not an index warrant. HTML generation is not index permission. A valid hash-bound NAMED_HUMAN_APPROVAL or OWNER_DELEGATED_APPROVAL record is required before each authorized robots flip. On 2026-12-21 the owner ended the issue 127 hold for the vigência page only; the cap went from 1 to 2 and the remaining sister stays held.",
   "urls": [
     {
       "path": "/conteudos/chuva-prorrogacao-prazo-obra-publica/",
@@ -81,8 +81,8 @@
     {
       "path": "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",
       "html": "conteudos/prazo-vigencia-prazo-execucao-contrato-obra/index.html",
-      "decision": "KEEP_NOINDEX",
-      "canary": false,
+      "decision": "REWRITE_THEN_INDEX",
+      "canary": true,
       "owner": "tiago.sasaki",
       "mapped_service": "/atrasos-prorrogacao-obras-publicas/",
       "gsc": {
@@ -91,9 +91,29 @@
         "position": 7.0,
         "sample_quality": "very_low"
       },
-      "reason": "answer_still_generic; vigência vs execução is a distinct job but not the canary. Hold noindex.",
-      "rewrite_complete": false,
-      "approve_cli_indexable": false
+      "reason": "Distinct job: tell contract term from execution term in a scope contract. Rewritten and released after the owner ended the issue 127 hold for this route and an independent review passed on the exact material hash.",
+      "rewrite_complete": true,
+      "approve_cli_indexable": true,
+      "approval": {
+        "approval_type": "OWNER_DELEGATED_APPROVAL",
+        "status": "INDEXABLE",
+        "decision_authority": "owner / Tiago Sasaki",
+        "material_author": "agente da reescrita noindex lote C / 2026-12-21",
+        "reviewer_executor": "revisão adversarial independente / agente revisor do lote C 2026-12-21",
+        "approval_basis": "owner decision 2026-12-21: encerrar a trava da issue 127",
+        "approved_at": "2026-12-21",
+        "manual_human_review": false,
+        "material_hash": "sha256:39d2fee2c7f5092fd24f6b032c20fbe904b97085884495fb820304d0fd564c57",
+        "review_results": {
+          "factual_legal_adversarial": true,
+          "originality_anti_doorway": true,
+          "query_ownership_cannibalization": true,
+          "responsive_js_off_keyboard_accessibility": true,
+          "skeptical_visitor_copy_ux": true
+        },
+        "notes": "Tiago Sasaki encerrou a trava da issue 127 para esta rota em 21/12/2026. O texto foi escrito por agente. Um agente revisor separado reprovou a primeira versão em quatro pontos (critério de serviço contínuo, condição de culpa no art. 115, § 5º, orientação para vigência vencida e momento do encerramento do contrato). Depois das correções, releu a página inteira e aprovou este hash, sem defeito bloqueante. Não houve revisão humana manual. O revisor não testou leitor de tela real, não abriu a Portaria AGU 403/2025 (conferiu a redação vigente da ON 92 na página da AGU) e leu o Acórdão 1674/2014 pelo enunciado transcrito no manual do TCU.",
+        "approval_hash": "sha256:0bcd159dfcdcab8a3891b6042d83f0fb514b58f99a9157091d61a3bda4285614"
+      }
     }
   ]
 }
