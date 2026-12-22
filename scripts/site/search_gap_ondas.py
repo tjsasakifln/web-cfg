@@ -13,6 +13,7 @@ from search_gap_onda8 import GUIDES as ONDA8
 from search_gap_onda9 import GUIDES as ONDA9
 from search_gap_ubersuggest_laudo_pgr import GUIDES as UBERSUGGEST_LAUDO_PGR
 from search_gap_top5_demanda import GUIDES as TOP5_DEMANDA
+from search_gap_demanda_vidiq import GUIDES as DEMANDA_VIDIQ
 
 ONDAS = [
     *ONDA1,
@@ -26,4 +27,5 @@ ONDAS = [
     *ONDA9,
     *UBERSUGGEST_LAUDO_PGR,
     *TOP5_DEMANDA,
+    *DEMANDA_VIDIQ,
 ]

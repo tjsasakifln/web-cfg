@@ -378,6 +378,8 @@ def build(template: str, g: dict) -> str:
         + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n</article>'
     )
     sub(r'<article class="article-main">.*?</article>', article, count=1)
+    # O cartão de guias relacionados do artigo-modelo pertence só a ele.
+    out = re.sub(r'<div class="aside-card aside-compact" data-related-guides="1">.*?</div>', "", out, flags=re.S)
     aside_links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in related_links(slug, g["aside"]))
     sub(r'<div class="aside-card aside-compact">.*?</div>',
         f'<div class="aside-card aside-compact"><h2>Veja também</h2>{aside_links}</div>', count=1)

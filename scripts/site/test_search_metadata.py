@@ -60,7 +60,7 @@ class DirectoryLinks(HTMLParser):
 
 def test_all_approved_sources_are_stable_and_assets_exist():
     result = sm.synchronize(sm.ROOT)
-    assert result == {"ok": True, "checked": 81, "audited_indexable": 390, "changed": [], "errors": []}
+    assert result == {"ok": True, "checked": 81, "audited_indexable": 401, "changed": [], "errors": []}
     for route in sm.policy()["routes"]:
         source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert sm.normalize_metadata_html(source, route) == source, route
@@ -74,6 +74,17 @@ def test_all_approved_sources_are_stable_and_assets_exist():
     ("nr-18-guarda-corpo", "sst", "/pgr-documentacao-sst-obras/#contato-obra"),
     ("nr-1-inventario-de-riscos", "sst", "/elaboracao-pgr/#contato-pgr"),
     ("nr-15-insalubridade", "sst", "/assistencia-tecnica-pericia-trabalhista/#contato-assistencia-tecnica-pericia-trabalhista"),
+    ("ltcat-o-que-e", "sst", "/seguranca-trabalho-apoio-tecnico/#contato-sst"),
+    ("nr-16-periculosidade", "sst", "/assistencia-tecnica-pericia-trabalhista/#contato-assistencia-tecnica-pericia-trabalhista"),
+    ("avcb-clcb-o-que-e", "obra", "/projeto-prevencao-incendio/#contato-projetos"),
+    ("hidrante-de-incendio", "obra", "/projeto-prevencao-incendio/#contato-projetos"),
+    ("laudo-spda", "obra", "/projeto-spda/#contato-projetos"),
+    ("nbr-9050-acessibilidade", "obra", "/revisao-tecnica-projetos-engenharia/#contato-revisao"),
+    ("tipos-de-laje", "obra", "/projeto-estrutural-concreto-armado/#contato-projetos"),
+    ("laje-nervurada", "obra", "/projeto-estrutural-concreto-armado/#contato-projetos"),
+    ("sapata-de-fundacao", "obra", "/projeto-de-fundacoes/#contato-projetos"),
+    ("junta-de-dilatacao", "obra", "/projeto-estrutural-concreto-armado/#contato-projetos"),
+    ("projeto-as-built", "obra", "/inspecao-diagnostico-edificacoes/#contato-inspecao"),
 ])
 def test_ubersuggest_guides_have_unique_anchors_and_service_contact(slug, journey, contact):
     source = (sm.ROOT / "conteudos" / slug / "index.html").read_text(encoding="utf-8")
