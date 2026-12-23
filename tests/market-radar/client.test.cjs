@@ -65,3 +65,51 @@ test("worker crash rejects pending request and enters bounded backoff", async ()
   assert.equal(backoff.code, "worker_backoff");
   client.stop();
 });
+
+test("whoever arrives during the first snapshot load waits for it instead of failing", async (t) => {
+  const client = createClient({ workerFile, timeoutMs: 1000, bootTimeoutMs: 5000, enqueueTimeoutMs: 800, loadingEnqueueTimeoutMs: 4000 });
+  t.after(() => client.stop());
+  const first = client.request("rollover", "x", { loadMs: 1500 });
+  const second = client.request("ok", "x");
+  assert.deepEqual(await first, { action: "rollover" });
+  assert.deepEqual(await second, { action: "ok" });
+});
+
+test("the wait for a snapshot load is bounded and leaves room for the query", async (t) => {
+  const client = createClient({ workerFile, timeoutMs: 1000, bootTimeoutMs: 5000, enqueueTimeoutMs: 800, loadingEnqueueTimeoutMs: 1000 });
+  t.after(() => client.stop());
+  const first = client.request("rollover", "x", { loadMs: 1800 });
+  await assert.rejects(client.request("ok", "x"), { code: "queue_timeout" });
+  assert.deepEqual(await first, { action: "rollover" });
+  const { LOADING_QUEUE_TIMEOUT_MS, TIMEOUT_MS, HANDLER_TIMEOUT_MS } = require("../../netlify/functions/lib/market-radar-client.cjs");
+  assert.ok(LOADING_QUEUE_TIMEOUT_MS + TIMEOUT_MS < HANDLER_TIMEOUT_MS);
+});
+
+test("a visitor who gives up does not discard the snapshot verification (503 of 2026-12-23)", async (t) => {
+  const client = createClient({ workerFile, timeoutMs: 400, bootTimeoutMs: 600, enqueueTimeoutMs: 1000, loadingEnqueueTimeoutMs: 3000 });
+  t.after(() => client.stop());
+  await assert.rejects(client.request("rollover", "x", { loadMs: 1200 }), { code: "snapshot_load_timeout" });
+  assert.equal(client.pendingCount(), 0);
+  // Same worker, no backoff: the next visitor receives the finished load.
+  assert.deepEqual(await client.request("ok", "x"), { action: "ok" });
+});
+
+test("a verification that never ends is still killed", async (t) => {
+  const client = createClient({ workerFile, timeoutMs: 200, bootTimeoutMs: 300, loadLimitMs: 700, enqueueTimeoutMs: 1000, loadingEnqueueTimeoutMs: 5000, backoffBaseMs: 5000 });
+  t.after(() => client.stop());
+  await assert.rejects(client.request("rollover", "x", { loadMs: 60_000 }), { code: "snapshot_load_timeout" });
+  await assert.rejects(client.request("ok", "x"), { code: "snapshot_load_timeout" });
+  await assert.rejects(client.request("ok", "x"), { code: "worker_backoff" });
+});
+
+test("keeping warm asks for the snapshot at once and again on schedule", async (t) => {
+  const client = createClient({ workerFile, timeoutMs: 500, backoffBaseMs: 1 });
+  t.after(() => client.stop());
+  const cool = client.keepWarm("x", 50);
+  assert.equal(client.pendingCount(), 1);
+  while (client.pendingCount()) await new Promise((resolve) => setImmediate(resolve));
+  const until = Date.now() + 2000;
+  while (!client.pendingCount() && Date.now() < until) await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(client.pendingCount(), 1);
+  cool();
+});

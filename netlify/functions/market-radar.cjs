@@ -4,7 +4,6 @@ const crypto = require("node:crypto");
 const path = require("node:path");
 const client = require("./lib/market-radar-client.cjs");
 
-const DEFAULT_ROOT = "/var/lib/confenge-market-radar";
 const IDS = /^[a-f0-9]{24}$/;
 const UFS = new Set(["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"]);
 const MONTHS = new Set(["3", "6", "12", "24", "all"]);
@@ -31,8 +30,8 @@ function response(statusCode, body, extra = {}, head = false) {
 function rootDirectory() {
   const profile = String(process.env.RUNTIME_PROFILE || "").toLowerCase();
   const production = process.env.NODE_ENV === "production" || profile === "netcup-production";
-  if (production) return DEFAULT_ROOT;
-  return path.resolve(process.env.MARKET_RADAR_DIR || DEFAULT_ROOT);
+  if (production) return client.DEFAULT_ROOT;
+  return path.resolve(process.env.MARKET_RADAR_DIR || client.DEFAULT_ROOT);
 }
 
 function headers(event) {

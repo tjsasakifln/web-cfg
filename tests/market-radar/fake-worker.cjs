@@ -14,7 +14,8 @@ function pump() {
   if (message.action === "crash") throw new Error("intentional crash");
   if (message.action === "hang") return;
   const finish = () => {
-    if (!canceled.delete(message.id)) parentPort.postMessage({ id: message.id, ok: true, value: { action: message.action } });
+    canceled.delete(message.id);
+    parentPort.postMessage({ id: message.id, ok: true, value: { action: message.action } });
     busy = false;
     setImmediate(pump);
   };
