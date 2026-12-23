@@ -119,7 +119,7 @@ async function open(canonicalRoot, pointer, pointerSignature) {
     // integrity-check, before it computes the digest that verifiedFile() has just
     // matched: the same bytes cannot give another answer. Repeating it walked the
     // whole b-tree at random and took 84 s on the 2.3 GB snapshot of 2026-12-23,
-    // so no load could ever finish within its 50 s budget.
+    // so the load kept missing its 50 s budget.
     if (db.prepare("PRAGMA user_version").get().user_version !== 1) throw fail("snapshot_invalid", "Versão SQLite recusada.");
     const required = new Set(["contracts", "contract_search", "metadata"]);
     for (const row of db.prepare("SELECT name FROM sqlite_schema WHERE name IN ('contracts','contract_search','metadata')").all()) required.delete(row.name);
