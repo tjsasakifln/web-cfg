@@ -4,6 +4,8 @@
 
 Decisão do fundador de 10/12/2026, **EXECUTE_NOW**. "Qualquer imóvel urbano no Brasil por R$599 incluindo Laudo e ART com entrega em 10 dias úteis." A agenda é confirmada via WhatsApp, onde são solicitados os documentos necessários. A página comunica prazo a partir do início confirmado, depois do recebimento da documentação. Antes do aceite, confirmar condições de campo, responsável e habilitação na jurisdição. Não afirmar aceitação automática por terceiros nem prometer preço variável, venda automática ou modalidade de vistoria.
 
+**Atualização de preço, 23/12/2026, EXECUTE_NOW.** O fundador reajustou o valor de R$ 599 para **R$ 899 por imóvel**. Laudo e ART incluídos, prazo de 10 dias úteis, cobertura nacional e agenda pelo WhatsApp seguem iguais. O reajuste não altera o relatório de licitações, que é outra oferta e continua em R$ 599, nem valida margem ou autoriza checkout.
+
 - Frente Inbound Engine, com distribuição e receita como alavancas. A oportunidade qualificada é de `property_valuation`, com imóvel urbano, município, finalidade e condições de agenda reconhecidas. Abrir o WhatsApp não é oportunidade recebida.
 - A rota comercial permanece `/avaliacao-imoveis-urbanos/`. O destaque na home e no diretório leva a ela. Os guias respondem a decisões distintas e não publicam novamente a oferta. Não há rotas clonadas por município nem mudança nas rotas B2G.
 - O registro versionado `data/commercial/urban-property-valuation-public-price.v1.json` autoriza exibição e proposta manual. O catálogo permanece fixado na mesma revisão, sem publicar preço ou SLA nem validar margem. Esta rota autoriza exclusivamente o laudo com ART. Não há compra no site. Warmbly continua dono da proposta, faturamento e resultado.

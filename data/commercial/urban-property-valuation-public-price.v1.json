@@ -10,12 +10,12 @@
   "buyable": false,
   "margin_validated": false,
   "founder_decision": {
-    "decision_id": "FD-20261210-AVALIACAO-IMOBILIARIA",
-    "decided_at": "2026-12-10",
+    "decision_id": "FD-20261223-AVALIACAO-IMOBILIARIA-PRECO",
+    "decided_at": "2026-12-23",
     "record": "docs/seo/2026-12-10-avaliacao-imobiliaria.md"
   },
   "published_price": {
-    "amount_cents": 59900,
+    "amount_cents": 89900,
     "currency": "BRL",
     "unit_base_pt_br": "Um imóvel urbano no Brasil, com laudo de avaliação e ART incluídos."
   },

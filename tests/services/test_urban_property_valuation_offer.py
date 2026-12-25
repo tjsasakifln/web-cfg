@@ -32,7 +32,7 @@ def test_offer_authorization_is_exact_route_and_does_not_activate_checkout():
     assert record["public_display_authorized"] is True
     for field in ("checkout_authorized", "buyable", "margin_validated"):
         assert record[field] is False
-    assert record["published_price"]["amount_cents"] == 59900
+    assert record["published_price"]["amount_cents"] == 89900
     assert record["published_price"]["currency"] == "BRL"
     assert record["delivery"]["business_days"] == 10
     assert (ROOT / record["founder_decision"]["record"]).is_file()
@@ -49,9 +49,10 @@ def test_first_fold_terms_and_both_primary_agenda_links():
     landing = page(ROUTE)
     hero = landing.split('class="svc-open"', 1)[1].split("</section>", 1)[0]
     visible = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", hero)))
-    for phrase in ("R$ 599 por imóvel", "laudo e ART incluídos", "10 dias úteis", "todo o Brasil",
+    for phrase in ("R$ 899 por imóvel", "laudo e ART incluídos", "10 dias úteis", "todo o Brasil",
                    "disponibilidade da agenda pelo WhatsApp", "documentos necessários"):
         assert phrase in visible, phrase
+    assert "R$ 599" not in landing
     assert "{{price}}" not in landing and "{{business_days}}" not in landing
     assert "O prazo começa na data de início confirmada, após o recebimento dos documentos necessários." in landing
     assert not re.search(r"a partir de R\$|ART quando aplicável ao ato|comprar agora|pagar agora", landing, re.I)
@@ -77,7 +78,7 @@ def test_indexable_content_and_downloads_support_one_commercial_destination():
         assert f"<loc>{SITE}{route}</loc>" in sitemap
         if route != ROUTE:
             article = markup.split('<article class="article-main">', 1)[1].split("</article>", 1)[0]
-            assert f'href="{ROUTE}"' in article and "R$ 599" not in article
+            assert f'href="{ROUTE}"' in article and "R$ 899" not in article and "R$ 599" not in article
     directory = page("/servicos/")
     assert 'data-cta-id="services-valuation-offer"' in directory and 'id="servico-avaliacao"' in directory
     assert f'href="{ROUTE}" data-event-name="cta_click" data-cta-id="home-valuation-offer"' in page("/")
