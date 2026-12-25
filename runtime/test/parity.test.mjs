@@ -107,7 +107,7 @@ async function httpFor(baseUrl, fixture) {
 }
 
 test("every HTTP function preserves direct-handler status, relevant headers and normalized body", async (t) => {
-  t.after(() => marketRadarClient._stopForTests());
+  t.after(() => marketRadarClient.stop());
   const keys = [
     "ASAAS_MODE",
     "CONFENGE_OFFER_CATALOG_PUBLIC",

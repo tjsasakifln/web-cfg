@@ -54,6 +54,19 @@ function installSnapshot({ generatedHours = 1, sourceHours = 2, ingestionHours =
   fs.writeFileSync(path.join(root, "current.json"), JSON.stringify({ schema: "confenge.market-radar.pointer/v1", file: filename, sha256: corruptHash ? "b".repeat(64) : hash, bytes, meta }));
 }
 
+// While a replacement is verified the last verified snapshot keeps answering, so
+// the outcome of a new pointer is observed once that verification ends.
+async function settle(request, done) {
+  let result;
+  for (let tries = 0; tries < 200; tries += 1) {
+    result = await api.handler(request);
+    if (done(result)) return result;
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+  return result;
+}
+const closed = (result) => result.statusCode === 503;
+
 function event(method, body, extra = {}) {
   return { httpMethod: method, headers: { origin: "http://localhost", "client-ip": "127.0.0.1", ...extra }, body: body == null ? "" : JSON.stringify(body), queryStringParameters: {} };
 }
@@ -121,24 +134,36 @@ test("stale generation, stale ingestion and hash-divergent snapshots fail closed
   result = await api.handler(event("GET"));
   assert.equal(result.statusCode, 503);
   installSnapshot({ corruptHash: true });
-  result = await api.handler(event("GET"));
+  result = await settle(event("GET"), closed);
   assert.equal(result.statusCode, 503);
+  assert.equal(JSON.parse(result.body).error, "snapshot_invalid");
+  assert.equal((await api.handler(event("POST", {}))).statusCode, 503, "a refused snapshot stays closed");
 });
 
 test("metadata is bound to the hashed database and pointer rollover invalidates cached results", async () => {
   installSnapshot({ mutateStoredMeta: (meta) => { meta.coverage_note = "divergente"; } });
-  let result = await api.handler(event("GET"));
+  let result = await settle(event("GET"), closed);
   assert.equal(result.statusCode, 503);
 
   installSnapshot({ revision: "v1" });
-  result = await api.handler(event("POST", { months: "all" }));
+  result = await settle(event("POST", { months: "all" }), (found) => JSON.parse(found.body).records?.[0].object.endsWith("v1"));
   assert.equal(result.statusCode, 200, result.body);
   assert.equal(JSON.parse(result.body).records[0].object.endsWith("v1"), true);
 
   installSnapshot({ revision: "v2" });
   result = await api.handler(event("POST", { months: "all" }));
+  assert.equal(result.statusCode, 200, "the visitor who meets the replacement is answered, not queued");
+  assert.equal(JSON.parse(result.body).records[0].object.endsWith("v1"), true);
+  result = await settle(event("POST", { months: "all" }), (found) => JSON.parse(found.body).records?.[0].object.endsWith("v2"));
   assert.equal(result.statusCode, 200, result.body);
   assert.equal(JSON.parse(result.body).records[0].object.endsWith("v2"), true);
+});
+
+test("removing the pointer closes the radar at once, even with a verified snapshot open", async () => {
+  fs.rmSync(path.join(root, "current.json"));
+  assert.equal((await api.handler(event("GET"))).statusCode, 503);
+  installSnapshot({ revision: "v3" });
+  assert.equal((await api.handler(event("GET"))).statusCode, 200);
 });
 
 test("request boundary rejects unsafe transport and pagination", async () => {
@@ -152,6 +177,6 @@ test("request boundary rejects unsafe transport and pagination", async () => {
 });
 
 test.after(async () => {
-  await client._stopForTests();
+  await client.stop();
   fs.rmSync(root, { recursive: true, force: true });
 });

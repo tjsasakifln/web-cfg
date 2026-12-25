@@ -3,7 +3,16 @@ import { fileURLToPath } from "node:url";
 import { loadRuntimeConfig } from "./lib/config.mjs";
 import { createFunctionRegistry } from "./lib/functions.mjs";
 import { createStructuredLogger } from "./lib/logger.mjs";
+import { NETCUP_RUNTIME_PROFILE } from "./lib/identity.mjs";
 import { createPortableRuntime } from "./lib/server.mjs";
+import marketRadar from "../netlify/functions/lib/market-radar-client.cjs";
+
+/** The market radar verifies a 2.3 GB snapshot: do it before a visitor asks. */
+export function warmMarketRadar(config, client = marketRadar) {
+  if (!config.production || config.identity.profile !== NETCUP_RUNTIME_PROFILE) return async () => {};
+  const cool = client.keepWarm(client.DEFAULT_ROOT);
+  return async () => { cool(); await client.stop(); };
+}
 
 export async function main() {
   const logger = createStructuredLogger();
@@ -29,11 +38,13 @@ export async function main() {
     return null;
   }
 
+  const stopMarketRadar = warmMarketRadar(config);
   let stopping = false;
   const stop = async (signal) => {
     if (stopping) return;
     stopping = true;
     const result = await runtime.shutdown(signal);
+    await stopMarketRadar();
     if (!result.ok) process.exit(1);
   };
   process.once("SIGTERM", () => void stop("SIGTERM"));
