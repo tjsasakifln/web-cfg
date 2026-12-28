@@ -2,9 +2,9 @@
   "schema_version": "3.0.0",
   "decision_schema_version": "3.0.0",
   "title": "Primeira coorte editorial: revisão humana individual no deploy preview",
-  "commit_sha": "af341274a2d739e1e128411f075d4eeae283dbf4",
+  "commit_sha": "2da08de3b0e8b7b80c466fc46c8706c8bead54bc",
   "commit_sha_role": "informational_only",
-  "derived_at": "2026-12-06T00:39:39Z",
+  "derived_at": "2026-12-28T22:17:26Z",
   "terminal_status": "READY_FOR_RELEASE",
   "review_target": {
     "preview_base_url": "https://deploy-preview-54--confenge.netlify.app",

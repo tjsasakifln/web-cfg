@@ -240,7 +240,10 @@ class TestProjectPages(unittest.TestCase):
                 self.assertEqual(whatsapp[0]["href"], whatsapp[1]["href"])
                 for link in whatsapp:
                     self.assertEqual("whatsapp_click", link.get("data-event-name"))
-                    self.assertEqual("projeto" if page.get("service_type") else "outro", link.get("data-journey"))
+                    journey = "projeto" if page.get("service_type") else "outro"
+                    if page["id"] == "structural-report":
+                        journey = "obra"  # estrutura existente: mesma jornada da inspeção
+                    self.assertEqual(journey, link.get("data-journey"))
                     self.assertEqual(page["id"], link.get("data-route-family"))
                 self.assertEqual(1, len(parser.jsonld))
                 graph = json.loads(parser.jsonld[0])["@graph"]
@@ -287,14 +290,20 @@ class TestProjectPages(unittest.TestCase):
                     self.assertEqual(href, link["href"])
                     self.assertEqual(label, link["text"].strip())
                     self.assertEqual(position, link.get("data-cta-position"))
-                    self.assertEqual("projeto" if page.get("service_type") else "outro", link.get("data-journey"))
+                    journey = "projeto" if page.get("service_type") else "outro"
+                    if page["id"] == "structural-report":
+                        journey = "obra"  # estrutura existente: mesma jornada da inspeção
+                    self.assertEqual(journey, link.get("data-journey"))
                     self.assertEqual(page.get("whatsapp_context") or page["breadcrumb"].lower(), link.get("data-tema"))
                     self.assertEqual(page["id"], link.get("data-route-family"))
                     self.assertEqual(page["id"], link.get("data-asset-id"))
                     self.assertEqual(page["route"], link.get("data-origem"))
                 header = next(link for link in parser.links if link.get("data-cta-id") == "project-header")
                 self.assertEqual("#contato-projetos", header["href"])
-                self.assertEqual("projeto" if page.get("service_type") else "outro", header.get("data-journey"))
+                journey = "projeto" if page.get("service_type") else "outro"
+                if page["id"] == "structural-report":
+                    journey = "obra"
+                self.assertEqual(journey, header.get("data-journey"))
 
     def test_editorial_contact_context_cannot_inject_link_attributes(self) -> None:
         page = dict(self.pages[0], whatsapp_context='elétrica & água "especial" <teste>')
