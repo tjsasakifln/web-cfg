@@ -1,7 +1,8 @@
 # Editor de DWG: atender quem só quer ver o arquivo
 
-**Decisão:** VALIDATE. **Mesclar só depois de lida a janela de 28 dias aberta em 13/12/2026**, que fecha em
-10/01/2027, com dado final do Search Console cerca de três dias depois. Janela aberta prevalece (AGENTS.md).
+**Decisão:** EXECUTE_NOW. Tiago decidiu em 28/12/2026 publicar sem esperar o fim da janela de 28 dias aberta em
+13/12/2026, que fecha em 10/01/2027. Título, descrição e H1, objeto daquela medição, não mudam. A leitura da janela
+precisa separar os dias anteriores e posteriores à publicação deste trecho.
 **Frente:** Inbound Engine. **Alavanca:** distribuição. **Tempo até evidência:** 28 dias depois de o Google reler a página.
 
 **Tarefa do visitante.** Abrir um DWG recebido e enxergar a planta, sem ter o AutoCAD e sem querer editar.
@@ -34,9 +35,8 @@ H1, abertura e ferramenta não mudam. A data de revisão da página acompanha o 
 resultados nessa busca. **Hipótese de conversão.** Quem abre a planta continua no editor; a exportação e o contato
 seguem os caminhos existentes. **Dados:** `web-cfg`, sem contrato novo. **ADR afetada:** nenhuma.
 
-**Antes de mesclar.** Reler as buscas de `/cad/`. Se "abrir dwg online" já tiver voltado, fechar este PR. O Google
-pré-anunciou outra atualização central para janeiro de 2027; se ela estiver em curso, esperar uma semana após o fim.
-Atualizar a data de revisão para o dia da publicação.
+**Ressalva da leitura.** O Google pré-anunciou outra atualização central para janeiro de 2027. Se ela ocorrer dentro
+dos 28 dias, o resultado não pode ser atribuído só a este texto.
 
 **Medição.** Search Console por busca, no computador, no Brasil: posição e exibições dos grupos "abrir e visualizar" e
 "editar e editor". O segundo grupo é o que traz cliques e não pode perder posição. **Reversão.** Desfazer o merge.
