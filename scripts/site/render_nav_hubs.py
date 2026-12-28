@@ -547,7 +547,7 @@ def _services_situations() -> list[dict[str, Any]]:
             "rows": [
                 {
                     "url": _whatsapp("orgao_planejamento"),
-                    "action": "Órgão público: falar pelo WhatsApp",
+                    "action": "Falar pelo WhatsApp",
                     "title": "Conversar sobre a contratação que o órgão planeja",
                     # BOFU-FECHAMENTO-20260919 (FAMILIAS-PUBLICAS-01 / HOME-HUB-05): o
                     # formulario do hub tem a opcao propria do orgao e campos opcionais da
