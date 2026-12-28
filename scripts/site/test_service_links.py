@@ -77,7 +77,7 @@ class ServiceLinks(unittest.TestCase):
             self.assertEqual(html.count("data-service-link="), len(group), route)
             ids = re.findall(r'data-cta-id="([^"]+)"', html)
             for service, link in group:
-                self.assertIn(links.render(service, link), html, route)
+                self.assertIn(links.render(service, link).split("</p>")[0], html, route)
                 self.assertEqual(ids.count(f'servico-{route.strip("/").split("/")[-1]}-{service}'), 1, route)
                 start, end = links._section(html, link.section, route)
                 self.assertIn(f'data-service-link="{service}"', html[start:end], route)
@@ -89,7 +89,7 @@ class ServiceLinks(unittest.TestCase):
             article = links.PARAGRAPH_RE.sub("", rendered(route)).split('<article class="article-main">')[1]
             body = re.sub(r'<section[^>]*class="article-decision".*?</section>', "", article.split("</article>")[0],
                           flags=re.S)
-            # O convite do começo do guia tem teste próprio (test_guide_invites.py).
+            # A passagem dos guias sem frase própria tem teste em test_guide_invites.py.
             body = re.sub(r'<p data-guide-invite=.*?</p>', "", body, flags=re.S)
             for service, _ in group:
                 self.assertNotIn(f'href="/{service}/', body, route)

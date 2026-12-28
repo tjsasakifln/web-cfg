@@ -24,6 +24,9 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from guide_invites import contact as guide_contact  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 MAX_PER_PAGE = 3
 PARAGRAPH_RE = re.compile(r'<p data-service-link="[^"]*">.*?</p>\n?', re.S)
@@ -76,8 +79,8 @@ SERVICES: dict[str, tuple[Link, ...]] = {
              "Se a obra remove apoio, abre a laje ou aumenta a carga, o plano precisa trazer o [cálculo do reforço "
              "da estrutura existente]."),
         Link("alvara-de-construcao-como-tirar", "reforma",
-             "Vai retirar parede, abrir vão ou construir um andar sobre a casa? Comece pela [verificação e pelo "
-             "reforço da estrutura atual]."),
+             "Vai retirar parede, abrir vão ou construir um andar sobre a casa? Comece pela [verificação da "
+             "estrutura atual e pelo reforço, se preciso]."),
         Link("/ferramentas/propriedades-de-secoes/", "projeto",
              "Para uma viga existente que ficou insuficiente, veja o [projeto de reforço para vigas e pilares].",
              lead=True),
@@ -163,7 +166,7 @@ SERVICES: dict[str, tuple[Link, ...]] = {
              "A mudança de uso também pode mudar saídas e equipamentos exigidos pelos bombeiros, definidos no "
              "[projeto de segurança contra incêndio]."),
         Link("/ferramentas/planilhas/reservatorio-consumo/", "ps-help-reservatorio-consumo",
-             "A reserva dos hidrantes é um cálculo à parte, feito no [projeto de combate a incêndio].", lead=True),
+             "A reserva de incêndio, quando exigida, é um cálculo à parte, feito no [projeto de combate a incêndio].", lead=True),
     ),
     "projeto-eletrico": (
         Link("planilha-demanda-eletrica-residencial", "entrada",
@@ -173,19 +176,19 @@ SERVICES: dict[str, tuple[Link, ...]] = {
              "Vários aparelhos no mesmo imóvel pedem circuitos próprios e conferência da entrada de energia, feitas "
              "no [projeto elétrico com previsão de climatização]."),
         Link("como-dimensionar-disjuntor", "desarmando",
-             "Se os desarmes voltam depois do conserto, o quadro foi pensado para menos carga: é hora de um [projeto "
-             "elétrico com divisão de circuitos]."),
+             "Se os desarmes voltam depois do conserto, pode haver sobrecarga, circuito mal dividido ou defeito na "
+             "fiação: vale rever a instalação em um [projeto elétrico com divisão de circuitos]."),
         Link("aterramento-eletrico-tn-tt", "erros",
              "Para corrigir o conjunto e não um ponto isolado, a CONFENGE desenvolve o [projeto da instalação "
              "elétrica], com aterramento, DR e disjuntores coordenados."),
     ),
     "projeto-hidrossanitario": (
         Link("calha-telhado-dimensionamento", "exemplo",
-             "Para um telhado com várias águas, o [projeto de águas pluviais e esgoto] define calhas, descidas e o "
+             "Para um telhado com várias águas, o [projeto das águas pluviais do imóvel] define calhas, descidas e o "
              "destino da água."),
         Link("umidade-na-parede", "reparo",
-             "Quando a causa é tubulação antiga ou sem registro em planta, um novo [projeto de água e esgoto] evita "
-             "abrir a parede outra vez."),
+             "Quando a causa é tubulação antiga ou sem registro em planta, um novo [projeto de água e esgoto] orienta a "
+             "troca da rede e deixa o registro para o próximo reparo."),
     ),
     "elaboracao-pgr": (
         Link("ltcat-o-que-e", "documentos",
@@ -222,8 +225,8 @@ SERVICES: dict[str, tuple[Link, ...]] = {
     ),
     "assistencia-tecnica-pericia-trabalhista": (
         Link("ltcat-o-que-e", "ruido",
-             "Se a divergência de ruído já está em processo, um [assistente técnico em perícia trabalhista] confere a "
-             "medição e formula os quesitos."),
+             "O LTCAT serve à Previdência. Se o ruído virou ação de insalubridade, que segue a NR-15, um [assistente "
+             "técnico em perícia trabalhista] confere a medição e formula os quesitos."),
         Link("impugnacao-laudo-pericial-engenharia", "erros",
              "Em ação de insalubridade ou periculosidade, veja a [assistência técnica para perícia trabalhista]."),
     ),
@@ -250,7 +253,7 @@ SERVICES: dict[str, tuple[Link, ...]] = {
         Link("habite-se-como-tirar", "divergencia",
              "Para negociar com um valor fundamentado, considere a [avaliação do imóvel por engenheiro]."),
         Link("art-crea-o-que-e", "rrt",
-             "Banco, partilha ou processo pediu o valor de um imóvel com responsável técnico? Veja a [avaliação "
+             "Partilha, negociação ou processo pediu o valor de um imóvel com responsável técnico? Veja a [avaliação "
              "imobiliária com laudo e ART]."),
     ),
     "compatibilizacao-projetos-engenharia": (
@@ -356,6 +359,12 @@ def apply(html: str, route: str) -> str:
                 raise ValueError(f"service_links_paragraph_missing:{route}#{link.section}")
             at = first + len("</p>")
         html = html[:at] + render(service, link) + html[at:]
+    if route.startswith("/conteudos/"):
+        # Um só contato no meio da leitura: junto da primeira frase de serviço.
+        paragraph = PARAGRAPH_RE.search(html)[0]
+        contact = guide_contact(PARAGRAPH_RE.sub("", html).split('<article class="article-main">')[-1],
+                                route.split("/")[2])
+        html = html.replace(paragraph, paragraph.replace("</p>", contact + "</p>"), 1)
     return html
 
 

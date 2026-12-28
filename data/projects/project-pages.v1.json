@@ -1720,7 +1720,7 @@
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
       "title": "Projeto estrutural de concreto armado",
-      "description": "Projeto estrutural de concreto armado para edifícios, comércios e casas: cálculo de lajes, vigas, pilares e fundações, com formas, armações e memória.",
+      "description": "Projeto estrutural de concreto armado para casas e edifícios: cálculo, formas, armações e fundações. Para casa nova, preço por m² e prazo no simulador.",
       "eyebrow": "Projeto estrutural",
       "h1": "Projeto estrutural de concreto armado, do cálculo ao detalhamento.",
       "lead": "A CONFENGE dimensiona lajes, vigas, pilares, escadas e fundações em concreto armado. Você recebe plantas de forma, detalhamento de armaduras e memória de cálculo, com as passagens das instalações coordenadas com a arquitetura.",
@@ -2257,7 +2257,7 @@
         "items": [
           {
             "title": "Galpão metálico",
-            "body": "Vão, pé-direito, vento da região, ponte rolante e aberturas definem pórticos e contraventamentos. Em uma estrutura leve, a sucção do vento pode governar a cobertura e as bases.",
+            "body": "Vão, pé-direito, vento da região, ponte rolante e aberturas definem pórticos e contraventamentos. Em uma estrutura leve, o vento que puxa a cobertura para cima pode ser o que mais exige dela e das bases.",
             "link": {
               "href": "/projeto-de-fundacoes/",
               "label": "Ver o projeto de fundações"
@@ -2983,7 +2983,7 @@
         },
         {
           "question": "A fundação é de uma casa nova. Preciso contratar um projeto separado?",
-          "answer": "Em geral, não. No projeto estrutural de casa nova contratado online, a fundação já faz parte do pacote e é calculada com os dados da sondagem, com valor e prazo mostrados antes do pagamento. Galpões, edifícios, ampliações e terrenos com contenção recebem proposta.",
+          "answer": "Em geral, não. Para casa nova nas condições da contratação online, a fundação já faz parte do projeto estrutural e é calculada com os dados da sondagem, com valor, prazo e o que está incluído mostrados antes do pagamento. Galpões, edifícios, ampliações e terrenos com contenção recebem proposta.",
           "links": [
             {
               "href": "/projeto-estrutural-residencial/",
@@ -3124,7 +3124,7 @@
       "breadcrumb": "Reforço estrutural",
       "whatsapp_context": "projeto de reforço estrutural",
       "title": "Reforço estrutural: projeto para laje, viga e pilar",
-      "description": "Projeto de reforço estrutural para laje, viga, pilar e fundação: verificação do que existe, escolha da técnica, detalhes e sequência de execução.",
+      "description": "Projeto de reforço estrutural de lajes, vigas, pilares e fundações: verificação da estrutura existente, solução, detalhes e sequência de execução.",
       "eyebrow": "Projeto de estruturas",
       "h1": "Projeto de reforço estrutural para lajes, vigas, pilares e fundações.",
       "lead": "A CONFENGE verifica a estrutura existente e projeta o reforço necessário para um novo uso, uma nova carga, uma abertura ou a correção de um dano. O projeto define a solução, os detalhes, o escoramento e a sequência de execução.",
@@ -3390,7 +3390,7 @@
           },
           {
             "title": "Recuperação ou reforço",
-            "body": "Recuperar é devolver a condição original, como no tratamento de uma armadura corroída. Reforçar é aumentar a capacidade para uma carga ou um vão novo. Quando a obra precisa das duas, a causa do dano é tratada antes de o reforço ser aplicado."
+            "body": "Recuperar é devolver a condição original, como no tratamento de uma armadura corroída. Reforçar é aumentar a capacidade para uma carga ou um vão novo. Quando a obra precisa das duas intervenções, a causa do dano é tratada antes de o reforço ser aplicado."
           }
         ]
       }
@@ -3403,10 +3403,10 @@
       "parent": "/projetos/estruturas/",
       "breadcrumb": "Laudo estrutural",
       "whatsapp_context": "laudo estrutural",
-      "title": "Laudo estrutural e avaliação estrutural com ART",
-      "description": "Laudo e avaliação estrutural de casa, prédio e galpão: vistoria, levantamento e verificação por cálculo para fissuras, nova carga ou exigência de terceiros.",
+      "title": "Laudo estrutural: avaliação de estrutura existente",
+      "description": "Laudo estrutural com vistoria, levantamento e verificação por cálculo para fissuras, nova carga, mudança de uso ou exigência de terceiros. Solicite proposta.",
       "eyebrow": "Estruturas existentes",
-      "h1": "Laudo estrutural: avaliação da estrutura existente, com vistoria e ART.",
+      "h1": "Laudo estrutural: a condição da estrutura respondida para uma decisão.",
       "lead": "O laudo estrutural registra a avaliação de uma estrutura existente e responde a uma pergunta definida: se ela suporta um novo uso, se um dano compromete a segurança ou o que precisa ser feito antes de reformar. A CONFENGE faz a vistoria, o levantamento e a verificação por cálculo que a resposta exigir.",
       "summary": "O laudo é pedido quando aparecem fissuras e deformações, quando se quer instalar uma carga nova, ampliar ou mudar o uso, na compra de um imóvel ou quando administradora, seguradora ou órgão público solicita uma avaliação da estabilidade. A exigência recebida, quando existe, orienta o conteúdo.",
       "cta": "Solicitar proposta",
@@ -3588,7 +3588,7 @@
         },
         {
           "question": "Quanto custa um laudo estrutural e em quanto tempo fica pronto?",
-          "answer": "O valor depende da área e do número de elementos a examinar, da existência de projeto, da necessidade de levantar armaduras, ensaiar e calcular, do acesso e do deslocamento. A proposta apresenta as etapas, as entregas e o prazo de cada uma. Para comparar propostas de empresas diferentes, confira se todas respondem à mesma pergunta.",
+          "answer": "O valor depende da área e do número de elementos a examinar, da existência de projeto, da necessidade de levantamento de armaduras, ensaios e cálculo, do acesso e do deslocamento. A proposta apresenta as etapas, as entregas e o prazo de cada uma. Para comparar propostas de empresas diferentes, confira se todas respondem à mesma pergunta.",
           "links": [
             {
               "href": "/conteudos/preco-laudo-tecnico/",
@@ -3690,7 +3690,7 @@
           },
           {
             "title": "Edifício de concreto armado",
-            "body": "A avaliação procura fissuras, corrosão de armaduras, desplacamento e deformação, e confere dimensões e armaduras nos pontos que decidem a resposta. Sem o projeto original, o levantamento no local ganha peso."
+            "body": "A avaliação procura fissuras, corrosão de armaduras, concreto soltando e deformação, e confere dimensões e armaduras nos elementos mais exigidos. Sem o projeto original, o levantamento no local ganha peso."
           },
           {
             "title": "Sinal de risco imediato",
@@ -3874,7 +3874,7 @@
         },
         {
           "question": "Quem pode fazer o PPCI?",
-          "answer": "Um profissional registrado no conselho, com atribuição para a atividade, que assina o projeto e emite a responsabilidade técnica. Alguns estados pedem também cadastro no sistema do Corpo de Bombeiros. A proposta confirma essas condições para o município da edificação."
+          "answer": "Um profissional registrado no conselho, com atribuição para a atividade, que assina o projeto e emite a ART ou o RRT. Alguns estados pedem também cadastro no sistema do Corpo de Bombeiros. A proposta confirma essas condições para o estado e o município da edificação."
         },
         {
           "question": "O projeto garante o AVCB ou o alvará dos bombeiros?",

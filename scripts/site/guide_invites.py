@@ -1,84 +1,82 @@
-"""Convite curto no começo de cada guia, logo depois do sumário.
+"""Passagem ao serviço nos guias que não têm frase própria em `service_links.py`.
 
-O bloco de contato fica no fim do texto e parte dos leitores sai antes dele.
-O convite nomeia o serviço que resolve o problema do guia (o mesmo `bridge` do
-bloco final) e oferece o WhatsApp, cuja mensagem leva o assunto do guia.
+Segue o AIDA-STANDARD: a resposta vem primeiro, a passagem parte do caso tratado no
+texto e há um só ponto de contato no meio da leitura. Cada frase é escrita para o guia
+e entra no fim da primeira seção. Nos demais guias, o mesmo contato acompanha a primeira
+frase de serviço, em `service_links.py`.
 """
 from __future__ import annotations
 
-# serviço: (situação do leitor, âncora do link)
+import re
+
+# guia: (rota do serviço, frase com a âncora entre colchetes)
 INVITES: dict[str, tuple[str, str]] = {
-    "inspecao-diagnostico-edificacoes": ("Precisa descobrir a causa e saber o que fazer no seu imóvel?", "inspeção e laudo técnico"),
-    "projeto-estrutural-concreto-armado": ("Vai construir, ampliar ou conferir uma estrutura?", "projeto estrutural de concreto armado"),
-    "quantitativos-orcamento-obras": ("Quer as quantidades e o orçamento da sua obra prontos?", "quantitativos e orçamento de obras"),
-    "projetos-infraestrutura": ("Precisa desse cálculo no projeto do seu terreno ou da sua obra?", "projetos de infraestrutura"),
-    "projeto-eletrico": ("Precisa disso resolvido na sua instalação?", "projeto elétrico"),
-    "engenharia-condominios": ("O problema é no seu prédio ou condomínio?", "engenharia para condomínios"),
-    "pgr-documentacao-sst-obras": ("Precisa da documentação de segurança da sua obra?", "PGR e documentação de segurança para obras"),
-    "projeto-hidrossanitario": ("Precisa desse dimensionamento para a sua obra?", "projeto hidrossanitário"),
-    "elaboracao-pgr": ("Precisa do PGR da sua empresa?", "elaboração do PGR"),
-    "projetos-complementares-engenharia": ("Precisa dos projetos de engenharia do seu imóvel?", "projetos complementares"),
-    "avaliacao-imoveis-urbanos": ("Precisa do valor do seu imóvel em laudo?", "avaliação de imóveis urbanos"),
-    "assistencia-tecnica-pericia-trabalhista": ("Tem uma perícia trabalhista em andamento?", "assistência técnica em perícia trabalhista"),
-    "projeto-de-fundacoes": ("Precisa definir a fundação da sua obra?", "projeto de fundações"),
-    "projetos": ("Precisa de projeto com responsável técnico?", "projetos de engenharia"),
-    "projeto-prevencao-incendio": ("Precisa regularizar a prevenção de incêndio da sua edificação?", "projeto de prevenção de incêndio"),
-    "acompanhamento-contratos-obras": ("Sua empresa tem um contrato de obra em andamento?", "acompanhamento de contratos de obras"),
-    "projeto-estrutura-metalica": ("Vai construir galpão, mezanino ou cobertura em aço?", "projeto de estrutura metálica"),
-    "assistencia-tecnica-pericial-engenharia": ("Tem uma perícia de engenharia em andamento?", "assistência técnica em perícia de engenharia"),
-    "reequilibrio-obras-publicas": ("Precisa demonstrar o impacto no seu contrato?", "reequilíbrio de obras públicas"),
-    "diagnostico-pre-licitacao": ("Vai disputar uma licitação de obra?", "diagnóstico antes da licitação"),
-    "aditivos-obras-publicas": ("Precisa instruir um aditivo do seu contrato?", "aditivos de obras públicas"),
-    "seguranca-trabalho-apoio-tecnico": ("Precisa de apoio com os documentos de segurança do trabalho?", "apoio técnico em segurança do trabalho"),
-    "projeto-spda": ("Seu prédio precisa de para-raios ou de um projeto atualizado?", "projeto de SPDA"),
-    "revisao-tecnica-projetos-engenharia": ("Quer conferir o projeto antes de aprovar ou construir?", "revisão técnica de projetos"),
+    "cronograma-fisico-financeiro-obra-privada": ("quantitativos-orcamento-obras", "Se a obra ainda não tem um orçamento por etapas, o cronograma começa pelo [levantamento de quantidades e orçamento]."),
+    "boletim-medicao-obra-privada": ("quantitativos-orcamento-obras", "Quando faltam quantidades para medir, a CONFENGE faz o [levantamento e a planilha de preços da obra]."),
+    "pericia-engenharia-condominio": ("assistencia-tecnica-pericial-engenharia", "Se o condomínio é parte no processo, a CONFENGE atua como [assistente técnico na perícia de engenharia]."),
+    "infiltracao-apartamento-vizinho": ("inspecao-diagnostico-edificacoes", "Quando os dois lados discordam da origem da água, uma [vistoria com laudo técnico] registra a causa provável e o que consertar."),
+    "vistoria-entrega-chaves-checklist": ("inspecao-diagnostico-edificacoes", "Se preferir ir acompanhado, a CONFENGE faz a [vistoria do imóvel com engenheiro e relatório] antes da entrega das chaves."),
+    "composicao-custo-unitario": ("quantitativos-orcamento-obras", "Para a obra inteira, a CONFENGE monta o [orçamento analítico com as composições de cada serviço]."),
+    "tabela-sinapi-como-consultar": ("quantitativos-orcamento-obras", "A tabela dá o preço de cada serviço; as quantidades saem do projeto, em um [orçamento de obra com base no SINAPI]."),
+    "planilha-orcamentaria-obra": ("quantitativos-orcamento-obras", "Se você tem os projetos e falta tempo para levantar cada item, contrate o [orçamento da obra pronto]."),
+    "bdi-obra-privada": ("quantitativos-orcamento-obras", "O BDI só faz sentido sobre um custo direto bem levantado, que é o trabalho de [quantitativos e orçamento de obras]."),
+    "apr-analise-preliminar-de-risco": ("pgr-documentacao-sst-obras", "Para uma obra com várias frentes, a CONFENGE prepara a [documentação de segurança do canteiro], com o PGR e as análises de cada fase."),
+    "termo-recebimento-provisorio-definitivo-obra": ("acompanhamento-contratos-obras", "Se o recebimento travou em pendências ou documentos, veja o [apoio técnico ao contrato de obra]."),
+    "trelica-metodo-dos-nos": ("projeto-estrutura-metalica", "Para construir a cobertura, o cálculo dos nós é só o começo: o [projeto de estrutura metálica] define perfis, ligações e apoios."),
+    "vazao-tubulacao-calculo": ("projeto-hidrossanitario", "Em um prédio ou uma casa inteira, o diâmetro de cada trecho sai do [projeto hidráulico e sanitário]."),
+    "formula-de-manning-exemplo": ("projetos/infraestrutura", "Para dimensionar a rede de um loteamento ou de uma via, veja o [projeto de drenagem e infraestrutura]."),
+    "calculo-luminotecnico": ("projeto-eletrico", "Com as luminárias definidas, os circuitos e o quadro entram no [projeto elétrico do ambiente]."),
+    "queda-de-tensao-calculo": ("projeto-eletrico", "Se a queda passa do limite em mais de um circuito, vale rever cabos e quadros em um [projeto elétrico completo]."),
+    "georreferenciamento-de-imovel": ("projetos/infraestrutura", "Já tem o levantamento e vai abrir loteamento, via ou drenagem? A CONFENGE desenvolve os [projetos de infraestrutura do terreno]."),
+    "recarga-veiculo-eletrico-condominio": ("projeto-eletrico", "Antes da assembleia, o [projeto elétrico das vagas de recarga] mostra se a entrada do prédio suporta a carga."),
+    "ptam-ou-laudo-de-avaliacao": ("avaliacao-imoveis-urbanos", "Se a finalidade pede laudo de engenharia, a CONFENGE faz a [avaliação do imóvel com laudo e ART]."),
+    "quesitos-pericia-insalubridade-periculosidade": ("assistencia-tecnica-pericia-trabalhista", "Com a perícia marcada, um [assistente técnico de segurança do trabalho] ajuda a formular os quesitos e acompanha a vistoria."),
+    "reforma-tributaria-reequilibrio-contrato-obra": ("reequilibrio-obras-publicas", "Para medir o efeito no seu contrato, a CONFENGE prepara a [memória de cálculo do reequilíbrio]."),
+    "cat-acervo-tecnico-empresa-ou-profissional": ("diagnostico-pre-licitacao", "Tem um edital em vista? A [análise do edital antes da proposta] confere se o seu acervo atende à exigência."),
+    "sondagem-spt-como-ler": ("projeto-de-fundacoes", "Com o relatório em mãos, o próximo passo é o [projeto de fundação a partir da sondagem]."),
+    "fundacao-de-casa-qual-escolher": ("projeto-de-fundacoes", "Para sair da dúvida entre os tipos, a sondagem e as cargas da casa entram no [projeto da fundação]."),
+    "fossa-septica-sumidouro-dimensionamento": ("projeto-hidrossanitario", "Se a prefeitura pede projeto assinado, a CONFENGE desenvolve o [projeto do sistema de esgoto do imóvel]."),
+    "modelo-laudo-avaliacao-imovel": ("avaliacao-imoveis-urbanos", "O modelo organiza o pedido; para o valor assinado por engenheiro, contrate a [avaliação do imóvel com laudo]."),
+    "como-avaliar-imovel-para-venda": ("avaliacao-imoveis-urbanos", "Quando os anúncios variam demais, a [avaliação feita por engenheiro] trata os dados do mercado e fundamenta o valor."),
+    "preco-laudo-tecnico": ("inspecao-diagnostico-edificacoes", "Para ter o valor do seu caso, descreva o problema e veja como funciona a [vistoria com laudo da CONFENGE]."),
+    "lei-14133-prazos-limites-obras": ("servicos-obras-publicas", "Se um desses prazos ou limites já afeta o seu contrato, veja o [apoio técnico em licitações e contratos de obras]."),
+    "nr-35-zona-livre-de-queda": ("pgr-documentacao-sst-obras", "Na obra, o cálculo da queda precisa conversar com o plano de proteção: veja a [documentação de segurança para trabalho em altura e canteiro]."),
+    "nr-18-guarda-corpo": ("pgr-documentacao-sst-obras", "O guarda-corpo é uma das proteções previstas no [PGR do canteiro de obras], que a CONFENGE elabora por fase."),
+    "nr-15-insalubridade": ("assistencia-tecnica-pericia-trabalhista", "Se o grau está em discussão na Justiça, a empresa ou o trabalhador pode ter um [assistente técnico na perícia de insalubridade]."),
+    "nr-16-periculosidade": ("assistencia-tecnica-pericia-trabalhista", "Se o direito ao adicional virou processo, conheça a [assistência técnica na perícia de periculosidade]."),
+    "avcb-clcb-o-que-e": ("projeto-prevencao-incendio", "Quando o processo exige projeto aprovado, a CONFENGE elabora o [projeto de prevenção de incêndio da edificação]."),
+    "laudo-spda": ("projeto-spda", "Se a inspeção apontou falta de projeto ou mudança no prédio, o passo seguinte é o [projeto de SPDA]."),
+    "sapata-de-fundacao": ("projeto-de-fundacoes", "As medidas da sapata da sua obra dependem do solo e das cargas, reunidos no [projeto de fundação com sapatas]."),
 }
 
-# Guias em que a pergunta do serviço não descreve a situação de quem lê.
-QUESTIONS: dict[str, str] = {
-    "projeto-as-built": "Precisa documentar uma edificação que já existe?",
-    "preco-laudo-tecnico": "Quer uma proposta para o laudo do seu imóvel?",
-    "laudo-tecnico-engenharia": "Precisa de um laudo para o seu imóvel?",
-    "laudo-de-vistoria-imovel": "Precisa de um laudo de vistoria do seu imóvel?",
-    "plano-manutencao-predial-nbr-5674": "Quer saber o estado do prédio antes de programar a manutenção?",
-    "inspecao-predial-e-obrigatoria": "Seu prédio precisa passar por inspeção?",
-    "inspecao-predial-nbr-16747": "Seu condomínio precisa de inspeção predial?",
-    "vistoria-entrega-chaves-checklist": "Quer um engenheiro na vistoria antes de receber o imóvel?",
-    "vicio-construtivo-prazos": "Precisa registrar o defeito e a causa em laudo?",
-    "reforma-em-condominio-sindico": "É síndico e precisa de apoio técnico nas reformas do prédio?",
-    "pericia-engenharia-condominio": "Seu condomínio precisa de apoio técnico em uma disputa?",
-    "georreferenciamento-de-imovel": "Vai projetar loteamento, drenagem ou acesso nesse terreno?",
-    "boletim-medicao-obra-privada": "Quer medir a obra sobre quantidades e preços conferidos?",
-    "volume-de-concreto-calculo": "Precisa do projeto que define as dimensões e as armaduras?",
-    "traco-de-concreto": "Precisa do projeto que define a resistência do concreto?",
-    "momento-de-inercia-figura-composta": "Precisa do cálculo da estrutura inteira?",
-}
-
-# O `bridge` é um rótulo; quando a página tem outra rota, ela é dita aqui.
-ROUTES = {"projetos-infraestrutura": "projetos/infraestrutura"}
-
-# Guias de formato de arquivo, coordenadas ou leitura de gráfico: quem lê quer
-# usar um arquivo ou entender um conceito, não contratar.
+# Quem lê quer usar um arquivo ou entender um conceito, não contratar.
 WITHOUT_INVITE = frozenset({
     "arquivo-step-como-abrir", "arquivo-dxf-o-que-e", "ifc-para-dwg", "shapefile-como-abrir",
     "geojson-o-que-e", "coordenadas-utm-o-que-sao", "carta-psicrometrica-como-ler",
-    "termo-de-referencia-projeto-basico-obra",
 })
 
-
-def route(service: str) -> str:
-    return ROUTES.get(service, service)
+WHATSAPP_RE = re.compile(r'href="(https://wa\.me/55\d+\?text=[^"]+)"')
 
 
-def invite(slug: str, service: str, whatsapp: str) -> str:
-    if slug in WITHOUT_INVITE:
+def contact(html: str, slug: str) -> str:
+    """Frase de contato, com a mensagem que o bloco final do guia já usa."""
+    found = WHATSAPP_RE.search(html)
+    if not found:
         return ""
-    question, anchor = INVITES[service]
-    question = QUESTIONS.get(slug, question)
     return (
-        f'<p data-guide-invite="{service}"><strong>{question}</strong> Conheça o serviço de '
-        f'<a href="/{route(service)}/" data-event-name="cta_click" data-cta-id="convite-{slug}" '
-        f'data-cta-position="article_body">{anchor}</a> ou '
-        f'<a href="{whatsapp}" data-cta-id="convite-{slug}-whatsapp" data-cta-position="article_body">'
-        "peça uma proposta pelo WhatsApp</a>.</p>\n"
+        f' Para receber uma proposta, <a href="{found[1]}" data-cta-id="convite-{slug}-whatsapp" '
+        'data-cta-position="article_body">conte o que precisa e o município pelo WhatsApp</a>.'
     )
+
+
+def apply(html: str, slug: str) -> str:
+    if slug not in INVITES:
+        return html
+    service, text = INVITES[slug]
+    head, anchor, tail = re.fullmatch(r"(.*)\[(.+)\](.*)", text).groups()
+    paragraph = (
+        f'<p data-guide-invite="{slug}">{head}<a href="/{service}/" data-event-name="cta_click" '
+        f'data-cta-id="convite-{slug}" data-cta-position="article_body">{anchor}</a>{tail}{contact(html, slug)}</p>\n'
+    )
+    at = html.index("</section>", html.index('<article class="article-main">'))
+    return html[:at] + paragraph + html[at:]

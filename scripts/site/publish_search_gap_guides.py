@@ -30,7 +30,7 @@ def published(g: dict) -> tuple[str, str]:
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from related_guide_links import merge as related_links  # noqa: E402
 from search_gap_common import WHATSAPP, cta  # noqa: E402
-from guide_invites import invite  # noqa: E402
+from guide_invites import apply as guide_invites  # noqa: E402
 from service_links import apply as service_links  # noqa: E402
 
 
@@ -375,7 +375,6 @@ def build(template: str, g: dict) -> str:
         '<article class="article-main">\n'
         + (g["opening"].strip() + "\n" if g.get("opening") else "")
         + f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>\n'
-        + invite(slug, g["bridge"], WHATSAPP)
         + f'{focus_scroll_tables(g["body"].strip())}\n'
         + (g["tools"] + "\n" if g["tools"] else "")
         + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n{share}\n</article>'
@@ -387,7 +386,7 @@ def build(template: str, g: dict) -> str:
     aside_links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in related_links(slug, g["aside"]))
     sub(r'<div class="aside-card aside-compact">.*?</div>',
         f'<div class="aside-card aside-compact"><h2>Veja também</h2>{aside_links}</div>', count=1)
-    return service_links(out, f"/conteudos/{slug}/")
+    return guide_invites(service_links(out, f"/conteudos/{slug}/"), slug)
 
 
 def whatsapp_with_subject(html: str, h1: str) -> str:

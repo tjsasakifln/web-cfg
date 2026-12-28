@@ -618,7 +618,7 @@
         "items": [
           [
             "O que é compatibilização de projetos?",
-            "É a conferência conjunta de arquitetura, estrutura e instalações para localizar conflitos antes da obra, como uma tubulação que atravessa uma viga ou uma janela que invade a estrutura. O trabalho termina quando a solução aparece na revisão emitida pelos autores."
+            "É a conferência conjunta de arquitetura, estrutura e instalações para localizar conflitos antes da obra, como uma tubulação que atravessa uma viga ou uma janela que invade a estrutura. O conflito se fecha quando a solução entra na revisão emitida pelos autores, e a proposta define quantas rodadas de conferência estão incluídas."
           ],
           [
             "A compatibilização precisa ser feita em BIM?",
@@ -681,7 +681,7 @@
     },
     {
       "route": "quantitativos-orcamento-obras",
-      "search_title": "Orçamento de obras e levantamento de quantitativos | CONFENGE",
+      "search_title": "Serviço de orçamento de obras e quantitativos | CONFENGE",
       "last_material_change": "2026-12-28",
       "last_material_change_label": "28 de dezembro de 2026",
       "journey": "orcamento",
@@ -1124,7 +1124,7 @@
           ],
           [
             "A inspeção predial é obrigatória?",
-            "A NBR 16747 traz o método da inspeção e não fixa periodicidade. A obrigação e o prazo vêm da lei municipal, quando existe. Confira a regra do seu município ou envie a notificação recebida para orientar o conteúdo do laudo."
+            "A NBR 16747 traz o método da inspeção e não fixa periodicidade. A obrigação e o prazo vêm de lei municipal ou estadual, quando existe. Confira a regra do seu município e do seu estado ou envie a notificação recebida para orientar o conteúdo do laudo."
           ],
           [
             "Quais documentos ajudam no primeiro contato?",
@@ -1279,7 +1279,7 @@
       "contact_id": "contato-assistencia",
       "description": "Assistente técnico de engenharia para a parte em perícia judicial: quesitos, acompanhamento da vistoria e parecer sobre o laudo em disputas sobre vícios construtivos, infiltrações, danos a vizinhos e obras.",
       "sharing": {
-        "title": "Assistente técnico em perícia de engenharia | CONFENGE",
+        "title": "Assistência técnica em perícias de engenharia | CONFENGE",
         "description": "Assistente técnico de engenharia para a parte em perícia judicial: quesitos, acompanhamento da vistoria e parecer sobre o laudo em disputas sobre vícios construtivos, infiltrações, danos a vizinhos e obras."
       },
       "hero": {
@@ -1578,7 +1578,7 @@
           "label": "Ver outros exemplos de entrega"
         }
       },
-      "search_title": "Assistente técnico em perícia de engenharia | CONFENGE"
+      "search_title": "Assistência técnica em perícias de engenharia | CONFENGE"
     },
     {
       "route": "avaliacao-imoveis-urbanos",
@@ -1724,7 +1724,7 @@
           ],
           [
             "Como escolher uma empresa de avaliação de imóveis?",
-            "Peça que a proposta diga a norma seguida, a finalidade, a data de referência, a forma de vistoria e quem assina. O laudo deve mostrar os dados de mercado e as fontes, informar o grau de fundamentação alcançado e vir com ART de profissional habilitado. Desconfie de um valor prometido antes da análise."
+            "Peça que a proposta diga a norma seguida, a finalidade, a data de referência, a forma de vistoria e quem assina. O laudo deve mostrar os dados de mercado e as fontes, informar os graus de fundamentação e de precisão, quando o método os exigir, e vir com ART ou RRT de profissional habilitado. Desconfie de um valor prometido antes da análise."
           ],
           [
             "Posso contratar uma avaliação de imóvel online?",
@@ -2009,7 +2009,7 @@
         ]
       },
       "sharing": {
-        "title": "Assistente técnico: insalubridade e periculosidade | CONFENGE",
+        "title": "Assistência técnica: insalubridade e periculosidade | CONFENGE",
         "description": "Assistente técnico de engenharia de segurança do trabalho para empresa ou reclamante em perícia de insalubridade (NR-15) e periculosidade (NR-16): quesitos, vistoria e parecer sobre o laudo.",
         "image": "https://confenge.com.br/assets/og-confenge.jpg"
       },
@@ -2032,7 +2032,7 @@
           ]
         ]
       },
-      "search_title": "Assistente técnico: insalubridade e periculosidade | CONFENGE"
+      "search_title": "Assistência técnica: insalubridade e periculosidade | CONFENGE"
     }
   ],
   "hubs": [

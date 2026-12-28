@@ -46,12 +46,21 @@ Antes de cada troca, refazer a leitura. A página que já responde bem com o tex
 | `preco-laudo-tecnico` | 07/01/2027 | Laudo técnico de engenharia: preço e como comparar propostas | Seis fatores que mudam o valor do laudo, dois exemplos de escopo e o que conferir na proposta: visita, ensaios, deslocamento e ART. |
 | `pgr-obrigatorio` | 07/01/2027 | PGR é obrigatório? Tabela por porte: MEI, ME, EPP e obra | Confira a linha da sua empresa: com empregados, MEI, ME ou EPP e canteiro. Veja quem pode elaborar, o que entra no PGR e quando revisar. |
 
-Duas páginas de serviço entram na mesma fila, a partir de 02/01/2027 (saíram na leva de 05/12):
+Páginas de serviço cujo título, descrição ou H1 mudou há menos de 28 dias entram na mesma fila:
 
-| Página | Título proposto | Descrição proposta | H1 proposto |
-|---|---|---|---|
-| `/projeto-prevencao-incendio/` | Projeto de prevenção e combate a incêndio (PPCI) | Projeto de prevenção e combate a incêndio (PPCI): saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado. | Projeto de prevenção e combate a incêndio (PPCI) para o Corpo de Bombeiros. |
-| `/projeto-spda/` | Projeto de SPDA (para-raios) conforme a NBR 5419 | Projeto de SPDA, o sistema de para-raios, conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e ART. Peça proposta. | Projeto de SPDA (para-raios): da análise de risco ao aterramento. |
+| Página | A partir de | Título proposto | Descrição proposta | H1 proposto |
+|---|---|---|---|---|
+| `/projeto-prevencao-incendio/` | 02/01/2027 | Projeto de prevenção e combate a incêndio (PPCI) | Projeto de prevenção e combate a incêndio (PPCI): saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado. | Projeto de prevenção e combate a incêndio (PPCI) para o Corpo de Bombeiros. |
+| `/projeto-spda/` | 02/01/2027 | Projeto de SPDA (para-raios) conforme a NBR 5419 | Projeto de SPDA, o sistema de para-raios, conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e ART. Peça proposta. | Projeto de SPDA (para-raios): da análise de risco ao aterramento. |
+| `/reforco-estrutural/` | 03/01/2027 | manter | Projeto de reforço estrutural para laje, viga, pilar e fundação: verificação do que existe, escolha da técnica, detalhes e sequência de execução. | manter |
+| `/laudo-estrutural/` | 03/01/2027 | Laudo estrutural e avaliação estrutural com ART | Laudo e avaliação estrutural de casa, prédio e galpão: vistoria, levantamento e verificação por cálculo para fissuras, nova carga ou exigência de terceiros. | Laudo estrutural: avaliação da estrutura existente, com vistoria e ART. |
+| `/pgr-documentacao-sst-obras/` | 03/01/2027 | PGR para construção civil e documentação de SST | PGR para construção civil conforme a NR-18, mais APR, Ordens de Serviço e registros de SST. Elaboração remota por etapa da obra, com responsável técnico. | PGR para construção civil e documentação de SST da obra |
+| `/diretoria-b2g/` | 05/01/2027 | Consultoria mensal em licitações de obras públicas | manter | manter |
+| `/assistencia-tecnica-pericia-trabalhista/` | 07/01/2027 | Assistente técnico: insalubridade e periculosidade | manter | manter |
+| `/assistencia-tecnica-pericial-engenharia/` | 09/01/2027 | Assistente técnico em perícia de engenharia | manter | manter |
+| `/projeto-estrutural-concreto-armado/` | 13/01/2027 | manter | Projeto estrutural de concreto armado para edifícios, comércios e casas: cálculo de lajes, vigas, pilares e fundações, com formas, armações e memória. | manter |
+
+`/projeto-de-fundacoes/` mudou em 06/12, mas não está no índice do Google: não há leitura a proteger, e a troca entra agora.
 
 `aterramento-eletrico-tn-tt`, `piso-ceramico-soltando`, `traco-de-concreto` e `taxa-de-aco-concreto-armado` mudaram em
 22/12. A leitura fecha em 19/01/2027 e não há texto novo proposto antes dela.
