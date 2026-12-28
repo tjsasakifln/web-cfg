@@ -46,6 +46,13 @@ Antes de cada troca, refazer a leitura. A página que já responde bem com o tex
 | `preco-laudo-tecnico` | 07/01/2027 | Laudo técnico de engenharia: preço e como comparar propostas | Seis fatores que mudam o valor do laudo, dois exemplos de escopo e o que conferir na proposta: visita, ensaios, deslocamento e ART. |
 | `pgr-obrigatorio` | 07/01/2027 | PGR é obrigatório? Tabela por porte: MEI, ME, EPP e obra | Confira a linha da sua empresa: com empregados, MEI, ME ou EPP e canteiro. Veja quem pode elaborar, o que entra no PGR e quando revisar. |
 
+Duas páginas de serviço entram na mesma fila, a partir de 02/01/2027 (saíram na leva de 05/12):
+
+| Página | Título proposto | Descrição proposta | H1 proposto |
+|---|---|---|---|
+| `/projeto-prevencao-incendio/` | Projeto de prevenção e combate a incêndio (PPCI) | Projeto de prevenção e combate a incêndio (PPCI): saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado. | Projeto de prevenção e combate a incêndio (PPCI) para o Corpo de Bombeiros. |
+| `/projeto-spda/` | Projeto de SPDA (para-raios) conforme a NBR 5419 | Projeto de SPDA, o sistema de para-raios, conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e ART. Peça proposta. | Projeto de SPDA (para-raios): da análise de risco ao aterramento. |
+
 `aterramento-eletrico-tn-tt`, `piso-ceramico-soltando`, `traco-de-concreto` e `taxa-de-aco-concreto-armado` mudaram em
 22/12. A leitura fecha em 19/01/2027 e não há texto novo proposto antes dela.
 

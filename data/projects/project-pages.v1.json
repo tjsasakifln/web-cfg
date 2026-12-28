@@ -258,6 +258,21 @@
           "title": "Projeto de estrutura metálica"
         },
         {
+          "route": "/projeto-de-fundacoes/",
+          "label": "Terreno e cargas",
+          "title": "Projeto de fundação"
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Projeto de reforço estrutural"
+        },
+        {
+          "route": "/laudo-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Laudo estrutural"
+        },
+        {
           "route": "/projeto-eletrico/",
           "label": "Disciplina",
           "title": "Projeto elétrico"
@@ -266,6 +281,16 @@
           "route": "/projeto-hidrossanitario/",
           "label": "Disciplina",
           "title": "Projeto hidrossanitário"
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "label": "Disciplina",
+          "title": "Projeto de prevenção de incêndio"
+        },
+        {
+          "route": "/projeto-spda/",
+          "label": "Disciplina",
+          "title": "Projeto de SPDA"
         },
         {
           "route": "/projetos/infraestrutura/",
@@ -286,7 +311,8 @@
       "service_type": "Elaboração e coordenação de projetos de engenharia",
       "deliverables_title": "O que você recebe e como usar.",
       "deliverables_intro": "Cada documento é emitido para um uso: decidir o sistema, aprovar, orçar, contratar ou executar. A proposta fixa a fase, os formatos e as revisões.",
-      "proposal_body": "Diga a finalidade ou o que quer construir ou adaptar, o local, a fase e os documentos que já tem. Você não precisa saber quais disciplinas contratar: a proposta define disciplinas, entregas e condições."
+      "proposal_body": "Diga a finalidade ou o que quer construir ou adaptar, o local, a fase e os documentos que já tem. Você não precisa saber quais disciplinas contratar: a proposta define disciplinas, entregas e condições.",
+      "whatsapp_context": "um projeto de engenharia"
     },
     {
       "id": "structures",
@@ -462,7 +488,8 @@
       ],
       "service_type": "Projeto estrutural",
       "proposal_title": "Solicite uma proposta para a estrutura da sua obra.",
-      "proposal_body": "Informe o município, o tipo de obra, a fase e o prazo. A proposta especifica as peças do projeto estrutural, os insumos necessários e as interfaces com as demais disciplinas."
+      "proposal_body": "Informe o município, o tipo de obra, a fase e o prazo. A proposta especifica as peças do projeto estrutural, os insumos necessários e as interfaces com as demais disciplinas.",
+      "whatsapp_context": "projeto estrutural"
     },
     {
       "id": "installations",
@@ -626,7 +653,8 @@
           "title": "Coordenação multidisciplinar"
         }
       ],
-      "service_type": "Projetos de instalações de engenharia"
+      "service_type": "Projetos de instalações de engenharia",
+      "whatsapp_context": "projeto de instalações"
     },
     {
       "id": "infrastructure",
@@ -780,7 +808,8 @@
           "title": "Terceirização de projetos"
         }
       ],
-      "service_type": "Projeto de infraestrutura"
+      "service_type": "Projeto de infraestrutura",
+      "whatsapp_context": "projeto de infraestrutura"
     },
     {
       "id": "multidisciplinary-coordination",
@@ -1966,7 +1995,8 @@
         "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave, sem subsolo, piscina ou contenções especiais? Simule o valor do projeto estrutural conforme a área e o prazo e contrate online.",
         "label": "Simular o valor do projeto estrutural",
         "href": "/projetos-prontos/#monte-seu-projeto"
-      }
+      },
+      "whatsapp_context": "projeto estrutural de concreto armado"
     },
     {
       "id": "steel-structure",
@@ -2250,7 +2280,8 @@
             "body": "Com os mesmos desenhos e a mesma lista de materiais, os fabricantes cotam a mesma estrutura. Sem projeto, cada proposta pode trazer um peso de aço e uma solução diferentes."
           }
         ]
-      }
+      },
+      "whatsapp_context": "projeto de estrutura metálica"
     },
     {
       "id": "electrical-project",
@@ -3676,10 +3707,10 @@
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de prevenção de incêndio",
       "whatsapp_context": "projeto de prevenção e combate a incêndio",
-      "title": "Projeto de prevenção e combate a incêndio (PPCI)",
-      "description": "Projeto de prevenção e combate a incêndio (PPCI): saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado.",
+      "title": "Projeto de prevenção e combate a incêndio",
+      "description": "Projeto de prevenção e combate a incêndio: saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado.",
       "eyebrow": "Projeto de instalações",
-      "h1": "Projeto de prevenção e combate a incêndio (PPCI) para o Corpo de Bombeiros.",
+      "h1": "Projeto de prevenção e combate a incêndio para análise do Corpo de Bombeiros.",
       "lead": "A CONFENGE elabora o projeto de prevenção e combate a incêndio, conhecido como PPCI, de edificações novas e existentes. A classificação pela ocupação, pela área e pela altura define as medidas de segurança, que são dimensionadas e apresentadas em plantas e memoriais no formato pedido pelo Corpo de Bombeiros Militar do estado.",
       "summary": "O projeto pode reunir saídas de emergência, iluminação e sinalização, extintores, hidrantes e mangotinhos, alarme e detecção, chuveiros automáticos e as demais medidas exigidas para a edificação. A análise, a vistoria e a emissão do documento de regularidade, chamado de AVCB, CLCB, alvará ou atestado conforme o estado, são atos do Corpo de Bombeiros.",
       "cta": "Solicitar proposta",
@@ -3937,10 +3968,10 @@
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de SPDA",
       "whatsapp_context": "projeto de SPDA",
-      "title": "Projeto de SPDA (para-raios) conforme a NBR 5419",
-      "description": "Projeto de SPDA, o sistema de para-raios, conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e ART. Peça proposta.",
+      "title": "Projeto de SPDA: proteção contra raios",
+      "description": "Projeto de SPDA conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e proteção contra surtos. Peça proposta.",
       "eyebrow": "Projeto de instalações",
-      "h1": "Projeto de SPDA (para-raios): da análise de risco ao aterramento.",
+      "h1": "Projeto de SPDA: da análise de risco ao aterramento.",
       "lead": "O SPDA é o sistema de proteção contra descargas atmosféricas, conhecido como para-raios. A CONFENGE elabora o projeto para edificações, galpões e instalações industriais. A análise de risco da ABNT NBR 5419 indica se a proteção é necessária e em que nível, e o projeto detalha captação, descidas, aterramento e equipotencialização.",
       "summary": "O projeto pode ser contratado sozinho, para edificação nova ou existente, ou como parte do projeto elétrico. As medidas de proteção contra surtos nos quadros são coordenadas com a instalação de baixa tensão. A proposta identifica o engenheiro responsável pela atividade e a ART.",
       "cta": "Solicitar proposta",

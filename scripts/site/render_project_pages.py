@@ -146,6 +146,8 @@ def _contact_context(page: dict[str, Any]) -> str:
 def _contact_journey(page: dict[str, Any]) -> str:
     # Institutional pages welcome any engineering need. Only service pages
     # select a project journey before the visitor has described the request.
+    if page["id"] == "structural-report":
+        return "obra"  # laudo de estrutura existente, como a inspeção da edificação
     return "projeto" if page.get("service_type") else "outro"
 
 
