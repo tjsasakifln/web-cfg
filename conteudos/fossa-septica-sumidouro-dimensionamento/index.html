@@ -28,14 +28,18 @@
 <meta property="og:image:type" content="image/jpeg"/>
 <meta property="article:section" content="Instalações hidrossanitárias"/>
 <meta property="article:published_time" content="2026-12-07"/>
-<meta property="article:modified_time" content="2026-12-21"/>
+<meta property="article:modified_time" content="2026-12-28"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Fossa séptica e sumidouro: cálculo pela NBR 17076:2024"/>
 <meta name="twitter:description" content="Fórmulas, tabelas e distâncias mínimas da NBR 17076:2024 para dimensionar fossa séptica, filtro e sumidouro, com o exemplo de uma casa de 5 pessoas."/>
 <meta name="twitter:image" content="https://confenge.com.br/assets/og-confenge.jpg"/>
 <meta name="twitter:image:alt" content="CONFENGE Engenharia: inteligência técnica"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/"},"url":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/","headline":"Fossa séptica, filtro e sumidouro: como dimensionar pela NBR 17076:2024","description":"Fórmulas, tabelas e distâncias mínimas da NBR 17076:2024 para dimensionar fossa séptica, filtro e sumidouro, com o exemplo de uma casa de 5 pessoas.","image":{"@type":"ImageObject","url":"https://confenge.com.br/assets/og-confenge.jpg","width":1200,"height":630},"articleSection":"Instalações hidrossanitárias","datePublished":"2026-12-07","dateModified":"2026-12-21","inLanguage":"pt-BR","author":{"@type":"Organization","name":"Biblioteca técnica da CONFENGE","url":"https://confenge.com.br/conteudos/"},"publisher":{"@type":"Organization","@id":"https://confenge.com.br/#organization","name":"CONFENGE","url":"https://confenge.com.br/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://confenge.com.br/"},{"@type":"ListItem","position":2,"name":"Biblioteca","item":"https://confenge.com.br/conteudos/"},{"@type":"ListItem","position":3,"name":"Fossa séptica, filtro e sumidouro: como dimensionar pela NBR 17076:2024","item":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/"},"url":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/","headline":"Fossa séptica, filtro e sumidouro: como dimensionar pela NBR 17076:2024","description":"Fórmulas, tabelas e distâncias mínimas da NBR 17076:2024 para dimensionar fossa séptica, filtro e sumidouro, com o exemplo de uma casa de 5 pessoas.","image":{"@type":"ImageObject","url":"https://confenge.com.br/assets/og-confenge.jpg","width":1200,"height":630},"articleSection":"Instalações hidrossanitárias","datePublished":"2026-12-07","dateModified":"2026-12-28","inLanguage":"pt-BR","author":{"@type":"Organization","name":"Biblioteca técnica da CONFENGE","url":"https://confenge.com.br/conteudos/"},"publisher":{"@type":"Organization","@id":"https://confenge.com.br/#organization","name":"CONFENGE","url":"https://confenge.com.br/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://confenge.com.br/"},{"@type":"ListItem","position":2,"name":"Biblioteca","item":"https://confenge.com.br/conteudos/"},{"@type":"ListItem","position":3,"name":"Fossa séptica, filtro e sumidouro: como dimensionar pela NBR 17076:2024","item":"https://confenge.com.br/conteudos/fossa-septica-sumidouro-dimensionamento/"}]}]}</script>
 <link href="/assets/article-tools.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/modelos/alvenaria.css"/>
+<link rel="stylesheet" href="/assets/modelos/muro-arrimo.css"/>
+<link rel="stylesheet" href="/assets/modelos/fossa-septica.css"/>
+<script type="module" src="/assets/modelos/fossa-septica.mjs"></script>
 </head>
 <body data-analytics-surface="content-fossa-septica-sumidouro-dimensionamento">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -82,11 +86,48 @@
 <p class="eyebrow">Instalações hidrossanitárias</p>
 <h1>Fossa séptica, filtro e sumidouro: como dimensionar pela NBR 17076:2024</h1>
 <p class="content-lead">Fórmulas, tabelas e distâncias mínimas da NBR 17076:2024 para dimensionar fossa séptica, filtro e sumidouro, com o exemplo de uma casa de 5 pessoas.</p>
-<div class="article-meta"><a href="/conteudos/" rel="author">Biblioteca técnica da CONFENGE</a><span>Publicado em <time datetime="2026-12-07">7 de dezembro de 2026</time></span><span>Revisado em <time datetime="2026-12-21">21 de dezembro de 2026</time></span></div>
+<div class="article-meta"><a href="/conteudos/" rel="author">Biblioteca técnica da CONFENGE</a><span>Publicado em <time datetime="2026-12-07">7 de dezembro de 2026</time></span><span>Revisado em <time datetime="2026-12-28">28 de dezembro de 2026</time></span></div>
 </div></div>
 </header>
 <div class="container article-layout">
 <article class="article-main">
+<section id="calculadora" class="material-calc wall-calc septic-calc" data-calculadora-fossa>
+<h2>Calculadora de fossa séptica, filtro e sumidouro</h2>
+<p>Informe quantas pessoas moram na casa e veja os volumes pela NBR 17076:2024, com a conta aberta logo abaixo.</p>
+<form novalidate>
+<div class="material-calc-grid">
+<div class="wall-field"><label for="fossa-pessoas">Pessoas na casa</label><input id="fossa-pessoas" name="pessoas" inputmode="decimal" autocomplete="off" maxlength="8" value="5" aria-describedby="fossa-pessoas-erro"/><p class="wall-error" id="fossa-pessoas-erro" role="alert"></p></div>
+<div class="wall-field"><label for="fossa-padrao">Padrão da casa</label><select id="fossa-padrao" name="padrao" aria-describedby="fossa-padrao-erro"><option value="alto">Alto (160 L por pessoa)</option><option value="medio" selected>Médio (130 L por pessoa)</option><option value="baixo">Baixo (100 L por pessoa)</option><option value="rural">Área rural (100 L por pessoa)</option></select><p class="wall-error" id="fossa-padrao-erro" role="alert"></p></div>
+<div class="wall-field"><label for="fossa-temperatura">Temperatura média do mês mais frio</label><select id="fossa-temperatura" name="temperatura" aria-describedby="fossa-temperatura-erro"><option value="ate10">Até 10 °C</option><option value="ate15">Acima de 10 e abaixo de 15 °C</option><option value="ate20" selected>De 15 a 20 °C</option><option value="ate25">Acima de 20 e até 25 °C</option><option value="mais25">Acima de 25 °C</option></select><p class="wall-error" id="fossa-temperatura-erro" role="alert"></p></div>
+<div class="wall-field"><label for="fossa-limpeza">Limpeza da fossa a cada</label><select id="fossa-limpeza" name="limpeza" aria-describedby="fossa-limpeza-erro"><option value="1" selected>1 ano</option><option value="2">2 anos</option><option value="3">3 anos</option><option value="4">4 anos</option><option value="5">5 anos</option></select><p class="wall-error" id="fossa-limpeza-erro" role="alert"></p></div>
+<div class="wall-field"><label for="fossa-taxa">Taxa de infiltração do solo (m³/m²/dia)</label><input id="fossa-taxa" name="taxa" inputmode="decimal" autocomplete="off" maxlength="8" value="" aria-describedby="fossa-taxa-dica fossa-taxa-erro"/><p class="wall-hint" id="fossa-taxa-dica">Vem do teste de percolação no terreno. Em branco, o sumidouro fica sem área.</p><p class="wall-error" id="fossa-taxa-erro" role="alert"></p></div>
+</div>
+<details class="wall-advanced">
+<summary>Opções: esgoto medido e diâmetro do sumidouro</summary>
+<div class="material-calc-grid">
+<div class="wall-field"><label for="fossa-contribuicao">Esgoto medido (L por pessoa por dia)</label><input id="fossa-contribuicao" name="contribuicao" inputmode="decimal" autocomplete="off" maxlength="8" value="" aria-describedby="fossa-contribuicao-dica fossa-contribuicao-erro"/><p class="wall-hint" id="fossa-contribuicao-dica">Valor da companhia de saneamento ou 80% do consumo médio de água de pelo menos um ano, por morador. Substitui o padrão da casa.</p><p class="wall-error" id="fossa-contribuicao-erro" role="alert"></p></div>
+<div class="wall-field"><label for="fossa-diametro">Diâmetro interno do sumidouro (m)</label><input id="fossa-diametro" name="diametro" inputmode="decimal" autocomplete="off" maxlength="8" value="1,20" aria-describedby="fossa-diametro-dica fossa-diametro-erro"/><p class="wall-hint" id="fossa-diametro-dica">Mínimo de 1,00 m.</p><p class="wall-error" id="fossa-diametro-erro" role="alert"></p></div>
+</div>
+</details>
+<button class="button button-primary" type="submit" disabled>Calcular o sistema</button>
+</form>
+<ul class="wall-results" aria-label="Tamanho do sistema para a casa informada">
+<li><span class="wall-case">Fossa séptica</span><span class="wall-total" data-saida="tanque-total">1.975 L</span><span class="wall-parts" data-saida="tanque-partes">volume útil, com 1,20 a 2,20 m de profundidade útil</span></li>
+<li><span class="wall-case">Filtro anaeróbio</span><span class="wall-total" data-saida="filtro-total">1.040 L</span><span class="wall-parts" data-saida="filtro-partes">volume útil pela fórmula, com pelo menos 1,20 m de altura útil</span></li>
+<li><span class="wall-case">Sumidouro</span><span class="wall-total" data-saida="sumidouro-total">Falta o teste</span><span class="wall-parts" data-saida="sumidouro-partes">A área só sai com a taxa do teste de percolação do terreno.</span></li>
+</ul>
+<h3>Memória da conta</h3>
+<ol class="septic-memory">
+<li><strong>Esgoto por dia:</strong> <span data-saida="conta-vazao">Q = 5 × 130 = 650 L por dia.</span></li>
+<li><strong>Parâmetros da fossa:</strong> <span data-saida="conta-parametros">T = 1,00 dia (tabela A.1), K = 65 dias (tabela A.2) e Lf = 1 L por pessoa por dia (tabela 1).</span></li>
+<li><strong>Fossa séptica (Anexo A):</strong> <span data-saida="conta-tanque">V = 1.000 + 5 × (130 × 1,00 + 65 × 1) = 1.975 L. Um tanque cilíndrico de 1,45 m de diâmetro interno com 1,20 m de profundidade útil tem 1,98 m³.</span></li>
+<li><strong>Filtro anaeróbio (Anexo D):</strong> <span data-saida="conta-filtro">Vu = 1,6 × 5 × 130 × 1,00 = 1.040 L.</span></li>
+<li><strong>Sumidouro (Anexo K):</strong> <span data-saida="conta-sumidouro">A = Q ÷ Tx, com Q = 0,65 m³/dia. Informe a taxa (Tx) do teste de percolação para ver a área.</span></li>
+</ol>
+<p class="wall-status" data-status role="status"></p>
+<noscript><p>Os números acima são de uma casa de padrão médio com 5 pessoas. Ative o JavaScript para calcular com os dados da sua.</p></noscript>
+<p>A conta vale para um tanque único em residência, até 12.000 L de esgoto por dia. O limite de 3,80 kg de DBO por dia, os demais requisitos do filtro e as distâncias no lote são conferidos no <a href="/projeto-hidrossanitario/">projeto hidrossanitário</a>, junto com o teste de percolação.</p>
+</section>
 <nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul><li><a href="#norma">Qual norma vale</a></li><li><a href="#conjunto">O que cada um faz</a></li><li><a href="#volume">Volume da fossa</a></li><li><a href="#exemplo">Exemplo de 5 pessoas</a></li><li><a href="#geometria">Medidas mínimas</a></li><li><a href="#filtro">Volume do filtro</a></li><li><a href="#sumidouro">Sumidouro</a></li><li><a href="#distancias">Distâncias mínimas</a></li><li><a href="#fontes">Fontes</a></li></ul></nav><section id="norma">
 <h2>Qual norma vale</h2>
 <p>A <strong>NBR 17076:2024</strong>, Projeto de sistema de tratamento de esgoto de menor porte, substituiu a NBR 7229, de tanques sépticos, e a NBR 13969, de unidades complementares e disposição final. A edição em vigor é a primeira, de 26 de abril de 2024, com versão corrigida de 6 de maio de 2025. Ela vale para sistemas locais com vazão diária de até 12.000 L e carga orgânica de até 3,80 kg de DBO por dia, ou seja, casas, pequenos condomínios e empreendimentos sem rede coletora.</p>
