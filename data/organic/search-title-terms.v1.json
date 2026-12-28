@@ -1,0 +1,47 @@
+{
+  "schema": "confenge-search-title-terms/v1",
+  "decision": "EXECUTE_NOW",
+  "owner": "web-cfg, distribuição orgânica",
+  "read_on": "2026-12-28",
+  "rule": "O título da rota mantém estes termos. A barra vertical separa formas equivalentes. Trocar um termo exige nova leitura das consultas e a atualização deste contrato no mesmo PR.",
+  "routes": {
+    "/conteudos/fossa-septica-sumidouro-dimensionamento/": {
+      "title_terms": [
+        "nbr 17076",
+        "2024",
+        "fossa septica",
+        "sumidouro"
+      ]
+    },
+    "/conteudos/modelo-laudo-avaliacao-imovel/": {
+      "title_terms": [
+        "modelo",
+        "laudo",
+        "avaliacao",
+        "imovel"
+      ]
+    },
+    "/conteudos/planilha-quantitativo-materiais/": {
+      "title_terms": [
+        "planilha",
+        "quantitativo",
+        "materiais",
+        "excel"
+      ]
+    },
+    "/conteudos/planilha-demanda-eletrica-residencial/": {
+      "title_terms": [
+        "planilha",
+        "cargas|carga",
+        "eletrica",
+        "residencial"
+      ]
+    },
+    "/cad/": {
+      "title_terms": [
+        "dwg online",
+        "editar|editor"
+      ]
+    }
+  }
+}
