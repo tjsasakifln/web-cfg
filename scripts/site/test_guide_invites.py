@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from guide_invites import INVITES, WITHOUT_INVITE, invite, route  # noqa: E402
+from guide_invites import INVITES, QUESTIONS, WITHOUT_INVITE, invite, route  # noqa: E402
 from publish_search_gap_guides import GUIDES  # noqa: E402
 
 
@@ -18,6 +18,10 @@ class GuideInvitesTest(unittest.TestCase):
         for g in GUIDES:
             if g["slug"] not in WITHOUT_INVITE:
                 self.assertIn(g["bridge"], INVITES, g["slug"])
+
+    def test_own_questions_belong_to_guides_with_invite(self) -> None:
+        slugs = {g["slug"] for g in GUIDES} - WITHOUT_INVITE
+        self.assertLessEqual(set(QUESTIONS), slugs)
 
     def test_no_unused_service(self) -> None:
         used = {g["bridge"] for g in GUIDES if g["slug"] not in WITHOUT_INVITE}
