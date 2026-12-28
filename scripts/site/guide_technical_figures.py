@@ -218,14 +218,23 @@ def svg(desenho) -> str:
             f"<defs>{marks}</defs><rect width='1200' height='630' fill='{SOFT}'/>{desenho()}</svg>")
 
 
+def figuras() -> dict:
+    """Todas as figuras. Importação tardia: os guias do lote usam os traços deste módulo."""
+    from search_gap_demanda_ubersuggest import FIGURAS as UBERSUGGEST
+
+    return {**FIGURAS, **UBERSUGGEST}
+
+
 def main(args: list[str]) -> int:
     from PIL import Image
 
+    todas = figuras()
+
     OUT.mkdir(parents=True, exist_ok=True)
-    for slug in args or FIGURAS:
+    for slug in args or todas:
         with tempfile.TemporaryDirectory() as tmp:
             page, png = Path(tmp) / "f.html", Path(tmp) / "f.png"
-            page.write_text(f"<!doctype html><meta charset=utf-8><style>body{{margin:0}}svg{{display:block}}</style>{svg(FIGURAS[slug])}", encoding="utf-8")
+            page.write_text(f"<!doctype html><meta charset=utf-8><style>body{{margin:0}}svg{{display:block}}</style>{svg(todas[slug])}", encoding="utf-8")
             subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1",
                             f"--user-data-dir={tmp}/p", "--window-size=1200,630", f"--screenshot={png}", page.as_uri()],
                            check=True, capture_output=True, timeout=90)
