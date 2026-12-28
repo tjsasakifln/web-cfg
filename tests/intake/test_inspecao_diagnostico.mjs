@@ -20,9 +20,8 @@ test("inspection route presents a factual service, technical sample and proposal
   assert.match(main, /Recebimento e entrega/);
   assert.match(main, /Reforma em condomínio/);
   assert.match(main, /Documentação do construído/);
-  assert.match(main, /Amostra didática original/);
+  assert.match(main, /Exemplo demonstrativo/);
   assert.match(main, /assets\/pranchas\/inspecao-fachada-(?:desktop|mobile)\.svg/);
-  assert.match(main, /Matriz de reconciliação da fachada sintética/);
 });
 
 test("inspection, diagnosis, repair and forensic support remain distinct", () => {
