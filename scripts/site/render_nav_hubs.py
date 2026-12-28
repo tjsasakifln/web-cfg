@@ -166,7 +166,7 @@ def _situation_block(situation: dict[str, Any], *, start: int) -> str:
             f'<article class="corporate-service-row"><h3>{e(row["title"])}</h3>'
             f'<p>{e(row["blurb"])}</p>'
             f'<div class="contact-actions"><a class="list-ruled__action" href="{e(row["url"])}">'
-            + ("Descrever pelo WhatsApp" if row["url"].startswith("https://wa.me/") else "Ver a página")
+            + e(row.get("action") or ("Descrever pelo WhatsApp" if row["url"].startswith("https://wa.me/") else "Ver a página"))
             + ' <svg class="icon"><use href="#i-arrow"></use></svg></a>'
             + (
                 f' <a class="list-ruled__action"{_form_preselect_attrs(row)} href="{e(row["form_anchor"])}">Registrar no formulário '
@@ -547,6 +547,7 @@ def _services_situations() -> list[dict[str, Any]]:
             "rows": [
                 {
                     "url": _whatsapp("orgao_planejamento"),
+                    "action": "Órgão público: WhatsApp",
                     "title": "Conversar sobre a contratação que o órgão planeja",
                     # BOFU-FECHAMENTO-20260919 (FAMILIAS-PUBLICAS-01 / HOME-HUB-05): o
                     # formulario do hub tem a opcao propria do orgao e campos opcionais da
@@ -692,6 +693,7 @@ def _services_body(brand: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
 </div>
 <p class="section-proof svc-open__note">{_proof_html(meta)}</p>
 <p class="t-caption">Se a decisão ainda é disputar ou recusar, veja o <a class="text-link" href="#situacao-edital">apoio para analisar o edital</a>.</p>
+<p class="t-caption">Sua empresa tem um contrato público em andamento? <a class="text-link" data-cta-id="hub-servicos-empresa-whatsapp" data-cta-position="hub_services" data-event-name="whatsapp_click" href="{e(_whatsapp("contrato_pressao"))}" rel="noopener" target="_blank">Sou de empresa: descrever pelo WhatsApp</a>.</p>
 <p class="t-caption">Para órgãos públicos, apoiamos a preparação técnica da contratação. Veja <a href="#situacao-orgao">planejamento de obra pública</a>.</p>
 </div>
 <aside class="aside-note" aria-labelledby="hub-route-title">
@@ -811,6 +813,7 @@ def _problems_body(brand: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
 <p class="section-lead svc-open__lead">{e(meta["lead"])}</p>
 <div class="svc-open__actions" data-commercial-route="defesa-margem">
 <a class="button button-primary" data-asset-family="hub" data-asset-id="problemas-que-resolvemos" data-cta-id="hub-problemas-defesa-margem" data-cta-position="hub_problems" data-journey="contrato" data-route-family="problemas-que-resolvemos" href="/defesa-margem-contratos-publicos/">Ver o Diagnóstico de Riscos à Margem <svg class="icon"><use href="#i-arrow"></use></svg></a>
+<a class="button button-secondary" data-cta-id="hub-problemas-whatsapp" data-cta-position="hub_problems" data-event-name="whatsapp_click" href="{e(_whatsapp("contrato_pressao"))}" rel="noopener" target="_blank">Descrever o contrato pelo WhatsApp</a>
 </div>
 <p class="section-proof svc-open__note">{_proof_html(meta)}</p>
 </div>
