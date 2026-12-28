@@ -30,9 +30,9 @@ ARTIFACT = Path(os.environ.get("PUBLIC_ARTIFACT_DIR", ROOT)).resolve()
 CANONICAL_HOST = "https://confenge.com.br"
 OG_IMAGE = f"{CANONICAL_HOST}/assets/og-confenge.jpg"
 ROUTES = {
-    "quantitativos-orcamento-obras": ("Quantitativos e orçamento de obras | CONFENGE", "orçamento"),
+    "quantitativos-orcamento-obras": ("Orçamento de obras e levantamento de quantitativos | CONFENGE", "orçamento"),
     "revisao-tecnica-projetos-engenharia": ("Revisão técnica de projetos antes da obra | CONFENGE", "projeto"),
-    "compatibilizacao-projetos-engenharia": ("Compatibilização de projetos de engenharia | CONFENGE", "interferências"),
+    "compatibilizacao-projetos-engenharia": ("Compatibilização de projetos em BIM, DWG e PDF | CONFENGE", "interferências"),
     "projetos-complementares-engenharia": ("Projetos complementares de engenharia | CONFENGE", "projetos estruturais"),
 }
 PUBLIC_LABEL = "Área das paredes menos as aberturas descontáveis."

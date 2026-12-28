@@ -81,7 +81,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
         self.assertIn(f'href="/{route}/#provas-pacote"', hero)
         self.assertEqual(proof.count("Exemplo demonstrativo"), 2)
         self.assertEqual(cta_href(hero, f"{route}-hero-proposal"), "#escopo-projeto")
-        self.assertIn('<time datetime="2026-11-28">28/11/2026</time>', page)
+        self.assertIn('<time datetime="2026-12-28">28/12/2026</time>', page)
         hub = (ROOT / "servicos" / "index.html").read_text(encoding="utf-8")
         for anchor, owner in (
             ("servico-revisao", "/revisao-tecnica-projetos-engenharia/"),
