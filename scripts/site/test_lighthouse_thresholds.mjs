@@ -506,7 +506,8 @@ if (process.env.LH_REQUIRE_RAW_EVIDENCE === "1") {
 for (const row of process.env.LH_REQUIRE_RAW_EVIDENCE === "1" ? measuredSummary.results : []) {
   assert.equal(row.status, undefined, `committed Lighthouse evidence contains an error for ${row.path}`);
   const slug = row.path === "/" ? "home" : row.path.replace(/\//g, "_").replace(/^_|_$/g, "");
-  const filename = CRITICAL_MONEY_PATHS.has(row.path)
+  // Run 1 of an ordinary page has no suffix; its confirmation runs do.
+  const filename = CRITICAL_MONEY_PATHS.has(row.path) || row.run > 1
     ? `${slug}-run-${row.run}.json`
     : `${slug}.json`;
   const report = JSON.parse(

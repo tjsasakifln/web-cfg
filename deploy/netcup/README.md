@@ -129,8 +129,14 @@ Two measurements are deliberately made identical on both sides
   debugging session dies before a result exists (Lighthouse's own asynchronous
   `Protocol error … Session with given id not found`, run 34532136335, killed
   the runner after the first edge run had passed every budget), the attempt is
-  repeated with a fresh browser, at most three times, and logged. A measured
-  result is never re-sampled; a recorded row is never replaced.
+  repeated with a fresh browser, at most three times, and logged. A recorded
+  row is never replaced, and on the edge a measured result is never re-sampled.
+- **Isolated low performance score (lab only, 2026-12-28)**: an ordinary page
+  whose single run scores below the floor is measured twice more and the median
+  of the three rows must meet the same floor. All rows stay in the summary
+  (`performance_confirmations` lists the pages), every other budget applies to
+  each row, and beyond five such pages nothing else is confirmed and the run
+  fails. Critical money routes keep three runs with the worst one deciding.
 - **Protocol**: the runner's Chrome disables QUIC (`--disable-quic`). Lantern
   models multiplexing only for `h2`; an `h3` session is simulated as HTTP/1.1
   with a handshake per connection, which inflated the edge LCP by ~300 ms on

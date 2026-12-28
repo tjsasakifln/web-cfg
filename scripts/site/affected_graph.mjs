@@ -1230,6 +1230,7 @@ export const SUITE_GRAPH = Object.freeze({
   "test:lighthouse-gates": {
     producers: [
       "scripts/site/test_lighthouse_thresholds.mjs",
+      "scripts/site/test_lighthouse_confirmation.mjs",
       "scripts/site/lighthouse_thresholds.mjs",
       "scripts/site/run_lighthouse.mjs",
       "scripts/site/interface_coverage.mjs",
