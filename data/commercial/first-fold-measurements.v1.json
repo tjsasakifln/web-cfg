@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-28T22:35:53.884Z",
+  "measured_at": "2026-12-28T23:02:44.688Z",
   "measured_on": "2026-12-28",
-  "commit_sha": "886dafc70d7396ae93188441181ff0c6a54ada84",
+  "commit_sha": "afea63458d1617895dfdc586e05a6221c2a0f813",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -72,7 +72,7 @@
     "projetos-prontos/index.html": "6871925772151c47bc5d1bb9a5798d27f39a45b86bf88eb9c405856056421956",
     "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
     "script.js": "cd7743160f1ce4e915dc7cd07bbc6fe5ac61b310631a03e9008e949e457b5248",
-    "servicos-obras-publicas/index.html": "b8977eede888c8af8d941fb3f86965879672019abed833d59d1f34e4874c7682",
+    "servicos-obras-publicas/index.html": "01508563de95b3ea118b112427af668d2cc8ac6e4c0f2e846678f842e97d4db5",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
@@ -1284,7 +1284,7 @@
     },
     {
       "route": "/servicos-obras-publicas/",
-      "html_sha256": "b8977eede888c8af8d941fb3f86965879672019abed833d59d1f34e4874c7682",
+      "html_sha256": "01508563de95b3ea118b112427af668d2cc8ac6e4c0f2e846678f842e97d4db5",
       "measured_on": "2026-12-28",
       "viewports": {
         "1366x768": {
