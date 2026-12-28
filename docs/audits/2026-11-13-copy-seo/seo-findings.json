@@ -152,8 +152,8 @@
         "description": "Projetos estruturais, de instalações e infraestrutura coordenados com a arquitetura. Desenhos, cálculos, memoriais e especificações conforme a fase contratada."
       },
       "current_expectation": {
-        "revision_date": "2026-11-28",
-        "reason": "A abertura distingue elaboração de coordenação e aponta para a composição demonstrativa do pacote.",
+        "revision_date": "2026-12-28",
+        "reason": "As dúvidas passam a dizer o que são projetos complementares e quais uma casa costuma pedir.",
         "title": "Projetos complementares de engenharia | CONFENGE",
         "description": "Elaboração de projetos estruturais, de instalações e infraestrutura. Desenhos, cálculos e memoriais para uma disciplina ou um pacote coordenado."
       },
@@ -188,9 +188,9 @@
         "description": "Compatibilização de projetos: análise de interferências entre arquitetura, estruturas e instalações, com relatório de ocorrências e coordenação dos ajustes."
       },
       "current_expectation": {
-        "revision_date": "2026-11-28",
-        "reason": "Abertura revisada com prova demonstrativa e linguagem centrada na decisão de liberar a obra.",
-        "title": "Compatibilização de projetos de engenharia | CONFENGE",
+        "revision_date": "2026-12-28",
+        "reason": "O título nomeia os formatos recebidos (BIM, DWG e PDF) e as dúvidas respondem o que é e como se forma o valor.",
+        "title": "Compatibilização de projetos em BIM, DWG e PDF | CONFENGE",
         "description": "Compatibilização de arquitetura, estrutura e instalações antes de liberar a obra. Veja interferências em pranchas e modelos BIM, responsáveis e ajustes conferidos."
       },
       "correction": "Atualizar apenas o título e/ou a descrição na fonte proprietária e projetá-los para as prévias.",
@@ -236,6 +236,12 @@
           "coerencia_comercial"
         ],
         "accepted": true
+      },
+      "current_expectation": {
+        "revision_date": "2026-12-28",
+        "reason": "O título abre pelo termo buscado, orçamento de obras.",
+        "title": "Orçamento de obras e levantamento de quantitativos | CONFENGE",
+        "description": "Levantamento de quantitativos e orçamento de obras públicas e privadas. Planilhas com memória de cálculo, composições e referências para comparar e contratar."
       }
     },
     {
@@ -483,8 +489,8 @@
       },
       "review_note": "O encurtamento inicialmente proposto para o título foi descartado porque removia uma frase obrigatória do serviço. A melhoria implementada neste item está na descrição; o título de origem foi preservado.",
       "current_expectation": {
-        "revision_date": "2026-12-05",
-        "reason": "O título cabe inteiro no resultado da busca e mantém multa e sanção; notificação segue no H1 e na descrição.",
+        "revision_date": "2026-12-28",
+        "reason": "As dúvidas gerais deram lugar a perguntas próprias de notificação e multa por atraso; o título segue o mesmo.",
         "title": "Defesa técnica de multa e sanção em obra pública | CONFENGE",
         "description": "Análise de notificações e controvérsias em contratos de obras públicas, com cronologia, documentos e fundamentos de engenharia para apoiar a resposta técnica."
       }
@@ -517,6 +523,12 @@
           "coerencia_comercial"
         ],
         "accepted": true
+      },
+      "current_expectation": {
+        "revision_date": "2026-12-28",
+        "reason": "O título e a abertura usam a linguagem de quem contrata assessoria para montar a proposta.",
+        "title": "Assessoria para proposta em licitação de obras | CONFENGE",
+        "description": "Coordenação de propostas para licitações de obras: leitura do edital, habilitação, acervo, orçamento, cronograma e revisão crítica antes do envio."
       }
     },
     {

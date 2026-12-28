@@ -5,8 +5,8 @@
       "route": "projetos-complementares-engenharia",
       "journey": "projeto",
       "contact_id": "escopo-projeto",
-      "last_material_change": "2026-11-28",
-      "last_material_change_label": "28/11/2026",
+      "last_material_change": "2026-12-28",
+      "last_material_change_label": "28/12/2026",
       "hero": {
         "eyebrow": "Elaboração para empreendimentos públicos e privados",
         "title": "Projetos complementares de engenharia",
@@ -60,10 +60,20 @@
                 "label": "elétrico",
                 "href": "/projeto-eletrico/"
               },
-              " e ",
+              ", ",
               {
                 "label": "hidrossanitário",
                 "href": "/projeto-hidrossanitario/"
+              },
+              ", ",
+              {
+                "label": "de prevenção de incêndio (PPCI)",
+                "href": "/projeto-prevencao-incendio/"
+              },
+              " e ",
+              {
+                "label": "de SPDA",
+                "href": "/projeto-spda/"
               },
               " articulados à arquitetura, ao uso, à execução e às exigências de aprovação aplicáveis."
             ]
@@ -193,6 +203,14 @@
         "title": "O que ajuda a definir a proposta",
         "intro": "Informações para comparar as entregas e iniciar a conversa.",
         "items": [
+          [
+            "O que são projetos complementares?",
+            "São os projetos que completam a arquitetura e permitem construir: fundações e estrutura, instalações elétricas e hidrossanitárias, prevenção de incêndio, SPDA, climatização e infraestrutura, conforme o empreendimento. Cada um tem desenhos, cálculos e responsável técnico próprios."
+          ],
+          [
+            "Quais projetos complementares uma casa precisa ter?",
+            "Em geral, fundações e estrutura, projeto elétrico e projeto hidrossanitário. Terreno, porte, sistema construtivo e exigências do município podem acrescentar outros, como contenção, drenagem, gás ou climatização. A lista é conferida com a arquitetura antes da proposta."
+          ],
           [
             "Posso contratar apenas uma disciplina?",
             "Sim. A proposta pode tratar uma disciplina ou reunir as especialidades necessárias. Identificamos as interfaces, os insumos recebidos e os responsáveis para evitar lacunas entre os projetos."
@@ -458,6 +476,7 @@
     },
     {
       "route": "compatibilizacao-projetos-engenharia",
+      "search_title": "Compatibilização de projetos em BIM, DWG e PDF | CONFENGE",
       "journey": "projeto",
       "contact_id": "pedido-compatibilizacao",
       "hero": {
@@ -598,6 +617,18 @@
         "intro": "Informações para comparar as entregas e iniciar a conversa.",
         "items": [
           [
+            "O que é compatibilização de projetos?",
+            "É a conferência conjunta de arquitetura, estrutura e instalações para localizar conflitos antes da obra, como uma tubulação que atravessa uma viga ou uma janela que invade a estrutura. O trabalho termina quando a solução aparece na revisão emitida pelos autores."
+          ],
+          [
+            "A compatibilização precisa ser feita em BIM?",
+            "Não. Modelos em IFC permitem localizar interferências em três dimensões, e pranchas em DWG ou PDF também podem ser sobrepostas e conferidas por ambiente, nível e corte. O formato recebido define o método e aparece na proposta."
+          ],
+          [
+            "Como é formado o valor da compatibilização?",
+            "Pela área e pelo tipo da obra, pelo número de disciplinas, pelo formato e estágio dos arquivos e pela quantidade de rodadas com os autores. A proposta informa o que será examinado em cada rodada, a entrega e o prazo."
+          ],
+          [
             "A compatibilização resolve automaticamente cada interferência?",
             "O trabalho identifica e organiza interfaces e decisões. Os ajustes são atribuídos aos responsáveis pelas disciplinas conforme o escopo, com registro das versões e das pendências."
           ],
@@ -645,11 +676,14 @@
         ]
       },
       "description": "Compatibilização de arquitetura, estrutura e instalações antes de liberar a obra. Veja interferências em pranchas e modelos BIM, responsáveis e ajustes conferidos.",
-      "last_material_change": "2026-11-28",
-      "last_material_change_label": "28 de novembro de 2026"
+      "last_material_change": "2026-12-28",
+      "last_material_change_label": "28 de dezembro de 2026"
     },
     {
       "route": "quantitativos-orcamento-obras",
+      "search_title": "Orçamento de obras e levantamento de quantitativos | CONFENGE",
+      "last_material_change": "2026-12-28",
+      "last_material_change_label": "28 de dezembro de 2026",
       "journey": "orcamento",
       "contact_id": "triagem-quantitativos",
       "hero": {
@@ -821,6 +855,10 @@
         "title": "O que ajuda a definir a proposta",
         "intro": "Informações para comparar as entregas e iniciar a conversa.",
         "items": [
+          [
+            "Como é formado o valor do serviço de orçamento?",
+            "Pela área e complexidade da obra, pelas disciplinas incluídas, pelo estágio dos projetos e pelo nível de detalhe: só quantitativos, planilha sintética ou orçamento analítico com composições. Cotações e revisões futuras também entram na conta. A proposta mostra cada entrega e o prazo."
+          ],
           [
             "O orçamento também serve para uma obra privada?",
             "Sim. A finalidade, os projetos, a localização e as referências de preços orientam o trabalho. O resultado pode apoiar comparação de propostas, planejamento ou contratação, conforme o escopo."

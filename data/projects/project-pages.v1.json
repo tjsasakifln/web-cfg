@@ -2254,15 +2254,15 @@
     },
     {
       "id": "electrical-project",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-eletrico/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto elétrico",
-      "title": "Projeto elétrico: dimensionamento, plantas e diagramas",
-      "description": "Projeto elétrico predial, comercial e industrial: cargas, quadros, diagramas unifilares, plantas e memorial. Peça proposta pelo uso, área e fase da obra.",
+      "title": "Projeto elétrico residencial, predial e industrial",
+      "description": "Projeto elétrico residencial, predial, comercial e industrial: cargas, quadros, diagramas unifilares, plantas e memorial. Peça proposta pelo uso, área e fase.",
       "eyebrow": "Projeto de instalações",
-      "h1": "Projeto elétrico: demanda, distribuição e proteção.",
-      "lead": "Cargas, quadros, circuitos e proteções definidos antes da execução: você recebe o estudo de demanda, o dimensionamento e a documentação técnica para implantar os sistemas contratados. A CONFENGE elabora projetos elétricos para edificações, indústria e infraestrutura.",
+      "h1": "Projeto elétrico residencial, predial e industrial.",
+      "lead": "O projeto elétrico define cargas, quadros, circuitos e proteções antes da execução. Você recebe o estudo de demanda, o dimensionamento, as plantas e os diagramas para comprar os materiais e executar a instalação. A CONFENGE elabora projetos elétricos para casas, edifícios, comércio, indústria e infraestrutura.",
       "summary": "O escopo pode envolver distribuição em baixa tensão, iluminação, emergência, SPDA, aterramento e interfaces com telecomunicações e automação. Média tensão, entrada de energia e subestação são conduzidas por equipe de engenharia coordenada pela CONFENGE, com o engenheiro eletricista responsável e a ART da atividade identificados na proposta.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso e a área do empreendimento, o município e a fase desejada. Plantas e cargas conhecidas ajudam a preparar a proposta.",
@@ -2382,6 +2382,10 @@
         "Relação de cargas e equipamentos, tipo de fornecimento, dados da concessionária e criticidade de operação."
       ],
       "questions": [
+        {
+          "question": "O que vem em um projeto elétrico completo?",
+          "answer": "Levantamento de cargas e demanda, plantas com pontos, circuitos e rotas, diagramas unifilares, quadros, dimensionamento de condutores e proteções, aterramento, memorial e lista de materiais, conforme a fase contratada. A proposta relaciona cada peça, para você comparar orçamentos sobre a mesma entrega."
+        },
         {
           "question": "SPDA, telecomunicações e automação fazem parte de qualquer projeto elétrico?",
           "answer": "Esses sistemas podem ser coordenados com o projeto elétrico, mas precisam estar identificados no escopo. A proposta informa quais instalações serão desenvolvidas, suas interfaces e os documentos previstos para cada uma, conforme o uso do empreendimento."
@@ -2506,7 +2510,7 @@
     },
     {
       "id": "plumbing-project",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-hidrossanitario/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto hidrossanitário",
@@ -2634,6 +2638,10 @@
         "Pontos de conexão, pressões ou cotas disponíveis, usos, ocupação e equipamentos que consomem ou descarregam fluidos."
       ],
       "questions": [
+        {
+          "question": "Qual é a diferença entre projeto hidráulico e projeto hidrossanitário?",
+          "answer": "O projeto hidráulico costuma tratar da água fria e quente, da reservação e da pressurização. O hidrossanitário reúne essa parte com o esgoto sanitário, a ventilação e, conforme o escopo, as águas pluviais. Contratar o conjunto permite conferir prumadas, caimentos e furos na estrutura de uma só vez."
+        },
         {
           "question": "A instalação de gás está incluída no hidrossanitário?",
           "answer": "A instalação de gás é identificada como sistema próprio quando fizer parte da contratação. A proposta delimita água, esgoto, águas pluviais e os sistemas adicionais necessários, com documentos e responsabilidades definidos para cada frente."
@@ -3663,16 +3671,16 @@
     {
       "id": "fire-protection-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-prevencao-incendio/",
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de prevenção de incêndio",
       "whatsapp_context": "projeto de prevenção e combate a incêndio",
-      "title": "Projeto de prevenção e combate a incêndio",
-      "description": "Projeto de prevenção e combate a incêndio: saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado.",
+      "title": "Projeto de prevenção e combate a incêndio (PPCI)",
+      "description": "Projeto de prevenção e combate a incêndio (PPCI): saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado.",
       "eyebrow": "Projeto de instalações",
-      "h1": "Projeto de prevenção e combate a incêndio para análise do Corpo de Bombeiros.",
-      "lead": "A CONFENGE elabora o projeto de prevenção e combate a incêndio de edificações novas e existentes. A classificação pela ocupação, pela área e pela altura define as medidas de segurança, que são dimensionadas e apresentadas em plantas e memoriais no formato pedido pelo Corpo de Bombeiros Militar do estado.",
+      "h1": "Projeto de prevenção e combate a incêndio (PPCI) para o Corpo de Bombeiros.",
+      "lead": "A CONFENGE elabora o projeto de prevenção e combate a incêndio, conhecido como PPCI, de edificações novas e existentes. A classificação pela ocupação, pela área e pela altura define as medidas de segurança, que são dimensionadas e apresentadas em plantas e memoriais no formato pedido pelo Corpo de Bombeiros Militar do estado.",
       "summary": "O projeto pode reunir saídas de emergência, iluminação e sinalização, extintores, hidrantes e mangotinhos, alarme e detecção, chuveiros automáticos e as demais medidas exigidas para a edificação. A análise, a vistoria e a emissão do documento de regularidade, chamado de AVCB, CLCB, alvará ou atestado conforme o estado, são atos do Corpo de Bombeiros.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso da edificação, a área, o número de pavimentos, o município e se o imóvel é novo ou existente. Plantas de arquitetura e notificações recebidas ajudam a preparar a proposta.",
@@ -3830,6 +3838,14 @@
       "responsibility_body": "A proposta identifica objeto, sistemas, autoria e interfaces. O responsável técnico pelo projeto emite a ART da atividade. A análise, a vistoria e a emissão do documento de regularidade são atribuições do Corpo de Bombeiros Militar do estado.",
       "questions": [
         {
+          "question": "PPCI, projeto de incêndio e AVCB são a mesma coisa?",
+          "answer": "Não. O projeto reúne plantas, cálculos e memoriais com as medidas de segurança. PPCI é um nome comum para esse projeto e, no Rio Grande do Sul, designa o plano inteiro encaminhado aos bombeiros, do qual o projeto técnico faz parte. O AVCB, ou o documento equivalente do estado, é emitido pelo Corpo de Bombeiros depois que as medidas estão executadas e o processo é aprovado."
+        },
+        {
+          "question": "Quem pode fazer o PPCI?",
+          "answer": "Um profissional registrado no conselho, com atribuição para a atividade, que assina o projeto e emite a responsabilidade técnica. Alguns estados pedem também cadastro no sistema do Corpo de Bombeiros. A proposta confirma essas condições para o município da edificação."
+        },
+        {
           "question": "O projeto garante o AVCB ou o alvará dos bombeiros?",
           "answer": "O projeto demonstra as medidas de segurança exigidas e é a base do processo. A análise, a vistoria e a emissão do documento são atos do Corpo de Bombeiros Militar, e a vistoria confere a instalação executada. A CONFENGE responde às exigências técnicas da análise sobre o projeto que entregou, dentro do escopo contratado."
         },
@@ -3916,16 +3932,16 @@
     {
       "id": "lightning-protection-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-spda/",
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de SPDA",
       "whatsapp_context": "projeto de SPDA",
-      "title": "Projeto de SPDA: proteção contra raios",
-      "description": "Projeto de SPDA conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e proteção contra surtos. Peça proposta.",
+      "title": "Projeto de SPDA (para-raios) conforme a NBR 5419",
+      "description": "Projeto de SPDA, o sistema de para-raios, conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e ART. Peça proposta.",
       "eyebrow": "Projeto de instalações",
-      "h1": "Projeto de SPDA: da análise de risco ao aterramento.",
-      "lead": "A CONFENGE elabora o projeto do sistema de proteção contra descargas atmosféricas de edificações, galpões e instalações industriais. A análise de risco da ABNT NBR 5419 indica se a proteção é necessária e em que nível, e o projeto detalha captação, descidas, aterramento e equipotencialização.",
+      "h1": "Projeto de SPDA (para-raios): da análise de risco ao aterramento.",
+      "lead": "O SPDA é o sistema de proteção contra descargas atmosféricas, conhecido como para-raios. A CONFENGE elabora o projeto para edificações, galpões e instalações industriais. A análise de risco da ABNT NBR 5419 indica se a proteção é necessária e em que nível, e o projeto detalha captação, descidas, aterramento e equipotencialização.",
       "summary": "O projeto pode ser contratado sozinho, para edificação nova ou existente, ou como parte do projeto elétrico. As medidas de proteção contra surtos nos quadros são coordenadas com a instalação de baixa tensão. A proposta identifica o engenheiro responsável pela atividade e a ART.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso, as dimensões e a altura da edificação, o tipo de cobertura e de estrutura e o município. Plantas, cortes e o projeto elétrico ajudam a preparar a proposta.",
@@ -4081,6 +4097,10 @@
         "Plantas e cortes, tipo de estrutura e de cobertura, projeto elétrico, equipamentos na cobertura e documentos de um SPDA existente."
       ],
       "questions": [
+        {
+          "question": "Qual é a diferença entre projeto e laudo de SPDA?",
+          "answer": "O projeto define o sistema: análise de risco, nível de proteção, captação, descidas e aterramento, com plantas e memorial. O laudo registra a inspeção de um sistema já instalado e o que precisa ser corrigido. Se o laudo apontar falta de projeto ou mudança na edificação, o projeto parte desse registro."
+        },
         {
           "question": "Toda edificação precisa de SPDA?",
           "answer": "A necessidade é verificada pela análise de risco da ABNT NBR 5419, que considera dimensões, localização, uso e ocupação. Legislação estadual de segurança contra incêndio e exigências de seguradoras também podem pedir o sistema. O memorial entregue registra o resultado e a justificativa."
