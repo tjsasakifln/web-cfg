@@ -125,9 +125,11 @@ class TestProjectPages(unittest.TestCase):
             "/compatibilizacao-projetos-engenharia/",
             "/quantitativos-orcamento-obras/",
         ]
-        existing = ["/projetos/estruturas/#duvidas-contratacao"]
+        # A house price question goes first to the page that owns that search.
+        residential = ["/projeto-estrutural-residencial/"]
+        existing = ["/laudo-estrutural/", "/reforco-estrutural/"]
         expected = {
-            "/projeto-estrutural-concreto-armado/": house + responsible + review + existing,
+            "/projeto-estrutural-concreto-armado/": residential + house + responsible + review + existing,
             "/projeto-estrutura-metalica/": responsible + review + existing,
             "/projeto-eletrico/": house + responsible + review,
             "/projeto-hidrossanitario/": house + responsible + review,

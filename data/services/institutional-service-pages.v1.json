@@ -896,15 +896,15 @@
       "route": "inspecao-diagnostico-edificacoes",
       "journey": "obra",
       "contact_id": "contato-inspecao",
-      "description": "Solicite inspeção predial ou laudo técnico para fissuras, infiltrações, recebimento e reforma. A proposta pode incluir documentação do construído (as-built).",
+      "description": "Laudo de inspeção predial pela NBR 16747 e laudo técnico para fissuras, infiltrações, recebimento e reforma, além de documentação do construído (as-built).",
       "sharing": {
         "title": "Inspeção predial e laudo técnico | CONFENGE",
-        "description": "Solicite inspeção predial ou laudo técnico para fissuras, infiltrações, recebimento e reforma. A proposta pode incluir documentação do construído (as-built)."
+        "description": "Laudo de inspeção predial pela NBR 16747 e laudo técnico para fissuras, infiltrações, recebimento e reforma, além de documentação do construído (as-built)."
       },
       "hero": {
         "eyebrow": "Vistoria e diagnóstico de edificações",
         "title": "Inspeção predial e laudo técnico",
-        "lead": "Fissuras, infiltrações ou dúvidas antes de receber ou reformar um imóvel? A CONFENGE inspeciona a edificação e registra as evidências e as prioridades em relatório ou laudo, conforme a finalidade.",
+        "lead": "Precisa de um laudo de inspeção predial, entender fissuras e infiltrações ou conferir um imóvel antes de receber ou reformar? A CONFENGE inspeciona a edificação e registra as evidências e as prioridades em relatório ou laudo, conforme a finalidade.",
         "value": "Para começar, informe o município, o tipo de imóvel e a decisão que precisa tomar. A proposta define áreas, acesso, visita e o documento a entregar.",
         "cta": "Solicitar proposta de inspeção",
         "signal_title": "Da observação ao encaminhamento",
@@ -1077,6 +1077,18 @@
         "intro": "As respostas abaixo ajudam a preparar o primeiro contato sem exigir um diagnóstico prévio do contratante.",
         "items": [
           [
+            "O que traz o laudo de inspeção predial?",
+            "O laudo identifica a edificação e as áreas vistoriadas, registra as irregularidades de cada sistema com fotos e localização, separa anomalias de falhas de uso ou manutenção e organiza as recomendações por prioridade, conforme a ABNT NBR 16747. Com ele, o síndico ou proprietário programa a manutenção e as obras."
+          ],
+          [
+            "Qual é a diferença entre inspeção predial, laudo técnico e laudo estrutural?",
+            "A inspeção predial percorre os sistemas da edificação e ordena prioridades. O laudo técnico responde a uma pergunta específica, como a origem de uma infiltração. O laudo estrutural avalia a segurança ou a capacidade da estrutura, com levantamento e cálculo quando necessário. A proposta combina os três quando o caso pede."
+          ],
+          [
+            "A inspeção predial é obrigatória?",
+            "A NBR 16747 define como fazer a inspeção e não fixa periodicidade. A obrigação e o prazo vêm da lei municipal, quando existe. Confira a regra do seu município ou envie a notificação recebida para orientar o conteúdo do laudo."
+          ],
+          [
             "Quais documentos ajudam no primeiro contato?",
             "Plantas, memoriais, registros de manutenção, histórico da manifestação e fotografias gerais ajudam a definir o escopo do trabalho. A ausência de algum documento não impede a conversa inicial."
           ],
@@ -1085,8 +1097,8 @@
             "A conversa inicial e a leitura documental podem ocorrer a distância. Quando a conclusão depende da condição existente, a proposta confirma município, acesso, logística e visita antes do aceite técnico. Não publicamos lista de cidades nem unidade de atendimento."
           ],
           [
-            "Como os honorários são definidos?",
-            "A proposta considera áreas e sistemas, acesso, quantidade de visitas, documentos, exames, reuniões, prazo e entregas. Não há preço publicado para um escopo ainda não definido."
+            "Quanto custa uma inspeção predial ou um laudo técnico?",
+            "O valor depende das áreas e dos sistemas, do acesso, da quantidade de visitas, dos documentos, exames e reuniões, do prazo e das entregas. Com o município, o tipo de imóvel, a área aproximada e a finalidade, a CONFENGE prepara a proposta."
           ],
           [
             "O relatório já inclui projeto e orçamento do reparo?",
@@ -1162,19 +1174,37 @@
       },
       "related_guides": {
         "kicker": "Situações relacionadas",
-        "title": "Quando a questão é uma disputa",
-        "intro": "A inspeção registra a condição da edificação; em disputa, a assistência técnica organiza a prova da parte.",
+        "title": "Laudo estrutural, condomínio, disputa e preço",
+        "intro": "Escolha a página que corresponde à pergunta do seu caso.",
         "items": [
+          [
+            "Laudo estrutural",
+            "Quando a dúvida é se a estrutura suporta uma carga, um novo uso ou um dano já visível.",
+            "/laudo-estrutural/",
+            "Conhecer o laudo estrutural"
+          ],
+          [
+            "Engenharia para condomínios",
+            "Quando síndico e conselho precisam reunir inspeção, projeto de reparo e orçamento da obra.",
+            "/engenharia-condominios/",
+            "Conhecer a engenharia para condomínios"
+          ],
           [
             "Assistência técnica em perícias de engenharia",
             "Quando o problema já é objeto de notificação, negociação ou processo e a parte precisa de quesitos, acompanhamento da vistoria pericial ou parecer sobre o laudo.",
             "/assistencia-tecnica-pericial-engenharia/",
             "Conhecer a assistência técnica em perícias"
+          ],
+          [
+            "Preço de um laudo técnico",
+            "O que muda o valor e o que conferir para comparar propostas de empresas diferentes.",
+            "/conteudos/preco-laudo-tecnico/",
+            "Entender o preço do laudo"
           ]
         ]
       },
-      "last_material_change": "2026-12-12",
-      "last_material_change_label": "12 de dezembro de 2026",
+      "last_material_change": "2026-12-28",
+      "last_material_change_label": "28 de dezembro de 2026",
       "technical_figures": {
         "id": "exemplo-demonstrativo",
         "aliases": [
@@ -1211,13 +1241,13 @@
       "contact_id": "contato-assistencia",
       "description": "Assistente técnico de engenharia para a parte em perícia judicial: quesitos, acompanhamento da vistoria e parecer sobre o laudo em disputas sobre vícios construtivos, infiltrações, danos a vizinhos e obras.",
       "sharing": {
-        "title": "Assistência técnica em perícias de engenharia | CONFENGE",
+        "title": "Assistente técnico em perícia de engenharia | CONFENGE",
         "description": "Assistente técnico de engenharia para a parte em perícia judicial: quesitos, acompanhamento da vistoria e parecer sobre o laudo em disputas sobre vícios construtivos, infiltrações, danos a vizinhos e obras."
       },
       "hero": {
         "eyebrow": "Engenharia para a parte em uma disputa",
         "title": "Assistência técnica em perícias de engenharia",
-        "lead": "A perícia foi marcada ou o laudo já saiu? A CONFENGE apoia partes, condomínios, empresas e advogados em disputas sobre edificações, obras e imóveis.",
+        "lead": "A perícia foi marcada ou o laudo já saiu? A CONFENGE atua como assistente técnico de engenharia e apoia partes, condomínios, empresas e advogados em disputas sobre edificações, obras e imóveis.",
         "value": "Ajudamos a formular quesitos, preparar a diligência e emitir parecer sobre o laudo, conforme a etapa do caso. Antes de um processo, organizamos a evidência técnica para apoiar a decisão de negociar ou litigar.",
         "cta": "Solicitar proposta de assistência técnica",
         "signal_title": "Papéis e produtos definidos",
@@ -1479,8 +1509,8 @@
           }
         ]
       },
-      "last_material_change": "2026-12-12",
-      "last_material_change_label": "12 de dezembro de 2026",
+      "last_material_change": "2026-12-28",
+      "last_material_change_label": "28 de dezembro de 2026",
       "technical_figures": {
         "id": "exemplo-demonstrativo",
         "aliases": [
@@ -1509,14 +1539,15 @@
           "href": "/casos/",
           "label": "Ver outros exemplos de entrega"
         }
-      }
+      },
+      "search_title": "Assistente técnico em perícia de engenharia | CONFENGE"
     },
     {
       "route": "avaliacao-imoveis-urbanos",
       "journey": "avaliacao",
       "contact_id": "contato-avaliacao-imoveis-urbanos",
-      "last_material_change": "2026-12-10",
-      "last_material_change_label": "10 de dezembro de 2026",
+      "last_material_change": "2026-12-28",
+      "last_material_change_label": "28 de dezembro de 2026",
       "hero": {
         "eyebrow": "Avaliação imobiliária em todo o Brasil",
         "title": "Avaliação de imóveis urbanos com laudo e ART",
@@ -1654,6 +1685,10 @@
             "Na CONFENGE, a avaliação imobiliária de engenharia é conduzida por engenheiro civil habilitado para o serviço, com registro profissional no CREA. O laudo identifica o responsável e vem acompanhado da ART."
           ],
           [
+            "Como escolher uma empresa de avaliação de imóveis?",
+            "Peça que a proposta diga a norma seguida, a finalidade, a data de referência, a forma de vistoria e quem assina. O laudo deve mostrar os dados de mercado e as fontes, informar o grau de fundamentação alcançado e vir com ART de profissional habilitado. Desconfie de um valor prometido antes da análise."
+          ],
+          [
             "Posso contratar uma avaliação de imóvel online?",
             "O primeiro contato é pelo WhatsApp, inclusive para imóveis em outras cidades. Confirmamos a agenda, pedimos a documentação e combinamos o acesso para vistoria. A modalidade de vistoria é definida para cada imóvel e finalidade."
           ],
@@ -1760,8 +1795,8 @@
       "contact_topic": "Assistência técnica trabalhista em SST",
       "journey": "pericia",
       "contact_id": "contato-assistencia-tecnica-pericia-trabalhista",
-      "last_material_change": "2026-11-28",
-      "last_material_change_label": "28 de novembro de 2026",
+      "last_material_change": "2026-12-28",
+      "last_material_change_label": "28 de dezembro de 2026",
       "hero": {
         "eyebrow": "Engenharia de segurança do trabalho na perícia trabalhista",
         "title": "Assistência técnica em perícias de insalubridade e periculosidade",
@@ -1936,7 +1971,7 @@
         ]
       },
       "sharing": {
-        "title": "Assistência técnica: insalubridade e periculosidade | CONFENGE",
+        "title": "Assistente técnico: insalubridade e periculosidade | CONFENGE",
         "description": "Assistente técnico de engenharia de segurança do trabalho para empresa ou reclamante em perícia de insalubridade (NR-15) e periculosidade (NR-16): quesitos, vistoria e parecer sobre o laudo.",
         "image": "https://confenge.com.br/assets/og-confenge.jpg"
       },
@@ -1958,7 +1993,8 @@
             "Conhecer a assistência em perícias cíveis"
           ]
         ]
-      }
+      },
+      "search_title": "Assistente técnico: insalubridade e periculosidade | CONFENGE"
     }
   ],
   "hubs": [
@@ -1967,16 +2003,16 @@
       "template_route": "inspecao-diagnostico-edificacoes",
       "journey": "outro",
       "asset_id": "condominium_engineering_editorial_route_v1",
-      "title": "Engenharia para condomínios: projetos e inspeção | CONFENGE",
-      "description": "Inspeção, diagnóstico, perícia, projetos e orçamento para condomínios. Atendimento presencial na Grande Florianópolis, com proposta para a necessidade do condomínio.",
+      "title": "Engenharia para condomínios: consultoria e laudos | CONFENGE",
+      "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento presencial na Grande Florianópolis.",
       "sharing": {
-        "title": "Engenharia para condomínios: projetos e inspeção | CONFENGE",
-        "description": "Inspeção, diagnóstico, perícia, projetos e orçamento para condomínios. Atendimento presencial na Grande Florianópolis, com proposta para a necessidade do condomínio."
+        "title": "Engenharia para condomínios: consultoria e laudos | CONFENGE",
+        "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento presencial na Grande Florianópolis."
       },
       "hero": {
         "eyebrow": "Engenharia para a decisão do condomínio",
-        "title": "Engenharia para condomínios: do problema à proposta técnica.",
-        "lead": "A CONFENGE ajuda síndicos, conselhos, administradoras e demais responsáveis a analisar a necessidade do condomínio antes de contratar inspeção, assistência pericial, documentação, projeto ou orçamento.",
+        "title": "Engenharia para condomínios: consultoria, laudos e projetos",
+        "lead": "A CONFENGE presta consultoria de engenharia a síndicos, conselhos e administradoras. O trabalho vai da inspeção predial e do laudo ao projeto de reparo, aos quantitativos e ao orçamento da obra, para o condomínio decidir e contratar com base técnica.",
         "value": "Você começa pela situação. A proposta define as atividades que precisam caminhar juntas, as entregas, os responsáveis, a necessidade de visita, o prazo e os honorários, preservando o contexto já informado.",
         "cta": "Solicitar proposta para o condomínio",
         "signal_title": "Uma entrada, três decisões",
@@ -2081,6 +2117,12 @@
           "cta": "Conhecer o conteúdo da inspeção"
         },
         {
+          "title": "Laudo estrutural",
+          "text": "Para trincas em vigas, lajes e pilares, corrosão, nova carga ou pedido de laudo de estabilidade.",
+          "href": "/laudo-estrutural/",
+          "cta": "Conhecer o laudo estrutural"
+        },
+        {
           "title": "Assistência técnica em disputas",
           "text": "Como documentos, medições e quesitos são organizados para fundamentar a análise dos pontos em discussão.",
           "href": "/assistencia-tecnica-pericial-engenharia/#criterios-da-assistencia",
@@ -2098,6 +2140,14 @@
         "title": "O que o condomínio precisa saber antes da proposta.",
         "intro": "Um resumo da situação basta para começar. A CONFENGE indica quais dados complementares são necessários para dimensionar o trabalho.",
         "items": [
+          [
+            "O que faz uma consultoria de engenharia para condomínios?",
+            "Ela transforma um problema do prédio em decisão: examina a situação, indica se o caso pede inspeção, laudo, projeto ou assistência em disputa e prepara os documentos que o condomínio usa para aprovar e contratar a obra. A execução é feita pela empresa que o condomínio escolher."
+          ],
+          [
+            "A CONFENGE ajuda a comparar orçamentos de obra?",
+            "Sim. Com projeto, quantitativos e orçamento de referência, as empresas cotam o mesmo serviço, e o condomínio compara preço, material e escopo na mesma base. Essas atividades entram na proposta conforme o que já existe de documentação."
+          ],
           [
             "Quais documentos enviar no primeiro contato?",
             "Informe a situação, o município e a decisão que precisa ser tomada. Uma lista de plantas, memoriais, atas, registros de manutenção, fotografias ou laudos disponíveis ajuda; documentos sensíveis ficam para o canal adequado depois de combinarmos esse recebimento."
