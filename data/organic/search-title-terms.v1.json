@@ -42,6 +42,45 @@
         "dwg online",
         "editar|editor"
       ]
+    },
+    "/conteudos/calculadora-de-tijolos-por-m2/": {
+      "title_terms": [
+        "tijolos",
+        "blocos",
+        "m2",
+        "calculadora"
+      ]
+    },
+    "/conteudos/habite-se-como-tirar/": {
+      "title_terms": [
+        "habite se",
+        "prefeitura"
+      ]
+    },
+    "/conteudos/alvara-de-construcao-como-tirar/": {
+      "title_terms": [
+        "alvara de construcao",
+        "prefeitura"
+      ]
+    },
+    "/conteudos/declividade-terreno-calculo/": {
+      "title_terms": [
+        "declividade",
+        "terreno",
+        "formula"
+      ]
+    },
+    "/conteudos/inspecao-predial-nbr-16747/": {
+      "title_terms": [
+        "inspecao predial",
+        "nbr 16747"
+      ]
+    },
+    "/conteudos/vicio-construtivo-prazos/": {
+      "title_terms": [
+        "vicio construtivo",
+        "prazo|prazos"
+      ]
     }
   }
 }

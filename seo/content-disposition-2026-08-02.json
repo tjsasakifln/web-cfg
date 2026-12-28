@@ -2134,7 +2134,7 @@
     {
       "slug": "vicio-construtivo-prazos",
       "path": "/conteudos/vicio-construtivo-prazos/",
-      "title": "Vício construtivo: o que é e quais prazos valem",
+      "title": "Vício construtivo: o que é e prazos para reclamar",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
@@ -2174,7 +2174,7 @@
     {
       "slug": "inspecao-predial-nbr-16747",
       "path": "/conteudos/inspecao-predial-nbr-16747/",
-      "title": "Inspeção predial pela NBR 16747: o que é e como funciona",
+      "title": "Inspeção predial (NBR 16747): etapas, prioridades e laudo",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
@@ -2454,7 +2454,7 @@
     {
       "slug": "declividade-terreno-calculo",
       "path": "/conteudos/declividade-terreno-calculo/",
-      "title": "Declividade do terreno: como calcular em % e em graus",
+      "title": "Declividade do terreno: fórmula e cálculo em % e em graus",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Demanda de busca mapeada no autocomplete do Google sem página própria; liga a consulta à ferramenta ou ao serviço do tema."
@@ -2590,7 +2590,7 @@
     {
       "slug": "calculadora-de-tijolos-por-m2",
       "path": "/conteudos/calculadora-de-tijolos-por-m2/",
-      "title": "Calculadora de tijolos e blocos por m² de parede",
+      "title": "Quantos tijolos ou blocos por m²? Calculadora de parede",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "A busca pede calcular a quantidade para compra. A ferramenta usa as dimensões informadas e entrega uma estimativa ajustável com memória, não uma regra fixa por tipo de tijolo."
@@ -2670,7 +2670,7 @@
     {
       "slug": "habite-se-como-tirar",
       "path": "/conteudos/habite-se-como-tirar/",
-      "title": "Habite-se: o que é, documentos e passo a passo",
+      "title": "Habite-se: como tirar, documentos e vistoria da prefeitura",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Grupo habite-se da pesquisa Antares de 07/12/2026 (18 sugestões sem página: como tirar, documentos, quanto custa, casa sem habite-se); entrega o caminho da vistoria à averbação na matrícula e leva aos projetos e documentos técnicos da obra."
@@ -2678,7 +2678,7 @@
     {
       "slug": "alvara-de-construcao-como-tirar",
       "path": "/conteudos/alvara-de-construcao-como-tirar/",
-      "title": "Alvará de construção: como tirar e o que o projeto precisa",
+      "title": "Alvará de construção na prefeitura: como tirar e documentos",
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "Grupo alvará da pesquisa Antares de 07/12/2026 (alvará de construção, como tirar, reforma precisa de alvará); entrega a sequência da consulta de viabilidade ao alvará emitido e leva aos projetos para aprovação."
