@@ -1,7 +1,7 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "88194952485f26e070ea74810aa2f471a9913c18",
+  "baseline_commit": "8d8baedd63e3f3b7d8afaae305185574b944f8d8",
   "recaptured_at": "2026-12-28T20:47:32Z",
   "recapture_reason": "Trecho para quem só quer visualizar um DWG em /cad/ (publicação decidida pelo fundador em 28/12/2026): o lastmod da rota passa a 2026-12-28 no sitemap.xml. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
   "html_mutation": false,
@@ -6596,7 +6596,7 @@
   "recapture_evidence": {
     "kind": "cad-dwg-viewer-lastmod",
     "base_commit": "2315ee51280a3ae3ef0b922960b6fbc4d46db255",
-    "source_commit": "88194952485f26e070ea74810aa2f471a9913c18",
+    "source_commit": "8d8baedd63e3f3b7d8afaae305185574b944f8d8",
     "decision_record": "docs/campaigns/2026-12-28-cad-visualizador-dwg.md",
     "changed_protected_paths": [
       "sitemap.xml"
