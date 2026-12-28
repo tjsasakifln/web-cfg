@@ -764,6 +764,13 @@
           "coerencia_comercial"
         ],
         "accepted": true
+      },
+      "current_expectation": {
+        "revision_date": "2026-12-28",
+        "content_revision_date": "2026-11-30",
+        "reason": "Revisão exclusiva do título e da descrição de busca. O título usa os termos revisão e compatibilização de projetos e nomeia a comparação. A data pública segue a última revisão do conteúdo.",
+        "title": "Revisão ou compatibilização de projetos: diferença | CONFENGE",
+        "description": "Falta revisar, compatibilizar ou elaborar o projeto? Compare o que cada etapa entrega, veja o exemplo da janela que invade a viga e o que informar."
       }
     },
     {
@@ -854,6 +861,13 @@
           "coerencia_comercial"
         ],
         "accepted": true
+      },
+      "current_expectation": {
+        "revision_date": "2026-12-28",
+        "content_revision_date": "2026-11-30",
+        "reason": "Revisão exclusiva do título e da descrição de busca. O título nomeia a situação do visitante, um orçamento antigo, e as três saídas comparadas na página. A data pública segue a última revisão do conteúdo.",
+        "title": "Orçamento de obra antigo: atualizar, revisar ou refazer?",
+        "description": "Planilha de 2024 para uma obra de 2026? Veja quando basta revisar, quando é preciso orçar de novo, o que enviar e o que você recebe em cada caso."
       }
     },
     {

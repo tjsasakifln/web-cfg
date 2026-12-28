@@ -101,7 +101,11 @@ def test_pages_are_discoverable_and_contact_is_contextual(route, tools):
     contact = read_json("data/site/brand.json")["contact"]
     for event, base in [("whatsapp_click", contact["whatsapp_base"]), ("email_click", "mailto:" + contact["email"])]:
         channels = [a for a in page.main_links if a.get("data-event-name") == event]
-        assert len(channels) == 1
+        # O serviço repete o WhatsApp na abertura; e-mail e guias seguem com um canal cada.
+        repeated = route == SERVICE and event == "whatsapp_click"
+        assert len(channels) == (2 if repeated else 1)
+        assert len({a["href"] for a in channels}) == 1
+        assert len({a.get("data-cta-id") for a in channels}) == len(channels)
         link = channels[0]
         target = urlsplit(link["href"])
         assert link.get("data-cta-id")
