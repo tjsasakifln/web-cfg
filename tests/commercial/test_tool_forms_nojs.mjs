@@ -51,6 +51,7 @@ const expectedRoutes = new Set([
   "/avaliacao-imoveis-urbanos/inferencia/",
   "/conflitos/",
   "/conteudos/calculadora-de-tijolos-por-m2/",
+  "/conteudos/fossa-septica-sumidouro-dimensionamento/",
   "/conteudos/muro-de-arrimo-calculo/",
   "/conteudos/sinapi-desonerado-nao-desonerado/",
   "/conteudos/traco-de-concreto/",
