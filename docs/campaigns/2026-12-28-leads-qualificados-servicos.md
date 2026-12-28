@@ -28,6 +28,7 @@ Páginas com leitura de título aberta mantêm título, descrição e H1. A fila
 
 - Cliques `servico-*` e `convite-*` por guia; pedidos com o serviço identificado.
 - Search Console por serviço, 28 dias depois da releitura: exibições, posição e cliques.
+- `/aditivos-obras-publicas/` é página congelada e não muda aqui.
 - Depois de publicar, pedir indexação de `/projeto-de-fundacoes/`, `/aditivos-obras-publicas/` e
   `/defesa-tecnica-contratos-publicos/`.
 
