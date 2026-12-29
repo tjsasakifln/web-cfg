@@ -1,9 +1,10 @@
 # Software sob medida: exposição da oferta e escopos
 
 **Decisão** · Fundador, 29/12/2026: elevar a exposição da oferta de software
-para engenharia. EXECUTE_NOW para preparar chamadas e página; VALIDATE para os
-escopos, que dependem do OK dele antes da publicação. **Frente** · Inbound
-Engine. **Alavancas** · receita, distribuição e dados.
+para engenharia e publicar com o CI verde. EXECUTE_NOW para chamadas e página;
+VALIDATE para a procura pelos escopos. Preços não foram autorizados e não
+aparecem. **Frente** · Inbound Engine. **Alavancas** · receita, distribuição e
+dados.
 
 ## Trabalho do visitante e hipótese
 
