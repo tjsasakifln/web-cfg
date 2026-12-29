@@ -365,3 +365,11 @@
 /* Free path beside the purchase: an inline action inside the sentence. */
 .tool-credits__referral-hint { margin: .25rem 0 .75rem; }
 .tool-credits__referral-hint button { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* Invitation shown with the delivered file. */
+.tool-credits__export-notice { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+.tool-credits__invite { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #d6e4e1; }
+.tool-credits__invite p { margin: .25rem 0 .55rem; font-size: .95em; line-height: 1.45; }
+.tool-credits__invite input { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; }
+.tool-credits__export-notice .tool-credits__invite-send { font-weight: 700; }
+.tool-credits__export-notice .tool-credits__invite-rules { padding: 0; border: 0; background: none; color: #00645c; text-decoration: underline; cursor: pointer; }
