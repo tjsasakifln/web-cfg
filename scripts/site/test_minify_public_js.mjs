@@ -159,6 +159,7 @@ await checkAsync("publication: only the declared modules join existing JS candid
       "assets/tool-showcase/showcase.mjs",
       "assets/js/tool-referral.mjs",
       "assets/js/tool-offers.mjs",
+      "assets/js/offer-exposure.mjs",
     ]);
     for (const rel of paths) {
       const text = rel.endsWith(".js") ? IIFE_SOURCE : source;

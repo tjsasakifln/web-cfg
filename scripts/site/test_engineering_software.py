@@ -101,12 +101,24 @@ def test_pages_are_discoverable_and_contact_is_contextual(route, tools):
     contact = read_json("data/site/brand.json")["contact"]
     for event, base in [("whatsapp_click", contact["whatsapp_base"]), ("email_click", "mailto:" + contact["email"])]:
         channels = [a for a in page.main_links if a.get("data-event-name") == event]
-        # O serviço repete o WhatsApp na abertura; e-mail e guias seguem com um canal cada.
-        repeated = route == SERVICE and event == "whatsapp_click"
-        assert len(channels) == (2 if repeated else 1)
-        assert len({a["href"] for a in channels}) == 1
-        assert len({a.get("data-cta-id") for a in channels}) == len(channels)
-        link = channels[0]
+        general = [a for a in channels if a.get("data-cta-position") == "software_contact"]
+        assert len(general) == 1
+        # O serviço repete na abertura o mesmo WhatsApp do contato geral.
+        hero = [a for a in channels if a.get("data-cta-position") == "hero"]
+        assert len(hero) == int(route == SERVICE and event == "whatsapp_click")
+        assert all(a["href"] == general[0]["href"] for a in hero)
+        scoped = [a for a in channels if a not in general and a not in hero]
+        assert bool(scoped) == (route == SERVICE and event == "whatsapp_click")
+        for link in scoped:
+            assert link["data-cta-position"] == "software_scope"
+            assert "data-offer-exposure" in link
+            draft = parse_qs(urlsplit(link["href"]).query)["text"][0]
+            assert link["href"].split("?", 1)[0] == base
+            assert link["aria-label"].split(": ", 1)[1] in draft
+            assert draft.endswith(f"Página: {url}")
+            assert {"Tarefa e frequência:", "Resultado esperado:", "Uso individual ou em equipe:"} <= set(draft.splitlines())
+        assert len({a["data-cta-id"] for a in channels}) == len(channels)
+        link = general[0]
         target = urlsplit(link["href"])
         assert link.get("data-cta-id")
         assert link["href"].split("?", 1)[0] == base
@@ -131,7 +143,8 @@ def test_existing_entry_points_keep_tool_and_guide_navigation():
         "/servicos/",
     ):
         links = [a for a in Page(route).main_links if a.get("href") == SERVICE]
-        assert len(links) == 1, route
+        # The editor also names the offer while it loads and in its own bar.
+        assert len(links) == (3 if route == "/cad/" else 1), route
         assert links[0].get("data-navigation-link") == "true", route
     directory = DirectoryParser()
     directory.feed((ROOT / "conteudos/index.html").read_text(encoding="utf-8"))
@@ -186,3 +199,25 @@ def test_consultation_uses_existing_commercial_ownership():
         assert record["nucleus_id"] == family["operational_domain"]
         assert record["terminal_action"] == "whatsapp"
         assert not record["debt"]
+
+
+def test_the_offer_is_named_at_every_permanent_point():
+    offer = "Criamos softwares de engenharia sob encomenda"
+    cad = (ROOT / "cad/index.html").read_text(encoding="utf-8")
+    loading = cad[cad.index('<div class="cad-loading"'):cad.index('<div class="cad-issue"')]
+    bar = cad[cad.index('<div class="cad-foot"'):cad.index('<details class="cad-help"')]
+    assert offer in loading and 'data-cta-id="cad-loading-software-page"' in loading
+    assert offer in bar and 'data-cta-id="cad-bar-software"' in bar
+    # Leaving the editor in the same tab would discard the open drawing.
+    for block in (loading, bar):
+        page = Page("/cad/", html=f"<main>{block}</main>")
+        assert page.main_links
+        assert all(a.get("target") == "_blank" and "noopener" in a.get("rel", "") for a in page.main_links)
+    for path in ("ferramentas/index.html", "ferramentas/orcamento-de-obras/index.html", "ferramentas/planilhas/index.html"):
+        assert offer in (ROOT / path).read_text(encoding="utf-8"), path
+
+
+def test_service_page_publishes_no_unapproved_price():
+    source = (ROOT / SERVICE.strip("/") / "index.html").read_text(encoding="utf-8")
+    main = source[source.index("<main"):source.index("</main>")]
+    assert "R$" not in main and '"offers"' not in source

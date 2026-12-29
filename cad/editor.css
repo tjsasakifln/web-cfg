@@ -42,6 +42,7 @@
 #cad-editor .cad-invite-title { font-weight:750; font-size:var(--text-h3); line-height:1.25; text-wrap:balance; }
 #cad-editor .cad-invite .button { color:var(--white); background:var(--green-700); border-color:var(--green-700); }
 #cad-editor .cad-invite .button:hover { background:var(--green-600); }
+#cad-editor .cad-invite-alt { display:inline-flex; align-items:center; min-height:var(--touch-min); color:var(--white); font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
 #cad-editor .cad-invite :focus-visible { outline-color:var(--white); }
 #cad-editor .cad-stage[data-over="true"] { outline:4px solid var(--lime); outline-offset:-4px; }
 #cad-editor .cad-stage iframe { display:block; width:100%; height:clamp(29rem,69vh,55rem); border:0; }
@@ -55,6 +56,8 @@
 #cad-editor .cad-loading [data-loading-text] { font-weight:700; overflow-wrap:anywhere; }
 #cad-editor .cad-foot { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem; padding:.7rem clamp(.85rem,2vw,1.4rem); background:var(--soft); border-top:1px solid var(--line); }
 #cad-editor .cad-status { font-size:var(--text-small); line-height:1.45; overflow-wrap:anywhere; flex:1 1 20rem; }
+#cad-editor .cad-software { flex:0 1 auto; font-size:var(--text-small); line-height:1.35; }
+#cad-editor .cad-software a { display:inline-flex; align-items:center; min-height:var(--touch-min); color:var(--green-700); font-weight:750; text-decoration:underline; text-underline-offset:.2em; }
 #cad-editor .cad-status[data-error="true"] { font-weight:750; color:var(--ink); }
 #cad-editor .cad-export { display:inline-flex; align-items:center; gap:.25rem; }
 #cad-editor .cad-export:has([data-save][hidden]) { display:none; }
@@ -116,6 +119,8 @@ html.cad-page-locked { overflow:hidden; overscroll-behavior:none; }
   #cad-editor.cad-working .cad-actions [data-save] { font-size:.8rem; gap:.3rem; }
   #cad-editor.cad-working [data-expand] span { position:absolute; clip-path:inset(50%); }
   #cad-editor.cad-working .cad-foot { padding:.35rem .55rem; gap:.25rem; }
+  #cad-editor.cad-working .cad-software { font-size:.8rem; }
+  #cad-editor.cad-working .cad-software a { min-height:1.75rem; }
   #cad-editor.cad-working .cad-help { margin:0 .55rem; }
 }
 @media (max-height:500px) and (min-width:661px) {

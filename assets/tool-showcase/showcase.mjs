@@ -452,6 +452,10 @@ for (const button of document.querySelectorAll('[data-card-share]')) {
   });
 }
 
+if (document.querySelector('[data-offer-exposure]')) {
+  import('/assets/js/offer-exposure.mjs').catch(() => {});
+}
+
 // Calculators without a lifecycle of their own record the view and the first
 // action, once per page. The other tools already measure these steps.
 const LIFECYCLE_BY_PAGE = new Set(['analise-de-viga-continua', 'calculadora-bdi', 'calculadora-de-beiral',
