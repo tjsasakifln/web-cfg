@@ -1521,7 +1521,7 @@
         "eyebrow": "Avaliação imobiliária em todo o Brasil",
         "title": "Avaliação de imóveis urbanos com laudo e ART",
         "lead": "Saiba quanto vale seu imóvel com uma avaliação técnica para venda, compra, inventário ou partilha.",
-        "value": "Confirme a disponibilidade da agenda pelo WhatsApp. Pedimos a documentação por lá. {{starts_at}} {{express_starts_at}}",
+        "value": "Confirme a disponibilidade da agenda pelo WhatsApp. Pedimos a documentação por lá. {{starts_at}}",
         "proof_link": {
           "href": "/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos",
           "label": "Veja no exemplo fictício por que os dados são conferidos antes do número"
@@ -1546,7 +1546,7 @@
           "headline": "Preço fixo de {{price}} por imóvel",
           "terms": "com laudo e ART incluídos e entrega em {{business_days}} dias úteis. Se tiver pressa, receba em {{express_hours}} horas por {{express_price}}.",
           "contact_headline": "{{price}} por imóvel",
-          "contact_terms": "Laudo e ART no mesmo valor, com prazo de {{business_days}} dias úteis contado do início combinado. Entrega em {{express_hours}} horas por {{express_price}}. {{express_starts_at}}"
+          "contact_terms": "Laudo e ART no mesmo valor, com prazo de {{business_days}} dias úteis contado do início combinado. Entrega em {{express_hours}} horas por {{express_price}}."
         }
       },
       "response_note": "Retorno em até 2 dias úteis após o contato, com a disponibilidade de agenda e a lista de documentos necessários para o laudo.",
@@ -1655,7 +1655,7 @@
           ],
           [
             "Dá para receber o laudo de avaliação em 24 horas?",
-            "Sim, por {{express_price}}, com laudo e ART incluídos e atendimento em todo o Brasil. {{express_starts_at}} O método e a responsabilidade técnica são os mesmos da entrega em {{business_days}} dias úteis."
+            "Sim, por {{express_price}}, com laudo e ART incluídos e atendimento em todo o Brasil. A contagem começa quando a agenda está confirmada, os documentos estão completos e a vistoria, se for necessária, já foi feita. O método e a responsabilidade técnica são os mesmos da entrega em {{business_days}} dias úteis."
           ],
           [
             "Quem pode fazer a avaliação de um imóvel?",

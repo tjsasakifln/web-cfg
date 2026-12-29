@@ -57,9 +57,12 @@ def test_first_fold_terms_and_both_primary_agenda_links():
         assert phrase in visible, phrase
     assert "R$ 599" not in landing
     assert "{{" not in landing
-    # A promessa de 24 horas nunca aparece sem o marco que inicia a contagem.
+    # A página diz quando a contagem começa: a regra geral no topo, a regra
+    # das 24 horas por inteiro uma vez e a resposta da dúvida em outras palavras.
+    assert "O prazo começa na data de início confirmada" in visible
+    assert "A contagem começa quando a agenda está confirmada" in landing
     start = "As 24 horas contam a partir da confirmação da agenda, dos documentos completos e da vistoria realizada, quando ela for necessária."
-    assert landing.count(start) >= 3
+    assert landing.count(start) == 1
     assert "O prazo começa na data de início confirmada, após o recebimento dos documentos necessários." in landing
     assert not re.search(r"a partir de R\$|ART quando aplicável ao ato|comprar agora|pagar agora", landing, re.I)
     contact = landing.split('id="contato-avaliacao-imoveis-urbanos"', 1)[1]
