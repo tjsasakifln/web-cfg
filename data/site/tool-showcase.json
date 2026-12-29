@@ -934,14 +934,14 @@
       "mark": "ART. 18",
       "keywords": "gerador de etp estudo técnico preliminar etp licitação lei 14133 art 18 modelo de etp preenchido word pdf dispensa inexigibilidade adesão ata dfd termo de referência etp digital obras serviços tic prefeitura",
       "page": {
-        "title": "Gerador de ETP Lei 14.133: Estudo Técnico Preliminar",
-        "desc": "Monte o ETP da Lei 14.133 com entrevista guiada: os 13 elementos do art. 18, quando é obrigatório e minuta em Word e PDF para obras, serviços, bens e TIC.",
+        "title": "Gerador de ETP online: Estudo Técnico Preliminar, Lei 14.133",
+        "desc": "Gere o ETP online: responda à entrevista, veja o que falta nos 13 elementos do art. 18 e baixe a minuta em Word e PDF. Com modelo de ETP preenchido.",
         "related": [
           "radar-mercado-publico",
           "orcamento-de-obras"
         ],
         "export_terms": false,
-        "updated": "2026-11-26"
+        "updated": "2026-12-29"
       }
     },
     {
@@ -1275,7 +1275,8 @@
         "title": "Orçamento de obras online grátis: planilha com SINAPI",
         "desc": "Monte a planilha por etapa, com preços próprios ou do SINAPI e BDI. Salvar o projeto é grátis. Excel e CSV: 2 cortesias por mês em conta verificada.",
         "related": [
-          "calculadora-bdi"
+          "calculadora-bdi",
+          "gerador-etp"
         ],
         "updated": "2026-11-19"
       }
@@ -1348,7 +1349,8 @@
         "desc": "Pesquise contratos públicos por objeto, UF e publicação. Compare compradores e fornecedores e investigue fins de vigência registrados com fontes do PNCP.",
         "related": [
           "cnpj",
-          "aditivos"
+          "aditivos",
+          "gerador-etp"
         ],
         "updated": "2026-11-11"
       }
