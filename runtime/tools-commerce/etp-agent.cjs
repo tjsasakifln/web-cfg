@@ -1,4 +1,4 @@
-const { check } = require('./policy.cjs');
+const { check, CommerceError } = require('./policy.cjs');
 const { SECTIONS, scopeNote, containsExplicitMoney } = require('./etp-input.cjs');
 
 // Same provider, model and API version as the contract news (scripts/contract_news).
@@ -113,6 +113,8 @@ async function callAgent({ key, fetchImpl = fetch, request }) {
       method: 'POST', headers: { 'x-api-key': key, 'anthropic-version': API_VERSION, 'Content-Type': 'application/json' },
       body: JSON.stringify(request.body), signal: AbortSignal.timeout(request.timeoutMs), redirect: 'error',
     });
+    // A refused call is not billed, so an outage must not hold the monthly budget.
+    if (!response.ok) actualMicros = 0;
     const envelope = await readJson(response);
     const usage = envelope.usage;
     const metered = Number.isSafeInteger(usage?.input_tokens) && usage.input_tokens >= 0 &&
@@ -138,19 +140,31 @@ async function callAgent({ key, fetchImpl = fetch, request }) {
     return { output, actualMicros };
   } catch (error) {
     const failure = error?.message === 'ETP_PROVIDER_RESPONSE' || error?.message === 'ETP_PROVIDER_UNAVAILABLE' ? error :
-      Object.assign(new Error('ETP_PROVIDER_UNAVAILABLE'), { status: 503 });
+      new CommerceError('ETP_PROVIDER_UNAVAILABLE', 503);
     if (Number.isSafeInteger(actualMicros)) failure.actualMicros = actualMicros;
     throw failure;
   }
 }
+// Only a request for someone's data is refused. The same words are ordinary subjects of a procurement
+// ("retenção de e-mail", "matrículas na rede", "tratamento de dados pessoais"), and \b is ASCII-only: it
+// would find "RG" inside "órgão".
+const datum = '(?:tokens?|credencia(?:l|is)|logins?|matrículas?|telefones?|e-mails?|dados pessoais)';
+const role = '(?:responsáve(?:l|is)|servidor(?:a|es|as)?|gestor(?:a|es|as)?|fisca(?:l|is)|solicitantes?|requisitantes?|' +
+  'autoridades?|agentes?|autor(?:a|es|as)?|contatos?|quem)';
+const personalData = new RegExp('(?<![\\p{L}\\p{N}])(?:senhas?|CPFs?|RGs?|' + [
+  `(?:seu|sua|seus|suas)\\s+${datum}`,
+  // "Informe o telefone", "Qual é a matrícula", "Informe nome, matrícula e telefone"
+  `(?:informe|indique|forneça|envie|qual|quais)\\s+(?:(?:é|são)\\s+)?(?:[oa]s?\\s+)?(?:(?:nomes?|cargos?)(?:,\\s*|\\s+e\\s+)(?:[oa]s?\\s+)?)?${datum}(?!\\s+d[oe]\\s+imóve)`,
+  `${datum}\\s+(?:pessoa(?:l|is)|funciona(?:l|is)|particular(?:es)?|de\\s+acesso|(?:de|para)\\s+contato)`,
+  `${datum}\\s+(?:[\\p{L}-]+\\s+){0,3}?d[eoa]s?\\s+${role}`,
+].join('|') + ')(?![\\p{L}\\p{N}])', 'iu');
 function verifyInterview(output) {
-  check(Array.isArray(output?.questions) && output.questions.length <= interviewLimits.count, 'ETP_PROVIDER_RESPONSE', 502);
-  return output.questions.map(q => {
-    check((ids.has(q?.id) || q?.id === 'identification' || q?.id === 'profile') &&
-      plain(q.question, ...interviewLimits.question) && plain(q.why, ...interviewLimits.why) &&
-      !/\b(?:senha|CPF|RG|token|credencia(?:l|is)|login|matrícula|telefone|e-mail|dados pessoais)\b/iu.test(q.question), 'ETP_PROVIDER_RESPONSE', 502);
-    return { id: q.id, question: q.question.trim(), why: q.why.trim() };
-  });
+  check(Array.isArray(output?.questions), 'ETP_PROVIDER_RESPONSE', 502);
+  // Each question stands alone: an unusable one is dropped instead of costing the person the whole review.
+  const usable = output.questions.filter(q => (ids.has(q?.id) || q?.id === 'identification' || q?.id === 'profile') &&
+    plain(q.question, ...interviewLimits.question) && plain(q.why, ...interviewLimits.why) && !personalData.test(q.question));
+  check(usable.length || !output.questions.length, 'ETP_PROVIDER_RESPONSE', 502);
+  return usable.slice(0, interviewLimits.count).map(q => ({ id: q.id, question: q.question.trim(), why: q.why.trim() }));
 }
 // Citations are compared by kind, number and optional year, so "Lei nº 14.133/2021", "Lei 14.133" and
 // "Lei Federal 14.133/2021" are the same norm. Case-sensitive by design: a bare "no" or "nos" is ordinary
