@@ -98,7 +98,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <a class="button button-primary button-lg" id="vc-order-send" href="{esc(whatsapp)}" target="_blank" rel="noopener">Enviar documentos pelo WhatsApp</a></div>
 <p class="vc-actions"><a class="button button-primary" id="vc-order-pay" hidden>Continuar o pagamento</a> <a class="button button-primary" id="vc-order-help" href="{esc(whatsapp)}" target="_blank" rel="noopener" hidden>Falar sobre este pedido</a> <button type="button" class="vc-text" id="vc-order-refresh">Atualizar situação</button> <button type="button" class="vc-text" id="vc-order-new" hidden>Fazer outro pedido</button></p>
 <details id="vc-support" hidden><summary>Pedir atendimento ou cancelamento</summary>
-<form id="vc-support-form" action="/api/web/project-orders?op=service-support" method="post" novalidate data-service-purchase><label for="vc-support-kind">Assunto</label><select id="vc-support-kind" name="kind"><option value="support">Atendimento</option><option value="cancellation">Cancelamento</option></select>
+<form id="vc-support-form" action="/api/web/project-orders?op=service-support" method="post" novalidate data-service-purchase data-runtime-profile="project_service_checkout_v1"><label for="vc-support-kind">Assunto</label><select id="vc-support-kind" name="kind"><option value="support">Atendimento</option><option value="cancellation">Cancelamento</option></select>
 <label for="vc-support-message">Mensagem</label><textarea id="vc-support-message" name="message" maxlength="1600" rows="3"></textarea>
 <button type="submit" class="button">Enviar solicitação</button><p id="vc-support-status" role="status"></p></form></details></div>
 </div></section>'''
