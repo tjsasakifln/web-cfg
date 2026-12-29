@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 from scripts.pseo.html_shell import breadcrumb_jsonld, breadcrumbs_html  # noqa: E402
 from scripts.site.public_ia import breadcrumb_trail  # noqa: E402
 from scripts.site.shell_nav import load_brand, sync_text  # noqa: E402
+from scripts.site import valuation_checkout  # noqa: E402
 from scripts.site.credential_registry import claims_for_surface, load_registry  # noqa: E402
 
 # Hero trust line (competitive benchmark of 2026-12-16, extended from the
@@ -113,8 +114,9 @@ def bind_route_offer(page: dict) -> dict:
         and offer["route"] == f'/{page["route"]}/'
         and offer["price_gate_state"] == "PUBLICATION_AUTHORIZED"
         and offer["public_display_authorized"] is True
-        and offer["checkout_authorized"] is False
-        and offer["buyable"] is False
+        # An online purchase needs both flags; one alone is an incoherent record.
+        and type(offer["checkout_authorized"]) is bool
+        and offer["buyable"] is offer["checkout_authorized"]
         and offer["contact"]["channel"] == "whatsapp"
         and price["currency"] == "BRL"
         and type(amount) is int and amount > 0
@@ -327,7 +329,11 @@ def render_hero(page: dict, document: str) -> str:
         hero_detail_after = hero_detail_before + hero_detail_after
         hero_detail_before = f'<p class="svc-open__lead hero-substance"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n'
         lead_class = "svc-open__lead hero-lead"
-        actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} {offer_contact_attributes(offer)} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
+        if offer["buyable"]:
+            actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-buy" data-cta-position="hero" {attr} data-offer-id="{esc(offer['offer_id'])}" href="#comprar">{esc(hero['buy_cta'])} {arrow}</a>
+<a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} {offer_contact_attributes(offer)} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])}</a>'''
+        else:
+            actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} {offer_contact_attributes(offer)} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
 <a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])}</a>'''
         channels_note = f'''<p class="svc-open__note">Se não usa WhatsApp, <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencha o formulário de contato</a>.</p>'''
     else:
@@ -642,6 +648,8 @@ def render_contact(page: dict, document: str) -> str:
             f'<time datetime="{esc(page["last_material_change"])}">'
             f'{esc(page["last_material_change_label"])}</time>.</p>'
         )
+    prep_for, prep_help = (("o atendimento", "no atendimento") if (page.get("public_offer") or {}).get("buyable")
+                           else ("a proposta", "a preparar a proposta"))
     boundary = esc(contact["boundary"])
     privacy_label = "Política de Privacidade"
     if privacy_label in contact["boundary"]:
@@ -654,7 +662,7 @@ def render_contact(page: dict, document: str) -> str:
     return f'''<section aria-labelledby="contact-title" class="sec sec--dark" data-journey="{esc(page['journey'])}" data-section-archetype="cta_formal" id="{esc(contact_id)}">
 <div class="container"><div class="capture-grid">
 <div><span class="t-kicker">Próximo passo</span><h2 class="t-editorial" id="contact-title">{esc(contact['title'])}</h2><p data-form-value>{esc(contact['intro'])}</p>{render_response_note(page, short=True)}<h3>Fale com a CONFENGE</h3>{channels}{calm}{revision}</div>
-<aside aria-label="Informações para a proposta"><h3>Informações que ajudam a preparar a proposta</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{boundary}</p></aside>
+<aside aria-label="Informações para {prep_for}"><h3>Informações que ajudam {prep_help}</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{boundary}</p></aside>
 </div></div>
 </section>'''
 
@@ -705,6 +713,13 @@ def update_structured_faq(document: str, page: dict) -> str:
             if item.get("@type") == "Service" and page.get("public_offer"):
                 item["areaServed"] = {"@type": "Country", "name": "Brasil"}
                 item["serviceType"] = page["hero"]["title"]
+                if page["public_offer"]["buyable"]:
+                    item["offers"] = [
+                        {"@type": "Offer", "name": o["title"], "price": f'{o["amountCents"] / 100:.2f}',
+                         "priceCurrency": "BRL", "availability": "https://schema.org/InStock",
+                         "url": f'https://confenge.com.br/{page["route"]}/#comprar'}
+                        for o in valuation_checkout.load_offer(page["public_offer"])["options"]
+                    ]
     graph = [item for item in graph if item.get("@type") != "FAQPage"]
     graph.append(
         {
@@ -949,11 +964,14 @@ def render_page(page: dict, document: str) -> str:
         if page["route"] == "inspecao-diagnostico-edificacoes"
         else ""
     )
+    offer = page.get("public_offer")
+    buyable = bool(offer and offer["buyable"])
     main_parts = [
             '<main id="conteudo">',
             breadcrumb_html,
             render_hero(page, document),
             route_specific,
+            *([valuation_checkout.render(offer, offer_whatsapp(page, "https://wa.me/5548988344559"))] if buyable else []),
             ordered,
             related_guides,
     ]
@@ -964,6 +982,8 @@ def render_page(page: dict, document: str) -> str:
     if page["route"] == "compatibilizacao-projetos-engenharia":
         new_main = new_main.replace('href="#condicoes-e-limites"', 'href="#proposta-tecnica"')
     rendered = document.replace(old_main, new_main)
+    if buyable:
+        rendered = valuation_checkout.link_assets(rendered)
     if title := page.get("search_title"):
         rendered = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", rendered, count=1)
     if page.get("description"):

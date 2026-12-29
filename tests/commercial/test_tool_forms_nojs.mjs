@@ -48,6 +48,7 @@ assert.ok(!report.surfaces.some((surface) => surface.forms.some((form) => form.k
 // Explicitly cover every visitor tool form, including the browser-only valuation.
 const expectedRoutes = new Set([
   "/analise-cnpj/",
+  "/avaliacao-imoveis-urbanos/",
   "/avaliacao-imoveis-urbanos/inferencia/",
   "/conflitos/",
   "/conteudos/calculadora-de-tijolos-por-m2/",
@@ -118,6 +119,43 @@ assert.throws(() => assertServiceNoJsContract(serviceHtml.replaceAll('data-runti
 assert.throws(() => assertServiceNoJsContract(serviceHtml.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, "")), /no-JS note links/);
 assert.throws(() => assertServiceNoJsContract(serviceHtml.replace(/(<button\b[^>]*\bid="rp-pay-button")\s+disabled/, "$1")), /no native checkout/);
 assert.throws(() => assertServiceNoJsContract(serviceHtml.replace(/(<section\b[^>]*\bid="pedido")\s+hidden/, "$1")), /initially hidden authenticated-order panel/);
+
+// Valuation purchase: same transaction endpoints, own runtime and its own
+// no-JS contact inside the purchase form.
+const valuationContract = [
+  { form_id: "vc-form", action: "/api/web/project-orders?op=service-checkout" },
+  { form_id: "vc-support-form", action: "/api/web/project-orders?op=service-support" },
+];
+assert.deepEqual(tools.filter(form => form.route === "/avaliacao-imoveis-urbanos/").map(({ form_id, action, method, nojs_degradation }) => ({ form_id, action, method, nojs_degradation })),
+  valuationContract.map(form => ({ ...form, method: "post", nojs_degradation: "noscript_note" })));
+
+function assertValuationNoJsContract(html) {
+  const forms = [...html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)];
+  for (const { form_id, action } of valuationContract) {
+    const form = forms.find(match => match[1].includes(`id="${form_id}"`));
+    assert.ok(form, `${form_id}: declared transaction form`);
+    assert.match(form[1], /\bdata-runtime-profile="project_service_checkout_v1"/, `${form_id}: own runtime profile`);
+    assert.ok(form[1].includes(`action="${action}"`) && /\bmethod="post"/.test(form[1]), `${form_id}: exact transaction endpoint`);
+  }
+  assert.match(html, /<script\b(?=[^>]*\btype="module")(?=[^>]*\bsrc="\/assets\/js\/valuation-checkout\.mjs\?v=[a-f0-9]{12}")[^>]*>/,
+    "valuation forms: their runtime is actually loaded");
+  const purchase = forms.find(match => match[1].includes('id="vc-form"'))[2];
+  const fields = purchase.match(/<fieldset\b(?=[^>]*\bid="vc-fields")(?=[^>]*\bdisabled\b)[^>]*>([\s\S]*?)<\/fieldset>/);
+  assert.ok(fields, "vc-fields: purchase starts disabled");
+  const submits = html => [...html.matchAll(/<button\b[^>]*\btype="submit"/g)].length;
+  assert.ok(submits(purchase) > 0 && submits(purchase) === submits(fields[1]), "valuation: every payment button is inside the disabled fieldset");
+  const note = purchase.match(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/i);
+  assert.ok(note && /JavaScript/.test(note[1]) && /<a\b[^>]*\bhref="(?:mailto:|https:\/\/wa\.me\/)/.test(note[1]),
+    "valuation: the no-JS note offers a direct contact channel");
+  assert.match(html, /<div\b(?=[^>]*\bid="pedido")(?=[^>]*\bhidden\b)[^>]*>(?:(?!<\/section>)[\s\S])*<form\b[^>]*\bid="vc-support-form"/,
+    "valuation support: stays inside the initially hidden order panel");
+}
+const valuationHtml = fs.readFileSync("avaliacao-imoveis-urbanos/index.html", "utf8");
+assertValuationNoJsContract(valuationHtml);
+assert.throws(() => assertValuationNoJsContract(valuationHtml.replaceAll('data-runtime-profile="project_service_checkout_v1"', "")), /own runtime profile/);
+assert.throws(() => assertValuationNoJsContract(valuationHtml.replace(/(<fieldset\b[^>]*\bid="vc-fields")\s+disabled/, "$1")), /purchase starts disabled/);
+assert.throws(() => assertValuationNoJsContract(valuationHtml.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, "")), /direct contact channel/);
+assert.throws(() => assertValuationNoJsContract(valuationHtml.replace(/(<div\b[^>]*\bid="pedido")\s+hidden/, "$1")), /initially hidden order panel/);
 
 // Pendência datada, route-exact (2026-09-19, #705): o alinhador SINAPI
 // (form.breakout-tool, gerado por scripts/organic/breakout.py) não explica o

@@ -6,7 +6,7 @@ from guide_technical_figures import BLUE, CONC, INK, LIME, RED, SOFT, c, l, p, r
 from search_gap_ubersuggest_pecas import COMUM, decisao, figura, fontes, meio, tabela, tools_box
 
 SLUG = "usucapiao-planta-e-memorial-descritivo"
-AVALIACAO = "/avaliacao-imoveis-urbanos/#contato-avaliacao-imoveis-urbanos"
+AVALIACAO = "/avaliacao-imoveis-urbanos/#comprar"
 PLANALTO = "https://www.planalto.gov.br/ccivil_03/"
 
 GUIDE = {
@@ -78,7 +78,7 @@ GUIDE = {
 <p>Assinam o responsável técnico, os titulares de direitos registrados na matrícula do imóvel e nas vizinhas, e os ocupantes a qualquer título. As firmas são reconhecidas, tanto na planta quanto no memorial. Engenheiros recolhem ART e arquitetos, RRT, e a atribuição profissional deve incluir esse tipo de levantamento. Veja <a href="/conteudos/art-crea-o-que-e/">como conferir uma ART</a>.</p>
 <p><strong>A falta da assinatura do vizinho não encerra o pedido.</strong> O registrador o notifica para se manifestar em 15 dias, e o silêncio vale como concordância. Se ele não for encontrado, a notificação sai por edital. Quando a matrícula já traz descrição precisa e idêntica à área pedida, a intimação dos vizinhos é dispensada. Se morreu, os herdeiros podem assinar, com escritura que os declare únicos herdeiros. E quem tem compromisso de compra e venda quitado com o dono registrado pode usá-lo como consentimento dele, junto da certidão do distribuidor.</p>
 <p>Recusa fundamentada é outra situação. O cartório tenta a conciliação e, sem acordo, o caso segue para o juiz. Se a divergência é de divisa, a prova passa a ser técnica, e uma <a href="/assistencia-tecnica-pericial-engenharia/">assistência técnica em perícia de engenharia</a> formula quesitos, acompanha a diligência e analisa o laudo do perito.</p>
-{meio("Falta o valor do imóvel, porque não há IPTU lançado ou ele está em discussão?", AVALIACAO, "Peça a avaliação do imóvel urbano", SLUG)}
+{meio("Falta o valor do imóvel, porque não há IPTU lançado ou ele está em discussão?", AVALIACAO, "Comprar a avaliação do imóvel urbano", SLUG)}
 </section>
 <section id="rural">
 <h2>Usucapião de imóvel urbano e rural: o que muda na planta</h2>
@@ -151,8 +151,8 @@ GUIDE = {
     ]),
     "decision": decisao(
         "Tenha um valor de mercado sustentado para o imóvel urbano",
-        "Quando não há valor venal lançado, ou quando o imóvel já registrado vai para venda, partilha ou processo, a CONFENGE elabora o laudo de avaliação com ART, por R$ 899 por imóvel. O prazo é de 10 dias úteis a partir do início combinado, com a documentação completa. Informe cidade, tipo de imóvel e finalidade, e envie a matrícula, a planta ou o memorial que já tiver.",
-        AVALIACAO, "Solicitar avaliação do imóvel", SLUG,
+        "Quando não há valor venal lançado, ou quando o imóvel já registrado vai para venda, partilha ou processo, a CONFENGE elabora o laudo de avaliação com ART, por R$ 899 por imóvel. O prazo é de 10 dias úteis a partir do início combinado, com a documentação completa. Por R$ 1.798, sai em 24 horas após documentos completos e vistoria, se necessária. Informe cidade, tipo de imóvel e finalidade, e envie a matrícula, a planta ou o memorial que já tiver.",
+        AVALIACAO, "Comprar a avaliação do imóvel", SLUG,
         "Olá, CONFENGE. Li o guia de usucapião e preciso do valor de um imóvel urbano. Cidade: ___. Tipo de imóvel: ___. Finalidade: ___. Já tenho matrícula ou planta: ___."),
     "aside": [("/conteudos/georreferenciamento-de-imovel/", "Georreferenciamento de imóvel"), ("/conteudos/modelo-laudo-avaliacao-imovel/", "Modelo de laudo de avaliação"), ("/conteudos/habite-se-como-tirar/", "Habite-se: como tirar")],
 }

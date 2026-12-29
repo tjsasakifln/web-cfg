@@ -3,22 +3,32 @@
 const { HostFileBackend, canonicalJson } = require('../../netlify/functions/lib/host-file-store.cjs');
 const { randomUUID } = require('node:crypto');
 const { check, sha, sameSecret, termsFor } = require('./service-policy.cjs');
+const { PRODUCTS } = require('./service-products.cjs');
 
 const providerIdValid = id => typeof id === 'string' && /^ORD[A-Z0-9]{8,70}$/.test(id);
 const clone = value => JSON.parse(JSON.stringify(value));
 function publicServiceOrder(order) {
   return { id: order.id, status: order.status, items: order.quote.items, amountCents: order.quote.amountCents,
-    currency: 'BRL', areaM2: order.quote.areaM2, deadlineDays: order.quote.deadlineDays,
+    currency: 'BRL', ...(order.product === 'valuation' ? { product: order.product, delivery: order.quote.delivery,
+      deliveryLabel: order.quote.deliveryLabel, propertyLabel: order.quote.propertyLabel, purposeLabel: order.quote.purposeLabel } :
+      { areaM2: order.quote.areaM2, deadlineDays: order.quote.deadlineDays }),
     createdAt: order.createdAt, paidAt: order.paidAt || null, refundedAt: order.refundedAt || null,
     pricingVersion: order.quote.pricingVersion, termsVersion: order.terms.version, termsHash: order.terms.sha256,
     quoteHash: order.quote.quoteHash,
     terms: order.terms, requests: order.requests || [],
     ...(order.status === 'pending' && !order.hold && order.checkoutUrl ? { checkoutUrl: order.checkoutUrl } : {}),
-    message: order.status === 'paid' ? 'Pagamento confirmado. A equipe confere os dados e informa os documentos necessários para iniciar o prazo contratado.' :
+    message: order.status === 'paid' && order.product === 'valuation' ? 'Pagamento confirmado. Envie agora os documentos da lista para iniciar o laudo.' : order.status === 'paid' ? 'Pagamento confirmado. A equipe confere os dados e informa os documentos necessários para iniciar o prazo contratado.' :
       order.status === 'refunded' ? 'Devolução integral confirmada pelo Mercado Pago.' :
         order.status === 'review' || order.status === 'creating' ? 'Estamos conferindo este pedido. Consulte novamente antes de tentar outra compra.' :
           order.status === 'failed' ? 'Esta tentativa não foi concluída. Você pode tentar contratar novamente.' :
             'Pedido registrado. O pagamento ainda precisa ser confirmado pelo Mercado Pago.' };
+}
+
+function paymentLink(value) {
+  let url; try { url = new URL(value); } catch {}
+  check(url && url.protocol === 'https:' && url.host === 'www.mercadopago.com.br' &&
+    url.pathname.startsWith('/checkout/') && !url.username && !url.password, 'PAYMENT_MISMATCH', 422);
+  return url.href;
 }
 
 function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: injected } = {}) {
@@ -37,7 +47,7 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
     check(existing.requestHash === requestHash, 'REQUEST_CONFLICT', 409);
     return existing;
   }
-  function start({ input, receiptHash, requestHash, quote, offer, ip }) {
+  function start({ input, receiptHash, requestHash, quote, offer, ip, product = 'projects' }) {
     return backend.withExclusiveLock(() => {
       const old = previous({ input, receiptHash, requestHash });
       if (old) return { created: false, order: old };
@@ -49,15 +59,14 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
       ];
       for (const b of buckets) check((rate.get(b.key)?.count || 0) < b.limit, 'TOO_MANY_REQUESTS', 429);
       const order = { schema: 'confenge.project-service-order/1', id: input.requestId, receiptHash, requestHash,
-        source: 'CONFENGE_WEB', kind: 'residential_project_service', mode, createdAt: now, updatedAt: now,
-        attribution: { page_path: '/projetos-prontos/', route_family: 'ready_projects',
-          intent_family: 'projetar_revisar_compatibilizar', canonical_service_family: 'engineering_projects_coordination',
-          nucleus_id: 'building_engineering_documentation' },
+        source: 'CONFENGE_WEB', kind: PRODUCTS[product].kind, mode, createdAt: now, updatedAt: now,
+        ...(product === 'projects' ? {} : { product }), attribution: clone(PRODUCTS[product].attribution),
+        ...(offer.documents ? { documents: clone(offer.documents) } : {}),
         customer: { name: input.name, email: input.email, phone: input.phone, city: input.city, state: input.state,
           reference: input.reference }, quote: clone(quote), terms: termsFor(offer), supplier: clone(offer.supplier),
         acceptedTermsAt: now, privacyConsentAt: now, status: 'creating', provider: 'mercado_pago', providerId: null,
         nextPollAt: now + 60_000, requests: [], events: [{ type: 'checkout_started', at: now }],
-        nextAction: 'Confirmar pagamento, conferir escopo e solicitar documentação no atendimento comercial.' };
+        nextAction: PRODUCTS[product].nextAction };
       orders._putUnlocked(order.id, order, { onlyIfNew: true });
       for (const b of buckets) rate._putUnlocked(b.key, { count: (rate.get(b.key)?.count || 0) + 1, day });
       // A read-back is part of returning a receipt. A storage failure never
@@ -114,7 +123,13 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
         'PAYMENT_MISMATCH', 422);
       // A webhook can finish before the original POST returns. A creation
       // response must never overwrite the state independently fetched by GET.
-      if (creation && old.providerId) return old;
+      // It only supplies the payment link, which the webhook may not carry.
+      if (creation && old.providerId) {
+        if (old.checkoutUrl || !fact.checkoutUrl) return old;
+        const linked = { ...old, checkoutUrl: paymentLink(fact.checkoutUrl) };
+        orders._putUnlocked(old.id, linked);
+        return linked;
+      }
       if (fact.providerUpdatedAt !== undefined) check(Number.isFinite(fact.providerUpdatedAt), 'PAYMENT_MISMATCH', 422);
       const explicitRefund = fact.refundAmountKnown === true && Number.isSafeInteger(fact.refundedAmountCents) &&
         fact.refundedAmountCents >= 0 && fact.refundedAmountCents <= fact.amountCents;
@@ -138,10 +153,7 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
       const changed = old.lastFactHash !== fingerprint;
       let checkoutUrl = old.checkoutUrl;
       if (typeof fact.checkoutUrl === 'string') {
-        let url; try { url = new URL(fact.checkoutUrl); } catch {}
-        check(url && url.protocol === 'https:' && url.host === 'www.mercadopago.com.br' &&
-          url.pathname.startsWith('/checkout/') && !url.username && !url.password, 'PAYMENT_MISMATCH', 422);
-        checkoutUrl = url.href;
+        checkoutUrl = paymentLink(fact.checkoutUrl);
       }
       const next = { ...old, status, hold: status === 'review', refundUnresolved, providerId: fact.providerId, checkoutUrl: checkoutUrl || null,
         lastFactHash: fingerprint, updatedAt: now, nextPollAt: now + 15_000,
@@ -171,6 +183,47 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
       return { created: true, receipt: { id: request.id, kind, status: 'received', createdAt: request.createdAt } };
     });
   }
+  function claimAlerts(id, due, delay) {
+    return backend.withExclusiveLock(() => {
+      const order = orders.get(id);
+      check(order, 'ORDER_NOT_FOUND', 404);
+      const claimed = due(order);
+      if (!claimed.length) return { order, claimed };
+      const alerts = { ...order.alerts };
+      for (const { kind, channel } of claimed) {
+        const key = `${kind}/${channel}`;
+        const attempts = (alerts[key]?.attempts || 0) + 1;
+        alerts[key] = { attempts, nextAt: clock() + delay(attempts) };
+      }
+      const next = { ...order, alerts };
+      orders._putUnlocked(id, next);
+      return { order: next, claimed };
+    });
+  }
+  function alertSent(id, { kind, channel }) {
+    return backend.withExclusiveLock(() => {
+      const order = orders.get(id);
+      check(order, 'ORDER_NOT_FOUND', 404);
+      const key = `${kind}/${channel}`;
+      const next = { ...order, alerts: { ...order.alerts, [key]: { attempts: order.alerts?.[key]?.attempts || 1, sentAt: clock() } } };
+      orders._putUnlocked(id, next);
+      return next;
+    });
+  }
+  // Open orders whose provider state is worth reading again without the buyer's
+  // browser: every five minutes in the first two hours, then hourly for three days.
+  function claimStale(limit = 5) {
+    return backend.withExclusiveLock(() => {
+      const now = clock();
+      const stale = orders.list().map(row => row.value).filter(o => ['creating', 'pending', 'review'].includes(o.status) &&
+        now - o.createdAt > 60_000 && now - o.createdAt < 3 * 86_400_000 && !(o.sweepAt > now)).slice(0, limit);
+      return stale.map(o => {
+        const next = { ...o, sweepAt: now + (now - o.createdAt < 7_200_000 ? 300_000 : 3_600_000) };
+        orders._putUnlocked(o.id, next);
+        return next;
+      });
+    });
+  }
   function probe() {
     const probes = backend.namespace('project-service-readiness');
     const key = randomUUID();
@@ -179,7 +232,7 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
     probes.delete(key);
     return true;
   }
-  return { backend, orders, previous, start, own, shouldPoll, observe, uncertain, rejected, support, probe };
+  return { backend, orders, previous, start, own, shouldPoll, observe, uncertain, rejected, support, probe, claimAlerts, alertSent, claimStale };
 }
 
 module.exports = { createServiceLedger, publicServiceOrder, providerIdValid };

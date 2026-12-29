@@ -76,7 +76,7 @@
       "measurement": {
         "date": "2026-12-29",
         "viewport": "1366x768",
-        "finding": "H1 de y=226 a y=326; substância técnica de y=417 a y=506; ação primária inteira de y=526 a y=570 em 1366x768, e de y=571 a y=615 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=226 a y=326; substância técnica de y=417 a y=506; ação primária inteira de y=526 a y=570 em 1366x768, e de y=597 a y=641 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -1120,14 +1120,14 @@
         {
           "route": "/avaliacao-imoveis-urbanos/",
           "content_words": [
+            "apos",
+            "completos",
             "dias",
+            "documentos",
             "entrega",
             "fixo",
             "horas",
-            "imovel",
-            "incluidos",
-            "laudo",
-            "preco"
+            "imovel"
           ]
         },
         {

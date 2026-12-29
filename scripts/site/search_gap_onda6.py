@@ -12,7 +12,7 @@ Ver docs/campaigns/2026-12-06-guias-onda1-servicos.md.
 
 from __future__ import annotations
 
-from search_gap_common import cta, valuation_agenda_link, whatsapp_line
+from search_gap_common import cta, valuation_purchase_link, whatsapp_line
 
 IMG = "/assets/og-confenge.jpg"
 IMG_ALT = "CONFENGE Engenharia: inteligência técnica"
@@ -624,9 +624,9 @@ GUIDES = [
             "Peça a avaliação com a finalidade definida",
             "Informe o tipo de imóvel, o município e a finalidade. Se alguém exigiu o documento, confirme o que precisa constar antes de contratar.",
             AVALIACAO, "Conhecer a avaliação de imóveis com laudo e ART", "guia-ptam-laudo-avaliacao",
-            'A CONFENGE avalia imóveis urbanos em todo o Brasil, com laudo e ART. Confirme a disponibilidade da agenda pelo WhatsApp. Na conversa, indicamos os documentos necessários e combinamos as condições de vistoria. Veja também o <a href="/conteudos/modelo-laudo-avaliacao-imovel/">modelo de laudo e checklist de documentos</a>.',
+            'A CONFENGE avalia imóveis urbanos em todo o Brasil, com laudo e ART. O laudo sai em 10 dias úteis ou em 24 horas, contadas dos documentos completos e da vistoria, quando ela for necessária. A lista de documentos aparece assim que o pagamento é confirmado. Veja também o <a href="/conteudos/modelo-laudo-avaliacao-imovel/">modelo de laudo e checklist de documentos</a>.',
             "a avaliação do seu imóvel",
-            contact=f'Para contratar, {valuation_agenda_link("/conteudos/ptam-ou-laudo-de-avaliacao/", "guia-ptam-agenda")}.',
+            contact=f'{valuation_purchase_link("guia-ptam-agenda")}.',
         ),
         "aside": [("/conteudos/impugnacao-laudo-pericial-engenharia/", "Manifestação sobre o laudo pericial"), ("/conteudos/modelo-laudo-avaliacao-imovel/", "Modelo de laudo de avaliação de imóvel"), ("/conteudos/laudo-tecnico-engenharia/", "Laudo técnico de engenharia")],
         "tool_backlinks": [],

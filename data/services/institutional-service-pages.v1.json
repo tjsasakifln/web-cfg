@@ -1590,7 +1590,7 @@
         "eyebrow": "Avaliação imobiliária em todo o Brasil",
         "title": "Avaliação de imóveis urbanos com laudo e ART",
         "lead": "Saiba quanto vale seu imóvel com uma avaliação técnica para venda, compra, inventário ou partilha.",
-        "value": "Confirme a disponibilidade da agenda pelo WhatsApp. Pedimos a documentação por lá. {{starts_at}}",
+        "value": "{{starts_at}}",
         "proof_link": {
           "href": "/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos",
           "label": "Veja no exemplo fictício por que os dados são conferidos antes do número"
@@ -1613,15 +1613,16 @@
         ],
         "price": {
           "headline": "Preço fixo de {{price}} por imóvel",
-          "terms": "com laudo e ART incluídos e entrega em {{business_days}} dias úteis. Se tiver pressa, receba em {{express_hours}} horas por {{express_price}}.",
+          "terms": "com laudo e ART incluídos e entrega em {{business_days}} dias úteis. Com pressa? Receba em {{express_hours}} horas após documentos completos e vistoria, se necessária, por {{express_price}}.",
           "contact_headline": "{{price}} por imóvel",
-          "contact_terms": "Laudo e ART no mesmo valor, com prazo de {{business_days}} dias úteis contado do início combinado. Entrega em {{express_hours}} horas por {{express_price}}."
-        }
+          "contact_terms": "Laudo e ART no mesmo valor, com prazo de {{business_days}} dias úteis contado do início combinado. Entrega em {{express_hours}} horas após documentos completos e vistoria, se necessária, por {{express_price}}."
+        },
+        "buy_cta": "Comprar o laudo online"
       },
-      "response_note": "Retorno em até 2 dias úteis após o contato, com a disponibilidade de agenda e a lista de documentos necessários para o laudo.",
-      "response_note_short": "Retorno em até 2 dias úteis.",
+      "response_note": "Na compra online, a lista de documentos aparece assim que o pagamento é confirmado. Conferimos cada envio em até um dia útil.",
+      "response_note_short": "Dúvidas antes da compra: retorno em até 2 dias úteis. Documentos de pedido pago: conferência em até um dia útil.",
       "team_note": "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados, legal e tecnicamente, de acordo com a necessidade de cada cliente.",
-      "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} horas.",
+      "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} h após documentos e vistoria.",
       "deliverables": {
         "kicker": "Entrega",
         "title": "O que vem no laudo de avaliação",
@@ -1678,12 +1679,12 @@
       },
       "engagement": {
         "kicker": "Como contratar",
-        "title": "Confirme a agenda, depois prepare os documentos",
-        "intro": "A oferta vale para qualquer imóvel urbano no Brasil. Para consultar a agenda, envie só o tipo de imóvel, o município e a finalidade da avaliação.",
+        "title": "Compre, envie os documentos e receba o laudo",
+        "intro": "A oferta vale para qualquer imóvel urbano no Brasil. Você contrata pelo site e acompanha o pedido por esta página.",
         "items": [
           [
-            "Consulta pelo WhatsApp",
-            "Confirmamos a disponibilidade e pedimos, nessa conversa, os documentos necessários para o seu caso. Para inventário, partilha ou outro procedimento, informe também a data de referência e o destinatário do laudo, se já souber."
+            "Compra pelo site",
+            "Escolha o prazo, informe o imóvel e a finalidade e pague pelo Mercado Pago. Para inventário, partilha ou outro procedimento, envie também a data de referência e quem vai receber o laudo."
           ],
           [
             "Documentos para avaliação de imóvel",
@@ -1699,11 +1700,11 @@
           ],
           [
             "Entrega em {{express_hours}} horas",
-            "Por {{express_price}}, você recebe o mesmo laudo com ART em {{express_hours}} horas, em qualquer cidade do Brasil. {{express_starts_at}} Avise a urgência na primeira mensagem."
+            "Por {{express_price}}, você recebe o mesmo laudo com ART em {{express_hours}} horas, em qualquer cidade do Brasil. {{express_starts_at}} Envie os documentos logo após o pagamento para a contagem começar mais cedo."
           ],
           [
             "Escopo",
-            "A avaliação rural ou em massa não integra esta oferta. Antes de aceitar o trabalho, confirmamos se o laudo pode atender à finalidade e as condições de execução no local."
+            "A avaliação rural ou em massa não integra esta oferta. Se o laudo não puder atender à sua finalidade, avisamos antes de começar e devolvemos o valor integral."
           ]
         ],
         "market_intelligence_bridge": {
@@ -1720,11 +1721,11 @@
         "items": [
           [
             "Quanto custa um laudo de avaliação de imóvel com ART?",
-            "A avaliação de um imóvel urbano custa {{price}}, incluindo laudo e ART, com entrega em {{business_days}} dias úteis a partir do início confirmado e com os documentos completos. Para receber em {{express_hours}} horas, o valor é {{express_price}}. Consulte a agenda pelo WhatsApp."
+            "A avaliação de um imóvel urbano custa {{price}}, incluindo laudo e ART, com entrega em {{business_days}} dias úteis a partir do início confirmado e com os documentos completos. Para receber em {{express_hours}} horas após documentos completos e vistoria, se necessária, o valor é {{express_price}}. A compra é feita nesta página."
           ],
           [
             "Dá para receber o laudo de avaliação em 24 horas?",
-            "Sim, por {{express_price}}, com laudo e ART incluídos e atendimento em todo o Brasil. A contagem começa quando a agenda está confirmada, os documentos estão completos e a vistoria, se for necessária, já foi feita. O método e a responsabilidade técnica são os mesmos da entrega em {{business_days}} dias úteis."
+            "Sim, por {{express_price}}, com laudo e ART incluídos e atendimento em todo o Brasil. Conferimos os documentos em até um dia útil. A contagem começa quando eles estão completos e a vistoria, se for necessária, já foi feita. Se atrasarmos por nossa causa, devolvemos a diferença entre os dois preços. O método e a responsabilidade técnica são os mesmos da entrega em {{business_days}} dias úteis."
           ],
           [
             "Quem pode fazer a avaliação de um imóvel?",
@@ -1736,15 +1737,15 @@
           ],
           [
             "Posso contratar uma avaliação de imóvel online?",
-            "O primeiro contato é pelo WhatsApp, inclusive para imóveis em outras cidades. Confirmamos a agenda, pedimos a documentação e combinamos o acesso para vistoria. A modalidade de vistoria é definida para cada imóvel e finalidade."
+            "Sim. Você escolhe o prazo, informa o imóvel e paga por Pix ou cartão no Mercado Pago, de qualquer cidade do Brasil. Depois do pagamento, a página mostra os documentos necessários. A forma de vistoria é definida para cada imóvel e finalidade."
           ],
           [
             "O que preciso enviar para começar?",
-            "No primeiro contato, informe o tipo de imóvel, o município e a finalidade. Pedimos os documentos necessários pelo WhatsApp, conforme o caso, e orientamos como enviá-los. Não mande documentos pessoais na primeira mensagem."
+            "Para comprar, informe o tipo de imóvel, o município e a finalidade. Depois do pagamento, envie a matrícula, o carnê do IPTU, fotos atuais e, se houver, a planta e a exigência de quem vai receber o laudo."
           ],
           [
             "Posso pedir um laudo de avaliação de imóvel para inventário ou partilha?",
-            "Sim. Informe o tipo de imóvel, o município, a data de referência e quem vai receber o laudo. Se o cartório ou o juízo indicar requisitos específicos, leve-os à conversa antes de contratar."
+            "Sim. Informe o tipo de imóvel, o município, a data de referência e quem vai receber o laudo. Se o cartório ou o juízo indicar requisitos específicos, confirme-os antes de comprar."
           ],
           [
             "Qual a diferença entre PTAM e laudo de avaliação?",
@@ -1770,8 +1771,8 @@
         "engagement"
       ],
       "contact": {
-        "title": "Confirme a disponibilidade para avaliar seu imóvel",
-        "intro": "Comece pelo WhatsApp com o tipo de imóvel, o município e a finalidade. Confirmamos a agenda e indicamos os documentos necessários. Com a documentação recebida, você sabe a data de início e a data de entrega do laudo com ART.",
+        "title": "Ficou alguma dúvida antes de comprar?",
+        "intro": "Conte pelo WhatsApp o tipo de imóvel, o município e a finalidade. Se já decidiu, a compra é feita nesta página, com a lista de documentos logo após o pagamento.",
         "boundary": "Não envie documentos pessoais na primeira mensagem. Indicamos um canal adequado aos documentos solicitados. O tratamento de dados segue a Política de Privacidade.",
         "prep": [
           [
@@ -1790,7 +1791,7 @@
       },
       "sharing": {
         "title": "Laudo de avaliação de imóveis urbanos com ART | CONFENGE",
-        "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} horas.",
+        "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} h após documentos e vistoria.",
         "image": "https://confenge.com.br/assets/og-confenge.jpg"
       },
       "route_offer": "urban-property-valuation-public-price.v1.json",

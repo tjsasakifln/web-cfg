@@ -7,7 +7,7 @@ A solicitação de 12/11/2026 autoriza vender serviços de desenvolvimento de
 projetos por disciplina e prazo. A oferta vigente está em
 `data/projects-ready/service-offer.v1.json`; arquitetura, estrutura, elétrica e
 hidrossanitário podem ser contratados separadamente. O preço é calculado no
-servidor para 15 a 90 dias e área de 50 a 1.000 m², conforme o enquadramento
+servidor para 5 a 90 dias e área de 50 a 1.000 m², conforme o enquadramento
 informado. A página mantém o formulário para casos que exigem proposta própria.
 
 A configuração, operação financeira e recuperação dos pedidos desse serviço
