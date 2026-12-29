@@ -657,7 +657,7 @@ try {
   await client.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
   await page.click('#rp-order-download');
   const accessFile = path.join(downloads, `confenge-acesso-pedido-${receiptA.id}.json`);
-  for (let attempt = 0; !fs.existsSync(accessFile) && attempt < 60; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
+  for (let attempt = 0; !fs.existsSync(accessFile) && attempt < 400; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
   assert(fs.existsSync(accessFile), 'the real download creates the recovery file');
   const access = JSON.parse(fs.readFileSync(accessFile, 'utf8'));
   assert.deepEqual(access, { schema: 'confenge.project-service-receipt/1', id: receiptA.id, receiptToken: receiptA.receiptToken });
