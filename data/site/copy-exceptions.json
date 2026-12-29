@@ -6,7 +6,8 @@
     "editorial_copy_phrase": "nomes de padrao em PATS de scripts/site/lint_editorial_copy.py",
     "brand_forbidden_phrase": "entradas de forbidden_phrases em data/site/brand.json",
     "public_backstage": "PUBLIC_BACKSTAGE_PHRASES / PUBLIC_BACKSTAGE_PATTERNS em scripts/site/test_copy_gates.py",
-    "plain_language": "regexes de FORBIDDEN em scripts/site/test_public_plain_language.py"
+    "plain_language": "regexes de FORBIDDEN em scripts/site/test_public_plain_language.py",
+    "ai_mention": "nomes de padrao em ALL_PATTERNS de scripts/site/test_ai_mention_gate.py"
   },
   "exceptions": [
     {
