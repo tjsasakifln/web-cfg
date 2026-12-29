@@ -2,8 +2,9 @@
 
 **Decisão** · Fundador, 29/12/2026: elevar a exposição da oferta de software
 para engenharia e publicar com o CI verde. EXECUTE_NOW para chamadas e página;
-VALIDATE para a procura pelos escopos. Preços não foram autorizados e não
-aparecem. **Frente** · Inbound Engine. **Alavancas** · receita, distribuição e
+VALIDATE para a procura pelos escopos. No mesmo dia, o fundador autorizou o
+preço do diagnóstico com protótipo ("Publicar R$ 990"); os preços e prazos dos
+demais escopos não foram autorizados e não aparecem. **Frente** · Inbound Engine. **Alavancas** · receita, distribuição e
 dados.
 
 ## Trabalho do visitante e hipótese
@@ -24,8 +25,10 @@ concretos, aumenta os cliques qualificados e os pedidos.
   a dizer primeiro o que a CONFENGE faz.
 - **Página `/servicos/software-sob-medida-engenharia/`.** Cinco escopos
   demonstrativos e uma primeira etapa contratada de diagnóstico com protótipo.
-  Cada um leva a uma mensagem de WhatsApp já identificada. Sem preço, SKU,
-  checkout ou formulário novo.
+  Cada um leva a uma mensagem de WhatsApp já identificada. O diagnóstico mostra
+  R$ 990, preço fixo para uma tarefa
+  (`data/commercial/engineering-software-diagnostic-public-price.v1.json`). Sem
+  SKU, checkout ou formulário novo.
 
 O menu do site não muda: ele também é gravado em `projetos-prontos/`, que está
 em outra frente. Pode receber o item depois que ela terminar.

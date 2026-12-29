@@ -193,7 +193,8 @@ def test_consultation_uses_existing_commercial_ownership():
         assert record["intent_family"] == intent["intent_family"]
         assert record["canonical_service_family"] == family["id"]
         assert record["nucleus_id"] == family["operational_domain"]
-        assert record["terminal_action"] == "whatsapp"
+        # The priced service page declares the direct channel without a form.
+        assert record["terminal_action"] == ("capture_form_or_whatsapp" if route == SERVICE else "whatsapp")
         assert not record["debt"]
 
 
@@ -213,7 +214,18 @@ def test_the_offer_is_named_at_every_permanent_point():
         assert offer in (ROOT / path).read_text(encoding="utf-8"), path
 
 
-def test_service_page_publishes_no_unapproved_price():
-    source = (ROOT / SERVICE.strip("/") / "index.html").read_text(encoding="utf-8")
-    main = source[source.index("<main"):source.index("</main>")]
-    assert "R$" not in main and '"offers"' not in source
+def test_diagnostic_price_is_the_only_one_and_matches_its_authorization():
+    record = read_json("data/commercial/engineering-software-diagnostic-public-price.v1.json")
+    assert record["price_gate_state"] == "PUBLICATION_AUTHORIZED"
+    assert record["public_display_authorized"] is True
+    assert (record["checkout_authorized"], record["buyable"], record["margin_validated"]) == (False,) * 3
+    label = record["published_price"]["label_pt_br"]
+    assert int(label.removeprefix("R$ ")) * 100 == record["published_price"]["amount_cents"]
+    html = (ROOT / SERVICE.strip("/") / "index.html").read_text(encoding="utf-8")
+    assert html.count("R$") == 1
+    start = html.index('id="diagnostico"')
+    assert label in html[start:html.index("</article>", start)]
+    assert '"price"' not in html and '"offers"' not in html
+    families = read_json("data/organic/public-family-registry.json")["families"]
+    family = next(f for f in families if SERVICE in f.get("match", {}).get("routes", []))
+    assert (family["profile"], family["terminal_action"]) == ("priced_offer", "capture_form_or_whatsapp")

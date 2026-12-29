@@ -110,6 +110,11 @@
       }
     },
     {
+      "route": "/servicos/software-sob-medida-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASUREMENT_REQUIRED"
+    },
+    {
       "route": "/entregas/",
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
