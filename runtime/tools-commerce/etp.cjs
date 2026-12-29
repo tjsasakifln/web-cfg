@@ -88,7 +88,7 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
     return { budget, next: { ...spend, requests: spend.requests + 1, reservedMicros: spend.reservedMicros + amount,
       interviewMicros: spend.interviewMicros + (op === 'interview' ? amount : 0) } };
   }
-  async function reserve(tx, uid, op, amount, settings, now, active, recentId) {
+  async function reserve(tx, uid, op, amount, settings, now, active, recentId, resumed = false) {
     const day = getDay(now);
     const userRef = usageRef(uid);
     const storedUser = await get(tx, userRef);
@@ -96,12 +96,12 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
     const used = { day, interview: sameDay ? storedUser.interview || 0 : 0, generate: sameDay ? storedUser.generate || 0 : 0 };
     const concurrency = storedUser?.active;
     if (active) check(!concurrency || concurrency.until <= now, 'ETP_ACTIVE_REQUEST', 409);
-    check(used[op] < dailyLimit[op], 'ETP_DAILY_LIMIT', 429);
+    check(resumed || used[op] < dailyLimit[op], 'ETP_DAILY_LIMIT', 429);
     const { budget, next } = await hold(tx, op, amount, settings, now);
     const recentList = recentId ? [{ requestId: recentId, at: now },
       ...(storedUser?.recent || []).filter(r => r.requestId !== recentId)].slice(0, recentLimit) : storedUser?.recent;
     tx.set(userRef, { ...(storedUser || {}), ...used, ...(active || concurrency ? { active: active || concurrency } : {}),
-      ...(recentList ? { recent: recentList } : {}), [op]: used[op] + 1 });
+      ...(recentList ? { recent: recentList } : {}), [op]: used[op] + (resumed ? 0 : 1) });
     tx.set(budget, next);
     return budget;
   }
@@ -158,7 +158,7 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
     }
     if (j.state === ETP_EXPORT_READY) return formatReply(200, { status: 'confirm', expiresAt: expires(j) });
     if (j.state === 'working' && j.leaseUntil > now) return formatReply(200, { status: 'working' });
-    return formatReply(200, { status: 'failed', error: j.failure || 'ETP_INTERRUPTED', retryable: j.attempts < maxAttempts });
+    return formatReply(200, { status: 'failed', error: j.failure || 'ETP_INTERRUPTED', retryable: j.state === 'working' || j.attempts < maxAttempts });
   }
 
   async function complete(uid, requestId, job) {
@@ -346,6 +346,7 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
     if (op === 'etp-generate' && current?.state === 'ready') return formatReply(200, { status: 'ready' });
     if (op === 'etp-generate' && current?.state === 'working' && current.leaseUntil > clock()) return formatReply(202, { status: 'working' });
     // Refuse a draft that cannot be sent before quoting a credit for it.
+    check(!(current?.state === 'failed' && current.attempts >= maxAttempts), 'ETP_RETRY_LIMIT', 429);
     const request = current?.state === ETP_EXPORT_READY ? null : agentRequest('generate', input);
     const quote = await ledger.quoteExport({ uid, requestId, digest, bytes, ...packing });
     // A finished issuance whose files were already removed cannot be recovered or charged again.
@@ -373,7 +374,7 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       const interrupted = j?.state === 'working';
       const attempts = (j?.attempts || 0) + (interrupted ? 0 : 1);
       check(attempts <= maxAttempts, 'ETP_RETRY_LIMIT', 429);
-      const budget = await reserve(tx, uid, 'generate', request.reservedMicros, settings, now, { lease, until: now + leaseMs }, requestId);
+      const budget = await reserve(tx, uid, 'generate', request.reservedMicros, settings, now, { lease, until: now + leaseMs }, requestId, interrupted);
       tx.set(ref, { state: 'working', digest, bytes, attempts,
         lease, leaseUntil: now + leaseMs, deleteAfter: new Date(now + retentionMs) });
       return { status: 'started', budget };

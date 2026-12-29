@@ -31,12 +31,12 @@ Créditos de carteira e cortesias seguem a política existente. Ciclos Pro são 
 - A conta guarda as cinco emissões mais recentes (`etp-recent`). O usuário recupera arquivos prontos ou preparados em outra aba, navegador ou dispositivo, sem depender do identificador da aba.
 - Uma minuta preparada e ainda não debitada é confirmada por `etp-requote` e `etp-confirm`, a partir do resumo guardado, sem o formulário original e sem nova chamada de redação.
 - A janela de download de 24 horas começa no débito, na mesma transação que libera os arquivos. A minuta não paga expira 24 horas depois de preparada.
-- Um processo interrompido (por exemplo, numa publicação) deixa a tentativa como `ETP_INTERRUPTED` depois do lease de 150 s. A retomada não consome uma das duas tentativas. A redação recomeça e gasta uma nova chamada, limitada pelas cotas diárias.
+- Um processo interrompido (por exemplo, numa publicação) deixa a tentativa como `ETP_INTERRUPTED` depois do lease de 150 s. A retomada não consome uma das duas tentativas. A redação recomeça com uma nova chamada, sem consumir outra redação da cota diária, dentro do teto mensal.
 - Uma minuta barrada pela conferência ou sem resposta do provedor é redigida mais uma vez no mesmo lease, se a primeira chamada levou até 60 s. As duas chamadas contam no limite de duas tentativas por emissão, então o custo máximo por emissão não muda.
 - Na entrevista, uma pergunta inválida é descartada sem perder as demais. Uma resposta inteira inválida é pedida de novo uma vez, se houver tempo no limite de 25 s da requisição.
 - Falha nossa devolve a cota diária (6 revisões e 4 redações), até o mesmo número de vezes por dia e por conta. O teto mensal de gasto continua valendo para todas as chamadas.
 - Uma recusa HTTP do provedor não é cobrada e libera a reserva. Sem resposta alguma, a reserva conservadora permanece.
-- Queda de rede ou reinício do servidor não encerra o acompanhamento na página: a consulta seguinte continua até o prazo de dois minutos.
+- Queda de rede ou reinício do servidor não encerra o acompanhamento na página: a consulta continua até o prazo de acompanhamento, maior que o lease de redação. O pedido só é dado como perdido depois de 30 s sem registro no servidor.
 - A confirmação precisa valer por mais tempo que o lease de redação. Do contrário, a resposta pede nova cotação antes de qualquer chamada ao provedor.
 - No plano Pro com política fixada, o limite diário de emissões é conferido já na cotação.
 - A conferência da minuta compara normas por espécie, número e ano. Números, datas e valores são comparados com o conjunto das respostas confirmadas, e não só com o inciso. Recusa quantidades grandes por extenso, empresas, normas citadas só pelo nome, aprovações, endereços e numerais não ASCII ausentes das respostas. Trechos de anexos nunca autorizam um fato sozinhos.

@@ -655,7 +655,11 @@ async function request(op, body, user, valid) {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(26_000),
   });
-  const data = await response.json().catch(() => ({}));
+  // A success cut short is a lost answer, never an empty result.
+  const data = await response.json().catch(() => {
+    if (response.ok) throw Object.assign(new Error(), { error: 'ETP_REQUEST_FAILED', status: 502 });
+    return {};
+  });
   activeUser(user);
   if (!response.ok) throw Object.assign(new Error(), { data, error: data.error || 'ETP_REQUEST_FAILED', status: response.status });
   return data;
@@ -774,7 +778,7 @@ function errorMessage(code) {
 
 // No answer reached the page (network drop, timeout) or the server was restarting. A refusal always has a code.
 const connectionLost = error => ['TypeError', 'TimeoutError', 'AbortError'].includes(error?.name) || error?.code === 'auth/network-request-failed' ||
-  (error?.error === 'ETP_REQUEST_FAILED' && [502, 503, 504].includes(error.status));
+  (['ETP_REQUEST_FAILED', 'handler_timeout', 'COMMERCE_UNAVAILABLE'].includes(error?.error) && [502, 503, 504].includes(error.status));
 
 function ensureShare(input) {
   const privacy = localPrivacyGaps(input);
@@ -906,7 +910,13 @@ const prepare = protectedRun(async () => {
   if (identity !== JSON.stringify(readInput()) || !control('consent').checked) return;
   if (!requestId || identity !== draftKey) { requestId = crypto.randomUUID(); draftKey = identity; }
   setStatus('Conferindo o crédito e os quesitos da emissão.');
-  const result = await request('etp-prepare', { input, requestId, consent: true }, user, () => control('consent').checked && identity === JSON.stringify(readInput()));
+  const quoteFor = () => request('etp-prepare', { input, requestId, consent: true }, user, () => control('consent').checked && identity === JSON.stringify(readInput()));
+  const result = await quoteFor().catch(error => {
+    // Both attempts of that issuance failed without a debit: the same answers open a new one.
+    if (error.error !== 'ETP_RETRY_LIMIT') throw error;
+    requestId = crypto.randomUUID();
+    return quoteFor();
+  });
   if (identity !== JSON.stringify(readInput()) || !control('consent').checked) return;
   feedback();
   if (result.quote?.recovery) { await consult(requestId, user); return; }
@@ -936,25 +946,29 @@ function ready(data, user, id) {
 
 async function consult(id, user, { recovering = false, sent = false } = {}) {
   let initial = true;
-  const deadline = now() + 118_000;
+  const began = now();
+  // Longer than the server's 150 s drafting lease, so the outcome is known before the page stops asking.
+  const deadline = began + 165_000;
   if (recovering) working('Consultando a emissão', 'Buscando os arquivos desta emissão na sua conta.');
-  else working('Redigindo seu ETP', 'A ferramenta prepara o texto e os arquivos Word e PDF. Esta página acompanha por até dois minutos. Depois, use “Recuperar emissão”.');
+  else working('Redigindo seu ETP', 'A ferramenta prepara o texto e os arquivos Word e PDF. Costuma levar menos de um minuto, e esta página acompanha por até três. Depois, use “Recuperar emissão”.');
   do {
     if (!initial) await sleep(5_000);
     initial = false;
-    let data;
-    try { data = await request('etp-result', { requestId: id }, user); }
+    let data, again;
+    try {
+      data = await request('etp-result', { requestId: id }, user);
+      // The server keeps the prepared draft; confirming needs only a fresh quote, not the original form.
+      if (data.status === 'confirm') again = await request('etp-requote', { requestId: id }, user);
+    }
     catch (error) {
-      // The draft continues on the server, so a lost connection only delays the next check.
+      // An accepted draft continues on the server, so a lost connection only delays the next check.
       if (!connectionLost(error) && error.error !== 'TOO_MANY_REQUESTS') throw error;
       activeUser(user);
-      setStatus('A conexão oscilou. A emissão continua no servidor e esta página segue consultando.');
+      setStatus('A conexão oscilou. Esta página segue consultando a mesma emissão.');
       continue;
     }
     if (data.status === 'ready') { ready(data, user, id); return; }
     if (data.status === 'confirm') {
-      // The server keeps the prepared draft; confirming needs only a fresh quote, not the original form.
-      const again = await request('etp-requote', { requestId: id }, user);
       if (again.status === 'ready') continue;
       if (!again.quote || typeof again.quote.token !== 'string') throw new Error();
       working();
@@ -972,6 +986,8 @@ async function consult(id, user, { recovering = false, sent = false } = {}) {
       setStatus(errorMessage(data.error) + ' Se as respostas estiverem nesta página, clique de novo em “Revisar e emitir”.');
       return;
     }
+    // A request still on its way is not registered yet: absence counts only after the server's own time limit.
+    if (data.status === 'missing' && sent && now() - began < 30_000) continue;
     if (data.status === 'missing' && sent) {
       awaiting.delete(id); working();
       setStatus('O pedido não chegou ao servidor e nenhum crédito foi usado. Suas respostas continuam aqui: clique de novo em “Revisar e emitir”.');
@@ -979,7 +995,7 @@ async function consult(id, user, { recovering = false, sent = false } = {}) {
     }
     if (data.status === 'missing') { working(); setStatus('Não encontrei esta emissão na conta atual. Verifique se entrou com a mesma conta.'); return; }
     if (data.status !== 'working') throw new Error();
-    if (recovering) { recovering = false; working('Redigindo seu ETP', 'A redação desta emissão ainda está em andamento. Esta página acompanha por até dois minutos.'); }
+    if (recovering) { recovering = false; working('Redigindo seu ETP', 'A redação desta emissão ainda está em andamento. Esta página acompanha por até três minutos.'); }
     setStatus('A redação está em andamento. Você pode manter a página aberta ou recuperar a mesma emissão depois, com a mesma conta.');
   } while (now() < deadline);
   working();
@@ -993,7 +1009,11 @@ const generate = protectedRun(async () => {
     if (!authorization) return;
     showQuote(undefined); stagedId = undefined;
     setStatus('Confirmando a emissão dos arquivos já preparados.');
-    const data = await request('etp-confirm', { requestId: id, authorization }, user);
+    const data = await request('etp-confirm', { requestId: id, authorization }, user).catch(error => {
+      // The debit may have happened: ask about the same issuance instead of requesting another click.
+      if (!connectionLost(error)) throw error;
+      return {};
+    });
     if (data.status === 'confirm') { setStatus(errorMessage(data.error || 'EXPORT_CONFIRMATION_CHANGED')); return; }
     keepAttempt(id);
     awaiting.add(id);
@@ -1037,6 +1057,8 @@ const resume = protectedRun(async () => {
     if (['ready', 'confirm', 'working'].includes(own.status)) pick = { requestId: cachedId };
   }
   pick ||= items.find(item => item.status === 'ready' || item.status === 'confirm' || item.status === 'working');
+  // A failed issuance explains itself (reason, no debit) instead of being reported as absent.
+  pick ||= items.find(item => item.requestId === cachedId) ?? items[0];
   if (!pick) { setStatus('Não há emissão recuperável nesta conta nas últimas 24 horas.'); return; }
   keepAttempt(pick.requestId);
   await consult(pick.requestId, user, { recovering: true });

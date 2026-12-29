@@ -283,8 +283,19 @@ try {
   await q('#etp-generate').waitFor();
   assert.match(await q('#etp-quote').textContent(), /Um crédito/);
   // The request is lost on the way: nothing was charged and the person is told how to go on.
-  trouble['etp-generate'] = ['restart'];
-  await q('#etp-generate').click(); await idle();
+  trouble['etp-generate'] = [[504, { error: 'handler_timeout' }]];
+  // The five-second polling wait passes at once, and the page's clock moves with it.
+  await page.evaluate(() => {
+    const wait = globalThis.setTimeout, clock = Date.now.bind(Date);
+    let skew = 0;
+    Date.now = () => clock() + skew;
+    globalThis.setTimeout = (run, ms, ...rest) => wait(() => { if (ms === 5_000) skew += 5_000; run(...rest); }, ms === 5_000 ? 300 : ms);
+  });
+  await q('#etp-generate').click();
+  await page.waitForFunction(() => !document.getElementById('etp-working').hidden);
+  // It may still be on its way, so nothing is concluded before the server's own limit.
+  assert.doesNotMatch(await status(), /nenhum crédito/);
+  await idle();
   assert.match(await status(), /não chegou ao servidor/);
   await q('#etp-prepare').click();
   await q('#etp-generate').waitFor(); await idle();

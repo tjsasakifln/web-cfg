@@ -407,9 +407,13 @@ test('the interview schema states the text and count limits that the runtime enf
 test('the interview accepts "órgão" and still refuses to ask for personal data', () => {
   const ask = question => verifyInterview({ questions: [{ id: 'II', question, why: 'A origem orienta a conferência.' }] });
   for (const question of ['Qual providência o órgão adotará sem o plano?', 'Quais ÓRGÃOS participam da contratação?',
-    'Há ata de outro órgão disponível?']) assert.equal(ask(question)[0].question, question);
+    'Há ata de outro órgão disponível?', 'A retenção de e-mail por 5 anos está incluída na licença?',
+    'Quantas matrículas a escola prevê para 2027?', 'A matrícula do imóvel consta dos autos?',
+    'O sistema fará tratamento de dados pessoais dos alunos?', 'O login único será integrado ao diretório?']) assert.equal(ask(question)[0].question, question);
   for (const term of ['RG', 'rg', 'CPF', 'senha', 'credenciais', 'matrícula', 'telefone', 'e-mail', 'dados pessoais'])
-    assert.throws(() => ask(`Informe o item (${term}) do responsável?`), /ETP_PROVIDER_RESPONSE/, term);
+    assert.throws(() => ask(`Informe ${term} do responsável pela demanda.`), /ETP_PROVIDER_RESPONSE/, term);
+  for (const question of ['Qual é o seu e-mail para retorno?', 'Quais são o telefone e o e-mail dos fiscais?', 'Informe o e-mail funcional.'])
+    assert.throws(() => ask(question), /ETP_PROVIDER_RESPONSE/, question);
 });
 
 test('one unusable question is dropped; an unusable review is asked once more and a failure returns the allowance', async () => {
@@ -470,6 +474,7 @@ test('a refused draft is written once more under the same issuance, with one deb
   assert.deepEqual([failed.status, failed.error, failed.retryable], ['failed', 'ETP_UNSUPPORTED_FACT', false]);
   assert.equal(drafts, 2);
   assert.equal((await getAccount()).body.freeRemaining, 1);
+  assert.equal((await api('etp-prepare', { input: draft(), consent: true, requestId: other.requestId })).body.error, 'ETP_RETRY_LIMIT');
   // The account is free to start again at once: no lock is left behind.
   refuse = 0;
   const next = await prepare(api);
