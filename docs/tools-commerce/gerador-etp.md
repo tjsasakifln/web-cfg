@@ -32,6 +32,11 @@ Créditos de carteira e cortesias seguem a política existente. Ciclos Pro são 
 - Uma minuta preparada e ainda não debitada é confirmada por `etp-requote` e `etp-confirm`, a partir do resumo guardado, sem o formulário original e sem nova chamada de redação.
 - A janela de download de 24 horas começa no débito, na mesma transação que libera os arquivos. A minuta não paga expira 24 horas depois de preparada.
 - Um processo interrompido (por exemplo, numa publicação) deixa a tentativa como `ETP_INTERRUPTED` depois do lease de 150 s. A retomada não consome uma das duas tentativas. A redação recomeça e gasta uma nova chamada, limitada pelas cotas diárias.
+- Uma minuta barrada pela conferência ou sem resposta do provedor é redigida mais uma vez no mesmo lease, se a primeira chamada levou até 60 s. As duas chamadas contam no limite de duas tentativas por emissão, então o custo máximo por emissão não muda.
+- Na entrevista, uma pergunta inválida é descartada sem perder as demais. Uma resposta inteira inválida é pedida de novo uma vez, se houver tempo no limite de 25 s da requisição.
+- Falha nossa devolve a cota diária (6 revisões e 4 redações), até o mesmo número de vezes por dia e por conta. O teto mensal de gasto continua valendo para todas as chamadas.
+- Uma recusa HTTP do provedor não é cobrada e libera a reserva. Sem resposta alguma, a reserva conservadora permanece.
+- Queda de rede ou reinício do servidor não encerra o acompanhamento na página: a consulta seguinte continua até o prazo de dois minutos.
 - A confirmação precisa valer por mais tempo que o lease de redação. Do contrário, a resposta pede nova cotação antes de qualquer chamada ao provedor.
 - No plano Pro com política fixada, o limite diário de emissões é conferido já na cotação.
 - A conferência da minuta compara normas por espécie, número e ano. Números, datas e valores são comparados com o conjunto das respostas confirmadas, e não só com o inciso. Recusa quantidades grandes por extenso, empresas, normas citadas só pelo nome, aprovações, endereços e numerais não ASCII ausentes das respostas. Trechos de anexos nunca autorizam um fato sozinhos.
@@ -39,7 +44,7 @@ Créditos de carteira e cortesias seguem a política existente. Ciclos Pro são 
 
 ## Custo e medição
 
-Modelo fixo `claude-sonnet-5-5`, o mesmo das notícias, com esforço `low`. Cada entrevista pede somente os trechos necessários para sugerir perguntas, roda sem raciocínio estendido e tem até 1.800 tokens de saída. Redação usa uma chamada, sem repetição automática, com até 12.000 tokens de saída incluindo raciocínio. O servidor reserva o custo conservador antes de cada chamada, usando bytes UTF-8 como limite conservador dos tokens de entrada e a tarifa pública de US$ 2,00 entrada/US$ 10,00 saída por milhão de tokens. Confira a tarifa na [página de preços](https://platform.claude.com/docs/en/about-claude/pricing) ao homologar.
+Modelo fixo `claude-sonnet-5-5`, o mesmo das notícias, com esforço `low`. Cada entrevista pede somente os trechos necessários para sugerir perguntas, roda sem raciocínio estendido e tem até 1.800 tokens de saída. Redação usa uma chamada com até 12.000 tokens de saída incluindo raciocínio. O servidor reserva o custo conservador antes de cada chamada, usando bytes UTF-8 como limite conservador dos tokens de entrada e a tarifa pública de US$ 2,00 entrada/US$ 10,00 saída por milhão de tokens. Confira a tarifa na [página de preços](https://platform.claude.com/docs/en/about-claude/pricing) ao homologar.
 
 No limite de 84 KiB de corpo da chamada, a reserva de uma redação é de aproximadamente US$ 0,29. Referência ilustrativa de 11 mil tokens de entrada e 4 mil de saída: cerca de US$ 0,062, antes de eventuais entrevistas, tentativas e demais custos, sem representar uso medido. O teto mensal é persistente e a fatia de entrevistas é limitada a 25%. Cada reserva é conciliada uma única vez pelo uso que o provedor informar, inclusive em respostas rejeitadas. Sem informe de uso, a reserva conservadora permanece. Há cotas diárias por conta e no máximo uma redação simultânea por conta. O fluxo não busca novos clientes, gerencia leads ou emite nota fiscal.
 

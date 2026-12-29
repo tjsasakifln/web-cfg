@@ -404,6 +404,88 @@ test('the interview schema states the text and count limits that the runtime enf
   assert.throws(() => verifyInterview({ questions: [{ ...entry, question: 'Qual o CPF do responsável?' }] }), /ETP_PROVIDER_RESPONSE/);
 });
 
+test('the interview accepts "órgão" and still refuses to ask for personal data', () => {
+  const ask = question => verifyInterview({ questions: [{ id: 'II', question, why: 'A origem orienta a conferência.' }] });
+  for (const question of ['Qual providência o órgão adotará sem o plano?', 'Quais ÓRGÃOS participam da contratação?',
+    'Há ata de outro órgão disponível?']) assert.equal(ask(question)[0].question, question);
+  for (const term of ['RG', 'rg', 'CPF', 'senha', 'credenciais', 'matrícula', 'telefone', 'e-mail', 'dados pessoais'])
+    assert.throws(() => ask(`Informe o item (${term}) do responsável?`), /ETP_PROVIDER_RESPONSE/, term);
+});
+
+test('one unusable question is dropped; an unusable review is asked once more and a failure returns the allowance', async () => {
+  const good = { id: 'I', question: 'Onde o público consulta o catálogo hoje?', why: 'Mostra o impacto atual.' };
+  const bad = { id: 'III', question: 'Qual é o CPF do responsável pela demanda?', why: 'Identifica a pessoa.' };
+  let replies = [], calls = 0;
+  const { api, changeClock } = await setup({ budget: '5000', provider: async ({ request }) => {
+    calls++;
+    const questions = replies.shift();
+    if (questions === 'down') return callAgent({ key: 'k', request, fetchImpl: async () => { throw new DOMException('slow', 'TimeoutError'); } });
+    return { output: { questions }, actualMicros: 900 };
+  } });
+  const ask = () => api('etp-interview', { input: draft(), consent: true });
+  replies = [[bad, good]];
+  assert.deepEqual((await ask()).body.questions.map(q => q.id), ['I']);
+  replies = [[bad], [good]];
+  const second = await ask();
+  assert.equal(second.code, 200);
+  assert.equal(calls, 3);
+  assert.equal((await api('etp-prepare', { input: draft(), consent: true, requestId: randomUUID() })).code, 200);
+  // Six failures return the allowance; later ones count, so failures cannot be repeated without limit.
+  const codes = [];
+  for (let i = 0; i < 12; i++) { replies = ['down', 'down']; codes.push((await ask()).body.error); }
+  assert.deepEqual(codes.slice(0, 10), Array(10).fill('ETP_PROVIDER_UNAVAILABLE'));
+  assert.deepEqual(codes.slice(10), ['ETP_DAILY_LIMIT', 'ETP_DAILY_LIMIT']);
+  assert.equal(calls, 23);
+  changeClock(24 * 3600 * 1000);
+  replies = [[good]];
+  assert.equal((await ask()).code, 200);
+});
+
+test('a slow review is not repeated past the time the request allows', async () => {
+  let calls = 0, advance;
+  const service = await setup({ provider: async () => { calls++; advance(12_000); return { output: {}, actualMicros: 900 }; } });
+  advance = service.changeClock;
+  assert.equal((await service.api('etp-interview', { input: draft(), consent: true })).body.error, 'ETP_PROVIDER_RESPONSE');
+  assert.equal(calls, 1);
+});
+
+test('a refused draft is written once more under the same issuance, with one debit and never a third call', async () => {
+  let drafts = 0, refuse = 1;
+  const { api, dep, getAccount } = await setup({ provider: async input => {
+    const reply = await defaultProvider(input);
+    if (input.request.op === 'generate' && ++drafts && refuse-- > 0) reply.output.sections[0].paragraphs = ['A demanda atinge 98765 pessoas atendidas pela biblioteca.'];
+    return reply;
+  } });
+  const first = await prepare(api);
+  await api('etp-generate', first.generate);
+  await dep.etp.drain();
+  assert.equal((await api('etp-result', { requestId: first.requestId })).body.status, 'ready');
+  assert.equal(drafts, 2);
+  assert.equal((await getAccount()).body.freeRemaining, 1);
+  refuse = 9; drafts = 0;
+  const other = await prepare(api);
+  await api('etp-generate', other.generate);
+  await dep.etp.drain();
+  const failed = (await api('etp-result', { requestId: other.requestId })).body;
+  assert.deepEqual([failed.status, failed.error, failed.retryable], ['failed', 'ETP_UNSUPPORTED_FACT', false]);
+  assert.equal(drafts, 2);
+  assert.equal((await getAccount()).body.freeRemaining, 1);
+  // The account is free to start again at once: no lock is left behind.
+  refuse = 0;
+  const next = await prepare(api);
+  await api('etp-generate', next.generate);
+  await dep.etp.drain();
+  assert.equal((await api('etp-result', { requestId: next.requestId })).body.status, 'ready');
+});
+
+test('a call the provider refuses is settled at zero', async () => {
+  const request = agentRequest('interview', draft(), []);
+  await assert.rejects(callAgent({ key: 'k', request, fetchImpl: async () => new Response('{}', { status: 529 }) }),
+    error => error.message === 'ETP_PROVIDER_UNAVAILABLE' && error.actualMicros === 0);
+  await assert.rejects(callAgent({ key: 'k', request, fetchImpl: async () => { throw new TypeError('network'); } }),
+    error => error.message === 'ETP_PROVIDER_UNAVAILABLE' && error.actualMicros === undefined);
+});
+
 test('structured generation permits exactly the filled sections and only confirmed source IDs', async () => {
   const input = normalizeInput(draft());
   const request = agentRequest('generate', input);

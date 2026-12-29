@@ -749,13 +749,15 @@ function errorMessage(code) {
     AUTH_REQUIRED: 'Entre na sua conta para continuar.',
     ACCOUNT_CHANGED: 'A conta foi alterada. Entre na conta usada para a emissão e tente novamente.',
     ACCOUNT_BLOCKED: 'A conta não está liberada para emitir.',
-    ETP_DAILY_LIMIT: 'O limite de processamento da conta foi alcançado hoje.',
+    ETP_DAILY_LIMIT: 'O limite diário de revisões ou redações desta conta foi alcançado. Ele se renova amanhã.',
     TOO_MANY_REQUESTS: 'Muitas consultas em sequência. Aguarde um pouco e tente novamente.',
     ETP_RETRY_LIMIT: 'As tentativas para esta emissão acabaram. Não houve débito por tentativa malsucedida.',
     ETP_ACTIVE_REQUEST: 'Já há uma emissão em processamento nesta conta. Aguarde e consulte a tentativa existente antes de iniciar outra.',
     ETP_CONTEXT_TOO_LARGE: 'O contexto ultrapassou o limite de processamento. Preserve os dados essenciais e reduza ou remova os trechos repetidos.',
     ETP_BUDGET_PAUSED: 'A redação atingiu o limite de processamento. Nenhum crédito foi usado nesta tentativa.',
     ETP_PROVIDER_UNAVAILABLE: 'O serviço de redação não respondeu. Nenhum crédito foi usado. Tente novamente.',
+    ETP_REVIEW_FAILED: 'A revisão automática não respondeu agora. Nenhum crédito foi usado e suas respostas continuam nesta página. Clique de novo em instantes.',
+    ETP_CONNECTION: 'A conexão falhou ou demorou demais. Suas respostas continuam nesta página. Confira a internet e clique de novo.',
     ETP_PROVIDER_RESPONSE: 'A redação não retornou uma minuta verificável. Nenhum crédito foi usado.',
     ETP_UNSUPPORTED_FACT: 'A conferência automática barrou na minuta um número, uma norma ou uma informação que não está nas suas respostas. Nenhum crédito foi usado. Tente de novo.',
     ETP_INTERRUPTED: 'O processamento foi interrompido. Se possível, retome a mesma emissão.',
@@ -769,6 +771,10 @@ function errorMessage(code) {
     ETP_ARTIFACT_FAILED: 'Não foi possível abrir os arquivos desta emissão. Nenhum crédito novo foi usado. Fale com a CONFENGE para recuperar a emissão.',
   })[code] || 'Não consegui concluir a consulta. Tente novamente ou use “Recuperar emissão” se já iniciou a redação.';
 }
+
+// No answer reached the page (network drop, timeout) or the server was restarting. A refusal always has a code.
+const connectionLost = error => ['TypeError', 'TimeoutError', 'AbortError'].includes(error?.name) || error?.code === 'auth/network-request-failed' ||
+  (error?.error === 'ETP_REQUEST_FAILED' && [502, 503, 504].includes(error.status));
 
 function ensureShare(input) {
   const privacy = localPrivacyGaps(input);
@@ -825,7 +831,7 @@ const protectedRun = (action, { emission = false } = {}) => async () => {
     if (error.error === 'ETP_EXPIRED') showQuote(undefined);
     // A request that can no longer be retried must not be reused by the next attempt.
     if (error.error === 'ETP_RETRY_LIMIT' || error.error === 'ETP_EXPIRED') { requestId = undefined; draftKey = undefined; }
-    setStatus(errorMessage(error.error));
+    setStatus(errorMessage(connectionLost(error) ? 'ETP_CONNECTION' : error.error));
     // Without credit the next step is the wallet itself, not a message to go and find it.
     if (error.error === 'NO_CREDITS') wallet?.open().catch(() => {});
   } finally {
@@ -860,8 +866,18 @@ async function interview(input, user, { forEmission = false } = {}) {
   }
   working('Revisando suas respostas', 'A revisão procura lacunas e conflitos nos itens. Leva alguns segundos.');
   setStatus('A revisão está conferindo suas respostas e os trechos confirmados.');
-  const result = await request('etp-interview', { input, consent: true }, user, () => control('consent').checked && before === JSON.stringify(readInput()));
+  const result = await request('etp-interview', { input, consent: true }, user, () => control('consent').checked && before === JSON.stringify(readInput()))
+    .catch(error => {
+      // The shared provider codes speak of drafting; here only the review failed.
+      if (['ETP_PROVIDER_RESPONSE', 'ETP_PROVIDER_UNAVAILABLE'].includes(error.error)) {
+        if (forEmission) measureEmissionError(error);
+        setStatus(errorMessage('ETP_REVIEW_FAILED'));
+        return null;
+      }
+      throw error;
+    });
   working();
+  if (!result) return false;
   if (before !== JSON.stringify(readInput()) || !control('consent').checked) {
     setStatus('As respostas mudaram durante a consulta. Revise antes de pedir novas perguntas.'); return false;
   }
@@ -918,7 +934,7 @@ function ready(data, user, id) {
   get('download-title').focus({ preventScroll: true });
 }
 
-async function consult(id, user, { recovering = false } = {}) {
+async function consult(id, user, { recovering = false, sent = false } = {}) {
   let initial = true;
   const deadline = now() + 118_000;
   if (recovering) working('Consultando a emissão', 'Buscando os arquivos desta emissão na sua conta.');
@@ -926,7 +942,15 @@ async function consult(id, user, { recovering = false } = {}) {
   do {
     if (!initial) await sleep(5_000);
     initial = false;
-    const data = await request('etp-result', { requestId: id }, user);
+    let data;
+    try { data = await request('etp-result', { requestId: id }, user); }
+    catch (error) {
+      // The draft continues on the server, so a lost connection only delays the next check.
+      if (!connectionLost(error) && error.error !== 'TOO_MANY_REQUESTS') throw error;
+      activeUser(user);
+      setStatus('A conexão oscilou. A emissão continua no servidor e esta página segue consultando.');
+      continue;
+    }
     if (data.status === 'ready') { ready(data, user, id); return; }
     if (data.status === 'confirm') {
       // The server keeps the prepared draft; confirming needs only a fresh quote, not the original form.
@@ -943,7 +967,14 @@ async function consult(id, user, { recovering = false } = {}) {
     if (data.status === 'failed') {
       if (awaiting.delete(id)) commerce('export_failed', { failure_reason: 'generation_failed' });
       working();
-      setStatus(errorMessage(data.error) + (data.retryable ? ' Se os dados estiverem nesta página, revise e emita de novo para retomar.' : ' O servidor não permite outra tentativa nesta emissão.'));
+      // A spent issuance is dropped here, so the next click opens a new one instead of meeting a refusal.
+      if (!data.retryable && id === requestId) { requestId = undefined; draftKey = undefined; }
+      setStatus(errorMessage(data.error) + ' Se as respostas estiverem nesta página, clique de novo em “Revisar e emitir”.');
+      return;
+    }
+    if (data.status === 'missing' && sent) {
+      awaiting.delete(id); working();
+      setStatus('O pedido não chegou ao servidor e nenhum crédito foi usado. Suas respostas continuam aqui: clique de novo em “Revisar e emitir”.');
       return;
     }
     if (data.status === 'missing') { working(); setStatus('Não encontrei esta emissão na conta atual. Verifique se entrou com a mesma conta.'); return; }
@@ -952,7 +983,7 @@ async function consult(id, user, { recovering = false } = {}) {
     setStatus('A redação está em andamento. Você pode manter a página aberta ou recuperar a mesma emissão depois, com a mesma conta.');
   } while (now() < deadline);
   working();
-  setStatus('A redação ainda está em andamento. Use “Recuperar emissão” para baixar os arquivos quando estiverem prontos.');
+  setStatus('Ainda não recebi os arquivos desta emissão. Use “Recuperar emissão” para baixar os arquivos quando estiverem prontos.');
 }
 
 const generate = protectedRun(async () => {
@@ -986,12 +1017,12 @@ const generate = protectedRun(async () => {
     // Only an accepted request replaces the recovery pointer; a refused one never hides an earlier issuance.
     keepAttempt(id);
   } catch (error) {
-    if (error.error || error.status) throw error;
+    if (!connectionLost(error)) throw error;
     keepAttempt(id);
     setStatus('A resposta foi interrompida. Consultando a mesma emissão, sem abrir um novo pedido.');
   }
   awaiting.add(id);
-  await consult(id, user);
+  await consult(id, user, { sent: true });
 }, { emission: true });
 
 const resume = protectedRun(async () => {
@@ -1031,8 +1062,13 @@ function download(type) {
 
 async function start() {
   try {
-    const response = await fetch(apiPath + '?op=config', { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(8_000) });
-    const data = await response.json();
+    const config = async () => {
+      const response = await fetch(apiPath + '?op=config', { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(8_000) });
+      if (response.status >= 500) throw new Error();
+      return [response, await response.json()];
+    };
+    // One slow or dropped answer must not leave the page without the form.
+    const [response, data] = await config().catch(async () => { await sleep(1_500); return config(); });
     const enabled = response.ok && data.etpEnabled === true;
     if (!enabled) {
       get('availability').textContent = 'A geração de arquivos está indisponível no momento. Você pode consultar o roteiro e o exemplo abaixo.';
