@@ -31,6 +31,7 @@ export const PUBLIC_MODULE_PATHS = Object.freeze([
   "assets/tool-showcase/showcase.mjs",
   "assets/js/tool-referral.mjs",
   "assets/js/tool-offers.mjs",
+  "assets/js/offer-exposure.mjs",
 ]);
 
 const TERSER_OPTIONS = {

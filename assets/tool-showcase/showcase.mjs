@@ -450,3 +450,7 @@ for (const button of document.querySelectorAll('[data-card-share]')) {
     }
   });
 }
+
+if (document.querySelector('[data-offer-exposure]')) {
+  import('/assets/js/offer-exposure.mjs').catch(() => {});
+}
