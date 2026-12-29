@@ -30,6 +30,8 @@ def published(g: dict) -> tuple[str, str]:
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from related_guide_links import merge as related_links  # noqa: E402
 from search_gap_common import WHATSAPP, cta  # noqa: E402
+from guide_invites import apply as guide_invites  # noqa: E402
+from service_links import apply as service_links  # noqa: E402
 
 
 GUIDES = [
@@ -372,18 +374,25 @@ def build(template: str, g: dict) -> str:
     article = (
         '<article class="article-main">\n'
         + (g["opening"].strip() + "\n" if g.get("opening") else "")
-        + f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>'
-        f'{focus_scroll_tables(g["body"].strip())}\n{share}\n'
+        + f'<nav class="article-toc" aria-label="Nesta página"><strong>Neste guia</strong><ul>{toc}</ul></nav>\n'
+        + f'{focus_scroll_tables(g["body"].strip())}\n'
         + (g["tools"] + "\n" if g["tools"] else "")
-        + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n</article>'
+        + f'<section class="article-decision" id="aplicar" data-commercial-bridge="{g["bridge"]}"{journey_attr}>{g["decision"].rstrip()}\n</section>\n{share}\n</article>'
     )
+    article = whatsapp_with_subject(article, g["h1"])
     sub(r'<article class="article-main">.*?</article>', article, count=1)
     # O cartão de guias relacionados do artigo-modelo pertence só a ele.
     out = re.sub(r'<div class="aside-card aside-compact" data-related-guides="1">.*?</div>', "", out, flags=re.S)
     aside_links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in related_links(slug, g["aside"]))
     sub(r'<div class="aside-card aside-compact">.*?</div>',
         f'<div class="aside-card aside-compact"><h2>Veja também</h2>{aside_links}</div>', count=1)
-    return out
+    return guide_invites(service_links(out, f"/conteudos/{slug}/"), slug)
+
+
+def whatsapp_with_subject(html: str, h1: str) -> str:
+    """Leva o assunto do guia na mensagem de todo link de contato que ainda não tem texto próprio."""
+    message = f'Olá, CONFENGE. Li o guia "{h1}" e quero uma proposta para o meu caso. Município: ___. O que preciso: ___.'
+    return html.replace(f'href="{WHATSAPP}"', f'href="{WHATSAPP}?text={quote(message, safe="")}"')
 
 
 def directory_card(g: dict) -> str:

@@ -360,7 +360,7 @@ async function researchContextJourneys(browser) {
           await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), activate(page, projectCTA, touch)]);
           const home = await inspect(page, "#formulario-contato");
           required("research_context_project_handoff_control", home.hash === "#contato" && home.fields.jornada === "projeto"
-            && home.fields.tema === "estruturas" && home.fields.source_origin_route_family === "structures"
+            && home.fields.tema === "projeto estrutural" && home.fields.source_origin_route_family === "structures"
             && home.fields.landing_page === project && home.fields.utm_source === "contact_qa_fixture", JSON.stringify(home), context);
           if (touch) await activate(page, 'button[aria-controls="mobile-menu"]', touch);
           await activate(page, `summary[aria-controls="nav-${touch ? "mobile" : "desktop"}-inteligencia"]`, touch);

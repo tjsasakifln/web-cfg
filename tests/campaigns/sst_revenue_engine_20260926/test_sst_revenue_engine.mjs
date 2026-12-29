@@ -133,7 +133,7 @@ test("the SST hub keeps its canonical authority inside the expanded route family
 test("problem first sections and remote boundary are visible", () => {
   const text = visibleText(page);
   for (const expected of [
-    "Passe a documentação de SST para quem vai executar",
+    "Assessoria em segurança do trabalho: documentos prontos para a empresa",
     "execução documental remota",
     "O programa da obra precisa acompanhar as etapas executivas",
     "PGR, LTCAT e AET não são sinônimos",

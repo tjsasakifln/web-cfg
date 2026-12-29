@@ -137,7 +137,7 @@
       "measurement": {
         "date": "2026-12-29",
         "viewport": "1366x768",
-        "finding": "H1 de y=226 a y=376; substância técnica de y=554 a y=619; ação primária inteira de y=496 a y=540 em 1366x768, e de y=531 a y=575 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=226 a y=376; substância técnica de y=612 a y=677; ação primária inteira de y=496 a y=540 em 1366x768, e de y=531 a y=575 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -738,10 +738,10 @@
           "route": "/diagnostico-b2g-expansao/",
           "ok": true,
           "eyebrow_adds": [
-            "capital",
-            "crescer",
-            "dispersar",
-            "escolher"
+            "escolher",
+            "estudo",
+            "licitar",
+            "obras"
           ],
           "lead_adds": [
             "comercial",
@@ -784,15 +784,14 @@
           "route": "/bid-room-licitacoes-obras/",
           "ok": true,
           "eyebrow_adds": [
-            "capital",
-            "decisao",
-            "material"
+            "assessoria",
+            "obras"
           ],
           "lead_adds": [
+            "capital",
             "comprometer",
             "coordenacao",
-            "decida",
-            "disputar"
+            "decida"
           ]
         },
         {

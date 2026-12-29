@@ -1375,6 +1375,63 @@ console.log("PASS whatsapp_without_message_is_contact_intent_not_receipt");
   console.log("PASS pos_inb_01_whatsapp_and_javascript_are_not_receipts");
 }
 
+// Compartilhar um guia e baixar um arquivo sao uso: nem contato, nem servico.
+{
+  const pathname = "/conteudos/caminho-critico-cronograma-exemplo/";
+  const shareHref = "https://wa.me/?text=Guia%0Ahttps%3A%2F%2Fconfenge.com.br%2Fconteudos%2Fx%2F";
+  const share = makeEl({ href: shareHref, "data-event-name": "cta_click", "data-cta-id": "guia-x-compartilhar", "data-cta-position": "article_body" });
+  const contact = makeEl({ href: "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Li%20o%20guia.", "data-cta-position": "article_body" });
+  const files = ["xlsx", "docx", "pdf", "csv", "zip", "dwg", "dxf", "ifc"]
+    .map((ext) => makeEl({ href: `/downloads/modelo.${ext}?v=2` }));
+  files.push(makeEl({ href: "https://confenge.com.br/downloads/modelo.xlsx" }));
+  files.push(makeEl({ href: "blob:https://confenge.com.br/3f0c" }));
+  const service = makeEl({ href: "/quantitativos-orcamento-obras/" });
+  const { dataLayer, api } = driveScript({
+    pathname,
+    waEls: [share, contact],
+    hrefEls: [share, contact, ...files, service],
+    namedEls: [share],
+  });
+  const before = dataLayer.length;
+  for (const el of [share, contact, ...files, service]) el.click();
+  const events = dataLayer.slice(before);
+  const of = (type) => events.filter((e) => e.event === "cta_click" && e.destination_type === type);
+
+  if (of("external").length !== 1 || of("external")[0].cta_id !== "guia-x-compartilhar") fail("share_not_usage", events);
+  if (share.attrs.href !== shareHref) fail("share_got_contact_protocol", share.attrs);
+  const wa = events.filter((e) => e.event === "whatsapp_click");
+  if (wa.length !== 1 || !/CFG-WA-[A-Z0-9]{8}/.test(decodeURIComponent(contact.attrs.href))) {
+    fail("contact_click_lost", { wa, href: contact.attrs.href });
+  }
+  if (of("download").length !== files.length) fail("download_not_classified", events);
+  if (of("download")[0].destination_path !== "/downloads/modelo.xlsx/") fail("download_path", of("download")[0]);
+  const services = transitionsOf(events);
+  if (services.length !== 1 || services[0].destination_path !== "/quantitativos-orcamento-obras/") {
+    fail("download_counted_as_service", services);
+  }
+
+  for (const el of files) {
+    const input = { href: el.attrs.href, origin_path: pathname };
+    const client = api.classifyTransition(input);
+    const server = sourceToService.classifyTransition(input);
+    if (client.kind !== "download" || server.kind !== "download" || client.destination_path !== server.destination_path) {
+      fail("download_client_server_drift", { input, client, server });
+    }
+  }
+  const outside = sourceToService.classifyTransition({ href: "https://example.com/a.pdf", origin_path: pathname });
+  if (outside.kind !== "external") fail("external_file_not_external", outside);
+
+  // O agregador poe os dois usos em navegacao; so o WhatsApp com numero e intencao.
+  const [day] = agg.aggregateEvents(events.map((e) => ({
+    event: e.event, day: "2026-12-28", path: pathname, props: { ...e },
+  }))).daily;
+  if (day.cta_clicks !== 0 || day.cta_nav_clicks !== files.length + 1
+    || day.whatsapp_clicks !== 1 || day.content_to_service !== 1) {
+    fail("usage_counted_as_intent", day);
+  }
+  console.log("PASS share_and_download_are_usage");
+}
+
 const primary = {
   journeys: journeyResults.map((j) => ({
     name: j.name,

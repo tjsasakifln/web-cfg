@@ -17,7 +17,9 @@ const pages = new Map(routes.map(([route, file]) => [route, read(file)]));
 const visible = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, " ").replace(/<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const revision = (route) => route === "/terceirizacao-documentacao-sst/"
   ? ["2026-12-06", "6 de dezembro de 2026"]
-  : ["2026-09-26", "26 de setembro de 2026"];
+  : route === "/revisao-atualizacao-pgr/"
+    ? ["2026-09-26", "26 de setembro de 2026"]
+    : ["2026-12-28", "28 de dezembro de 2026"];
 
 test("visible-copy checks ignore browser-tolerated script and style closing tags", () => {
   const html = '<p>Oferta publicada</p><script>visita talvez necessária</script\t\n bar><style>.fake{content:"diagnóstico"}</style trailing>';
