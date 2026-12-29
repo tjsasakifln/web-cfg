@@ -57,7 +57,7 @@ function setup(t, env = ENV) {
     refuse: fn => { refuse = fn; }, advance: ms => { time += ms; }, settle: () => new Promise(r => setTimeout(r, 30)),
     order: () => app.dependencies(config).ledger.orders.get(id) };
 }
-const isPush = c => c.url.startsWith('https://ntfy.sh');
+const isPush = c => new URL(c.url).origin === 'https://ntfy.sh';
 
 test('a paid order is announced once by e-mail to both inboxes and once by push, without buyer data in the push', async t => {
   const s = setup(t);
