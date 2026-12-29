@@ -171,6 +171,47 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
       return { created: true, receipt: { id: request.id, kind, status: 'received', createdAt: request.createdAt } };
     });
   }
+  function claimAlerts(id, due, delay) {
+    return backend.withExclusiveLock(() => {
+      const order = orders.get(id);
+      check(order, 'ORDER_NOT_FOUND', 404);
+      const claimed = due(order);
+      if (!claimed.length) return { order, claimed };
+      const alerts = { ...order.alerts };
+      for (const { kind, channel } of claimed) {
+        const key = `${kind}/${channel}`;
+        const attempts = (alerts[key]?.attempts || 0) + 1;
+        alerts[key] = { attempts, nextAt: clock() + delay(attempts) };
+      }
+      const next = { ...order, alerts };
+      orders._putUnlocked(id, next);
+      return { order: next, claimed };
+    });
+  }
+  function alertSent(id, { kind, channel }) {
+    return backend.withExclusiveLock(() => {
+      const order = orders.get(id);
+      check(order, 'ORDER_NOT_FOUND', 404);
+      const key = `${kind}/${channel}`;
+      const next = { ...order, alerts: { ...order.alerts, [key]: { attempts: order.alerts?.[key]?.attempts || 1, sentAt: clock() } } };
+      orders._putUnlocked(id, next);
+      return next;
+    });
+  }
+  // Open orders whose provider state is worth reading again without the buyer's
+  // browser: every five minutes in the first two hours, then hourly for three days.
+  function claimStale(limit = 5) {
+    return backend.withExclusiveLock(() => {
+      const now = clock();
+      const stale = orders.list().map(row => row.value).filter(o => ['creating', 'pending', 'review'].includes(o.status) &&
+        now - o.createdAt > 60_000 && now - o.createdAt < 3 * 86_400_000 && !(o.sweepAt > now)).slice(0, limit);
+      return stale.map(o => {
+        const next = { ...o, sweepAt: now + (now - o.createdAt < 7_200_000 ? 300_000 : 3_600_000) };
+        orders._putUnlocked(o.id, next);
+        return next;
+      });
+    });
+  }
   function probe() {
     const probes = backend.namespace('project-service-readiness');
     const key = randomUUID();
@@ -179,7 +220,7 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
     probes.delete(key);
     return true;
   }
-  return { backend, orders, previous, start, own, shouldPoll, observe, uncertain, rejected, support, probe };
+  return { backend, orders, previous, start, own, shouldPoll, observe, uncertain, rejected, support, probe, claimAlerts, alertSent, claimStale };
 }
 
 module.exports = { createServiceLedger, publicServiceOrder, providerIdValid };

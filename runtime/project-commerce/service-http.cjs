@@ -4,6 +4,7 @@ const { createMercadoPago, isDefinitiveOrderRejection } = require('../tools-comm
 const { CommerceError, check, UUID, TOKEN, SELECTION_KEYS, CHECKOUT_KEYS, sha, sameSecret, safeText,
   readOffer, termsFor, publicPricing, quote, normalizeCheckout, loadServiceConfig } = require('./service-policy.cjs');
 const { createServiceLedger, publicServiceOrder, providerIdValid } = require('./service-ledger.cjs');
+const { createServiceAlerts } = require('./service-alerts.cjs');
 
 const HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store',
   'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
@@ -23,7 +24,7 @@ function body(event, keys) {
 
 function createServiceHttp({ env = process.env, config: injected, offerLoader = readOffer,
   providerFactory = createMercadoPago, ledgerFactory = createServiceLedger, clock = Date.now,
-  onIncident = code => console.error(`project_service:${code}`) } = {}) {
+  alertsFactory = createServiceAlerts, onIncident = code => console.error(`project_service:${code}`) } = {}) {
   const config = () => injected || loadServiceConfig(env);
   let deps;
   const volatileLimits = new Map();
@@ -42,7 +43,8 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
     check(cfg.mode !== 'off' && cfg.configured, 'PAYMENT_UNAVAILABLE', 503);
     deps ||= { ledger: ledgerFactory({ storageRoot: cfg.storageRoot, mode: cfg.mode, clock }),
       provider: providerFactory({ accessToken: cfg.accessToken, webhookSecret: cfg.webhookSecret,
-        sellerId: cfg.sellerId, mode: cfg.mode, sandboxPayerEmail: cfg.sandboxPayerEmail }) };
+        sellerId: cfg.sellerId, mode: cfg.mode, sandboxPayerEmail: cfg.sandboxPayerEmail }),
+      alerts: cfg.mode === 'live' ? alertsFactory({ env, clock, onIncident }) : null };
     return deps;
   }
   function failure(error) {
@@ -51,12 +53,31 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
     onIncident('PAYMENT_UNAVAILABLE');
     return reply(503, { error: 'PAYMENT_UNAVAILABLE', message: UNAVAILABLE });
   }
+  // Never awaited by a payment response: the minute sweep retries what fails.
+  function alertOrder(dep, order) {
+    if (!order || !dep.alerts || !(order.paidAt || order.refundedAt || order.requests?.length)) return Promise.resolve(null);
+    return dep.alerts.deliver(dep.ledger, order.id).catch(() => { onIncident('SALE_ALERT_FAILED'); return null; });
+  }
+  async function sweep() {
+    const cfg = config();
+    if (cfg.mode !== 'live' || !cfg.configured) return { skipped: true };
+    const dep = dependencies(cfg);
+    const stale = dep.ledger.claimStale();
+    let failed = 0;
+    for (const order of stale) {
+      try { await refresh(dep, order); } catch { failed++; onIncident('SERVICE_SWEEP_RECONCILE_FAILED'); }
+    }
+    for (const { value } of dep.ledger.orders.list()) await alertOrder(dep, value);
+    return { reconciled: stale.length - failed, failed };
+  }
   async function reconcile(dep, providerId) {
     check(providerIdValid(providerId), 'PAYMENT_MISMATCH', 422);
     await dep.provider.verifySellerEnvironment();
     const fact = await dep.provider.getOrder(providerId);
     check(fact.providerId === providerId, 'PAYMENT_MISMATCH', 422);
-    return dep.ledger.observe(fact);
+    const order = dep.ledger.observe(fact);
+    void alertOrder(dep, order);
+    return order;
   }
   async function refresh(dep, order) {
     const providerId = order.providerId || await dep.provider.findOrderId({ reference: order.id, createdAt: order.createdAt });
@@ -79,7 +100,10 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
           sameSecret(sha(sourceConfig[key]), sha(cfg[key])))) return null;
     // Pausing new purchases must not stop payment/reversal reconciliation.
     // Reuse the verified fact; do not fetch the provider's order a second time.
-    return dependencies(cfg).ledger.observe(fact);
+    const dep = dependencies(cfg);
+    const order = dep.ledger.observe(fact);
+    void alertOrder(dep, order);
+    return order;
   }
   function requireOrigin(event, cfg) {
     const origin = header(event, 'origin');
@@ -165,6 +189,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
           !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(input.message), 'INVALID_REQUEST', 422);
         const result = dep.ledger.support(input.orderId.toLowerCase(), receiptHash,
           { ...input, requestId: input.requestId.toLowerCase(), message: input.message.trim() });
+        void alertOrder(dep, dep.ledger.orders.get(input.orderId.toLowerCase()));
         return reply(result.created ? 201 : 200, result.receipt);
       }
       check(UUID.test(q.id || ''), 'ORDER_NOT_FOUND', 404);
@@ -187,7 +212,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       return reply(200, { received: true, matched: Boolean(order) });
     } catch (error) { return failure(error); }
   }
-  return { api, webhook, config, dependencies, reconcile, observeSharedWebhook };
+  return { api, webhook, config, dependencies, reconcile, observeSharedWebhook, sweep };
 }
 
 module.exports = { createServiceHttp, projectServiceHttp: createServiceHttp() };

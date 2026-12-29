@@ -421,7 +421,7 @@ async function screenshot(page, label, selector = null) {
   screenshots.push(file);
 }
 async function assertDeadlineTouchTargets(page) {
-  const expected = ['#rp-deadline', ...[15, 30, 45, 60, 90].map(days => `[data-deadline="${days}"]`)];
+  const expected = ['#rp-deadline', ...[5, 15, 30, 45, 60, 90].map(days => `[data-deadline="${days}"]`)];
   for (const width of [360, 390]) {
     await page.setViewport({ width, height: 844 });
     const measurement = await page.evaluate(() => ({

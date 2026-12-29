@@ -24,7 +24,7 @@ convencional e terreno plano ou suave, as taxas de referência para 90 dias são
 | Elétrico | R$ 6,90 | R$ 690,00 |
 | Hidrossanitário | R$ 6,90 | R$ 690,00 |
 
-O fator de prioridade é `0,85 + 13,5 / prazo`, de 15 a 90 dias corridos.
+O fator de prioridade é `0,85 + 13,5 / prazo`, de 5 a 90 dias corridos.
 `service-policy.cjs` calcula com razões inteiras, arredonda a base ao centavo e
 depois o valor de cada disciplina ao centavo; a soma forma o total. O cliente
 não envia preço, moeda, desconto ou status. O servidor recusa esses campos.
