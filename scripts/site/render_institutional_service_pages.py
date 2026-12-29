@@ -121,8 +121,22 @@ def bind_route_offer(page: dict) -> dict:
         and type(days) is int and days > 0
     ):
         raise ValueError(f"invalid authorization or terms for {ref}")
-    reais, centavos = divmod(amount, 100)
-    label = f"R$ {reais:,}".replace(",", ".") + (f",{centavos:02d}" if centavos else "")
+    express = offer.get("express_delivery")
+    if express and not (
+        type(express["amount_cents"]) is int and express["amount_cents"] > amount
+        and type(express["hours"]) is int and express["hours"] > 0
+    ):
+        raise ValueError(f"invalid express delivery terms for {ref}")
+
+    def money(cents):
+        reais, centavos = divmod(cents, 100)
+        return f"R$ {reais:,}".replace(",", ".") + (f",{centavos:02d}" if centavos else "")
+
+    terms = {"{{price}}": money(amount), "{{business_days}}": str(days),
+             "{{starts_at}}": offer["delivery"]["starts_at_pt_br"]}
+    if express:
+        terms |= {"{{express_price}}": money(express["amount_cents"]), "{{express_hours}}": str(express["hours"]),
+                  "{{express_starts_at}}": express["starts_at_pt_br"]}
 
     def bind(value):
         if isinstance(value, dict):
@@ -130,9 +144,10 @@ def bind_route_offer(page: dict) -> dict:
         if isinstance(value, list):
             return [bind(item) for item in value]
         if isinstance(value, str):
-            return (value.replace("{{price}}", label)
-                    .replace("{{business_days}}", str(days))
-                    .replace("{{starts_at}}", offer["delivery"]["starts_at_pt_br"]))
+            for name, text in terms.items():
+                value = value.replace(name, text)
+            if "{{" in value:
+                raise ValueError(f"unbound offer term in {ref}: {value!r}")
         return value
 
     return {**bind(page), "public_offer": offer}

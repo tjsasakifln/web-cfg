@@ -1584,8 +1584,8 @@
       "route": "avaliacao-imoveis-urbanos",
       "journey": "avaliacao",
       "contact_id": "contato-avaliacao-imoveis-urbanos",
-      "last_material_change": "2026-12-28",
-      "last_material_change_label": "28 de dezembro de 2026",
+      "last_material_change": "2026-12-29",
+      "last_material_change_label": "29 de dezembro de 2026",
       "hero": {
         "eyebrow": "Avaliação imobiliária em todo o Brasil",
         "title": "Avaliação de imóveis urbanos com laudo e ART",
@@ -1613,15 +1613,15 @@
         ],
         "price": {
           "headline": "Preço fixo de {{price}} por imóvel",
-          "terms": "com laudo e ART incluídos. Entrega em {{business_days}} dias úteis.",
+          "terms": "com laudo e ART incluídos e entrega em {{business_days}} dias úteis. Se tiver pressa, receba em {{express_hours}} horas por {{express_price}}.",
           "contact_headline": "{{price}} por imóvel",
-          "contact_terms": "Laudo e ART no mesmo valor, com prazo de {{business_days}} dias úteis contado do início combinado."
+          "contact_terms": "Laudo e ART no mesmo valor, com prazo de {{business_days}} dias úteis contado do início combinado. Entrega em {{express_hours}} horas por {{express_price}}."
         }
       },
       "response_note": "Retorno em até 2 dias úteis após o contato, com a disponibilidade de agenda e a lista de documentos necessários para o laudo.",
       "response_note_short": "Retorno em até 2 dias úteis.",
       "team_note": "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados, legal e tecnicamente, de acordo com a necessidade de cada cliente.",
-      "description": "Avaliação de imóvel urbano no Brasil por {{price}}. Laudo pela ABNT NBR 14653 com ART em {{business_days}} dias úteis. Confirme a agenda pelo WhatsApp.",
+      "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} horas.",
       "deliverables": {
         "kicker": "Entrega",
         "title": "O que vem no laudo de avaliação",
@@ -1698,6 +1698,10 @@
             "Por {{price}}, você recebe laudo e ART para um imóvel. Conte {{business_days}} dias úteis a partir do início combinado com a documentação completa."
           ],
           [
+            "Entrega em {{express_hours}} horas",
+            "Por {{express_price}}, você recebe o mesmo laudo com ART em {{express_hours}} horas, em qualquer cidade do Brasil. {{express_starts_at}} Avise a urgência na primeira mensagem."
+          ],
+          [
             "Escopo",
             "A avaliação rural ou em massa não integra esta oferta. Antes de aceitar o trabalho, confirmamos se o laudo pode atender à finalidade e as condições de execução no local."
           ]
@@ -1716,7 +1720,11 @@
         "items": [
           [
             "Quanto custa um laudo de avaliação de imóvel com ART?",
-            "A avaliação de um imóvel urbano custa {{price}}, incluindo laudo e ART. São {{business_days}} dias úteis a partir do início confirmado, com os documentos completos. Consulte a agenda pelo WhatsApp."
+            "A avaliação de um imóvel urbano custa {{price}}, incluindo laudo e ART, com entrega em {{business_days}} dias úteis a partir do início confirmado e com os documentos completos. Para receber em {{express_hours}} horas, o valor é {{express_price}}. Consulte a agenda pelo WhatsApp."
+          ],
+          [
+            "Dá para receber o laudo de avaliação em 24 horas?",
+            "Sim, por {{express_price}}, com laudo e ART incluídos e atendimento em todo o Brasil. A contagem começa quando a agenda está confirmada, os documentos estão completos e a vistoria, se for necessária, já foi feita. O método e a responsabilidade técnica são os mesmos da entrega em {{business_days}} dias úteis."
           ],
           [
             "Quem pode fazer a avaliação de um imóvel?",
@@ -1782,7 +1790,7 @@
       },
       "sharing": {
         "title": "Laudo de avaliação de imóveis urbanos com ART | CONFENGE",
-        "description": "Avaliação de imóvel urbano no Brasil por {{price}}. Laudo pela ABNT NBR 14653 com ART em {{business_days}} dias úteis. Confirme a agenda pelo WhatsApp.",
+        "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} horas.",
         "image": "https://confenge.com.br/assets/og-confenge.jpg"
       },
       "route_offer": "urban-property-valuation-public-price.v1.json",
