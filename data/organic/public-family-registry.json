@@ -216,8 +216,8 @@
     {
       "id": "software-sob-medida-engenharia",
       "visitor_job": "Entender o que pode ser desenvolvido para uma rotina própria de engenharia e consultar a CONFENGE sobre a viabilidade e o escopo.",
-      "profile": "commercial_content",
-      "terminal_action": "whatsapp",
+      "profile": "priced_offer",
+      "terminal_action": "capture_form_or_whatsapp",
       "match": {
         "routes": [
           "/servicos/software-sob-medida-engenharia/"
@@ -240,8 +240,9 @@
           "official_live",
           "citable_source"
         ],
-        "reason": "Oferta de primeira parte com método e aplicações possíveis, ou orientação própria com um exemplo explicitamente demonstrativo. Não representa dado de terceiros nem caso de cliente.",
+        "reason": "Oferta de primeira parte com método e aplicações possíveis, ou orientação própria com um exemplo explicitamente demonstrativo. Não representa dado de terceiros nem caso de cliente. Preço público do diagnóstico autorizado pelo fundador em 29/12/2026; checkout não autorizado.",
         "authority": [
+          "data/commercial/engineering-software-diagnostic-public-price.v1.json",
           "docs/architecture/ADR-STRAT-002-confenge-canonical-public-surface.md",
           "docs/architecture/ADR-STRAT-004-commercial-constitution-and-finite-portfolio.md",
           "data/corporate/intent-family-matrix.v1.json"
