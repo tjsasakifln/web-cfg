@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
 import vm from 'node:vm';
-import { currentDocument, describeDrawing, documentName, drawingError, drawingWarnings, exportRequest, EXPORT_FORMATS, MAX_DRAWING_BYTES, MAX_EXPORT_BYTES } from '../../cad/host-protocol.mjs';
+import { currentDocument, describeDrawing, documentName, drawingError, NEXT_TOOLS, drawingWarnings, exportRequest, EXPORT_FORMATS, MAX_DRAWING_BYTES, MAX_EXPORT_BYTES } from '../../cad/host-protocol.mjs';
 
 const message = (overrides = {}) => ({
   type: 'confenge-cad:export', id: 'save:fixture_1', name: 'planta.dwg',
@@ -135,7 +135,7 @@ async function parentFixture(wallet = async request => { await request.deliver()
   await script(await readFile(new URL('../../cad/editor.js', import.meta.url), 'utf8'), {
     document, window, location: { origin }, HTMLElement: Element,
     FileReader: class { readAsDataURL() { queueMicrotask(() => this.onerror()); } },
-    currentDocument, describeDrawing, documentName, drawingError, drawingWarnings, exportRequest, Blob, navigator: {}, ArrayBuffer, Uint8Array,
+    currentDocument, describeDrawing, documentName, drawingError, NEXT_TOOLS, drawingWarnings, exportRequest, Blob, navigator: {}, ArrayBuffer, Uint8Array,
     createToolMetrics: () => ({
       start: (format, input) => {
         workflow.push({ format, input, step: 'started' });
@@ -386,7 +386,7 @@ test('a refused file says what it is and what to do next', () => {
   ]) {
     const error = refusal(name, size, text);
     assert.equal(error.reason, reason, name); assert.match(error.message, solution);
-    assert.equal(error.link?.href, href, name);
+    assert.equal(NEXT_TOOLS[error.link]?.href, href, name);
   }
   assert.equal(drawingError('empty', 'x').reason, 'empty');
 });

@@ -56,20 +56,28 @@ export function drawingWarnings(state) {
 export const MAX_DRAWING_BYTES = 64 * 1024 * 1024;
 const DWG_VERSIONS = Object.freeze({ AC1012: 'DWG R13', AC1014: 'DWG R14', AC1015: 'DWG 2000', AC1018: 'DWG 2004',
   AC1021: 'DWG 2007', AC1024: 'DWG 2010', AC1027: 'DWG 2013', AC1032: 'DWG 2018' });
+// An error names its next step by key; the page takes the address from this list only.
+export const NEXT_TOOLS = Object.freeze({
+  pdf: { href: '/bim/web/cad.html', text: 'Abrir o conversor de PDF para DWG' },
+  step: { href: '/ferramentas/visualizador-step-iges/', text: 'Abrir no visualizador de STEP' },
+  ifc: { href: '/bim/web/visualizador.html', text: 'Abrir no visualizador de IFC' },
+  scan: { href: '/bim/web/digitalizar.html', text: 'Converter PNG ou PDF em DWG' },
+  image: { href: '/bim/web/digitalizar.html', text: 'Converter a imagem em DWG' },
+});
 // Other files that visitors choose in place of the drawing, and where each one is handled.
 const OTHER_FILES = [
   [/^%PDF/, () => ({ reason: 'other_format', message: 'Este arquivo é um PDF. Se ele saiu de um programa de CAD, extraia os traços e baixe em DWG no conversor.',
-    link: { href: '/bim/web/cad.html', text: 'Abrir o conversor de PDF para DWG' } })],
+    link: 'pdf' })],
   [/^ISO-10303-21/, extension => ['stp', 'step', 'p21'].includes(extension)
     ? { reason: 'other_format', message: 'Este arquivo é um modelo STEP, e não um DWG.',
-      link: { href: '/ferramentas/visualizador-step-iges/', text: 'Abrir no visualizador de STEP' } }
+      link: 'step' }
     : { reason: 'other_format', message: 'Este arquivo é um modelo IFC, e não um DWG.',
-      link: { href: '/bim/web/visualizador.html', text: 'Abrir no visualizador de IFC' } }],
+      link: 'ifc' }],
   [/^(?:PK\u0003\u0004|Rar!|7z\u00bc\u00af)/, () => ({ reason: 'compressed', message: 'Este arquivo está compactado. Extraia o conteúdo no seu dispositivo e abra o DWG ou DXF que está dentro dele.' })],
   [/^(?:GIF8|II\*|MM\u0000\*)/, () => ({ reason: 'other_format', message: 'Este arquivo é uma imagem. Salve uma cópia em PNG ou PDF e trace a planta sobre ela para obter um DWG.',
-    link: { href: '/bim/web/digitalizar.html', text: 'Converter PNG ou PDF em DWG' } })],
+    link: 'scan' })],
   [/^(?:\u0089PNG|\u00ff\u00d8\u00ff|RIFF[^]{4}WEBP)/, () => ({ reason: 'other_format', message: 'Este arquivo é uma imagem. Trace a planta sobre ela para obter um DWG.',
-    link: { href: '/bim/web/digitalizar.html', text: 'Converter a imagem em DWG' } })],
+    link: 'image' })],
 ];
 export function drawingError(reason, message, link) {
   return Object.assign(new Error(message), { reason, link });

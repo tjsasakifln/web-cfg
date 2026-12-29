@@ -1,4 +1,4 @@
-import { currentDocument, describeDrawing, documentName, drawingError, drawingWarnings, exportRequest } from './host-protocol.mjs';
+import { currentDocument, describeDrawing, documentName, drawingError, NEXT_TOOLS, drawingWarnings, exportRequest } from './host-protocol.mjs';
 import { createToolMetrics } from '/assets/js/aec-tool-metrics.mjs';
 
 const editor = document.getElementById('cad-editor');
@@ -48,7 +48,8 @@ if (editor) {
     if (Number.isFinite(ratio)) loadingBar.value = ratio;
   }
   // After a failed opening, a direct route to someone who can open the file.
-  function offerHelp(next) {
+  function offerHelp(key) {
+    const next = Object.hasOwn(NEXT_TOOLS, key || '') ? NEXT_TOOLS[key] : undefined;
     if (next) {
       const tool = document.createElement('a');
       tool.href = next.href; tool.textContent = next.text;
