@@ -144,6 +144,7 @@ Ver [provisionamento e operação](../tools-commerce/README.md). O modo padrão 
 | `CONFENGE_ETP_ENABLED` | `1` liga entrevista e redação do Gerador de ETP. Sem as demais condições do manual permanece desligado. |
 | `CONFENGE_ETP_MONTHLY_BUDGET_USD_CENTS` | Teto mensal do provedor em centavos de dólar, inteiro de 10 a 20000. Reservado antes de cada chamada e conciliado pelo uso informado. |
 | `CONFENGE_ETP_RETENTION_READY` | `1` no ambiente live somente depois que o timer `confenge-tools-etp-purge` (ou uma política de TTL de `etpJobs.deleteAfter`) estiver ativo. |
+| `ANTHROPIC_API_KEY` | Chave do Gerador de ETP. Em produção, a promoção do release grava a chave das notícias em `CONFENGE_STORAGE_DIR/etp/anthropic-key` (modo 0600). A variável, se definida, prevalece. |
 | `TOOLS_COMMERCE_MP_CHECKOUT` | `1` oferece a página do Mercado Pago com os meios disponíveis para o comprador, além do Pix direto. |
 | `TOOLS_COMMERCE_TERMS_APPROVED` | Versão aprovada dos termos da carteira. Registrar antes de liberar compras. |
 | `TOOLS_COMMERCE_FIREBASE_PROJECT` | ID do projeto dedicado do ambiente; no sandbox deve terminar em `-hml` e no modo live em `-prod`. |
