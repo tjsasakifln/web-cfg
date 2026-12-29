@@ -96,17 +96,13 @@ try {
   assert(identity.loaded); assert.match(identity.alt,/CONFENGE/);
   pass('real DWG opens in branded local OpenCAD');
 
-  // The CI browser explicitly uses SwiftShader. Acknowledge its real warning
-  // before interacting with the drawing, without changing visitor preferences.
-  await frame.waitForFunction(async()=>{
-    const state=await window.ocsControl.request({op:'state'});
-    return state.modal==='GpuWarning'||state.tool_windows?.includes('GpuWarning');
-  },{timeout:15000});
-  await act({op:'action',name:'close_modal'});
+  // The CI browser explicitly uses SwiftShader. The page replaces the engine's
+  // warning, which covered the drawing, with a line of its own.
+  await page.waitForFunction(()=>/desenhos grandes podem responder devagar/.test(document.querySelector('.cad-status').textContent),{timeout:15000});
   const afterWarning=await state();
   assert.notEqual(afterWarning.modal,'GpuWarning');
   assert(!afterWarning.tool_windows.includes('GpuWarning'));
-  pass('software-rendering warning acknowledged in the test browser');
+  pass('software-rendering warning leaves the drawing in view');
 
   await act({op:'run',cmd:'LINE 6500,1000 7200,1900'});
   assert.equal((await raw({op:'entities'})).total,count+1);
