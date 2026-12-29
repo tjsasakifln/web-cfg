@@ -50,6 +50,12 @@ function dueAlerts(order, now, channels) {
     const state = order.alerts?.[`${kind}/${channel}`];
     if (!state?.sentAt && !(state?.nextAt > now)) due.push({ kind, channel });
   }
+  // The valuation buyer gets the document list by e-mail, so the order goes on
+  // even if the tab was closed right after paying.
+  if (order.documents && order.status === 'paid' && now - order.paidAt < WINDOW_MS && channels.includes('email')) {
+    const state = order.alerts?.['paid/buyer'];
+    if (!state?.sentAt && !(state?.nextAt > now)) due.push({ kind: 'paid', channel: 'buyer' });
+  }
   return due;
 }
 
@@ -68,6 +74,7 @@ function compose(order, kind) {
   const c = order.customer;
   const text = [title, '', `Serviço: ${name}`, `Valor: ${amount}`, `Pedido: ${order.id}`, '',
     `Cliente: ${c.name}`, `Telefone: ${c.phone}`, `E-mail: ${c.email}`, `Local: ${c.city}/${c.state}`,
+    ...(order.quote.propertyLabel ? [`Imóvel: ${order.quote.propertyLabel}`, `Finalidade: ${order.quote.purposeLabel}`] : []),
     ...(c.reference ? ['', 'Informações do cliente:', c.reference] : []),
     ...(request ? ['', 'Mensagem do cliente:', request.message || 'Sem mensagem.'] : []), '',
     kind === 'paid' || kind === 'reminder' ?
@@ -76,17 +83,31 @@ function compose(order, kind) {
   return { title, push, text, replyTo: c.email, urgent: urgent || kind === 'reminder' };
 }
 
+function composeBuyer(order) {
+  const { name } = describe(order);
+  const s = order.supplier;
+  return { subject: `Pagamento confirmado: envie os documentos do laudo · pedido ${order.id.slice(0, 8)}`,
+    text: [`Olá, ${order.customer.name}.`, '', `Seu pagamento de ${money(order.quote.amountCents)} foi confirmado.`,
+      `Serviço: ${name}`, `Pedido: ${order.id}`, '', 'Para iniciar o laudo, envie:',
+      ...order.documents.map(d => `• ${d}`), '',
+      'Responda a este e-mail com os arquivos ou envie pelo WhatsApp (48) 98834-4559, informando o número do pedido.',
+      'Conferimos cada envio em até um dia útil e confirmamos por escrito o início do prazo.', '',
+      'Condições aceitas na compra:', '', order.terms.text, '', s.legalName, `CNPJ ${s.registration}`].join('\n') };
+}
+
 function createServiceAlerts({ env = process.env, fetchImpl = globalThis.fetch, clock = Date.now,
   onIncident = () => {} } = {}) {
   const channels = () => alertChannels(env);
   async function send(order, { kind, channel }) {
     const m = compose(order, kind);
-    const response = channel === 'email' ?
-      await fetchImpl('https://api.resend.com/emails', { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json',
-          'Idempotency-Key': `service-alert/${order.id}/${kind}` },
-        body: JSON.stringify({ from: env.LEAD_FROM_EMAIL, to: leadNotifyRecipients(env), reply_to: m.replyTo,
-          subject: `${m.title} · pedido ${order.id.slice(0, 8)}`, text: m.text }) }) :
+    const resend = payload => fetchImpl('https://api.resend.com/emails', { method: 'POST', redirect: 'error',
+      signal: AbortSignal.timeout(8000), headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json', 'Idempotency-Key': `service-alert/${order.id}/${kind}/${channel}` },
+      body: JSON.stringify({ from: env.LEAD_FROM_EMAIL, ...payload }) });
+    const response = channel === 'buyer' ?
+      await resend({ to: [order.customer.email], reply_to: order.supplier.email, ...composeBuyer(order) }) : channel === 'email' ?
+      await resend({ to: leadNotifyRecipients(env), reply_to: m.replyTo,
+        subject: `${m.title} · pedido ${order.id.slice(0, 8)}`, text: m.text }) :
       await fetchImpl(new URL('/', env.SALE_ALERT_NTFY_ORIGIN || 'https://ntfy.sh').href, { method: 'POST', redirect: 'error',
         signal: AbortSignal.timeout(8000), headers: { 'Content-Type': 'application/json',
           ...(env.SALE_ALERT_NTFY_TOKEN ? { Authorization: `Bearer ${env.SALE_ALERT_NTFY_TOKEN}` } : {}) },

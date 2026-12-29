@@ -1,8 +1,8 @@
 'use strict';
 
 const { createMercadoPago, isDefinitiveOrderRejection } = require('../tools-commerce/mercado-pago.cjs');
-const { CommerceError, check, UUID, TOKEN, SELECTION_KEYS, CHECKOUT_KEYS, sha, sameSecret, safeText,
-  readOffer, termsFor, publicPricing, quote, normalizeCheckout, loadServiceConfig } = require('./service-policy.cjs');
+const { CommerceError, check, UUID, TOKEN, sha, sameSecret, safeText, termsFor, loadServiceConfig } = require('./service-policy.cjs');
+const { PRODUCTS, productId } = require('./service-products.cjs');
 const { createServiceLedger, publicServiceOrder, providerIdValid } = require('./service-ledger.cjs');
 const { createServiceAlerts } = require('./service-alerts.cjs');
 
@@ -12,17 +12,17 @@ const reply = (statusCode, value) => ({ statusCode, headers: HEADERS, body: JSON
 const header = (event, name) => Object.entries(event.headers || {}).find(([key]) => key.toLowerCase() === name)?.[1];
 const UNAVAILABLE = 'O pagamento online está temporariamente indisponível. A simulação continua disponível e você pode falar com a CONFENGE para contratar.';
 
-function body(event, keys) {
+function body(event, keys = null) {
   check(!event.isBase64Encoded && typeof event.body === 'string' && Buffer.byteLength(event.body) <= 16_384,
     'INVALID_REQUEST', 400);
   check(/^application\/json(?:;|$)/i.test(header(event, 'content-type') || ''), 'INVALID_CONTENT_TYPE', 415);
   let value; try { value = JSON.parse(event.body); } catch { check(false, 'INVALID_REQUEST', 400); }
-  check(value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).every(k => keys.includes(k)),
+  check(value && typeof value === 'object' && !Array.isArray(value) && (!keys || Object.keys(value).every(k => keys.includes(k))),
     'INVALID_REQUEST', 400);
   return value;
 }
 
-function createServiceHttp({ env = process.env, config: injected, offerLoader = readOffer,
+function createServiceHttp({ env = process.env, config: injected, offerLoader = product => PRODUCTS[product].policy.readOffer(),
   providerFactory = createMercadoPago, ledgerFactory = createServiceLedger, clock = Date.now,
   alertsFactory = createServiceAlerts, onIncident = code => console.error(`project_service:${code}`) } = {}) {
   const config = () => injected || loadServiceConfig(env);
@@ -121,7 +121,14 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
         'service-status': 'GET', 'service-support': 'POST' };
       check(Object.hasOwn(methods, q.op), 'NOT_FOUND', 404);
       check(event.httpMethod === methods[q.op], 'METHOD_NOT_ALLOWED', 405);
-      const offer = offerLoader();
+      // The product comes from the query of read-only calls and from the body of
+      // purchases; anything unknown is refused before an offer is loaded.
+      if (q.op === 'service-status' || q.op === 'service-support') return await ownedOrder(event, q);
+      const input = event.httpMethod === 'POST' ? body(event) : null;
+      const productName = productId(input ? input.product : q.product);
+      check(productName, 'INVALID_REQUEST', 422);
+      const product = PRODUCTS[productName], { policy } = product;
+      const offer = offerLoader(productName);
       if (q.op === 'service-config') {
         throttle(event, 'config');
         let ready = false;
@@ -135,37 +142,40 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
             ready = true;
           }
         } catch { onIncident('CHECKOUT_READINESS_FAILED'); }
-        return reply(200, { enabled: true, purchasesEnabled: ready, pricing: publicPricing(offer), terms: termsFor(offer),
-          supplier: offer.supplier, scope: offer.scope, contactUrl: '/projetos-prontos/#contato-projetos',
+        return reply(200, { enabled: true, purchasesEnabled: ready, pricing: policy.publicPricing(offer), terms: termsFor(offer),
+          supplier: offer.supplier, ...(offer.scope ? { scope: offer.scope } : {}), ...(offer.documents ? { documents: offer.documents } : {}),
+          contactUrl: product.contactUrl,
           ...(!ready ? { message: UNAVAILABLE } : {}) });
       }
       const cfg = config();
-      if (event.httpMethod === 'POST') requireOrigin(event, cfg);
+      requireOrigin(event, cfg);
       if (q.op === 'service-quote') {
         throttle(event, 'quote');
-        return reply(200, quote(body(event, SELECTION_KEYS), offer));
+        check(Object.keys(input).every(k => policy.SELECTION_KEYS.includes(k)), 'INVALID_REQUEST', 400);
+        return reply(200, policy.quote(input, offer));
       }
       const dep = dependencies(cfg);
-      if (q.op === 'service-checkout') {
-        const ip = throttle(event, 'checkout');
-        const normalized = normalizeCheckout(body(event, CHECKOUT_KEYS));
+      const ip = throttle(event, 'checkout');
+      check(Object.keys(input).every(k => policy.CHECKOUT_KEYS.includes(k)), 'INVALID_REQUEST', 400);
+      {
+        const normalized = policy.normalizeCheckout(input);
         const existing = dep.ledger.previous(normalized);
         if (existing) return reply(existing.status === 'creating' ? 202 : 200, publicServiceOrder(existing));
         check(cfg.purchasesEnabled, 'PURCHASES_PAUSED', 503);
         check(safeText(offer.supplier.address, 20, 500), 'PAYMENT_UNAVAILABLE', 503);
-        const selection = quote(normalized.input, offer);
+        const selection = policy.quote(normalized.input, offer);
         check(normalized.input.pricingVersion === selection.pricingVersion &&
           normalized.input.termsVersion === selection.termsVersion && normalized.input.termsHash === selection.termsHash &&
           normalized.input.quoteHash === selection.quoteHash,
         'QUOTE_CHANGED', 409);
         await dep.provider.verifySellerEnvironment();
-        const { created, order } = dep.ledger.start({ ...normalized, quote: selection, offer, ip });
+        const { created, order } = dep.ledger.start({ ...normalized, quote: selection, offer, ip, product: productName });
         if (!created) return reply(order.status === 'creating' ? 202 : 200, publicServiceOrder(order));
         try {
           const fact = await dep.provider.createCheckoutOrder({ id: order.id, amountCents: order.quote.amountCents,
-            email: order.customer.email, label: `Projetos residenciais CONFENGE: ${order.quote.areaM2} m², ${order.quote.deadlineDays} dias`,
+            email: order.customer.email, label: product.label(order.quote),
             items: order.quote.items.map(item => ({ title: item.title, amountCents: item.amountCents, quantity: 1 })),
-            returnUrl: `https://confenge.com.br/projetos-prontos/?pedido=${order.id}#pedido` });
+            returnUrl: `https://confenge.com.br${product.route}?pedido=${order.id}#pedido` });
           check(fact.reference === order.id, 'PAYMENT_MISMATCH', 422);
           return reply(201, publicServiceOrder(dep.ledger.observe(fact, { creation: true })));
         } catch (error) {
@@ -177,6 +187,13 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
           return reply(202, publicServiceOrder(dep.ledger.uncertain(order.id)));
         }
       }
+    } catch (error) { return failure(error); }
+  }
+
+  async function ownedOrder(event, q) {
+      const cfg = config();
+      if (event.httpMethod === 'POST') requireOrigin(event, cfg);
+      const dep = dependencies(cfg);
       throttle(event, 'status');
       const match = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(header(event, 'authorization') || '');
       check(match && TOKEN.test(match[1]), 'ORDER_NOT_FOUND', 404);
@@ -195,7 +212,6 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       check(UUID.test(q.id || ''), 'ORDER_NOT_FOUND', 404);
       const { order, poll } = dep.ledger.shouldPoll(q.id.toLowerCase(), receiptHash);
       return reply(200, publicServiceOrder(poll ? await refresh(dep, order) : order));
-    } catch (error) { return failure(error); }
   }
 
   async function webhook(event) {

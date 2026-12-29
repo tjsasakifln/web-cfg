@@ -3,18 +3,21 @@
 const { HostFileBackend, canonicalJson } = require('../../netlify/functions/lib/host-file-store.cjs');
 const { randomUUID } = require('node:crypto');
 const { check, sha, sameSecret, termsFor } = require('./service-policy.cjs');
+const { PRODUCTS } = require('./service-products.cjs');
 
 const providerIdValid = id => typeof id === 'string' && /^ORD[A-Z0-9]{8,70}$/.test(id);
 const clone = value => JSON.parse(JSON.stringify(value));
 function publicServiceOrder(order) {
   return { id: order.id, status: order.status, items: order.quote.items, amountCents: order.quote.amountCents,
-    currency: 'BRL', areaM2: order.quote.areaM2, deadlineDays: order.quote.deadlineDays,
+    currency: 'BRL', ...(order.product === 'valuation' ? { product: order.product, delivery: order.quote.delivery,
+      deliveryLabel: order.quote.deliveryLabel, propertyLabel: order.quote.propertyLabel, purposeLabel: order.quote.purposeLabel } :
+      { areaM2: order.quote.areaM2, deadlineDays: order.quote.deadlineDays }),
     createdAt: order.createdAt, paidAt: order.paidAt || null, refundedAt: order.refundedAt || null,
     pricingVersion: order.quote.pricingVersion, termsVersion: order.terms.version, termsHash: order.terms.sha256,
     quoteHash: order.quote.quoteHash,
     terms: order.terms, requests: order.requests || [],
     ...(order.status === 'pending' && !order.hold && order.checkoutUrl ? { checkoutUrl: order.checkoutUrl } : {}),
-    message: order.status === 'paid' ? 'Pagamento confirmado. A equipe confere os dados e informa os documentos necessários para iniciar o prazo contratado.' :
+    message: order.status === 'paid' && order.product === 'valuation' ? 'Pagamento confirmado. Envie agora os documentos da lista para iniciar o laudo.' : order.status === 'paid' ? 'Pagamento confirmado. A equipe confere os dados e informa os documentos necessários para iniciar o prazo contratado.' :
       order.status === 'refunded' ? 'Devolução integral confirmada pelo Mercado Pago.' :
         order.status === 'review' || order.status === 'creating' ? 'Estamos conferindo este pedido. Consulte novamente antes de tentar outra compra.' :
           order.status === 'failed' ? 'Esta tentativa não foi concluída. Você pode tentar contratar novamente.' :
@@ -37,7 +40,7 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
     check(existing.requestHash === requestHash, 'REQUEST_CONFLICT', 409);
     return existing;
   }
-  function start({ input, receiptHash, requestHash, quote, offer, ip }) {
+  function start({ input, receiptHash, requestHash, quote, offer, ip, product = 'projects' }) {
     return backend.withExclusiveLock(() => {
       const old = previous({ input, receiptHash, requestHash });
       if (old) return { created: false, order: old };
@@ -49,15 +52,14 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
       ];
       for (const b of buckets) check((rate.get(b.key)?.count || 0) < b.limit, 'TOO_MANY_REQUESTS', 429);
       const order = { schema: 'confenge.project-service-order/1', id: input.requestId, receiptHash, requestHash,
-        source: 'CONFENGE_WEB', kind: 'residential_project_service', mode, createdAt: now, updatedAt: now,
-        attribution: { page_path: '/projetos-prontos/', route_family: 'ready_projects',
-          intent_family: 'projetar_revisar_compatibilizar', canonical_service_family: 'engineering_projects_coordination',
-          nucleus_id: 'building_engineering_documentation' },
+        source: 'CONFENGE_WEB', kind: PRODUCTS[product].kind, mode, createdAt: now, updatedAt: now,
+        ...(product === 'projects' ? {} : { product }), attribution: clone(PRODUCTS[product].attribution),
+        ...(offer.documents ? { documents: clone(offer.documents) } : {}),
         customer: { name: input.name, email: input.email, phone: input.phone, city: input.city, state: input.state,
           reference: input.reference }, quote: clone(quote), terms: termsFor(offer), supplier: clone(offer.supplier),
         acceptedTermsAt: now, privacyConsentAt: now, status: 'creating', provider: 'mercado_pago', providerId: null,
         nextPollAt: now + 60_000, requests: [], events: [{ type: 'checkout_started', at: now }],
-        nextAction: 'Confirmar pagamento, conferir escopo e solicitar documentação no atendimento comercial.' };
+        nextAction: PRODUCTS[product].nextAction };
       orders._putUnlocked(order.id, order, { onlyIfNew: true });
       for (const b of buckets) rate._putUnlocked(b.key, { count: (rate.get(b.key)?.count || 0) + 1, day });
       // A read-back is part of returning a receipt. A storage failure never
