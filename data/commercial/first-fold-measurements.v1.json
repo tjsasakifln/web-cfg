@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T07:30:04.695Z",
+  "measured_at": "2026-12-29T13:19:40.663Z",
   "measured_on": "2026-12-29",
-  "commit_sha": "ac98220ffa1c187962ed08d41517879a05272bc1",
+  "commit_sha": "0bc440590b7dd6da7a49275cc6fc1a16b708bca0",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
