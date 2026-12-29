@@ -92,6 +92,12 @@
       "match": "inovação",
       "path": "conteudos/contratacao-integrada-semi-integrada-obra/index.html",
       "reason": "A pagina trata do regime de contratacao integrada, em que 'inovacao' nomeia o criterio contratual de solucao inovadora e sua alocacao na matriz de riscos (Lei 14.133/2021). E vocabulario do regime discutido, nao a promessa de marketing que a politica de marca proibe."
+    },
+    {
+      "rule": "ai_mention",
+      "match": "ia_sigla",
+      "path": "ferramentas/gerador-etp/index.html",
+      "reason": "Decisao do fundador de 29/12/2026 (EXECUTE_NOW): a pagina do Gerador de ETP pode dizer que a ferramenta usa IA, porque a IA faz parte do produto (sugere perguntas e redige a minuta) e e o termo que o comprador usa. Vale so para esta rota e so para a sigla; negacao, comparacao e contraste continuam reprovando."
     }
   ]
 }

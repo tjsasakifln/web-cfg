@@ -20,6 +20,7 @@ concorrer com os geradores que hoje ocupam a primeira página. **Hipótese de co
 | modelo de etp preenchido | 170 | 13 |
 | estudo técnico preliminar lei 14133 | 170 | 15 |
 | etp lei 14133 | 40 | 16 |
+| etp com ia | 10 | 15 |
 | como fazer etp | 20 | 17 |
 | gerador de etp, gerar etp online | sem volume registrado | 12 |
 
@@ -29,14 +30,21 @@ Os termos de "gerador" têm pouca busca e intenção direta; os de "modelo" têm
 
 | Fragilidade | Correção |
 |---|---|
-| Título, H1 e descrição não diziam que a geração é online | Passam a dizer; a descrição anuncia o modelo preenchido |
+| Título, H1 e descrição não diziam que a geração é online nem que usa IA, termo comum entre os concorrentes | H1 e descrição dizem "online com IA"; o título diz "com IA"; a descrição anuncia o modelo preenchido |
 | O "modelo preenchido" eram três parágrafos de raciocínio | Exemplo fictício nos 13 incisos, com tabela de alternativas e memória de cálculo |
 | Nenhuma resposta curta sobre como gerar online | Pergunta nova, visível e no `FAQPage`, com conta e crédito declarados |
+| O visitante só sabia do fornecedor de redação na etapa de emissão | Abertura e pergunta própria dizem o que a IA faz e o que ela não faz |
 | Poucos links internos | Dois guias sobre planejamento do órgão e duas ferramentas passam a apontar para a página |
 | Data de atualização parada em 26/11 | Data da página e do sitemap em 29/12/2026 |
 
 O título anterior é de 10/12/2026. A troca antes de 28 dias é aceita porque a página ainda não tem leitura de busca a proteger.
 Nos dois guias, título, descrição e H1 não mudam.
+
+## Menção a IA
+
+O fundador autorizou em 29/12/2026 citar o uso de IA nesta ferramenta. A regra de 19/09/2026 (nenhuma menção no site) continua valendo para
+todas as outras páginas. A exceção está em `data/site/copy-exceptions.json`, só para a sigla e só para esta rota: negação, comparação e
+contraste continuam reprovando no `test:ai-mention`.
 
 ## Canibalização
 
