@@ -106,6 +106,7 @@
         <div class="cad-export">
           <button type="button" class="button" data-save hidden><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Salvar como</span></button>
         </div>
+        <button type="button" class="button" data-menus hidden aria-pressed="false" aria-label="Mostrar menus"><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <button type="button" class="button" data-fit hidden><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m13-5v5h-5M7 8h10v8H7Z"/></svg>Mostrar desenho inteiro</button>
         <button type="button" class="button" data-expand hidden aria-pressed="false"><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Ampliar editor</span></button>
         <input type="file" data-leitura-local data-file accept=".dwg,.dxf" hidden>
@@ -129,7 +130,8 @@
       </div>
       <div class="cad-loading" hidden>
         <div class="cad-loading-body">
-          <p>Carregando a área de desenho…</p>
+          <p data-loading-text>Carregando a área de desenho…</p>
+          <progress data-loading-bar max="1" value="0" aria-label="Carregamento do editor" hidden></progress>
           <div class="cad-invite">
             <p class="cad-invite-title">Criamos softwares de engenharia sob encomenda</p>
             <p>Ajustar desenhos em lote, medir, orçar, montar relatórios: o que você repete em todo projeto pode virar um programa feito para você.</p>
@@ -140,11 +142,11 @@
         </div>
       </div>
     </div>
-    <div class="cad-issue" hidden><p></p><details><summary>Ver ocorrências do desenho</summary><ul></ul></details></div>
     <div class="cad-foot">
-      <p class="cad-status" role="status" aria-live="polite">Escolha um DWG ou DXF do seu dispositivo.</p>
+      <p class="cad-status" role="status" aria-live="polite">Escolha um DWG ou DXF do seu dispositivo. Ver e editar não pede cadastro.</p>
       <p class="cad-software"><a href="/servicos/software-sob-medida-engenharia/" target="_blank" rel="noopener" data-offer-exposure data-navigation-link="true" data-event-name="cta_click" data-cta-id="cad-bar-software" data-cta-position="cad_bar" aria-label="Criamos softwares de engenharia sob encomenda (abre em outra aba)">Criamos softwares de engenharia sob encomenda</a></p>
     </div>
+    <div class="cad-issue" hidden><p></p><details><summary>Ver ocorrências do desenho</summary><ul></ul></details></div>
     <details class="cad-help" hidden><summary>Controles do editor</summary>
       <p>Use a roda do mouse para aproximar ou afastar. Segure o botão do meio e arraste para percorrer a planta. Clique em um objeto para selecioná-lo. Pressione Esc para encerrar o comando atual.</p>
       <p>Para desenhar uma linha, digite L, pressione Enter e clique nos dois pontos. Para voltar uma alteração, use Ctrl+Z. Use Salvar como para escolher o nome, o formato e a versão da cópia.</p>

@@ -190,6 +190,7 @@ if (walletButton || referralEntries.length || exportTerms.length) {
         const price = single && new Intl.NumberFormat('pt-BR', {
           style: 'currency', currency: 'BRL',
         }).format(single.amountCents / 100);
+        if (price && config.purchasesEnabled === true) document.documentElement.dataset.toolCreditPrice = price;
         const copy = config.exportsPaused === true
           ? 'Use a ferramenta gratuitamente. As exportações por créditos estão temporariamente pausadas.'
           : 'Use a ferramenta gratuitamente. Cada conta verificada tem 2 exportações de cortesia por mês; as seguintes usam 1 crédito.'
@@ -453,4 +454,28 @@ for (const button of document.querySelectorAll('[data-card-share]')) {
 
 if (document.querySelector('[data-offer-exposure]')) {
   import('/assets/js/offer-exposure.mjs').catch(() => {});
+}
+
+// Calculators without a lifecycle of their own record the view and the first
+// action, once per page. The other tools already measure these steps.
+const LIFECYCLE_BY_PAGE = new Set(['analise-de-viga-continua', 'calculadora-bdi', 'calculadora-de-beiral',
+  'calculadora-psicrometrica', 'comparador-cronogramas', 'comparador-geometrico-ifc', 'conforto-termico',
+  'conversor-utm-sirgas-2000', 'diagrama-fluxo-de-obra', 'diagrama-unifilar', 'energia-solar-fotovoltaica',
+  'epanet-inp', 'federacao-bcf', 'geoportal', 'georreferenciador-ifc', 'geotecnia-cpt-estacas', 'inventario-ifc',
+  'medir-planta-pdf', 'memorial-de-calculo', 'modelador-parametrico-3d', 'plantas-cortes-ifc',
+  'propriedades-de-secoes', 'quantitativos-dxf', 'radier-solo-elastico', 'rede-de-agua',
+  'secao-de-concreto-armado', 'trelicas-e-porticos']);
+const measuredTool = /^\/ferramentas\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(location.pathname)?.[1];
+if (LIFECYCLE_BY_PAGE.has(measuredTool)) {
+  const emit = name => { try { window.confengeTrack?.(name, { tool: measuredTool }); } catch { /* measurement never blocks a tool */ } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => emit('tool_view'), { once: true });
+  else emit('tool_view');
+  const start = event => {
+    if (!event.isTrusted || !event.target?.closest?.('main')) return;
+    // Links, help sections and the credits notice are not use of the tool.
+    if (!event.target.closest('button, input, select, textarea, canvas') || event.target.closest('[data-tool-export-terms], [data-referral-entry]')) return;
+    for (const type of ['change', 'click']) document.removeEventListener(type, start, true);
+    emit('tool_start');
+  };
+  for (const type of ['change', 'click']) document.addEventListener(type, start, true);
 }

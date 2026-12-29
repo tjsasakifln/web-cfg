@@ -540,7 +540,8 @@
         "assets/market-radar/radar.mjs",
         "avaliacao-imoveis-urbanos/inferencia/app.mjs",
         "ferramentas/gerador-etp/etp.mjs",
-        "assets/js/tool-credits.mjs"
+        "assets/js/tool-credits.mjs",
+        "assets/tool-showcase/showcase.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -558,15 +559,16 @@
       "required_properties": ["tool_id", "step", "entry", "device"],
       "property_allowlist": {
         "tool_id": ["cad-editor", "visualizador-step-iges", "converter-shp-geojson", "relatorio-fotografico-vistoria", "criador-tour-360", "croqui-de-obra", "editor-svg", "organizar-pranchas-pdf", "visualizador-nuvem-pontos"],
-        "step": ["view", "started", "ready", "failed", "edited", "exported"],
+        "step": ["view", "started", "ready", "failed", "left", "edited", "exported"],
         "entry": ["share", "other"],
         "device": ["compact", "wide"],
         "format": ["dwg", "dxf", "step", "iges", "3dm", "shp", "pdf", "panorama", "croqui", "svg", "octree", "unknown"],
         "input": ["file", "example", "new", "import"],
         "size_band": ["none", "up-to-1-mib", "up-to-10-mib", "over-10-mib"],
-        "duration_band": ["under-2s", "under-8s", "8s-or-more"]
+        "duration_band": ["under-2s", "under-8s", "under-30s", "under-90s", "90s-or-more", "8s-or-more"],
+        "failure_reason": ["empty", "too_large", "old_version", "new_version", "damaged", "compressed", "other_format", "unrecognized", "read_error", "example_unavailable", "engine_start", "engine_timeout", "engine_open", "engine_state"]
       },
-      "semantic": "A tool page view or the first observation of a workflow stage per attempt. Shared entry means a recognized public sharing campaign marker. Ready means the tool produced a usable result. Exported means delivery initiated; never a sale, qualified lead or receipt. Finite fields only."
+      "semantic": "A tool page view or the first observation of a workflow stage per attempt. Shared entry means a recognized public sharing campaign marker. Ready means the tool produced a usable result. Left means the page closed while the tool was still loading. A failure carries a finite reason, never the message or the file. Exported means delivery initiated; never a sale, qualified lead or receipt. Finite fields only."
     },
     "tool_commerce_step": {
       "layer": "engagement",
@@ -714,7 +716,8 @@
       "consumers": ["netlify/functions/collect.cjs", "netlify/functions/lib/analytics-agg.cjs"],
       "property_allowlist": {
         "tool_id": ["modela-memoria", "shared-wallet"],
-        "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"]
+        "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"],
+        "placement": ["export_notice"]
       },
       "semantic": "The authenticated referral panel became visible. Carries only the finite tool and destination category; never account, referral code, balance, invitee, or payment data. Engagement, not a reward."
     },
@@ -728,7 +731,8 @@
         "tool_id": ["modela-memoria", "shared-wallet"],
         "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"],
         "share_channel": ["copy", "linkedin", "whatsapp", "native"],
-        "action_outcome": ["success", "failure", "cancelled", "blocked"]
+        "action_outcome": ["success", "failure", "cancelled", "blocked"],
+        "placement": ["export_notice"]
       },
       "semantic": "A personal-referral sharing attempt. Finite channel and outcome only; never referral code, URL query, account, recipient, message, or payment data. Engagement, not a reward or conversion."
     },
@@ -743,6 +747,7 @@
         "avaliacao-imoveis-urbanos/inferencia/app.mjs",
         "ferramentas/gerador-etp/etp.mjs",
         "assets/js/tool-credits.mjs",
+        "assets/tool-showcase/showcase.mjs",
         "assets/modelos/muro-arrimo.mjs",
         "assets/modelos/traco-concreto.mjs",
         "assets/modelos/fossa-septica.mjs"
