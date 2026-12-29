@@ -146,6 +146,8 @@ def _contact_context(page: dict[str, Any]) -> str:
 def _contact_journey(page: dict[str, Any]) -> str:
     # Institutional pages welcome any engineering need. Only service pages
     # select a project journey before the visitor has described the request.
+    if page["id"] == "structural-report":
+        return "obra"  # laudo de estrutura existente, como a inspeção da edificação
     return "projeto" if page.get("service_type") else "outro"
 
 
@@ -330,11 +332,14 @@ SECTION_NAV = {
 
 
 def _page_index(page: dict[str, Any]) -> str:
+    section_nav = dict(SECTION_NAV)
+    if "topics" in page:
+        section_nav["topics"] = (esc(page["topics"]["id"]), esc(page["topics"]["nav"]))
     links = "".join(
         f'<a href="#{anchor}">{label}</a>'
         for key in page["section_order"]
-        if key in SECTION_NAV
-        for anchor, label in (SECTION_NAV[key],)
+        if key in section_nav
+        for anchor, label in (section_nav[key],)
         if key != "related"
     )
     return f'<nav class="pp-index pp-container" aria-label="Nesta página">{links}</nav>'
@@ -452,6 +457,20 @@ def _render_section(key: str, page: dict[str, Any]) -> str:
         return f'''<section class="pp-section pp-section--soft" id="duvidas-contratacao" aria-labelledby="questions-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">Antes de contratar</p><h2 id="questions-title">Dúvidas sobre a contratação</h2></header><div{layout}>{questions}</div></div></section>'''
     if key == "scope":
         return f'''<section class="pp-section" id="escopo" aria-labelledby="scope-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('scope_kicker', 'Atuação técnica'))}</p><h2 id="scope-title">{esc(page['scope_title'])}</h2><p>{esc(page['scope_intro'])}</p></header><div class="pp-scope-grid">{_scope_groups(page)}</div></div></section>'''
+    if key == "topics":
+        topics = page["topics"]
+
+        def topic(item: dict[str, Any]) -> str:
+            link = item.get("link")
+            next_step = (
+                f'<p><a class="pp-text-link" href="{esc(local_bridge_href(link["href"]))}">{esc(link["label"])} {_icon("arrow")}</a></p>'
+                if link
+                else ""
+            )
+            return f'<article><h3>{esc(item["title"])}</h3><p>{esc(item["body"])}</p>{next_step}</article>'
+
+        items = "".join(topic(item) for item in topics["items"])
+        return f'''<section class="pp-section pp-section--rule" id="{esc(topics['id'])}" aria-labelledby="topics-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(topics['kicker'])}</p><h2 id="topics-title">{esc(topics['title'])}</h2><p>{esc(topics['intro'])}</p></header><div class="pp-interface-grid">{items}</div></div></section>'''
     if key == "deliverables":
         return f'''<section class="pp-section pp-section--ink" id="entregaveis" aria-labelledby="deliverables-title"><div class="pp-container"><header class="pp-section__head"><p class="pp-kicker">{esc(page.get('deliverables_kicker', 'Documentação e resultados'))}</p><h2 id="deliverables-title">{esc(page.get('deliverables_title', 'Entregas que sustentam a próxima decisão.'))}</h2><p>{esc(page.get('deliverables_intro', 'A proposta relaciona entregáveis, formatos, revisões e finalidade de uso para que o pacote técnico seja compreendido e contratado com clareza.'))}</p></header><ol class="pp-deliverables">{_deliverables(page)}</ol><div class="pp-actions">{_local_proposal_cta(page, position="after-deliverables", css="pp-button pp-button--light")}</div></div></section>'''
     if key == "interfaces":
@@ -595,6 +614,9 @@ def render_pages() -> dict[str, str]:
         ))
         if page.get("questions") and "questions" not in page["section_order"]:
             page["section_order"].insert(page["section_order"].index("contact"), "questions")
+        # What the visitor searches for (techniques, types, uses) follows the scope.
+        if page.get("topics") and "topics" not in page["section_order"]:
+            page["section_order"].insert(page["section_order"].index("scope") + 1, "topics")
         pages.append(page)
     by_route = {page["route"]: page for page in pages}
     return {page["route"]: _render(page, by_route) for page in pages}

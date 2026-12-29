@@ -1223,7 +1223,7 @@
       "keywords": "bdi benefícios despesas indiretas custo preço lucro tributos",
       "page": {
         "title": "Calculadora de BDI grátis: taxa e preço de venda",
-        "desc": "Calcule BDI e preço de venda grátis. Use a taxa no orçamento de obras e exporte a composição CSV conforme as condições da conta.",
+        "desc": "Calcule o BDI pela fórmula do Acórdão 2.622/2013 do TCU e veja o preço de venda em reais. Grátis no navegador, com um exemplo de R$ 100 mil para conferir.",
         "related": [
           "orcamento-de-obras"
         ],
@@ -1245,8 +1245,8 @@
       "mark": "VIGA",
       "keywords": "viga flecha momento cortante reações estrutura engaste",
       "page": {
-        "title": "Cálculo estrutural grátis: análise de vigas contínuas",
-        "desc": "Calcule reações, cortantes, momentos e flechas de vigas com até seis vãos grátis no navegador. Exporte a memória CSV conforme as condições da conta.",
+        "title": "Viga contínua: cálculo online grátis de até seis vãos",
+        "desc": "Calcule grátis no navegador reações, cortantes, momentos e flechas de uma viga com até seis vãos. Traz um exemplo resolvido com dois vãos de 5 m.",
         "related": [
           "dwg"
         ],
@@ -1272,8 +1272,8 @@
       "mark": "XLSX",
       "keywords": "planilha sinapi orçamento obra orçamento custo etapa composições",
       "page": {
-        "title": "Orçamento de obra grátis: planilha SINAPI online",
-        "desc": "Monte seu orçamento com SINAPI e BDI. Salve e reabra o projeto JSON grátis. Exporte Excel com fórmulas ou CSV conforme as condições da conta.",
+        "title": "Orçamento de obras online grátis: planilha com SINAPI",
+        "desc": "Monte a planilha por etapa, com preços próprios ou do SINAPI e BDI. Salvar o projeto é grátis. Excel e CSV: 2 cortesias por mês em conta verificada.",
         "related": [
           "calculadora-bdi"
         ],

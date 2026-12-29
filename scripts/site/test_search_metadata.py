@@ -202,8 +202,12 @@ def test_editorial_findings_match_the_current_source_not_a_second_override():
             # A documented search metadata revision does not change the visible
             # date of the last editorial revision of the content.
             expected_content_date = current.get("content_revision_date", current["revision_date"])
-            assert expected_content_date <= current["revision_date"]
-            assert f'datetime="{expected_content_date}"' in text
+            if expected_content_date is None:
+                # An explicit null records a hub that shows no revision date.
+                assert 'datetime="' not in text, item["id"]
+            else:
+                assert expected_content_date <= current["revision_date"]
+                assert f'datetime="{expected_content_date}"' in text
         assert parser.metas["og:title"] == [current["title"]], item["id"]
         assert parser.metas["description"] == [current["description"]], item["id"]
 

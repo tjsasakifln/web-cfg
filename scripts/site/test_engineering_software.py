@@ -103,7 +103,11 @@ def test_pages_are_discoverable_and_contact_is_contextual(route, tools):
         channels = [a for a in page.main_links if a.get("data-event-name") == event]
         general = [a for a in channels if a.get("data-cta-position") == "software_contact"]
         assert len(general) == 1
-        scoped = [a for a in channels if a not in general]
+        # O serviço repete na abertura o mesmo WhatsApp do contato geral.
+        hero = [a for a in channels if a.get("data-cta-position") == "hero"]
+        assert len(hero) == int(route == SERVICE and event == "whatsapp_click")
+        assert all(a["href"] == general[0]["href"] for a in hero)
+        scoped = [a for a in channels if a not in general and a not in hero]
         assert bool(scoped) == (route == SERVICE and event == "whatsapp_click")
         for link in scoped:
             assert link["data-cta-position"] == "software_scope"

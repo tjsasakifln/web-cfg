@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from search_gap_common import cta
+from urllib.parse import quote
+
+from search_gap_common import WHATSAPP, cta
 
 INSPECAO = "/inspecao-diagnostico-edificacoes/"
 PGR = "/elaboracao-pgr/"
@@ -20,6 +22,25 @@ AGU = "https://www.gov.br/agu/pt-br/comunicacao/noticias/stf-suspende-acoes-que-
 LEI_ART = "https://www.planalto.gov.br/ccivil_03/leis/l6496.htm"
 CONFEA_ART = "https://www.confea.org.br/servicos-prestados/anotacao-de-responsabilidade-tecnica-art"
 PUBLISHED = {"published": "2026-12-10", "published_label": "10 de dezembro de 2026"}
+
+
+def whatsapp_cta(message: str, label: str, cta_id: str) -> str:
+    link = cta(f"{WHATSAPP}?text={quote(message, safe='')}", label, cta_id)
+    return link.replace("<a ", '<a class="button button-secondary" ', 1)
+
+
+LAUDO_WHATSAPP = whatsapp_cta(
+    "Olá, CONFENGE. Quero um orçamento de laudo técnico. Município: ___. Tipo de imóvel: ___. "
+    "O que preciso avaliar: ___. Prazo ou exigência: ___.",
+    "Pedir orçamento pelo WhatsApp",
+    "guia-preco-laudo-whatsapp",
+)
+PGR_WHATSAPP = whatsapp_cta(
+    "Olá, CONFENGE. Quero uma proposta de PGR. Município: ___. Atividade ou CNAE: ___. "
+    "Número de trabalhadores: ___. Já tem PGR: ___.",
+    "Pedir proposta pelo WhatsApp",
+    "guia-pgr-obrigatorio-whatsapp",
+)
 
 
 GUIDES = [
@@ -93,7 +114,7 @@ GUIDES = [
         "decision": f"""
 <h2>Peça um orçamento para o seu caso</h2>
 <p>Informe o município, o tipo de imóvel, os pontos afetados, o que precisa ser decidido e se há prazo ou exigência de terceiros. Fotos gerais, planta e histórico de reparos, quando disponíveis, ajudam a delimitar o trabalho. A CONFENGE analisa essas informações para propor o que será vistoriado, os ensaios previstos, a ART e o prazo de entrega.</p>
-<p>{cta(INSPECAO + '#contato-inspecao', 'Solicitar orçamento de laudo técnico', 'guia-preco-laudo-orcamento', primary=True)}</p>
+<p>{cta(INSPECAO + '#contato-inspecao', 'Solicitar orçamento de laudo técnico', 'guia-preco-laudo-orcamento', primary=True)} {LAUDO_WHATSAPP}</p>
 """,
         "aside": [
             ("/conteudos/laudo-tecnico-engenharia/", "Quando pedir um laudo técnico de engenharia"),
@@ -179,7 +200,7 @@ GUIDES = [
         "decision": f"""
 <h2>Confira o que sua empresa precisa preparar</h2>
 <p>Informe o município, o CNAE, o porte, o número de trabalhadores, as atividades de cada local e se já existe PGR. Para canteiros, acrescente a fase da obra e as frentes em andamento. A CONFENGE verifica o que já pode ser aproveitado e se é preciso elaborar um programa ou atualizar o existente. A proposta delimita o que falta levantar para montar ou atualizar o inventário e o plano de ação.</p>
-<p>{cta(PGR + '#contato-pgr', 'Solicitar proposta de PGR', 'guia-pgr-obrigatorio-proposta', primary=True)}</p>
+<p>{cta(PGR + '#contato-pgr', 'Solicitar proposta de PGR', 'guia-pgr-obrigatorio-proposta', primary=True)} {PGR_WHATSAPP}</p>
 """,
         "aside": [
             ("/conteudos/mei-pequena-empresa-precisa-de-pgr/", "Dispensa de PGR para MEI, ME e EPP"),
