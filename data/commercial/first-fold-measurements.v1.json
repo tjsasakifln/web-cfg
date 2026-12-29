@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T01:50:16.503Z",
+  "measured_at": "2026-12-29T03:32:08.444Z",
   "measured_on": "2026-12-29",
-  "commit_sha": "f00145cfedfdfe34061f01ed2e7e376eac0c0625",
+  "commit_sha": "58996736da43a6f35f0c710f84ed26685ae6657d",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -38,7 +38,7 @@
     "assets/structural-residential.css": "220f08602db105dfa1b03d70cfed96c3c9b6a76f4fca16d5d0c5dbd09e96e1e1",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "avaliacao-imoveis-urbanos/index.html": "4ff5f4e2602ff8e559f8cbe3d5eea0cfa4ac058c3dd3e541c542f95347f586ea",
+    "avaliacao-imoveis-urbanos/index.html": "2331a54ae626dd914575754fee77c220dd56b1ac3198205e3d999b2156a742f1",
     "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -335,7 +335,7 @@
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
-      "html_sha256": "4ff5f4e2602ff8e559f8cbe3d5eea0cfa4ac058c3dd3e541c542f95347f586ea",
+      "html_sha256": "2331a54ae626dd914575754fee77c220dd56b1ac3198205e3d999b2156a742f1",
       "measured_on": "2026-12-29",
       "viewports": {
         "1366x768": {
@@ -381,19 +381,19 @@
               "selector": ".hero-substance",
               "box": {
                 "top": 417,
-                "bottom": 477,
+                "bottom": 506,
                 "left": 83,
                 "right": 619,
                 "width": 536,
-                "height": 59
+                "height": 89
               },
-              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos. Entrega em 10 dias úteis."
+              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos e entrega em 10 dias úteis. Se tiver pressa, receba em 24 horas por R$ 1.798."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 497,
-                "bottom": 541,
+                "top": 526,
+                "bottom": 570,
                 "left": 83,
                 "right": 404,
                 "width": 321,
@@ -407,8 +407,8 @@
               "text": "Confirmar agenda pelo WhatsApp",
               "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20confirmar%20a%20agenda%20para%20avalia%C3%A7%C3%A3o%20de%20um%20im%C3%B3vel%20urbano.%20Tipo%20de%20im%C3%B3vel%3A%20___.%20Munic%C3%ADpio%2FUF%3A%20___.%20Finalidade%3A%20___.%20Vi%20a%20oferta%20em%20https%3A%2F%2Fconfenge.com.br%2Favaliacao-imoveis-urbanos%2F",
               "box": {
-                "top": 497,
-                "bottom": 541,
+                "top": 526,
+                "bottom": 570,
                 "left": 83,
                 "right": 404,
                 "width": 321,
@@ -462,19 +462,19 @@
               "selector": ".hero-substance",
               "box": {
                 "top": 471,
-                "bottom": 524,
+                "bottom": 551,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 53
+                "height": 79
               },
-              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos. Entrega em 10 dias úteis."
+              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos e entrega em 10 dias úteis. Se tiver pressa, receba em 24 horas por R$ 1.798."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 544,
-                "bottom": 588,
+                "top": 571,
+                "bottom": 615,
                 "left": 18,
                 "right": 339,
                 "width": 321,
@@ -488,8 +488,8 @@
               "text": "Confirmar agenda pelo WhatsApp",
               "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20confirmar%20a%20agenda%20para%20avalia%C3%A7%C3%A3o%20de%20um%20im%C3%B3vel%20urbano.%20Tipo%20de%20im%C3%B3vel%3A%20___.%20Munic%C3%ADpio%2FUF%3A%20___.%20Finalidade%3A%20___.%20Vi%20a%20oferta%20em%20https%3A%2F%2Fconfenge.com.br%2Favaliacao-imoveis-urbanos%2F",
               "box": {
-                "top": 544,
-                "bottom": 588,
+                "top": 571,
+                "bottom": 615,
                 "left": 18,
                 "right": 339,
                 "width": 321,
