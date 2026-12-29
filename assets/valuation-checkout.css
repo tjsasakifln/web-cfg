@@ -6,7 +6,7 @@
 .vc-options{display:grid;gap:.75rem}
 .vc-option{display:flex;gap:.75rem;align-items:flex-start;padding:1rem;border:2px solid #c5ced8;border-radius:10px;cursor:pointer;background:#fff}
 .vc-option:has(input:checked){border-color:#2d6f2d;background:#f3f9f1}
-.vc-option:focus-within{outline:3px solid #061a33;outline-offset:2px}
+.vc-option:focus-within{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring)}
 .vc-option input{width:1.4rem;height:1.4rem;margin:.15rem 0 0;flex:none;accent-color:#2d6f2d}
 .vc-option span{display:grid;gap:.15rem}
 .vc-option b{font-size:1.5rem;color:#061a33}

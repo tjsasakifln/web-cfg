@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OFFER = ROOT / "data/commercial/urban-property-valuation-checkout.v1.json"
 SCRIPT = ROOT / "assets/js/valuation-checkout.mjs"
 STYLE = ROOT / "assets/valuation-checkout.css"
+ASSET_ID = "urban_property_valuation"
 UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split()
 
 
@@ -67,7 +68,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
     documents = "".join(f"<li>{esc(d)}</li>" for d in offer["documents"])
     states = '<option value="">UF</option>' + "".join(f'<option value="{u}">{u}</option>' for u in UFS)
     terms = "".join(f"<p>{esc(p)}</p>" for p in terms_text(offer).split("\n\n"))
-    help_link = f'<a href="{esc(whatsapp)}" target="_blank" rel="noopener">fale pelo WhatsApp</a>'
+    help_link = f'<a data-asset-id="{ASSET_ID}" data-offer-id="{ASSET_ID}" data-next-action-id="confirmar_agenda_whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener">fale pelo WhatsApp</a>'
     return f'''<section class="section vc-section" id="comprar" aria-labelledby="comprar-title"><div class="container">
 <h2 id="comprar-title">Compre seu laudo de avaliação</h2>
 <p class="measure">Escolha o prazo, informe o imóvel e pague por Pix ou cartão no Mercado Pago. A lista de documentos aparece assim que o pagamento é confirmado.</p>
@@ -95,8 +96,8 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <p id="vc-order-state" role="status"></p>
 <dl id="vc-order-facts"></dl>
 <div id="vc-order-paid" hidden><h4>Envie agora estes documentos</h4><ul>{documents}</ul>
-<a class="button button-primary button-lg" id="vc-order-send" href="{esc(whatsapp)}" target="_blank" rel="noopener">Enviar documentos pelo WhatsApp</a></div>
-<p class="vc-actions"><a class="button button-primary" id="vc-order-pay" hidden>Continuar o pagamento</a> <a class="button button-primary" id="vc-order-help" href="{esc(whatsapp)}" target="_blank" rel="noopener" hidden>Falar sobre este pedido</a> <button type="button" class="vc-text" id="vc-order-refresh">Atualizar situação</button> <button type="button" class="vc-text" id="vc-order-new" hidden>Fazer outro pedido</button></p>
+<a class="button button-primary button-lg" id="vc-order-send" data-asset-id="{ASSET_ID}" data-offer-id="{ASSET_ID}" data-next-action-id="confirmar_agenda_whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener">Enviar documentos pelo WhatsApp</a></div>
+<p class="vc-actions"><a class="button button-primary" id="vc-order-pay" hidden>Continuar o pagamento</a> <a class="button button-primary" id="vc-order-help" data-asset-id="{ASSET_ID}" data-offer-id="{ASSET_ID}" data-next-action-id="confirmar_agenda_whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener" hidden>Falar sobre este pedido</a> <button type="button" class="vc-text" id="vc-order-refresh">Atualizar situação</button> <button type="button" class="vc-text" id="vc-order-new" hidden>Fazer outro pedido</button></p>
 <details id="vc-support" hidden><summary>Pedir atendimento ou cancelamento</summary>
 <form id="vc-support-form" action="/api/web/project-orders?op=service-support" method="post" novalidate data-service-purchase data-runtime-profile="project_service_checkout_v1"><label for="vc-support-kind">Assunto</label><select id="vc-support-kind" name="kind"><option value="support">Atendimento</option><option value="cancellation">Cancelamento</option></select>
 <label for="vc-support-message">Mensagem</label><textarea id="vc-support-message" name="message" maxlength="1600" rows="3"></textarea>
