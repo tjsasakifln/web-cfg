@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T05:27:40.576Z",
+  "measured_at": "2026-12-29T15:41:11.462Z",
   "measured_on": "2026-12-29",
-  "commit_sha": "af71b3be522e6ba8be7b4db8d9e970347efbaf3d",
+  "commit_sha": "9db5a39e1b42a6793ab3f3ddc3489f754b8226c9",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -18,6 +18,7 @@
     "assets/editorial-article.css": "badd0b4ca1867e237a115fafe452e2f86fdeaab79c21381cb85162690aa623f4",
     "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
+    "assets/engineering-software.css": "bd4575ab0ea981854a4b0cca9f7fae44e9f78b81acd807dfdf03e770d219eab6",
     "assets/figures3d/laje-trelicada-1120.avif": "0ad05f55524efc16ab95f9328be00ed036516a3d09b09f94f8ea71e6b94d0348",
     "assets/figures3d/laje-trelicada-1120.webp": "5e08bb471185e1a03d5b9e35099813207e2cfcc05440c3b53400378cc3677570",
     "assets/figures3d/laje-trelicada-560.avif": "6ac3aed2b06ea3cc96ba3b681efb1db9182fc3e9f42df7acd6955540ea59b9f7",
@@ -26,6 +27,7 @@
     "assets/figures3d/laje-trelicada-840.webp": "b2429b904b675f13e4878484f0ccfe73b01ed5c975f393bf6154122fc296b07f",
     "assets/home-10x.css": "dd2dc598121e4964d1a27be8004c031c96e08f518c30f53290414e24a0d1f5c1",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
+    "assets/js/offer-exposure.mjs": "66a575388337c246fd16f18a2820f6fb254bbffc95e9ce909190eb4ca23a696d",
     "assets/js/ready-project-services.mjs": "9b180f04e79ac9ffafe631a0ff7ffd3b219ce2cf199301ea11fa1b293dfb9f97",
     "assets/js/structural-residential.mjs": "3122af2c91bf551ed1004bf1d01f4a855b8868f5d09ae9e483f914c1ef6af85a",
     "assets/project-practices.css": "b30fa84e9f77d8890abec2f361e02abbb3248739fe92d06eeca84217f53e125a",
@@ -73,6 +75,7 @@
     "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
     "script.js": "1371e42476fd829915f6b043e65d23622d922a73cf9ac5da230aa652dbb26cb2",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
+    "servicos/software-sob-medida-engenharia/index.html": "131bd4e0b77e9d64f16facf0c23c6f2c91edd306fca9af4d1c7b97ed269a3daa",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
@@ -1085,6 +1088,137 @@
       }
     },
     {
+      "route": "/servicos/software-sob-medida-engenharia/",
+      "html_sha256": "131bd4e0b77e9d64f16facf0c23c6f2c91edd306fca9af4d1c7b97ed269a3daa",
+      "measured_on": "2026-12-29",
+      "viewports": {
+        "1366x768": {
+          "viewport": "1366x768",
+          "roles": {
+            "eyebrow": null,
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 307,
+                "bottom": 407,
+                "left": 83,
+                "right": 738,
+                "width": 655,
+                "height": 100
+              },
+              "text": "Software sob medida para engenharia"
+            },
+            "lead": null,
+            "substance": {
+              "selector": ".hero-substance",
+              "box": {
+                "top": 423,
+                "bottom": 588,
+                "left": 83,
+                "right": 745,
+                "width": 662,
+                "height": 165
+              },
+              "text": "Você refaz a mesma planilha, ajusta os mesmos desenhos ou monta o mesmo relatório em todo projeto? A CONFENGE é uma empresa de engenharia que cria programas para isso: planilhas de orçamento e medição que viram sistema, levantamento de quan"
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 610,
+                "bottom": 654,
+                "left": 83,
+                "right": 321,
+                "width": 238,
+                "height": 44
+              },
+              "text": "Contar minha necessidade"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Contar minha necessidade",
+              "href": "#consulta-software",
+              "box": {
+                "top": 610,
+                "bottom": 654,
+                "left": 83,
+                "right": 321,
+                "width": 238,
+                "height": 44
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        },
+        "390x844": {
+          "viewport": "390x844",
+          "roles": {
+            "eyebrow": null,
+            "h1": {
+              "selector": "h1",
+              "box": {
+                "top": 273,
+                "bottom": 339,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 67
+              },
+              "text": "Software sob medida para engenharia"
+            },
+            "lead": null,
+            "substance": {
+              "selector": ".hero-substance",
+              "box": {
+                "top": 355,
+                "bottom": 580,
+                "left": 18,
+                "right": 372,
+                "width": 353,
+                "height": 224
+              },
+              "text": "Você refaz a mesma planilha, ajusta os mesmos desenhos ou monta o mesmo relatório em todo projeto? A CONFENGE é uma empresa de engenharia que cria programas para isso: planilhas de orçamento e medição que viram sistema, levantamento de quan"
+            },
+            "primary_action": {
+              "selector": "a.button-primary",
+              "box": {
+                "top": 600,
+                "bottom": 644,
+                "left": 18,
+                "right": 256,
+                "width": 238,
+                "height": 44
+              },
+              "text": "Contar minha necessidade"
+            }
+          },
+          "primary_actions_in_fold": [
+            {
+              "text": "Contar minha necessidade",
+              "href": "#consulta-software",
+              "box": {
+                "top": 600,
+                "bottom": 644,
+                "left": 18,
+                "right": 256,
+                "width": 238,
+                "height": 44
+              }
+            }
+          ],
+          "secondary_actions_in_fold": [],
+          "horizontal_overflow": false
+        }
+      },
+      "category_repetition": {
+        "ok": false,
+        "reason": "eyebrow_vazio",
+        "eyebrow_new": [],
+        "lead_new": []
+      }
+    },
+    {
       "route": "/entregas/",
       "html_sha256": "b118f269a702c6011d1b1859afd2f0ff4598e0ac3ffa61cef7bac550809defc7",
       "measured_on": "2026-12-29",
@@ -1580,19 +1714,19 @@
               "selector": "h1",
               "box": {
                 "top": 260,
-                "bottom": 393,
+                "bottom": 360,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 133
+                "height": 100
               },
               "text": "Problemas que resolvemos em licitações e contratos de obras"
             },
             "lead": {
               "selector": ".section-lead",
               "box": {
-                "top": 407,
-                "bottom": 511,
+                "top": 373,
+                "bottom": 477,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1603,8 +1737,8 @@
             "substance": {
               "selector": ".section-proof",
               "box": {
-                "top": 588,
-                "bottom": 651,
+                "top": 555,
+                "bottom": 618,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -1615,11 +1749,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 531,
-                "bottom": 575,
+                "top": 497,
+                "bottom": 541,
                 "left": 18,
-                "right": 364,
-                "width": 346,
+                "right": 361,
+                "width": 343,
                 "height": 44
               },
               "text": "Ver o Diagnóstico de Riscos à Margem"
@@ -1630,11 +1764,11 @@
               "text": "Ver o Diagnóstico de Riscos à Margem",
               "href": "/defesa-margem-contratos-publicos/",
               "box": {
-                "top": 531,
-                "bottom": 575,
+                "top": 497,
+                "bottom": 541,
                 "left": 18,
-                "right": 364,
-                "width": 346,
+                "right": 361,
+                "width": 343,
                 "height": 44
               }
             }

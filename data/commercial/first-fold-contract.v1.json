@@ -112,7 +112,13 @@
     {
       "route": "/servicos/software-sob-medida-engenharia/",
       "surface_class": "money_hub",
-      "evidence_state": "MEASUREMENT_REQUIRED"
+      "evidence_state": "MEASURED_FAIL",
+      "measurement": {
+        "date": "2026-12-29",
+        "viewport": "390x844",
+        "finding": "H1 de y=307 a y=407 em 1366x768",
+        "blocker": "EXECUTE_NOW 2026-09-09: corrigir e medir; o congelamento editorial não autoriza manter uma falha pública"
+      }
     },
     {
       "route": "/entregas/",
@@ -142,7 +148,7 @@
       "measurement": {
         "date": "2026-12-29",
         "viewport": "1366x768",
-        "finding": "H1 de y=226 a y=376; substância técnica de y=554 a y=619; ação primária inteira de y=496 a y=540 em 1366x768, e de y=531 a y=575 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=226 a y=376; substância técnica de y=554 a y=619; ação primária inteira de y=496 a y=540 em 1366x768, e de y=497 a y=541 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -446,6 +452,13 @@
           }
         },
         {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
           "route": "/entregas/",
           "primary_actions_in_fold": {
             "1366x768": 1,
@@ -697,6 +710,12 @@
             "ideia",
             "imaginou"
           ]
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "ok": false,
+          "eyebrow_adds": [],
+          "lead_adds": []
         },
         {
           "route": "/entregas/",
@@ -1140,6 +1159,19 @@
             "menor",
             "mercado",
             "pagar"
+          ]
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "content_words": [
+            "ajusta",
+            "confenge",
+            "cria",
+            "desenhos",
+            "empresa",
+            "engenharia",
+            "levantamento",
+            "medicao"
           ]
         },
         {
