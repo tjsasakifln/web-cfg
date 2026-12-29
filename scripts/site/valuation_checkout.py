@@ -107,7 +107,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
 def link_assets(document: str) -> str:
     """Idempotently load the section's own style and module in the page head."""
     document = re.sub(r'\n?<(?:link|script)\b[^>]*valuation-checkout\.(?:css|mjs)[^>]*>(?:</script>)?', "", document)
-    tags = (f'\n<link href="{asset(STYLE)}" rel="stylesheet"/>'
+    tags = (f'\n<link href="/{STYLE.relative_to(ROOT).as_posix()}" rel="stylesheet"/>'
             f'\n<script type="module" src="{asset(SCRIPT)}"></script>')
     anchor = '<link href="/assets/editorial.css" rel="stylesheet"/>'
     if document.count(anchor) != 1:
