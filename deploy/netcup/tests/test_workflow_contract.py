@@ -550,3 +550,14 @@ def test_runbook_contains_secret_commands_and_operational_evidence() -> None:
     assert "NETCUP_NGINX_NODE_V2" in text
     assert "docs/architecture/RUNTIME-AUTHORITY.md" in text
     assert "docs/ops/ROLLBACK.md" in text
+
+
+def test_promotion_delivers_the_etp_key_without_exposing_it() -> None:
+    text = WORKFLOW.read_text(encoding="utf-8")
+    step = text.split("- name: Atomic promote and live identity confirmation", 1)[1].split("\n      - name:", 1)[0]
+    assert "ETP_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}" in step
+    assert 'printf \'%s\' "$ETP_ANTHROPIC_KEY" | ssh' in step
+    assert "/var/lib/confenge-web/etp" in step and "umask 077" in step
+    # The key goes through stdin only, and reaches the host before the new release starts serving.
+    assert step.count("$ETP_ANTHROPIC_KEY") == 1
+    assert step.index("anthropic-key") < step.index("--operation promote")
