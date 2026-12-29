@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T03:32:08.444Z",
+  "measured_at": "2026-12-29T03:57:05.367Z",
   "measured_on": "2026-12-29",
-  "commit_sha": "58996736da43a6f35f0c710f84ed26685ae6657d",
+  "commit_sha": "0a5c87fb3352912c3dc699008a7b259832f96f79",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -38,7 +38,7 @@
     "assets/structural-residential.css": "220f08602db105dfa1b03d70cfed96c3c9b6a76f4fca16d5d0c5dbd09e96e1e1",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "avaliacao-imoveis-urbanos/index.html": "2331a54ae626dd914575754fee77c220dd56b1ac3198205e3d999b2156a742f1",
+    "avaliacao-imoveis-urbanos/index.html": "6a9cc1d1366f3273b2f241b44a1ee668c8bf78dcd07579241390d1a065184091",
     "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -335,7 +335,7 @@
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
-      "html_sha256": "2331a54ae626dd914575754fee77c220dd56b1ac3198205e3d999b2156a742f1",
+      "html_sha256": "6a9cc1d1366f3273b2f241b44a1ee668c8bf78dcd07579241390d1a065184091",
       "measured_on": "2026-12-29",
       "viewports": {
         "1366x768": {
@@ -2925,22 +2925,22 @@
               "selector": ".content-lead",
               "box": {
                 "top": 295,
-                "bottom": 388,
+                "bottom": 419,
                 "left": 83,
-                "right": 655,
-                "width": 572,
-                "height": 93
+                "right": 630,
+                "width": 547,
+                "height": 124
               },
               "text": "A fiscalização pediu um serviço que não está na planilha, o projeto mudou no canteiro ou o acréscimo se aproxima do limite, e a obra está executando sem cobertura enquanto o termo não sai."
             },
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 408,
-                "bottom": 543,
+                "top": 439,
+                "bottom": 574,
                 "left": 83,
-                "right": 621,
-                "width": 538,
+                "right": 596,
+                "width": 513,
                 "height": 135
               },
               "text": "A CONFENGE organiza o fato gerador, o enquadramento contratual e a memória de quantidades e preços para instruir mudanças de projeto, acréscimos e supressões. O dossiê reúne a cronologia, as evidências e a repercussão financeira da alteraçã"
@@ -2948,11 +2948,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 567,
-                "bottom": 611,
+                "top": 598,
+                "bottom": 642,
                 "left": 83,
-                "right": 298,
-                "width": 215,
+                "right": 296,
+                "width": 213,
                 "height": 44
               },
               "text": "Descrever o aditivo"
@@ -2963,11 +2963,11 @@
               "text": "Descrever o aditivo",
               "href": "#captura-pilar",
               "box": {
-                "top": 567,
-                "bottom": 611,
+                "top": 598,
+                "bottom": 642,
                 "left": 83,
-                "right": 298,
-                "width": 215,
+                "right": 296,
+                "width": 213,
                 "height": 44
               }
             }
