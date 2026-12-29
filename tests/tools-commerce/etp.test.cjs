@@ -408,11 +408,14 @@ test('the interview accepts "órgão" and still refuses to ask for personal data
   const ask = question => verifyInterview({ questions: [{ id: 'II', question, why: 'A origem orienta a conferência.' }] });
   for (const question of ['Qual providência o órgão adotará sem o plano?', 'Quais ÓRGÃOS participam da contratação?',
     'Há ata de outro órgão disponível?', 'A retenção de e-mail por 5 anos está incluída na licença?',
-    'Quantas matrículas a escola prevê para 2027?', 'A matrícula do imóvel consta dos autos?',
+    'Quantas matrículas a escola prevê para 2027?', 'A matrícula do imóvel consta dos autos?', 'Qual é a matrícula do imóvel a locar?', 'Qual a retenção de e-mail exigida?',
     'O sistema fará tratamento de dados pessoais dos alunos?', 'O login único será integrado ao diretório?']) assert.equal(ask(question)[0].question, question);
   for (const term of ['RG', 'rg', 'CPF', 'senha', 'credenciais', 'matrícula', 'telefone', 'e-mail', 'dados pessoais'])
     assert.throws(() => ask(`Informe ${term} do responsável pela demanda.`), /ETP_PROVIDER_RESPONSE/, term);
-  for (const question of ['Qual é o seu e-mail para retorno?', 'Quais são o telefone e o e-mail dos fiscais?', 'Informe o e-mail funcional.'])
+  for (const question of ['Qual é o seu e-mail para retorno?', 'Quais são o telefone e o e-mail dos fiscais?', 'Informe o e-mail funcional.',
+    'Informe as credenciais de acesso ao sistema.', 'Informe o token de acesso à API.', 'Qual o telefone para contato?',
+    'Qual a matrícula SIAPE do servidor?', 'O telefone institucional do gestor está correto?', 'Informe nome, matrícula e telefone de quem assinará.',
+    'Os e-mails dos responsáveis estão atualizados?'])
     assert.throws(() => ask(question), /ETP_PROVIDER_RESPONSE/, question);
 });
 

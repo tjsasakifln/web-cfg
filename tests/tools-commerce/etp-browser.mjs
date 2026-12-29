@@ -34,7 +34,7 @@ const files = documents.renderEtp({
   sources: [], scopeNote: 'Minuta para teste em navegador.',
 });
 const payloads = [];
-let enabled = true, emittedId, refusePrepare = false;
+let enabled = true, emittedId, refusePrepare = false, laterFailure = false;
 // Failures a person meets in real use: the next answers of an operation, each 'drop', 'restart' or a reply.
 const trouble = { config: ['restart'] };
 const disturb = (op, res) => {
@@ -73,7 +73,7 @@ const server = createServer(async (req, res) => {
       : send(res, { quote: { token: 'fixture-quote', bucket: 'paid' } });
     if (op === 'etp-generate') { emittedId = body.requestId; return send(res, { status: 'working' }, 'application/json', 202); }
     // Recovery comes from the account, not the tab: a new tab with no stored id still finds the issuance.
-    if (op === 'etp-recent') return send(res, { items: emittedId ? [{ requestId: emittedId, status: 'ready', expiresAt: Date.now() + 60_000 }] : [] });
+    if (op === 'etp-recent') return send(res, { items: emittedId ? [...(laterFailure ? [{ requestId: '11111111-1111-4111-8111-111111111111', status: 'failed', expiresAt: Date.now() + 60_000 }] : []), { requestId: emittedId, status: 'ready', expiresAt: Date.now() + 60_000 }] : [] });
     if (op === 'etp-result') {
       return body.requestId === emittedId ? send(res, {
         status: 'ready', expiresAt: Date.now() + 60_000,
@@ -255,7 +255,7 @@ try {
   await q('#etp-prepare').click(); await idle();
   assert.match(await status(), /revisão automática não respondeu/);
   await q('#etp-prepare').click(); await idle();
-  assert.match(await status(), /conexão falhou/);
+  assert.match(await status(), /servidor não respondeu a tempo/);
   assert.equal(await q('#etp-meter-text').textContent(), '13 de 13 itens prontos');
   assert.equal(await q('#etp-prepare').isEnabled(), true);
   await q('#etp-prepare').click();
@@ -341,6 +341,10 @@ try {
   await q('#etp-resume').click();
   await q('#etp-downloads').waitFor();
   assert.equal(payloads.filter(([op]) => op === 'etp-generate').length, 1);
+  await idle();
+  laterFailure = true;
+  await q('#etp-resume').click(); await idle();
+  assert.match(await status(), /emissão anterior.*não usou crédito/);
   // Recovering an earlier issuance is a visit, not a new completion or delivery.
   assert.deepEqual((await measured()).filter(entry => entry.event === 'tool_complete' || entry.step === 'export_delivered'), []);
   assert.deepEqual(errors, []);

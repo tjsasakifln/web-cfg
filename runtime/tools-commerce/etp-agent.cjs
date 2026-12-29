@@ -148,11 +148,16 @@ async function callAgent({ key, fetchImpl = fetch, request }) {
 // Only a request for someone's data is refused. The same words are ordinary subjects of a procurement
 // ("retenção de e-mail", "matrículas na rede", "tratamento de dados pessoais"), and \b is ASCII-only: it
 // would find "RG" inside "órgão".
-const personalData = new RegExp('(?<![\\p{L}\\p{N}])(?:senha|CPF|RG|' +
-  '(?:seu|sua|seus|suas)\\s+(?:tokens?|credencia(?:l|is)|login|matrícula|telefone|e-mail|dados pessoais)|' +
-  '(?:tokens?|credencia(?:l|is)|login|matrícula|telefone|e-mail|dados pessoais)\\s+(?:(?:pessoal|funcional|particular|de contato)|' +
-  '(?:e\\s+(?:o\\s+|a\\s+)?[\\p{L}-]+\\s+)?d[oae]s?\\s+(?:responsáve(?:l|is)|servidor(?:a|es|as)?|gestor(?:a|es|as)?|fisca(?:l|is)|' +
-  'solicitantes?|requisitantes?|autoridades?|agentes?|autor(?:a|es|as)?|contato)))(?![\\p{L}\\p{N}])', 'iu');
+const datum = '(?:tokens?|credencia(?:l|is)|logins?|matrículas?|telefones?|e-mails?|dados pessoais)';
+const role = '(?:responsáve(?:l|is)|servidor(?:a|es|as)?|gestor(?:a|es|as)?|fisca(?:l|is)|solicitantes?|requisitantes?|' +
+  'autoridades?|agentes?|autor(?:a|es|as)?|contatos?|quem)';
+const personalData = new RegExp('(?<![\\p{L}\\p{N}])(?:senhas?|CPFs?|RGs?|' + [
+  `(?:seu|sua|seus|suas)\\s+${datum}`,
+  // "Informe o telefone", "Qual é a matrícula", "Informe nome, matrícula e telefone"
+  `(?:informe|indique|forneça|envie|qual|quais)\\s+(?:(?:é|são)\\s+)?(?:[oa]s?\\s+)?(?:(?:nomes?|cargos?)(?:,\\s*|\\s+e\\s+)(?:[oa]s?\\s+)?)?${datum}(?!\\s+d[oe]\\s+imóve)`,
+  `${datum}\\s+(?:pessoa(?:l|is)|funciona(?:l|is)|particular(?:es)?|de\\s+acesso|(?:de|para)\\s+contato)`,
+  `${datum}\\s+(?:[\\p{L}-]+\\s+){0,3}?d[eoa]s?\\s+${role}`,
+].join('|') + ')(?![\\p{L}\\p{N}])', 'iu');
 function verifyInterview(output) {
   check(Array.isArray(output?.questions), 'ETP_PROVIDER_RESPONSE', 502);
   // Each question stands alone: an unusable one is dropped instead of costing the person the whole review.

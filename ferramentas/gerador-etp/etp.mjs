@@ -761,7 +761,7 @@ function errorMessage(code) {
     ETP_BUDGET_PAUSED: 'A redação atingiu o limite de processamento. Nenhum crédito foi usado nesta tentativa.',
     ETP_PROVIDER_UNAVAILABLE: 'O serviço de redação não respondeu. Nenhum crédito foi usado. Tente novamente.',
     ETP_REVIEW_FAILED: 'A revisão automática não respondeu agora. Nenhum crédito foi usado e suas respostas continuam nesta página. Clique de novo em instantes.',
-    ETP_CONNECTION: 'A conexão falhou ou demorou demais. Suas respostas continuam nesta página. Confira a internet e clique de novo.',
+    ETP_CONNECTION: 'O servidor não respondeu a tempo. Suas respostas continuam nesta página. Clique de novo em instantes e, se persistir, confira a internet.',
     ETP_PROVIDER_RESPONSE: 'A redação não retornou uma minuta verificável. Nenhum crédito foi usado.',
     ETP_UNSUPPORTED_FACT: 'A conferência automática barrou na minuta um número, uma norma ou uma informação que não está nas suas respostas. Nenhum crédito foi usado. Tente de novo.',
     ETP_INTERRUPTED: 'O processamento foi interrompido. Se possível, retome a mesma emissão.',
@@ -1060,8 +1060,12 @@ const resume = protectedRun(async () => {
   // A failed issuance explains itself (reason, no debit) instead of being reported as absent.
   pick ||= items.find(item => item.requestId === cachedId) ?? items[0];
   if (!pick) { setStatus('Não há emissão recuperável nesta conta nas últimas 24 horas.'); return; }
+  const latest = items[0];
+  const older = latest?.status === 'failed' && pick.requestId !== latest.requestId;
   keepAttempt(pick.requestId);
   await consult(pick.requestId, user, { recovering: true });
+  // An older file must not pass for the newest issuance, which failed.
+  if (older && files && filesRequest === pick.requestId) setStatus('Estes arquivos são de uma emissão anterior. A mais recente não foi concluída e não usou crédito.');
 });
 
 function download(type) {
