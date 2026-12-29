@@ -19,7 +19,13 @@ import {
 import { tmpdir } from "os";
 import { join, resolve, extname, dirname } from "path";
 import { fileURLToPath } from "url";
-import { CRITICAL_MONEY_PATHS, evaluateLighthouseResults } from "./lighthouse_thresholds.mjs";
+import {
+  CONFIRMATION_RUNS,
+  CRITICAL_MONEY_PATHS,
+  MAX_CONFIRMED_PAGES,
+  evaluateLighthouseResults,
+  needsPerformanceConfirmation,
+} from "./lighthouse_thresholds.mjs";
 import {
   INFRASTRUCTURE_ATTEMPTS,
   MEASUREMENT_TIMEOUT_MS,
@@ -66,7 +72,7 @@ const localRuntimeFixture = process.env.LH_TEST_FIXTURE_MODE === "runtime-noinde
 const coverage = localRuntimeFixture ? {
   policy_path: "local-runtime-noindex-evidence", route_count: 1,
   lighthouse: {
-    pages: ["/"], families: [], runtime_families: [], additional_pages: [],
+    pages: ["/", "/fixture-ordinary/"], families: [], runtime_families: [], additional_pages: [],
     image_gate_pages: [], seo_exempt_pages: [], not_sampled_count: 0, not_sampled: [],
     form_factor: "mobile", viewport: { width: 390, height: 844, device_scale_factor: 1 },
     thresholds: { performance: 90, accessibility: 95, best_practices: 95, seo: 95 },
@@ -480,6 +486,7 @@ async function measureOnce(spec, lhrPath) {
   });
 }
 
+const confirmedPages = [];
 try {
   // A deterministic, result-free preflight warms the Chromium executable and
   // shared-library page cache. It runs once and never depends on a score, so
@@ -494,9 +501,12 @@ try {
     console.error("lighthouse preflight failed", preflight.phase, preflight.error);
   }
 
+  // Lab only. The edge acceptance measures one runtime route exactly once and
+  // rejects a summary holding any other number of rows for it.
+  const confirmsPerformance = !publicEdge && runtimeContracts.length === 0;
   for (const path of RUN_PAGES) {
     if (fatal) break;
-    const attempts = CRITICAL_MONEY_PATHS.has(path) ? REPEATED_RUNS : 1;
+    let attempts = CRITICAL_MONEY_PATHS.has(path) ? REPEATED_RUNS : 1;
     for (let run = 1; run <= attempts; ) {
       // Enough budget for a FULL measurement, not merely some budget left.
       if (!affordsMeasurement()) {
@@ -512,7 +522,8 @@ try {
       let outcome = null;
       // Only an instrument failure raised before the artifact was touched is
       // attempted again, and only a bounded number of times. A measurement
-      // that exists is never re-sampled, whatever its score.
+      // that exists is never replaced or dropped, whatever its score; the
+      // confirmation below only ADDS rows, see CONFIRMATION_RUNS.
       for (let attempt = 1; attempt <= INFRASTRUCTURE_ATTEMPTS; attempt += 1) {
         outcome = await measureOnce(
           {
@@ -548,6 +559,19 @@ try {
 
       if (outcome?.outcome === OUTCOME.MEASURED && outcome.row) {
         results.push(outcome.row);
+        if (
+          confirmsPerformance
+          && confirmedPages.length < MAX_CONFIRMED_PAGES
+          && needsPerformanceConfirmation(outcome.row, {
+            performanceFloor: coverage.lighthouse.thresholds.performance,
+          })
+        ) {
+          attempts = CONFIRMATION_RUNS;
+          confirmedPages.push(path);
+          console.warn(
+            `LIGHTHOUSE_CONFIRMATION ${path}: first performance ${outcome.row.performance}; measuring until ${CONFIRMATION_RUNS} runs, the median decides`,
+          );
+        }
       } else {
         // Every other outcome is recorded as a failing row carrying its class,
         // phase and cause. Nothing unknown becomes a pass, and nothing here
@@ -629,6 +653,10 @@ const unmeasured = results.filter(
 );
 summary.terminal_state = deriveTerminalState({ results, fatal, evaluationOk: evaluation.ok });
 summary.fatal = fatal;
+summary.performance_confirmations = confirmedPages.map((path) => ({
+  path,
+  performance: results.filter((row) => row.path === path && !row.error).map((row) => row.performance),
+}));
 summary.unmeasured = unmeasured.map((row) => ({
   path: row.path,
   run: row.run,

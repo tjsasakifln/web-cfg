@@ -1,9 +1,9 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "6900c288e633ac200275a2426f3a05382c943701",
-  "recaptured_at": "2026-12-29T13:18:48Z",
-  "recapture_reason": "Da busca ao serviço certo (pedido do fundador de 28/12/2026): script.js e js/modules/analytics.js deixam de contar compartilhamento e download como contato, e 20 páginas revisadas recebem lastmod 2026-12-28 no sitemap.xml. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+  "baseline_commit": "35fc17f2a6e650b03d9da8455f5bad0f6600d4e3",
+  "recaptured_at": "2026-12-29T19:50:07Z",
+  "recapture_reason": "Publicação conjunta de 29/12/2026 (decisão do fundador): reúne no sitemap.xml os lastmod já revisados nos PRs #1047 e #1055. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
@@ -25,14 +25,14 @@
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
     "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
-    "sitemap.xml": "43e864f5154333184a8016a70cfe6d140d713c71ac33cc2d7cadb70c3a5f88a5",
+    "sitemap.xml": "89945b68fbe06f439ad35b5f04c8c1a202a4f0322895ab64ae899c2bb8be7cfb",
     "sitemap.txt": "0dd84b9d19b0d0990704f61659c3a02a39cedc20ad9d493cf136e33de32b4446",
     "sitemap-index.xml": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
     "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
     "js/modules/analytics.js": "4f778d545d6bc68f6240d651957baad4ac11143a24f0fefb8f7a4b908c250c88"
   },
-  "previous_baseline_commit": "c7e552dcd0f282ba38435f6aa12cc138c5f52e5f",
+  "previous_baseline_commit": "a73aadb117b069cb670463c47d5ca93fa194a567",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -6878,113 +6878,317 @@
         },
         "human_review_claimed": false
       }
+    },
+    {
+      "baseline_commit": "6900c288e633ac200275a2426f3a05382c943701",
+      "recaptured_at": "2026-12-29T13:18:48Z",
+      "recapture_reason": "Da busca ao serviço certo (pedido do fundador de 28/12/2026): script.js e js/modules/analytics.js deixam de contar compartilhamento e download como contato, e 20 páginas revisadas recebem lastmod 2026-12-28 no sitemap.xml. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
+        "script.js": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "43e864f5154333184a8016a70cfe6d140d713c71ac33cc2d7cadb70c3a5f88a5",
+        "sitemap.txt": "0dd84b9d19b0d0990704f61659c3a02a39cedc20ad9d493cf136e33de32b4446",
+        "sitemap-index.xml": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "4f778d545d6bc68f6240d651957baad4ac11143a24f0fefb8f7a4b908c250c88"
+      },
+      "previous_baseline_commit": "c7e552dcd0f282ba38435f6aa12cc138c5f52e5f",
+      "recapture_evidence": {
+        "kind": "service-discovery-and-contact-measurement",
+        "base_commit": "355c9a755186d3e67ef03e083b022bd0151bd01f",
+        "source_commit": "6900c288e633ac200275a2426f3a05382c943701",
+        "decision_record": "docs/campaigns/2026-12-28-leads-qualificados-servicos.md",
+        "changed_protected_paths": [
+          "js/modules/analytics.js",
+          "script.js",
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "js/modules/analytics.js": {
+            "previous": "8edb11f2d027d1e494d25049d2a28b15b208af5502ec4738d36ebc15cc39797b",
+            "current": "4f778d545d6bc68f6240d651957baad4ac11143a24f0fefb8f7a4b908c250c88"
+          },
+          "script.js": {
+            "previous": "1371e42476fd829915f6b043e65d23622d922a73cf9ac5da230aa652dbb26cb2",
+            "current": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94"
+          },
+          "sitemap.xml": {
+            "previous": "a00315027901d63c70e10ed70ebbc67ae0cab2e8600a53f37cf8dc79d82e4a60",
+            "current": "43e864f5154333184a8016a70cfe6d140d713c71ac33cc2d7cadb70c3a5f88a5"
+          }
+        },
+        "added_urls": [],
+        "page_lastmod_changes": {
+          "https://confenge.com.br/assistencia-tecnica-pericia-trabalhista/": {
+            "previous": "2026-11-28",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/assistencia-tecnica-pericial-engenharia/": {
+            "previous": "2026-12-12",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/bid-room-licitacoes-obras/": {
+            "previous": "2026-08-19",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/compatibilizacao-projetos-engenharia/": {
+            "previous": "2026-11-28",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/diagnostico-b2g-expansao/": {
+            "previous": "2026-08-22",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/elaboracao-pgr/": {
+            "previous": "2026-09-26",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/inspecao-diagnostico-edificacoes/": {
+            "previous": "2026-12-12",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/laudo-estrutural/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/pgr-documentacao-sst-obras/": {
+            "previous": "2026-09-26",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projeto-de-fundacoes/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projeto-eletrico/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projeto-estrutura-metalica/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
+            "previous": "2026-12-19",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projeto-hidrossanitario/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projeto-prevencao-incendio/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projeto-spda/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/projetos-complementares-engenharia/": {
+            "previous": "2026-11-28",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/quantitativos-orcamento-obras/": {
+            "previous": null,
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/reforco-estrutural/": {
+            "previous": "2026-12-16",
+            "current": "2026-12-28"
+          },
+          "https://confenge.com.br/seguranca-trabalho-apoio-tecnico/": {
+            "previous": "2026-09-26",
+            "current": "2026-12-28"
+          }
+        },
+        "human_review_claimed": false
+      }
+    },
+    {
+      "baseline_commit": "1fef8b5c325df7eab157ba93f190ba7739d2eb83",
+      "recaptured_at": "2026-12-29T16:17:04Z",
+      "recapture_reason": "Compra online do laudo e projetos a partir de 5 dias (decisões do fundador de 29/12/2026): o lastmod das páginas alteradas passa a 2026-12-29 no sitemap.xml. O conjunto e a ordem das URLs não mudam e nenhum pilar protegido é alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
+        "script.js": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "174ff9123312f3ada17e820c59bc17e41326098d38e3d350b371b68a073c9d6f",
+        "sitemap.txt": "0dd84b9d19b0d0990704f61659c3a02a39cedc20ad9d493cf136e33de32b4446",
+        "sitemap-index.xml": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "4f778d545d6bc68f6240d651957baad4ac11143a24f0fefb8f7a4b908c250c88"
+      },
+      "previous_baseline_commit": "6900c288e633ac200275a2426f3a05382c943701",
+      "recapture_evidence": {
+        "kind": "compra-online-e-5-dias-lastmod",
+        "base_commit": "d4fb2346a7e4cf00ffb739e22bdc5a8626c61d17",
+        "source_commit": "1fef8b5c325df7eab157ba93f190ba7739d2eb83",
+        "decision_record": "docs/seo/2026-12-10-avaliacao-imobiliaria.md",
+        "changed_protected_paths": [
+          "sitemap.xml",
+          "sitemap-index.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "43e864f5154333184a8016a70cfe6d140d713c71ac33cc2d7cadb70c3a5f88a5",
+            "current": "174ff9123312f3ada17e820c59bc17e41326098d38e3d350b371b68a073c9d6f"
+          },
+          "sitemap-index.xml": {
+            "previous": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
+            "current": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053"
+          }
+        },
+        "added_urls": [],
+        "page_lastmod_changes": {
+          "https://confenge.com.br/projetos-prontos/": {
+            "previous": "2026-12-18",
+            "current": "2026-12-29"
+          },
+          "https://confenge.com.br/projetos-prontos/condicoes/": {
+            "previous": "2026-12-18",
+            "current": "2026-12-29"
+          },
+          "https://confenge.com.br/projeto-estrutural-residencial/": {
+            "previous": "2026-12-19",
+            "current": "2026-12-29"
+          },
+          "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
+            "previous": "2026-12-28",
+            "current": "2026-12-29"
+          }
+        },
+        "human_review_claimed": false
+      }
+    },
+    {
+      "baseline_commit": "a73aadb117b069cb670463c47d5ca93fa194a567",
+      "recaptured_at": "2026-12-29T18:09:10Z",
+      "recapture_reason": "Exposição orgânica do Gerador de ETP (pedido do fundador de 29/12/2026): o lastmod de /ferramentas/gerador-etp/ passa a 2026-12-29 no sitemap.xml. O conjunto e a ordem das URLs não mudam; nenhum pilar protegido é alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
+        "script.js": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "01383991957588a0838af55afee39efbfb6a08214641c31736c63530a370bc9e",
+        "sitemap.txt": "0dd84b9d19b0d0990704f61659c3a02a39cedc20ad9d493cf136e33de32b4446",
+        "sitemap-index.xml": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "4f778d545d6bc68f6240d651957baad4ac11143a24f0fefb8f7a4b908c250c88"
+      },
+      "previous_baseline_commit": "6900c288e633ac200275a2426f3a05382c943701",
+      "recapture_evidence": {
+        "kind": "gerador-etp-lastmod",
+        "base_commit": "d4fb2346a7e4cf00ffb739e22bdc5a8626c61d17",
+        "source_commit": "a73aadb117b069cb670463c47d5ca93fa194a567",
+        "decision_record": "docs/campaigns/2026-12-29-gerador-etp-exposicao.md",
+        "changed_protected_paths": [
+          "sitemap.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "43e864f5154333184a8016a70cfe6d140d713c71ac33cc2d7cadb70c3a5f88a5",
+            "current": "01383991957588a0838af55afee39efbfb6a08214641c31736c63530a370bc9e"
+          }
+        },
+        "added_urls": [],
+        "page_lastmod_changes": {
+          "https://confenge.com.br/ferramentas/gerador-etp/": {
+            "previous": "2026-11-26",
+            "current": "2026-12-29"
+          }
+        },
+        "human_review_claimed": false
+      }
     }
   ],
   "recapture_evidence": {
-    "kind": "service-discovery-and-contact-measurement",
-    "base_commit": "355c9a755186d3e67ef03e083b022bd0151bd01f",
-    "source_commit": "6900c288e633ac200275a2426f3a05382c943701",
-    "decision_record": "docs/campaigns/2026-12-28-leads-qualificados-servicos.md",
+    "kind": "publicacao-conjunta-lastmod",
+    "base_commit": "ad26da8270935b56bf53632782675a226b48c6f7",
+    "source_commit": "35fc17f2a6e650b03d9da8455f5bad0f6600d4e3",
+    "decision_record": "docs/campaigns/2026-12-29-publicacao-conjunta.md",
     "changed_protected_paths": [
-      "js/modules/analytics.js",
-      "script.js",
       "sitemap.xml"
     ],
     "changed_protected_hashes": {
-      "js/modules/analytics.js": {
-        "previous": "8edb11f2d027d1e494d25049d2a28b15b208af5502ec4738d36ebc15cc39797b",
-        "current": "4f778d545d6bc68f6240d651957baad4ac11143a24f0fefb8f7a4b908c250c88"
-      },
-      "script.js": {
-        "previous": "1371e42476fd829915f6b043e65d23622d922a73cf9ac5da230aa652dbb26cb2",
-        "current": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94"
-      },
       "sitemap.xml": {
-        "previous": "a00315027901d63c70e10ed70ebbc67ae0cab2e8600a53f37cf8dc79d82e4a60",
-        "current": "43e864f5154333184a8016a70cfe6d140d713c71ac33cc2d7cadb70c3a5f88a5"
+        "previous": "43e864f5154333184a8016a70cfe6d140d713c71ac33cc2d7cadb70c3a5f88a5",
+        "current": "89945b68fbe06f439ad35b5f04c8c1a202a4f0322895ab64ae899c2bb8be7cfb"
       }
     },
     "added_urls": [],
     "page_lastmod_changes": {
-      "https://confenge.com.br/assistencia-tecnica-pericia-trabalhista/": {
-        "previous": "2026-11-28",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/assistencia-tecnica-pericial-engenharia/": {
-        "previous": "2026-12-12",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/bid-room-licitacoes-obras/": {
-        "previous": "2026-08-19",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/compatibilizacao-projetos-engenharia/": {
-        "previous": "2026-11-28",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/diagnostico-b2g-expansao/": {
-        "previous": "2026-08-22",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/elaboracao-pgr/": {
-        "previous": "2026-09-26",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/inspecao-diagnostico-edificacoes/": {
-        "previous": "2026-12-12",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/laudo-estrutural/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/pgr-documentacao-sst-obras/": {
-        "previous": "2026-09-26",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/projeto-de-fundacoes/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/projeto-eletrico/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/projeto-estrutura-metalica/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
+      "https://confenge.com.br/ferramentas/gerador-etp/": {
+        "previous": "2026-11-26",
+        "current": "2026-12-29"
       },
       "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
+        "previous": "2026-12-28",
+        "current": "2026-12-29"
+      },
+      "https://confenge.com.br/projeto-estrutural-residencial/": {
         "previous": "2026-12-19",
-        "current": "2026-12-28"
+        "current": "2026-12-29"
       },
-      "https://confenge.com.br/projeto-hidrossanitario/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
+      "https://confenge.com.br/projetos-prontos/": {
+        "previous": "2026-12-18",
+        "current": "2026-12-29"
       },
-      "https://confenge.com.br/projeto-prevencao-incendio/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/projeto-spda/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/projetos-complementares-engenharia/": {
-        "previous": "2026-11-28",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/quantitativos-orcamento-obras/": {
-        "previous": null,
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/reforco-estrutural/": {
-        "previous": "2026-12-16",
-        "current": "2026-12-28"
-      },
-      "https://confenge.com.br/seguranca-trabalho-apoio-tecnico/": {
-        "previous": "2026-09-26",
-        "current": "2026-12-28"
+      "https://confenge.com.br/projetos-prontos/condicoes/": {
+        "previous": "2026-12-18",
+        "current": "2026-12-29"
       }
     },
     "human_review_claimed": false

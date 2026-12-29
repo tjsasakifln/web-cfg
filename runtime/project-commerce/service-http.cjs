@@ -1,9 +1,10 @@
 'use strict';
 
 const { createMercadoPago, isDefinitiveOrderRejection } = require('../tools-commerce/mercado-pago.cjs');
-const { CommerceError, check, UUID, TOKEN, SELECTION_KEYS, CHECKOUT_KEYS, sha, sameSecret, safeText,
-  readOffer, termsFor, publicPricing, quote, normalizeCheckout, loadServiceConfig } = require('./service-policy.cjs');
+const { CommerceError, check, UUID, TOKEN, sha, sameSecret, safeText, termsFor, loadServiceConfig } = require('./service-policy.cjs');
+const { PRODUCTS, productId } = require('./service-products.cjs');
 const { createServiceLedger, publicServiceOrder, providerIdValid } = require('./service-ledger.cjs');
+const { createServiceAlerts } = require('./service-alerts.cjs');
 
 const HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store',
   'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
@@ -11,19 +12,19 @@ const reply = (statusCode, value) => ({ statusCode, headers: HEADERS, body: JSON
 const header = (event, name) => Object.entries(event.headers || {}).find(([key]) => key.toLowerCase() === name)?.[1];
 const UNAVAILABLE = 'O pagamento online está temporariamente indisponível. A simulação continua disponível e você pode falar com a CONFENGE para contratar.';
 
-function body(event, keys) {
+function body(event, keys = null) {
   check(!event.isBase64Encoded && typeof event.body === 'string' && Buffer.byteLength(event.body) <= 16_384,
     'INVALID_REQUEST', 400);
   check(/^application\/json(?:;|$)/i.test(header(event, 'content-type') || ''), 'INVALID_CONTENT_TYPE', 415);
   let value; try { value = JSON.parse(event.body); } catch { check(false, 'INVALID_REQUEST', 400); }
-  check(value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).every(k => keys.includes(k)),
+  check(value && typeof value === 'object' && !Array.isArray(value) && (!keys || Object.keys(value).every(k => keys.includes(k))),
     'INVALID_REQUEST', 400);
   return value;
 }
 
-function createServiceHttp({ env = process.env, config: injected, offerLoader = readOffer,
+function createServiceHttp({ env = process.env, config: injected, offerLoader = product => PRODUCTS[product].policy.readOffer(),
   providerFactory = createMercadoPago, ledgerFactory = createServiceLedger, clock = Date.now,
-  onIncident = code => console.error(`project_service:${code}`) } = {}) {
+  alertsFactory = createServiceAlerts, onIncident = code => console.error(`project_service:${code}`) } = {}) {
   const config = () => injected || loadServiceConfig(env);
   let deps;
   const volatileLimits = new Map();
@@ -42,7 +43,8 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
     check(cfg.mode !== 'off' && cfg.configured, 'PAYMENT_UNAVAILABLE', 503);
     deps ||= { ledger: ledgerFactory({ storageRoot: cfg.storageRoot, mode: cfg.mode, clock }),
       provider: providerFactory({ accessToken: cfg.accessToken, webhookSecret: cfg.webhookSecret,
-        sellerId: cfg.sellerId, mode: cfg.mode, sandboxPayerEmail: cfg.sandboxPayerEmail }) };
+        sellerId: cfg.sellerId, mode: cfg.mode, sandboxPayerEmail: cfg.sandboxPayerEmail }),
+      alerts: cfg.mode === 'live' ? alertsFactory({ env, clock, onIncident }) : null };
     return deps;
   }
   function failure(error) {
@@ -51,12 +53,31 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
     onIncident('PAYMENT_UNAVAILABLE');
     return reply(503, { error: 'PAYMENT_UNAVAILABLE', message: UNAVAILABLE });
   }
+  // Never awaited by a payment response: the minute sweep retries what fails.
+  function alertOrder(dep, order) {
+    if (!order || !dep.alerts || !(order.paidAt || order.refundedAt || order.status === 'review' || order.requests?.length)) return Promise.resolve(null);
+    return dep.alerts.deliver(dep.ledger, order.id).catch(() => { onIncident('SALE_ALERT_FAILED'); return null; });
+  }
+  async function sweep() {
+    const cfg = config();
+    if (cfg.mode !== 'live' || !cfg.configured) return { skipped: true };
+    const dep = dependencies(cfg);
+    const stale = dep.ledger.claimStale();
+    let failed = 0;
+    for (const order of stale) {
+      try { await refresh(dep, order); } catch { failed++; onIncident('SERVICE_SWEEP_RECONCILE_FAILED'); }
+    }
+    for (const { value } of dep.ledger.orders.list()) await alertOrder(dep, value);
+    return { reconciled: stale.length - failed, failed };
+  }
   async function reconcile(dep, providerId) {
     check(providerIdValid(providerId), 'PAYMENT_MISMATCH', 422);
     await dep.provider.verifySellerEnvironment();
     const fact = await dep.provider.getOrder(providerId);
     check(fact.providerId === providerId, 'PAYMENT_MISMATCH', 422);
-    return dep.ledger.observe(fact);
+    const order = dep.ledger.observe(fact);
+    void alertOrder(dep, order);
+    return order;
   }
   async function refresh(dep, order) {
     const providerId = order.providerId || await dep.provider.findOrderId({ reference: order.id, createdAt: order.createdAt });
@@ -79,7 +100,10 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
           sameSecret(sha(sourceConfig[key]), sha(cfg[key])))) return null;
     // Pausing new purchases must not stop payment/reversal reconciliation.
     // Reuse the verified fact; do not fetch the provider's order a second time.
-    return dependencies(cfg).ledger.observe(fact);
+    const dep = dependencies(cfg);
+    const order = dep.ledger.observe(fact);
+    void alertOrder(dep, order);
+    return order;
   }
   function requireOrigin(event, cfg) {
     const origin = header(event, 'origin');
@@ -97,7 +121,14 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
         'service-status': 'GET', 'service-support': 'POST' };
       check(Object.hasOwn(methods, q.op), 'NOT_FOUND', 404);
       check(event.httpMethod === methods[q.op], 'METHOD_NOT_ALLOWED', 405);
-      const offer = offerLoader();
+      // The product comes from the query of read-only calls and from the body of
+      // purchases; anything unknown is refused before an offer is loaded.
+      if (q.op === 'service-status' || q.op === 'service-support') return await ownedOrder(event, q);
+      const input = event.httpMethod === 'POST' ? body(event) : null;
+      const productName = productId(input ? input.product : q.product);
+      check(productName, 'INVALID_REQUEST', 422);
+      const product = PRODUCTS[productName], { policy } = product;
+      const offer = offerLoader(productName);
       if (q.op === 'service-config') {
         throttle(event, 'config');
         let ready = false;
@@ -111,37 +142,40 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
             ready = true;
           }
         } catch { onIncident('CHECKOUT_READINESS_FAILED'); }
-        return reply(200, { enabled: true, purchasesEnabled: ready, pricing: publicPricing(offer), terms: termsFor(offer),
-          supplier: offer.supplier, scope: offer.scope, contactUrl: '/projetos-prontos/#contato-projetos',
+        return reply(200, { enabled: true, purchasesEnabled: ready, pricing: policy.publicPricing(offer), terms: termsFor(offer),
+          supplier: offer.supplier, ...(offer.scope ? { scope: offer.scope } : {}), ...(offer.documents ? { documents: offer.documents } : {}),
+          contactUrl: product.contactUrl,
           ...(!ready ? { message: UNAVAILABLE } : {}) });
       }
       const cfg = config();
-      if (event.httpMethod === 'POST') requireOrigin(event, cfg);
+      requireOrigin(event, cfg);
       if (q.op === 'service-quote') {
         throttle(event, 'quote');
-        return reply(200, quote(body(event, SELECTION_KEYS), offer));
+        check(Object.keys(input).every(k => policy.SELECTION_KEYS.includes(k)), 'INVALID_REQUEST', 400);
+        return reply(200, policy.quote(input, offer));
       }
       const dep = dependencies(cfg);
-      if (q.op === 'service-checkout') {
-        const ip = throttle(event, 'checkout');
-        const normalized = normalizeCheckout(body(event, CHECKOUT_KEYS));
+      const ip = throttle(event, 'checkout');
+      check(Object.keys(input).every(k => policy.CHECKOUT_KEYS.includes(k)), 'INVALID_REQUEST', 400);
+      {
+        const normalized = policy.normalizeCheckout(input);
         const existing = dep.ledger.previous(normalized);
         if (existing) return reply(existing.status === 'creating' ? 202 : 200, publicServiceOrder(existing));
         check(cfg.purchasesEnabled, 'PURCHASES_PAUSED', 503);
         check(safeText(offer.supplier.address, 20, 500), 'PAYMENT_UNAVAILABLE', 503);
-        const selection = quote(normalized.input, offer);
+        const selection = policy.quote(normalized.input, offer);
         check(normalized.input.pricingVersion === selection.pricingVersion &&
           normalized.input.termsVersion === selection.termsVersion && normalized.input.termsHash === selection.termsHash &&
           normalized.input.quoteHash === selection.quoteHash,
         'QUOTE_CHANGED', 409);
         await dep.provider.verifySellerEnvironment();
-        const { created, order } = dep.ledger.start({ ...normalized, quote: selection, offer, ip });
+        const { created, order } = dep.ledger.start({ ...normalized, quote: selection, offer, ip, product: productName });
         if (!created) return reply(order.status === 'creating' ? 202 : 200, publicServiceOrder(order));
         try {
           const fact = await dep.provider.createCheckoutOrder({ id: order.id, amountCents: order.quote.amountCents,
-            email: order.customer.email, label: `Projetos residenciais CONFENGE: ${order.quote.areaM2} m², ${order.quote.deadlineDays} dias`,
+            email: order.customer.email, label: product.label(order.quote),
             items: order.quote.items.map(item => ({ title: item.title, amountCents: item.amountCents, quantity: 1 })),
-            returnUrl: `https://confenge.com.br/projetos-prontos/?pedido=${order.id}#pedido` });
+            returnUrl: `https://confenge.com.br${product.route}?pedido=${order.id}#pedido` });
           check(fact.reference === order.id, 'PAYMENT_MISMATCH', 422);
           return reply(201, publicServiceOrder(dep.ledger.observe(fact, { creation: true })));
         } catch (error) {
@@ -153,6 +187,13 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
           return reply(202, publicServiceOrder(dep.ledger.uncertain(order.id)));
         }
       }
+    } catch (error) { return failure(error); }
+  }
+
+  async function ownedOrder(event, q) {
+      const cfg = config();
+      if (event.httpMethod === 'POST') requireOrigin(event, cfg);
+      const dep = dependencies(cfg);
       throttle(event, 'status');
       const match = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(header(event, 'authorization') || '');
       check(match && TOKEN.test(match[1]), 'ORDER_NOT_FOUND', 404);
@@ -165,12 +206,15 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
           !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(input.message), 'INVALID_REQUEST', 422);
         const result = dep.ledger.support(input.orderId.toLowerCase(), receiptHash,
           { ...input, requestId: input.requestId.toLowerCase(), message: input.message.trim() });
+        void alertOrder(dep, dep.ledger.orders.get(input.orderId.toLowerCase()));
         return reply(result.created ? 201 : 200, result.receipt);
       }
       check(UUID.test(q.id || ''), 'ORDER_NOT_FOUND', 404);
       const { order, poll } = dep.ledger.shouldPoll(q.id.toLowerCase(), receiptHash);
-      return reply(200, publicServiceOrder(poll ? await refresh(dep, order) : order));
-    } catch (error) { return failure(error); }
+      if (!poll) return reply(200, publicServiceOrder(order));
+      // A provider outage must not hide from a buyer an order already stored.
+      try { return reply(200, publicServiceOrder(await refresh(dep, order))); }
+      catch { onIncident('SERVICE_STATUS_REFRESH_FAILED'); return reply(200, publicServiceOrder(dep.ledger.orders.get(order.id))); }
   }
 
   async function webhook(event) {
@@ -187,7 +231,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       return reply(200, { received: true, matched: Boolean(order) });
     } catch (error) { return failure(error); }
   }
-  return { api, webhook, config, dependencies, reconcile, observeSharedWebhook };
+  return { api, webhook, config, dependencies, reconcile, observeSharedWebhook, sweep };
 }
 
 module.exports = { createServiceHttp, projectServiceHttp: createServiceHttp() };

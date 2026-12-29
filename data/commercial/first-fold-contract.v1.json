@@ -76,7 +76,7 @@
       "measurement": {
         "date": "2026-12-29",
         "viewport": "1366x768",
-        "finding": "H1 de y=226 a y=326; substância técnica de y=417 a y=506; ação primária inteira de y=526 a y=570 em 1366x768, e de y=571 a y=615 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=226 a y=326; substância técnica de y=417 a y=506; ação primária inteira de y=526 a y=570 em 1366x768, e de y=597 a y=641 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -107,6 +107,16 @@
         "date": "2026-12-29",
         "viewport": "1366x768",
         "finding": "H1 de y=236 a y=425; substância técnica de y=559 a y=638; ação primária inteira de y=665 a y=723 em 1366x768, e de y=598 a y=651 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/servicos/software-sob-medida-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-29",
+        "viewport": "1366x768",
+        "finding": "H1 de y=286 a y=386; substância técnica de y=402 a y=552; ação primária inteira de y=574 a y=618 em 1366x768, e de y=579 a y=623 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -441,6 +451,13 @@
           }
         },
         {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
           "route": "/entregas/",
           "primary_actions_in_fold": {
             "1366x768": 1,
@@ -691,6 +708,19 @@
             "encontrou",
             "ideia",
             "imaginou"
+          ]
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "desenvolvimento"
+          ],
+          "lead_adds": [
+            "ajusta",
+            "confenge",
+            "cria",
+            "desenhos"
           ]
         },
         {
@@ -1090,14 +1120,14 @@
         {
           "route": "/avaliacao-imoveis-urbanos/",
           "content_words": [
+            "apos",
+            "completos",
             "dias",
+            "documentos",
             "entrega",
             "fixo",
             "horas",
-            "imovel",
-            "incluidos",
-            "laudo",
-            "preco"
+            "imovel"
           ]
         },
         {
@@ -1134,6 +1164,19 @@
             "menor",
             "mercado",
             "pagar"
+          ]
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "content_words": [
+            "ajusta",
+            "confenge",
+            "cria",
+            "desenhos",
+            "empresa",
+            "engenharia",
+            "levantamento",
+            "medicao"
           ]
         },
         {

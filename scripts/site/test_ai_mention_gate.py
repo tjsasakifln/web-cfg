@@ -47,7 +47,9 @@ etc.) plus an explicit skip of robots.txt below.
 
 Legitimate individual occurrences (should be zero) go in
 `data/site/copy-exceptions.json` under rule `ai_mention`, one exact
-(rule, match, path) per entry with a written reason.
+(rule, match, path) per entry with a written reason. Founder decision,
+2026-12-29: /ferramentas/gerador-etp/ may say the tool uses AI (`ia_sigla`
+only), because there AI is part of the product, not of how the site is made.
 """
 from __future__ import annotations
 
@@ -564,6 +566,15 @@ def test_no_ai_mention_sitewide():
     assert not failures, "\n".join(failures)
 
 
+def test_etp_exception_is_route_exact():
+    """Only the acronym, only on the ETP tool page; negations stay barred there."""
+    page = "ferramentas/gerador-etp/index.html"
+    assert is_excepted(EXCEPTION_RULE, "ia_sigla", page)
+    assert not is_excepted(EXCEPTION_RULE, "ia_sigla", "ferramentas/index.html")
+    for name, _rx, _flags in _COMPILED:
+        assert name == "ia_sigla" or not is_excepted(EXCEPTION_RULE, name, page), name
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.parse_args()
@@ -578,6 +589,7 @@ def main() -> int:
         test_rewritten_copy_without_tool_mention_passes,
         test_hidden_sections_and_inline_script_prose_are_in_scope,
         test_retired_route_link_pattern_matches_href_only,
+        test_etp_exception_is_route_exact,
     ):
         test()
         print(f"OK {test.__name__}")

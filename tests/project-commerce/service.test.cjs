@@ -80,9 +80,10 @@ test('pricing is transparent, per-discipline, monotone for all supported deadlin
   assert.equal(quote({ ...selection(), deadlineDays: 90 }, offer).amountCents, 416000);
   assert.equal(quote(selection(), offer).amountCents, 447200);
   assert.equal(quote({ ...selection(), deadlineDays: 15 }, offer).amountCents, 728000);
+  assert.equal(quote({ ...selection(), deadlineDays: 5 }, offer).amountCents, 1476800);
   for (const areaM2 of [50, 50.01, 100, 100.37, 250, 282, 999.99, 1000]) {
     let previous = Infinity;
-    for (let deadlineDays = 15; deadlineDays <= 90; deadlineDays++) {
+    for (let deadlineDays = 5; deadlineDays <= 90; deadlineDays++) {
       const q = quote({ ...selection(), areaM2, deadlineDays }, offer);
       assert(Number.isSafeInteger(q.amountCents));
       assert(q.amountCents <= previous);
@@ -122,7 +123,7 @@ test('production cannot reuse a test environment token and a mismatched seller c
 test('out-of-scope inputs, price tampering, stale terms and missing consent cannot create charges', async t => {
   const s = setup(t);
   for (const alteration of [{ amountCents: 1 }, { currency: 'USD' }, { status: 'paid' },
-    { areaM2: 1000.01 }, { areaM2: 100.001 }, { deadlineDays: 14 }, { deadlineDays: 91 },
+    { areaM2: 1000.01 }, { areaM2: 100.001 }, { deadlineDays: 4 }, { deadlineDays: 91 },
     { deadlineDays: 15.5 }, { floors: 3 }, { terrain: 'steep' }, { buildingType: 'renovation' },
     { disciplines: [] }, { disciplines: ['eletrica', 'eletrica'] }, { disciplines: ['solar'] },
     { acceptedTerms: false }, { consent: false }, { termsHash: 'a'.repeat(64) }]) {

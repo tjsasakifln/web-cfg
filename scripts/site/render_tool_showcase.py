@@ -74,6 +74,18 @@ ROUTE_CSS = {
         '<link rel="stylesheet" href="/assets/tool-bundles/diagnostico-defesa-margem.css"/>'
     ),
 }
+# The first frame of a tool page must contain its hero. About 37 KB of site
+# header and navigation precede it, so on a busy main thread the parser can
+# yield after the header and Chrome paints only the logo and the menu label.
+# The hero then paints in a later frame, after the deferred and module scripts
+# have run, and the first contentful paint is no longer the largest one: the
+# simulated LCP then counts every script and fetch started before that frame
+# (2.0-2.6 s in CI against 1.05 s when the hero is in the first frame). A
+# render-blocking expectation holds the first render until the hero has been
+# parsed; it costs no request, and browsers without support ignore it.
+HERO_ID = "tool-hero"
+HERO_OPEN = '<header class="tool-page-hero">'
+HERO_EXPECT = f'<link rel="expect" href="#{HERO_ID}" blocking="render"/>'
 ID = re.compile(r"[a-z][a-z0-9-]*\Z")
 PATH = re.compile(r"/(?:[a-z0-9-]+/)+(?:[a-z0-9-]+\.html)?(?:#[a-z0-9-]+)?\Z")
 ART = {
@@ -282,7 +294,21 @@ def marker(html: str, key: str, value: str, anchor: str, *, before: bool = True)
     return html.replace(anchor, f"{block}\n{anchor}" if before else f"{anchor}\n{block}", 1)
 
 
-def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: str, index: bool = True) -> str:
+def hero_first_frame(html: str) -> tuple[str, bool]:
+    """Give the tool hero its anchor; report whether the page has one."""
+    main = html.index("<main")
+    hero = html.find(HERO_OPEN.replace(">", f' id="{HERO_ID}">'), main)
+    if hero < 0:
+        if html.count(HERO_OPEN) != 1 or html.index(HERO_OPEN) < main:
+            return html, False
+        html = html.replace(HERO_OPEN, HERO_OPEN.replace(">", f' id="{HERO_ID}">'), 1)
+    if len(re.findall(r'\bid="' + HERO_ID + '"', html)) != 1:
+        raise ValueError(f"Ambiguous #{HERO_ID} anchor")
+    return html, True
+
+
+def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: str, index: bool = True,
+             expect_hero: bool = False) -> str:
     head, rest = html.split("</head>", 1)
     if "<!-- tool-showcase:head -->" not in head:
         head = re.sub(
@@ -306,6 +332,8 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
         css += '\n<link rel="stylesheet" href="/assets/engineering-software.css"/>'
     js = JS.replace("showcase.mjs", "showcase.mjs?v=software20261229") if path in {HUB, "/cad/", "/bim/"} else JS
     tags += [meta_tags(path, title, desc, key), css, js]
+    if expect_hero:
+        tags.append(HERO_EXPECT)
     return marker(head + "</head>", "head", "\n".join(tags), "</head>") + rest
 
 
@@ -478,7 +506,9 @@ def catalogue(html: str, data: dict) -> str:
 def tool_page(html: str, item: dict, by_id: dict, updated: str) -> str:
     path, key, page = item["href"], item["id"], item["page"]
     updated = page.get("updated", updated)
-    html = set_head(html, path, page["title"], page["desc"], key, updated=updated, index=page.get("index", True))
+    html, has_hero = hero_first_frame(html)
+    html = set_head(html, path, page["title"], page["desc"], key, updated=updated, index=page.get("index", True),
+                    expect_hero=has_hero)
     # Align the schema for this public tool page, not the dates of its
     # underlying example, evidence or reference material.
     def sync_date(block: re.Match) -> str:

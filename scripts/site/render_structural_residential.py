@@ -47,7 +47,7 @@ FORM_ID = "formulario-contato"
 TABLE_AREAS = (70, 100, 120, 150, 200, 250, 300)
 CALC_AREA = 150
 CALC_DAYS = 60
-TABLE_DAYS = (90, 60, 30, 15)
+TABLE_DAYS = (90, 60, 30, 15, 5)
 # The next-state contract (render_cta_form_next_state.mjs) owns the form hints and
 # this mark; the strings below repeat its canonical output so both --check agree.
 OPTIONAL = ' <span class="optional-mark">opcional</span>'

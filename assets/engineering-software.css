@@ -34,6 +34,8 @@
 .es-scope .es-actions { margin-top: auto; }
 .es-scope--start { background: #f1f6fb; }
 .es-scope--start .es-actions { margin-top: .5rem; }
+.es-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; margin-block: 0 .65rem; }
+.es-price strong { font-size: 1.75rem; line-height: 1.2; }
 .es-copy-width { max-width: min(100%, 76ch); }
 .es-steps, .es-list, .es-tool-links { padding-inline-start: 1.45rem; }
 .es-steps { list-style: decimal; max-width: 73ch; }

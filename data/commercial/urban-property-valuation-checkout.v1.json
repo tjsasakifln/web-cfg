@@ -1,0 +1,60 @@
+{
+  "schema": "confenge.valuation-service-offer/1",
+  "version": "2026-12-29-v1",
+  "currency": "BRL",
+  "authorization": {
+    "state": "EXECUTE_NOW",
+    "date": "2026-12-29",
+    "reference": "Decisão do fundador de 29/12/2026: laudo de avaliação comprado online de ponta a ponta, com pagamento pelo Mercado Pago, em todo o Brasil. Preços da decisão FD-20261229-AVALIACAO-IMOBILIARIA-24H.",
+    "publicPrices": true,
+    "checkout": true,
+    "marginValidated": false
+  },
+  "options": [
+    {
+      "id": "standard",
+      "title": "Laudo de avaliação com ART em 10 dias úteis",
+      "label": "10 dias úteis",
+      "amountCents": 89900
+    },
+    {
+      "id": "express",
+      "title": "Laudo de avaliação com ART em 24 horas",
+      "label": "24 horas",
+      "amountCents": 179800
+    }
+  ],
+  "propertyTypes": {
+    "casa": "Casa",
+    "apartamento": "Apartamento",
+    "comercial": "Imóvel comercial ou galpão",
+    "terreno": "Terreno urbano"
+  },
+  "purposes": {
+    "venda": "Compra, venda ou negociação",
+    "inventario": "Inventário, partilha ou divórcio",
+    "judicial": "Processo judicial ou desapropriação",
+    "garantia": "Garantia ou financiamento",
+    "outra": "Outra finalidade"
+  },
+  "documents": [
+    "Matrícula atualizada do imóvel ou o documento que você tiver da propriedade.",
+    "Carnê do IPTU ou cadastro municipal.",
+    "Planta, se houver.",
+    "Fotos atuais da fachada e de cada ambiente, ou do terreno.",
+    "Exigência do cartório, do juízo ou do banco e a data de referência, quando houver."
+  ],
+  "supplier": {
+    "legalName": "Confenge Serviços de Desenhos Técnicos Ltda",
+    "registration": "52.407.089/0001-09",
+    "email": "tiago.sasaki@confenge.com.br",
+    "phone": "+5548988344559",
+    "address": "Avenida Prefeito Osmar Cunha, 416, sala 1108, Centro, Florianópolis/SC, CEP 88015-100",
+    "serviceLocation": "Atendimento online ou no local do cliente, mediante agendamento."
+  },
+  "terms": {
+    "version": "2026-12-29-v1",
+    "url": "/avaliacao-imoveis-urbanos/",
+    "text": "CONDIÇÕES DA CONTRATAÇÃO DO LAUDO DE AVALIAÇÃO\n\n1. Objeto. Elaboração de um laudo de avaliação de um imóvel urbano situado no Brasil, conforme a ABNT NBR 14653, com Anotação de Responsabilidade Técnica (ART) emitida por profissional com atribuição para o serviço. O laudo e a ART são entregues em PDF. O preço inclui laudo e ART. Avaliação de imóvel rural e avaliação em massa requerem proposta própria.\n\n2. Documentos. A lista de documentos aparece na página logo após a confirmação do pagamento. O cliente envia os documentos pelo canal indicado no pedido, com o número do pedido. A CONFENGE confere cada envio em até um dia útil e confirma por escrito o início do prazo, com data e hora, ou aponta de forma específica o que falta.\n\n3. Vistoria. A forma de conhecer o imóvel é definida pelo responsável técnico conforme o tipo de imóvel, a finalidade e a norma. Quando for necessária vistoria no local, a data é combinada com o cliente. Se houver custo de deslocamento, a CONFENGE informa o valor antes de iniciar, e o cliente pode aceitar ou cancelar com devolução integral. Se não houver acesso ao imóvel, o responsável técnico informa se a avaliação é possível e quais condições constarão no laudo.\n\n4. Prazo. Na opção de 10 dias úteis, o prazo conta a partir do início confirmado. Na opção de 24 horas, são 24 horas corridas a partir da confirmação de que os documentos estão completos e a vistoria, quando necessária, foi realizada. A contagem é suspensa somente enquanto a CONFENGE aguarda documento, acesso ou resposta do cliente, com aviso por escrito.\n\n5. Atraso na opção de 24 horas. Se o laudo sair depois das 24 horas contadas conforme a cláusula 4, por responsabilidade da CONFENGE, ela devolve a diferença entre as duas opções de prazo. O laudo passa então a custar o preço da opção de 10 dias úteis. O cliente mantém os demais direitos legais.\n\n6. Verificação inicial. Se o imóvel não se enquadrar nestas condições, se o destinatário exigir profissional ou documento que a CONFENGE não possa atender, ou se não houver condições técnicas de avaliar, a CONFENGE informa o cliente antes de iniciar o laudo e devolve o valor integral, salvo se o cliente aceitar uma nova proposta.\n\n7. Resultado. O valor do imóvel decorre dos dados de mercado e do método técnico, e não é combinado com o cliente. O laudo se refere à data de referência e à finalidade indicadas. A aceitação por cartório, juízo, banco ou outro destinatário depende das regras de cada um. Correção de erro do laudo é feita sem custo.\n\n8. Preço e pagamento. O valor exibido antes do pagamento é o valor total. O pagamento é feito no ambiente do Mercado Pago, conforme os meios que ele disponibilizar. Eventual parcelamento e seus custos devem ser conferidos no Mercado Pago. O pedido é confirmado após consulta do servidor ao provedor.\n\n9. Cancelamento. O consumidor pode desistir da contratação no prazo de sete dias, nos termos do Código de Defesa do Consumidor, pelo canal de atendimento ou pela função de solicitação do pedido, sem motivo obrigatório. A solicitação gera protocolo, e a CONFENGE pede ao Mercado Pago a devolução integral. O estorno aparece no pedido quando o Mercado Pago o confirma. Permanecem preservados os demais direitos legais.\n\n10. Dados. Os dados e documentos são usados para executar o serviço, prestar atendimento e cumprir obrigações legais, conforme a Política de Privacidade da CONFENGE."
+  }
+}

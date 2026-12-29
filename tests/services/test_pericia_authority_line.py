@@ -113,10 +113,15 @@ def test_hero_names_coordinator_registered_credentials_and_reply_time(route: str
         assert inner in allowed, (route, cid, inner)
         assert f"/{route}/" in claims[cid]["projection_surfaces"], (route, cid)
     # Reply time: in the hero, beside the action, and again in the contact block.
-    assert "Retorno em até 2 dias úteis" in opening
+    # The valuation report is bought online: the first screen states how fast the
+    # documents of a paid order are checked, not the reply time of a proposal.
+    if route == "avaliacao-imoveis-urbanos":
+        assert "Conferimos cada envio em até um dia útil" in opening
+    else:
+        assert "Retorno em até 2 dias úteis" in opening
     assert opening.index('class="svc-open__actions"') < opening.index('class="svc-open__response"')
     contact = document.split('data-section-archetype="cta_formal"', 1)[1].split("</section>", 1)[0]
-    assert "Retorno em até 2 dias úteis." in contact
+    assert "etorno em até 2 dias úteis." in contact
 
 
 def test_reply_time_matches_the_thank_you_page() -> None:
@@ -124,7 +129,9 @@ def test_reply_time_matches_the_thank_you_page() -> None:
     assert "retorno em até 2 dias úteis" in thanks
     data = json.loads((ROOT / "data/services/institutional-service-pages.v1.json").read_text(encoding="utf-8"))
     for page in data["pages"]:
-        if page["route"] in ROUTES:
+        if page["route"] == "avaliacao-imoveis-urbanos":
+            assert "retorno em até 2 dias úteis" in page["response_note_short"]
+        elif page["route"] in ROUTES:
             assert page["response_note"].startswith("Retorno em até 2 dias úteis "), page["route"]
             assert page["response_note_short"] == "Retorno em até 2 dias úteis."
 
