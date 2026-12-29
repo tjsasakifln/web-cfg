@@ -35,6 +35,9 @@ def test_offer_authorization_is_exact_route_and_does_not_activate_checkout():
     assert record["published_price"]["amount_cents"] == 89900
     assert record["published_price"]["currency"] == "BRL"
     assert record["delivery"]["business_days"] == 10
+    express = record["express_delivery"]
+    assert express["amount_cents"] == 2 * record["published_price"]["amount_cents"] == 179800
+    assert express["hours"] == 24
     assert (ROOT / record["founder_decision"]["record"]).is_file()
     registry = json_file("data/organic/public-family-registry.json")
     family = next(f for f in registry["families"] if ROUTE in f["match"].get("routes", []))
@@ -49,11 +52,14 @@ def test_first_fold_terms_and_both_primary_agenda_links():
     landing = page(ROUTE)
     hero = landing.split('class="svc-open"', 1)[1].split("</section>", 1)[0]
     visible = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", hero)))
-    for phrase in ("R$ 899 por imóvel", "laudo e ART incluídos", "10 dias úteis", "todo o Brasil",
+    for phrase in ("R$ 899 por imóvel", "laudo e ART incluídos", "10 dias úteis", "24 horas por R$ 1.798", "todo o Brasil",
                    "disponibilidade da agenda pelo WhatsApp", "documentos necessários"):
         assert phrase in visible, phrase
     assert "R$ 599" not in landing
-    assert "{{price}}" not in landing and "{{business_days}}" not in landing
+    assert "{{" not in landing
+    # A promessa de 24 horas nunca aparece sem o marco que inicia a contagem.
+    start = "As 24 horas contam a partir da confirmação da agenda, dos documentos completos e da vistoria realizada, quando ela for necessária."
+    assert landing.count(start) >= 3
     assert "O prazo começa na data de início confirmada, após o recebimento dos documentos necessários." in landing
     assert not re.search(r"a partir de R\$|ART quando aplicável ao ato|comprar agora|pagar agora", landing, re.I)
     contact = landing.split('id="contato-avaliacao-imoveis-urbanos"', 1)[1]
