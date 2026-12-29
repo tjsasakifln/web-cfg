@@ -1,9 +1,9 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "3aa7700006152bf3dbd611c087cb6fec0c33c2c3",
-  "recaptured_at": "2026-12-29T03:44:06Z",
-  "recapture_reason": "Entrega do laudo de avaliação em 24 horas (decisão do fundador de 29/12/2026): o lastmod de /avaliacao-imoveis-urbanos/ passa a 2026-12-29 no sitemap.xml e o sitemap-index.xml acompanha a data máxima. O conjunto e a ordem das URLs não mudam e nenhum pilar protegido é alterado.",
+  "baseline_commit": "8b9b95add4d6cd8b86cf4c38e7d6e93a7203a0ff",
+  "recaptured_at": "2026-12-29T04:22:05Z",
+  "recapture_reason": "Compra online do laudo e projetos a partir de 5 dias (decisões do fundador de 29/12/2026): o lastmod das páginas alteradas passa a 2026-12-29 no sitemap.xml. O conjunto e a ordem das URLs não mudam e nenhum pilar protegido é alterado.",
   "html_mutation": false,
   "pillars": {
     "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
@@ -25,14 +25,14 @@
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
     "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
-    "sitemap.xml": "bf578fec4ba6119719e07b0713f37e8c0ddef8eb8aecd2976d3a716911a66e47",
+    "sitemap.xml": "5f32f0cf318b7b2a8a4711b43da7a00ddbc85892938294d96a7a4be2ed1ebbba",
     "sitemap.txt": "0dd84b9d19b0d0990704f61659c3a02a39cedc20ad9d493cf136e33de32b4446",
     "sitemap-index.xml": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
     "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
     "js/modules/analytics.js": "9f56631c8501a7654a5fe116b5414694ff6f761dfa3ff337d3d17ac91666a877"
   },
-  "previous_baseline_commit": "a70c2d8754c79a02c33a59e54f67f1f674d3d06c",
+  "previous_baseline_commit": "3aa7700006152bf3dbd611c087cb6fec0c33c2c3",
   "recapture_history": [
     {
       "baseline_commit": "906fedbd6ae3878e8e08927ac32e17fae142db28",
@@ -6725,12 +6725,76 @@
         ],
         "human_review_claimed": false
       }
+    },
+    {
+      "schema": "bofu_frozen_hashes/v1",
+      "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
+      "baseline_commit": "3aa7700006152bf3dbd611c087cb6fec0c33c2c3",
+      "recaptured_at": "2026-12-29T03:44:06Z",
+      "recapture_reason": "Entrega do laudo de avaliação em 24 horas (decisão do fundador de 29/12/2026): o lastmod de /avaliacao-imoveis-urbanos/ passa a 2026-12-29 no sitemap.xml e o sitemap-index.xml acompanha a data máxima. O conjunto e a ordem das URLs não mudam e nenhum pilar protegido é alterado.",
+      "html_mutation": false,
+      "pillars": {
+        "aditivos-obras-publicas": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa"
+      },
+      "forbidden": {
+        "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
+        "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
+        "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
+        "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
+        "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
+        "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
+        "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
+        "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
+        "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
+        "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
+        "robots.txt": "ffcdc89923816d81198b6d4690f50278de057fbec422b22da2db1b1f72d03e94",
+        "sitemap.xml": "bf578fec4ba6119719e07b0713f37e8c0ddef8eb8aecd2976d3a716911a66e47",
+        "sitemap.txt": "0dd84b9d19b0d0990704f61659c3a02a39cedc20ad9d493cf136e33de32b4446",
+        "sitemap-index.xml": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
+        "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
+        "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
+        "js/modules/analytics.js": "9f56631c8501a7654a5fe116b5414694ff6f761dfa3ff337d3d17ac91666a877"
+      },
+      "previous_baseline_commit": "a70c2d8754c79a02c33a59e54f67f1f674d3d06c",
+      "recapture_evidence": {
+        "kind": "avaliacao-24h-lastmod",
+        "base_commit": "99bcb282d8831b46ed38cd45f17020a2812b1fca",
+        "source_commit": "3aa7700006152bf3dbd611c087cb6fec0c33c2c3",
+        "decision_record": "docs/seo/2026-12-10-avaliacao-imobiliaria.md",
+        "changed_protected_paths": [
+          "sitemap.xml",
+          "sitemap-index.xml"
+        ],
+        "changed_protected_hashes": {
+          "sitemap.xml": {
+            "previous": "6398c93b0337793107b8ce2ad0e5bd185093851b73a0f26b81d71de1140bceb1",
+            "current": "bf578fec4ba6119719e07b0713f37e8c0ddef8eb8aecd2976d3a716911a66e47"
+          },
+          "sitemap-index.xml": {
+            "previous": "f4a117ac85eb90a6e1103ebc156280aa15d09b3fb8938cd714b28a85f747a4cf",
+            "current": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053"
+          }
+        },
+        "added_urls": [],
+        "page_lastmod_changes": {
+          "https://confenge.com.br/avaliacao-imoveis-urbanos/": {
+            "previous": "2026-12-10",
+            "current": "2026-12-29"
+          }
+        },
+        "human_review_claimed": false
+      }
     }
   ],
   "recapture_evidence": {
-    "kind": "avaliacao-24h-lastmod",
+    "kind": "compra-online-e-5-dias-lastmod",
     "base_commit": "99bcb282d8831b46ed38cd45f17020a2812b1fca",
-    "source_commit": "3aa7700006152bf3dbd611c087cb6fec0c33c2c3",
+    "source_commit": "8b9b95add4d6cd8b86cf4c38e7d6e93a7203a0ff",
     "decision_record": "docs/seo/2026-12-10-avaliacao-imobiliaria.md",
     "changed_protected_paths": [
       "sitemap.xml",
@@ -6738,18 +6802,30 @@
     ],
     "changed_protected_hashes": {
       "sitemap.xml": {
-        "previous": "6398c93b0337793107b8ce2ad0e5bd185093851b73a0f26b81d71de1140bceb1",
-        "current": "bf578fec4ba6119719e07b0713f37e8c0ddef8eb8aecd2976d3a716911a66e47"
+        "previous": "bf578fec4ba6119719e07b0713f37e8c0ddef8eb8aecd2976d3a716911a66e47",
+        "current": "5f32f0cf318b7b2a8a4711b43da7a00ddbc85892938294d96a7a4be2ed1ebbba"
       },
       "sitemap-index.xml": {
-        "previous": "f4a117ac85eb90a6e1103ebc156280aa15d09b3fb8938cd714b28a85f747a4cf",
+        "previous": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053",
         "current": "6cf078cff1f1b2a9d770b2d97024f45990131733587d4c26f55d24e3a2898053"
       }
     },
     "added_urls": [],
     "page_lastmod_changes": {
-      "https://confenge.com.br/avaliacao-imoveis-urbanos/": {
-        "previous": "2026-12-10",
+      "https://confenge.com.br/projetos-prontos/": {
+        "previous": "2026-12-18",
+        "current": "2026-12-29"
+      },
+      "https://confenge.com.br/projetos-prontos/condicoes/": {
+        "previous": "2026-12-18",
+        "current": "2026-12-29"
+      },
+      "https://confenge.com.br/projeto-estrutural-residencial/": {
+        "previous": "2026-12-19",
+        "current": "2026-12-29"
+      },
+      "https://confenge.com.br/projeto-estrutural-concreto-armado/": {
+        "previous": "2026-12-19",
         "current": "2026-12-29"
       }
     },
