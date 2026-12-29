@@ -237,6 +237,7 @@
       "schema_version": "1.0.0",
       "producers": [
         "assets/js/market-answer.js",
+        "assets/js/offer-exposure.mjs",
         "ferramentas/diagnostico-defesa-margem/index.html",
         "js/modules/nav.js"
       ],
