@@ -81,7 +81,17 @@ html.cad-page-locked { overflow:hidden; overscroll-behavior:none; }
 #cad-editor.cad-working .cad-foot { padding-block:.3rem; }
 #cad-editor.cad-working .cad-issue { display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; padding-block:0; }
 #cad-editor.cad-working .cad-help { margin-block:0; }
-@media (min-width:1024px) and (min-height:501px) {
+/* Below 1240px one row leaves no width for the file name: name on top, commands below. */
+@media (min-width:661px) and (max-width:1239px) and (min-height:501px) {
+  #cad-editor.cad-working .cad-bar { gap:.35rem 1.25rem; }
+  #cad-editor.cad-working .cad-doc { flex:1 1 0; }
+  #cad-editor.cad-working .cad-doc-text { display:flex; flex:1 1 0; align-items:baseline; gap:.75rem; }
+  #cad-editor.cad-working .cad-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  #cad-editor.cad-working .cad-caption { flex:none; }
+  #cad-editor.cad-working [data-page] { order:0; }
+  #cad-editor.cad-working .cad-actions { flex:1 0 100%; }
+}
+@media (min-width:1240px) and (min-height:501px) {
   #cad-editor.cad-working .cad-bar, #cad-editor.cad-working .cad-actions { flex-wrap:nowrap; }
   #cad-editor.cad-working .cad-doc { flex:0 1 auto; }
   #cad-editor.cad-working .cad-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
