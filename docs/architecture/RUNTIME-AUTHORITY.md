@@ -14,10 +14,19 @@ verified controller bundle with `--operation rollback --rollback-target`, as
 documented in `deploy/netcup/README.md`; stored incoming bundles remain the
 recovery source after CI artifact expiration.
 
+Promotion-order clarification (2026-12-29): a qualified release no longer has
+to be the tip of `main` when it is promoted. It must still belong to the history
+of `main`, descend from the release serving visitors and contain nothing new
+that `main` has already reverted. Production therefore moves only forward and
+may trail `main` while the next release qualifies. The tip stays promotable
+whatever is live, as the recovery path. `deploy/netcup/promotion_order.py`
+enforces this before the swap, after it and after public acceptance.
+
 Observed 2026-08-29: `https://confenge.com.br/` is proxied through Cloudflare
 and serves `Server: cloudflare` while preserving
 `X-Confenge-Host-Architecture-Version: confenge-nginx-node/v2` from the Netcup
-origin. `/.well-known/build-info.json` must match `origin/main`. Public apex and
+origin. `/.well-known/build-info.json` must match `origin/main` once its release
+finishes, and otherwise name an earlier commit of `main`. Public apex and
 `www` A answers are dynamic Cloudflare anycast addresses and must remain within
 the published Cloudflare address ranges. The authoritative origin address is
 private release configuration. Cloudflare is the public edge;

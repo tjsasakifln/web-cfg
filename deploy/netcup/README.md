@@ -24,6 +24,14 @@ site gates, immutable package, stage verification and atomic promotion. Manual
 diagnosis and recovery, and require the exact observed `main` SHA to prevent a
 moving-branch race.
 
+A release takes about two hours, so `main` may advance while it runs. That no
+longer discards it: `promotion_order.py` promotes a qualified release that is
+still in the history of `main`, descends from the live release and contains
+nothing new that `main` has reverted. The newest merge waits in the queue and
+follows with its own release; intermediate merges in the queue are superseded
+by it. To stop a release that is already running, cancel its run or revert the
+change on `main`.
+
 Stage (`stage_verify`) still does not swap `current`. Promotion remains behind
 the GitHub environment `netcup-production` and
 `NETCUP_CUTOVER_AUTHORIZED=CONFENGE_NETCUP_CUTOVER_APPROVED`. This README does

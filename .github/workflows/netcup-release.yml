@@ -558,10 +558,20 @@ jobs:
             --bundle-digest="$bundle_digest" \
             --record="qualification/build/reports/release-qualification-$RELEASE_SHA.json" \
             --run-id="$GITHUB_RUN_ID"
+      - name: Refuse a release that is out of order
+        # Its own step, so a refusal is reported as one: nothing was swapped,
+        # and the recovery steps below have nothing to restore.
+        id: promotion_order
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+          EXPECTED_CURRENT: ${{ needs.stage.outputs.expected_current }}
+        run: |
+          set -euo pipefail
+          python3 deploy/netcup/promotion_order.py \
+            --candidate "$RELEASE_SHA" --live "$EXPECTED_CURRENT"
       - name: Atomic promote and live identity confirmation
         id: atomic_promote
         env:
-          GH_TOKEN: ${{ github.token }}
           PORTAL_SETUP: ${{ secrets.CONFENGE_PORTAL_SETUP }}
           ETP_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NETCUP_DEPLOY_HOST: ${{ secrets.NETCUP_DEPLOY_HOST }}
@@ -571,13 +581,6 @@ jobs:
           EXPECTED_CURRENT: ${{ needs.stage.outputs.expected_current }}
         run: |
           set -euo pipefail
-          current_main_sha="$(
-            gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha
-          )"
-          if [ "$current_main_sha" != "$RELEASE_SHA" ]; then
-            echo "NETCUP_PROMOTE_BLOCKED: release SHA is no longer the tip of main" >&2
-            exit 1
-          fi
           ssh_options=(
             -o BatchMode=yes
             -o IdentitiesOnly=yes
@@ -621,11 +624,9 @@ jobs:
             --bundle-directory "dist/netcup/$RELEASE_SHA" --sha "$RELEASE_SHA" \
             --target "$target" "${controller_ssh[@]}" --operation promote \
             --expected-current "$EXPECTED_CURRENT"
-          promoted_main_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
-          if [ "$promoted_main_sha" != "$RELEASE_SHA" ]; then
-            echo "NETCUP_PROMOTE_SUPERSEDED: main advanced during promotion; restoring predecessor" >&2
-            exit 1
-          fi
+          # main may have advanced; it may not have withdrawn this release.
+          python3 deploy/netcup/promotion_order.py \
+            --candidate "$RELEASE_SHA" --live "$EXPECTED_CURRENT"
           ssh "${ssh_options[@]}" "$target" "tail -n 1 /opt/confenge-web/evidence/deploy.ndjson"
 
       - name: Reconcile every served HTML against the exact artifact
@@ -700,18 +701,15 @@ jobs:
           PY
             exit "$probe_status"
           fi
-      - name: Confirm accepted release still matches main
+      - name: Confirm main did not withdraw the accepted release
         id: accepted_matches_main
         env:
-          GH_TOKEN: ${{ github.token }}
           RELEASE_SHA: ${{ github.sha }}
+          EXPECTED_CURRENT: ${{ needs.stage.outputs.expected_current }}
         run: |
           set -euo pipefail
-          accepted_main_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
-          if [ "$accepted_main_sha" != "$RELEASE_SHA" ]; then
-            echo "NETCUP_ACCEPTANCE_SUPERSEDED: main advanced during public verification; restoring predecessor" >&2
-            exit 1
-          fi
+          python3 deploy/netcup/promotion_order.py \
+            --candidate "$RELEASE_SHA" --live "$EXPECTED_CURRENT"
       - name: Name the acceptance terminal state
         # Fail-closed is preserved: a measured failure and inconclusive evidence
         # both still restore the predecessor. What this step adds is that the
@@ -784,7 +782,7 @@ jobs:
           fi
           echo "NETCUP_EVIDENCE_COMPLETE"
       - name: Store mandatory post-promote evidence
-        if: always()
+        if: always() && steps.atomic_promote.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: netcup-runtime-acceptance-${{ github.sha }}-${{ github.run_attempt }}
@@ -821,6 +819,10 @@ jobs:
           )
           target="$NETCUP_DEPLOY_USER@$NETCUP_DEPLOY_HOST"
           current_link="$(ssh "${ssh_options[@]}" "$target" "readlink /opt/confenge-web/current")"
+          if [ "${current_link##*/}" = "$PREVIOUS_SHA" ]; then
+            echo "NETCUP_ROLLBACK_NOT_NEEDED: the predecessor is still serving visitors"
+            exit 0
+          fi
           if [ "$current_link" != "releases/$RELEASE_SHA" ] && [ "$current_link" != "/opt/confenge-web/releases/$RELEASE_SHA" ]; then
             echo "NETCUP_ROLLBACK_BLOCKED: another release is current; refusing to replace it" >&2
             exit 1
@@ -845,7 +847,7 @@ jobs:
         #
         # Recovery therefore also requires a MATERIAL failure: the promotion
         # itself, the served-HTML reconciliation, the runtime acceptance, or the
-        # final main-tip check. This is strictly fail-closed — every one of those
+        # final main-order check. This is strictly fail-closed — every one of those
         # must have SUCCEEDED for recovery to be skipped, so an inconclusive or
         # skipped material step still restores the predecessor.
         if: >-
@@ -871,6 +873,10 @@ jobs:
           )
           target="$NETCUP_DEPLOY_USER@$NETCUP_DEPLOY_HOST"
           current_link="$(ssh "${ssh_options[@]}" "$target" "readlink /opt/confenge-web/current")"
+          if [ "${current_link##*/}" = "$PREVIOUS_SHA" ]; then
+            echo "NETCUP_ROLLBACK_NOT_NEEDED: the predecessor is still serving visitors"
+            exit 0
+          fi
           if [ "$current_link" != "releases/$RELEASE_SHA" ] && [ "$current_link" != "/opt/confenge-web/releases/$RELEASE_SHA" ]; then
             echo "NETCUP_ROLLBACK_BLOCKED: another release is current; refusing to replace it" >&2
             exit 1
