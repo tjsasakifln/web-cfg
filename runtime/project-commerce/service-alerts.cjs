@@ -37,8 +37,10 @@ function expectedAlerts(order, now) {
   if (order.paidAt && now - order.paidAt < WINDOW_MS) {
     alerts.push('paid');
     if (order.status === 'paid' && describe(order).urgent && now - order.paidAt >= REMINDER_MS) alerts.push('reminder');
-    if (order.status === 'review') alerts.push('review');
   }
+  // Money may have arrived in any order the provider puts on hold, even when it
+  // was never confirmed as paid.
+  if (order.status === 'review' && order.providerId && now - (order.paidAt || order.createdAt) < WINDOW_MS) alerts.push('review');
   if (order.refundedAt && now - order.refundedAt < WINDOW_MS) alerts.push('refunded');
   for (const r of order.requests || []) if (now - r.createdAt < WINDOW_MS) alerts.push(`request:${r.id}`);
   return alerts;

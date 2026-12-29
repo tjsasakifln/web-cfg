@@ -648,6 +648,8 @@ def render_contact(page: dict, document: str) -> str:
             f'<time datetime="{esc(page["last_material_change"])}">'
             f'{esc(page["last_material_change_label"])}</time>.</p>'
         )
+    prep_for, prep_help = (("o atendimento", "no atendimento") if (page.get("public_offer") or {}).get("buyable")
+                           else ("a proposta", "a preparar a proposta"))
     boundary = esc(contact["boundary"])
     privacy_label = "Política de Privacidade"
     if privacy_label in contact["boundary"]:
@@ -660,7 +662,7 @@ def render_contact(page: dict, document: str) -> str:
     return f'''<section aria-labelledby="contact-title" class="sec sec--dark" data-journey="{esc(page['journey'])}" data-section-archetype="cta_formal" id="{esc(contact_id)}">
 <div class="container"><div class="capture-grid">
 <div><span class="t-kicker">Próximo passo</span><h2 class="t-editorial" id="contact-title">{esc(contact['title'])}</h2><p data-form-value>{esc(contact['intro'])}</p>{render_response_note(page, short=True)}<h3>Fale com a CONFENGE</h3>{channels}{calm}{revision}</div>
-<aside aria-label="Informações para a proposta"><h3>Informações que ajudam a preparar a proposta</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{boundary}</p></aside>
+<aside aria-label="Informações para {prep_for}"><h3>Informações que ajudam {prep_help}</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{boundary}</p></aside>
 </div></div>
 </section>'''
 

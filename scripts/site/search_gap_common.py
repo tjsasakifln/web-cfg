@@ -37,7 +37,6 @@ def whatsapp_line(subject: str) -> str:
     return f'Para conversar sobre {subject}, <a href="{WHATSAPP}">fale com a CONFENGE pelo WhatsApp</a>.'
 
 
-def valuation_agenda_link(source: str, cta_id: str) -> str:
-    text = f"Olá, CONFENGE. Quero confirmar a agenda da avaliação de um imóvel urbano. Tipo de imóvel: ___. Município/UF: ___. Finalidade: ___. Li https://confenge.com.br{source}"
-    return (f'<a href="{WHATSAPP}?text={quote(text, safe="")}" data-cta-id="{cta_id}" '
-            'data-cta-position="article_body">confirme a agenda pelo WhatsApp</a>')
+def valuation_purchase_link(cta_id: str) -> str:
+    return ('<a href="/avaliacao-imoveis-urbanos/#comprar" data-event-name="cta_click" '
+            f'data-cta-id="{cta_id}" data-cta-position="article_body">Compre online</a>')

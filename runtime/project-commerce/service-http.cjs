@@ -55,7 +55,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
   }
   // Never awaited by a payment response: the minute sweep retries what fails.
   function alertOrder(dep, order) {
-    if (!order || !dep.alerts || !(order.paidAt || order.refundedAt || order.requests?.length)) return Promise.resolve(null);
+    if (!order || !dep.alerts || !(order.paidAt || order.refundedAt || order.status === 'review' || order.requests?.length)) return Promise.resolve(null);
     return dep.alerts.deliver(dep.ledger, order.id).catch(() => { onIncident('SALE_ALERT_FAILED'); return null; });
   }
   async function sweep() {
@@ -211,7 +211,10 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       }
       check(UUID.test(q.id || ''), 'ORDER_NOT_FOUND', 404);
       const { order, poll } = dep.ledger.shouldPoll(q.id.toLowerCase(), receiptHash);
-      return reply(200, publicServiceOrder(poll ? await refresh(dep, order) : order));
+      if (!poll) return reply(200, publicServiceOrder(order));
+      // A provider outage must not hide from a buyer an order already stored.
+      try { return reply(200, publicServiceOrder(await refresh(dep, order))); }
+      catch { onIncident('SERVICE_STATUS_REFRESH_FAILED'); return reply(200, publicServiceOrder(dep.ledger.orders.get(order.id))); }
   }
 
   async function webhook(event) {

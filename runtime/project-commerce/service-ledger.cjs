@@ -24,6 +24,13 @@ function publicServiceOrder(order) {
             'Pedido registrado. O pagamento ainda precisa ser confirmado pelo Mercado Pago.' };
 }
 
+function paymentLink(value) {
+  let url; try { url = new URL(value); } catch {}
+  check(url && url.protocol === 'https:' && url.host === 'www.mercadopago.com.br' &&
+    url.pathname.startsWith('/checkout/') && !url.username && !url.password, 'PAYMENT_MISMATCH', 422);
+  return url.href;
+}
+
 function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: injected } = {}) {
   const backend = injected || new HostFileBackend(storageRoot);
   const orders = backend.namespace(`project-services-${mode}`);
@@ -116,7 +123,13 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
         'PAYMENT_MISMATCH', 422);
       // A webhook can finish before the original POST returns. A creation
       // response must never overwrite the state independently fetched by GET.
-      if (creation && old.providerId) return old;
+      // It only supplies the payment link, which the webhook may not carry.
+      if (creation && old.providerId) {
+        if (old.checkoutUrl || !fact.checkoutUrl) return old;
+        const linked = { ...old, checkoutUrl: paymentLink(fact.checkoutUrl) };
+        orders._putUnlocked(old.id, linked);
+        return linked;
+      }
       if (fact.providerUpdatedAt !== undefined) check(Number.isFinite(fact.providerUpdatedAt), 'PAYMENT_MISMATCH', 422);
       const explicitRefund = fact.refundAmountKnown === true && Number.isSafeInteger(fact.refundedAmountCents) &&
         fact.refundedAmountCents >= 0 && fact.refundedAmountCents <= fact.amountCents;
@@ -140,10 +153,7 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
       const changed = old.lastFactHash !== fingerprint;
       let checkoutUrl = old.checkoutUrl;
       if (typeof fact.checkoutUrl === 'string') {
-        let url; try { url = new URL(fact.checkoutUrl); } catch {}
-        check(url && url.protocol === 'https:' && url.host === 'www.mercadopago.com.br' &&
-          url.pathname.startsWith('/checkout/') && !url.username && !url.password, 'PAYMENT_MISMATCH', 422);
-        checkoutUrl = url.href;
+        checkoutUrl = paymentLink(fact.checkoutUrl);
       }
       const next = { ...old, status, hold: status === 'review', refundUnresolved, providerId: fact.providerId, checkoutUrl: checkoutUrl || null,
         lastFactHash: fingerprint, updatedAt: now, nextPollAt: now + 15_000,

@@ -57,7 +57,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
     offer = load_offer(public_offer)
     notes = {
         "standard": "Contados do início confirmado, com os documentos completos.",
-        "express": "Contadas dos documentos completos e da vistoria, se for necessária.",
+        "express": "Contadas após conferirmos os documentos, em até um dia útil, e da vistoria, se for necessária.",
     }
     cards = "".join(
         f'<label class="vc-option"><input type="radio" name="delivery" value="{o["id"]}" data-amount="{money(o["amountCents"])}"'
@@ -80,14 +80,14 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <div><label for="vc-city">Município do imóvel</label><input id="vc-city" name="city" minlength="2" maxlength="80" required/></div>
 <div><label for="vc-state">Estado</label><select id="vc-state" name="state" required>{states}</select></div>
 <div><label for="vc-name">Seu nome completo</label><input id="vc-name" name="name" autocomplete="name" minlength="3" maxlength="120" required/></div>
-<div><label for="vc-phone">WhatsApp com DDD</label><input id="vc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required pattern="(\\+?55[\\s.\\-]?)?\\(?\\d{{2}}\\)?[\\s.\\-]?9?\\d{{4}}[\\s.\\-]?\\d{{4}}" title="Informe o DDD e o número."/></div>
+<div><label for="vc-phone">WhatsApp com DDD</label><input id="vc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required/></div>
 <div class="vc-wide"><label for="vc-email">E-mail</label><input id="vc-email" name="email" type="email" autocomplete="email" maxlength="180" required/></div>
 </div>
 <label class="vc-consent" for="vc-terms"><input id="vc-terms" name="acceptedTerms" type="checkbox" required/><span>Li e aceito as condições da compra e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 <p class="vc-message" id="vc-message" role="alert" hidden></p>
 <button class="button button-primary button-lg" id="vc-pay" type="submit">Pagar {money(offer["options"][0]["amountCents"])}</button>
 </fieldset>
-<p class="vc-note" id="vc-availability">Se não puder atender seu imóvel ou sua finalidade, a CONFENGE avisa antes de começar e devolve o valor integral. Em caso de dúvida, {help_link}.</p>
+<p class="vc-note" id="vc-availability">Se a vistoria no local tiver custo de deslocamento, você aprova o valor antes ou recebe tudo de volta. O mesmo vale se não pudermos atender seu imóvel ou sua finalidade. Em caso de dúvida, {help_link}.</p>
 <details class="vc-terms" id="condicoes-da-compra"><summary>Condições da compra</summary><div>{terms}</div></details>
 <noscript><p>Para comprar por esta página, ative o JavaScript do navegador. Se preferir, {help_link}.</p></noscript>
 </form>
@@ -96,7 +96,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <dl id="vc-order-facts"></dl>
 <div id="vc-order-paid" hidden><h4>Envie agora estes documentos</h4><ul>{documents}</ul>
 <a class="button button-primary button-lg" id="vc-order-send" href="{esc(whatsapp)}" target="_blank" rel="noopener">Enviar documentos pelo WhatsApp</a></div>
-<p class="vc-actions"><a class="button button-primary" id="vc-order-pay" hidden>Continuar o pagamento</a> <button type="button" class="vc-text" id="vc-order-refresh">Atualizar situação</button> <button type="button" class="vc-text" id="vc-order-new" hidden>Fazer outro pedido</button></p>
+<p class="vc-actions"><a class="button button-primary" id="vc-order-pay" hidden>Continuar o pagamento</a> <a class="button button-primary" id="vc-order-help" href="{esc(whatsapp)}" target="_blank" rel="noopener" hidden>Falar sobre este pedido</a> <button type="button" class="vc-text" id="vc-order-refresh">Atualizar situação</button> <button type="button" class="vc-text" id="vc-order-new" hidden>Fazer outro pedido</button></p>
 <details id="vc-support" hidden><summary>Pedir atendimento ou cancelamento</summary>
 <form id="vc-support-form" action="/api/web/project-orders?op=service-support" method="post" novalidate data-service-purchase><label for="vc-support-kind">Assunto</label><select id="vc-support-kind" name="kind"><option value="support">Atendimento</option><option value="cancellation">Cancelamento</option></select>
 <label for="vc-support-message">Mensagem</label><textarea id="vc-support-message" name="message" maxlength="1600" rows="3"></textarea>

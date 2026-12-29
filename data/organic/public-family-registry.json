@@ -2057,7 +2057,7 @@
     },
     {
       "id": "avaliacao-imoveis-urbanos",
-      "visitor_job": "Compra e venda, partilha, inventário e decisões patrimoniais podem exigir mais que um preço anunciado. A CONFENGE organiza a avaliação conforme o imóvel, a finalidade e a data de referência.",
+      "visitor_job": "Compra e venda, partilha, inventário e decisões patrimoniais podem exigir mais que um preço anunciado. A CONFENGE organiza a avaliação conforme o imóvel, a finalidade e a data de referência. O visitante compra o laudo na própria página, em 10 dias úteis ou em 24 horas, ou tira dúvidas pelo contato.",
       "profile": "priced_offer",
       "terminal_action": "capture_form_or_whatsapp",
       "match": {
