@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T03:57:05.367Z",
+  "measured_at": "2026-12-29T05:27:40.576Z",
   "measured_on": "2026-12-29",
-  "commit_sha": "0a5c87fb3352912c3dc699008a7b259832f96f79",
+  "commit_sha": "af71b3be522e6ba8be7b4db8d9e970347efbaf3d",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -71,7 +71,7 @@
     "projeto-estrutural-residencial/index.html": "a7523543b6c25a947221ba12b219fd9b7307e94d93fa573083140f06d0930531",
     "projetos-prontos/index.html": "6871925772151c47bc5d1bb9a5798d27f39a45b86bf88eb9c405856056421956",
     "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
-    "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
+    "script.js": "1371e42476fd829915f6b043e65d23622d922a73cf9ac5da230aa652dbb26cb2",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
@@ -2925,22 +2925,22 @@
               "selector": ".content-lead",
               "box": {
                 "top": 295,
-                "bottom": 419,
+                "bottom": 388,
                 "left": 83,
-                "right": 630,
-                "width": 547,
-                "height": 124
+                "right": 655,
+                "width": 572,
+                "height": 93
               },
               "text": "A fiscalização pediu um serviço que não está na planilha, o projeto mudou no canteiro ou o acréscimo se aproxima do limite, e a obra está executando sem cobertura enquanto o termo não sai."
             },
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 439,
-                "bottom": 574,
+                "top": 408,
+                "bottom": 543,
                 "left": 83,
-                "right": 596,
-                "width": 513,
+                "right": 621,
+                "width": 538,
                 "height": 135
               },
               "text": "A CONFENGE organiza o fato gerador, o enquadramento contratual e a memória de quantidades e preços para instruir mudanças de projeto, acréscimos e supressões. O dossiê reúne a cronologia, as evidências e a repercussão financeira da alteraçã"
@@ -2948,11 +2948,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 598,
-                "bottom": 642,
+                "top": 567,
+                "bottom": 611,
                 "left": 83,
-                "right": 296,
-                "width": 213,
+                "right": 298,
+                "width": 215,
                 "height": 44
               },
               "text": "Descrever o aditivo"
@@ -2963,11 +2963,11 @@
               "text": "Descrever o aditivo",
               "href": "#captura-pilar",
               "box": {
-                "top": 598,
-                "bottom": 642,
+                "top": 567,
+                "bottom": 611,
                 "left": 83,
-                "right": 296,
-                "width": 213,
+                "right": 298,
+                "width": 215,
                 "height": 44
               }
             }
