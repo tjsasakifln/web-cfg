@@ -106,6 +106,10 @@ function lookupDestinationServiceId(path) {
   return null;
 }
 
+// Site file; canonicalizePath closes the path with a slash. Lockstep with
+// js/modules/analytics.js.
+const DOWNLOAD_PATH = /\.(?:xlsx|docx|pdf|csv|zip|dwg|dxf|ifc)\/$/i;
+
 function canonicalizeDestination(href) {
   const raw = String(href || "").trim();
   if (!raw) return { kind: "empty", path: "" };
@@ -113,6 +117,7 @@ function canonicalizeDestination(href) {
   if (lower.startsWith("mailto:")) return { kind: "email", path: "" };
   if (lower.startsWith("tel:") || lower.startsWith("sms:")) return { kind: "tel", path: "" };
   if (/wa\.me|whatsapp\.com/i.test(raw)) return { kind: "whatsapp", path: "" };
+  if (lower.startsWith("blob:")) return { kind: "download", path: "" };
   const host = hostFromHref(raw);
   if (host && !isConfengeHost(host)) return { kind: "external", path: "" };
   const path = canonicalizePath(
@@ -120,6 +125,7 @@ function canonicalizeDestination(href) {
   );
   if (!path) return { kind: "empty", path: "" };
   if (pathLooksPii(path)) return { kind: "pii", path: "" };
+  if (DOWNLOAD_PATH.test(path)) return { kind: "download", path };
   return { kind: "internal", path };
 }
 
@@ -137,6 +143,9 @@ function classifyTransition(input) {
   }
   if (dest.kind === "pii" || dest.kind === "empty") {
     return { kind: dest.kind, event: null };
+  }
+  if (dest.kind === "download") {
+    return { kind: "download", event: "cta_click", destination_path: dest.path };
   }
   if (isCaptureHref(href) || /^\/\?tema=/.test(href)) {
     return { kind: "contact", event: "cta_click", destination_path: dest.path };

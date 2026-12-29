@@ -189,7 +189,7 @@ def test_specialist_pages_answer_purchase_questions_without_losing_general_buyer
     assistance = read(ASSISTANCE)
     for phrase in (
         "condomínios, proprietários, empresas, construtoras",
-        "Como os honorários são definidos?",
+        "Quanto custa uma inspeção predial ou um laudo técnico?",
         "A visita é sempre necessária?",
         "sem abandono depois do diagnóstico",
         "Fotografias localizam e registram sinais",

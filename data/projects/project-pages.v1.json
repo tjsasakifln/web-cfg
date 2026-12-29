@@ -258,6 +258,21 @@
           "title": "Projeto de estrutura metálica"
         },
         {
+          "route": "/projeto-de-fundacoes/",
+          "label": "Terreno e cargas",
+          "title": "Projeto de fundação"
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Projeto de reforço estrutural"
+        },
+        {
+          "route": "/laudo-estrutural/",
+          "label": "Estrutura existente",
+          "title": "Laudo estrutural"
+        },
+        {
           "route": "/projeto-eletrico/",
           "label": "Disciplina",
           "title": "Projeto elétrico"
@@ -266,6 +281,16 @@
           "route": "/projeto-hidrossanitario/",
           "label": "Disciplina",
           "title": "Projeto hidrossanitário"
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "label": "Disciplina",
+          "title": "Projeto de prevenção de incêndio"
+        },
+        {
+          "route": "/projeto-spda/",
+          "label": "Disciplina",
+          "title": "Projeto de SPDA"
         },
         {
           "route": "/projetos/infraestrutura/",
@@ -286,7 +311,8 @@
       "service_type": "Elaboração e coordenação de projetos de engenharia",
       "deliverables_title": "O que você recebe e como usar.",
       "deliverables_intro": "Cada documento é emitido para um uso: decidir o sistema, aprovar, orçar, contratar ou executar. A proposta fixa a fase, os formatos e as revisões.",
-      "proposal_body": "Diga a finalidade ou o que quer construir ou adaptar, o local, a fase e os documentos que já tem. Você não precisa saber quais disciplinas contratar: a proposta define disciplinas, entregas e condições."
+      "proposal_body": "Diga a finalidade ou o que quer construir ou adaptar, o local, a fase e os documentos que já tem. Você não precisa saber quais disciplinas contratar: a proposta define disciplinas, entregas e condições.",
+      "whatsapp_context": "um projeto de engenharia"
     },
     {
       "id": "structures",
@@ -462,7 +488,8 @@
       ],
       "service_type": "Projeto estrutural",
       "proposal_title": "Solicite uma proposta para a estrutura da sua obra.",
-      "proposal_body": "Informe o município, o tipo de obra, a fase e o prazo. A proposta especifica as peças do projeto estrutural, os insumos necessários e as interfaces com as demais disciplinas."
+      "proposal_body": "Informe o município, o tipo de obra, a fase e o prazo. A proposta especifica as peças do projeto estrutural, os insumos necessários e as interfaces com as demais disciplinas.",
+      "whatsapp_context": "projeto estrutural"
     },
     {
       "id": "installations",
@@ -626,7 +653,8 @@
           "title": "Coordenação multidisciplinar"
         }
       ],
-      "service_type": "Projetos de instalações de engenharia"
+      "service_type": "Projetos de instalações de engenharia",
+      "whatsapp_context": "projeto de instalações"
     },
     {
       "id": "infrastructure",
@@ -780,7 +808,8 @@
           "title": "Terceirização de projetos"
         }
       ],
-      "service_type": "Projeto de infraestrutura"
+      "service_type": "Projeto de infraestrutura",
+      "whatsapp_context": "projeto de infraestrutura"
     },
     {
       "id": "multidisciplinary-coordination",
@@ -1686,7 +1715,7 @@
         "title": "Viga e pilar em corte",
         "caption": "Barras longitudinais e estribos mais próximos junto ao apoio."
       },
-      "modified_at": "2026-12-19",
+      "modified_at": "2026-12-28",
       "route": "/projeto-estrutural-concreto-armado/",
       "parent": "/projetos/",
       "breadcrumb": "Concreto armado",
@@ -1823,13 +1852,17 @@
           "answer": "A arquitetura orienta vãos, níveis, uso e posição dos elementos. As informações do solo sustentam a definição das fundações. Você pode iniciar a conversa com os documentos existentes; a proposta identifica os dados adicionais necessários para desenvolver o projeto."
         },
         {
-          "question": "O que diferencia plantas de forma e detalhamento de armaduras?",
-          "answer": "As plantas de forma apresentam a geometria, os níveis e as dimensões dos elementos. O detalhamento de armaduras apresenta barras, posições, ancoragens e emendas dos elementos contratados. São peças complementares, relacionadas à mesma solução estrutural e à fase de desenvolvimento."
+          "question": "O que são as plantas de forma e o detalhamento de armaduras?",
+          "answer": "As plantas de forma mostram a geometria do concreto: níveis, dimensões e posição de lajes, vigas e pilares. O detalhamento de armaduras mostra barras, posições, ancoragens e emendas. As duas peças fazem parte do projeto estrutural. O projeto dos moldes e do escoramento que sustentam o concreto fresco é outro documento, normalmente ligado ao sistema de formas escolhido pela obra."
         },
         {
           "question": "Quanto custa o projeto estrutural de uma casa?",
           "answer": "Para casa nova unifamiliar de até dois pavimentos, nas condições da contratação online, o preço é por metro quadrado, com um valor mínimo e ART de projeto incluída. Você informa a área, escolhe o prazo de 15 a 90 dias e vê o valor antes de pagar. Reforma, ampliação, subsolo, contenção, piscina e outros usos recebem proposta a partir da arquitetura e das informações do terreno.",
           "links": [
+            {
+              "href": "/projeto-estrutural-residencial/",
+              "label": "Ver a tabela de preço do projeto estrutural residencial"
+            },
             {
               "href": "/projetos-prontos/#monte-seu-projeto",
               "label": "Calcular o projeto estrutural da casa"
@@ -1841,8 +1874,8 @@
           ]
         },
         {
-          "question": "Como são definidos o valor e o prazo do projeto?",
-          "answer": "Pela área, pelo sistema estrutural, pelo número de pavimentos, pela fase e pelas peças pedidas: memória, formas, armações e fundações. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da arquitetura e das informações do solo. Revisões de outros autores e aprovações de terceiros seguem prazos próprios."
+          "question": "Quanto custa o projeto estrutural de um edifício ou comércio?",
+          "answer": "O valor depende da área, do sistema estrutural, do número de pavimentos, da fase e das peças pedidas: memória, formas, armações e fundações. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da arquitetura e das informações do solo. Revisões de outros autores e aprovações de terceiros seguem prazos próprios."
         },
         {
           "question": "Quem assina o projeto e emite a ART?",
@@ -1877,8 +1910,12 @@
           "answer": "Pela estrutura atual, pelo uso e pela intervenção pretendida, com os documentos e levantamentos disponíveis. A proposta define a investigação, a verificação estrutural e, quando for o caso, o projeto de reforço.",
           "links": [
             {
-              "href": "/projetos/estruturas/#duvidas-contratacao",
-              "label": "Ver como começa o trabalho em uma estrutura existente"
+              "href": "/laudo-estrutural/",
+              "label": "Ver o laudo da estrutura existente"
+            },
+            {
+              "href": "/reforco-estrutural/",
+              "label": "Ver o projeto de reforço estrutural"
             }
           ]
         }
@@ -1958,11 +1995,12 @@
         "text": "Casa unifamiliar nova, de até dois pavimentos e 50 a 1.000 m², em terreno plano ou de declividade suave, sem subsolo, piscina ou contenções especiais? Simule o valor do projeto estrutural conforme a área e o prazo e contrate online.",
         "label": "Simular o valor do projeto estrutural",
         "href": "/projetos-prontos/#monte-seu-projeto"
-      }
+      },
+      "whatsapp_context": "projeto estrutural de concreto armado"
     },
     {
       "id": "steel-structure",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-estrutura-metalica/",
       "parent": "/projetos/",
       "breadcrumb": "Estrutura metálica",
@@ -2103,8 +2141,8 @@
           "answer": "Dimensões, cargas dos equipamentos, apoios, restrições de transporte e condições de montagem influenciam o projeto. Registramos as informações disponíveis e os pontos que dependem dos fornecedores, com responsáveis e etapas definidos para o desenvolvimento."
         },
         {
-          "question": "Como são definidos o valor e o prazo do projeto?",
-          "answer": "Pelos vãos, pela área, pelo sistema, pelas ligações e pelo nível de detalhamento pedido, inclusive se o pacote chega aos desenhos de fabricação. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento do uso, dos vãos e das informações de equipamentos e fechamentos. Revisões de outros autores e aprovações de terceiros seguem prazos próprios."
+          "question": "Quanto custa um projeto de estrutura metálica?",
+          "answer": "O valor depende dos vãos, da área, do sistema, das ligações e do nível de detalhamento pedido, inclusive se o pacote chega aos desenhos de fabricação. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento do uso, dos vãos e das informações de equipamentos e fechamentos. Revisões de outros autores e aprovações de terceiros seguem prazos próprios."
         },
         {
           "question": "Quem assina o projeto e emite a ART?",
@@ -2139,8 +2177,12 @@
           "answer": "Pela estrutura atual, pelo uso e pela intervenção pretendida, com os documentos e levantamentos disponíveis. A proposta define a investigação, a verificação estrutural e, quando for o caso, o projeto de reforço.",
           "links": [
             {
-              "href": "/projetos/estruturas/#duvidas-contratacao",
-              "label": "Ver como começa o trabalho em uma estrutura existente"
+              "href": "/laudo-estrutural/",
+              "label": "Ver o laudo da estrutura existente"
+            },
+            {
+              "href": "/reforco-estrutural/",
+              "label": "Ver o projeto de reforço estrutural"
             }
           ]
         }
@@ -2205,19 +2247,53 @@
           "title": "Emitir desenhos gerais, detalhes e listas",
           "body": "Desenhos gerais, detalhes e listas de materiais saem no nível de detalhamento contratado, com a revisão identificada."
         }
-      ]
+      ],
+      "topics": {
+        "id": "aplicacoes",
+        "nav": "Usos",
+        "kicker": "Galpão, mezanino e cobertura",
+        "title": "O que muda no projeto de cada estrutura metálica.",
+        "intro": "O uso define as cargas, e as cargas definem perfis, ligações e bases. Estas são as decisões que mais pesam em cada caso.",
+        "items": [
+          {
+            "title": "Galpão metálico",
+            "body": "Vão, pé-direito, vento da região, ponte rolante e aberturas definem pórticos e contraventamentos. Em uma estrutura leve, o vento que puxa a cobertura para cima pode ser o que mais exige dela e das bases.",
+            "link": {
+              "href": "/projeto-de-fundacoes/",
+              "label": "Ver o projeto de fundações"
+            }
+          },
+          {
+            "title": "Mezanino metálico",
+            "body": "Escritório, depósito e equipamento pedem cargas diferentes por metro quadrado. Vibração e deformação contam tanto quanto a resistência, e o piso existente precisa receber os novos pilares."
+          },
+          {
+            "title": "Cobertura metálica",
+            "body": "Telhas, forro, calhas, placas solares e acúmulo de água entram nas cargas. Quando a cobertura se apoia em um prédio existente, os pilares e as paredes que a recebem também são verificados.",
+            "link": {
+              "href": "/laudo-estrutural/",
+              "label": "Ver a avaliação da estrutura existente"
+            }
+          },
+          {
+            "title": "Projeto antes de cotar a fabricação",
+            "body": "Com os mesmos desenhos e a mesma lista de materiais, os fabricantes cotam a mesma estrutura. Sem projeto, cada proposta pode trazer um peso de aço e uma solução diferentes."
+          }
+        ]
+      },
+      "whatsapp_context": "projeto de estrutura metálica"
     },
     {
       "id": "electrical-project",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-eletrico/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto elétrico",
-      "title": "Projeto elétrico: dimensionamento, plantas e diagramas",
-      "description": "Projeto elétrico predial, comercial e industrial: cargas, quadros, diagramas unifilares, plantas e memorial. Peça proposta pelo uso, área e fase da obra.",
+      "title": "Projeto elétrico residencial, predial e industrial",
+      "description": "Projeto elétrico residencial, predial, comercial e industrial: cargas, quadros, diagramas unifilares, plantas e memorial. Peça proposta pelo uso, área e fase.",
       "eyebrow": "Projeto de instalações",
-      "h1": "Projeto elétrico: demanda, distribuição e proteção.",
-      "lead": "Cargas, quadros, circuitos e proteções definidos antes da execução: você recebe o estudo de demanda, o dimensionamento e a documentação técnica para implantar os sistemas contratados. A CONFENGE elabora projetos elétricos para edificações, indústria e infraestrutura.",
+      "h1": "Projeto elétrico residencial, predial e industrial.",
+      "lead": "O projeto elétrico define cargas, quadros, circuitos e proteções antes da execução. Você recebe o estudo de demanda, o dimensionamento, as plantas e os diagramas para comprar os materiais e executar a instalação. A CONFENGE elabora projetos elétricos para casas, edifícios, comércio, indústria e infraestrutura.",
       "summary": "O escopo pode envolver distribuição em baixa tensão, iluminação, emergência, SPDA, aterramento e interfaces com telecomunicações e automação. Média tensão, entrada de energia e subestação são conduzidas por equipe de engenharia coordenada pela CONFENGE, com o engenheiro eletricista responsável e a ART da atividade identificados na proposta.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso e a área do empreendimento, o município e a fase desejada. Plantas e cargas conhecidas ajudam a preparar a proposta.",
@@ -2337,6 +2413,10 @@
         "Relação de cargas e equipamentos, tipo de fornecimento, dados da concessionária e criticidade de operação."
       ],
       "questions": [
+        {
+          "question": "O que vem em um projeto elétrico completo?",
+          "answer": "Levantamento de cargas e demanda, plantas com pontos, circuitos e rotas, diagramas unifilares, quadros, dimensionamento de condutores e proteções, aterramento, memorial e lista de materiais, conforme a fase contratada. A proposta relaciona cada peça, para você comparar orçamentos sobre a mesma entrega."
+        },
         {
           "question": "SPDA, telecomunicações e automação fazem parte de qualquer projeto elétrico?",
           "answer": "Esses sistemas podem ser coordenados com o projeto elétrico, mas precisam estar identificados no escopo. A proposta informa quais instalações serão desenvolvidas, suas interfaces e os documentos previstos para cada uma, conforme o uso do empreendimento."
@@ -2461,7 +2541,7 @@
     },
     {
       "id": "plumbing-project",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-hidrossanitario/",
       "parent": "/projetos/",
       "breadcrumb": "Projeto hidrossanitário",
@@ -2590,6 +2670,10 @@
       ],
       "questions": [
         {
+          "question": "Qual é a diferença entre projeto hidráulico e projeto hidrossanitário?",
+          "answer": "O projeto hidráulico costuma tratar da água fria e quente, da reservação e da pressurização. O hidrossanitário reúne essa parte com o esgoto sanitário, a ventilação e, conforme o escopo, as águas pluviais. Contratar o conjunto permite conferir prumadas, caimentos e furos na estrutura de uma só vez."
+        },
+        {
           "question": "A instalação de gás está incluída no hidrossanitário?",
           "answer": "A instalação de gás é identificada como sistema próprio quando fizer parte da contratação. A proposta delimita água, esgoto, águas pluviais e os sistemas adicionais necessários, com documentos e responsabilidades definidos para cada frente."
         },
@@ -2714,16 +2798,16 @@
     {
       "id": "foundation-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-de-fundacoes/",
       "parent": "/projetos/estruturas/",
       "breadcrumb": "Projeto de fundações",
       "whatsapp_context": "projeto de fundações",
-      "title": "Projeto de fundações: sapatas, estacas e radier",
-      "description": "Projeto de fundações para casa, sobrado, galpão e prédio: tipo, dimensionamento, locação e cargas definidos a partir da sondagem. Solicite uma proposta.",
+      "title": "Projeto de fundação: sapata, estaca ou radier",
+      "description": "Projeto de fundação para casa, sobrado, galpão e prédio: tipo, profundidade, dimensões e locação definidos pela sondagem e pelas cargas. Peça uma proposta.",
       "eyebrow": "Projeto de estruturas",
       "h1": "Projeto de fundações: do solo investigado à planta de locação.",
-      "lead": "A CONFENGE elabora o projeto de fundações de casas, sobrados, galpões e edifícios. A solução parte das cargas da estrutura e da investigação do terreno e chega à obra como planta de locação, dimensões, armaduras e memória de cálculo.",
+      "lead": "O projeto de fundação define o tipo, a profundidade, as dimensões e a posição de cada elemento que leva a carga da obra ao terreno. A CONFENGE projeta fundações de casas, sobrados, galpões e edifícios a partir da sondagem e das cargas, e entrega planta de locação, armaduras e memória de cálculo.",
       "summary": "O projeto pode ser contratado sozinho, quando a estrutura já tem autor, ou junto com o projeto estrutural. Sapatas, blocos, radier, estacas e tubulões são comparados pelo solo, pelas cargas, pela vizinhança e pelos equipamentos disponíveis na região da obra.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o tipo de obra, o município e o que já existe: arquitetura, projeto estrutural, planta de cargas e sondagem. Sem sondagem, a proposta indica a investigação necessária.",
@@ -2894,16 +2978,16 @@
           ]
         },
         {
-          "question": "Como são definidos o valor e o prazo do projeto?",
-          "answer": "Pelo porte da obra, pelo número de pilares, pelo tipo de fundação, pela variação do terreno e pelas condicionantes de vizinhança e contenção. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da sondagem e das cargas."
+          "question": "Quanto custa um projeto de fundação?",
+          "answer": "O valor depende do porte da obra, do número de pilares, do tipo de fundação, da variação do terreno e das condições de vizinhança e contenção. A proposta apresenta cada etapa com sua entrega e seu prazo, contado a partir do recebimento da sondagem e das cargas. A sondagem é executada por empresa especializada, e a proposta indica qual investigação pedir."
         },
         {
-          "question": "O projeto de fundações é de uma casa nova?",
-          "answer": "Para residência unifamiliar nova nas condições da contratação online, o projeto estrutural pode ser contratado com prazo e valor mostrados antes do pagamento. As condições informam o que está incluído para as fundações. Galpões, edifícios, ampliações e terrenos com contenção recebem proposta.",
+          "question": "A fundação é de uma casa nova. Preciso contratar um projeto separado?",
+          "answer": "Em geral, não. Para casa nova nas condições da contratação online, a fundação já faz parte do projeto estrutural e é calculada com os dados da sondagem, com valor, prazo e o que está incluído mostrados antes do pagamento. Galpões, edifícios, ampliações e terrenos com contenção recebem proposta.",
           "links": [
             {
-              "href": "/projetos-prontos/#monte-seu-projeto",
-              "label": "Calcular o projeto estrutural da casa"
+              "href": "/projeto-estrutural-residencial/",
+              "label": "Ver o projeto estrutural residencial e o preço por m²"
             },
             {
               "href": "/projetos-prontos/condicoes/",
@@ -2953,6 +3037,11 @@
           "title": "Projeto de estrutura metálica"
         },
         {
+          "route": "/projeto-estrutural-residencial/",
+          "label": "Casa",
+          "title": "Projeto estrutural residencial"
+        },
+        {
           "route": "/reforco-estrutural/",
           "label": "Estrutura existente",
           "title": "Projeto de reforço estrutural"
@@ -2975,12 +3064,61 @@
       ],
       "service_type": "Projeto de fundações",
       "proposal_title": "Conte o que será construído e o que já se sabe do terreno.",
-      "proposal_body": "Envie o tipo de obra, o município, a arquitetura ou a planta de cargas e a sondagem, se houver. A CONFENGE retorna com as perguntas necessárias para definir a investigação, as entregas e as condições da proposta."
+      "proposal_body": "Envie o tipo de obra, o município, a arquitetura ou a planta de cargas e a sondagem, se houver. A CONFENGE retorna com as perguntas necessárias para definir a investigação, as entregas e as condições da proposta.",
+      "topics": {
+        "id": "tipos-de-fundacao",
+        "nav": "Tipos",
+        "kicker": "Sapata, radier ou estaca",
+        "title": "O que leva a cada tipo de fundação.",
+        "intro": "A mesma casa pode pedir fundações diferentes em dois terrenos. Estas são as condições que costumam pesar na escolha.",
+        "items": [
+          {
+            "title": "Sapata",
+            "body": "Funciona quando há solo resistente a pouca profundidade e as cargas cabem em bases separadas. Quando as sapatas ficam grandes a ponto de quase se encostar, radier e estacas entram na comparação."
+          },
+          {
+            "title": "Radier",
+            "body": "É uma laje que distribui a carga por toda a área da construção. Pede terreno preparado e de comportamento uniforme, e as tubulações enterradas precisam estar definidas antes da concretagem.",
+            "link": {
+              "href": "/ferramentas/radier-solo-elastico/",
+              "label": "Calcular um radier sobre solo elástico"
+            }
+          },
+          {
+            "title": "Estaca",
+            "body": "Leva a carga a camadas mais profundas quando o solo superficial é fraco, há aterro ou as cargas são altas. O tipo depende do nível d’água, da vizinhança e do equipamento que consegue entrar no terreno.",
+            "link": {
+              "href": "/ferramentas/geotecnia-cpt-estacas/",
+              "label": "Calcular a resistência axial de estacas"
+            }
+          },
+          {
+            "title": "Fundação de galpão",
+            "body": "Em estrutura metálica leve, o vento pode puxar a base para cima e gerar momento. Bloco, chumbadores e estacas são dimensionados com as reações do projeto da estrutura, inclusive as de tração.",
+            "link": {
+              "href": "/projeto-estrutura-metalica/",
+              "label": "Ver o projeto de estrutura metálica"
+            }
+          },
+          {
+            "title": "Planta de fundação",
+            "body": "A planta de locação mostra eixos, pilares, cotas e a identificação de cada elemento. É a prancha usada para marcar a obra. Os cortes e detalhes trazem dimensões, armações e a ligação com pilares e vigas baldrame."
+          },
+          {
+            "title": "Fundação de obra existente",
+            "body": "Ampliação, pavimento a mais ou recalque começam pela verificação da fundação que já está no lugar. Se ela não atender à nova carga, a solução passa a ser um projeto de reforço.",
+            "link": {
+              "href": "/reforco-estrutural/",
+              "label": "Ver o projeto de reforço estrutural"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "structural-strengthening",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/reforco-estrutural/",
       "parent": "/projetos/estruturas/",
       "breadcrumb": "Reforço estrutural",
@@ -3164,8 +3302,8 @@
           "answer": "Sim, quando a verificação depende da condição real da estrutura. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico. Com projeto original confiável e levantamento feito por profissional local, parte do trabalho pode ser desenvolvida à distância, e a proposta registra de quem é cada informação."
         },
         {
-          "question": "Como são definidos o valor e o prazo?",
-          "answer": "Pelo número de elementos a verificar, pela existência de projeto original, pela necessidade de levantamento e ensaios, pela técnica de reforço e pelo nível de detalhamento. A proposta apresenta cada etapa com sua entrega e seu prazo."
+          "question": "Quanto custa um projeto de reforço estrutural?",
+          "answer": "O valor depende do número de elementos a verificar, da existência de projeto original, da necessidade de levantamento e ensaios, da técnica e do nível de detalhamento. A proposta apresenta cada etapa com sua entrega e seu prazo. O custo da obra é outro orçamento: com o projeto pronto, as empresas executoras cotam os mesmos materiais e quantidades."
         },
         {
           "question": "Quem assina e emite a ART?",
@@ -3222,12 +3360,45 @@
       ],
       "service_type": "Projeto de reforço estrutural",
       "proposal_title": "Conte o que mudou na estrutura ou o que você pretende mudar.",
-      "proposal_body": "Envie o município, o tipo de imóvel, a intervenção pretendida e os documentos que existem. A CONFENGE retorna com as perguntas necessárias para definir levantamento, verificação, entregas e condições da proposta."
+      "proposal_body": "Envie o município, o tipo de imóvel, a intervenção pretendida e os documentos que existem. A CONFENGE retorna com as perguntas necessárias para definir levantamento, verificação, entregas e condições da proposta.",
+      "topics": {
+        "id": "tecnicas",
+        "nav": "Técnicas",
+        "kicker": "Como reforçar",
+        "title": "Técnicas de reforço estrutural para laje, viga e pilar.",
+        "intro": "A verificação mostra qual elemento precisa de reforço e quanta capacidade falta. A técnica é escolhida pela causa, pelo espaço disponível e pelo uso do imóvel durante a obra.",
+        "items": [
+          {
+            "title": "Reforço de laje",
+            "body": "Quando falta resistência no meio do vão, o reforço costuma entrar por baixo, com fibra de carbono, chapas ou uma nova viga que reduz o vão. Uma capa de concreto por cima aumenta a altura da laje, mas acrescenta peso que as vigas e os pilares também precisam receber."
+          },
+          {
+            "title": "Reforço com viga metálica",
+            "body": "Perfis de aço sob a laje ou junto à viga criam um novo apoio. O projeto define o perfil, a ligação e o ajuste entre o aço e o concreto, para que a carga seja mesmo transferida, e confere onde a nova viga vai descarregar."
+          },
+          {
+            "title": "Reforço com fibra de carbono",
+            "body": "Lâminas ou mantas coladas aumentam a resistência de lajes e vigas com pouca espessura. Dependem de concreto íntegro para a colagem e de proteção contra fogo quando ela é exigida. Como acrescentam pouca rigidez, nem sempre resolvem uma peça que já deformou demais."
+          },
+          {
+            "title": "Aumento de seção de viga e pilar",
+            "body": "Concreto e armadura novos envolvem a peça existente e aumentam a resistência e a rigidez. A solução ocupa espaço e exige preparo da superfície, ligação entre os concretos e uma sequência que pode incluir escoramento."
+          },
+          {
+            "title": "Reforço estrutural em casa",
+            "body": "Um pavimento a mais, uma caixa-d’água maior ou a retirada de uma parede começa pela identificação do sistema: concreto armado ou alvenaria estrutural. A verificação desce até a fundação, porque reforçar só a laje não aumenta a capacidade do que está embaixo."
+          },
+          {
+            "title": "Recuperação ou reforço",
+            "body": "Recuperar é devolver a condição original, como no tratamento de uma armadura corroída. Reforçar é aumentar a capacidade para uma carga ou um vão novo. Quando a obra precisa das duas intervenções, a causa do dano é tratada antes de o reforço ser aplicado."
+          }
+        ]
+      }
     },
     {
       "id": "structural-report",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/laudo-estrutural/",
       "parent": "/projetos/estruturas/",
       "breadcrumb": "Laudo estrutural",
@@ -3236,7 +3407,7 @@
       "description": "Laudo estrutural com vistoria, levantamento e verificação por cálculo para fissuras, nova carga, mudança de uso ou exigência de terceiros. Solicite proposta.",
       "eyebrow": "Estruturas existentes",
       "h1": "Laudo estrutural: a condição da estrutura respondida para uma decisão.",
-      "lead": "A CONFENGE elabora laudo estrutural de edificações existentes. O documento registra a vistoria, o levantamento e a verificação necessários para responder a uma pergunta definida: se a estrutura suporta um novo uso, se um dano compromete a segurança ou o que precisa ser feito antes de reformar.",
+      "lead": "O laudo estrutural registra a avaliação de uma estrutura existente e responde a uma pergunta definida: se ela suporta um novo uso, se um dano compromete a segurança ou o que precisa ser feito antes de reformar. A CONFENGE faz a vistoria, o levantamento e a verificação por cálculo que a resposta exigir.",
       "summary": "O laudo é pedido quando aparecem fissuras e deformações, quando se quer instalar uma carga nova, ampliar ou mudar o uso, na compra de um imóvel ou quando administradora, seguradora ou órgão público solicita uma avaliação da estabilidade. A exigência recebida, quando existe, orienta o conteúdo.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o município, o tipo de imóvel, a pergunta que o laudo precisa responder e os documentos disponíveis.",
@@ -3416,8 +3587,14 @@
           "answer": "O laudo declara a condição constatada nos elementos examinados, na data da vistoria, e o resultado das verificações feitas. Quando a evidência disponível não sustenta uma conclusão, ele informa qual investigação falta. Havendo sinal de risco imediato, a recomendação de isolamento ou escoramento é comunicada sem esperar a emissão do documento."
         },
         {
-          "question": "Como são definidos o valor e o prazo?",
-          "answer": "Pela área e pelo número de elementos a examinar, pela existência de projeto, pela necessidade de levantamento de armaduras, ensaios e verificação por cálculo, pelo acesso e pelo deslocamento. A proposta apresenta as etapas, as entregas e o prazo de cada uma."
+          "question": "Quanto custa um laudo estrutural e em quanto tempo fica pronto?",
+          "answer": "O valor depende da área e do número de elementos a examinar, da existência de projeto, da necessidade de levantamento de armaduras, ensaios e cálculo, do acesso e do deslocamento. A proposta apresenta as etapas, as entregas e o prazo de cada uma. Para comparar propostas de empresas diferentes, confira se todas respondem à mesma pergunta.",
+          "links": [
+            {
+              "href": "/conteudos/preco-laudo-tecnico/",
+              "label": "Entender o que muda o preço de um laudo"
+            }
+          ]
         },
         {
           "question": "Quem assina e emite a ART?",
@@ -3457,6 +3634,11 @@
           "title": "Projeto de reforço estrutural"
         },
         {
+          "route": "/projeto-de-fundacoes/",
+          "label": "Fundação nova",
+          "title": "Projeto de fundações"
+        },
+        {
           "route": "/assistencia-tecnica-pericial-engenharia/",
           "label": "Disputa",
           "title": "Assistência técnica em perícia de engenharia"
@@ -3482,12 +3664,45 @@
         "Tipo de imóvel ou estrutura",
         "Pergunta que o laudo precisa responder",
         "Fotos ou documentos disponíveis"
-      ]
+      ],
+      "topics": {
+        "id": "quando-pedir",
+        "nav": "Casos",
+        "kicker": "Qual documento pedir",
+        "title": "Avaliação estrutural, laudo de estabilidade e verificação para nova carga.",
+        "intro": "Os nomes variam conforme quem pede. O que define o trabalho é a pergunta e o uso que será dado à resposta.",
+        "items": [
+          {
+            "title": "Avaliação estrutural",
+            "body": "É o exame da estrutura: vistoria, levantamento e, quando a pergunta exige, cálculo. O laudo estrutural é o documento que registra esse exame e a conclusão, assinado por engenheiro e com ART."
+          },
+          {
+            "title": "Laudo de estabilidade estrutural",
+            "body": "É um nome comum em exigências de terceiros. Envie o texto da exigência antes de contratar: ele mostra quais elementos avaliar, que nível de verificação é esperado e se existe um modelo próprio."
+          },
+          {
+            "title": "Quando o laudo estrutural é obrigatório",
+            "body": "A obrigação costuma vir de lei municipal, notificação, contrato, convenção do condomínio ou decisão judicial. Sem uma exigência formal, sinais de dano, carga nova, mudança de uso e compra do imóvel são os motivos mais frequentes."
+          },
+          {
+            "title": "Verificação para uma nova carga",
+            "body": "Reservatório, equipamento, arquivo, placa solar e porta-paletes concentram peso na laje, no piso ou na cobertura. Informe o peso, a posição e o tipo de apoio para que a verificação parta da situação real."
+          },
+          {
+            "title": "Edifício de concreto armado",
+            "body": "A avaliação procura fissuras, corrosão de armaduras, concreto soltando e deformação, e confere dimensões e armaduras nos elementos mais exigidos. Sem o projeto original, o levantamento no local ganha peso."
+          },
+          {
+            "title": "Sinal de risco imediato",
+            "body": "Estalos, trinca que abre rápido, concreto caindo ou deformação que aumenta pedem saída das pessoas da área e contato com a Defesa Civil. O laudo vem em seguida, para definir escoramento, reparo ou reforço."
+          }
+        ]
+      }
     },
     {
       "id": "fire-protection-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-prevencao-incendio/",
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de prevenção de incêndio",
@@ -3496,7 +3711,7 @@
       "description": "Projeto de prevenção e combate a incêndio: saídas, sinalização, extintores, hidrantes, alarme e memoriais para análise do Corpo de Bombeiros do estado.",
       "eyebrow": "Projeto de instalações",
       "h1": "Projeto de prevenção e combate a incêndio para análise do Corpo de Bombeiros.",
-      "lead": "A CONFENGE elabora o projeto de prevenção e combate a incêndio de edificações novas e existentes. A classificação pela ocupação, pela área e pela altura define as medidas de segurança, que são dimensionadas e apresentadas em plantas e memoriais no formato pedido pelo Corpo de Bombeiros Militar do estado.",
+      "lead": "A CONFENGE elabora o projeto de prevenção e combate a incêndio, conhecido como PPCI, de edificações novas e existentes. A classificação pela ocupação, pela área e pela altura define as medidas de segurança, que são dimensionadas e apresentadas em plantas e memoriais no formato pedido pelo Corpo de Bombeiros Militar do estado.",
       "summary": "O projeto pode reunir saídas de emergência, iluminação e sinalização, extintores, hidrantes e mangotinhos, alarme e detecção, chuveiros automáticos e as demais medidas exigidas para a edificação. A análise, a vistoria e a emissão do documento de regularidade, chamado de AVCB, CLCB, alvará ou atestado conforme o estado, são atos do Corpo de Bombeiros.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso da edificação, a área, o número de pavimentos, o município e se o imóvel é novo ou existente. Plantas de arquitetura e notificações recebidas ajudam a preparar a proposta.",
@@ -3654,6 +3869,14 @@
       "responsibility_body": "A proposta identifica objeto, sistemas, autoria e interfaces. O responsável técnico pelo projeto emite a ART da atividade. A análise, a vistoria e a emissão do documento de regularidade são atribuições do Corpo de Bombeiros Militar do estado.",
       "questions": [
         {
+          "question": "PPCI, projeto de incêndio e AVCB são a mesma coisa?",
+          "answer": "Não. O projeto reúne plantas, cálculos e memoriais com as medidas de segurança. PPCI é um nome comum para esse projeto e, no Rio Grande do Sul, designa o plano inteiro encaminhado aos bombeiros, do qual o projeto técnico faz parte. O AVCB, ou o documento equivalente do estado, é emitido pelo Corpo de Bombeiros depois que as medidas estão executadas e o processo é aprovado."
+        },
+        {
+          "question": "Quem pode fazer o PPCI?",
+          "answer": "Um profissional registrado no conselho, com atribuição para a atividade, que assina o projeto e emite a ART ou o RRT. Alguns estados pedem também cadastro no sistema do Corpo de Bombeiros. A proposta confirma essas condições para o estado e o município da edificação."
+        },
+        {
           "question": "O projeto garante o AVCB ou o alvará dos bombeiros?",
           "answer": "O projeto demonstra as medidas de segurança exigidas e é a base do processo. A análise, a vistoria e a emissão do documento são atos do Corpo de Bombeiros Militar, e a vistoria confere a instalação executada. A CONFENGE responde às exigências técnicas da análise sobre o projeto que entregou, dentro do escopo contratado."
         },
@@ -3740,7 +3963,7 @@
     {
       "id": "lightning-protection-project",
       "published_at": "2026-12-05",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-28",
       "route": "/projeto-spda/",
       "parent": "/projetos/instalacoes/",
       "breadcrumb": "Projeto de SPDA",
@@ -3749,7 +3972,7 @@
       "description": "Projeto de SPDA conforme a ABNT NBR 5419: análise de risco, captação, descidas, aterramento, equipotencialização e proteção contra surtos. Peça proposta.",
       "eyebrow": "Projeto de instalações",
       "h1": "Projeto de SPDA: da análise de risco ao aterramento.",
-      "lead": "A CONFENGE elabora o projeto do sistema de proteção contra descargas atmosféricas de edificações, galpões e instalações industriais. A análise de risco da ABNT NBR 5419 indica se a proteção é necessária e em que nível, e o projeto detalha captação, descidas, aterramento e equipotencialização.",
+      "lead": "O SPDA é o sistema de proteção contra descargas atmosféricas, conhecido como para-raios. A CONFENGE elabora o projeto para edificações, galpões e instalações industriais. A análise de risco da ABNT NBR 5419 indica se a proteção é necessária e em que nível, e o projeto detalha captação, descidas, aterramento e equipotencialização.",
       "summary": "O projeto pode ser contratado sozinho, para edificação nova ou existente, ou como parte do projeto elétrico. As medidas de proteção contra surtos nos quadros são coordenadas com a instalação de baixa tensão. A proposta identifica o engenheiro responsável pela atividade e a ART.",
       "cta": "Solicitar proposta",
       "hero_note": "Informe o uso, as dimensões e a altura da edificação, o tipo de cobertura e de estrutura e o município. Plantas, cortes e o projeto elétrico ajudam a preparar a proposta.",
@@ -3905,6 +4128,10 @@
         "Plantas e cortes, tipo de estrutura e de cobertura, projeto elétrico, equipamentos na cobertura e documentos de um SPDA existente."
       ],
       "questions": [
+        {
+          "question": "Qual é a diferença entre projeto e laudo de SPDA?",
+          "answer": "O projeto define o sistema: análise de risco, nível de proteção, captação, descidas e aterramento, com plantas e memorial. O laudo registra a inspeção de um sistema já instalado e o que precisa ser corrigido. Se o laudo apontar falta de projeto ou mudança na edificação, o projeto parte desse registro."
+        },
         {
           "question": "Toda edificação precisa de SPDA?",
           "answer": "A necessidade é verificada pela análise de risco da ABNT NBR 5419, que considera dimensões, localização, uso e ocupação. Legislação estadual de segurança contra incêndio e exigências de seguradoras também podem pedir o sistema. O memorial entregue registra o resultado e a justificativa."

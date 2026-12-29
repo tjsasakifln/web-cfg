@@ -842,6 +842,8 @@
     const segs = canonicalizePath(path).split('/').filter(Boolean);
     return segs.length ? segs[segs.length - 1].slice(0, 80) : '';
   };
+  // Arquivo do proprio site (canonicalizePath fecha o caminho com barra).
+  const DOWNLOAD_PATH = /\.(?:xlsx|docx|pdf|csv|zip|dwg|dxf|ifc)\/$/i;
   const canonicalizeDestination = (href) => {
     const raw = String(href || '').trim();
     if (!raw) return { kind: 'empty', path: '' };
@@ -849,11 +851,13 @@
     if (lower.startsWith('mailto:')) return { kind: 'email', path: '' };
     if (lower.startsWith('tel:') || lower.startsWith('sms:')) return { kind: 'tel', path: '' };
     if (/wa\.me|whatsapp\.com/i.test(raw)) return { kind: 'whatsapp', path: '' };
+    if (lower.startsWith('blob:')) return { kind: 'download', path: '' };
     const host = hostFromHref(raw);
     if (host && !isConfengeHost(host)) return { kind: 'external', path: '' };
     const path = canonicalizePath(raw.startsWith('/') || /^https?:/i.test(raw) || raw.startsWith('//') ? raw : `/${raw}`);
     if (!path) return { kind: 'empty', path: '' };
     if (looksLikePiiValue(path, 'destination_path')) return { kind: 'pii', path: '' };
+    if (DOWNLOAD_PATH.test(path)) return { kind: 'download', path };
     return { kind: 'internal', path };
   };
   const classifyTransition = (input) => {
@@ -868,6 +872,7 @@
       return { kind: dest.kind, event: 'outbound_click' };
     }
     if (dest.kind === 'pii' || dest.kind === 'empty') return { kind: dest.kind, event: null };
+    if (dest.kind === 'download') return { kind: 'download', event: 'cta_click', destination_path: dest.path };
     if (/#contato/.test(href) || /^\/\?tema=/.test(href)) return { kind: 'contact', event: 'cta_click' };
     if (!family) return { kind: 'not_transition', event: null, origin_family: null, origin_path: originPath };
     const knownId = Object.prototype.hasOwnProperty.call(CANONICAL_DESTINATIONS, dest.path)
