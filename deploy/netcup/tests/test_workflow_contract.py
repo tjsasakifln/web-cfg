@@ -7,6 +7,8 @@ import subprocess
 import textwrap
 from pathlib import Path
 
+from git_history import History
+
 ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github" / "workflows" / "netcup-release.yml"
 SITE_CI = ROOT / ".github" / "workflows" / "site-ci.yml"
@@ -56,8 +58,10 @@ def test_release_tracks_main_automatically_and_manual_dispatch_is_sha_pinned() -
     assert "environment: netcup-production" in text
     assert "CONFENGE_NETCUP_CUTOVER_APPROVED" in text
     assert "package_only" in text and "stage_verify" in text and "promote" in text
-    assert 'gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main"' in text
-    assert '"$current_main_sha" != "$RELEASE_SHA"' in text
+    # The order is checked before the swap, after it and after acceptance.
+    promote = text.split("  promote:", 1)[1]
+    assert promote.count("python3 deploy/netcup/promotion_order.py") == 3
+    assert promote.count('--candidate "$RELEASE_SHA" --live "$EXPECTED_CURRENT"') == 3
 
 
 def test_ssh_is_fail_closed_and_known_hosts_is_pinned() -> None:
@@ -369,7 +373,7 @@ def test_compensation_condition_preserves_a_failed_idempotent_retry() -> None:
         (True, "failure", False, ok, True, "a new swap may precede a lost SSH reply"),
         (True, "success", True, ("failure", "success", "success"), True, "served HTML diverged"),
         (True, "success", False, ("success", "failure", "success"), True, "public acceptance failed"),
-        (True, "success", False, ("success", "success", "failure"), True, "main advanced under us"),
+        (True, "success", False, ("success", "success", "failure"), True, "main withdrew the release"),
         (True, "success", False, ("success", "skipped", "success"), True, "a material step did not run"),
         (True, "skipped", False, ok, False, "promotion never ran"),
         (False, "success", False, ok, False, "nothing failed"),
@@ -382,44 +386,120 @@ def test_compensation_condition_preserves_a_failed_idempotent_retry() -> None:
         assert evaluate(True, "success", False, *ok, capture=capture) is True
 
 
-def test_promotion_rechecks_main_after_the_remote_swap_and_public_acceptance(tmp_path) -> None:
+def _step(workflow: str, name: str) -> str:
+    return workflow.split(f"- name: {name}\n", 1)[1].split("\n      - name:", 1)[0]
+
+
+def _script(step: str) -> str:
+    return textwrap.dedent(step.split("run: |\n", 1)[1])
+
+
+def test_promotion_order_is_checked_before_the_swap_after_it_and_after_acceptance(tmp_path) -> None:
+    """Run the three real workflow steps against real git histories."""
     workflow = WORKFLOW.read_text(encoding="utf-8")
-    atomic = workflow.split('- name: Atomic promote and live identity confirmation', 1)[1].split('\n      - name:', 1)[0]
-    command = textwrap.dedent(atomic.split('run: |\n', 1)[1])
-    assert command.index('promoted_main_sha=') > command.index('--operation promote')
-    assert '"$promoted_main_sha" != "$RELEASE_SHA"' in command
-    accepted = workflow.split('- name: Confirm accepted release still matches main', 1)[1].split('\n      - name:', 1)[0]
-    assert '"$accepted_main_sha" != "$RELEASE_SHA"' in accepted
-    assert 'if:' not in accepted and 'continue-on-error:' not in accepted
-    assert workflow.index('Verify the served runtime family') < workflow.index('Confirm accepted release still matches main') < workflow.index('Store mandatory post-promote evidence')
-    prelude = r'''
-gh() {
-  if [ -e "$TEST_API_CALLED" ]; then printf '%s\n' "$TEST_MAIN_AFTER";
-  else touch "$TEST_API_CALLED"; printf '%s\n' "$TEST_MAIN_BEFORE"; fi
+    order = _step(workflow, "Refuse a release that is out of order")
+    atomic = _step(workflow, "Atomic promote and live identity confirmation")
+    accepted = _step(workflow, "Confirm main did not withdraw the accepted release")
+    for step in (order, accepted):
+        assert "if:" not in step and "continue-on-error:" not in step
+    names = (
+        "Refuse a release that is out of order",
+        "Atomic promote and live identity confirmation",
+        "Verify the served runtime family",
+        "Confirm main did not withdraw the accepted release",
+        "Store mandatory post-promote evidence",
+    )
+    positions = [workflow.index(name) for name in names]
+    assert positions == sorted(positions)
+    assert _script(atomic).index("promotion_order.py") > _script(atomic).index("--operation promote")
+
+    # Only the remote swap is simulated. While it runs, main may advance.
+    prelude = r"""
+python3() {
+  case "$1" in
+    */run_bundle_control.py)
+      touch "$TEST_SWAPPED"
+      if [ -n "$TEST_MAIN_AFTER_SWAP" ]; then
+        git --git-dir="$TEST_ORIGIN" update-ref refs/heads/main "$TEST_MAIN_AFTER_SWAP"
+      fi ;;
+    *) command python3 "$ROOT/$1" "${@:2}" ;;
+  esac
 }
-python3() { touch "$TEST_PROMOTED"; }
 ssh() { :; }
-'''
-    candidate = 'a' * 40
-    newer = 'b' * 40
-    for index, (before, after, expected_success, expected_swap) in enumerate((
-        (candidate, candidate, True, True),
-        (newer, newer, False, False),
-        (candidate, newer, False, True),
+"""
+    history = History(tmp_path)
+    live = history.commit("live")
+    candidate = history.commit("candidate")
+    newer = history.commit("a later merge")
+    withdrawn = history.commit('Revert "candidate"', f"This reverts commit {candidate}.")
+    for index, (before, after, order_ok, swap_ok, final_ok) in enumerate((
+        (candidate, "", True, True, True),
+        # The defect being fixed: a merge during qualification or verification.
+        (newer, "", True, True, True),
+        (candidate, newer, True, True, True),
+        # main withdraws the release: before the swap, and in the middle of it.
+        (withdrawn, "", False, None, None),
+        (candidate, withdrawn, True, False, False),
     )):
-        marker = tmp_path / f'promoted-{index}'
-        env = {**os.environ, 'RELEASE_SHA': candidate, 'EXPECTED_CURRENT': 'c' * 40,
-               'GITHUB_REPOSITORY': 'fixture/example', 'RUNNER_TEMP': str(tmp_path),
-               'NETCUP_DEPLOY_PORT': '22', 'NETCUP_DEPLOY_USER': 'fixture', 'NETCUP_DEPLOY_HOST': 'example.invalid',
-               'TEST_API_CALLED': str(tmp_path / f'api-{index}'), 'TEST_PROMOTED': str(marker),
-               'TEST_MAIN_BEFORE': before, 'TEST_MAIN_AFTER': after}
-        result = subprocess.run(['bash', '-c', prelude + command], env=env, capture_output=True, text=True)
-        assert (result.returncode == 0) == expected_success, result.stderr
-        assert marker.exists() == expected_swap
-    final_command = textwrap.dedent(accepted.split('run: |\n', 1)[1])
-    for sha, success in ((candidate, True), (newer, False)):
-        result = subprocess.run(['bash', '-c', 'gh() { printf "%s\\n" "$TEST_MAIN_AFTER"; }\n' + final_command], env={**os.environ, 'RELEASE_SHA': candidate, 'GITHUB_REPOSITORY': 'fixture/example', 'TEST_MAIN_AFTER': sha}, capture_output=True, text=True)
-        assert (result.returncode == 0) == success, result.stderr
+        history.set_main(before)
+        checkout = history.checkout(candidate, f"runner-{index}")
+        swapped = tmp_path / f"swapped-{index}"
+        env = {
+            **os.environ, "ROOT": str(ROOT), "RELEASE_SHA": candidate, "EXPECTED_CURRENT": live,
+            "RUNNER_TEMP": str(tmp_path), "NETCUP_DEPLOY_PORT": "22", "NETCUP_DEPLOY_USER": "fixture",
+            "NETCUP_DEPLOY_HOST": "example.invalid", "TEST_SWAPPED": str(swapped),
+            "TEST_ORIGIN": str(history.origin), "TEST_MAIN_AFTER_SWAP": after,
+        }
+
+        def run(step: str) -> subprocess.CompletedProcess[str]:
+            return subprocess.run(
+                ["bash", "-c", prelude + _script(step)], cwd=checkout, env=env,
+                capture_output=True, text=True,
+            )
+
+        first = run(order)
+        assert (first.returncode == 0) is order_ok, first.stderr
+        assert not swapped.exists()
+        if not order_ok:
+            assert "NETCUP_PROMOTE_BLOCKED" in first.stderr
+            continue
+        second = run(atomic)
+        assert swapped.exists()
+        assert (second.returncode == 0) is swap_ok, second.stderr
+        final = run(accepted)
+        assert (final.returncode == 0) is final_ok, final.stderr
+
+
+def test_recovery_does_not_report_an_error_when_nothing_was_swapped(tmp_path) -> None:
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    candidate, previous, other = "a" * 40, "b" * 40, "c" * 40
+    for name in (
+        "Restore the predecessor after a cancelled or timed-out promotion",
+        "Restore the predecessor after material public acceptance failure",
+    ):
+        script = _script(_step(workflow, name).split("\n\n  public_project_inspection:", 1)[0])
+        for index, (current, passes, restores) in enumerate((
+            (f"releases/{previous}", True, False),
+            (f"/opt/confenge-web/releases/{previous}", True, False),
+            (f"releases/{candidate}", True, True),
+            (f"releases/{other}", False, False),
+            ("", False, False),
+        )):
+            restored = tmp_path / f"{len(name)}-{index}"
+            prelude = '''
+ssh() { printf '%s\\n' "$TEST_CURRENT"; }
+python3() { touch "$TEST_RESTORED"; }
+'''
+            result = subprocess.run(["bash", "-c", prelude + script], capture_output=True, text=True, env={
+                **os.environ, "RELEASE_SHA": candidate, "PREVIOUS_SHA": previous, "TEST_CURRENT": current,
+                "TEST_RESTORED": str(restored), "RUNNER_TEMP": str(tmp_path), "NETCUP_DEPLOY_PORT": "22",
+                "NETCUP_DEPLOY_USER": "fixture", "NETCUP_DEPLOY_HOST": "example.invalid",
+            })
+            assert (result.returncode == 0) is passes, (name, current, result.stderr)
+            assert restored.exists() is restores, (name, current)
+    # A refusal before the swap leaves no evidence to demand either.
+    evidence = _step(workflow, "Store mandatory post-promote evidence")
+    assert "if: always() && steps.atomic_promote.outcome != 'skipped'" in evidence
 
 
 def test_recovery_target_uses_the_real_predecessor_on_idempotent_retry(tmp_path) -> None:
