@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0",
-  "derived_at": "2026-12-06T00:39:39Z",
-  "commit_sha": "af341274a2d739e1e128411f075d4eeae283dbf4",
+  "derived_at": "2026-12-28T22:17:26Z",
+  "commit_sha": "2da08de3b0e8b7b80c466fc46c8706c8bead54bc",
   "commit_sha_role": "informational_only",
   "terminal_status": "READY_FOR_RELEASE",
   "registry_counts": {
@@ -69,9 +69,9 @@
     "awaiting_page_ids": []
   },
   "public_inventory": {
-    "conteudos_indexable": 69,
-    "hub_claimed_guides": 69,
-    "legacy_indexable_public_surface": 69,
+    "conteudos_indexable": 200,
+    "hub_claimed_guides": 200,
+    "legacy_indexable_public_surface": 200,
     "first_cohort_awaiting_approval": 0,
     "first_cohort_published": 2,
     "editorial_backlog_awaiting_approval": 3,

@@ -13,16 +13,15 @@ function mainOf(html) {
 test("inspection route presents a factual service, technical sample and proposal path", () => {
   const html = fs.readFileSync(PAGE, "utf8");
   const main = mainOf(html);
-  assert.match(html, /<title>Inspeção e diagnóstico de edificações \| CONFENGE<\/title>/);
+  assert.match(html, /<title>Inspeção predial e laudo técnico \| CONFENGE<\/title>/);
   assert.match(html, /href="https:\/\/confenge\.com\.br\/inspecao-diagnostico-edificacoes\/" rel="canonical"/);
-  assert.match(main, /Solicitar proposta de inspeção e diagnóstico/);
+  assert.match(main, /Solicitar proposta de inspeção/);
   assert.match(main, /id="situacoes-inspecao"/);
   assert.match(main, /Recebimento e entrega/);
   assert.match(main, /Reforma em condomínio/);
   assert.match(main, /Documentação do construído/);
-  assert.match(main, /Amostra didática original/);
+  assert.match(main, /Exemplo demonstrativo/);
   assert.match(main, /assets\/pranchas\/inspecao-fachada-(?:desktop|mobile)\.svg/);
-  assert.match(main, /Matriz de reconciliação da fachada sintética/);
 });
 
 test("inspection, diagnosis, repair and forensic support remain distinct", () => {

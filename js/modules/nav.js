@@ -1648,10 +1648,12 @@
       }
       // Sharing and launching a tool are usage signals. A WhatsApp share
       // must not enter the commercial funnel or acquire a contact protocol.
-      if (['tool_share', 'tool_catalog', 'tool_intro'].includes(position)) {
+      // The guide share link has no number (wa.me/?text=): same rule.
+      const isWhatsappShare = /^https:\/\/wa\.me\/\?/i.test(href);
+      if (isWhatsappShare || ['tool_share', 'tool_catalog', 'tool_intro'].includes(position)) {
         track('cta_click', {
           page_path: pagePath, cta_position: position, cta_label: label,
-          destination_type: position === 'tool_share' ? 'external' : position === 'tool_intro' ? 'anchor' : 'route',
+          destination_type: isWhatsappShare || position === 'tool_share' ? 'external' : position === 'tool_intro' ? 'anchor' : 'route',
           cta_id: el.getAttribute(A_CTA_ID) || '', event_id: eventId,
         });
         return;
@@ -1735,6 +1737,18 @@
             topic: commercialTopic,
           } : {}),
           ...attrsWithCta(el, classified.kind === 'tel' ? ctaKind : ''),
+        });
+        return;
+      }
+      // Baixar um arquivo e uso do material: nem servico nem contato.
+      if (classified.kind === 'download') {
+        track('cta_click', {
+          ...base,
+          cta_label: label,
+          destination_type: 'download',
+          destination_path: classified.destination_path,
+          source_page_type: sourcePageType,
+          ...withCta,
         });
         return;
       }

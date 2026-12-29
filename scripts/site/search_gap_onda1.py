@@ -208,7 +208,7 @@ GUIDES = [
 <h2>Localize a origem com um laudo</h2>
 <p>A vistoria visita as duas unidades, faz os testes de estanqueidade e entrega o laudo com a origem, a responsabilidade técnica e o reparo indicado.</p>
 <p>{cta(CONDOMINIOS, 'Solicitar vistoria de infiltração', 'guia-infiltracao-condominio', primary=True)}</p>
-<p>A <a href="{CONDOMINIOS}">engenharia para condomínios</a> atende síndicos e moradores. Se a disputa já está em processo, a <a href="{PERICIA}">assistência técnica pericial</a> acompanha a perícia. {whatsapp_line('a infiltração do seu apartamento')}</p>
+<p>A <a href="{CONDOMINIOS}">engenharia para condomínios</a> atende síndicos e administradoras quando a origem está na área comum. Se a disputa já está em processo, a <a href="{PERICIA}">assistência técnica pericial</a> acompanha a perícia. {whatsapp_line('a infiltração do seu apartamento')}</p>
 """,
         "aside": [("/conteudos/umidade-na-parede/", "Como separar os tipos de umidade"), ("/conteudos/pericia-engenharia-condominio/", "Perícia de engenharia em condomínio")],
         "tool_backlinks": [],
