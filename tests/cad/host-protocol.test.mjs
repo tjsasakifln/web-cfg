@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
 import vm from 'node:vm';
-import { currentDocument, documentName, drawingWarnings, exportRequest, EXPORT_FORMATS, MAX_EXPORT_BYTES } from '../../cad/host-protocol.mjs';
+import { currentDocument, describeDrawing, documentName, drawingError, NEXT_TOOLS, drawingWarnings, exportRequest, EXPORT_FORMATS, MAX_DRAWING_BYTES, MAX_EXPORT_BYTES } from '../../cad/host-protocol.mjs';
 
 const message = (overrides = {}) => ({
   type: 'confenge-cad:export', id: 'save:fixture_1', name: 'planta.dwg',
@@ -64,7 +64,7 @@ class Element {
   }
   cloneNode() { return new Element(this.tagName); }
   querySelector(selector) { return this.selectors.get(selector); }
-  append(...nodes) { for (const node of nodes) { node.parentElement = this; this.children.push(node); } }
+  append(...nodes) { for (const node of nodes) { if (typeof node === 'object') node.parentElement = this; this.children.push(node); } }
   prepend(node) { node.parentElement = this; this.children.unshift(node); }
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
   setAttribute(name, value) { this.attributes.set(name, value); }
@@ -88,7 +88,8 @@ async function parentFixture(wallet = async request => { await request.deliver()
   body.append(editor, header);
   for (const selector of ['.cad-doc', '[data-file]', '[data-open]', '[data-new]', '[data-example]',
     '[data-save]', '[data-fit]', '[data-expand]', '[data-page]', '.cad-stage', '.cad-status',
-    '.cad-issue', '.cad-name', '.cad-caption', '.cad-welcome', '.cad-help', '.cad-loading']) {
+    '.cad-issue', '.cad-name', '.cad-caption', '.cad-welcome', '.cad-help', '.cad-loading',
+    '[data-menus]', '[data-loading-text]', '[data-loading-bar]']) {
     const node = new Element(); editor.selectors.set(selector, node); editor.append(node);
   }
   editor.querySelector('.cad-issue').selectors.set('ul', new Element('ul'));
@@ -96,7 +97,7 @@ async function parentFixture(wallet = async request => { await request.deliver()
   editor.querySelector('[data-expand]').selectors.set('span', new Element('span'));
   const window = new Element('window'); window.scrollBy = () => {};
   window.matchMedia = () => ({ matches: false, addEventListener() {} });
-  let frame, frameCount = 0, revision = 7;
+  let frame, frameCount = 0, revision = 7, onStartPage = false;
   const document = {
     body, documentElement: new Element('html'),
     getElementById: id => id === 'cad-editor' ? editor : null,
@@ -119,8 +120,8 @@ async function parentFixture(wallet = async request => { await request.deliver()
               assert.equal(payload.revision, revision, 'Mutations must use the latest observed document revision.');
               revision++;
             }
-            return { ok: true, document_id: 1, revision,
-              documents: [{ id: 1, title: 'planta.dwg', dirty: true, start: false, revision }] };
+            return { ok: true, document_id: onStartPage ? 9 : 1, revision,
+              documents: [...(onStartPage ? [{ id: 9, start: true }] : []), { id: 1, title: 'planta.dwg', dirty: true, start: false, revision }] };
           } },
         };
       }
@@ -133,7 +134,8 @@ async function parentFixture(wallet = async request => { await request.deliver()
   const workflow = [];
   await script(await readFile(new URL('../../cad/editor.js', import.meta.url), 'utf8'), {
     document, window, location: { origin }, HTMLElement: Element,
-    currentDocument, documentName, drawingWarnings, exportRequest, Blob, ArrayBuffer, Uint8Array,
+    FileReader: class { readAsDataURL() { queueMicrotask(() => this.onerror()); } },
+    currentDocument, describeDrawing, documentName, drawingError, NEXT_TOOLS, drawingWarnings, exportRequest, Blob, navigator: {}, ArrayBuffer, Uint8Array,
     createToolMetrics: () => ({
       start: (format, input) => {
         workflow.push({ format, input, step: 'started' });
@@ -160,6 +162,13 @@ async function parentFixture(wallet = async request => { await request.deliver()
   }
   await startEditor(initialFailure);
   return { editor, get frame() { return frame; }, get frameCount() { return frameCount; }, startEditor,
+    showStartPage() { onStartPage = true; },
+    async choose(name, content) {
+      const input = editor.querySelector('[data-file]');
+      input.files = [Object.assign(new Blob([content]), { name })];
+      await input.emit('change');
+      for (let i = 0; i < 20; i++) await tick();
+    },
     sent, calls, downloads, blobs, origin, controlRequests, workflow,
     async receive(data, source = frame.contentWindow, from = origin) {
       await window.emit('message', { source, origin: from, data }); await tick();
@@ -216,6 +225,28 @@ test('a failed initial boot can be retried even if the control API was installed
   assert.equal(f.frameCount, 2, 'Retry must construct a new frame instead of reusing the rejected boot Promise.');
   assert.equal(stage.children.filter(node => node.tagName === 'IFRAME').length, 1);
   assert.equal(f.editor.querySelector('[data-save]').hidden, false);
+});
+
+test('a refused file never discards drawings behind the start page', async () => {
+  const f = await parentFixture();
+  f.showStartPage();
+  await f.choose('planta.pdf', '%PDF-1.7');
+  assert.match(f.editor.querySelector('.cad-status').textContent, /PDF/);
+  assert.equal(f.frameCount, 1);
+  await f.choose('planta.dwg', 'AC1032');
+  assert.match(f.editor.querySelector('.cad-status').textContent, /ler o arquivo/);
+  assert.equal(f.editor.querySelector('.cad-stage').children.filter(node => node.tagName === 'IFRAME').length, 1,
+    'The frame that holds the edited drawing must stay.');
+});
+
+test('a file that cannot be read keeps the engine loading for the next choice', async () => {
+  const f = await parentFixture(undefined, true);
+  await f.choose('planta.dwg', 'AC1032');
+  assert.equal(f.editor.querySelector('.cad-welcome').hidden, false);
+  assert.equal(f.frame.inert, true);
+  await f.startEditor();
+  assert.equal(f.frameCount, 2, 'The second attempt reuses the engine that was already loading.');
+  assert.equal(f.frame.inert, false);
 });
 
 test('the loading invitation leaves with the loading screen, on success and on failure', async () => {
@@ -315,4 +346,47 @@ test('parent cancellation and authorization failure never deliver a file', async
     assert.equal(f.editor.getAttribute('aria-busy'), 'false');
     assert.equal(f.editor.querySelector('[data-open]').disabled, false);
   }
+});
+
+const head = text => Uint8Array.from(text, character => character.charCodeAt(0));
+test('a drawing is recognized by its content, whatever its name', () => {
+  for (const [name, expected] of [['planta.dwg', 'planta.dwg'], ['PLANTA.DWG', 'PLANTA.DWG'], ['planta', 'planta.dwg'],
+    ['planta.dwg.bin', 'planta.dwg'], ['planta.bak', 'planta.dwg'], ['planta.pdf', 'planta.pdf.dwg'], ['', 'desenho.dwg']]) {
+    const drawing = describeDrawing(name, 900, head('AC1032rest'));
+    assert.equal(drawing.name, expected); assert.equal(drawing.format, 'dwg'); assert.equal(drawing.version, 'DWG 2018');
+  }
+  assert.equal(describeDrawing('trecho.txt', 900, head('  0\r\nSECTION\r\n')).name, 'trecho.dxf');
+  assert.equal(describeDrawing('trecho.dxf', 900, head('anything the engine should judge')).format, 'dxf');
+  assert.equal(describeDrawing('trecho', 900, head('AutoCAD Binary DXF\r\n')).format, 'dxf');
+});
+
+test('a refused file says what it is and what to do next', () => {
+  const refusal = (name, size, text) => {
+    try { describeDrawing(name, size, head(text)); } catch (error) { return error; }
+    return assert.fail(`${name} should be refused`);
+  };
+  for (const [name, size, text, reason, solution, href] of [
+    ['planta.dwg', 0, '', 'empty', /baixe-o de novo/],
+    ['planta.dwg', MAX_DRAWING_BYTES + 1, 'AC1032', 'too_large', /65 MB.*PURGE.*WBLOCK/],
+    ['planta.dwg', 90, 'AC1009', 'old_version', /DWG 2000 a 2018/],
+    ['planta.dwg', 90, 'AC2.10', 'old_version', /DWG 2000 a 2018/],
+    ['planta.dwg', 90, 'AC1035', 'new_version', /DWG 2018 ou anterior/],
+    ['planta.dwg', 90, 'not a drawing', 'damaged', /não parece ser um DWG/],
+    ['planta.pdf', 90, '%PDF-1.7', 'other_format', /PDF/, '/bim/web/cad.html'],
+    ['planta.dxf', 90, '%PDF-1.7', 'other_format', /PDF/, '/bim/web/cad.html'],
+    ['foto.jpg', 90, '\u00ff\u00d8\u00ff', 'other_format', /imagem/, '/bim/web/digitalizar.html'],
+    ['casa.ifc', 90, 'ISO-10303-21;', 'other_format', /IFC/, '/bim/web/visualizador.html'],
+    ['peca.STP', 90, 'ISO-10303-21;', 'other_format', /STEP/, '/ferramentas/visualizador-step-iges/'],
+    ['prancha.tif', 90, 'II*\u0000', 'other_format', /PNG ou PDF/, '/bim/web/digitalizar.html'],
+    ['foto.webp', 90, 'RIFF\u0001\u0002\u0003\u0004WEBPVP8 ', 'other_format', /imagem/, '/bim/web/digitalizar.html'],
+    ['audio.wav', 90, 'RIFF\u0001\u0002\u0003\u0004WAVEfmt ', 'unrecognized', /DWG nem um DXF/],
+    ['projeto.zip', 90, 'PK\u0003\u0004', 'compressed', /Extraia/],
+    ['casa.rvt', 90, '\u00d0\u00cf\u0011\u00e0', 'other_format', /RVT/],
+    ['lista.csv', 90, 'a;b', 'unrecognized', /\.dwg ou \.dxf/],
+  ]) {
+    const error = refusal(name, size, text);
+    assert.equal(error.reason, reason, name); assert.match(error.message, solution);
+    assert.equal(NEXT_TOOLS[error.link]?.href, href, name);
+  }
+  assert.equal(drawingError('empty', 'x').reason, 'empty');
 });

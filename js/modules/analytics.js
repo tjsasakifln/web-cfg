@@ -152,13 +152,14 @@
   };
   const TOOL_WORKFLOW_PROPERTIES = {
     tool_id: ['cad-editor', 'visualizador-step-iges', 'converter-shp-geojson', 'relatorio-fotografico-vistoria', 'criador-tour-360', 'croqui-de-obra', 'editor-svg', 'organizar-pranchas-pdf', 'visualizador-nuvem-pontos'],
-    step: ['view', 'started', 'ready', 'failed', 'edited', 'exported'],
+    step: ['view', 'started', 'ready', 'failed', 'left', 'edited', 'exported'],
     entry: ['share', 'other'],
     device: ['compact', 'wide'],
     format: ['dwg', 'dxf', 'step', 'iges', '3dm', 'shp', 'pdf', 'panorama', 'croqui', 'svg', 'octree', 'unknown'],
     input: ['file', 'example', 'new', 'import'],
     size_band: ['none', 'up-to-1-mib', 'up-to-10-mib', 'over-10-mib'],
-    duration_band: ['under-2s', 'under-8s', '8s-or-more'],
+    duration_band: ['under-2s', 'under-8s', 'under-30s', 'under-90s', '90s-or-more', '8s-or-more'],
+    failure_reason: ['empty', 'too_large', 'old_version', 'new_version', 'damaged', 'compressed', 'other_format', 'unrecognized', 'read_error', 'example_unavailable', 'engine_start', 'engine_timeout', 'engine_open', 'engine_state'],
   };
   // Finite commerce dimensions mirror event-registry.json. No visitor input or identifiers.
   const TOOL_COMMERCE_PROPERTIES = {
