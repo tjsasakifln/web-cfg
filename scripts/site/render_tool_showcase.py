@@ -304,7 +304,7 @@ def set_head(html: str, path: str, title: str, desc: str, key: str, *, updated: 
     css = f"{CSS}\n{HUB_CSS}" if path == HUB else ROUTE_CSS.get(path, CSS)
     if path == HUB or key in SOFTWARE_CONTEXT:
         css += '\n<link rel="stylesheet" href="/assets/engineering-software.css"/>'
-    js = JS.replace("showcase.mjs", "showcase.mjs?v=indicacao20261213") if path in {HUB, "/cad/", "/bim/"} else JS
+    js = JS.replace("showcase.mjs", "showcase.mjs?v=software20261229") if path in {HUB, "/cad/", "/bim/"} else JS
     tags += [meta_tags(path, title, desc, key), css, js]
     return marker(head + "</head>", "head", "\n".join(tags), "</head>") + rest
 
@@ -409,7 +409,8 @@ def catalogue(html: str, data: dict) -> str:
 </div></section>
 <div class="container"><p class="ts-search-status" role="status" data-search-status></p></div>
 <aside class="container tool-software-note" aria-label="Software sob encomenda">
-<p>Não encontrou uma ferramenta para o seu jeito de calcular, conferir ou entregar? <a href="{SOFTWARE}" data-navigation-link="true" {cta_attrs('tool-catalog-engineering-software', 'related_resources')}>Conheça o software sob encomenda</a>.</p>
+<p class="tool-software-note__offer">Criamos softwares de engenharia sob encomenda</p>
+<p>Não encontrou uma ferramenta para o seu jeito de calcular, conferir ou entregar? <a href="{SOFTWARE}" data-offer-exposure data-navigation-link="true" {cta_attrs('tool-catalog-engineering-software', 'related_resources')}>Ver o que podemos criar</a></p>
 </aside>
 {section_html}
 <section class="container ts-how" id="como-funciona" aria-labelledby="ts-how-title">
@@ -536,10 +537,11 @@ def tool_page(html: str, item: dict, by_id: dict, updated: str) -> str:
     if key in SOFTWARE_CONTEXT:
         share = (
             '<aside class="container tool-software-note" aria-label="Software sob encomenda">'
+            '<p class="tool-software-note__offer">Criamos softwares de engenharia sob encomenda</p>'
             f'<p>{escape(SOFTWARE_CONTEXT[key])} '
-            f'<a href="{SOFTWARE}" data-navigation-link="true" '
+            f'<a href="{SOFTWARE}" data-offer-exposure data-navigation-link="true" '
             f'{cta_attrs(f"tool-{key}-engineering-software", "related_resources")}>'
-            'Conhecer o desenvolvimento sob encomenda</a>.</p></aside>\n'
+            'Ver o que podemos criar</a></p></aside>\n'
         ) + share
     return marker(html, "share", share, "</main>")
 
