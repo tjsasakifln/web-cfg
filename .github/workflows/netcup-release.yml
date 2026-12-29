@@ -563,6 +563,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PORTAL_SETUP: ${{ secrets.CONFENGE_PORTAL_SETUP }}
+          ETP_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NETCUP_DEPLOY_HOST: ${{ secrets.NETCUP_DEPLOY_HOST }}
           NETCUP_DEPLOY_PORT: ${{ vars.NETCUP_DEPLOY_PORT }}
           NETCUP_DEPLOY_USER: ${{ secrets.NETCUP_DEPLOY_USER }}
@@ -600,6 +601,20 @@ jobs:
               trap "rm -f -- \"$setup\"" EXIT
               cat > "$setup"
               mv -f -- "$setup" "$directory/setup.json"
+            '
+          fi
+          # The ETP generator uses the contract news key. It travels on stdin,
+          # never as an argument, and stays outside release archives.
+          if [ -n "${ETP_ANTHROPIC_KEY:-}" ]; then
+            printf '%s' "$ETP_ANTHROPIC_KEY" | ssh "${ssh_options[@]}" "$target" '
+              set -eu
+              umask 077
+              directory=/var/lib/confenge-web/etp
+              install -d -m 0700 "$directory"
+              key=$(mktemp "$directory/.key.XXXXXX")
+              trap "rm -f -- \"$key\"" EXIT
+              cat > "$key"
+              mv -f -- "$key" "$directory/anthropic-key"
             '
           fi
           python3 deploy/netcup/run_bundle_control.py \
