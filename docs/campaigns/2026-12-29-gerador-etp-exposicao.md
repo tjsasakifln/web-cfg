@@ -1,6 +1,6 @@
 # Gerador de ETP: exposição na busca por "gerar ETP online"
 
-**Decisão:** EXECUTE_NOW, pedido do fundador de 29/12/2026. **Frente:** distribuição orgânica.
+**Decisão:** EXECUTE_NOW, pedido do fundador de 29/12/2026. **Frente:** INBOUND ENGINE.
 **Alavanca:** distribuição. **Tempo até evidência:** 28 dias depois de o Google reler a página.
 **ADR afetada:** nenhuma. Sem rota, canônica, preço, crédito, limite ou lógica nova.
 
@@ -34,10 +34,10 @@ Os termos de "gerador" têm pouca busca e intenção direta; os de "modelo" têm
 | O "modelo preenchido" eram três parágrafos de raciocínio | Exemplo fictício nos 13 incisos, com tabela de alternativas e memória de cálculo |
 | Nenhuma resposta curta sobre como gerar online | Pergunta nova, visível e no `FAQPage`, com conta e crédito declarados |
 | O visitante só sabia do fornecedor de redação na etapa de emissão | Abertura e pergunta própria dizem o que a IA faz e o que ela não faz |
-| Poucos links internos | Dois guias sobre planejamento do órgão e duas ferramentas passam a apontar para a página |
+| Poucos links internos | Dois guias que tratam de decisões do órgão e duas ferramentas passam a apontar para a página |
 | Data de atualização parada em 26/11 | Data da página e do sitemap em 29/12/2026 |
 
-O título anterior é de 10/12/2026. A troca antes de 28 dias é aceita porque a página ainda não tem leitura de busca a proteger.
+O título anterior é de 10/12/2026. A troca antes de 28 dias faz parte da decisão de 29/12/2026; a linha de base fica registrada fora do repositório.
 Nos dois guias, título, descrição e H1 não mudam.
 
 ## Menção a IA

@@ -100,7 +100,7 @@ MAP: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
     "/conteudos/laudo-de-reforma/": (
         "Para registrar o estado do apartamento antes da obra, gere um {0}.", (FOTO,)),
     "/conteudos/contratacao-integrada-semi-integrada-obra/": (
-        "Se o órgão ainda está justificando o regime, organize alternativas, valor e conclusão do estudo no {0}.", (ETP,)),
+        "Do lado do órgão, quem ainda precisa justificar o regime pode organizar alternativas, valor e conclusão do estudo no {0}.", (ETP,)),
     "/conteudos/orcamento-sigiloso-licitacao-obra/": (
         "Do lado do órgão, o {0} permite marcar o orçamento como sigiloso e registrar só a justificativa e a referência do anexo.", (ETP,)),
 }
