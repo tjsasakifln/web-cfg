@@ -125,6 +125,11 @@ Two measurements are deliberately made identical on both sides
   budget number never moves; the allowance is evidence, visible in
   `netcup-runtime-acceptance-<sha>-<run_attempt>` and recomputable from the raw
   report. Reruns retain a separate artifact for every attempt.
+- **Qualification of a rerun**: each `qualify` attempt stores its own
+  `netcup-qualification-<sha>-<run_attempt>`, and `promote` downloads the exact
+  id exposed by the latest `qualify`. Repeating only `promote` reuses that id.
+  Selecting by a shared name is unsafe: `download-artifact` keeps the highest id
+  per name, and ids do not follow creation order (run 52396134527).
 - **Infrastructure failures are not measurements**: when the browser or its
   debugging session dies before a result exists (Lighthouse's own asynchronous
   `Protocol error … Session with given id not found`, run 34532136335, killed
