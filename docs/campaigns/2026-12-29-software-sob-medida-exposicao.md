@@ -42,9 +42,12 @@ Ubersuggest, Brasil, português, consulta de 29/12/2026, buscas por mês:
 O volume de quem quer contratar é baixo. Por isso os escopos usam o assunto
 buscado por quem quer algo pronto, e a página atende só a quem quer encomendar.
 
+Os termos com "ia" ficam fora: o adendo editorial de 19/09/2026 não admite
+menção a IA nas páginas do visitante. O escopo de leitura de documentos descreve
+o resultado, a extração de dados.
+
 **Conteúdo proposto, não produzido aqui:** rotina LISP ou plugin para AutoCAD,
-usar pronta ou mandar fazer; IA na engenharia civil, o que já dá para usar;
-planilha de medição de obra; plugin Revit e Dynamo. Não competir com
+usar pronta ou mandar fazer; planilha de medição de obra; plugin Revit e Dynamo. Não competir com
 `/conteudos/automacao-cad-bim/`, `/conteudos/automatizar-planilhas-de-engenharia/`,
 `/diario-de-obra-excel/`, `/boletim-medicao-obra-privada/` e
 `/planilha-orcamentaria-obra/`.
