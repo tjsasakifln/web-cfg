@@ -10,8 +10,8 @@
   "buyable": false,
   "margin_validated": false,
   "founder_decision": {
-    "decision_id": "FD-20261223-AVALIACAO-IMOBILIARIA-PRECO",
-    "decided_at": "2026-12-23",
+    "decision_id": "FD-20261229-AVALIACAO-IMOBILIARIA-24H",
+    "decided_at": "2026-12-29",
     "record": "docs/seo/2026-12-10-avaliacao-imobiliaria.md"
   },
   "published_price": {
@@ -22,6 +22,11 @@
   "delivery": {
     "business_days": 10,
     "starts_at_pt_br": "O prazo começa na data de início confirmada, após o recebimento dos documentos necessários."
+  },
+  "express_delivery": {
+    "amount_cents": 179800,
+    "hours": 24,
+    "starts_at_pt_br": "As 24 horas contam a partir da confirmação da agenda, dos documentos completos e da vistoria realizada, quando ela for necessária."
   },
   "contact": {
     "channel": "whatsapp",
