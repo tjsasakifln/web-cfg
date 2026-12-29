@@ -382,6 +382,12 @@ def test_every_copy_exception_is_justified_and_precise():
             hit = bool(re.search(match, visible_text(raw), re.I))
         elif rule == "editorial_copy_phrase":
             hit = True  # pattern name, resolved by the lint itself
+        elif rule == "ai_mention":
+            from scripts.site.test_ai_mention_gate import _COMPILED, _corpus, _fold
+
+            patterns = {name: rx for name, rx, _flags in _COMPILED}
+            assert match in patterns, f"unknown ai_mention pattern {match!r}"
+            hit = bool(patterns[match].search(_fold(_corpus(raw))))
         else:
             hit = match.lower() in visible_markup(raw).lower() or match in raw
         assert hit, f"dead exception (nothing to except): {rule} {match!r} {rel}"
