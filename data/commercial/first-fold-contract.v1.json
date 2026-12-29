@@ -112,7 +112,12 @@
     {
       "route": "/servicos/software-sob-medida-engenharia/",
       "surface_class": "money_hub",
-      "evidence_state": "MEASUREMENT_REQUIRED"
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-29",
+        "viewport": "1366x768",
+        "finding": "H1 de y=286 a y=386; substância técnica de y=402 a y=552; ação primária inteira de y=574 a y=618 em 1366x768, e de y=579 a y=623 em 390x844, dentro da dobra nos dois"
+      }
     },
     {
       "route": "/entregas/",
@@ -446,6 +451,13 @@
           }
         },
         {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
           "route": "/entregas/",
           "primary_actions_in_fold": {
             "1366x768": 1,
@@ -696,6 +708,19 @@
             "encontrou",
             "ideia",
             "imaginou"
+          ]
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "desenvolvimento"
+          ],
+          "lead_adds": [
+            "ajusta",
+            "confenge",
+            "cria",
+            "desenhos"
           ]
         },
         {
@@ -1139,6 +1164,19 @@
             "menor",
             "mercado",
             "pagar"
+          ]
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "content_words": [
+            "ajusta",
+            "confenge",
+            "cria",
+            "desenhos",
+            "empresa",
+            "engenharia",
+            "levantamento",
+            "medicao"
           ]
         },
         {
