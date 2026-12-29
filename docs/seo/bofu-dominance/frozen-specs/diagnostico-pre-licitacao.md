@@ -27,7 +27,7 @@ Decidir participar, esclarecer, impugnar, ajustar estrutura ou abandonar um edit
 | robots | index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1 |
 | schema | Organization, Country, ContactPoint, Person, CollegeOrUniversity, CollectionPage, WebSite, ItemList, ListItem, Service, BreadcrumbList, FAQPage, Question, Answer |
 | og:title | Diagnóstico pré-licitação para obras públicas | CONFENGE |
-| content_sha256 | `66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77` |
+| content_sha256 | `8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa` |
 | hero CTA |  → `` |
 | when-not-to-hire | True |
 
