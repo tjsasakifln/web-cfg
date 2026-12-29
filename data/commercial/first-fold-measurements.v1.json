@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T05:26:08.445Z",
+  "measured_at": "2026-12-29T05:47:11.926Z",
   "measured_on": "2026-12-29",
-  "commit_sha": "284fb7fcffe5476eace23de9099011b2bf8a2419",
+  "commit_sha": "a047f3890f30133acca8c87388cfc4a08d6b7f18",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -37,10 +37,10 @@
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
     "assets/structural-residential.css": "220f08602db105dfa1b03d70cfed96c3c9b6a76f4fca16d5d0c5dbd09e96e1e1",
-    "assets/valuation-checkout.css": "819fb0e696d13a8fd7546785d65a808ca49ce7ce14a82f74b27f00ff4d1638a7",
+    "assets/valuation-checkout.css": "7c4d5b51428813d6b8ef5264aecf7266efcb9d18066b9a7311da0cc4fc8b0716",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "avaliacao-imoveis-urbanos/index.html": "bf04ebcd46107263e2b5c12aa8303f581dae6e6b98b065cdfc9034c51e2c483c",
+    "avaliacao-imoveis-urbanos/index.html": "0fb67b0b05b818e5962f8a99fb40100d7ea3595a80e24fabc66637729f0d141a",
     "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -337,7 +337,7 @@
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
-      "html_sha256": "bf04ebcd46107263e2b5c12aa8303f581dae6e6b98b065cdfc9034c51e2c483c",
+      "html_sha256": "0fb67b0b05b818e5962f8a99fb40100d7ea3595a80e24fabc66637729f0d141a",
       "measured_on": "2026-12-29",
       "viewports": {
         "1366x768": {
