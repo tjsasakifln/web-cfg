@@ -7,7 +7,8 @@ if (window.parent === window) {
   const pending = new Map();
   const send = data => window.parent.postMessage(data, origin);
   const fail = error => {
-    const message = error?.message || 'Não foi possível iniciar a área gráfica. Atualize o navegador e tente novamente.';
+    // A dropped connection surfaces as a TypeError with an English message.
+    const message = (error?.name !== 'TypeError' && error?.message) || 'O editor não terminou de carregar. Confira a internet e tente novamente; se continuar, atualize o navegador.';
     const loading = document.getElementById('loading');
     if (loading) { loading.hidden = false; loading.querySelector('[role=status]').textContent = message; }
     send({ type: 'confenge-cad:failed', error: message });
@@ -69,9 +70,28 @@ if (window.parent === window) {
     }
   }
 
+  // Reports how much of the engine has arrived. The size is that of the
+  // uncompressed module, checked against the package in tests/cad/package.mjs.
+  const ENGINE_BYTES = 131860714;
+  async function engineModule() {
+    const url = './confenge-cad_bg.wasm';
+    try {
+      const response = await fetch(url);
+      if (!response.ok || !response.body) return url;
+      let received = 0, reported = -1;
+      const counted = response.body.pipeThrough(new TransformStream({ transform(chunk, controller) {
+        received += chunk.byteLength;
+        const ratio = Math.min(1, received / ENGINE_BYTES), percent = Math.floor(ratio * 100);
+        if (percent !== reported) { reported = percent; send({ type: 'confenge-cad:progress', ratio }); }
+        controller.enqueue(chunk);
+      } }));
+      return new Response(counted, { headers: { 'Content-Type': 'application/wasm' } });
+    } catch { return url; }
+  }
+
   try {
-    const bindings = await import('./confenge-cad.js');
-    await bindings.default({ module_or_path: './confenge-cad_bg.wasm' });
+    const [bindings, module] = await Promise.all([import('./confenge-cad.js'), engineModule()]);
+    await bindings.default({ module_or_path: module });
     window.wasmBindings = bindings;
     await import('./ocs-control.js');
     await window.ocsControl.ready;

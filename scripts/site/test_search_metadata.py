@@ -94,7 +94,7 @@ def test_all_approved_sources_are_stable_and_assets_exist():
     ("nr-17-ergonomia", "sst", "/seguranca-trabalho-apoio-tecnico/#contato-sst"),
     ("nr-33-espaco-confinado", "sst", "/pgr-documentacao-sst-obras/#contato-obra"),
     ("cno-cadastro-nacional-de-obras", "obra", "/projetos-prontos/#contato-projetos"),
-    ("usucapiao-planta-e-memorial-descritivo", "obra", "/avaliacao-imoveis-urbanos/#contato-avaliacao-imoveis-urbanos"),
+    ("usucapiao-planta-e-memorial-descritivo", "obra", "/avaliacao-imoveis-urbanos/#comprar"),
     ("pncp-lei-14133", "contrato", "/diagnostico-pre-licitacao/#captura-pilar"),
 ])
 def test_ubersuggest_guides_have_unique_anchors_and_service_contact(slug, journey, contact):

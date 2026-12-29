@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T05:47:11.926Z",
+  "measured_at": "2026-12-29T05:27:40.576Z",
   "measured_on": "2026-12-29",
-  "commit_sha": "a047f3890f30133acca8c87388cfc4a08d6b7f18",
+  "commit_sha": "af71b3be522e6ba8be7b4db8d9e970347efbaf3d",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -26,21 +26,19 @@
     "assets/figures3d/laje-trelicada-840.webp": "b2429b904b675f13e4878484f0ccfe73b01ed5c975f393bf6154122fc296b07f",
     "assets/home-10x.css": "dd2dc598121e4964d1a27be8004c031c96e08f518c30f53290414e24a0d1f5c1",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
-    "assets/js/ready-project-services.mjs": "1150f5b7d3871be43018ffe6ec7241058ad7855fd2df993c2b6955b54e45f971",
+    "assets/js/ready-project-services.mjs": "9b180f04e79ac9ffafe631a0ff7ffd3b219ce2cf199301ea11fa1b293dfb9f97",
     "assets/js/structural-residential.mjs": "3122af2c91bf551ed1004bf1d01f4a855b8868f5d09ae9e483f914c1ef6af85a",
-    "assets/js/valuation-checkout.mjs": "4238f39c1b75daebf6ac62d6d9b2ef65506bd96f35e10dbf590c3113ce68963f",
     "assets/project-practices.css": "b30fa84e9f77d8890abec2f361e02abbb3248739fe92d06eeca84217f53e125a",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-wide.svg": "c500e4c6b5fdfb13f8748b1d0d65e925d0277d115034f2c60d2bf5b6b63ac361",
-    "assets/ready-projects.css": "13536729c8ddbf7713a1ed99da3e95687092ac4254dc70a4dafe6117ac4d6741",
+    "assets/ready-projects.css": "99572d2dbacc9745ea10f79dd30cd605af7c50ee78d799bfc95dfb3678653142",
     "assets/report-capture.css": "669b93f113f417ba6a8175d9d0ab0dd846a19e991245ad9f2f1ebea48d8c0552",
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
     "assets/structural-residential.css": "220f08602db105dfa1b03d70cfed96c3c9b6a76f4fca16d5d0c5dbd09e96e1e1",
-    "assets/valuation-checkout.css": "7c4d5b51428813d6b8ef5264aecf7266efcb9d18066b9a7311da0cc4fc8b0716",
     "atrasos-prorrogacao-obras-publicas/index.html": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "avaliacao-imoveis-urbanos/index.html": "0fb67b0b05b818e5962f8a99fb40100d7ea3595a80e24fabc66637729f0d141a",
+    "avaliacao-imoveis-urbanos/index.html": "6a9cc1d1366f3273b2f241b44a1ee668c8bf78dcd07579241390d1a065184091",
     "bid-room-licitacoes-obras/index.html": "5a942699f74b1610b08f88bed3480118e5c99cb5840fef9f3e6faa6892adcb57",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -70,10 +68,10 @@
     "index.html": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "11743608f289b7bd8f71bf7e9e5431edca6aa9addb6c2cc2af1eaa10792a996f",
-    "projeto-estrutural-residencial/index.html": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
-    "projetos-prontos/index.html": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
+    "projeto-estrutural-residencial/index.html": "a7523543b6c25a947221ba12b219fd9b7307e94d93fa573083140f06d0930531",
+    "projetos-prontos/index.html": "6871925772151c47bc5d1bb9a5798d27f39a45b86bf88eb9c405856056421956",
     "reequilibrio-obras-publicas/index.html": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
-    "script.js": "92467a24783b8c1e843dcfc7b425ed3bc3c36b9ab888decb853030a104733584",
+    "script.js": "1371e42476fd829915f6b043e65d23622d922a73cf9ac5da230aa652dbb26cb2",
     "servicos-obras-publicas/index.html": "bd6af8fc5c1028f74de557e873fce3eb031627994f51054ca34e1b2ec1d34035",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
@@ -337,7 +335,7 @@
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
-      "html_sha256": "0fb67b0b05b818e5962f8a99fb40100d7ea3595a80e24fabc66637729f0d141a",
+      "html_sha256": "6a9cc1d1366f3273b2f241b44a1ee668c8bf78dcd07579241390d1a065184091",
       "measured_on": "2026-12-29",
       "viewports": {
         "1366x768": {
@@ -389,7 +387,7 @@
                 "width": 536,
                 "height": 89
               },
-              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos e entrega em 10 dias úteis. Com pressa? Receba em 24 horas após documentos completos e vistoria, se necessária, por R$ 1.798."
+              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos e entrega em 10 dias úteis. Se tiver pressa, receba em 24 horas por R$ 1.798."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -397,23 +395,23 @@
                 "top": 526,
                 "bottom": 570,
                 "left": 83,
-                "right": 326,
-                "width": 243,
+                "right": 404,
+                "width": 321,
                 "height": 44
               },
-              "text": "Comprar o laudo online"
+              "text": "Confirmar agenda pelo WhatsApp"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Comprar o laudo online",
-              "href": "#comprar",
+              "text": "Confirmar agenda pelo WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20confirmar%20a%20agenda%20para%20avalia%C3%A7%C3%A3o%20de%20um%20im%C3%B3vel%20urbano.%20Tipo%20de%20im%C3%B3vel%3A%20___.%20Munic%C3%ADpio%2FUF%3A%20___.%20Finalidade%3A%20___.%20Vi%20a%20oferta%20em%20https%3A%2F%2Fconfenge.com.br%2Favaliacao-imoveis-urbanos%2F",
               "box": {
                 "top": 526,
                 "bottom": 570,
                 "left": 83,
-                "right": 326,
-                "width": 243,
+                "right": 404,
+                "width": 321,
                 "height": 44
               }
             }
@@ -464,37 +462,37 @@
               "selector": ".hero-substance",
               "box": {
                 "top": 471,
-                "bottom": 577,
+                "bottom": 551,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 106
+                "height": 79
               },
-              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos e entrega em 10 dias úteis. Com pressa? Receba em 24 horas após documentos completos e vistoria, se necessária, por R$ 1.798."
+              "text": "Preço fixo de R$ 899 por imóvel com laudo e ART incluídos e entrega em 10 dias úteis. Se tiver pressa, receba em 24 horas por R$ 1.798."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 597,
-                "bottom": 641,
+                "top": 571,
+                "bottom": 615,
                 "left": 18,
-                "right": 262,
-                "width": 243,
+                "right": 339,
+                "width": 321,
                 "height": 44
               },
-              "text": "Comprar o laudo online"
+              "text": "Confirmar agenda pelo WhatsApp"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Comprar o laudo online",
-              "href": "#comprar",
+              "text": "Confirmar agenda pelo WhatsApp",
+              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20confirmar%20a%20agenda%20para%20avalia%C3%A7%C3%A3o%20de%20um%20im%C3%B3vel%20urbano.%20Tipo%20de%20im%C3%B3vel%3A%20___.%20Munic%C3%ADpio%2FUF%3A%20___.%20Finalidade%3A%20___.%20Vi%20a%20oferta%20em%20https%3A%2F%2Fconfenge.com.br%2Favaliacao-imoveis-urbanos%2F",
               "box": {
-                "top": 597,
-                "bottom": 641,
+                "top": 571,
+                "bottom": 615,
                 "left": 18,
-                "right": 262,
-                "width": 243,
+                "right": 339,
+                "width": 321,
                 "height": 44
               }
             }
@@ -713,7 +711,7 @@
     },
     {
       "route": "/projeto-estrutural-residencial/",
-      "html_sha256": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
+      "html_sha256": "a7523543b6c25a947221ba12b219fd9b7307e94d93fa573083140f06d0930531",
       "measured_on": "2026-12-29",
       "viewports": {
         "1366x768": {
@@ -765,7 +763,7 @@
                 "width": 544,
                 "height": 56
               },
-              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 5 dias, o preço sobe."
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 15 dias, o preço sobe."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -846,7 +844,7 @@
                 "width": 331,
                 "height": 64
               },
-              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 5 dias, o preço sobe."
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 15 dias, o preço sobe."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -899,7 +897,7 @@
     },
     {
       "route": "/projetos-prontos/",
-      "html_sha256": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
+      "html_sha256": "6871925772151c47bc5d1bb9a5798d27f39a45b86bf88eb9c405856056421956",
       "measured_on": "2026-12-29",
       "viewports": {
         "1366x768": {
@@ -951,7 +949,7 @@
                 "width": 504,
                 "height": 79
               },
-              "text": "Escolha as disciplinas e um prazo de 5 a 90 dias. Quanto maior o prazo, menor o investimento. Veja cada valor antes de pagar pelo Mercado Pago."
+              "text": "Escolha as disciplinas e um prazo de 15 a 90 dias. Quanto maior o prazo, menor o investimento. Veja cada valor antes de pagar pelo Mercado Pago."
             },
             "primary_action": {
               "selector": "a.button-primary",
@@ -1032,7 +1030,7 @@
                 "width": 362,
                 "height": 71
               },
-              "text": "Escolha as disciplinas e um prazo de 5 a 90 dias. Quanto maior o prazo, menor o investimento. Veja cada valor antes de pagar pelo Mercado Pago."
+              "text": "Escolha as disciplinas e um prazo de 15 a 90 dias. Quanto maior o prazo, menor o investimento. Veja cada valor antes de pagar pelo Mercado Pago."
             },
             "primary_action": {
               "selector": "a.button-primary",

@@ -1,5 +1,14 @@
 const SHARE_SOURCES = ['confenge_share', 'whatsapp', 'linkedin'];
-const RESULTS = ['ready', 'failed', 'edited', 'exported'];
+const RESULTS = ['ready', 'failed', 'left', 'edited', 'exported'];
+// Finite categories only: never the message, the file name or its content.
+export const FAILURE_REASONS = Object.freeze(['empty', 'too_large', 'old_version', 'new_version', 'damaged', 'compressed',
+  'other_format', 'unrecognized', 'read_error', 'example_unavailable', 'engine_start', 'engine_timeout', 'engine_open', 'engine_state']);
+function durationBand(elapsed) {
+  if (elapsed < 2000) return 'under-2s';
+  if (elapsed < 8000) return 'under-8s';
+  if (elapsed < 30000) return 'under-30s';
+  return elapsed < 90000 ? 'under-90s' : '90s-or-more';
+}
 
 function sizeBand(size) {
   if (!Number.isFinite(size) || size <= 0) return 'none';
@@ -33,14 +42,14 @@ export function createToolMetrics(toolId) {
       const observed = new Set();
       emit('started', details);
       active = {
-        finish(step) {
+        finish(step, reason) {
           if (!RESULTS.includes(step) || observed.has(step)) return;
           observed.add(step);
-          if (step === 'ready' || step === 'failed') {
-            const elapsed = performance.now() - started;
+          if (step === 'ready' || step === 'failed' || step === 'left') {
             emit(step, {
               ...details,
-              duration_band: elapsed < 2000 ? 'under-2s' : elapsed < 8000 ? 'under-8s' : '8s-or-more',
+              duration_band: durationBand(performance.now() - started),
+              ...(step === 'failed' && FAILURE_REASONS.includes(reason) ? { failure_reason: reason } : {}),
             });
           } else {
             emit(step, details);
@@ -49,8 +58,8 @@ export function createToolMetrics(toolId) {
       };
       return active;
     },
-    finish(step) {
-      active?.finish(step);
+    finish(step, reason) {
+      active?.finish(step, reason);
     },
   };
 }

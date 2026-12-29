@@ -1,4 +1,4 @@
-import { currentDocument, documentName, drawingWarnings, exportRequest } from './host-protocol.mjs';
+import { currentDocument, describeDrawing, documentName, drawingError, NEXT_TOOLS, drawingWarnings, exportRequest } from './host-protocol.mjs';
 import { createToolMetrics } from '/assets/js/aec-tool-metrics.mjs';
 
 const editor = document.getElementById('cad-editor');
@@ -16,29 +16,46 @@ if (editor) {
   const fitButton = find('[data-fit]');
   const expandButton = find('[data-expand]');
   const pageButton = find('[data-page]');
+  const menusButton = find('[data-menus]');
   const stage = find('.cad-stage');
   const loadingScreen = find('.cad-loading');
+  const loadingText = find('[data-loading-text]');
+  const loadingBar = find('[data-loading-bar]');
   const status = find('.cad-status');
   const issue = find('.cad-issue');
   const resultActions = document.querySelector('[data-cad-result-actions]');
   const metrics = createToolMetrics('cad-editor');
   let openedDrawing;
-  let frame, ready, readyResolve, readyReject, pollTimer;
+  let frame, ready, readyResolve, readyReject, cancelWait, pollTimer, blankSheet = false;
   let loading = false, saving = false, saveCommand = false, statePending = false;
-  let state, destroyed = false, booted = false;
+  let state, destroyed = false, booted = false, shown = false, graphicsNoted = false, extendWait, pendingAttempt;
   const seenExports = new Set();
   const inertSiblings = new Set();
-  const compactViewport = window.matchMedia('(max-width: 660px)');
-  let compactEntry = 0, compactHandled = -1, compactApplying = false;
+  const compactViewport = window.matchMedia('(max-width: 660px), (max-height: 500px)');
+  let compactEntry = 0, compactHandled = -1, compactApplying = false, menusHidden = false;
+  // Below this width the engine wraps its own toolbars over the whole drawing.
+  const ENGINE_MIN_WIDTH = 760;
+  // Phones grey out files whose type they do not know; the content decides instead.
+  if (window.matchMedia('(pointer: coarse)').matches) fileInput.removeAttribute('accept');
 
-  const DWG_VERSIONS = Object.freeze({ AC1012: 'DWG R13', AC1014: 'DWG R14', AC1015: 'DWG 2000', AC1018: 'DWG 2004',
-    AC1021: 'DWG 2007', AC1024: 'DWG 2010', AC1027: 'DWG 2013', AC1032: 'DWG 2018' });
   function say(message, error = false) {
     status.textContent = message;
     status.dataset.error = String(error);
   }
+  function progress(message, ratio) {
+    loadingText.textContent = message;
+    loadingBar.hidden = !Number.isFinite(ratio);
+    if (Number.isFinite(ratio)) loadingBar.value = ratio;
+  }
   // After a failed opening, a direct route to someone who can open the file.
-  function offerHelp() {
+  function offerHelp(key) {
+    const next = Object.hasOwn(NEXT_TOOLS, key || '') ? NEXT_TOOLS[key] : undefined;
+    if (next) {
+      const tool = document.createElement('a');
+      tool.href = next.href; tool.textContent = next.text;
+      tool.dataset.eventName = 'cta_click'; tool.dataset.ctaId = 'cad-open-failed-tool'; tool.dataset.ctaPosition = 'tool_error';
+      status.append(' ', tool, ' ·');
+    }
     const link = document.createElement('a');
     link.href = 'https://wa.me/5548988344559?text=' + encodeURIComponent('Olá! Não consegui abrir meu desenho no editor DWG do site da CONFENGE. Podem me ajudar?');
     link.target = '_blank'; link.rel = 'noopener';
@@ -83,6 +100,7 @@ if (editor) {
   }
   function reflectState(next) {
     state = next;
+    if (!shown) return;
     const document = currentDocument(next);
     const available = !!document;
     if (resultActions) resultActions.hidden = !available;
@@ -93,6 +111,7 @@ if (editor) {
     find('.cad-name').textContent = documentName(document);
     find('.cad-caption').textContent = edited(document, next) ? 'Alterações em edição' : 'Edição local no navegador';
     saveButton.hidden = fitButton.hidden = !available;
+    menusButton.hidden = !available || !compactViewport.matches;
     expandButton.hidden = pageButton.hidden = false;
     const warnings = drawingWarnings(next);
     const list = issue.querySelector('ul');
@@ -103,10 +122,21 @@ if (editor) {
     issue.hidden = !warnings.length;
     void applyCompactWorkspace();
   }
+  // The engine's own driver warning would cover the drawing the visitor just opened.
+  async function settleGraphicsWarning(next) {
+    if (graphicsNoted || !shown || !(next.modal === 'GpuWarning' || next.tool_windows?.includes('GpuWarning'))) return;
+    graphicsNoted = true;
+    await control({ op: 'action', name: 'close_modal' });
+    if (!loading && !saving) say(status.textContent + ' Neste aparelho, desenhos grandes podem responder devagar.');
+  }
   async function refreshState() {
     if (statePending || !frame?.contentWindow?.ocsControl || destroyed) return;
     statePending = true;
-    try { reflectState(await control({ op: 'state' }, 15000)); }
+    try {
+      const next = await control({ op: 'state' }, 15000);
+      reflectState(next);
+      if (!loading) await settleGraphicsWarning(next);
+    }
     catch { /* Opening a large drawing can temporarily occupy the engine. */ }
     finally { statePending = false; }
   }
@@ -128,9 +158,10 @@ if (editor) {
       const current = await control({ op: 'state' }, 15000);
       if (entry !== compactEntry || !compactViewport.matches || loading || saving || saveCommand ||
           !currentDocument(current) || current.operation || current.command || current.modal || current.tool_windows?.length) return;
-      if (current.properties_visible === true) {
-        await control({ op: 'action', name: 'toggle_properties' });
-      }
+      // On a small screen the drawing comes first; the menus wait behind a button.
+      await showMenus(false);
+      await hideProperties();
+      await control({ op: 'action', name: 'zoom_extents' });
       // Consume this entry even when the panel was already closed. Native menu
       // choices made afterwards remain in the user's control until the next entry.
       compactHandled = entry;
@@ -138,16 +169,52 @@ if (editor) {
     } catch { /* Retry this entry after a temporary busy state, without hiding an error. */ }
     finally { compactApplying = false; }
   }
+  async function hideProperties() {
+    if ((await control({ op: 'state' }, 15000)).properties_visible === true) {
+      await control({ op: 'action', name: 'toggle_properties' });
+    }
+  }
+  async function showMenus(visible) {
+    if (menusHidden === !visible) return;
+    await control({ op: 'run', cmd: visible ? 'CLEANSCREENOFF' : 'CLEANSCREENON' });
+    await control({ op: 'run', cmd: visible ? 'COMMANDLINE' : 'COMMANDLINEHIDE' });
+    menusHidden = !visible;
+    if (compactViewport.matches) await hideProperties();
+    menusButton.setAttribute('aria-pressed', String(visible));
+    menusButton.setAttribute('aria-label', visible ? 'Ocultar menus' : 'Mostrar menus');
+  }
+  menusButton.addEventListener('click', async () => {
+    if (loading || saving || saveCommand) return;
+    try { await showMenus(menusHidden); focusDrawing(); }
+    catch (error) { say(error.message, true); }
+  });
   compactViewport.addEventListener('change', () => {
     compactEntry += 1;
-    void applyCompactWorkspace();
+    menusButton.hidden = !compactViewport.matches || !currentDocument(state);
+    if (compactViewport.matches) void applyCompactWorkspace();
+    else if (menusHidden) showMenus(true).catch(() => {});
   });
+  // The engine keeps a workable layout width and the browser scales it to fit.
+  function fitFrame() {
+    if (!frame) return;
+    const width = stage.clientWidth, height = stage.clientHeight;
+    const scale = width > 0 && width < ENGINE_MIN_WIDTH ? width / ENGINE_MIN_WIDTH : 1;
+    stage.dataset.scaled = String(scale < 1);
+    frame.style.width = scale < 1 ? ENGINE_MIN_WIDTH + 'px' : '';
+    frame.style.height = scale < 1 ? height / scale + 'px' : '';
+    frame.style.transform = scale < 1 ? `scale(${scale})` : '';
+  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fitFrame).observe(stage);
 
-  function startFrame() {
+  // The download starts when the visitor shows intent, not after the file is chosen.
+  function bootFrame() {
     if (ready) return ready;
+    const booting = {};
     frame = document.createElement('iframe');
     frame.title = 'Área de edição CAD da CONFENGE';
     frame.allow = "fullscreen 'none'";
+    frame.className = 'cad-warming';
+    frame.inert = true;
     frame.src = '/cad/editor/frame.htm';
     ready = new Promise((resolve, reject) => {
       let timer;
@@ -155,44 +222,80 @@ if (editor) {
       const arm = () => {
         clearTimeout(timer);
         if (document.hidden) return;
-        timer = setTimeout(() => readyReject(new Error('O editor demorou a responder. Confira a conexão e tente novamente.')), 180000);
+        timer = setTimeout(() => booting.reject(drawingError('engine_timeout', 'O editor demorou a responder. Confira a conexão e tente novamente.')), 180000);
       };
       const settle = () => { clearTimeout(timer); document.removeEventListener('visibilitychange', arm); };
       document.addEventListener('visibilitychange', arm);
+      extendWait = arm;
       readyResolve = () => { settle(); resolve(); };
-      readyReject = error => { settle(); reject(error); };
+      readyReject = booting.reject = error => { settle(); reject(error); };
+      cancelWait = settle;
       arm();
     });
+    // A failure before anyone waits for the engine only means trying again later.
+    const started = ready;
+    started.catch(() => { if (!shown && ready === started) discardFrame(); });
+    progress('Baixando o editor…');
+    stage.append(frame);
+    fitFrame();
+    return ready;
+  }
+  function warmUp() {
+    if (ready || navigator.connection?.saveData) return;
+    bootFrame();
+  }
+  function startFrame() {
+    const boot = bootFrame();
+    if (shown) return boot;
+    shown = true;
+    frame.className = '';
+    frame.inert = false;
     find('.cad-welcome').hidden = true;
     loadingScreen.hidden = false;
-    stage.append(frame);
     find('.cad-help').hidden = false;
     // The workspace aligns here once ready; do it now so the whole screen is seen.
     alignInline();
     loadingScreen.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    return ready;
+    fitFrame();
+    return boot;
   }
   function hideLoadingScreen() {
     const focused = loadingScreen.contains(document.activeElement);
     loadingScreen.hidden = true;
     return focused;
   }
-  function removeFailedFrame() {
-    if (hideLoadingScreen()) openButton.focus({ preventScroll: true });
-    clearInterval(pollTimer);
-    frame?.remove(); frame = ready = state = undefined; booted = false;
+  function discardFrame() {
+    clearInterval(pollTimer); cancelWait?.(); cancelWait = undefined;
+    frame?.remove(); frame = ready = state = undefined; booted = shown = blankSheet = menusHidden = graphicsNoted = false;
     compactEntry += 1;
+  }
+  function removeFailedFrame(error) {
+    if (hideLoadingScreen()) openButton.focus({ preventScroll: true });
+    // When only the file failed, the engine keeps loading for the next choice.
+    if (!booted && ['read_error', 'example_unavailable'].includes(error?.reason)) {
+      shown = false; frame.className = 'cad-warming'; frame.inert = true;
+    } else discardFrame();
     find('.cad-welcome').hidden = false;
     find('.cad-help').hidden = true;
-    saveButton.hidden = fitButton.hidden = expandButton.hidden = pageButton.hidden = true;
+    saveButton.hidden = fitButton.hidden = expandButton.hidden = pageButton.hidden = menusButton.hidden = true;
     setWorkspace('page');
+  }
+  // Another tab may hold a drawing even while the engine shows its start page.
+  async function holdsDrawings() {
+    if (!booted) return false;
+    const current = await control({ op: 'state' }, 15000).catch(() => state);
+    return Boolean(current?.documents?.some(document => !document.start));
   }
   function leaveGuard(event) {
     if (!saving && !state?.documents?.some(document => edited(document))) return;
     event.preventDefault(); event.returnValue = '';
   }
   window.addEventListener('beforeunload', leaveGuard);
-  window.addEventListener('pagehide', () => { destroyed = true; clearInterval(pollTimer); });
+  // In the capture phase, so this step joins the delivery that closes the page.
+  window.addEventListener('pagehide', () => {
+    if (loading) pendingAttempt?.finish('left');
+    destroyed = true; clearInterval(pollTimer);
+  }, true);
   window.addEventListener('pageshow', () => {
     destroyed = false;
     if (frame?.contentWindow?.ocsControl) { clearInterval(pollTimer); pollTimer = setInterval(refreshState, 700); }
@@ -224,7 +327,11 @@ if (editor) {
       const delivered = await exportToolResult({
         toolId: 'cad-editor', format: request.format,
         content: new Blob([request.bytes], { type: 'application/octet-stream' }),
-        deliver: () => downloadLocal(request.name, request.bytes),
+        deliver: () => {
+          downloadLocal(request.name, request.bytes);
+          // After sign-in or payment the visitor resumes outside this call.
+          if (!saving) { opened?.attempt.finish('exported'); say('Download iniciado: ' + request.name); }
+        },
       });
       respond({ ok: delivered === true });
       if (delivered) opened?.attempt.finish('exported');
@@ -244,66 +351,91 @@ if (editor) {
     const data = event.data;
     if (data?.type === 'confenge-cad:ready') {
       booted = true;
-      if (hideLoadingScreen()) frame.focus({ preventScroll: true });
+      progress('Preparando a área de desenho…');
       bindCanvasResume(); readyResolve();
       clearInterval(pollTimer); pollTimer = setInterval(refreshState, 700);
       void refreshState();
+    } else if (data?.type === 'confenge-cad:progress') {
+      extendWait?.();
+      const ratio = Math.min(1, Math.max(0, Number(data.ratio)));
+      if (Number.isFinite(ratio)) progress(ratio < 1 ? `Baixando o editor: ${Math.round(ratio * 100)}%` : 'Preparando o editor…', ratio);
     } else if (data?.type === 'confenge-cad:failed') {
-      readyReject(new Error(data.error || 'O editor não conseguiu iniciar.'));
-      say(data.error || 'O editor não conseguiu iniciar.', true);
+      if (shown) say(data.error || 'O editor não conseguiu iniciar.', true);
+      readyReject(drawingError('engine_start', data.error || 'O editor não conseguiu iniciar.'));
     } else if (data?.type === 'confenge-cad:export') {
       void deliverExport(data, event.source);
     }
   });
 
+  function openedMessage() {
+    return compactViewport.matches
+      ? 'Desenho aberto. Use dois dedos para aproximar e percorrer a planta. Toque em ☰ para ver as ferramentas.'
+      : 'Desenho aberto. Gire a roda do mouse para aproximar. Para levar uma cópia em DWG ou DXF, use Salvar como.';
+  }
   async function openFile(file, example = false) {
     if (loading || saving) return;
     setBusy(true);
-    const format = example || /\.dwg$/i.test(file?.name) ? 'dwg' : /\.dxf$/i.test(file?.name) ? 'dxf' : 'unknown';
-    const attempt = metrics.start(format, example ? 'example' : 'file', file?.size);
-    let nativeOpenFailed = false, version;
+    const declared = example || /\.dwg$/i.test(file?.name) ? 'dwg' : /\.dxf$/i.test(file?.name) ? 'dxf' : 'unknown';
+    let drawing, failure;
     try {
+      if (!example) {
+        const head = new Uint8Array(await file.slice(0, 512).arrayBuffer()
+          .catch(() => { throw drawingError('read_error', 'Não foi possível ler o arquivo. Se ele está na nuvem, baixe-o para o dispositivo e escolha de novo.'); }));
+        drawing = describeDrawing(file.name, file.size, head);
+      }
+    } catch (error) { failure = error; }
+    const attempt = pendingAttempt = metrics.start(drawing?.format || declared, example ? 'example' : 'file', file?.size);
+    let step = 'read_error';
+    try {
+      if (failure) throw failure;
+      const booting = startFrame();
+      booting.catch(() => {});
       if (example) {
         say('Abrindo o desenho de exemplo…');
-        const response = await fetch('/cad/exemplo.dwg');
-        if (!response.ok) throw new Error('O exemplo está indisponível. Abra um arquivo do seu dispositivo.');
+        const response = await fetch('/cad/exemplo.dwg').catch(() => null);
+        if (!response?.ok) throw drawingError('example_unavailable', 'O exemplo está indisponível. Abra um arquivo do seu dispositivo.');
         file = new File([await response.blob()], 'exemplo.dwg');
-      }
-      if (!file || !/\.(dwg|dxf)$/i.test(file.name)) throw new Error('Escolha um arquivo DWG ou DXF.');
-      if (!file.size || file.size > 64 * 1024 * 1024) throw new Error('Escolha um desenho com dados e até 64 MiB.');
-      if (/\.dwg$/i.test(file.name)) {
-        const signature = new TextDecoder().decode(await file.slice(0, 6).arrayBuffer());
-        if (!/^AC\d{4}$/.test(signature)) throw new Error('Este arquivo não parece ser um DWG. Confira a extensão ou abra uma cópia salva pelo seu programa de CAD.');
-        version = DWG_VERSIONS[signature];
-        if (signature < 'AC1012') throw new Error(`Este DWG foi salvo em uma versão anterior ao AutoCAD R13 (${signature}). No seu programa de CAD, salve uma cópia como DWG 2000 a 2018 ou como DXF e abra de novo.`);
-        if (signature > 'AC1032') throw new Error(`Este DWG usa uma versão mais nova que a 2018 (${signature}). No seu programa de CAD, salve uma cópia como DWG 2018 ou anterior, ou como DXF, e abra de novo.`);
+        drawing = { name: 'exemplo.dwg', version: 'DWG 2000' };
       }
       const reading = new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result).split(',', 2)[1]);
-        reader.onerror = () => reject(new Error('Não foi possível ler o arquivo escolhido.'));
+        reader.onerror = () => reject(drawingError('read_error', 'Não foi possível ler o arquivo. Se ele está na nuvem, baixe-o para o dispositivo e escolha de novo.'));
         reader.readAsDataURL(file);
       });
-      say('Carregando o editor. Na primeira visita são cerca de 36 MB; depois ele fica guardado no navegador.');
-      const [encoded] = await Promise.all([reading, startFrame()]);
-      say('Abrindo ' + file.name + '…');
-      try { await control({ op: 'open', name: file.name, data_base64: encoded }); }
-      catch (error) { nativeOpenFailed = true; throw error; }
+      if (!booted) say('Carregando o editor para abrir ' + drawing.name + '. São cerca de 36 MB na primeira visita; nas próximas, abre mais rápido.');
+      const [encoded] = await Promise.all([reading, booting.catch(error => { error.reason ||= 'engine_start'; throw error; })]);
+      const opening = 'Abrindo ' + drawing.name + '…' + (file.size > 3 * 1024 * 1024 ? ' Um desenho deste tamanho pode levar até um minuto.' : '');
+      say(opening); progress(opening);
+      step = 'engine_open';
+      await control({ op: 'open', name: drawing.name, data_base64: encoded });
+      step = 'engine_state';
       await control({ op: 'action', name: 'zoom_extents' });
       await confirmOpenedDrawing(attempt);
-      say('Desenho aberto. Selecione um objeto ou escolha uma ferramenta.');
+      // A plan opened after an empty sheet gets the whole screen again.
+      if (blankSheet) { blankSheet = false; compactEntry += 1; }
+      if (hideLoadingScreen()) frame.focus({ preventScroll: true });
+      say(openedMessage());
       setWorkspace(editor.classList.contains('cad-expanded') ? 'expanded' : 'inline');
     } catch (error) {
-      attempt.finish('failed');
+      attempt.finish('failed', error.reason || step);
       // An invalid second file never destroys a drawing already being edited.
-      if (!booted) removeFailedFrame();
-      say(nativeOpenFailed
-        ? `Não foi possível abrir este desenho${version ? ` (${version})` : ''}. No seu programa de CAD, salve uma cópia como DWG 2000 a 2018 ou DXF e tente de novo. Se o arquivo continuar sem abrir, envie-o pelo WhatsApp da CONFENGE.`
+      if (!failure && shown && !await holdsDrawings()) removeFailedFrame(error);
+      say(step === 'engine_open' && !error.reason
+        ? `Não foi possível abrir este desenho${drawing?.version ? ` (${drawing.version})` : ''}. No seu programa de CAD, salve uma cópia como DWG 2000 a 2018 ou DXF e tente de novo. Se o arquivo continuar sem abrir, envie-o pelo WhatsApp da CONFENGE.`
         : error.message || 'Não foi possível abrir o arquivo.', true);
-      if (!example) offerHelp();
-    } finally { setBusy(false); }
+      if (!example) offerHelp(error.link);
+    } finally { pendingAttempt = undefined; setBusy(false); }
   }
-  openButton.addEventListener('click', () => fileInput.click());
+  openButton.addEventListener('click', () => { fileInput.click(); warmUp(); });
+  // A pointer that rests on the button means intent; one that crosses it does not.
+  let hoverTimer;
+  for (const button of [openButton, exampleButton]) {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') { clearTimeout(hoverTimer); hoverTimer = setTimeout(warmUp, 250); }
+    });
+    button.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+  }
   fileInput.addEventListener('change', () => {
     const file = fileInput.files[0]; fileInput.value = '';
     if (file) void openFile(file);
@@ -312,12 +444,22 @@ if (editor) {
   newButton.addEventListener('click', async () => {
     if (loading || saving) return;
     setBusy(true); say('Carregando um novo desenho…');
-    const attempt = metrics.start('unknown', 'new');
+    const attempt = pendingAttempt = metrics.start('unknown', 'new');
     try {
       await startFrame(); await control({ op: 'new' }); await confirmOpenedDrawing(attempt);
-      setWorkspace('inline'); say('Novo desenho aberto. Escolha uma ferramenta para começar.');
-    } catch (error) { attempt.finish('failed'); if (!booted) removeFailedFrame(); say(error.message, true); }
-    finally { setBusy(false); }
+      if (hideLoadingScreen()) frame.focus({ preventScroll: true });
+      setWorkspace('inline');
+      // An empty sheet is only useful with the tools in view.
+      blankSheet = true;
+      if (compactViewport.matches) {
+        compactHandled = compactEntry; await showMenus(true); await hideProperties();
+      }
+      say('Novo desenho aberto. Escolha uma ferramenta para começar.');
+    } catch (error) {
+      attempt.finish('failed', error.reason || 'engine_state');
+      if (!await holdsDrawings()) removeFailedFrame(error);
+      say(error.message, true);
+    } finally { pendingAttempt = undefined; setBusy(false); }
   });
   fitButton.addEventListener('click', async () => {
     try { await control({ op: 'action', name: 'zoom_extents' }); focusDrawing(); }
@@ -326,7 +468,8 @@ if (editor) {
   saveButton.addEventListener('click', async () => {
     if (loading || saving || saveCommand) return;
     saveCommand = true; setBusy();
-    say('Escolha o nome, o formato e a versão em Salvar como. Para baixar, entre com uma conta grátis: 2 arquivos por mês sem custo, depois 1 crédito por arquivo.');
+    const price = document.documentElement.dataset.toolCreditPrice;
+    say('Confira o nome e o formato e escolha Salvar como. Sua conta grátis baixa 2 arquivos por mês sem custo' + (price ? `; depois, ${price} por arquivo ou menos em pacotes.` : ', depois 1 crédito por arquivo.'));
     focusDrawing();
     try { await control({ op: 'run', cmd: 'SAVEAS' }, 10 * 60 * 1000); }
     catch (error) { if (!/cancel/i.test(error.code || error.message)) say(error.message, true); }
@@ -398,7 +541,7 @@ if (editor) {
     if (leaving) pageButton.focus();
   });
   document.addEventListener('focusin', event => {
-    if (!saving && editor.classList.contains('cad-working') && !editor.classList.contains('cad-expanded') && !editor.contains(event.target)) setWorkspace('page');
+    if (!saving && editor.classList.contains('cad-working') && !editor.classList.contains('cad-expanded') && !editor.contains(event.target) && !event.target.closest?.('dialog, .tool-credits__export-notice')) setWorkspace('page');
   });
   window.addEventListener('resize', () => {
     if (editor.classList.contains('cad-working') && !editor.classList.contains('cad-expanded')) alignInline();
@@ -406,7 +549,7 @@ if (editor) {
   const hasFiles = event => Array.from(event.dataTransfer?.types || []).includes('Files');
   for (const name of ['dragenter', 'dragover']) editor.addEventListener(name, event => {
     if (!hasFiles(event)) return;
-    event.preventDefault(); stage.dataset.over = 'true';
+    event.preventDefault(); stage.dataset.over = 'true'; warmUp();
   });
   editor.addEventListener('dragleave', event => { if (!editor.contains(event.relatedTarget)) delete stage.dataset.over; });
   editor.addEventListener('drop', event => {
