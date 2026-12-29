@@ -249,6 +249,65 @@ def test_promotion_requires_a_qualification_bound_to_this_exact_candidate() -> N
 
 
 
+def test_promotion_uses_the_qualification_of_the_latest_qualify_attempt(tmp_path) -> None:
+    """Run 52396134527: a failed attempt's record hid the later, passing one.
+
+    The pinned download-artifact keeps only the highest id per name, also when
+    selecting by id, and ids do not follow creation order. Both halves are
+    therefore required: a name unique to the attempt, and selection by the id
+    that the qualify job itself exposed.
+    """
+    text = WORKFLOW.read_text(encoding="utf-8")
+    qualify = text.split("  qualify:", 1)[1].split("  promote:", 1)[0]
+    promote = text.split("  promote:", 1)[1].split("  public_project_inspection:", 1)[0]
+
+    def step(job: str, name: str) -> str:
+        block = job.split(f"      - name: {name}\n", 1)[1]
+        return re.split(r"(?m)^      - ", block, maxsplit=1)[0]
+
+    store = step(qualify, "Store the qualification")
+    assert "        id: store_qualification\n" in store
+    assert (
+        "          name: netcup-qualification-${{ github.sha }}-${{ github.run_attempt }}\n" in store
+    ), "each attempt needs its own artifact name"
+    header = qualify.split("    steps:\n", 1)[0]
+    assert (
+        "      qualification_artifact_id: ${{ steps.store_qualification.outputs.artifact-id }}\n"
+        in header
+    )
+
+    download = step(promote, "Download this candidate's qualification")
+    assert (
+        "          artifact-ids: ${{ needs.qualify.outputs.qualification_artifact_id }}\n" in download
+    )
+    # One artifact by id lands directly in `path`, where the barrier reads it.
+    assert "          path: qualification\n" in download
+    assert not re.search(r"(?m)^\s+(name|pattern|run-id|merge-multiple):", download)
+    # Repeating only `promote` advances run_attempt while qualify keeps its
+    # record, so the consumer may never rebuild the name from its own attempt.
+    assert "github.run_attempt" not in download
+    assert "netcup-qualification-" not in promote
+
+    # An empty id would make the action download every artifact of the run.
+    guard_name = "Require the identity of this candidate's qualification"
+    assert promote.index(guard_name) < promote.index("Download this candidate's qualification")
+    guard = step(promote, guard_name)
+    assert "${{ needs.qualify.outputs.qualification_artifact_id }}" in guard
+    script = textwrap.dedent(guard.split("        run: |\n", 1)[1])
+    for value, accepted in (("18106434174", True), ("", False), ("0", False), ("1,2", False)):
+        result = subprocess.run(
+            ["bash", "-c", script],
+            cwd=tmp_path,
+            env={**os.environ, "QUALIFICATION_ARTIFACT_ID": value},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert (result.returncode == 0) is accepted, (value, result.stderr)
+        if not accepted:
+            assert "NETCUP_PROMOTE_BLOCKED" in result.stderr
+
+
 def _folded_if_after(text: str, anchor: str) -> str:
     """Return the ``if:`` expression of the step introduced by ``anchor``.
 
