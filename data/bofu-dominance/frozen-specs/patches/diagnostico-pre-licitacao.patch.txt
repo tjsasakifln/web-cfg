@@ -1,7 +1,7 @@
 format: frozen_patch_v1
 slug: diagnostico-pre-licitacao
 path: diagnostico-pre-licitacao/index.html
-content_sha256: 66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77
+content_sha256: 8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa
 earliest_safe_action_at: 2026-09-16
 corresponding_issue: 128
 html_mutation_authorized: false

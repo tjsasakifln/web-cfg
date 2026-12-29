@@ -104,6 +104,7 @@ GUIDES = [
     {
         **PUBLISHED,
         "slug": "pgr-obrigatorio",
+        "modified": "2026-12-28",
         "bridge": "elaboracao-pgr",
         "journey": "sst",
         "theme": "Segurança do trabalho",
@@ -145,7 +146,7 @@ GUIDES = [
 </ul>
 <p>Por exemplo, em um depósito onde pedestres cruzam a rota de empilhadeiras, o inventário identifica as zonas de circulação, os grupos expostos e as medidas existentes. O plano de ação registra as medidas escolhidas, quem vai executá-las, o prazo e como a empresa verificará se reduziram o risco.</p>
 <p>Desde 26 de maio de 2026, a redação do capítulo 1.5 da NR-1 inclui expressamente os <a href="/conteudos/riscos-psicossociais-pgr-nr-1/">fatores de risco psicossociais relacionados ao trabalho</a>. Avaliam-se as condições e a organização do trabalho, como a exposição a demandas incompatíveis com o tempo disponível. O PGR não faz diagnóstico clínico de trabalhadores.</p>
-<p>Na data desta publicação, a cautelar na <a href="{STF}">ADPF 1.316</a> suspendia sanções baseadas nos dispositivos impugnados no que se refere a esses fatores. A medida não suspendeu a NR-1 nem a obrigação geral de implementar o PGR. Consulte o andamento do processo para decisões posteriores.</p>
+<p>A cautelar na <a href="{STF}">ADPF 1.316</a> suspende sanções baseadas nos dispositivos impugnados no que se refere a esses fatores e foi <a href="https://www.migalhas.com.br/quentes/470945/andre-mendonca-prorroga-ate-marco-suspensao-de-sancoes-da-nr-1">prorrogada por 90 dias, até março de 2027</a>. A medida não suspendeu a NR-1 nem a obrigação geral de implementar o PGR. Consulte o andamento do processo para decisões posteriores.</p>
 </section>
 <section id="quem-elabora">
 <h2>Quem pode elaborar o PGR pela NR-1?</h2>
