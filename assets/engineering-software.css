@@ -33,6 +33,7 @@
 .es-scope .es-example { margin-block: .75rem 1rem; }
 .es-scope .es-actions { margin-top: auto; }
 .es-scope--start { background: #f1f6fb; }
+.es-scope--start .es-actions { margin-top: .5rem; }
 .es-copy-width { max-width: min(100%, 76ch); }
 .es-steps, .es-list, .es-tool-links { padding-inline-start: 1.45rem; }
 .es-steps { list-style: decimal; max-width: 73ch; }
