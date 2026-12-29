@@ -59,10 +59,11 @@ usar pronta ou mandar fazer; planilha de medição de obra; plugin Revit e Dynam
   Leva só rota, `cta_id`, posição e tipo de tela.
 - **Clique:** `cta_click` e `whatsapp_click` com o mesmo `cta_id`. Os
   identificadores anteriores foram mantidos; são novos `cad-loading-software-page`,
-  `cad-bar-software`, `engineering-software-scope-<escopo>` e
-  `engineering-software-servico-form`.
-- **Pedido:** `lead_persisted` pelo formulário existente. Abrir o WhatsApp não
-  comprova envio; as conversas são contadas à mão.
+  `cad-bar-software` e `engineering-software-scope-<escopo>`.
+- **Pedido:** contado à mão entre as mensagens de WhatsApp e e-mail recebidas. A
+  página mantém a consulta direta declarada no registro de famílias, sem
+  formulário. Abrir o WhatsApp não comprova envio; cada mensagem já chega com o
+  escopo e a página de origem.
 - **Primeira leitura:** 28 dias completos após a publicação. A mudança de texto
   interrompe a comparação direta com os cliques anteriores.
 
