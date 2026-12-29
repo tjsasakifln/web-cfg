@@ -60,7 +60,7 @@ class DirectoryLinks(HTMLParser):
 
 def test_all_approved_sources_are_stable_and_assets_exist():
     result = sm.synchronize(sm.ROOT)
-    assert result == {"ok": True, "checked": 81, "audited_indexable": 401, "changed": [], "errors": []}
+    assert result == {"ok": True, "checked": 81, "audited_indexable": 412, "changed": [], "errors": []}
     for route in sm.policy()["routes"]:
         source = (sm.ROOT / route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert sm.normalize_metadata_html(source, route) == source, route
@@ -85,6 +85,17 @@ def test_all_approved_sources_are_stable_and_assets_exist():
     ("sapata-de-fundacao", "obra", "/projeto-de-fundacoes/#contato-projetos"),
     ("junta-de-dilatacao", "obra", "/projeto-estrutural-concreto-armado/#contato-projetos"),
     ("projeto-as-built", "obra", "/inspecao-diagnostico-edificacoes/#contato-inspecao"),
+    ("steel-frame", "obra", "/projeto-estrutural-residencial/#contato-projetos"),
+    ("alvenaria-estrutural", "obra", "/projeto-estrutural-residencial/#contato-projetos"),
+    ("planta-de-casa", "obra", "/projetos-prontos/#contato-projetos"),
+    ("retrofit-predial", "obra", "/inspecao-diagnostico-edificacoes/#contato-inspecao"),
+    ("nr-12-maquinas-e-equipamentos", "sst", "/seguranca-trabalho-apoio-tecnico/#contato-sst"),
+    ("nr-10-instalacoes-eletricas", "obra", "/projeto-eletrico/#contato-projetos"),
+    ("nr-17-ergonomia", "sst", "/seguranca-trabalho-apoio-tecnico/#contato-sst"),
+    ("nr-33-espaco-confinado", "sst", "/pgr-documentacao-sst-obras/#contato-obra"),
+    ("cno-cadastro-nacional-de-obras", "obra", "/projetos-prontos/#contato-projetos"),
+    ("usucapiao-planta-e-memorial-descritivo", "obra", "/avaliacao-imoveis-urbanos/#contato-avaliacao-imoveis-urbanos"),
+    ("pncp-lei-14133", "contrato", "/diagnostico-pre-licitacao/#captura-pilar"),
 ])
 def test_ubersuggest_guides_have_unique_anchors_and_service_contact(slug, journey, contact):
     source = (sm.ROOT / "conteudos" / slug / "index.html").read_text(encoding="utf-8")

@@ -330,6 +330,40 @@ test('news integration preserves the approved shared bundle and uses the existin
     expectedPillars[openingPillar] = after;
     assert.deepEqual(opening.pillars, expectedPillars, 'only the reequilíbrio pillar may change');
   }
+
+  // The 2026-12-28 guide campaign changes only the guide library of the
+  // pre-bid pillar: one sentence, the count and one item, all leading to the
+  // PNCP guide. Offer, conditions, form and contact stay put.
+  const pncpKind = 'guias-ubersuggest-pncp';
+  const pncpIndex = checkpoints.findIndex(entry => entry.recapture_evidence?.kind === pncpKind);
+  assert.ok(pncpIndex > openingIndex, 'missing the isolated PNCP guide review');
+  assert.equal(checkpoints.findLastIndex(entry => entry.recapture_evidence?.kind === pncpKind), pncpIndex);
+  {
+    const pncp = checkpoints[pncpIndex];
+    const pncpParent = checkpoints[pncpIndex - 1];
+    const pncpEvidence = pncp.recapture_evidence;
+    const pncpPillar = 'diagnostico-pre-licitacao';
+    const pncpPath = `${pncpPillar}/index.html`;
+    const before = expectedPillars[pncpPillar];
+    const after = pncp.pillars[pncpPillar];
+    assert.equal(before, '66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77');
+    assert.equal(after, '8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa');
+    assert.equal(pncpEvidence.source_commit, pncp.baseline_commit);
+    assert.equal(pncp.previous_baseline_commit, pncpParent.baseline_commit);
+    assert.equal(pncpEvidence.decision_record, 'docs/seo/2026-12-28-lacunas-ubersuggest.md');
+    assert.ok(existsSync(new URL(pncpEvidence.decision_record, root)));
+    assert.equal(pncpEvidence.human_review_claimed, false);
+    assert.deepEqual(pncpParent.pillars, expectedPillars);
+    assert.deepEqual([...pncpEvidence.changed_protected_paths].sort(), [pncpPath, 'sitemap.txt', 'sitemap.xml']);
+    const changed = { [pncpPath]: after };
+    for (const path of ['sitemap.txt', 'sitemap.xml']) changed[path] = pncp.forbidden[path];
+    for (const [path, current] of Object.entries(changed)) {
+      assert.deepEqual(pncpEvidence.changed_protected_hashes[path], { previous: pncpParent.forbidden[path], current });
+    }
+    assert.deepEqual(pncp.forbidden, { ...pncpParent.forbidden, ...changed });
+    expectedPillars[pncpPillar] = after;
+    assert.deepEqual(pncp.pillars, expectedPillars, 'only the pre-bid pillar may change');
+  }
   assert.deepEqual(frozen.pillars, expectedPillars, 'no unreviewed pillar may drift');
   for (const [pillar, digest] of Object.entries(expectedPillars)) {
     assert.equal(createHash('sha256').update(readFileSync(new URL(`${pillar}/index.html`, root))).digest('hex'), digest);

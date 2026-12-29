@@ -218,12 +218,20 @@ def _market_intelligence_family_content(
 {_market_intelligence_capture(path=path, asset_id=asset_id, heading=capture_heading, prompt=capture_prompt, button=capture_button, **capture_options)}'''
 
 
+# Guia da biblioteca que leva do PNCP à pesquisa de mercado; não é uma análise aprovada.
+PNCP_GUIDE = (
+    "/conteudos/pncp-lei-14133/",
+    "PNCP e Lei 14.133: o que os contratos fechados mostram",
+    "Registros de obras no Rio Grande do Sul lidos um a um: valor típico, vigência e desconto entre o estimado e o homologado.",
+)
+
+
 def _market_intelligence_root_content() -> str:
     analyses = ""
     if MARKET_INTELLIGENCE_APPROVED_ANALYSES:
         rows = "".join(
             f'<li><span class="list-ruled__index">{index:02d}</span><div><h3><a href="{escape(url)}">{escape(title)}</a></h3><p>{escape(summary)}</p></div></li>'
-            for index, (url, title, summary) in enumerate(MARKET_INTELLIGENCE_APPROVED_ANALYSES, 1)
+            for index, (url, title, summary) in enumerate((*MARKET_INTELLIGENCE_APPROVED_ANALYSES, PNCP_GUIDE), 1)
         )
         analyses = f'''<section aria-labelledby="analises-publicas-title" class="sec sec--soft"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Análises públicas</span><h2 class="t-editorial" id="analises-publicas-title">Veja o método aplicado a perguntas reais</h2><p>Cada análise informa recorte, fontes, corte, método e limites. A publicação demonstra a pesquisa e não revela carteira ou dados reservados de clientes.</p></header><ol class="list-ruled">{rows}</ol></div></section>'''
     return f'''<section aria-labelledby="contratacao-inteligencia-title" class="sec"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Como contratar</span><h2 class="t-editorial" id="contratacao-inteligencia-title">Uma pergunta de negócio, um recorte verificável e uma entrega definida</h2><p>A CONFENGE usa registros públicos, documentos e fontes adequadas à pergunta. A proposta informa o que será pesquisado, como a conclusão será revista e o que chega às mãos do contratante.</p></header><div class="grid-2"><article><h3>Estudo avulso</h3><p>Decisão, período, território, fontes e entrega fechados para uma necessidade específica.</p></article><article><h3>Seleção conforme seu produto e território</h3><p>Conferência de documentos e seleção de organizações conforme produto, restrições, território e carteira fornecida pelo contratante, com conclusões reservadas.</p></article><article><h3>Atualização contratada</h3><p>Novo corte ou acompanhamento com frequência e escopo definidos quando a fonte e a operação permitirem.</p></article><article><h3>Uso institucional</h3><p>Pesquisa para consultorias, associações, redes e fabricantes, com finalidade e direitos de uso descritos na proposta.</p></article></div></div></section>

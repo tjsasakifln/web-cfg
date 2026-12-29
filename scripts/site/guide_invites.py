@@ -47,6 +47,17 @@ INVITES: dict[str, tuple[str, str]] = {
     "avcb-clcb-o-que-e": ("projeto-prevencao-incendio", "Quando o processo exige projeto aprovado, a CONFENGE elabora o [projeto de prevenção de incêndio da edificação]."),
     "laudo-spda": ("projeto-spda", "Se a inspeção apontou falta de projeto ou mudança no prédio, o passo seguinte é o [projeto de SPDA]."),
     "sapata-de-fundacao": ("projeto-de-fundacoes", "As medidas da sapata da sua obra dependem do solo e das cargas, reunidos no [projeto de fundação com sapatas]."),
+    "alvenaria-estrutural": ("projeto-estrutural-residencial", "Antes de abrir um vão ou erguer a casa, a CONFENGE verifica a parede ou desenvolve o [projeto estrutural residencial]."),
+    "cno-cadastro-nacional-de-obras": ("projetos-prontos", "A área e a categoria do cadastro saem do desenho; se ele ainda não existe, veja os [projetos de casa com ART]."),
+    "nr-10-instalacoes-eletricas": ("projeto-eletrico", "Se o unifilar não existe ou não bate com o quadro, a CONFENGE elabora ou revisa o [projeto elétrico da instalação]."),
+    "nr-12-maquinas-e-equipamentos": ("seguranca-trabalho-apoio-tecnico", "Para registrar os riscos das máquinas e o prazo de cada correção, veja a [elaboração ou revisão do PGR da empresa]."),
+    "nr-17-ergonomia": ("seguranca-trabalho-apoio-tecnico", "Para levar os fatores ergonômicos ao inventário e ao plano de ação, veja a [assessoria em documentos de segurança do trabalho]."),
+    "nr-33-espaco-confinado": ("pgr-documentacao-sst-obras", "Na obra, a entrada depende de documentos que concordem entre si: a CONFENGE prepara o [PGR, a APR e os procedimentos do canteiro]."),
+    "planta-de-casa": ("projetos-prontos", "Escolheu uma planta? A CONFENGE faz a [adaptação do modelo ao seu terreno], com projeto e ART."),
+    "pncp-lei-14133": ("diagnostico-pre-licitacao", "Achou um edital que interessa? A [análise do edital antes da proposta] mostra se vale a pena disputar."),
+    "retrofit-predial": ("inspecao-diagnostico-edificacoes", "Antes de comprar ou projetar, a [inspeção e o diagnóstico do prédio] mostram o que a estrutura permite."),
+    "steel-frame": ("projeto-estrutural-residencial", "Antes de comprar os painéis, tenha o [projeto estrutural da casa], com perfis, ancoragens e fundação."),
+    "usucapiao-planta-e-memorial-descritivo": ("avaliacao-imoveis-urbanos", "Se o imóvel urbano não tem valor venal lançado, a CONFENGE prepara o [laudo de avaliação do imóvel]."),
 }
 
 # Quem lê quer usar um arquivo ou entender um conceito, não contratar.

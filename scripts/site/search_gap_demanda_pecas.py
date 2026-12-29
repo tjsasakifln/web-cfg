@@ -17,10 +17,11 @@ def tabela(legenda: str, cabecalho: list[str], linhas: list[tuple[str, ...]]) ->
             f"<tbody>\n{trs}\n</tbody></table></div>")
 
 
-def fontes(itens: list[tuple[str, str]], nota: str = "As contas são exemplos demonstrativos.") -> str:
+def fontes(itens: list[tuple[str, str]], nota: str = "As contas são exemplos demonstrativos.",
+           data: str = "22 de dezembro de 2026") -> str:
     lis = "".join(f'<li><a href="{href}">{rotulo}</a></li>' for href, rotulo in itens)
     return (f'<section id="fontes">\n<h2>Fontes consultadas</h2>\n<ul>{lis}</ul>\n'
-            f"<p>Consulta em 22 de dezembro de 2026. {nota}</p>\n</section>\n")
+            f"<p>Consulta em {data}. {nota}</p>\n</section>\n")
 
 
 def meio(pergunta: str, href: str, rotulo: str, slug: str) -> str:
