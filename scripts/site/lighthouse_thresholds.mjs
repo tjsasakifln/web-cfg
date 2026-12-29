@@ -89,6 +89,56 @@ export const CRITICAL_MONEY_PATHS = new Set([
   "/especialista/tiago-jun-sasaki/",
 ]);
 
+/**
+ * Confirmation of an isolated low performance score (2026-12-28).
+ *
+ * An ordinary page is measured once. On that day two CI runs
+ * failed on three different pages (scores 85, 87 and 88, each with a single
+ * 0.55-0.73 s main-thread stall) that scored 100 in the neighbouring runs. One
+ * sample cannot tell a stalled runner from a slow page, so an ordinary page
+ * below the floor is measured again until it has exactly CONFIRMATION_RUNS
+ * rows, and the MEDIAN of all of them, first one included, meets the same
+ * floor or the gate fails.
+ *
+ * What keeps this from being a retry for a favorable sample: every row stays in
+ * the summary, the number of rows is fixed in advance, a page that passed is
+ * never measured again, and every other budget still applies to each row.
+ * Critical money routes keep their three runs and their worst-run rule.
+ */
+export const CONFIRMATION_RUNS = 3;
+/** Above this many low pages the slowdown is not isolated: no more are
+ * confirmed and their first score stands as the failure. */
+export const MAX_CONFIRMED_PAGES = 5;
+
+export function needsPerformanceConfirmation(row, options = {}) {
+  const floor = Number(options.performanceFloor ?? 90);
+  const criticalPaths = options.criticalPaths || CRITICAL_MONEY_PATHS;
+  return !row.error
+    && row.run === 1
+    && !criticalPaths.has(row.path)
+    && Number.isFinite(row.performance)
+    && row.performance < floor;
+}
+
+/** Performance verdict of one ordinary page over all of its rows. */
+function ordinaryPerformanceErrors(path, rows, floor) {
+  const scores = rows.map((row) => row.performance);
+  if (rows.length === 1) {
+    return scores[0] < floor ? [`${path}: performance ${scores[0]} < ${floor}`] : [];
+  }
+  const ordered = rows.every((row, index) => !row.error && row.run === index + 1);
+  if (rows.length !== CONFIRMATION_RUNS || !ordered || !scores.every(Number.isFinite)) {
+    return [`${path}: performance confirmation requires exactly ${CONFIRMATION_RUNS} measured runs, observed ${rows.filter((row) => !row.error).length} of ${rows.length}`];
+  }
+  if (scores[0] >= floor) {
+    return [`${path}: performance was repeated although the first run (${scores[0]}) met ${floor}`];
+  }
+  const median = scores.slice().sort((a, b) => a - b)[(CONFIRMATION_RUNS - 1) / 2];
+  return median < floor
+    ? [`${path}: performance median ${median} of ${scores.join(", ")} < ${floor}`]
+    : [];
+}
+
 export function seoScoreWithoutCrawlability(category, audits) {
   const refs = (category?.auditRefs || []).filter(
     (ref) => ref.id !== "is-crawlable" && Number(ref.weight) > 0,
@@ -112,6 +162,7 @@ export function evaluateLighthouseResults(results, options = {}) {
   const seoExemptPages = options.seoExemptPages || new Set();
   const seoOnlyExemptPages = options.seoOnlyExemptPages || new Set();
   const criticalRoutes = options.criticalRoutes || new Set(["/entregas/"]);
+  const criticalPaths = options.criticalPaths || CRITICAL_MONEY_PATHS;
   const criticalPerformance = Number(options.criticalPerformance || 95);
   const homeLcpMaxMs = Number(options.homeLcpMaxMs || DECLARED_LCP_MAX_MS);
   const homeClsMax = Number(options.homeClsMax ?? DECLARED_CLS_MAX);
@@ -146,7 +197,7 @@ export function evaluateLighthouseResults(results, options = {}) {
     } else if (!seoExemptPages.has(row.path) && seoScore < thresholds.seo) {
       errors.push(`${row.path}: seo ${seoScore} < ${thresholds.seo}`);
     }
-    if (row.path !== "/") {
+    if (row.path !== "/" && (criticalPaths.has(row.path) || criticalRoutes.has(row.path))) {
       const floor = criticalRoutes.has(row.path)
         ? Math.max(thresholds.performance, criticalPerformance)
         : thresholds.performance;
@@ -169,6 +220,15 @@ export function evaluateLighthouseResults(results, options = {}) {
     ) {
       errors.push(`${row.path}: responsive image audit failed`);
     }
+  }
+
+  const ordinaryRows = new Map();
+  for (const row of results) {
+    if (row.path === "/" || criticalPaths.has(row.path) || criticalRoutes.has(row.path)) continue;
+    ordinaryRows.set(row.path, [...(ordinaryRows.get(row.path) || []), row]);
+  }
+  for (const [path, rows] of ordinaryRows) {
+    errors.push(...ordinaryPerformanceErrors(path, rows, thresholds.performance));
   }
 
   const home = results.filter((row) => row.path === "/" && !row.error);
@@ -204,7 +264,6 @@ export function evaluateLighthouseResults(results, options = {}) {
     errors.push(`home: expected ${homeRuns} Lighthouse runs, observed ${home.length}`);
   }
   const criticalPerfMin = options.criticalPerfMin ?? 95;
-  const criticalPaths = options.criticalPaths || CRITICAL_MONEY_PATHS;
   const criticalRuns = Number(options.criticalRuns || 1);
   const criticalLcpMaxMs = options.criticalLcpMaxMs ?? DECLARED_LCP_MAX_MS;
   const criticalTbtMaxMs = options.criticalTbtMaxMs ?? 200;
