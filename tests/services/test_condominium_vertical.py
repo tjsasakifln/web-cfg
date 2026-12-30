@@ -122,7 +122,7 @@ def test_central_route_has_search_sharing_and_valid_structured_data():
 def test_central_route_preserves_scope_coverage_and_contact_context():
     document = read(HUB)
     required = (
-        "Grande Florianópolis",
+        "Atendimento em todo o Brasil",
         "A conversa inicial e a leitura documental podem ocorrer a distância",
         "disponibilidade de visita",
         "no local do cliente, mediante agendamento",

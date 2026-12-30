@@ -59,8 +59,8 @@ assert.ok(
 );
 
 // Área de vistoria declarada pela decisão de capacidade.
-assert.ok(text.includes("A vistoria presencial é feita no litoral catarinense, com agendamento."));
-assert.ok(text.includes("Fora do litoral catarinense, a proposta confirma visita, logística e registro profissional antes do aceite técnico."));
+assert.ok(text.includes("A vistoria presencial é feita em todas as regiões do Brasil, com agendamento."));
+assert.ok(!/litoral catarinense|Grande Florianópolis/.test(text));
 
 // O catálogo modela sem publicar preço e já não retém a oferta por capacidade.
 const offer = catalog.offers.find((o) => o.offer_id === record.offer_id);
@@ -69,7 +69,7 @@ assert.notEqual(offer.wave_class, "WITHHELD_CAPACITY");
 assert.notEqual(offer.readiness, "CAPACITY_UNKNOWN");
 assert.notEqual(offer.readiness, "PUBLISHABLE");
 assert.equal(offer.price_model.public_amount_cents, null);
-assert.equal(offer.inspection_field_rule.field_area, "litoral catarinense");
+assert.equal(offer.inspection_field_rule.field_area, "Brasil");
 assert.ok(offer.founder_decisions.some((d) => d.decision_id === record.founder_decision.decision_id));
 
 // A rota com preço é declarada como oferta precificada.

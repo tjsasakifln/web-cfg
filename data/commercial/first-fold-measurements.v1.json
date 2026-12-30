@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-30T02:57:25.584Z",
+  "measured_at": "2026-12-30T19:40:16.956Z",
   "measured_on": "2026-12-30",
-  "commit_sha": "8f6862150791138784852c6182e3ce532aaec14d",
+  "commit_sha": "b50bb1a0e095e118fa1b508e623db219357dcbae",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -59,7 +59,7 @@
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "e172945064ab8cb01ad2e9afeaea7544e1de56c9b45cb0a994b1bb22b89e3f00",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
-    "conteudos/laudo-de-reforma/index.html": "378622b32216ec2b9535ed17c4302b29e74b484848439d7d033041bc3e0d647c",
+    "conteudos/laudo-de-reforma/index.html": "1e9921adf880f70fbd3453d353a78b7a8a74b9c5e2e3f19154ec6ec7523f953b",
     "defesa-margem-contratos-publicos/index.html": "f14cad8a429d2e132210ba1d8f4f2d09b35b9f43df791d70915451678a76e8be",
     "defesa-tecnica-contratos-publicos/index.html": "43f04a9b2d4ffe249f1de5bd0ca6bffaa2d97e584e849ff04b73aa52efec736e",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
@@ -68,7 +68,7 @@
     "diretoria-b2g/index.html": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
     "entregas/index.html": "0490b58dea3f9f694b5929aa11034dd36ca25495f0956c9b7f8fdd768a8a0564",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
+    "index.html": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
     "projeto-estrutural-residencial/index.html": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
@@ -133,7 +133,7 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
+      "html_sha256": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -528,7 +528,7 @@
     },
     {
       "route": "/conteudos/laudo-de-reforma/",
-      "html_sha256": "378622b32216ec2b9535ed17c4302b29e74b484848439d7d033041bc3e0d647c",
+      "html_sha256": "1e9921adf880f70fbd3453d353a78b7a8a74b9c5e2e3f19154ec6ec7523f953b",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
