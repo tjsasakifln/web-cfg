@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 419
+    "expected_declared_ctas": 418
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 44,
-    "declared_ctas": 419,
+    "declared_ctas": 418,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -3587,21 +3587,6 @@
           "current_label": "04 Solicitar proposta",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
-          "field_purpose": "not_applicable",
-          "boundary": "Sem cobrança; preço e escopo exigem aceite.",
-          "event_semantics": [
-            "no_direct_event_declared"
-          ]
-        },
-        {
-          "cta_id": "",
-          "position": "",
-          "href": "/contratar/relatorios-de-licitacoes/",
-          "stage": "compare",
-          "commitment": "low",
-          "current_label": "Contratar",
-          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
-          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Sem cobrança; preço e escopo exigem aceite.",
           "event_semantics": [
