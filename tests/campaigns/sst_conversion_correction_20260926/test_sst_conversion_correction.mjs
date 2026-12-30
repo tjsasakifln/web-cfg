@@ -83,7 +83,11 @@ test("PGR review asks for context before asking for the document", () => {
   const contact = review.match(/<section\b[^>]*id="contato-revisao"[\s\S]*?<\/section>/)?.[0] || "";
   assert.match(contact, /Explique o que mudou desde a última versão/);
   assert.match(contact, /data-cta-id="pgr-review-contact-whatsapp"[^>]*href="https:\/\/wa\.me\/[^>]*>Falar sobre a revisão pelo WhatsApp<\/a>/);
-  assert.match(visible(review), /Não envie o arquivo no primeiro contato/);
+  // 2026-12-30: the hiring page receives the file. The contact form still asks
+  // only for context, without worker data.
+  assert.match(visible(review), /Para contratar agora, envie o PGR pela página de contratação\. Para pedir proposta, conte só o contexto\./);
+  assert.match(visible(review), /Por este formulário, conte só o contexto, sem dado de trabalhador\./);
+  assert.match(review, /href="\/contratar\/revisao-do-pgr-da-obra\/"/);
   assert.doesNotMatch(visible(review), /Enviar meu PGR para revisão/);
   assert.doesNotMatch(review, /Envie seu PGR existente para revisão/);
 });
