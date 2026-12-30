@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-30T19:42:59.935Z",
+  "measured_at": "2026-12-30T20:08:23.117Z",
   "measured_on": "2026-12-30",
-  "commit_sha": "cd723e3d870bfdd7a0711f37360acf58b388c204",
+  "commit_sha": "0dc496e91b421750fbc138f6e8ce4240f46c5fc3",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -73,7 +73,7 @@
     "contratar/dossie-de-reequilibrio/index.html": "91bf425c6cee23eb1c7c3b170264be9206baf389591616b2fe750f42a77e416e",
     "contratar/estudo-inicial-de-projeto/index.html": "f6c17552f7a5e7ee5b7a2874680e9a46b34303fca84e0f78988ba0fe26d4a952",
     "contratar/exigencia-dos-bombeiros/index.html": "86f2194ae18e4b1abe46d059a8a5a9c05d2c0a8585bf7f26f968c4c390202d2a",
-    "contratar/index.html": "971417cb7803ca3c5605738f9fc47ac9052a076555baa982f249f1b86caf29db",
+    "contratar/index.html": "0937ac7af6c8f3a180333a1b7ee7ab3a6fc53d1e051e3524814850230cce9f9a",
     "contratar/laudo-tecnico-edificacao/index.html": "a8f371f9ec3e15af5908b3922842c1e62ebda2b8162b7cafb5204a72fae19cdc",
     "contratar/parecer-sobre-laudo/index.html": "5f8a7d069accfa529d1c76ec3d0f663506ab10f03f38275e39d5bacd9213ada0",
     "contratar/plano-de-reforma/index.html": "183e7eb13e5e882fc836c26ca96e0414c848e561716c1b9e9dac2009b008949f",
@@ -6583,7 +6583,7 @@
     },
     {
       "route": "/contratar/",
-      "html_sha256": "971417cb7803ca3c5605738f9fc47ac9052a076555baa982f249f1b86caf29db",
+      "html_sha256": "0937ac7af6c8f3a180333a1b7ee7ab3a6fc53d1e051e3524814850230cce9f9a",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
