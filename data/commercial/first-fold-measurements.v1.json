@@ -1,10 +1,10 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-30T19:33:32.914Z",
+  "measured_at": "2026-12-30T19:42:59.935Z",
   "measured_on": "2026-12-30",
-  "commit_sha": "4b4558c5c5e0dd0dcd28b1ef147c945541fa1b14",
-  "tree_dirty": true,
+  "commit_sha": "cd723e3d870bfdd7a0711f37360acf58b388c204",
+  "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "7b2806da9ebc371a787281a66b87a0b60e258a32bb8a5091616291eb960debc9",
@@ -19,7 +19,7 @@
     "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
-    "assets/contratar.css": "ba3fe18ce668399b71c43b85d5459241346794299d3ce100e4da76c86cdc187d",
+    "assets/contratar.css": "0f5dea0af50aa2cfaeee3612427595b97543f5d3e2f22b78f6855678792ea590",
     "assets/editorial-article.css": "badd0b4ca1867e237a115fafe452e2f86fdeaab79c21381cb85162690aa623f4",
     "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
