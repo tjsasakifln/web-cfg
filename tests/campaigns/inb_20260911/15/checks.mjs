@@ -1009,11 +1009,18 @@ export async function checkHypotheticalPrice(report, root) {
     "ferramentas/prontidao-tecnica-obra-privada/index.html",
     "servicos/index.html",
   ];
+  // Since 2026-12-30 a page may show the price of its own fixed-price offers.
+  // Any other amount on it is still an invented price.
+  const catalogPath = path.join(root, "data/commercial/button-offers.v1.json");
+  const offers = fs.existsSync(catalogPath) ? JSON.parse(fs.readFileSync(catalogPath, "utf8")).offers : [];
   for (const rel of files) {
     if (!existsInRoot(root, rel)) continue;
     const page = fs.readFileSync(path.join(root, rel), "utf8");
     const text = html.visibleText(page);
-    const invented = /R\$\s*\d/.test(text) && /a partir de|investimento|por relat[oó]rio/i.test(text) && !/oferta publicada|preço autorizado/i.test(text);
+    const route = `/${rel.replace(/index\.html$/, "")}`;
+    const authorized = new Set(offers.filter((o) => o.pages.includes(route)).flatMap((o) => o.options.map((p) => p.amountCents / 100)));
+    const amounts = [...text.matchAll(/R\$\s*(\d[\d.]*)(?:,(\d{2}))?/g)].map((m) => Number(`${m[1].replace(/\./g, "")}.${m[2] || "0"}`));
+    const invented = amounts.some((value) => !authorized.has(value)) && /a partir de|investimento|por relat[oó]rio/i.test(text) && !/oferta publicada|preço autorizado/i.test(text);
     record(report, {
       id: `hypothetical_price:${rel}`,
       campaign: "16",
