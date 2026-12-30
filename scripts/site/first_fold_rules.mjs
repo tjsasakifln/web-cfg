@@ -22,9 +22,9 @@ export const MOBILE_VIEWPORT = "390x844";
  * A ordem importa: o primeiro seletor visivel dentro do bloco do H1 vence.
  */
 export const ROLE_SELECTORS = {
-  eyebrow: [".hero-eyebrow", "header .eyebrow", ".report-kicker", ".eyebrow"],
+  eyebrow: [".hero-eyebrow", "header .eyebrow", ".report-kicker", ".eyebrow", ".pp-eyebrow"],
   h1: ["h1"],
-  lead: [".hero-lead", ".content-lead", ".section-lead", ".deliverables-lead", ".report-lead", ".lead"],
+  lead: [".hero-lead", ".content-lead", ".section-lead", ".deliverables-lead", ".report-lead", ".lead", ".svc-open__lead", ".pp-lead"],
   // Technical substance is a visible statement of work, disciplines, output or
   // decision value. Historical `*-proof-*` class names remain selectors for
   // compatibility, but the fold no longer requires a credential or registry

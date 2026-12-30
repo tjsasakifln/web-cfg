@@ -49,6 +49,11 @@
 .ct-card:hover{border-color:#2d6f2d}
 .ct-card p{margin:.25rem 0}
 .ct-card-price b{color:#061a33;font-size:1.15rem}
+.ct-fast{display:flex;flex-wrap:wrap;gap:.25rem .9rem;align-items:center;margin:.5rem 0 .75rem;padding:.45rem .75rem;border-left:4px solid #2d6f2d;background:#f3f9f1;color:#061a33;font-size:1rem;line-height:1.4}
+.pp-hero .ct-fast+.pp-lead,.svc-open__copy:has(.ct-fast) .svc-open__lead{font-size:1.02rem;line-height:1.5}
+.svc-open__copy:has(.ct-fast) .measure{font-size:1rem;line-height:1.45;margin-block:.5rem}
+.ct-fast a:not(.button){color:#061a33;font-weight:700;text-decoration:underline}
+.ct-hero .offer-substance{margin:.75rem 0 0}
 .ct-band{background:#f3f9f1;border-block:1px solid #c9dcc4;padding:1.25rem 0}
 .ct-band h2{font-size:1.25rem;margin:0 0 .75rem}
 .ct-band ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}

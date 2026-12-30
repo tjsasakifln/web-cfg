@@ -165,6 +165,8 @@ class TestProjectPages(unittest.TestCase):
             source = self.rendered[route]
             if route != "/empresa/":
                 self.assertEqual(1, source.count(volume), route)
+            # The fixed-price band (2026-12-30) is the other place where amounts appear.
+            source = re.sub(r"<!-- (oferta-direta(?:-linha)?):inicio -->.*?<!-- \1:fim -->", "", source, flags=re.S)
             plain = unescape(re.sub(r"<[^>]+>", " ", source.replace(volume, "", 1)))
             self.assertNotIn("R$", plain, route)
             self.assertNotIn("/m²", plain, route)
@@ -234,6 +236,8 @@ class TestProjectPages(unittest.TestCase):
                 whatsapp = [
                     link for link in parser.links
                     if str(link.get("href", "")).startswith("https://wa.me/")
+                    # The fixed-price band (2026-12-30) has its own contextual link.
+                    and link.get("data-cta-id") != "oferta-direta-whatsapp"
                 ]
                 self.assertEqual(2, len(whatsapp))
                 self.assertEqual({"hero", "final"}, {link.get("data-cta-position") for link in whatsapp})

@@ -73,6 +73,10 @@ const expectedRoutes = new Set([
   "/profissionais/",
   "/projetos-prontos/",
 ]);
+// Fixed-price offers: every page is generated from one catalog and shares one
+// form contract, checked below against each published page.
+const buttonOffers = JSON.parse(fs.readFileSync("data/commercial/button-offers.v1.json", "utf8")).offers;
+for (const offer of buttonOffers) expectedRoutes.add(`/contratar/${offer.id}/`);
 assert.deepEqual(new Set(tools.map((form) => form.route)), expectedRoutes, JSON.stringify(tools.map((f) => f.route)));
 
 // Residential service transactions: exact endpoints, explicit runtime and a
@@ -156,6 +160,38 @@ assert.throws(() => assertValuationNoJsContract(valuationHtml.replaceAll('data-r
 assert.throws(() => assertValuationNoJsContract(valuationHtml.replace(/(<fieldset\b[^>]*\bid="vc-fields")\s+disabled/, "$1")), /purchase starts disabled/);
 assert.throws(() => assertValuationNoJsContract(valuationHtml.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, "")), /direct contact channel/);
 assert.throws(() => assertValuationNoJsContract(valuationHtml.replace(/(<div\b[^>]*\bid="pedido")\s+hidden/, "$1")), /initially hidden order panel/);
+
+// Fixed-price offers: same transaction endpoints, disabled until the runtime
+// answers, and a direct contact inside the purchase form without JavaScript.
+const offerContract = [
+  { form_id: "ct-form", action: "/api/web/project-orders?op=service-checkout" },
+  { form_id: "ct-support-form", action: "/api/web/project-orders?op=service-support" },
+];
+function assertOfferNoJsContract(html, id) {
+  const forms = [...html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)];
+  for (const { form_id, action } of offerContract) {
+    const form = forms.find(match => match[1].includes(`id="${form_id}"`));
+    assert.ok(form, `${id} ${form_id}: declared transaction form`);
+    assert.match(form[1], /\bdata-runtime-profile="project_service_checkout_v1"/, `${id} ${form_id}: own runtime profile`);
+    assert.ok(form[1].includes(`action="${action}"`) && /\bmethod="post"/.test(form[1]), `${id} ${form_id}: exact transaction endpoint`);
+  }
+  assert.match(html, /<script\b(?=[^>]*\btype="module")(?=[^>]*\bsrc="\/assets\/js\/offer-checkout\.mjs\?v=[a-f0-9]{12}")[^>]*>/, `${id}: runtime is loaded`);
+  const purchase = forms.find(match => match[1].includes('id="ct-form"'))[2];
+  const fields = purchase.match(/<fieldset\b(?=[^>]*\bid="ct-fields")(?=[^>]*\bdisabled\b)[^>]*>([\s\S]*?)<\/fieldset>/);
+  assert.ok(fields && /type="submit"/.test(fields[1]), `${id}: purchase starts disabled`);
+  const note = purchase.match(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/i);
+  assert.ok(note && /JavaScript/.test(note[1]) && /href="https:\/\/wa\.me\//.test(note[1]), `${id}: no-JS direct contact`);
+  assert.match(html, /<div\b(?=[^>]*\bid="pedido")(?=[^>]*\bhidden\b)[^>]*>(?:(?!<\/section>)[\s\S])*<form\b[^>]*\bid="ct-support-form"/, `${id}: support stays in the hidden order panel`);
+}
+for (const offer of buttonOffers) {
+  const route = `/contratar/${offer.id}/`;
+  assert.deepEqual(tools.filter(form => form.route === route).map(({ form_id, action, method, nojs_degradation }) => ({ form_id, action, method, nojs_degradation })),
+    offerContract.map(form => ({ ...form, method: "post", nojs_degradation: "noscript_note" })), route);
+  assertOfferNoJsContract(fs.readFileSync(`contratar/${offer.id}/index.html`, "utf8"), offer.id);
+}
+const offerHtml = fs.readFileSync(`contratar/${buttonOffers[0].id}/index.html`, "utf8");
+assert.throws(() => assertOfferNoJsContract(offerHtml.replace(/(<fieldset\b[^>]*\bid="ct-fields")\s+disabled/, "$1"), "x"), /starts disabled/);
+assert.throws(() => assertOfferNoJsContract(offerHtml.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, ""), "x"), /no-JS direct contact/);
 
 // Pendência datada, route-exact (2026-09-19, #705): o alinhador SINAPI
 // (form.breakout-tool, gerado por scripts/organic/breakout.py) não explica o

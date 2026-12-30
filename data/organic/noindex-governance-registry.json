@@ -326,7 +326,14 @@
       "reason_code": "commercial_transactional_form",
       "owner_issue": 611,
       "review_at": null,
-      "note": "Aplicável a /contratar/ e às rotas geradas de data/commercial/button-offers.v1.json. Não dispensa gates de conversão, copy, acessibilidade ou segurança."
+      "note": "Aplicável a /contratar/ e às rotas de data/commercial/button-offers.v1.json. Não dispensa gates de conversão, copy, acessibilidade ou segurança."
+    },
+    {
+      "family_id": "button_offers_decision",
+      "reason_code": "ops_private",
+      "owner_issue": 611,
+      "review_at": null,
+      "note": "Resposta da equipe a pedido em conferência, aberta só por link assinado."
     }
   ]
 }

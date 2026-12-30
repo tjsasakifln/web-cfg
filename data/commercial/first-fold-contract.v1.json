@@ -359,6 +359,211 @@
         "viewport": "1366x768",
         "finding": "H1 de y=246 a y=367; substância técnica de y=547 a y=587; ação primária inteira de y=603 a y=651 em 1366x768, e de y=639 a y=699 em 390x844, dentro da dobra nos dois"
       }
+    },
+    {
+      "route": "/assistencia-tecnica-pericial-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/compatibilizacao-projetos-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/calculo-de-reajuste/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/compatibilizacao-de-pavimento/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/diagnostico-de-contrato-publico/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/dossie-de-aditivo/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/dossie-de-medicao/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/dossie-de-prazo/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/dossie-de-reequilibrio/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/estudo-inicial-de-projeto/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/exigencia-dos-bombeiros/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/laudo-tecnico-edificacao/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/parecer-sobre-laudo/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/plano-de-reforma/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/projeto-de-infraestrutura/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/quantitativos-de-um-grupo/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/quesitos-para-pericia/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/relatorios-de-licitacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/resposta-a-notificacao/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/revisao-de-uma-disciplina/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/revisao-do-pgr-da-obra/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/contratar/visita-tecnica-condominio/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/engenharia-condominios/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/inspecao-diagnostico-edificacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/laudo-estrutural/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/pgr-documentacao-sst-obras/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projeto-de-fundacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projeto-eletrico/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projeto-estrutural-concreto-armado/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projeto-hidrossanitario/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projeto-prevencao-incendio/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projeto-spda/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projetos-complementares-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projetos/estruturas/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projetos/infraestrutura/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/projetos/instalacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/quantitativos-orcamento-obras/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/reforco-estrutural/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/revisao-atualizacao-pgr/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
+    },
+    {
+      "route": "/revisao-tecnica-projetos-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "PENDING"
     }
   ],
   "obligated_surface_classes": [

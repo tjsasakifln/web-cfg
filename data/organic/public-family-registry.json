@@ -308,7 +308,7 @@
       }
     },
     {
-      "id": "private-engineering-quantities-budget",
+      "id": "private-engineering-quantities-guides",
       "visitor_job": "Enquadrar uma base documental de quantitativos ou orçamento de obra privada, entender artefatos, método e limites e solicitar retorno com dados mínimos.",
       "profile": "commercial_content",
       "terminal_action": "capture_form_or_whatsapp",
@@ -362,7 +362,7 @@
       }
     },
     {
-      "id": "private-engineering-quantities-budget-priced",
+      "id": "private-engineering-quantities-budget",
       "visitor_job": "Enquadrar uma base documental de quantitativos ou orçamento de obra privada, entender artefatos, método e limites e solicitar retorno com dados mínimos.",
       "profile": "priced_offer",
       "terminal_action": "capture_form_or_whatsapp",
@@ -2555,7 +2555,29 @@
       "profile": "priced_offer",
       "terminal_action": "capture_form",
       "match": {
-        "prefix": "/contratar/"
+        "routes": [
+          "/contratar/",
+          "/contratar/visita-tecnica-condominio/",
+          "/contratar/laudo-tecnico-edificacao/",
+          "/contratar/plano-de-reforma/",
+          "/contratar/exigencia-dos-bombeiros/",
+          "/contratar/estudo-inicial-de-projeto/",
+          "/contratar/projeto-de-infraestrutura/",
+          "/contratar/compatibilizacao-de-pavimento/",
+          "/contratar/revisao-de-uma-disciplina/",
+          "/contratar/quantitativos-de-um-grupo/",
+          "/contratar/revisao-do-pgr-da-obra/",
+          "/contratar/quesitos-para-pericia/",
+          "/contratar/parecer-sobre-laudo/",
+          "/contratar/diagnostico-de-contrato-publico/",
+          "/contratar/calculo-de-reajuste/",
+          "/contratar/dossie-de-medicao/",
+          "/contratar/dossie-de-aditivo/",
+          "/contratar/dossie-de-prazo/",
+          "/contratar/resposta-a-notificacao/",
+          "/contratar/dossie-de-reequilibrio/",
+          "/contratar/relatorios-de-licitacoes/"
+        ]
       },
       "gate_coverage": {
         "conversion": "full",
@@ -2581,6 +2603,28 @@
         "owner_issue": 611
       },
       "note": "Páginas noindex,follow ligadas a partir de cada página de serviço."
+    },
+    {
+      "id": "button_offers_decision",
+      "visitor_job": "Uso interno: responder a um pedido que depende de conferência, pelo link assinado do aviso.",
+      "profile": "trust_or_legal",
+      "terminal_action": "none",
+      "classification": "TRANSACTIONAL_ACCOUNT",
+      "match": {
+        "routes": [
+          "/contratar/decisao/"
+        ]
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2026-12-30",
+      "owner_issue": 611,
+      "debt": [],
+      "exemption_reason": "Página de resposta da equipe, fora da indexação. Sem o link assinado, ela não mostra pedido nenhum.",
+      "note": "Nenhum dado do cliente fica no HTML público."
     }
   ]
 }

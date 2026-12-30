@@ -19,7 +19,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -111,7 +111,8 @@ def whatsapp(offer: dict) -> str:
 
 def whatsapp_page(page: str, offers: list[dict]) -> str:
     what = offers[0]["name"] if len(offers) == 1 else "contratar um serviço com preço publicado"
-    return f"{WHATSAPP}?text={quote(f'Olá, CONFENGE. Tenho interesse em: {what}. Vi em {SITE}{page}')}"
+    extra = " Etapa: ___ Prazo em curso: ___" if any(o["group"] == "pericias" for o in offers) else ""
+    return f"{WHATSAPP}?text={quote(f'Olá, CONFENGE. Tenho interesse em: {what}. Vi em {SITE}{page}{extra}')}"
 
 
 def ul(values: list[str], css: str = "") -> str:
@@ -188,6 +189,10 @@ def _form(offer: dict, catalog: dict) -> str:
 </div></section>'''
 
 
+GROUP_LABEL = {"condominios": "Condomínios e edificações", "projetos": "Projetos de engenharia", "seguranca": "Segurança do trabalho",
+               "pericias": "Perícias", "contratos": "Contratos de obras públicas", "licitacoes": "Inteligência de mercado"}
+
+
 def _main(offer: dict, catalog: dict) -> str:
     half = any(o["payment"] == "half" for o in offer["options"])
     pay = "Metade agora e metade na entrega" if all(o["payment"] == "half" for o in offer["options"]) else (
@@ -205,10 +210,12 @@ def _main(offer: dict, catalog: dict) -> str:
     return f'''<main id="conteudo">
 <nav aria-label="Navegação estrutural" class="breadcrumbs container"><ol><li><a href="/">Início</a></li><li><a href="/contratar/">Contratar</a></li><li aria-current="page">{esc(offer["name"])}</li></ol></nav>
 <section class="section ct-hero"><div class="container">
+<p class="eyebrow t-kicker">{esc(GROUP_LABEL[offer["group"]])}</p>
 <h1>{esc(offer["name"])}</h1>
 <p class="content-lead">{esc(offer["lead"])}</p>
 <dl class="ct-facts"><div><dt>Preço</dt><dd>{price_label(offer)}</dd></div><div><dt>Prazo</dt><dd>{deadline_label(offer)}</dd></div><div><dt>Pagamento</dt><dd>{pay}</dd></div></dl>
-<p class="ct-actions"><a class="button button-primary button-lg" href="#contratar">{button}</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{esc(whatsapp(offer))}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></p>{note}
+<p class="ct-actions"><a class="button button-primary button-lg" href="#contratar">{button}</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{esc(whatsapp(offer))}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></p>
+<p class="offer-substance"><strong>Você recebe:</strong> {esc(offer["deliverable"])}.</p>{note}
 </div></section>
 <section class="section" aria-labelledby="escopo-title"><div class="container"><h2 id="escopo-title">O que você contrata</h2>
 <p class="measure">{esc(offer["when"])} Para {esc(offer["forWho"][:1].lower() + offer["forWho"][1:])}.</p>
@@ -242,7 +249,7 @@ def _document(path: str, title: str, description: str, main: str, script: Path |
 <link rel="preload" as="font" type="font/woff2" href="/assets/archivo-var-latin-b19be0f7.woff2" crossorigin="anonymous"/>
 <link href="/styles.css" rel="stylesheet"/>
 <link href="/assets/editorial.css" rel="stylesheet"/>
-<link href="{asset(STYLE)}" rel="stylesheet"/>{module}
+<link href="/assets/contratar.css" rel="stylesheet"/>{module}
 <script defer="" src="/script.js?v=mv09"></script>
 <meta name="description" content="{esc(description)}"/>
 <meta name="robots" content="{robots}"/>
@@ -270,9 +277,10 @@ def _hub(catalog: dict) -> str:
         sections.append(f'<section class="section" aria-labelledby="g-{group["id"]}"><div class="container"><h2 id="g-{group["id"]}">{esc(group["title"])}</h2><ul class="ct-cards">{items}</ul></div></section>')
     main = f'''<main id="conteudo">
 <nav aria-label="Navegação estrutural" class="breadcrumbs container"><ol><li><a href="/">Início</a></li><li aria-current="page">Contratar</li></ol></nav>
-<section class="section ct-hero"><div class="container"><h1>Serviços de engenharia com preço e prazo na tela</h1>
+<section class="section ct-hero"><div class="container"><p class="eyebrow t-kicker">Contratação direta</p><h1>Serviços de engenharia com preço e prazo na tela</h1>
 <p class="content-lead">Escolha o serviço, envie os documentos da lista e pague pelo Mercado Pago. Nos casos que pedem conferência antes, você envia o pedido e recebe a resposta em até um dia útil.</p>
-<p class="ct-actions"><a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{WHATSAPP}?text={quote(f"Olá, CONFENGE. Preciso de ajuda para escolher um serviço em {SITE}/contratar/")}" target="_blank" rel="noopener">Não sei qual escolher: falar no WhatsApp</a></p></div></section>
+<p class="offer-substance"><strong>O que está aqui:</strong> laudos, projetos, compatibilização, orçamento, perícias, contratos de obras públicas e licitações.</p>
+<p class="ct-actions"><a class="button button-primary button-lg" href="#g-{catalog["groups"][0]["id"]}">Escolher o serviço</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{WHATSAPP}?text={quote(f"Olá, CONFENGE. Preciso de ajuda para escolher um serviço em {SITE}/contratar/")}" target="_blank" rel="noopener">Não sei qual escolher: falar no WhatsApp</a></p></div></section>
 {"".join(sections)}
 </main>'''
     return _document("/contratar/", "Contratar serviços de engenharia com preço fechado",
@@ -292,7 +300,12 @@ def _decision() -> str:
     return _document("/contratar/decisao/", "Responder pedido", "Página interna para responder a pedidos.", main, DECISION_SCRIPT, "noindex,nofollow")
 
 
-def band(page: str, catalog: dict | None = None) -> str:
+def has_contact(document: str, page: str) -> bool:
+    """The page already has its own lead form or a WhatsApp link that names its route."""
+    return 'action="/.netlify/functions/lead"' in document or any(f"{SITE}{page}" in unquote(link) for link in re.findall(r'href="https://wa\.me/[^"]+"', document))
+
+
+def band(page: str, catalog: dict | None = None, contact: bool = False) -> str:
     """Offers of one service page, price and button right after its hero."""
     offers = [o for o in (catalog or load())["offers"] if page in o["pages"]]
     if not offers:
@@ -300,15 +313,35 @@ def band(page: str, catalog: dict | None = None) -> str:
     rows = "".join(
         f'<li><div><strong>{esc(o["name"])}</strong><span>{price_label(o)} · {deadline_label(o)}</span></div>'
         f'<a class="button button-primary" href="{route(o)}" aria-label="{"Pedir" if o["mode"] == "request" else "Contratar"}: {esc(o["name"])}">{"Pedir" if o["mode"] == "request" else "Contratar"}</a></li>' for o in offers)
+    help_line = "" if contact else (
+        f'<p class="ct-band-help">Prefere conversar antes? <a data-cta-id="oferta-direta-whatsapp" href="{esc(whatsapp_page(page, offers))}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>')
     return (f'\n<!-- oferta-direta:inicio -->\n<section class="ct-band" aria-labelledby="oferta-direta-title"><div class="container"><h2 id="oferta-direta-title">Contrate com preço e prazo fechados</h2>'
-            f'<ul>{rows}</ul><p class="ct-band-help">Prefere conversar antes? <a data-cta-id="oferta-direta-whatsapp" href="{esc(whatsapp_page(page, offers))}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p></div></section>\n<!-- oferta-direta:fim -->')
+            f'<ul>{rows}</ul>{help_line}</div></section>\n<!-- oferta-direta:fim -->')
+
+
+FAST = re.compile(r"<!-- oferta-direta-linha:inicio -->.*?<!-- oferta-direta-linha:fim -->", re.S)
+FAST_GROUPS = {"condominios", "projetos", "seguranca", "pericias"}
+
+
+def fast_line(page: str, catalog: dict | None = None, button: bool = False) -> str:
+    """One line in the opening: what can be hired now, price, deadline and link."""
+    offers = [o for o in (catalog or load())["offers"] if page in o["pages"]]
+    if not offers or not {o["group"] for o in offers} <= FAST_GROUPS:
+        return ""
+    offer = offers[0]
+    verb = "Pedir" if offer["mode"] == "request" else "Contratar"
+    label = price_label(offer)
+    label = label[0].lower() + label[1:] if label.startswith("A partir") else label
+    style = ' class="button button-primary"' if button else ""
+    return (f'<!-- oferta-direta-linha:inicio --><p class="offer-substance ct-fast"><span><strong>{esc(offer["name"])}:</strong> {label}, em {deadline_label(offer)}.</span> '
+            f'<a{style} href="{route(offer)}">{verb} agora</a></p><!-- oferta-direta-linha:fim -->')
 
 
 def apply_band(document: str, page: str, catalog: dict | None = None) -> str:
     """Idempotent: replaces a previous band and its stylesheet link."""
-    text = BAND.sub("", document)
+    text = FAST.sub("", BAND.sub("", document))
     text = re.sub(r'<link href="/assets/contratar\.css[^>]*>\n?', "", text)
-    block = band(page, catalog)
+    block = band(page, catalog, has_contact(text, page))
     if not block:
         return text
     start = text.index("<main")
@@ -327,7 +360,18 @@ def apply_band(document: str, page: str, catalog: dict | None = None) -> str:
                 at = first.start() + text[first.start():].index(">", tag.start()) + 1
                 break
     text = text[:at].rstrip("\n") + block + text[at:] if at > 0 else text
-    return text.replace("</head>", f'<link href="{asset(STYLE)}" rel="stylesheet"/>\n</head>', 1)
+    # Project pages have a tall opening and no solid button of this family: the
+    # line goes right after the H1, as the button. Service pages keep theirs.
+    project = re.search(r'<div class="pp-hero__copy">.*?</h1>', text, re.S)
+    service = re.search(r'<div class="svc-open__actions">.*?</div>|<div class="svc-open__actions">', text, re.S)
+    own_substance = 'class="hero-deliverable"' in text
+    line = fast_line(page, catalog, button=bool(project))
+    if line and project:
+        text = text[:project.end()] + line + text[project.end():]
+    elif line and service:
+        at = service.end() if own_substance else service.start()
+        text = text[:at] + line + text[at:]
+    return text.replace("</head>", f'<link href="/assets/contratar.css" rel="stylesheet"/>\n</head>', 1)
 
 
 def render() -> dict[Path, str]:
