@@ -20,9 +20,10 @@
       },
       "current_expectation": {
         "title": "Projetos de engenharia, laudos e revisão técnica | CONFENGE",
-        "description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços para obras públicas e privadas e vistorias na Grande Florianópolis.",
-        "revision_date": "2026-12-29",
-        "reason": "A revisão de descoberta explicita três decisões de contratação na abertura. O snippet acompanha o conteúdo visível sem excluir outras frentes do catálogo. Em 29/12/2026 a abertura passou a mostrar 18 áreas de atuação; título e descrição de busca não mudaram."
+        "description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços e vistorias em todo o Brasil, para obras públicas e privadas.",
+        "content_revision_date": "2026-12-29",
+        "revision_date": "2026-12-30",
+        "reason": "A revisão de descoberta explicita três decisões de contratação na abertura. O snippet acompanha o conteúdo visível sem excluir outras frentes do catálogo. Em 29/12/2026 a abertura passou a mostrar 18 áreas de atuação; título e descrição de busca não mudaram. Em 30/12/2026, atendimento nacional por FD-20261230-ATUACAO-NACIONAL."
       },
       "correction": "Atualizar apenas o título e/ou a descrição na fonte proprietária e projetá-los para as prévias.",
       "acceptance": "Título e descrição correspondem ao conteúdo e aos valores revisados; canonical, corpo, preços, condições e indexabilidade preservados.",
@@ -310,10 +311,10 @@
         "accepted": true
       },
       "current_expectation": {
-        "revision_date": "2026-12-28",
-        "reason": "Título, descrição e abertura passam a dizer \"consultoria\" e \"laudos\", os termos com que o síndico procura o serviço. Escopo, rota e atendimento não mudaram.",
+        "revision_date": "2026-12-30",
+        "reason": "Título, descrição e abertura passam a dizer \"consultoria\" e \"laudos\", os termos com que o síndico procura o serviço. Escopo, rota e atendimento não mudaram. Em 30/12/2026, atendimento nacional por FD-20261230-ATUACAO-NACIONAL.",
         "title": "Engenharia para condomínios: consultoria e laudos | CONFENGE",
-        "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento presencial na Grande Florianópolis.",
+        "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento em todo o Brasil.",
         "content_revision_date": null
       }
     },

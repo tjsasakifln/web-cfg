@@ -46,9 +46,9 @@
     "proposal_condition_pt_br": "O plano da unidade-base é contratado pelo site, em 5 dias úteis, ou em 2 dias úteis na urgência, por R$ 375. Nos demais casos, o envio da demanda não inicia cobrança e a contratação começa com a proposta aceita."
   },
   "field_area": {
-    "in_person_pt_br": "litoral catarinense",
-    "outside_rule_pt_br": "Fora do litoral catarinense, a proposta confirma visita, logística e registro profissional antes do aceite técnico.",
-    "decision_id": "FD-20261129-REFORMA-CAPACIDADE"
+    "in_person_pt_br": "Brasil",
+    "proposal_rule_pt_br": "A proposta informa data, deslocamento e responsável técnico.",
+    "decision_id": "FD-20261230-ATUACAO-NACIONAL"
   },
   "display_surfaces": [
     "/conteudos/laudo-de-reforma/"

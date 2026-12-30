@@ -1531,8 +1531,8 @@
       ],
       "questions": [
         {
-          "question": "Como funciona o atendimento fora de Florianópolis?",
-          "answer": "Projetos e serviços documentais atendem demandas de todas as regiões do Brasil. As vistorias presenciais são realizadas na Grande Florianópolis; outras necessidades de campo dependem do local, da logística e dos responsáveis definidos na proposta. O formato de atendimento é confirmado antes da contratação."
+          "question": "A CONFENGE atende todas as regiões do Brasil?",
+          "answer": "Sim. Projetos, laudos, vistorias e os demais serviços têm atendimento nacional. Quando o trabalho exige ida ao local, a visita é agendada, e a proposta informa data, deslocamento e responsável técnico."
         }
       ],
       "related": [
@@ -3167,7 +3167,7 @@
       "lead": "A CONFENGE verifica a estrutura existente e projeta o reforço necessário para um novo uso, uma nova carga, uma abertura ou a correção de um dano. O projeto define a solução, os detalhes, o escoramento e a sequência de execução.",
       "summary": "O trabalho começa pelo que a estrutura é hoje: geometria, armaduras ou perfis, materiais e estado de conservação. A partir da verificação, o reforço pode usar aumento de seção, perfis e chapas de aço, fibras de carbono, protensão externa ou novos apoios, conforme a causa e o que a obra permite executar.",
       "cta": "Solicitar proposta",
-      "hero_note": "Informe o imóvel, o município, o que mudou ou vai mudar na estrutura e os documentos que existem: projetos, fotos, laudos e levantamentos. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico.",
+      "hero_note": "Informe o imóvel, o município, o que mudou ou vai mudar na estrutura e os documentos que existem: projetos, fotos, laudos e levantamentos. A vistoria presencial é feita em todas as regiões do Brasil, com agendamento. A proposta informa data, deslocamento e responsável técnico.",
       "technical_panel": {
         "label": "Reforço estrutural",
         "title": "Verificar, decidir e detalhar a intervenção.",
@@ -3336,7 +3336,7 @@
         },
         {
           "question": "A visita ao imóvel é necessária?",
-          "answer": "Sim, quando a verificação depende da condição real da estrutura. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico. Com projeto original confiável e levantamento feito por profissional local, parte do trabalho pode ser desenvolvida à distância, e a proposta registra de quem é cada informação."
+          "answer": "Sim, quando a verificação depende da condição real da estrutura. A vistoria presencial é feita em todas as regiões do Brasil, com agendamento. A proposta informa data, deslocamento e responsável técnico. Com projeto original confiável e levantamento feito por profissional local, parte do trabalho pode ser desenvolvida à distância, e a proposta registra de quem é cada informação."
         },
         {
           "question": "Quanto custa um projeto de reforço estrutural?",
@@ -3617,7 +3617,7 @@
         },
         {
           "question": "O laudo pode ser feito por fotos, sem visita?",
-          "answer": "Fotos ajudam a preparar a proposta e a localizar o problema, mas a conclusão sobre segurança e causa depende do exame da estrutura. A vistoria presencial é realizada na Grande Florianópolis. Para estruturas em outras regiões, a proposta confirma a visita, a logística e o registro profissional antes do aceite técnico."
+          "answer": "Fotos ajudam a preparar a proposta e a localizar o problema, mas a conclusão sobre segurança e causa depende do exame da estrutura. A vistoria presencial é feita em todas as regiões do Brasil, com agendamento. A proposta informa data, deslocamento e responsável técnico."
         },
         {
           "question": "O laudo garante que a estrutura está segura?",
