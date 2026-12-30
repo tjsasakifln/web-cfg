@@ -37,6 +37,12 @@ function isSensitiveGscKey(key) {
   ].some((token) => tokens.has(token));
 }
 
+// Contract-news URLs end in a generated 16-character hexadecimal id. Some ids
+// hold ten or more digits in a row and are not telephone numbers. Only that
+// id, on that route of this site, is left out of the telephone check.
+const CONTRACT_NEWS_ID =
+  /^((?:https:\/\/confenge\.com\.br)?\/noticias\/contratos-publicos\/[a-z0-9-]+)-[a-f0-9]{16}(\/?)$/;
+
 function isSensitiveGscValue(value) {
   if (typeof value !== "string") return false;
   if (/^(?:sha256:)?[a-f0-9]{16,64}$/i.test(value)) return false;
@@ -46,7 +52,7 @@ function isSensitiveGscValue(value) {
   ) return false;
   if (/^(?:https?:\/\/|\/)[^\s]*[?#]/i.test(value)) return true;
   return /\b[^\s@]+@[^\s@]+\.[^\s@]+\b/.test(value) ||
-    /(?:\+?\d[\s().-]*){10,15}/.test(value) ||
+    /(?:\+?\d[\s().-]*){10,15}/.test(value.replace(CONTRACT_NEWS_ID, "$1$2")) ||
     /(?:wa\.me|whatsapp\.com)\//i.test(value);
 }
 

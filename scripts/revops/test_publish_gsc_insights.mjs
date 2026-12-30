@@ -248,6 +248,28 @@ try {
 } catch (error) {
   check("phone_like_value_rejected", error.message === "gsc_insights_sensitive_field", error.message);
 }
+// 2026-12-30: this real article id holds twelve digits in a row and blocked
+// the daily publication on 29 and 30 December.
+const newsRoute = "https://confenge.com.br/noticias/contratos-publicos/";
+for (const page of [
+  `${newsRoute}estudos-e-modelagem-de-projetos-de-parceria-em-sao-paulo-a35d567928507741/`,
+  "/noticias/contratos-publicos/obra-em-sao-paulo-1234567890123456/",
+]) {
+  let accepted = true;
+  try { validatePublishable({ ...insights, analyses: [{ page }] }); } catch { accepted = false; }
+  check(`generated_news_id_accepted ${page.slice(-18)}`, accepted);
+}
+for (const page of [
+  `${newsRoute}ligue-48999990000-a35d567928507741/`,
+  `${newsRoute}ligue-48999990000/`,
+  "https://confenge.com.br/contato/obra-a35d567928507741/",
+  "https://example.com/noticias/contratos-publicos/obra-a35d567928507741/",
+]) {
+  let rejected = false;
+  try { validatePublishable({ ...insights, analyses: [{ page }] }); }
+  catch (error) { rejected = error.message === "gsc_insights_sensitive_field"; }
+  check(`phone_like_url_still_rejected ${page.slice(8, 60)}`, rejected);
+}
 try {
   validatePublishable({
     ...insights,
