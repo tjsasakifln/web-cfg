@@ -316,16 +316,16 @@
     },
     {
       "id": "structures",
-      "modified_at": "2026-12-19",
+      "modified_at": "2026-12-29",
       "route": "/projetos/estruturas/",
       "parent": "/projetos/",
       "breadcrumb": "Estruturas",
       "title": "Projeto estrutural: cálculo de estruturas e fundações",
-      "description": "Solicite proposta de projeto estrutural em concreto ou aço. Fundações, memória de cálculo e detalhamento são definidos conforme a fase da obra.",
+      "description": "Solicite proposta de projeto estrutural em concreto, aço ou madeira. Fundações, memória de cálculo e detalhamento são definidos conforme a fase da obra.",
       "eyebrow": "Prática de estruturas",
       "h1": "Projeto estrutural para obra nova ou intervenção",
       "lead": "A CONFENGE dimensiona estruturas e fundações. Conforme a fase contratada, você recebe memória de cálculo, plantas e detalhes para orçar e orientar a execução.",
-      "summary": "A prática abrange sistemas em concreto armado ou protendido, aço, pré-moldados, alvenaria estrutural e soluções combinadas, além de fundações, contenções, reforços e estruturas especiais quando pertinentes ao objeto.",
+      "summary": "A prática abrange sistemas em concreto armado ou protendido, aço, madeira, pré-moldados, alvenaria estrutural e soluções combinadas, além de fundações, contenções, reforços e estruturas especiais quando pertinentes ao objeto.",
       "cta": "Solicitar proposta",
       "hero_note": "Para a proposta, informe o município, o tipo de obra e a fase. Se já tiver arquitetura, sondagem ou informações de cargas, indique o que está disponível.",
       "technical_panel": {
@@ -357,6 +357,7 @@
           "items": [
             "Concreto armado e protendido",
             "Estruturas metálicas e mistas",
+            "Estruturas de madeira",
             "Pré-moldados e alvenaria estrutural"
           ]
         },
@@ -658,7 +659,7 @@
     },
     {
       "id": "infrastructure",
-      "modified_at": "2026-12-16",
+      "modified_at": "2026-12-29",
       "route": "/projetos/infraestrutura/",
       "parent": "/projetos/",
       "breadcrumb": "Infraestrutura",
@@ -667,7 +668,7 @@
       "eyebrow": "Prática de infraestrutura",
       "h1": "Projetos de infraestrutura para implantação, vias e redes.",
       "lead": "Base para aprovar, quantificar e executar os sistemas contratados de terraplenagem, pavimentação, drenagem e saneamento: plantas, perfis, seções e memórias. A CONFENGE desenvolve cada disciplina coordenando terreno, acessos e redes externas.",
-      "summary": "O escopo pode reunir sistemas viários, pavimentação, terraplenagem, drenagem, água, esgoto, urbanização, contenções, estruturas, obras de arte e especialidades complementares pertinentes.",
+      "summary": "O escopo pode reunir sistemas viários, sinalização, pavimentação, infraestrutura aeroportuária, terraplenagem, drenagem, água, esgoto, urbanização, contenções, estruturas, obras de arte e especialidades complementares pertinentes.",
       "cta": "Solicitar proposta",
       "hero_note": "Comece pelo local, pela área e pelo objetivo do empreendimento. Levantamentos, estudos existentes ou termo de referência ajudam a definir a proposta.",
       "technical_panel": {
@@ -693,7 +694,19 @@
       "scope_intro": "A proposta identifica sistemas, trechos, áreas, estudos de referência, pontos de conexão, aprovações e informações de campo necessárias.",
       "scope_groups": [
         {
-          "label": "Implantação",
+          "id": "pontes",
+          "label": "Estruturas",
+          "title": "Pontes, viadutos e contenções",
+          "body": "Travessias, contenções, pontes, viadutos e estruturas especiais dependem do traçado, da geotecnia, da hidrologia e da construção.",
+          "items": [
+            "Pontes, viadutos e passarelas",
+            "Muros e contenções",
+            "Verificação de estruturas existentes"
+          ]
+        },
+        {
+          "id": "pavimentacao",
+          "label": "Vias",
           "title": "Terraplenagem, vias e pavimentação",
           "body": "Geometria, greide, volumes, acessos, circulação e estrutura de pavimento são relacionados ao terreno e às fases executivas.",
           "items": [
@@ -703,23 +716,47 @@
           ]
         },
         {
+          "id": "drenagem",
           "label": "Água",
           "title": "Drenagem e saneamento",
           "body": "Captação, transporte, reserva, lançamento e tratamento são organizados conforme bacias, níveis, demandas e pontos externos disponíveis.",
           "items": [
+            "Bueiros, galerias e travessias",
             "Micro e macrodrenagem conforme o objeto",
-            "Abastecimento de água",
-            "Coleta e afastamento de esgoto"
+            "Abastecimento de água, coleta e afastamento de esgoto"
           ]
         },
         {
-          "label": "Estruturas",
-          "title": "Contenções e obras de arte",
-          "body": "Travessias, contenções, pontes, viadutos e estruturas especiais dependem do traçado, da geotecnia, da hidrologia e da construção.",
+          "id": "sinalizacao",
+          "label": "Tráfego",
+          "title": "Sinalização e segurança viária",
+          "body": "O projeto define marcas no pavimento, placas e proteções laterais a partir da geometria, da velocidade e dos conflitos de cada trecho.",
           "items": [
-            "Muros e contenções",
-            "Bueiros, galerias e travessias",
-            "Pontes, viadutos e passarelas"
+            "Sinalização horizontal e vertical",
+            "Sinalização semafórica",
+            "Dispositivos de contenção viária"
+          ]
+        },
+        {
+          "id": "aeroportos",
+          "label": "Aviação",
+          "title": "Infraestrutura de aeroportos e aeródromos",
+          "body": "Pistas, pátios e acessos são projetados em conjunto com drenagem, sinalização e condições de operação do aeródromo.",
+          "items": [
+            "Pistas de pouso e de táxi",
+            "Pátios de aeronaves e vias de serviço",
+            "Drenagem e sinalização de pista"
+          ]
+        },
+        {
+          "id": "documentacao",
+          "label": "Contratação",
+          "title": "Quantitativos e termo de referência",
+          "body": "As peças de cada sistema são ligadas a quantidades e critérios de medição para orçar, licitar e acompanhar a obra.",
+          "items": [
+            "Quantitativos por trecho e sistema",
+            "Especificações e critérios de medição",
+            "Apoio técnico ao termo de referência"
           ]
         }
       ],

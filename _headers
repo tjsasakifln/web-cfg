@@ -177,6 +177,12 @@
 /assets/tiago-sasaki-foto-v11-sem-fundo.avif
   Content-Type: image/avif
 
+/assets/tiago-sasaki-retrato-v12-800.avif
+  Content-Type: image/avif
+
+/assets/areas/*.avif
+  Content-Type: image/avif
+
 /assets/tiago-sasaki-avatar-v11-sem-fundo.avif
   Content-Type: image/avif
 

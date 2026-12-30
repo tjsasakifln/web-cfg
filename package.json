@@ -328,7 +328,7 @@
     "scrub:em-dashes": "python3 scripts/site/scrub_em_dashes.py --write",
     "scrub:em-dashes:check": "python3 scripts/site/scrub_em_dashes.py --check",
     "test:public-offer-truth": "node tests/commercial/test_public_offer_truth.mjs",
-    "test:offer-fit": "node tests/commercial/test_offer_fit_matrix.mjs && node tests/commercial/test_offer_fit_copy.mjs && python3 -m pytest scripts/site/test_home_real_contract_case.py -q && node tests/home/test_r03_home_composition.mjs",
+    "test:offer-fit": "node tests/commercial/test_offer_fit_matrix.mjs && node tests/commercial/test_offer_fit_copy.mjs && python3 -m pytest scripts/site/test_home_real_contract_case.py -q && node tests/home/test_r03_home_composition.mjs && node tests/home/test_home_areas.mjs",
     "test:adaptive-intake": "node scripts/site/test_adaptive_authority.mjs && node scripts/site/test_adaptive_intake.mjs",
     "test:private-project-demonstrative": "python3 -m pytest tests/demonstrative/test_private_project_pilot.py -q",
     "generate:private-project-proof": "python3 -m scripts.demonstrative.private_project.generate",
