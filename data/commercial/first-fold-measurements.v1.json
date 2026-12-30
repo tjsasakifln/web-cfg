@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-30T20:08:23.117Z",
+  "measured_at": "2026-12-30T20:26:37.140Z",
   "measured_on": "2026-12-30",
-  "commit_sha": "0dc496e91b421750fbc138f6e8ce4240f46c5fc3",
+  "commit_sha": "d78ec227f41fda9635bf3e1cec6fdf3372b14294",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -92,7 +92,7 @@
     "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
     "diretoria-b2g/index.html": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
     "engenharia-condominios/index.html": "a6641c7d262bc3c3066acec175a65d199bc3b4e5518638c67876ea4d0f218689",
-    "entregas/index.html": "8f002c690dc86a0d9bef6caad2f2f08f27533572503da2510cb9c1fa7d117b3a",
+    "entregas/index.html": "f5cb6a41052283ad37f0d8c271b6cd7fea42f3701f8661f0cb76a4b6ea7a9b4a",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
     "index.html": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
     "inspecao-diagnostico-edificacoes/index.html": "0181ebbd3408f2716d2f471f13aedc7756e4ef9a8b85154dca2c2222e935a68f",
@@ -1336,7 +1336,7 @@
     },
     {
       "route": "/entregas/",
-      "html_sha256": "8f002c690dc86a0d9bef6caad2f2f08f27533572503da2510cb9c1fa7d117b3a",
+      "html_sha256": "f5cb6a41052283ad37f0d8c271b6cd7fea42f3701f8661f0cb76a4b6ea7a9b4a",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -3237,19 +3237,19 @@
               "selector": ".eyebrow",
               "box": {
                 "top": 139,
-                "bottom": 178,
+                "bottom": 159,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 39
+                "height": 20
               },
               "text": "Mudanças de escopo sem trabalho gratuito"
             },
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 190,
-                "bottom": 324,
+                "top": 171,
+                "bottom": 304,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3260,8 +3260,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 337,
-                "bottom": 467,
+                "top": 318,
+                "bottom": 448,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3272,8 +3272,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 487,
-                "bottom": 655,
+                "top": 468,
+                "bottom": 636,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3284,8 +3284,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 679,
-                "bottom": 723,
+                "top": 660,
+                "bottom": 704,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3299,8 +3299,8 @@
               "text": "Descrever o aditivo",
               "href": "#captura-pilar",
               "box": {
-                "top": 679,
-                "bottom": 723,
+                "top": 660,
+                "bottom": 704,
                 "left": 18,
                 "right": 372,
                 "width": 353,
