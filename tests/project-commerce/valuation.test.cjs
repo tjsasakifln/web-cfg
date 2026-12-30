@@ -71,8 +71,9 @@ test('the report is bought online, paid, announced as urgent and the buyer recei
   const status = JSON.parse((await s.call('GET', 'service-status', { id: order.id, token: order.token })).body);
   assert.equal(status.status, 'paid'); assert.match(status.message, /Envie agora os documentos/);
   await s.app.sweep();
-  assert.equal(s.mail.length, 2);
-  const team = s.mail.find(m => m.to[0] === 'ops@example.com'), buyer = s.mail.find(m => m.to[0] === 'buyer@example.com');
+  assert.equal(s.mail.length, 3);
+  assert.match(s.mail[0].subject, /^Novo pedido no site, aguardando pagamento/);
+  const team = s.mail.find(m => m.to[0] === 'ops@example.com' && /paga de/.test(m.subject)), buyer = s.mail.find(m => m.to[0] === 'buyer@example.com');
   assert.match(team.subject, /^URGENTE: compra paga de R\$ 1\.798,00/); assert.match(team.text, /Finalidade: Inventário/);
   assert.match(buyer.text, /Carnê do IPTU/); assert(buyer.text.includes(termsFor(policy.readOffer()).text));
   const saved = s.app.dependencies(s.app.config()).ledger.orders.get(order.id);

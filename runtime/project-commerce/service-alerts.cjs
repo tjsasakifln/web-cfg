@@ -9,6 +9,10 @@ const { leadNotifyRecipients } = require('../../netlify/functions/lib/lead-deliv
 const MINUTE = 60_000;
 const WINDOW_MS = 7 * 24 * 60 * MINUTE;
 const REMINDER_MS = 15 * MINUTE;
+// A request without an answer is announced again after three hours, and a
+// batch of files one minute after the last one arrived.
+const WAITING_MS = 180 * MINUTE;
+const DAY = 24 * 60 * MINUTE;
 const TOPIC = /^[A-Za-z0-9_-]{24,64}$/;
 const money = cents => `R$ ${(cents / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 const retryDelay = attempts => Math.min(60 * MINUTE, MINUTE * 2 ** Math.min(6, Math.max(0, attempts - 1)));
@@ -27,6 +31,8 @@ function alertChannels(env = process.env) {
 
 function describe(order) {
   const q = order.quote;
+  if (order.product === 'offers') return { urgent: false,
+    name: `${order.balanceOf ? 'Saldo: ' : ''}${q.offerName}${q.optionLabel ? `, ${q.optionLabel.replace(/^./, c => c.toLowerCase())}` : ''}` };
   if (order.product === 'valuation') return { name: `Laudo de avaliação, ${q.deliveryLabel}`, urgent: q.delivery === 'express' };
   return { name: `Projetos residenciais, ${q.areaM2} m², ${q.deadlineDays} dias`, urgent: q.deadlineDays < 15 };
 }
@@ -34,6 +40,13 @@ function describe(order) {
 // Every message this order should have produced by `now`, oldest reason first.
 function expectedAlerts(order, now) {
   const alerts = [];
+  // Every new order is announced when it is registered, paid or not. An order
+  // paid before this message left needs only the payment one.
+  if (order.announce && !order.balanceOf && !order.paidAt && ['requested', 'creating', 'pending', 'review'].includes(order.status) &&
+    !order.decidedAt && now - order.createdAt < DAY) alerts.push('created');
+  if (order.status === 'requested' && now - order.createdAt >= WAITING_MS && now - order.createdAt < WINDOW_MS) alerts.push('waiting');
+  const last = (order.files || []).at(-1);
+  if (last && now - last.at >= MINUTE && now - last.at < WINDOW_MS) alerts.push(`files:${order.files.length}`);
   if (order.paidAt && now - order.paidAt < WINDOW_MS) {
     alerts.push('paid');
     if (order.status === 'paid' && describe(order).urgent && now - order.paidAt >= REMINDER_MS) alerts.push('reminder');
@@ -46,46 +59,115 @@ function expectedAlerts(order, now) {
   return alerts;
 }
 
+function expectedBuyer(order, now) {
+  const recent = at => at && now - at < WINDOW_MS;
+  if ((order.announce || order.documents) && order.status === 'paid' && recent(order.paidAt)) return ['paid'];
+  if (order.product !== 'offers') return [];
+  if (order.status === 'requested' && !order.decidedAt && now - order.createdAt < DAY) return ['requested'];
+  if (order.status === 'declined' && recent(order.decidedAt)) return ['declined'];
+  if (order.status === 'pending' && order.checkoutUrl && (order.balanceOf || order.decidedAt) && recent(order.checkoutAt)) return ['payment-link'];
+  return [];
+}
+
 function dueAlerts(order, now, channels) {
   const due = [];
   for (const kind of expectedAlerts(order, now)) for (const channel of channels) {
     const state = order.alerts?.[`${kind}/${channel}`];
     if (!state?.sentAt && !(state?.nextAt > now)) due.push({ kind, channel });
   }
-  // The valuation buyer gets the document list by e-mail, so the order goes on
-  // even if the tab was closed right after paying.
-  if (order.documents && order.status === 'paid' && now - order.paidAt < WINDOW_MS && channels.includes('email')) {
-    const state = order.alerts?.['paid/buyer'];
-    if (!state?.sentAt && !(state?.nextAt > now)) due.push({ kind: 'paid', channel: 'buyer' });
+  // The buyer hears from us at every step, so the order goes on even if the
+  // tab was closed: request received, answer, payment confirmed, balance due.
+  if (channels.includes('email')) for (const kind of expectedBuyer(order, now)) {
+    const state = order.alerts?.[`${kind}/buyer`];
+    if (!state?.sentAt && !(state?.nextAt > now)) due.push({ kind, channel: 'buyer' });
   }
   return due;
 }
 
-function compose(order, kind) {
+const isTest = order => /^teste\b/i.test(order.customer.name);
+const buyerName = order => /^[\p{L}][\p{L}\s'.-]{1,59}$/u.test(order.customer.name) ? `Olá, ${order.customer.name}.` : 'Olá.';
+const kilobytes = size => size >= 1_048_576 ? `${(size / 1_048_576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(size / 1024))} KB`;
+
+function compose(order, kind, links) {
   const { name, urgent } = describe(order);
   const amount = money(order.quote.amountCents);
   const ref = order.id.slice(0, 8);
   const request = kind.startsWith('request:') && order.requests.find(r => `request:${r.id}` === kind);
-  const title = kind === 'paid' ? `${urgent ? 'URGENTE: compra' : 'Compra'} paga de ${amount}` :
+  const title = (isTest(order) ? '[TESTE] ' : '') + (kind === 'created' ?
+    order.status === 'requested' ? `Nova solicitação para responder: ${name}` : `Novo pedido no site, aguardando pagamento de ${amount}` :
+    kind === 'waiting' ? `Lembrete: solicitação sem resposta há 3 horas: ${name}` :
+      kind.startsWith('files:') ? `Arquivos recebidos: ${name}` : kind === 'paid' ? `${urgent ? 'URGENTE: compra' : 'Compra'} paga de ${amount}` :
     kind === 'reminder' ? `Lembrete: compra urgente paga há 15 minutos, ${amount}` :
       kind === 'review' ? `Conferir pagamento de ${amount}` :
         kind === 'refunded' ? `Pagamento devolvido de ${amount}` :
-          request.kind === 'cancellation' ? 'Cliente pediu cancelamento' : 'Cliente pediu atendimento';
+          request.kind === 'cancellation' ? 'Cliente pediu cancelamento' : 'Cliente pediu atendimento');
   // Push text is safe on a third-party relay and on a lock screen.
   const push = `${name}. Pedido ${ref}. Contato e dados no e-mail.`;
   const c = order.customer;
-  const text = [title, '', `Serviço: ${name}`, `Valor: ${amount}`, `Pedido: ${order.id}`, '',
+  const q = order.quote, offer = order.product === 'offers';
+  const text = [title, '', `Serviço: ${name}`, `Valor: ${amount}`,
+    ...(offer && q.totalCents !== q.amountCents ? [`Preço total: ${money(q.totalCents)}, metade agora e metade na entrega`] : []),
+    ...(offer ? [`Prazo publicado: ${q.deadlineLabel} ${q.startsAfter}`, ...(q.answerLabel ? [`${q.questionLabel} ${q.answerLabel}`] : [])] : []),
+    `Situação: ${{ requested: 'aguarda sua resposta, nada foi cobrado', creating: 'abrindo o pagamento', pending: 'aguardando pagamento',
+      paid: 'pago', review: 'pagamento em conferência', refunded: 'devolvido', declined: 'recusado', failed: 'não concluído' }[order.status]}`,
+    `Pedido: ${order.id}`, '',
     `Cliente: ${c.name}`, `Telefone: ${c.phone}`, `E-mail: ${c.email}`, `Local: ${c.city}/${c.state}`,
     ...(order.quote.propertyLabel ? [`Imóvel: ${order.quote.propertyLabel}`, `Finalidade: ${order.quote.purposeLabel}`] : []),
-    ...(c.reference ? ['', 'Informações do cliente:', c.reference] : []),
+    ...(c.reference ? ['', `${order.service?.detailsLabel || 'Informações do cliente'}:`, c.reference] : []),
+    ...(order.files?.length ? ['', 'Arquivos do cliente (abra só se reconhecer o pedido):',
+      ...order.files.map(f => `${f.name}, ${kilobytes(f.size)}\n${links ? links.fileUrl(order.id, f.id) : ''}`)] : []),
+    ...(links && offer && order.status === 'requested' ? ['', 'Aceitar e enviar o link de pagamento, ou recusar:', links.decisionUrl(order.id)] : []),
+    ...(links && offer && kind === 'paid' && q.balanceCents > 0 ? ['', `Na entrega, cobre o saldo de ${money(q.balanceCents)} por aqui:`, links.decisionUrl(order.id)] : []),
     ...(request ? ['', 'Mensagem do cliente:', request.message || 'Sem mensagem.'] : []), '',
-    kind === 'paid' || kind === 'reminder' ?
+    order.balanceOf ? 'Saldo recebido. Emita a nota, se ainda faltar.' : order.status === 'requested' ?
+      'Próximo passo: conferir e responder em até um dia útil, que é o prazo prometido na página.' :
+      kind === 'created' ? 'Próximo passo: aguardar o pagamento. Você recebe outro aviso quando ele for confirmado.' : kind === 'paid' || kind === 'reminder' ?
       'Próximo passo: falar com o cliente agora, conferir os documentos e confirmar por escrito o início do prazo.' :
       'Próximo passo: abrir o pedido e responder ao cliente.'].join('\n');
   return { title, push, text, replyTo: c.email, urgent: urgent || kind === 'reminder' };
 }
 
-function composeBuyer(order) {
+function composeOfferBuyer(order, kind) {
+  const q = order.quote, s = order.supplier, ref = order.id.slice(0, 8), prefix = isTest(order) ? '[TESTE] ' : '';
+  const contact = 'Dúvidas? Responda a este e-mail ou chame no WhatsApp (48) 98834-4559, informando o número do pedido.';
+  const facts = [`Serviço: ${q.offerName}`, ...(q.optionLabel ? [`Opção: ${q.optionLabel}`] : []),
+    `Preço: ${money(q.totalCents)}${q.payment === 'half' ? ', metade na contratação e metade na entrega' : ''}`,
+    `Prazo: ${q.deadlineLabel} ${q.startsAfter}`, `Pedido: ${order.id}`, ...(order.service.priceNote ? [order.service.priceNote] : [])];
+  const list = ['O que precisamos receber:', ...order.documents.map(d => `• ${d}`),
+    order.files?.length ? `Já recebemos ${order.files.length === 1 ? '1 arquivo' : `${order.files.length} arquivos`} pelo site. Se faltar algum item da lista, responda a este e-mail com ele.` :
+      'Responda a este e-mail com os arquivos.'];
+  const terms = ['Condições aceitas:', '', order.terms.text, '', s.legalName, `CNPJ ${s.registration}`];
+  const messages = {
+    requested: { subject: `Recebemos sua solicitação: ${q.offerName}`, text: ['Recebemos sua solicitação. Nada foi cobrado.', '', ...facts, '',
+      'O que acontece agora: conferimos o pedido e respondemos em até um dia útil. Se pudermos assumir, você recebe aqui o link de pagamento.', '', ...list, '', contact, '', ...terms] },
+    declined: { subject: 'Resposta à sua solicitação', text: ['Conferimos sua solicitação e não podemos assumir este caso. Nada foi cobrado.', '', ...facts, '', contact] },
+    'payment-link': order.balanceOf ?
+      { subject: `Saldo de ${money(q.amountCents)}: ${q.offerName}`, text: [`O serviço chegou à entrega. O saldo combinado é de ${money(q.amountCents)}.`, '', 'Pague por este link do Mercado Pago:', order.checkoutUrl, '', ...facts, '', contact] } :
+      { subject: `Pedido aceito: ${q.offerName}`, text: ['Podemos assumir o seu caso.', '',
+        `Valor a pagar agora: ${money(q.amountCents)}${q.extraCents ? `, com ${money(q.extraCents)} de deslocamento combinado` : ''}`,
+        'Pague por este link do Mercado Pago:', order.checkoutUrl, '', ...facts, '', ...list, '', contact] },
+    paid: order.balanceOf ?
+      { subject: `Saldo recebido: ${q.offerName}`, text: [`Recebemos o saldo de ${money(q.amountCents)}. Obrigado.`, '', `Serviço: ${q.offerName}`, `Pedido: ${order.id}`, '', contact] } :
+      { subject: `Pagamento confirmado: ${q.offerName}`, text: [`Seu pagamento de ${money(q.amountCents)} foi confirmado.`, '', ...facts, '', ...list, '',
+        'O que acontece agora: conferimos os arquivos em até um dia útil e confirmamos por escrito o início do prazo.', '', contact, '', ...terms] }
+  };
+  const m = messages[kind];
+  return { subject: `${prefix}${m.subject} · pedido ${ref}`, text: [buyerName(order), '', ...m.text].join('\n') };
+}
+
+function composeProjectBuyer(order) {
+  const { name } = describe(order), s = order.supplier;
+  return { subject: `${isTest(order) ? '[TESTE] ' : ''}Pagamento confirmado: projetos residenciais · pedido ${order.id.slice(0, 8)}`,
+    text: [buyerName(order), '', `Seu pagamento de ${money(order.quote.amountCents)} foi confirmado.`, `Serviço: ${name}`,
+      ...order.quote.items.map(i => `• ${i.title}: ${money(i.amountCents)}`), `Pedido: ${order.id}`, '',
+      'O que acontece agora: em até dois dias úteis você recebe a lista de documentos do seu projeto. O prazo contratado começa quando eles estiverem completos.', '',
+      'Dúvidas? Responda a este e-mail ou chame no WhatsApp (48) 98834-4559, informando o número do pedido.', '',
+      'Condições aceitas na compra:', '', order.terms.text, '', s.legalName, `CNPJ ${s.registration}`].join('\n') };
+}
+
+function composeBuyer(order, kind = 'paid') {
+  if (order.product === 'offers') return composeOfferBuyer(order, kind);
+  if (order.product !== 'valuation') return composeProjectBuyer(order);
   const { name } = describe(order);
   const s = order.supplier;
   return { subject: `Pagamento confirmado: envie os documentos do laudo · pedido ${order.id.slice(0, 8)}`,
@@ -98,16 +180,16 @@ function composeBuyer(order) {
 }
 
 function createServiceAlerts({ env = process.env, fetchImpl = globalThis.fetch, clock = Date.now,
-  onIncident = () => {} } = {}) {
+  onIncident = () => {}, links = null } = {}) {
   const channels = () => alertChannels(env);
   async function send(order, { kind, channel }) {
-    const m = compose(order, kind);
+    const m = compose(order, kind, links);
     const resend = payload => fetchImpl('https://api.resend.com/emails', { method: 'POST', redirect: 'error',
       signal: AbortSignal.timeout(8000), headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`,
         'Content-Type': 'application/json', 'Idempotency-Key': `service-alert/${order.id}/${kind}/${channel}` },
       body: JSON.stringify({ from: env.LEAD_FROM_EMAIL, ...payload }) });
     const response = channel === 'buyer' ?
-      await resend({ to: [order.customer.email], reply_to: order.supplier.email, ...composeBuyer(order) }) : channel === 'email' ?
+      await resend({ to: [order.customer.email], reply_to: order.supplier.email, ...composeBuyer(order, kind) }) : channel === 'email' ?
       await resend({ to: leadNotifyRecipients(env), reply_to: m.replyTo,
         subject: `${m.title} · pedido ${order.id.slice(0, 8)}`, text: m.text }) :
       await fetchImpl(new URL('/', env.SALE_ALERT_NTFY_ORIGIN || 'https://ntfy.sh').href, { method: 'POST', redirect: 'error',
@@ -130,7 +212,9 @@ function createServiceAlerts({ env = process.env, fetchImpl = globalThis.fetch, 
     }));
     return { sent: results.filter(Boolean).length, failed: results.filter(ok => !ok).length };
   }
-  return { channels, deliver };
+  const pending = order => { const active = channels();
+    return dueAlerts(order, clock(), active.length ? active : ['email']).length > 0; };
+  return { channels, deliver, pending };
 }
 
-module.exports = { createServiceAlerts, alertChannels, dueAlerts, compose, describe, money, retryDelay, REMINDER_MS };
+module.exports = { createServiceAlerts, alertChannels, dueAlerts, compose, composeBuyer, describe, money, retryDelay, REMINDER_MS };

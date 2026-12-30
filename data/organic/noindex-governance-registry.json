@@ -320,6 +320,13 @@
       "owner_issue": 865,
       "review_at": null,
       "note": "Aplicável somente à rota exata /ferramentas/analises-de-obra/, que executa as análises locais e emite relatórios por créditos. A descoberta ocorre pelo catálogo indexável /ferramentas/. A inclusão não autoriza omitir gates de segurança, acessibilidade, créditos ou resultados."
+    },
+    {
+      "family_id": "button_offers",
+      "reason_code": "commercial_transactional_form",
+      "owner_issue": 611,
+      "review_at": null,
+      "note": "Aplicável a /contratar/ e às rotas geradas de data/commercial/button-offers.v1.json. Não dispensa gates de conversão, copy, acessibilidade ou segurança."
     }
   ]
 }

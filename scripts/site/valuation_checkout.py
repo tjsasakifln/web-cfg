@@ -88,7 +88,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <p class="vc-message" id="vc-message" role="alert" hidden></p>
 <button class="button button-primary button-lg" id="vc-pay" type="submit">Pagar {money(offer["options"][0]["amountCents"])}</button>
 </fieldset>
-<p class="vc-note" id="vc-availability">Se a vistoria no local tiver custo de deslocamento, você aprova o valor antes ou recebe tudo de volta. O mesmo vale se não pudermos atender seu imóvel ou sua finalidade. Em caso de dúvida, {help_link}.</p>
+<p class="vc-note" id="vc-availability">A vistoria está no preço. Fora de Santa Catarina, um profissional parceiro da região visita o imóvel e o engenheiro responsável da CONFENGE elabora e assina o laudo. Se o imóvel for isolado ou não pudermos atender sua finalidade, avisamos antes de começar e você pode receber tudo de volta. Em caso de dúvida, {help_link}.</p>
 <details class="vc-terms" id="condicoes-da-compra"><summary>Condições da compra</summary><div>{terms}</div></details>
 <noscript><p>Para comprar por esta página, ative o JavaScript do navegador. Se preferir, {help_link}.</p></noscript>
 </form>

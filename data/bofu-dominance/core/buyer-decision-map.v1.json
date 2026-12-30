@@ -49,7 +49,7 @@
     },
     {
       "path": "data/organic/public-family-registry.json",
-      "sha256": "d74908a99e3a7cb8de1e71221dec01a160e0e5334771ba95493dc44c699bddaa"
+      "sha256": "7f46a2bc37654946b588a7f3d4e1512b79229252656631c4b3e8eea15afdbee5"
     },
     {
       "path": "data/bofu-dominance/frozen-specs/query-ownership.json",
@@ -57,7 +57,7 @@
     },
     {
       "path": "data/organic/medicoes-glosas-query-ownership.v1.json",
-      "sha256": "e871efbf083e678150c93fea66129fac5d24815cb9a1cb71e0738cc906edaa4c"
+      "sha256": "f5340ae23f707fed829910ad7f15112681813b17ebdbecfa400f3af5003da856"
     },
     {
       "path": "data/bofu-dominance/core/gsc-live-overlay.v1.json",

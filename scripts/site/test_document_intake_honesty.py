@@ -85,6 +85,16 @@ def test_local_bim_file_picker_cannot_become_document_intake():
     assert capture_forms_with_file_input(local, "ferramentas/novo/index.html")
 
 
+def test_order_upload_is_limited_to_purchase_pages_and_their_marker():
+    page = '<form action="/api/web/project-orders?op=service-checkout"><input type="file" data-envio-pedido></form>'
+    route = "contratar/visita-tecnica-condominio/index.html"
+    assert not capture_forms_with_file_input(page, route)
+    assert capture_forms_with_file_input(page, "triagem-tecnica/index.html")
+    assert capture_forms_with_file_input(page.replace(" data-envio-pedido", ""), route)
+    assert capture_forms_with_file_input(page.replace("data-envio-pedido", 'data-envio-pedido name="arquivo"'), route)
+    assert "service-file" in (ROOT / "runtime/project-commerce/service-http.cjs").read_text(encoding="utf-8")
+
+
 def test_all_visitor_forms_remain_truthful_about_upload():
     failures = []
     files = visitor_html_files(ROOT)
@@ -101,6 +111,7 @@ def test_privacy_retention_and_contact_remain_accessible():
     assert "730" in html and "protocolo" in html
     assert "tiago.sasaki@confenge.com.br" in html
     assert "não recebe arquivo" in html or "nao recebe arquivo" in html
+    assert "/contratar/" in html and "30 dias" in html
 
 
 if __name__ == "__main__":

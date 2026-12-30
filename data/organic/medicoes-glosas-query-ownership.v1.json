@@ -34,7 +34,7 @@
       "service_map": "data/organic/content-service-map.json",
       "service_map_cluster_id": "medicoes-pagamentos"
     },
-    "expected_existing_routes": 21,
+    "expected_existing_routes": 22,
     "success_metric": "100% classified routes; page count is not success"
   },
   "mutation_policy": {
@@ -222,6 +222,18 @@
     }
   ],
   "routes": [
+    {
+      "path": "/contratar/dossie-de-medicao/",
+      "status": "RETAIN_NOINDEX",
+      "intent_roles": [{"intent_id": "commercial_medicao_glosa_pagamento", "role": "SUPPORTING"}],
+      "semantic_bridge": {
+        "mode": "SUPPORTING_TO_SERVICE",
+        "destination": "/medicoes-glosas-obras-publicas/",
+        "rule": "Checkout of the measurement dossier; the service route keeps every query."
+      },
+      "decision": "Transactional page created 2026-12-30, noindex,follow. It never competes for search.",
+      "rollback": "Remove the offer from data/commercial/button-offers.v1.json and render again."
+    },
     {
       "path": "/casos/medicao-glosa-demonstrativo/",
       "status": "INDEXABLE",
