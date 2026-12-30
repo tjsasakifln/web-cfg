@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-30T00:42:44.638Z",
+  "measured_at": "2026-12-30T01:16:42.399Z",
   "measured_on": "2026-12-30",
-  "commit_sha": "87dea51a63f4e203c6896e0d23b68efc1dbaeffe",
+  "commit_sha": "cc43b4cb66e4fc389ac3a10cbbb51f12949744aa",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -23,7 +23,7 @@
     "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/engineering-software.css": "bd4575ab0ea981854a4b0cca9f7fae44e9f78b81acd807dfdf03e770d219eab6",
-    "assets/home-10x.css": "3266a1cf07ddcfefb57cb0acc8b0f67f2d56844f2c46dd15df88452110c6fced",
+    "assets/home-10x.css": "e7a5920fd75c59e9ef94f237c2cc3dd26c426ef46355ee62be9b7660fcbd97ab",
     "assets/home-areas.js": "dae500f13e6eb6b6221e798c1ed629e881ab2110aa33146577cf22ca35b77b2a",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/offer-exposure.mjs": "66a575388337c246fd16f18a2820f6fb254bbffc95e9ce909190eb4ca23a696d",
@@ -68,7 +68,7 @@
     "diretoria-b2g/index.html": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
     "entregas/index.html": "0490b58dea3f9f694b5929aa11034dd36ca25495f0956c9b7f8fdd768a8a0564",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "29ddfc61b03c76f07fc81edb6e9618a97cacdf5978053ddd405ed2f481689880",
+    "index.html": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
     "projeto-estrutural-residencial/index.html": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
@@ -133,7 +133,7 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "29ddfc61b03c76f07fc81edb6e9618a97cacdf5978053ddd405ed2f481689880",
+      "html_sha256": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -265,11 +265,11 @@
               "selector": ".home-opening__scope",
               "box": {
                 "top": 543,
-                "bottom": 649,
+                "bottom": 601,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 106
+                "height": 58
               },
               "text": "ProjetosOrçamentoInspeção e períciaAvaliação e SSTObras públicas"
             },
