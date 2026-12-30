@@ -1094,8 +1094,8 @@
       ],
       "inspection_field_rule": {
         "included_by_default": false,
-        "when_required": "visita pontual só se a proposta incluir local e propósito; vistoria presencial no litoral catarinense, com agendamento; fora do litoral catarinense, visita, logística e registro profissional confirmados na proposta antes do aceite técnico",
-        "field_area": "litoral catarinense",
+        "when_required": "visita pontual só se a proposta incluir local e propósito; vistoria presencial em todo o Brasil, com agendamento; data, deslocamento e responsável técnico informados na proposta",
+        "field_area": "Brasil",
         "output": "registro da visita, se houver"
       },
       "method_standard": {
@@ -1174,6 +1174,13 @@
           "quote_pt_br": "preço na mediana dos concorrentes",
           "effect": "Preço público do plano de reforma de uma unidade autorizado na rota /conteudos/laudo-de-reforma/. O price_model deste catálogo permanece sem valor público; a autoridade da exibição é a projeção de rota.",
           "record": "data/commercial/renovation-plan-public-price.v1.json"
+        },
+        {
+          "decision_id": "FD-20261230-ATUACAO-NACIONAL",
+          "decided_at": "2026-12-30",
+          "quote_pt_br": "a atuação da empresa é nacional, para todos os serviços",
+          "effect": "Vistoria presencial em todo o Brasil. Substitui o recorte regional de FD-20261129-REFORMA-CAPACIDADE.",
+          "record": "docs/campaigns/2026-12-30-vistoria-nacional.md"
         }
       ],
       "readiness": "MODELED",

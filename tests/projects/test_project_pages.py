@@ -566,7 +566,7 @@ class TestProjectPages(unittest.TestCase):
         for text in (inputs, decoded):
             self.assertNotRegex(text.lower(), r"\bfase\b")
         plain = re.sub(r"<[^>]+>", " ", source.split("<main", 1)[1])
-        self.assertEqual(1, plain.count("A vistoria presencial é realizada na Grande Florianópolis"))
+        self.assertEqual(1, plain.count("A vistoria presencial é feita em todas as regiões do Brasil, com agendamento."))
         # Other pages keep the project fields.
         electrical = unquote(self.rendered["/projeto-eletrico/"])
         self.assertIn("finalidade, fase, local e documentos disponíveis", electrical)

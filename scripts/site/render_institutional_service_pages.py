@@ -794,7 +794,7 @@ def render_condominium_hub(hub: dict, template: str) -> str:
 <section aria-labelledby="situacoes-title" class="sec sec--soft" id="situacoes-condominio"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Três situações de entrada</span><h2 class="t-editorial" id="situacoes-title">Comece pelo que precisa ser decidido no condomínio.</h2><p>O tipo de documento e a participação de síndico, conselho, administradora, advogado ou outros responsáveis dependem da situação. A proposta reúne as atividades necessárias sem obrigar uma sequência artificial de compras.</p></header><ol class="list-ruled">{situations}</ol></div></section>
 {process}
 {continuity}
-<section aria-labelledby="cobertura-title" class="sec" id="atendimento"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Base e atendimento</span><h2 class="t-editorial" id="cobertura-title">Atendimento prioritário na Grande Florianópolis, com escopo confirmado antes da visita.</h2><p>{esc(hub['coverage'])}</p></header></div></section>
+<section aria-labelledby="cobertura-title" class="sec" id="atendimento"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Base e atendimento</span><h2 class="t-editorial" id="cobertura-title">Atendimento em todo o Brasil, com escopo confirmado antes da visita.</h2><p>{esc(hub['coverage'])}</p></header></div></section>
 {sample_section}
 {render_faq(hub['faq'])}
 {render_condominium_contact(hub)}

@@ -992,7 +992,7 @@
         {
           "id": "reforma-condominio",
           "title": "Reforma em condomínio e manutenção",
-          "text": "A análise pode reunir condição existente, interferências, prioridades e documentação técnica para que síndico, conselho, administradora e responsáveis decidam a intervenção com o mesmo recorte. A vistoria presencial de reforma é feita no litoral catarinense; fora dele, a proposta confirma visita, logística e registro profissional antes do aceite técnico.",
+          "text": "A análise pode reunir condição existente, interferências, prioridades e documentação técnica para que síndico, conselho, administradora e responsáveis decidam a intervenção com o mesmo recorte. A vistoria presencial de reforma é feita em todo o Brasil, com agendamento.",
           "message": "Olá, CONFENGE. Preciso avaliar tecnicamente uma reforma ou manutenção em condomínio.",
           "cta": "Conversar sobre reforma ou manutenção",
           "guide": {
@@ -2051,10 +2051,10 @@
       "journey": "outro",
       "asset_id": "condominium_engineering_editorial_route_v1",
       "title": "Engenharia para condomínios: consultoria e laudos | CONFENGE",
-      "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento presencial na Grande Florianópolis.",
+      "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento em todo o Brasil.",
       "sharing": {
         "title": "Engenharia para condomínios: consultoria e laudos | CONFENGE",
-        "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento presencial na Grande Florianópolis."
+        "description": "Consultoria técnica de engenharia para condomínios: inspeção predial, laudos, perícia, projetos e orçamento. Atendimento em todo o Brasil."
       },
       "hero": {
         "eyebrow": "Engenharia para a decisão do condomínio",
