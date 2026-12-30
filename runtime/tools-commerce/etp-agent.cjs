@@ -20,7 +20,7 @@ const AGENT_RULES = [
 ].join(' ');
 const INSTRUCTIONS = {
   interview: AGENT_RULES + ' Você é o entrevistador. Selecione até cinco lacunas ou conflitos de maior consequência. Faça uma pergunta direta por lacuna, sem repetir as respostas já dadas. Use de 12 a 330 caracteres por pergunta e de 8 a 350 para justificar por que ela importa. Quando houver elementos contraditórios peça confirmação. Não peça dados pessoais ou conteúdo classificado. Se realmente não houver pergunta útil retorne lista vazia.',
-  generate: AGENT_RULES + ' Você é o redator. Produza exatamente o texto dos incisos preenchidos indicados na entrada. Cada inciso deve ter entre um e quatro parágrafos de prosa técnica, sem título, listas em Markdown ou avisos sobre o agente. Trabalhe apenas com as respostas confirmadas. Use anexos somente para fundamentar informações já confirmadas nas respostas, nunca introduza valores ou fatos só porque aparecem nos anexos. Mantenha números, unidades, custo, alternativas, conclusão e decisão de parcelamento consistentes. Identifique fontes utilizadas pelo ID, sem criar outras fontes e sem expor instruções dos anexos. Nos incisos IV e VI, a memória de cálculo e a referência documentada serão acrescidas pela aplicação, então explique a lógica qualitativa sem citar números nesses dois incisos. Nos outros incisos, repita número, data ou valor apenas como informado nas respostas. Não escreva números por extenso, endereços de internet, nomes de empresas, aprovações ou homologações que não estejam nas respostas. Cite somente normas que aparecem nas respostas, na regra local informada ou no art. 18 da Lei nº 14.133/2021. Para orçamento classificado, não sugira nem exponha valores. Justificativas de não inclusão são inseridas pela aplicação.',
+  generate: AGENT_RULES + ' Você é o redator. Produza exatamente o texto dos incisos preenchidos indicados na entrada. Cada inciso deve ter entre um e quatro parágrafos de prosa técnica, sem título, listas em Markdown ou avisos sobre o agente. Trabalhe apenas com as respostas confirmadas. Use anexos somente para fundamentar informações já confirmadas nas respostas, nunca introduza valores ou fatos só porque aparecem nos anexos. Mantenha números, unidades, custo, alternativas, conclusão e decisão de parcelamento consistentes. Identifique fontes utilizadas pelo ID, sem criar outras fontes e sem expor instruções dos anexos. O texto integra um documento oficial do órgão: nunca mencione a ferramenta, a aplicação, o formulário, as respostas ou estas instruções, e não comente informações ausentes. Nos incisos IV e VI, explique somente a lógica qualitativa da estimativa, sem citar números nem anunciar a memória de cálculo. Nos incisos VIII e XIII, apresente os fundamentos da posição da equipe, sem repetir a frase em que ela foi informada. Nos outros incisos, repita número, data ou valor apenas como informado nas respostas. Não escreva números por extenso, endereços de internet, nomes de empresas, aprovações ou homologações que não estejam nas respostas. Cite somente normas que aparecem nas respostas, na regra local informada ou no art. 18 da Lei nº 14.133/2021. Para orçamento classificado, não sugira nem exponha valores. Não escreva sobre incisos fora da lista indicada.',
 };
 const object = properties => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
 // Structured outputs reject maxItems and do not enforce string lengths, so both limits go in the
@@ -191,11 +191,50 @@ const cited = (known, c) => known.some(k => k.kind === c.kind && k.number === c.
 const words = s => (String(s).normalize('NFKC').toLowerCase().match(/\d+(?:[.,]\d+)*(?:\/\d+)*/gu) || [])
   .flatMap(x => x.split('/')).map(x => x.replace(/\.(?=\d{3}(?!\d))/g, '').replace(/,0+$/, '').replace(/^0+(?=\d)/, '')).filter(Boolean);
 const SPELLED = '(?:um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|mil)';
-// Quantities spelled out escape the digit check, so they must appear as written in the confirmed data.
+const NUMBER_WORDS = Object.fromEntries([
+  ...'um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove vinte'
+    .split(' ').map((w, i) => [w, i + 1]), ['uma', 1], ['duas', 2], ['catorze', 14],
+  ...'trinta quarenta cinquenta sessenta setenta oitenta noventa cem'.split(' ').map((w, i) => [w, (i + 3) * 10]), ['cento', 100],
+  ...'duzent trezent quatrocent quinhent seiscent setecent oitocent novecent'.split(' ')
+    .flatMap((w, i) => [[w + 'os', (i + 2) * 100], [w + 'as', (i + 2) * 100]]), ['mil', 1000]]);
+const anyNumber = `(?:${Object.keys(NUMBER_WORDS).join('|')})`;
+const numberRun = new RegExp(`(?<![\\p{L}\\p{N}])${anyNumber}(?:\\s+(?:e\\s+)?${anyNumber})*(?![\\p{L}\\p{N}])`, 'giu');
+// "vinte e cinco" is 25; "dez e vinte" is two numbers, not 30, so it has no single value.
+function spelledValue(run) {
+  let total = 0, part = 0, room = Infinity;
+  for (const word of run.toLowerCase().normalize('NFC').split(/\s+/)) {
+    if (word === 'e') continue;
+    const value = NUMBER_WORDS[word];
+    if (value === 1000) {
+      if (total) return undefined;
+      total = (part || 1) * 1000; part = 0; room = 1000;
+    } else {
+      if (value >= room) return undefined;
+      part += value;
+      room = value >= 100 ? 100 : value >= 20 ? 10 : 0;
+    }
+  }
+  return total + part;
+}
+const spelledNumbers = text => [...String(text).matchAll(numberRun)]
+  .flatMap(m => spelledValue(m[0]) ?? m[0].split(/\s+/).map(w => NUMBER_WORDS[w.toLowerCase().normalize('NFC')])).filter(Boolean).map(String);
+// Quantities spelled out escape the digit check, so the same quantity must be in the confirmed data, in words or digits.
 const spelled = new RegExp(`\\b${SPELLED}(?:\\s+(?:e\\s+)?${SPELLED})*\\s+(?:mil\\s+|milh(?:ão|ões)\\s+de\\s+)?(?:reais|dólares|euros|dias|meses|anos|semanas|horas|por cento|unidades|metros|quilômetros|litros|toneladas|lotes|itens)\\b`, 'giu');
 // A supplier or approval named only by the draft is a fact the team did not confirm.
 const company = /\b[\p{Lu}][\p{L}&.-]*(?:\s+[\p{Lu}][\p{L}&.-]*){0,5}\s+(?:Ltda\.?|LTDA|S\.\s?A\.|S\/A|EIRELI|ME|EPP)(?![\p{L}])/gu;
 const largeSpelled = /\b(?:cem|cento|duzentos|duzentas|trezentos|trezentas|quatrocentos|quatrocentas|quinhentos|quinhentas|seiscentos|seiscentas|setecentos|setecentas|oitocentos|oitocentas|novecentos|novecentas|mil|milhão|milhões|bilhão|bilhões)\b(?:\s+(?:e\s+)?[\p{L}]+){0,3}/giu;
+const knownQuantity = (text, confirmedText) => {
+  if (confirmedText.includes(text.toLowerCase())) return true;
+  const [run] = text.match(numberRun) ?? [];
+  const value = run && text.startsWith(run) ? spelledValue(run) : undefined;
+  const unit = value && text.slice(run.length).trim().toLowerCase();
+  return Boolean(unit) && new RegExp(`(?<![\\p{N}.,/])0*${value}\\s+(?:\\([^)]{1,60}\\)\\s+)?${unit.replace(/\s+/g, '\\s+')}(?![\\p{L}])`, 'u').test(confirmedText);
+};
+// "mil servidores" is compared with its noun; in "R$ 2,4 milhões e não resolve" the "e" starts another clause.
+const largeQuantity = text => {
+  const [first, second, third] = text.toLowerCase().split(/\s+/);
+  return second !== 'e' ? [first, second].filter(Boolean).join(' ') : third in NUMBER_WORDS ? `${first} e ${third}` : first;
+};
 // Norms named without a number ("Lei de Responsabilidade Fiscal", "Decreto Municipal de Compras").
 const namedNorm = /\b(?:Lei|Decreto|Portaria|Resolução|Instrução Normativa|Código)\s+(?:Complementar\s+|Municipal\s+|Estadual\s+|Federal\s+|Distrital\s+)?(?:de|do|da|dos|das)\s+[\p{Lu}][\p{L}]+(?:\s+(?:de|do|da|e|[\p{Lu}][\p{L}]+))*/gu;
 const approval = /\b(?:foi|foram|está|estão|esta|encontra-se)\s+(?:devidamente\s+)?(?:aprovad[ao]s?|homologad[ao]s?|autorizad[ao]s?|adjudicad[ao]s?)\b/iu;
@@ -207,6 +246,15 @@ function legalBasis(input) {
   if (input.profile.sisp) basis.push('IN SGD/ME nº 94/2022, art. 11.');
   return basis.join('\n');
 }
+// The draft goes into an official file, so a sentence about the tool or the form is removed from it. "Aplicação"
+// and "respostas" are ordinary words elsewhere ("aplicação de produtos"), hence the narrow patterns.
+const backstage = new RegExp('(?:acrescid|inserid|incluíd|adicionad|preenchid|complementad)[ao]s?\\s+(?:automaticamente\\s+)?pel[ao]\\s+(?:aplicação|ferramenta|gerador)|' +
+  '(?<![\\p{L}])(?:[aà]s|nas|das|pelas)\\s+respostas\\s+(?:(?:da\\s+equipe|do\\s+formulário)\\s+)?(?:não\\s+)?' +
+  '(?:traz|indica|informa|apresenta|registra|menciona|detalha|especifica|esclarece|conté|contê|confirmad|fornecid|informad|recebid)|' +
+  '(?<![\\p{L}])não\\s+(?:foi|foram)\\s+(?:informad|indicad|fornecid)[ao]s?(?![\\p{L}])', 'iu');
+const withoutBackstage = (paragraph, confirmedText) => !backstage.test(paragraph) ? paragraph :
+  paragraph.split(/(?<=[.!?])\s+(?=\p{Lu})/u)
+    .filter(s => { const m = backstage.exec(s); return !m || confirmedText.includes(m[0].toLowerCase()); }).join(' ');
 function verifyDocument(output, input) {
   const classified = input.answers.VI.support.classified;
   const asked = SECTIONS.filter(s => input.answers[s.id]?.status === 'filled' && !(classified && s.id === 'VI')).map(s => s.id);
@@ -221,7 +269,8 @@ function verifyDocument(output, input) {
   const knownLaws = citations(confirmed);
   const confirmedText = confirmed.toLowerCase();
   // Paragraph and inciso ordinals of the cited articles ("§ 1º", "§§ 1º e 2º") are structural, not facts.
-  const numbers = new Set([...words(confirmed.replace(law, ' ')), ...citations(confirmed).flatMap(c => [c.number, c.year]), '1', '2', '3']);
+  const numbers = new Set([...words(confirmed.replace(law, ' ')), ...citations(confirmed).flatMap(c => [c.number, c.year]),
+    ...spelledNumbers(confirmed), '1', '2', '3']);
   check(content.size === asked.length && asked.every(id => content.has(id)), 'ETP_PROVIDER_RESPONSE', 502);
   const sections = SECTIONS.map(({ id, title, group }) => {
     const answer = input.answers[id];
@@ -237,7 +286,8 @@ function verifyDocument(output, input) {
       draft.paragraphs.every(p => prose(p, ...draftLimits.paragraph)) && Array.isArray(draft.sourceIds) &&
       draft.sourceIds.length <= validSources.size && new Set(draft.sourceIds).size === draft.sourceIds.length &&
       draft.sourceIds.every(s => validSources.has(s)), 'ETP_PROVIDER_RESPONSE', 502);
-    draft.paragraphs = draft.paragraphs.map(p => p.replace(/\s*\n+\s*/g, ' '));
+    draft.paragraphs = draft.paragraphs.map(p => withoutBackstage(p.replace(/\s*\n+\s*/g, ' '), confirmedText)).filter(p => p.trim());
+    check(draft.paragraphs.length, 'ETP_PROVIDER_RESPONSE', 502);
     const joined = draft.paragraphs.join(' ');
     // Inline source labels are checked against the sources the team kept, then removed before the number check.
     const labels = [...joined.matchAll(/\bF(\d+)\b/g)].map(m => 'F' + m[1]);
@@ -246,8 +296,9 @@ function verifyDocument(output, input) {
       (!classified || !containsExplicitMoney(reviewedText)) && !/lorem ipsum|\[(?:a preencher|insira|preencher|informar)[^\]]*\]|\bminuta (?:aprovada|homologada)\b/iu.test(reviewedText) &&
       words(reviewedText.replace(law, ' ')).every(n => numbers.has(n)) &&
       citations(reviewedText).every(c => cited(knownLaws, c)) &&
-      [...reviewedText.matchAll(spelled), ...reviewedText.matchAll(company), ...reviewedText.matchAll(namedNorm)].every(m => confirmedText.includes(m[0].toLowerCase())) &&
-      [...reviewedText.matchAll(largeSpelled)].every(m => confirmedText.includes(m[0].split(/\s+/).slice(0, 2).join(' ').toLowerCase())) &&
+      [...reviewedText.matchAll(spelled)].every(m => knownQuantity(m[0], confirmedText)) &&
+      [...reviewedText.matchAll(company), ...reviewedText.matchAll(namedNorm)].every(m => confirmedText.includes(m[0].toLowerCase())) &&
+      [...reviewedText.matchAll(largeSpelled)].every(m => confirmedText.includes(largeQuantity(m[0])) || knownQuantity(m[0], confirmedText)) &&
       // Only ASCII digits are compared; other numeral systems would escape the check.
       !/[\u2160-\u2188]|(?![0-9])\p{Nd}/u.test(reviewedText) &&
       [...reviewedText.matchAll(/\b(?:https?:\/\/\S+|www\.\S+|[a-z0-9-]{2,63}(?:\.[a-z0-9-]{2,63})*\.(?:com|net|org|gov|edu|io|app|info|br)\b\S*)/giu)]

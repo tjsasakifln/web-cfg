@@ -18,12 +18,16 @@ const redraftable = new Set(['ETP_PROVIDER_RESPONSE', 'ETP_PROVIDER_UNAVAILABLE'
 const dailyLimit = { interview: 6, generate: 4 };
 // A confirmation must outlive the drafting lease, or the debit would fail after the provider was paid.
 const minQuoteMs = leaseMs + 10_000;
+// Files are staged first and debited right after. A page that asks in between must keep waiting instead of
+// asking the person to confirm twice; if the process stops there, confirmation is offered once this ends.
+const settleMs = 15_000;
 const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit' });
 const getDay = now => calendar.format(now);
 const get = async (tx, ref) => (await tx.get(ref)).data();
 const validKeys = (input, keys) => input && typeof input === 'object' && !Array.isArray(input) && Object.keys(input).length === keys.length &&
   keys.every(k => Object.hasOwn(input, k));
 const formatReply = (statusCode, body) => ({ statusCode, body });
+const awaitsConfirmation = (j, now) => j.state === ETP_EXPORT_READY && !(j.settleUntil > now);
 const expires = j => j.deleteAfter?.toMillis?.() ?? new Date(j.deleteAfter).valueOf();
 const validFiles = ({ docx, pdf }) => Buffer.isBuffer(docx) && Buffer.isBuffer(pdf) && docx.subarray(0,4).equals(Buffer.from('504b0304','hex')) &&
   pdf.subarray(0,5).toString('ascii') === '%PDF-' && docx.length + pdf.length <= maxArtifactBytes;
@@ -156,8 +160,8 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       if (includeFiles) body.files = unseal(j.artifact, aad(uid, requestId, j.digest));
       return formatReply(200, body);
     }
-    if (j.state === ETP_EXPORT_READY) return formatReply(200, { status: 'confirm', expiresAt: expires(j) });
-    if (j.state === 'working' && j.leaseUntil > now) return formatReply(200, { status: 'working' });
+    if (awaitsConfirmation(j, now)) return formatReply(200, { status: 'confirm', expiresAt: expires(j) });
+    if (j.state === ETP_EXPORT_READY || j.state === 'working' && j.leaseUntil > now) return formatReply(200, { status: 'working' });
     return formatReply(200, { status: 'failed', error: j.failure || 'ETP_INTERRUPTED', retryable: j.state === 'working' || j.attempts < maxAttempts });
   }
 
@@ -210,10 +214,20 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       const staged = await db.runTransaction(async tx => {
         const j = await get(tx, ref);
         if (j?.lease !== lease || j.state !== 'working' || j.leaseUntil <= clock()) return false;
-        tx.update(ref, { artifact, state: ETP_EXPORT_READY, deleteAfter: new Date(clock() + retentionMs), leaseUntil: 0 });
+        tx.update(ref, { artifact, state: ETP_EXPORT_READY, deleteAfter: new Date(clock() + retentionMs), leaseUntil: 0,
+          settleUntil: clock() + settleMs });
         return true;
       });
-      if (staged) await complete(uid, requestId, charge);
+      if (staged) {
+        let settled;
+        try { settled = (await complete(uid, requestId, charge)).body.status === 'ready'; }
+        finally {
+          // The debit was refused or is uncertain: offer the confirmation now instead of after the wait.
+          if (!settled) await db.runTransaction(async tx => {
+            if ((await get(tx, ref))?.state === ETP_EXPORT_READY) tx.update(ref, { settleUntil: 0 });
+          }).catch(() => {});
+        }
+      }
     } catch (error) {
       // The paid write is atomic with job readiness. On uncertain delivery a staged
       // artifact can be finalized with a fresh quote, without another model call.
@@ -287,8 +301,8 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       if (typeof requestId !== 'string' || !UUID.test(requestId)) continue;
       const j = (await jobRef(uid, requestId).get()).data();
       if (!j || expires(j) <= now) continue;
-      const status = j.state === 'ready' ? 'ready' : j.state === ETP_EXPORT_READY ? 'confirm' :
-        j.state === 'working' && j.leaseUntil > now ? 'working' : 'failed';
+      const status = j.state === 'ready' ? 'ready' : awaitsConfirmation(j, now) ? 'confirm' :
+        j.state === ETP_EXPORT_READY || j.state === 'working' && j.leaseUntil > now ? 'working' : 'failed';
       items.push({ requestId, status, expiresAt: expires(j) });
     }
     return formatReply(200, { items });
