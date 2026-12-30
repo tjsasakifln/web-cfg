@@ -315,7 +315,7 @@ def band(page: str, catalog: dict | None = None, contact: bool = False) -> str:
         f'<a class="button button-primary" href="{route(o)}" aria-label="{"Pedir" if o["mode"] == "request" else "Contratar"}: {esc(o["name"])}">{"Pedir" if o["mode"] == "request" else "Contratar"}</a></li>' for o in offers)
     help_line = "" if contact else (
         f'<p class="ct-band-help">Prefere conversar antes? <a data-cta-id="oferta-direta-whatsapp" href="{esc(whatsapp_page(page, offers))}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>')
-    return (f'\n<!-- oferta-direta:inicio -->\n<section class="ct-band" aria-labelledby="oferta-direta-title"><div class="container"><h2 id="oferta-direta-title">Contrate com preço e prazo fechados</h2>'
+    return (f'\n<!-- oferta-direta:inicio -->\n<section class="ct-band" data-section-archetype="service_index" aria-labelledby="oferta-direta-title"><div class="container"><h2 id="oferta-direta-title">Contrate com preço e prazo fechados</h2>'
             f'<ul>{rows}</ul>{help_line}</div></section>\n<!-- oferta-direta:fim -->')
 
 
