@@ -220,6 +220,78 @@ test('bucket change after creation saves completed files for explicit reconfirma
   assert.equal(calls, 1);
 });
 
+test('a page asking between the staging and the debit keeps waiting instead of confirming twice', async () => {
+  const { dep, api, getAccount, changeClock } = await setup();
+  const { generate, requestId } = await prepare(api);
+  const { completeExport } = dep.ledger;
+  let arrived, open;
+  const reached = new Promise(resolve => { arrived = resolve; }), gate = new Promise(resolve => { open = resolve; });
+  dep.ledger.completeExport = async args => { arrived(); await gate; return completeExport(args); };
+  await api('etp-generate', generate);
+  await reached;
+  assert.equal((await api('etp-result', { requestId })).body.status, 'working');
+  assert.deepEqual((await api('etp-recent', {})).body.items.map(i => i.status), ['working']);
+  // If the process stopped exactly here, the prepared files are offered for confirmation shortly after.
+  changeClock(16_000);
+  assert.equal((await api('etp-result', { requestId })).body.status, 'confirm');
+  open();
+  await dep.etp.drain();
+  assert.equal((await api('etp-result', { requestId })).body.status, 'ready');
+  assert.equal((await getAccount()).body.freeRemaining, 1);
+});
+
+test('an uncertain debit offers the confirmation at once', async () => {
+  const { dep, api, getAccount } = await setup();
+  const { generate, requestId } = await prepare(api);
+  const { completeExport } = dep.ledger;
+  dep.ledger.completeExport = async () => { throw new Error('UNAVAILABLE'); };
+  await api('etp-generate', generate);
+  await dep.etp.drain();
+  dep.ledger.completeExport = completeExport;
+  assert.equal((await api('etp-result', { requestId })).body.status, 'confirm');
+  assert.equal((await getAccount()).body.freeRemaining, 2);
+  const { body } = await api('etp-requote', { requestId });
+  assert.equal((await api('etp-confirm', { requestId, authorization: body.quote.token })).body.status, 'ready');
+  assert.equal((await getAccount()).body.freeRemaining, 1);
+});
+
+test('sentences about the tool or the form never reach the official document', () => {
+  const input = normalizeInput(draft());
+  const write = (id, paragraphs) => {
+    const output = sampleOutput(input);
+    output.sections.find(s => s.id === id).paragraphs = paragraphs;
+    return verifyDocument(output, input).sections.find(s => s.id === id).paragraphs;
+  };
+  const kept = 'A estimativa é proporcional às mesas disponíveis para o público.';
+  assert.equal(write('IV', [kept + ' O cálculo considera a memória, que será acrescida pela aplicação.'])[0], kept);
+  assert.equal(write('X', ['Antes da contratação, providenciar instalação elétrica e pontos de rede. As respostas não indicam responsável nem prazo.'])[0],
+    'Antes da contratação, providenciar instalação elétrica e pontos de rede.');
+  const ordinary = 'A aplicação de garantia no local inclui respostas aos chamados e integração da aplicação de catálogo.';
+  assert.equal(write('III', [ordinary])[0], ordinary);
+  assert.throws(() => write('V', ['As respostas não trazem comparação de custos entre as alternativas.']), /ETP_PROVIDER_RESPONSE/);
+});
+
+test('the same quantity is accepted in words or digits, and a different one is still refused', () => {
+  const raw = draft();
+  raw.answers.I.text = 'Dez das vinte e cinco mesas estão sem computador e a biblioteca recebe entre trinta e quarenta pessoas por dia.';
+  raw.answers.V.text = 'A garantia pesquisada é de 12 meses. A reforma completa do espaço custaria cerca de R$ 2,4 milhões.';
+  const input = normalizeInput(raw);
+  const check = text => {
+    const output = sampleOutput(input);
+    output.sections.find(s => s.id === 'I').paragraphs = [text];
+    return () => verifyDocument(output, input);
+  };
+  for (const text of ['A biblioteca tem 25 mesas, das quais 10 estão sem computador para o público.',
+    'A garantia pesquisada para os equipamentos é de doze meses, contados da entrega.',
+    'A reforma completa custaria cerca de R$ 2,4 milhões e não resolveria a falta de computadores.']) assert.doesNotThrow(check(text), text);
+  for (const text of ['A biblioteca tem 35 mesas, das quais 10 estão sem computador para o público.',
+    'A biblioteca recebe 70 pessoas por dia, conforme o registro de entrada do público.',
+    'A garantia pesquisada para os equipamentos é de dezoito meses, contados da entrega.',
+    'A garantia pesquisada para os equipamentos é de doze anos, contados da entrega.',
+    'A biblioteca atende mil estudantes por mês, segundo o registro de entrada do público.',
+    'A reforma completa custaria cerca de R$ 3,4 milhões e não resolveria a falta de computadores.']) assert.throws(check(text), /ETP_UNSUPPORTED_FACT/, text);
+});
+
 test('a staged draft is recovered from the account list and confirmed without the form or another model call', async () => {
   let calls = 0;
   let release;
