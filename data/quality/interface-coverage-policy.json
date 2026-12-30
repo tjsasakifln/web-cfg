@@ -455,6 +455,28 @@
         "route": "/cad/freecad/creditos.html",
         "reason": "Exercises the source, authorship and license disclosure distributed with the parametric CAD application.",
         "seo_exempt_reason": "The technical attribution document is intentionally noindex. The indexable modeler page remains the discovery entry point."
+      },
+      {
+        "family_id": "private-engineering-quantities-guides",
+        "route": "/conteudos/comparar-propostas-execucao-obra/",
+        "reason": "guia de quantitativos e orçamento de obra privada"
+      },
+      {
+        "family_id": "engineering-projects-commercial-architecture-priced",
+        "route": "/projetos/infraestrutura/",
+        "reason": "página de projeto com preço e prazo publicados na abertura"
+      },
+      {
+        "family_id": "button_offers",
+        "route": "/contratar/visita-tecnica-condominio/",
+        "reason": "formulário de contratação com preço, prazo, envio de arquivos e pagamento",
+        "seo_only_exempt_reason": "A página é noindex,follow porque a página do serviço é a dona da busca. Só a auditoria is-crawlable sai do cálculo; acessibilidade, boas práticas, desempenho e as demais auditorias mantêm os limites."
+      },
+      {
+        "family_id": "button_offers_decision",
+        "route": "/contratar/decisao/",
+        "reason": "resposta da equipe a um pedido, aberta por link assinado",
+        "seo_only_exempt_reason": "Página interna, fora da busca por definição. Só a auditoria is-crawlable sai do cálculo."
       }
     ],
     "additional_pages": [

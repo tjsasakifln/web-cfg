@@ -305,10 +305,15 @@ def has_contact(document: str, page: str) -> bool:
     return 'action="/.netlify/functions/lead"' in document or any(f"{SITE}{page}" in unquote(link) for link in re.findall(r'href="https://wa\.me/[^"]+"', document))
 
 
+# The deliverables hub states the priced analyses in its own opening, with the
+# link beside the price, and has a measured height ceiling: no second block.
+OWN_LINK = {"/entregas/"}
+
+
 def band(page: str, catalog: dict | None = None, contact: bool = False) -> str:
     """Offers of one service page, price and button right after its hero."""
     offers = [o for o in (catalog or load())["offers"] if page in o["pages"]]
-    if not offers:
+    if not offers or page in OWN_LINK:
         return ""
     rows = "".join(
         f'<li><div><strong>{esc(o["name"])}</strong><span>{price_label(o)} · {deadline_label(o)}</span></div>'
@@ -343,6 +348,9 @@ def apply_band(document: str, page: str, catalog: dict | None = None) -> str:
     text = re.sub(r'<link href="/assets/contratar\.css[^>]*>\n?', "", text)
     block = band(page, catalog, has_contact(text, page))
     if not block:
+        for offer in (catalog or load())["offers"]:
+            if page in OWN_LINK and page in offer["pages"] and f'href="{route(offer)}"' not in text:
+                raise ValueError(f"{page} must link to {route(offer)}")
         return text
     start = text.index("<main")
     first = re.compile(r"<section\b[^>]*>").search(text, start)

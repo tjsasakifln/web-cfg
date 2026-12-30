@@ -2553,7 +2553,7 @@
       "id": "button_offers",
       "visitor_job": "Contratar um serviço técnico com escopo, preço e prazo publicados: escolher a opção, enviar os documentos da lista e pagar, ou pedir a conferência prévia quando ela for necessária.",
       "profile": "priced_offer",
-      "terminal_action": "capture_form",
+      "terminal_action": "capture_form_or_whatsapp",
       "match": {
         "routes": [
           "/contratar/",
