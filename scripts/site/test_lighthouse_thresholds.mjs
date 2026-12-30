@@ -247,7 +247,7 @@ for (const [name, rows] of [
   ["TBT regression", [home(1, 97, 30, 120), home(2, 97, 200, 150), home(3, 97, 220, 180)]],
   ["long-task regression", [home(1, 97, 30, 120), home(2, 97, 40, 201), home(3, 97, 35, 140)]],
   ["LCP regression", [home(1, 97, 55, 138, { lcp_ms: 2001 }), home(2, 95, 135, 185, { lcp_ms: 2100 }), home(3, 97, 42, 136, { lcp_ms: 2200 })]],
-  ["LCP mixed max-of-3", [home(1, 97, 55, 138, { lcp_ms: 1500 }), home(2, 95, 135, 185, { lcp_ms: 2000 }), home(3, 97, 42, 136, { lcp_ms: 2300 })]],
+  ["LCP median-of-3 above budget", [home(1, 97, 55, 138, { lcp_ms: 1500 }), home(2, 95, 135, 185, { lcp_ms: 2001 }), home(3, 97, 42, 136, { lcp_ms: 2300 })]],
   ["CLS regression", [home(1, 97, 55, 138, { cls: 0.06 }), home(2, 95, 135, 185), home(3, 97, 42, 136)]],
 ]) {
   assert.equal(
@@ -682,6 +682,39 @@ for (const row of process.env.LH_REQUIRE_RAW_EVIDENCE === "1" ? measuredSummary.
   const nanLcp = evaluateLighthouseResults([{ ...home(1, 98, 55, 100), lcp_ms: NaN }, home(2, 98, 55, 100), home(3, 98, 55, 100)], { homeRuns: 3, criticalPaths: new Set(["/entregas/"]) });
   assert.ok(nanLcp.errors.some((e) => e.startsWith("home: LCP")), "a home row without LCP fails the aggregate even outside the critical set");
   console.log("OK content_bytes_and_network_allowance");
+}
+
+// --- 2026-12-30: the median of the three critical runs meets the LCP budget ---
+{
+  const PATH = "/ferramentas/diagnostico-defesa-margem/";
+  const lcp = (values, extra = {}) => values.map((lcp_ms, index) => ({ ...criticalPage(PATH, 99, 0, { lcp_ms, ...extra }), run: index + 1 }));
+  const evaluate = (rows) => evaluateLighthouseResults([...passing, ...rows], { homeRuns: 3, criticalRuns: 3 });
+  for (const [values, ok, why] of [
+    [[1052.7, 1050.8, 2135.8], true, "the isolated jump of run 52693454116 does not decide"],
+    [[2000, 1000, 9000], true, "the median exactly on the budget passes"],
+    [[1051, 2001, 2136], false, "a route slow in two of three runs fails"],
+    [[2100, 2100, 2100], false, "a slow route fails"],
+    [[1051, 2136], false, "an unfinished measurement fails closed"],
+    [[1051, 1051, 1051, 2136], false, "sampling beyond the fixed count fails closed"],
+    [[1051, 1051, undefined], false, "a row without LCP fails closed"],
+  ]) assert.equal(evaluate(lcp(values)).ok, ok, `${values}: ${why}`);
+  assert.match(evaluate(lcp([1051, 2001, 2136])).errors.join(), /critical LCP median of 1051ms, 2001ms, 2136ms > 2000ms/);
+  const [first, second] = lcp([1051, 1051]);
+  assert.equal(evaluate([first, second, { path: PATH, run: 3, error: "INVALID" }]).ok, false, "an errored run fails closed");
+  // Two rows only: the worst decides, even when the count itself is accepted.
+  assert.equal(evaluateLighthouseResults([...passing, ...lcp([1051, 2136])], { homeRuns: 3, criticalRuns: 2 }).ok, false);
+  // The median is for LCP alone.
+  for (const extra of [{ tbt_ms: 201 }, { cls: 0.06 }, { performance: 94 }, { dom_elements: 801 }]) {
+    const rows = lcp([1051, 1051, 1051]);
+    Object.assign(rows[2], extra);
+    assert.equal(evaluate(rows).ok, false, `one row still fails: ${JSON.stringify(extra)}`);
+  }
+  const homeOf = (...values) => evaluateLighthouseResults(values.map((lcp_ms, index) => home(index + 1, 98, 55, 100, { lcp_ms })), { homeRuns: 3 });
+  const jump = homeOf(2074, 1201, 1201);
+  assert.equal(jump.ok, true, JSON.stringify(jump.errors));
+  assert.equal(jump.home.maximum_lcp_net_ms, 2074, "the high row stays visible in the evidence");
+  assert.ok(homeOf(2074, 2074, 1201).errors.some((error) => error.startsWith("home: LCP")));
+  console.log("OK critical_lcp_median_ignores_one_jump_and_fails_closed");
 }
 
 console.log("LIGHTHOUSE_THRESHOLDS_OK");
