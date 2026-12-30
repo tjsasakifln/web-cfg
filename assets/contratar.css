@@ -9,8 +9,8 @@
 .ct-columns{display:grid;gap:1.5rem;margin:1rem 0 1.5rem}
 .ct-columns ul{padding-left:1.2rem}
 .ct-columns li{margin:.4rem 0}
-.ct-yes li::marker{content:"✓ ";color:#2d6f2d}
-.ct-no li::marker{content:"✕ ";color:#8a2a20}
+.ct-yes li::marker{content:"+ ";color:#2d6f2d}
+.ct-no li::marker{content:"– ";color:#8a2a20}
 .ct-section{scroll-margin-top:5rem}
 .ct-form,.ct-order{max-width:46rem;margin-top:1.25rem}
 .ct-form fieldset{border:0;margin:0;padding:0;min-width:0}
