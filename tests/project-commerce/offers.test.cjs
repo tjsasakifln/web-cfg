@@ -192,6 +192,12 @@ test('the page shows the terms, prices, documents and mode that the server uses'
   }
 });
 
+test('the built site publishes the folder of the offer pages', () => {
+  const source = fs.readFileSync(path.resolve('scripts/pseo/public_artifact.py'), 'utf8');
+  const dirs = source.slice(source.indexOf('PUBLIC_TOP_DIRS = frozenset('));
+  assert.match(dirs.slice(0, dirs.indexOf('\n)')), /^\s+"contratar",$/m);
+});
+
 test('published prices of older records did not change', () => {
   const root = path.resolve(__dirname, '../..');
   const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/commercial/deliverables-registry.v1.json'), 'utf8')).deliverables;
