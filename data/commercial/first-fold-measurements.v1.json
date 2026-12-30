@@ -1,16 +1,16 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-30T19:25:18.007Z",
+  "measured_at": "2026-12-30T19:33:32.914Z",
   "measured_on": "2026-12-30",
-  "commit_sha": "081185e4fbf123bc375c4bce820d6a8f7e5b1c1f",
-  "tree_dirty": false,
+  "commit_sha": "4b4558c5c5e0dd0dcd28b1ef147c945541fa1b14",
+  "tree_dirty": true,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "7b2806da9ebc371a787281a66b87a0b60e258a32bb8a5091616291eb960debc9",
     "@control/scripts/site/measure_first_fold.mjs": "640885fc9f7a7ddfde0fc691e6689c951625ee35cba7d46f2c0360ace9d4a696",
     "acompanhamento-contratos-obras/index.html": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
-    "aditivos-obras-publicas/index.html": "36b00bdd3b7da4bf89f9d68af647a54b8ba7488430f9b3671602bd315f61d23b",
+    "aditivos-obras-publicas/index.html": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/areas/regua-celular.avif": "fa8012fd10065983fff18b50a7af03700b33eb6e9547282670040df286aba8df",
     "assets/areas/regua-celular.webp": "298978855b699b6db1e7bcbd0e68cef060ddbfba6e7e2d49bad077164d0c8648",
@@ -41,8 +41,8 @@
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
     "assets/structural-residential.css": "220f08602db105dfa1b03d70cfed96c3c9b6a76f4fca16d5d0c5dbd09e96e1e1",
     "assets/valuation-checkout.css": "9cfdaf2aa1f0698782a6efb01464ac40a956b57d9471dbe1f87dc69fb6ceed73",
-    "assistencia-tecnica-pericial-engenharia/index.html": "bc1b34370aa204a3597f6fc771ba481c1bb145be724079a6f960a27cd17a1ab5",
-    "atrasos-prorrogacao-obras-publicas/index.html": "a5dd7e6f687af768fba49f21a1d7f82db1ed24ecc688f4d733e57437004c7d40",
+    "assistencia-tecnica-pericial-engenharia/index.html": "58d00b36f45230f490949297a18a451ac53b3d2783a8a6bc7616ceaec8decc38",
+    "atrasos-prorrogacao-obras-publicas/index.html": "3a8d1415f715a919bd9aa36ec5015116fdc0d80428d533ea6868a02b1b695d1f",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "avaliacao-imoveis-urbanos/index.html": "1dca07909e5088de815c264ff2f37ef2c883999da5df444b23d040cc25bb51f6",
     "bid-room-licitacoes-obras/index.html": "1291fbd44a4e9a625e44c0607ecaf690327a326cc71b127b25ad76a26e0dff05",
@@ -62,8 +62,8 @@
     "casos/modelo-relatorio-executivo-consolidado/styles.css": "d2f580f6061be6c0bcafa966877693be469fa8a7171a7a3469c7ec967e11b63a",
     "casos/modelo-relatorio-inteligencia-licitacoes/index.html": "e172945064ab8cb01ad2e9afeaea7544e1de56c9b45cb0a994b1bb22b89e3f00",
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
-    "compatibilizacao-projetos-engenharia/index.html": "38cd4e99472336de275fcca4cbc7c7d144211cc55f55c8840daa6f381708d6fc",
-    "conteudos/laudo-de-reforma/index.html": "9b02ab7dced00e291cf54a2f45ed077d020e3207a41f0931efdd32ea8e6ebe33",
+    "compatibilizacao-projetos-engenharia/index.html": "ad40539bf33ea270c19795024710bdcfbb9b01e91f3aa286f63d0a28295c0aac",
+    "conteudos/laudo-de-reforma/index.html": "62bee9142624f65321a41639c3a72fb040a8778b02ec60e589109f0667726d09",
     "contratar/calculo-de-reajuste/index.html": "b250184b485415d2a4b146f71b0734875aa5111fb02c1da49f2e54218a56a78e",
     "contratar/compatibilizacao-de-pavimento/index.html": "fb4280c6b5581149fde4df3a2b84e8167b19da89fead4978fecacd04d913741f",
     "contratar/diagnostico-de-contrato-publico/index.html": "1aea45c8737eff2ff1be0a7c7e992d19d309d605ef57d1bc451405414e21d087",
@@ -85,40 +85,40 @@
     "contratar/revisao-de-uma-disciplina/index.html": "9218862cab88aa813567ab94cec831aefaf3b6898b4ab30deacbf552614aaeae",
     "contratar/revisao-do-pgr-da-obra/index.html": "565bcdac344209c1fe586102f732ad9535be488c0ca622260956b682bd0607d1",
     "contratar/visita-tecnica-condominio/index.html": "1842f1f43552c35f6c01726a86014021df2630338a12525c328c689d6268af59",
-    "defesa-margem-contratos-publicos/index.html": "c784cb698f5b7f6f192af910c201e020e6f2b541e7e27ff7030d26fb3715d3b8",
-    "defesa-tecnica-contratos-publicos/index.html": "29ed4aafa6c200163e4c778aee85992f412c645cddc0c38c97097aa1fab8b3ce",
+    "defesa-margem-contratos-publicos/index.html": "97169e1c262e4cbb0abe05b5f573f4e26e5dc82206f2316a3a740ec0a6e2b203",
+    "defesa-tecnica-contratos-publicos/index.html": "5302fc4b1b4e55f1d61041c97496b744a099a4db5c74ec5c5a6201ceb535f4ff",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-b2g-expansao/index.html": "867d829ddf9568bbdb25416f03fc6df0ed10a89eaac0cc57510179d2ddf8ce3e",
     "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
     "diretoria-b2g/index.html": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
-    "engenharia-condominios/index.html": "dfe828f961096ff6b901897064860db490976c7f1a1b97bea4e2f186bf9fbae7",
-    "entregas/index.html": "1818a3f16905ddad8342823107734c87677d9136e1955c769e4764b2a14ceae5",
+    "engenharia-condominios/index.html": "a6641c7d262bc3c3066acec175a65d199bc3b4e5518638c67876ea4d0f218689",
+    "entregas/index.html": "8f002c690dc86a0d9bef6caad2f2f08f27533572503da2510cb9c1fa7d117b3a",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
     "index.html": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
-    "inspecao-diagnostico-edificacoes/index.html": "de926215bd3e6ee60488cc53a32473a27e8270b4cc9880da12fe9d155e5b72af",
-    "laudo-estrutural/index.html": "772ae468c9f54672d7457d2ee2c3ea0b20710068ee7e9a99032ad587f1834ed9",
-    "medicoes-glosas-obras-publicas/index.html": "3a330088bb1476e63c4e1e9c58bc76aa7272a04bb5af15d08fc78d37c6425e0c",
-    "pgr-documentacao-sst-obras/index.html": "39b2d49710aa926aebbafd029c2eb4532717edff3376ffa64b054274aeabb256",
+    "inspecao-diagnostico-edificacoes/index.html": "0181ebbd3408f2716d2f471f13aedc7756e4ef9a8b85154dca2c2222e935a68f",
+    "laudo-estrutural/index.html": "b03a97927bd1afa7173081bfb1ca8e3e95116a82fe9edf0301caabee353c5e4d",
+    "medicoes-glosas-obras-publicas/index.html": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
+    "pgr-documentacao-sst-obras/index.html": "6ada4fd4502a3eb8dba6019114fb14092a969986448c7113d804a7f6023273f5",
     "problemas-que-resolvemos/index.html": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
-    "projeto-de-fundacoes/index.html": "ca9baaa15d5faaafcb5085ef14793a91fd9f11d14f5a00bb0c55685ecdcf5ef8",
-    "projeto-eletrico/index.html": "99519efdaeac8b2a023f95c7167c4d4e61aefeb74d092b414e1d87d26197b72b",
-    "projeto-estrutural-concreto-armado/index.html": "600f1ae5e0225a0252ff6241b7c86e4734cf0b36533418c7011c1d85b793fbb4",
+    "projeto-de-fundacoes/index.html": "8ff732f1e8a0d754d66253b729a8beb3d72ee89b72ec356e4fb435f50715ee98",
+    "projeto-eletrico/index.html": "156755cdce1ebe3fd90ffc23c1cc0983ea89fd548143709ce7ce692c21020006",
+    "projeto-estrutural-concreto-armado/index.html": "95543e6f79f8e11942ff29790a82ec3dc39a0c5b66d1b70c9be32d08f365e1ac",
     "projeto-estrutural-residencial/index.html": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
-    "projeto-hidrossanitario/index.html": "5bb847085b729c97c89b6094b8d14b349badc431b6946ecc6ac2c248e8873f41",
-    "projeto-prevencao-incendio/index.html": "af8955b237613b7bb8ea7af8285ed96cf0aa404125cbe7007ef7879b3d56477a",
-    "projeto-spda/index.html": "5e320a1bd59bc75b0d439ff10fc3f483097da6b025c2b44d8d6f6f5c55129abc",
-    "projetos-complementares-engenharia/index.html": "23b77917c8e86a6310d544fbb81a4f0fd8ecd7233da0977b1f5e4b0c5a58c263",
+    "projeto-hidrossanitario/index.html": "0edfbcad62b764e8774094732ac47c21755609c6fc0153dea373855a2a815029",
+    "projeto-prevencao-incendio/index.html": "8baaebab19542ba04f722e704299b8d424455a131a8ae538fcc601213f0fda9c",
+    "projeto-spda/index.html": "e8e0b8b80a25bd612700c9a106ec6bfac7df72783b90bd7d2312c65d83db2e0e",
+    "projetos-complementares-engenharia/index.html": "b6e04b2c6fedcb94b573686d05228b02657687d5d959fb3b6e4b301fc0e5ef51",
     "projetos-prontos/index.html": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
-    "projetos/estruturas/index.html": "d8dee336865525d374137e780867d2fcf6b10b48754e7d52c25bbd3a7166ac86",
-    "projetos/infraestrutura/index.html": "0ff3bdd5b92fc180351891311e1a0cf26c15bee72b903b39ed1e41a5bc76a92f",
-    "projetos/instalacoes/index.html": "26f6a26c2eebe697bc064339f7b438891099b304d8f22798be3114ca143446a5",
-    "quantitativos-orcamento-obras/index.html": "65587e1826ff7a8f96316bba6213e53bc751c8d014c90cd20663f5dbc7a32860",
-    "reequilibrio-obras-publicas/index.html": "10d7608c0f9e9ddc6c6f81bb0b3b703404bb8c0943f88fbe6e11b1ae4310682c",
-    "reforco-estrutural/index.html": "562a65a37b0846158d6199c8b4a6ee83379374376753cfa965a95cede32d11ed",
-    "revisao-atualizacao-pgr/index.html": "cc4a52c22fc54337ad9e34d6146ebc1ea2d1534959e853df81e24fa95cb8ed26",
-    "revisao-tecnica-projetos-engenharia/index.html": "7ea4c0b67de4f3fdd0201a5555047031952641d04540f4eef68d5616f2a38a7a",
+    "projetos/estruturas/index.html": "5842040d694296b458b100ff193366abcb1233b766bc04b8a7096237aaffdf77",
+    "projetos/infraestrutura/index.html": "7c6265aaa2d0d9a9af8331925ebf31bf9e363ac510fe70450320e974bd54a41b",
+    "projetos/instalacoes/index.html": "e987294cd0e76a31bfa3821dbb6f9ba0797767a7bcf30d1eaf9044c7d42c65ca",
+    "quantitativos-orcamento-obras/index.html": "8cc9dda0500e93dae823a0ef7c1915c51ff055bf4255b680b97719b7f1310339",
+    "reequilibrio-obras-publicas/index.html": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8",
+    "reforco-estrutural/index.html": "09da29f9861b494cd8a711c8673951b5616d9ed1ad93e06f5d6ddb5e54962330",
+    "revisao-atualizacao-pgr/index.html": "e907ed17cffe765817de9baa22dc740a4c4291b638f7f21c6d55804d47ee3891",
+    "revisao-tecnica-projetos-engenharia/index.html": "8ad14a9514512538e2c74350a205657f4c195affdbc4ee7b6bff0119a39ab4dd",
     "script.js": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94",
-    "servicos-obras-publicas/index.html": "060f504d2819ea90cc3c3dc1c313b1b1cfaf99ad8861977b49fc13eba8afa4b1",
+    "servicos-obras-publicas/index.html": "808220921066440bcd3db85c45779596fc2e8ac8ec245abf87754aa459d25eb9",
     "servicos/software-sob-medida-engenharia/index.html": "2be4efad93881b49b281857bb7f7f7b6a228c0984100e0741abcefdb20ccf3ff",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
@@ -574,7 +574,7 @@
     },
     {
       "route": "/conteudos/laudo-de-reforma/",
-      "html_sha256": "9b02ab7dced00e291cf54a2f45ed077d020e3207a41f0931efdd32ea8e6ebe33",
+      "html_sha256": "62bee9142624f65321a41639c3a72fb040a8778b02ec60e589109f0667726d09",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -1336,7 +1336,7 @@
     },
     {
       "route": "/entregas/",
-      "html_sha256": "1818a3f16905ddad8342823107734c87677d9136e1955c769e4764b2a14ceae5",
+      "html_sha256": "8f002c690dc86a0d9bef6caad2f2f08f27533572503da2510cb9c1fa7d117b3a",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -1534,7 +1534,7 @@
     },
     {
       "route": "/servicos-obras-publicas/",
-      "html_sha256": "060f504d2819ea90cc3c3dc1c313b1b1cfaf99ad8861977b49fc13eba8afa4b1",
+      "html_sha256": "808220921066440bcd3db85c45779596fc2e8ac8ec245abf87754aa459d25eb9",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -2736,7 +2736,7 @@
     },
     {
       "route": "/defesa-margem-contratos-publicos/",
-      "html_sha256": "c784cb698f5b7f6f192af910c201e020e6f2b541e7e27ff7030d26fb3715d3b8",
+      "html_sha256": "97169e1c262e4cbb0abe05b5f573f4e26e5dc82206f2316a3a740ec0a6e2b203",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -2937,7 +2937,7 @@
     },
     {
       "route": "/medicoes-glosas-obras-publicas/",
-      "html_sha256": "3a330088bb1476e63c4e1e9c58bc76aa7272a04bb5af15d08fc78d37c6425e0c",
+      "html_sha256": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -3141,7 +3141,7 @@
     },
     {
       "route": "/aditivos-obras-publicas/",
-      "html_sha256": "36b00bdd3b7da4bf89f9d68af647a54b8ba7488430f9b3671602bd315f61d23b",
+      "html_sha256": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -3347,7 +3347,7 @@
     },
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
-      "html_sha256": "a5dd7e6f687af768fba49f21a1d7f82db1ed24ecc688f4d733e57437004c7d40",
+      "html_sha256": "3a8d1415f715a919bd9aa36ec5015116fdc0d80428d533ea6868a02b1b695d1f",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -3551,7 +3551,7 @@
     },
     {
       "route": "/reequilibrio-obras-publicas/",
-      "html_sha256": "10d7608c0f9e9ddc6c6f81bb0b3b703404bb8c0943f88fbe6e11b1ae4310682c",
+      "html_sha256": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -3758,7 +3758,7 @@
     },
     {
       "route": "/defesa-tecnica-contratos-publicos/",
-      "html_sha256": "29ed4aafa6c200163e4c778aee85992f412c645cddc0c38c97097aa1fab8b3ce",
+      "html_sha256": "5302fc4b1b4e55f1d61041c97496b744a099a4db5c74ec5c5a6201ceb535f4ff",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -6195,7 +6195,7 @@
     },
     {
       "route": "/assistencia-tecnica-pericial-engenharia/",
-      "html_sha256": "bc1b34370aa204a3597f6fc771ba481c1bb145be724079a6f960a27cd17a1ab5",
+      "html_sha256": "58d00b36f45230f490949297a18a451ac53b3d2783a8a6bc7616ceaec8decc38",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -6391,7 +6391,7 @@
     },
     {
       "route": "/compatibilizacao-projetos-engenharia/",
-      "html_sha256": "38cd4e99472336de275fcca4cbc7c7d144211cc55f55c8840daa6f381708d6fc",
+      "html_sha256": "ad40539bf33ea270c19795024710bdcfbb9b01e91f3aa286f63d0a28295c0aac",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -10538,7 +10538,7 @@
     },
     {
       "route": "/engenharia-condominios/",
-      "html_sha256": "dfe828f961096ff6b901897064860db490976c7f1a1b97bea4e2f186bf9fbae7",
+      "html_sha256": "a6641c7d262bc3c3066acec175a65d199bc3b4e5518638c67876ea4d0f218689",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -10733,7 +10733,7 @@
     },
     {
       "route": "/inspecao-diagnostico-edificacoes/",
-      "html_sha256": "de926215bd3e6ee60488cc53a32473a27e8270b4cc9880da12fe9d155e5b72af",
+      "html_sha256": "0181ebbd3408f2716d2f471f13aedc7756e4ef9a8b85154dca2c2222e935a68f",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -10929,7 +10929,7 @@
     },
     {
       "route": "/laudo-estrutural/",
-      "html_sha256": "772ae468c9f54672d7457d2ee2c3ea0b20710068ee7e9a99032ad587f1834ed9",
+      "html_sha256": "b03a97927bd1afa7173081bfb1ca8e3e95116a82fe9edf0301caabee353c5e4d",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -11124,7 +11124,7 @@
     },
     {
       "route": "/pgr-documentacao-sst-obras/",
-      "html_sha256": "39b2d49710aa926aebbafd029c2eb4532717edff3376ffa64b054274aeabb256",
+      "html_sha256": "6ada4fd4502a3eb8dba6019114fb14092a969986448c7113d804a7f6023273f5",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -11315,7 +11315,7 @@
     },
     {
       "route": "/projeto-de-fundacoes/",
-      "html_sha256": "ca9baaa15d5faaafcb5085ef14793a91fd9f11d14f5a00bb0c55685ecdcf5ef8",
+      "html_sha256": "8ff732f1e8a0d754d66253b729a8beb3d72ee89b72ec356e4fb435f50715ee98",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -11513,7 +11513,7 @@
     },
     {
       "route": "/projeto-eletrico/",
-      "html_sha256": "99519efdaeac8b2a023f95c7167c4d4e61aefeb74d092b414e1d87d26197b72b",
+      "html_sha256": "156755cdce1ebe3fd90ffc23c1cc0983ea89fd548143709ce7ce692c21020006",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -11710,7 +11710,7 @@
     },
     {
       "route": "/projeto-estrutural-concreto-armado/",
-      "html_sha256": "600f1ae5e0225a0252ff6241b7c86e4734cf0b36533418c7011c1d85b793fbb4",
+      "html_sha256": "95543e6f79f8e11942ff29790a82ec3dc39a0c5b66d1b70c9be32d08f365e1ac",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -11905,7 +11905,7 @@
     },
     {
       "route": "/projeto-hidrossanitario/",
-      "html_sha256": "5bb847085b729c97c89b6094b8d14b349badc431b6946ecc6ac2c248e8873f41",
+      "html_sha256": "0edfbcad62b764e8774094732ac47c21755609c6fc0153dea373855a2a815029",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -12100,7 +12100,7 @@
     },
     {
       "route": "/projeto-prevencao-incendio/",
-      "html_sha256": "af8955b237613b7bb8ea7af8285ed96cf0aa404125cbe7007ef7879b3d56477a",
+      "html_sha256": "8baaebab19542ba04f722e704299b8d424455a131a8ae538fcc601213f0fda9c",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -12294,7 +12294,7 @@
     },
     {
       "route": "/projeto-spda/",
-      "html_sha256": "5e320a1bd59bc75b0d439ff10fc3f483097da6b025c2b44d8d6f6f5c55129abc",
+      "html_sha256": "e8e0b8b80a25bd612700c9a106ec6bfac7df72783b90bd7d2312c65d83db2e0e",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -12488,7 +12488,7 @@
     },
     {
       "route": "/projetos-complementares-engenharia/",
-      "html_sha256": "23b77917c8e86a6310d544fbb81a4f0fd8ecd7233da0977b1f5e4b0c5a58c263",
+      "html_sha256": "b6e04b2c6fedcb94b573686d05228b02657687d5d959fb3b6e4b301fc0e5ef51",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -12681,7 +12681,7 @@
     },
     {
       "route": "/projetos/estruturas/",
-      "html_sha256": "d8dee336865525d374137e780867d2fcf6b10b48754e7d52c25bbd3a7166ac86",
+      "html_sha256": "5842040d694296b458b100ff193366abcb1233b766bc04b8a7096237aaffdf77",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -12874,7 +12874,7 @@
     },
     {
       "route": "/projetos/infraestrutura/",
-      "html_sha256": "0ff3bdd5b92fc180351891311e1a0cf26c15bee72b903b39ed1e41a5bc76a92f",
+      "html_sha256": "7c6265aaa2d0d9a9af8331925ebf31bf9e363ac510fe70450320e974bd54a41b",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -13073,7 +13073,7 @@
     },
     {
       "route": "/projetos/instalacoes/",
-      "html_sha256": "26f6a26c2eebe697bc064339f7b438891099b304d8f22798be3114ca143446a5",
+      "html_sha256": "e987294cd0e76a31bfa3821dbb6f9ba0797767a7bcf30d1eaf9044c7d42c65ca",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -13267,7 +13267,7 @@
     },
     {
       "route": "/quantitativos-orcamento-obras/",
-      "html_sha256": "65587e1826ff7a8f96316bba6213e53bc751c8d014c90cd20663f5dbc7a32860",
+      "html_sha256": "8cc9dda0500e93dae823a0ef7c1915c51ff055bf4255b680b97719b7f1310339",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -13463,7 +13463,7 @@
     },
     {
       "route": "/reforco-estrutural/",
-      "html_sha256": "562a65a37b0846158d6199c8b4a6ee83379374376753cfa965a95cede32d11ed",
+      "html_sha256": "09da29f9861b494cd8a711c8673951b5616d9ed1ad93e06f5d6ddb5e54962330",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -13659,7 +13659,7 @@
     },
     {
       "route": "/revisao-atualizacao-pgr/",
-      "html_sha256": "cc4a52c22fc54337ad9e34d6146ebc1ea2d1534959e853df81e24fa95cb8ed26",
+      "html_sha256": "e907ed17cffe765817de9baa22dc740a4c4291b638f7f21c6d55804d47ee3891",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
@@ -13848,7 +13848,7 @@
     },
     {
       "route": "/revisao-tecnica-projetos-engenharia/",
-      "html_sha256": "7ea4c0b67de4f3fdd0201a5555047031952641d04540f4eef68d5616f2a38a7a",
+      "html_sha256": "8ad14a9514512538e2c74350a205657f4c195affdbc4ee7b6bff0119a39ab4dd",
       "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
