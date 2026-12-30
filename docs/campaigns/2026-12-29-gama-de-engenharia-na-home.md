@@ -24,6 +24,7 @@ Mais visitantes da home chegam a uma página de serviço no primeiro minuto. A c
 - Exceção à regra que proíbe carrossel registrada em `data/site/design-system.json` (`performance_budget.carousel_exceptions`), com as condições.
 - Pausa sempre visível, setas, gesto no celular. Sem troca automática com movimento reduzido ou economia de dados.
 - Sem JavaScript, a régua e a primeira foto continuam na página.
+- O painel "O que você precisa resolver?" passa para logo depois da abertura, em `.home-guia`, para a abertura respeitar o teto de 1,5 tela no celular (1.219 de 1.266 px). Os contratos continuam exigindo o mesmo conteúdo e que nada fique entre os dois.
 - No celular, a régua vem antes da foto: as primeiras áreas aparecem com miniatura sem rolar. As demais fotos só são baixadas depois da primeira rolagem.
 - Orçamento inalterado: 153.600 bytes de conteúdo, LCP de 2.000 ms e 800 elementos na home. Medição local de 29/12/2026, três passadas do Lighthouse: LCP de 1.418 a 1.611 ms, desempenho 99 a 100, CLS 0, 794 elementos.
 - Para caber no orçamento, saíram de `assets/home-10x.css` as regras de componentes que já não existem na home (62 para cerca de 36 KB) e as setas dos links passaram a ser CSS. Comparação pixel a pixel da remoção em 390, 820 e 1366 px: nenhuma diferença.
