@@ -56,7 +56,11 @@ export function evaluateHomeAcquisition(html) {
   const lead = exposed(leadMarkup) ? text(leadMarkup) : "";
   const eyebrow = opening.match(/<p\b[^>]*class="[^"]*\bhero-eyebrow\b[^"]*"[^>]*>[\s\S]*?<\/p>/i)?.[0] || "";
   const category = exposed(eyebrow) ? text(eyebrow) : "";
-  const panel = opening.match(/<figure\b[^>]*class="[^"]*\bhome-opening__figure\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i)?.[0] || "";
+  // The decision panel sits right after the opening: with the 18-area index the
+  // opening alone fills the phone fold cap (test_ui_geometry). Nothing may come
+  // between them, and every content requirement below still applies.
+  const guide = html.match(/<section\b[^>]*class="[^"]*\bhome-opening\b[^"]*"[^>]*>[\s\S]*?<\/section>\s*(<div class="home-guia">[\s\S]*?<\/figure>)/i)?.[1] || "";
+  const panel = guide.match(/<figure\b[^>]*class="[^"]*\bhome-opening__figure\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i)?.[0] || "";
   const criteria = panel.match(/<dl\b[^>]*class="[^"]*\bhome-scope__criteria\b[^"]*"[^>]*>[\s\S]*?<\/dl>/i)?.[0] || "";
   const rows = [...criteria.matchAll(/<div\b[^>]*>\s*<dt\b[^>]*>[\s\S]*?<\/dt>\s*<dd\b[^>]*>[\s\S]*?<\/dd>\s*<\/div>/gi)].map((match) => match[0]);
   const caption = panel.match(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption>/i)?.[0] || "";

@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 390
+    "expected_declared_ctas": 410
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 44,
-    "declared_ctas": 390,
+    "declared_ctas": 410,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -4410,6 +4410,291 @@
           ]
         },
         {
+          "cta_id": "home-area-em-destaque",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#pontes",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Pontes e viadutos Projeto, cálculo e verificação de pontes, viadutos e passarelas.",
+          "useful_next_state": "Abre o destino declarado por “Pontes e viadutos Projeto, cálculo e verificação de pontes, viadutos e passarelas.” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-pontes",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#pontes",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Pontes e viadutos",
+          "useful_next_state": "Abre o destino declarado por “Pontes e viadutos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-fundacoes",
+          "position": "hero_areas",
+          "href": "/projeto-de-fundacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Fundações e contenções",
+          "useful_next_state": "Abre o destino declarado por “Fundações e contenções” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-concreto",
+          "position": "hero_areas",
+          "href": "/projeto-estrutural-concreto-armado/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Estruturas de concreto",
+          "useful_next_state": "Abre o destino declarado por “Estruturas de concreto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-metalicas",
+          "position": "hero_areas",
+          "href": "/projeto-estrutura-metalica/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Estruturas metálicas",
+          "useful_next_state": "Abre o destino declarado por “Estruturas metálicas” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-madeira",
+          "position": "hero_areas",
+          "href": "/projetos/estruturas/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Estruturas de madeira",
+          "useful_next_state": "Abre o destino declarado por “Estruturas de madeira” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-reforco",
+          "position": "hero_areas",
+          "href": "/reforco-estrutural/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Reforço estrutural",
+          "useful_next_state": "Abre o destino declarado por “Reforço estrutural” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-instalacoes",
+          "position": "hero_areas",
+          "href": "/projetos/instalacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Instalações prediais",
+          "useful_next_state": "Abre o destino declarado por “Instalações prediais” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-pavimentacao",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#pavimentacao",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Pavimentação",
+          "useful_next_state": "Abre o destino declarado por “Pavimentação” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-drenagem",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#drenagem",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Drenagem e saneamento",
+          "useful_next_state": "Abre o destino declarado por “Drenagem e saneamento” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-sinalizacao",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#sinalizacao",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Sinalização viária",
+          "useful_next_state": "Abre o destino declarado por “Sinalização viária” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-aeroportos",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#aeroportos",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Aeroportos",
+          "useful_next_state": "Abre o destino declarado por “Aeroportos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-orcamento",
+          "position": "hero_areas",
+          "href": "/quantitativos-orcamento-obras/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Orçamento de obras",
+          "useful_next_state": "Abre o destino declarado por “Orçamento de obras” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-inspecao",
+          "position": "hero_areas",
+          "href": "/inspecao-diagnostico-edificacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Inspeções e laudos",
+          "useful_next_state": "Abre o destino declarado por “Inspeções e laudos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-pericia",
+          "position": "hero_areas",
+          "href": "/assistencia-tecnica-pericial-engenharia/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Perícia judicial",
+          "useful_next_state": "Abre o destino declarado por “Perícia judicial” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-avaliacao",
+          "position": "hero_areas",
+          "href": "/avaliacao-imoveis-urbanos/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Avaliação de imóveis",
+          "useful_next_state": "Abre o destino declarado por “Avaliação de imóveis” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-sst",
+          "position": "hero_areas",
+          "href": "/seguranca-trabalho-apoio-tecnico/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Segurança do trabalho",
+          "useful_next_state": "Abre o destino declarado por “Segurança do trabalho” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-contratos-publicos",
+          "position": "hero_areas",
+          "href": "/inteligencia/#vender-ao-governo",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Licitações e contratos",
+          "useful_next_state": "Abre o destino declarado por “Licitações e contratos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-inteligencia",
+          "position": "hero_areas",
+          "href": "/inteligencia/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Inteligência de mercado",
+          "useful_next_state": "Abre o destino declarado por “Inteligência de mercado” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "home-residential-price",
           "position": "hero",
           "href": "/projetos-prontos/#monte-seu-projeto",
@@ -5623,6 +5908,21 @@
           "current_label": "Ver notícias de contratos públicos",
           "useful_next_state": "Abre o destino declarado por “Ver notícias de contratos públicos” para continuar a decisão.",
           "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "im-hub-vender-governo",
+          "position": "content",
+          "href": "#captura-estudo",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Contar o que minha empresa vende",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [

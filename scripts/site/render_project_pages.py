@@ -275,8 +275,9 @@ def _scope_groups(page: dict[str, Any]) -> str:
     groups = []
     for group in page["scope_groups"]:
         items = "".join(f"<li>{esc(item)}</li>" for item in group["items"])
+        anchor = f' id="{esc(group["id"])}"' if group.get("id") else ""
         groups.append(
-            f'<article class="pp-scope"><p class="pp-kicker">{esc(group["label"])}</p>'
+            f'<article class="pp-scope"{anchor}><p class="pp-kicker">{esc(group["label"])}</p>'
             f'<h3>{esc(group["title"])}</h3><p>{esc(group["body"])}</p><ul>{items}</ul></article>'
         )
     return "".join(groups)

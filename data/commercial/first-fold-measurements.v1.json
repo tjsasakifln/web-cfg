@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-29T19:50:59.721Z",
-  "measured_on": "2026-12-29",
-  "commit_sha": "2bce5f9444624d5e06d3b0f13771e696744cc1e2",
+  "measured_at": "2026-12-30T02:57:25.584Z",
+  "measured_on": "2026-12-30",
+  "commit_sha": "8f6862150791138784852c6182e3ce532aaec14d",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -12,6 +12,10 @@
     "acompanhamento-contratos-obras/index.html": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
     "aditivos-obras-publicas/index.html": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
+    "assets/areas/regua-celular.avif": "fa8012fd10065983fff18b50a7af03700b33eb6e9547282670040df286aba8df",
+    "assets/areas/regua-celular.webp": "298978855b699b6db1e7bcbd0e68cef060ddbfba6e7e2d49bad077164d0c8648",
+    "assets/areas/regua.avif": "caf99074fec8f3aa5531c22581f813bb95c627ed86edb1d88d2af0205aacf93a",
+    "assets/areas/regua.webp": "031fe321a00931325da0956719822f4707c63b0eb817c14f84f6d6d9667f5730",
     "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
@@ -19,13 +23,8 @@
     "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/engineering-software.css": "bd4575ab0ea981854a4b0cca9f7fae44e9f78b81acd807dfdf03e770d219eab6",
-    "assets/figures3d/laje-trelicada-1120.avif": "0ad05f55524efc16ab95f9328be00ed036516a3d09b09f94f8ea71e6b94d0348",
-    "assets/figures3d/laje-trelicada-1120.webp": "5e08bb471185e1a03d5b9e35099813207e2cfcc05440c3b53400378cc3677570",
-    "assets/figures3d/laje-trelicada-560.avif": "6ac3aed2b06ea3cc96ba3b681efb1db9182fc3e9f42df7acd6955540ea59b9f7",
-    "assets/figures3d/laje-trelicada-560.webp": "822aac783dec99fc8c80847e98147ffd893e60de6a19ee299574b29401d5c28b",
-    "assets/figures3d/laje-trelicada-840.avif": "186c4584257b23da4d17095823b570f7d050d636e274ab2c02c1502749fe8551",
-    "assets/figures3d/laje-trelicada-840.webp": "b2429b904b675f13e4878484f0ccfe73b01ed5c975f393bf6154122fc296b07f",
-    "assets/home-10x.css": "dd2dc598121e4964d1a27be8004c031c96e08f518c30f53290414e24a0d1f5c1",
+    "assets/home-10x.css": "9864e72ace123b2243ddbeaad5fb35731a683ca249c451aca868a6ceababa2c5",
+    "assets/home-areas.js": "dae500f13e6eb6b6221e798c1ed629e881ab2110aa33146577cf22ca35b77b2a",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/offer-exposure.mjs": "66a575388337c246fd16f18a2820f6fb254bbffc95e9ce909190eb4ca23a696d",
     "assets/js/ready-project-services.mjs": "1150f5b7d3871be43018ffe6ec7241058ad7855fd2df993c2b6955b54e45f971",
@@ -69,7 +68,7 @@
     "diretoria-b2g/index.html": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
     "entregas/index.html": "0490b58dea3f9f694b5929aa11034dd36ca25495f0956c9b7f8fdd768a8a0564",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
+    "index.html": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
     "medicoes-glosas-obras-publicas/index.html": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
     "problemas-que-resolvemos/index.html": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
     "projeto-estrutural-residencial/index.html": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
@@ -134,8 +133,8 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "a07761568eacc96f66ae87015434077cf1dcb26c458593ed10687820e456a780",
-      "measured_on": "2026-12-29",
+      "html_sha256": "e2ddccda0601bbe2d65d643ef655d97f68b1881b834a61b3a4d65c972eb9338e",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -143,11 +142,11 @@
             "eyebrow": {
               "selector": ".hero-eyebrow",
               "box": {
-                "top": 150,
-                "bottom": 170,
+                "top": 146,
+                "bottom": 166,
                 "left": 83,
-                "right": 653,
-                "width": 570,
+                "right": 673,
+                "width": 590,
                 "height": 20
               },
               "text": "Empresa de engenharia para necessidades públicas e privadas"
@@ -155,11 +154,11 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 186,
-                "bottom": 302,
+                "top": 182,
+                "bottom": 298,
                 "left": 83,
-                "right": 653,
-                "width": 570,
+                "right": 673,
+                "width": 590,
                 "height": 116
               },
               "text": "Projetos, laudos e revisão técnica."
@@ -167,32 +166,32 @@
             "lead": {
               "selector": ".hero-lead",
               "box": {
-                "top": 322,
-                "bottom": 450,
+                "top": 314,
+                "bottom": 402,
                 "left": 83,
-                "right": 653,
-                "width": 570,
-                "height": 128
+                "right": 673,
+                "width": 590,
+                "height": 88
               },
-              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Entregamos pranchas, laudos e planilhas com memória para você decidir o que contratar, corrigir ou executar."
+              "text": "A CONFENGE elabora e coordena projetos de edificações e infraestrutura, faz laudos e apoia quem vende ao governo, em qualquer setor. Você recebe pranchas, laudos e planilhas para decidir."
             },
             "substance": {
               "selector": ".home-opening__scope",
               "box": {
-                "top": 554,
-                "bottom": 629,
+                "top": 489,
+                "bottom": 528,
                 "left": 83,
-                "right": 653,
-                "width": 570,
-                "height": 75
+                "right": 673,
+                "width": 590,
+                "height": 38
               },
               "text": "ProjetosOrçamentoInspeção e períciaAvaliação e SSTObras públicas"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 478,
-                "bottom": 522,
+                "top": 424,
+                "bottom": 468,
                 "left": 83,
                 "right": 287,
                 "width": 204,
@@ -206,8 +205,8 @@
               "text": "Solicitar proposta",
               "href": "#contato",
               "box": {
-                "top": 478,
-                "bottom": 522,
+                "top": 424,
+                "bottom": 468,
                 "left": 83,
                 "right": 287,
                 "width": 204,
@@ -254,31 +253,31 @@
               "selector": ".hero-lead",
               "box": {
                 "top": 317,
-                "bottom": 437,
+                "bottom": 413,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 120
+                "height": 96
               },
-              "text": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Entregamos pranchas, laudos e planilhas com memória para você decidir o que contratar, corrigir ou executar."
+              "text": "A CONFENGE elabora e coordena projetos de edificações e infraestrutura, faz laudos e apoia quem vende ao governo, em qualquer setor. Você recebe pranchas, laudos e planilhas para decidir."
             },
             "substance": {
               "selector": ".home-opening__scope",
               "box": {
-                "top": 567,
-                "bottom": 673,
+                "top": 543,
+                "bottom": 601,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 106
+                "height": 58
               },
               "text": "ProjetosOrçamentoInspeção e períciaAvaliação e SSTObras públicas"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 453,
-                "bottom": 497,
+                "top": 429,
+                "bottom": 473,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -292,8 +291,8 @@
               "text": "Solicitar proposta",
               "href": "#contato",
               "box": {
-                "top": 453,
-                "bottom": 497,
+                "top": 429,
+                "bottom": 473,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -321,27 +320,28 @@
           "publicas"
         ],
         "lead_new": [
+          "apoia",
           "confenge",
-          "contratar",
           "coordena",
-          "corrigir",
           "decidir",
+          "edificacoes",
           "elabora",
-          "entregamos",
-          "estruturas",
-          "executar",
+          "governo",
           "infraestrutura",
-          "instalacoes",
-          "memoria",
           "planilhas",
-          "pranchas"
+          "pranchas",
+          "qualquer",
+          "quem",
+          "recebe",
+          "setor",
+          "vende"
         ]
       }
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
       "html_sha256": "f36e8de4acf0a049e71e6b83358bb6c51b668e84459e8914cfa21188e3b49652",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -529,7 +529,7 @@
     {
       "route": "/conteudos/laudo-de-reforma/",
       "html_sha256": "378622b32216ec2b9535ed17c4302b29e74b484848439d7d033041bc3e0d647c",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -717,7 +717,7 @@
     {
       "route": "/projeto-estrutural-residencial/",
       "html_sha256": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -903,7 +903,7 @@
     {
       "route": "/projetos-prontos/",
       "html_sha256": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1092,7 +1092,7 @@
     {
       "route": "/servicos/software-sob-medida-engenharia/",
       "html_sha256": "2be4efad93881b49b281857bb7f7f7b6a228c0984100e0741abcefdb20ccf3ff",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1291,7 +1291,7 @@
     {
       "route": "/entregas/",
       "html_sha256": "0490b58dea3f9f694b5929aa11034dd36ca25495f0956c9b7f8fdd768a8a0564",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1489,7 +1489,7 @@
     {
       "route": "/servicos-obras-publicas/",
       "html_sha256": "01508563de95b3ea118b112427af668d2cc8ac6e4c0f2e846678f842e97d4db5",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1682,7 +1682,7 @@
     {
       "route": "/problemas-que-resolvemos/",
       "html_sha256": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1872,7 +1872,7 @@
     {
       "route": "/diagnostico-b2g-expansao/",
       "html_sha256": "867d829ddf9568bbdb25416f03fc6df0ed10a89eaac0cc57510179d2ddf8ce3e",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2074,7 +2074,7 @@
     {
       "route": "/diagnostico-pre-licitacao/",
       "html_sha256": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2282,7 +2282,7 @@
     {
       "route": "/auditoria-orcamento-licitacao/",
       "html_sha256": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2491,7 +2491,7 @@
     {
       "route": "/bid-room-licitacoes-obras/",
       "html_sha256": "1291fbd44a4e9a625e44c0607ecaf690327a326cc71b127b25ad76a26e0dff05",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2691,7 +2691,7 @@
     {
       "route": "/defesa-margem-contratos-publicos/",
       "html_sha256": "f14cad8a429d2e132210ba1d8f4f2d09b35b9f43df791d70915451678a76e8be",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2892,7 +2892,7 @@
     {
       "route": "/medicoes-glosas-obras-publicas/",
       "html_sha256": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3096,7 +3096,7 @@
     {
       "route": "/aditivos-obras-publicas/",
       "html_sha256": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3302,7 +3302,7 @@
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
       "html_sha256": "6fbdc379bef59a871faae8ea2d99ea59839f51fe2e1562a0bce93621c7f8102c",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3506,7 +3506,7 @@
     {
       "route": "/reequilibrio-obras-publicas/",
       "html_sha256": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3713,7 +3713,7 @@
     {
       "route": "/defesa-tecnica-contratos-publicos/",
       "html_sha256": "43f04a9b2d4ffe249f1de5bd0ca6bffaa2d97e584e849ff04b73aa52efec736e",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3914,7 +3914,7 @@
     {
       "route": "/diagnostico-b2g-360/",
       "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4127,7 +4127,7 @@
     {
       "route": "/acompanhamento-contratos-obras/",
       "html_sha256": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4330,7 +4330,7 @@
     {
       "route": "/diretoria-b2g/",
       "html_sha256": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4523,7 +4523,7 @@
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
       "html_sha256": "e172945064ab8cb01ad2e9afeaea7544e1de56c9b45cb0a994b1bb22b89e3f00",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4725,7 +4725,7 @@
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
       "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4927,7 +4927,7 @@
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
       "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5131,7 +5131,7 @@
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
       "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5335,7 +5335,7 @@
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
       "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5540,7 +5540,7 @@
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
       "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5740,7 +5740,7 @@
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
       "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5946,7 +5946,7 @@
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
       "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
-      "measured_on": "2026-12-29",
+      "measured_on": "2026-12-30",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",

@@ -506,7 +506,9 @@ def test_home_five_second_clarity():
     assert "necessidades públicas e privadas" in fold_lower
     assert "elabora e coordena" in fold_lower
     assert all(term in fold_lower for term in ("pranchas", "laudos", "planilhas"))
-    assert "ver exemplos de entregas técnicas" in fold_lower
+    # The decision panel follows the opening directly (see test_home_decision_fold_hierarchy).
+    guide = re.search(r'class="hero[\s\S]*?</section>\s*(<div class="home-guia">[\s\S]*?</figure>)', html)
+    assert guide and "ver exemplos de entregas técnicas" in guide.group(1).lower()
     for front in ("orçamento", "inspeção", "perícia", "avaliação", "obras públicas"):
         assert front in fold_lower
     assert re.search(r"segurança do trabalho|\bsst\b", fold_lower), "occupational safety scope missing"
@@ -538,7 +540,10 @@ def test_home_decision_fold_hierarchy():
     assert html.find('id="contextos"') < html.find('id="solicitar-proposta"')
     # A scope description names the work and its use. It must not imply a
     # client project or present an elementary teaching calculation as proof.
-    panel = re.search(r'<figure class="home-opening__figure"[^>]*data-content-kind="service-scope"[^>]*>[\s\S]*?</figure>', hero_html)
+    # The panel follows the opening directly; nothing may come between them.
+    guide = re.search(r'<section[^>]*class="hero[\s\S]*?</section>\s*(<div class="home-guia">[\s\S]*?</figure>)', html)
+    assert guide, "decision panel must follow the opening"
+    panel = re.search(r'<figure class="home-opening__figure"[^>]*data-content-kind="service-scope"[^>]*>[\s\S]*?</figure>', guide.group(1))
     assert panel, "hero professional scope missing"
     panel_html = panel.group(0)
     assert 'aria-labelledby="hero-plate-cap"' in panel_html

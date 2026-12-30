@@ -1122,7 +1122,10 @@ def test_home_form_anchor_reveals_fields():
     hero_text = re.sub(r"<[^>]+>", " ", hero_section.group(0))
     assert re.search(r"necessidades públicas e privadas", hero_text, re.I)
     assert re.search(r"\b(?:elabora|coordena|projetamos|coordenamos)\b", hero_text, re.I)
-    assert "entrega técnica" in hero_text.casefold()
+    # The decision panel follows the opening directly; nothing may come between.
+    guide = re.match(r'\s*<div class="home-guia">[\s\S]*?</figure>', html[hero_section.end():])
+    assert guide, "decision panel must follow the opening"
+    assert "entrega técnica" in re.sub(r"<[^>]+>", " ", guide.group(0)).casefold()
     header_cta = re.search(
         r'<a\b[^>]*\bheader-cta\b[^>]*href="([^"]+)"|'
         r'<a\b[^>]*href="([^"]+)"[^>]*\bheader-cta\b',

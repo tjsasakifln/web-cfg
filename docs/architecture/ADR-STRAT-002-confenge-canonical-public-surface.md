@@ -81,6 +81,17 @@ alegar atualização contínua, interesse comercial, autoria ou revisão humana.
 extra-cli continua dono dos fatos e da proveniência; Warmbly recebe o pedido e
 mantém ação, proposta e resultado. Não há campanha outbound autorizada.
 
+## Aplicação autorizada de 2026-12-29: licitações e contratos em qualquer setor
+
+O fundador autorizou apresentar, já na abertura da home, a inteligência de
+negócios e a consultoria em licitações e contratos públicos para empresas de
+qualquer setor (medicamentos, veículos, vestuário e outros), e não só de
+engenharia. A oferta é explicada em `/inteligencia/#vender-ao-governo` e usa a
+captura já existente nessa página. Não há taxonomia, preço, checkout, domínio
+ou jornada nova; `public_works_b2g` segue como vertical especializada em obras
+e o seu catálogo não muda. Atos privativos de advogado ficam com o advogado da
+empresa; a CONFENGE entrega o apoio técnico e documental.
+
 ## Amendment 2026-10-03 (current editorial application)
 
 The founder's Comunicação Institucional, Competência e Conversão decision
