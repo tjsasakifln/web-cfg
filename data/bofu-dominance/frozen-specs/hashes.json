@@ -1,22 +1,22 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "2fab9fc8e047045a4d3cd10f8899a057ed5c9ca2",
-  "recaptured_at": "2026-12-30T19:23:28Z",
+  "baseline_commit": "b1bf31c832bbc8f4f9c6ca13df79094562b121fe",
+  "recaptured_at": "2026-12-30T19:31:15Z",
   "recapture_reason": "Contratação direta com preço e prazo publicados (pedido do fundador de 30/12/2026): faixa da oferta depois da abertura em aditivos, medições e reequilíbrio. Título, canônica, robots, sitemap e os demais textos dos três pilares não mudam.",
   "html_mutation": true,
   "pillars": {
-    "aditivos-obras-publicas": "36b00bdd3b7da4bf89f9d68af647a54b8ba7488430f9b3671602bd315f61d23b",
-    "medicoes-glosas-obras-publicas": "3a330088bb1476e63c4e1e9c58bc76aa7272a04bb5af15d08fc78d37c6425e0c",
-    "reequilibrio-obras-publicas": "10d7608c0f9e9ddc6c6f81bb0b3b703404bb8c0943f88fbe6e11b1ae4310682c",
+    "aditivos-obras-publicas": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996",
+    "medicoes-glosas-obras-publicas": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
+    "reequilibrio-obras-publicas": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8",
     "auditoria-orcamento-licitacao": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa"
   },
   "forbidden": {
-    "aditivos-obras-publicas/index.html": "36b00bdd3b7da4bf89f9d68af647a54b8ba7488430f9b3671602bd315f61d23b",
-    "medicoes-glosas-obras-publicas/index.html": "3a330088bb1476e63c4e1e9c58bc76aa7272a04bb5af15d08fc78d37c6425e0c",
-    "reequilibrio-obras-publicas/index.html": "10d7608c0f9e9ddc6c6f81bb0b3b703404bb8c0943f88fbe6e11b1ae4310682c",
+    "aditivos-obras-publicas/index.html": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996",
+    "medicoes-glosas-obras-publicas/index.html": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
+    "reequilibrio-obras-publicas/index.html": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8",
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
@@ -36,7 +36,7 @@
   "recapture_evidence": {
     "kind": "button-offers-band",
     "base_commit": "6d8302e7001873c496ca80c6bd47910e7ce98da3",
-    "source_commit": "2fab9fc8e047045a4d3cd10f8899a057ed5c9ca2",
+    "source_commit": "b1bf31c832bbc8f4f9c6ca13df79094562b121fe",
     "decision_record": "docs/campaigns/2026-12-30-ofertas-de-botao.md",
     "changed_protected_paths": [
       "aditivos-obras-publicas/index.html",
@@ -46,15 +46,15 @@
     "changed_protected_hashes": {
       "aditivos-obras-publicas/index.html": {
         "previous": "5067aeba802cd90d77c014c636f56b0d58044a8ed4fd1a4d6430b3409a9d6cc7",
-        "current": "36b00bdd3b7da4bf89f9d68af647a54b8ba7488430f9b3671602bd315f61d23b"
+        "current": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996"
       },
       "medicoes-glosas-obras-publicas/index.html": {
         "previous": "afc60f1945652631b1f798e85d1ac9326c9d21aec499eee3ebdd95647c81dfe9",
-        "current": "3a330088bb1476e63c4e1e9c58bc76aa7272a04bb5af15d08fc78d37c6425e0c"
+        "current": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1"
       },
       "reequilibrio-obras-publicas/index.html": {
         "previous": "5cd60578e7645d341e655691c5f74b8fab38520ed1c5f9a67fad0102eaae8a3e",
-        "current": "10d7608c0f9e9ddc6c6f81bb0b3b703404bb8c0943f88fbe6e11b1ae4310682c"
+        "current": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8"
       }
     },
     "added_urls": [],
