@@ -5,7 +5,7 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "scanned": 412,
+        "scanned": 356,
         "pages_with_hits": 0,
         "error_count": 0
       }
@@ -14,14 +14,14 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "sitemap_locs": 412
+        "sitemap_locs": 356
       }
     },
     "brand_shell": {
       "ok": true,
       "findings": [],
       "stats": {
-        "scanned": 218,
+        "scanned": 162,
         "org_description": "Engenharia, perícias e inteligência técnica: projetos de estruturas, instalações",
         "footer": "Engenharia, perícias e inteligência técnica para empreendimentos privados e públ"
       }
@@ -710,7 +710,7 @@
         }
       ],
       "stats": {
-        "scanned": 412,
+        "scanned": 356,
         "onpage_capture_scanned": 5,
         "journeys": [
           "contrato",
@@ -719,16 +719,16 @@
         ],
         "profiles": {
           "service_pillar": 13,
-          "priced_offer": 15,
-          "commercial_content": 376,
+          "priced_offer": 14,
+          "commercial_content": 321,
           "trust_or_legal": 8
         },
         "main_cta": {
-          "covered": 404,
-          "total": 404,
+          "covered": 348,
+          "total": 348,
           "coverage": 1.0,
           "exempt": 8,
-          "public_scanned": 412
+          "public_scanned": 356
         },
         "on_page_capture": {
           "covered": 13,
@@ -736,8 +736,8 @@
           "coverage": 1.0
         },
         "priced_offer_capture": {
-          "covered": 15,
-          "total": 15,
+          "covered": 14,
+          "total": 14,
           "coverage": 1.0
         },
         "capture_route_channels": {
@@ -765,8 +765,8 @@
           "undeclared_routes": 0
         },
         "terminal_action": {
-          "covered": 404,
-          "total": 404,
+          "covered": 348,
+          "total": 348,
           "coverage": 1.0,
           "exempt_trust_or_legal": 8,
           "registered_debt": 0
@@ -857,8 +857,8 @@
       "ok": true,
       "findings": [],
       "stats": {
-        "pages": 211,
-        "pairs": 22155,
+        "pages": 155,
+        "pairs": 11935,
         "threshold": 0.55
       }
     },
@@ -890,12 +890,12 @@
       "stats": {
         "contract": "data/organic/medicoes-glosas-query-ownership.v1.json",
         "cluster": "medicoes-pagamentos",
-        "discovered_routes": 21,
-        "classified_routes": 21,
+        "discovered_routes": 20,
+        "classified_routes": 20,
         "coverage": 1.0,
-        "indexable": 15,
+        "indexable": 14,
         "retain_noindex": 5,
-        "intents": 15,
+        "intents": 14,
         "declared_conflicts": 3,
         "overlaps": [
           "aditivos",
@@ -967,21 +967,21 @@
           "gate": "archetype_editorial_ready",
           "path": "index.html",
           "reason": "archetype_cta_subordinate_failed",
-          "excerpt": "family=home 1/1 sampled pages fail: /: CTA blocks are 48% of the visible text",
+          "excerpt": "family=home 1/1 sampled pages fail: /: CTA blocks are 46% of the visible text",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "servicos/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=servicos-corporativos 1/1 sampled pages fail: /servicos/: 1 concrete specifics (min 3)",
+          "excerpt": "family=servicos-corporativos 1/1 sampled pages fail: /servicos/: 0 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "servicos/software-sob-medida-engenharia/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=software-sob-medida-engenharia 1/1 sampled pages fail: /servicos/software-sob-medida-engenharia/: 1 concrete specifics (min 3)",
+          "excerpt": "family=software-sob-medida-engenharia 1/1 sampled pages fail: /servicos/software-sob-medida-engenharia/: 0 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -1002,7 +1002,7 @@
           "gate": "archetype_editorial_ready",
           "path": "conteudos/comparar-propostas-execucao-obra/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=private-engineering-quantities-budget 1/4 sampled pages fail: /quantitativos-orcamento-obras/: 1 concrete specifics (min 3)",
+          "excerpt": "family=private-engineering-quantities-budget 1/4 sampled pages fail: /quantitativos-orcamento-obras/: 0 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -1058,28 +1058,21 @@
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_public_safe_failed",
-          "excerpt": "family=editorial-library 1/6 sampled pages fail: abandoned entity in visible copy: 'AVCB'",
-          "severity": "warn"
-        },
-        {
-          "gate": "archetype_editorial_ready",
-          "path": "conteudos/index.html",
-          "reason": "archetype_answer_first_failed",
-          "excerpt": "family=editorial-library 1/6 sampled pages fail: /conteudos/diario-de-obra-excel/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "excerpt": "family=editorial-library 2/6 sampled pages fail: machine pattern faq_doc_caso_de; machine pattern faq_doc_caso_de",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=editorial-library 3/6 sampled pages fail: /conteudos/como-avaliar-imovel-para-venda/: 2 concrete specifics (min 3); /conteudos/diario-de-obra-excel/: 1 concrete specifics (min 3)",
+          "excerpt": "family=editorial-library 1/6 sampled pages fail: /conteudos/patologias-construcao-civil/: 1 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
           "gate": "archetype_editorial_ready",
           "path": "conteudos/index.html",
-          "reason": "archetype_caveats_preserved_failed",
-          "excerpt": "family=editorial-library 1/6 sampled pages fail: /conteudos/laje-nervurada/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "reason": "archetype_named_gate_verdict_failed",
+          "excerpt": "family=editorial-library 2/6 sampled pages fail: seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite; seo/content-disposition-2026-08-02.json disposition=noindex classification=aprofundar reason=thin_or_template_pending_rewrite",
           "severity": "warn"
         },
         {
@@ -1261,7 +1254,7 @@
           "gate": "archetype_editorial_ready",
           "path": "inteligencia/index.html",
           "reason": "archetype_specific_value_failed",
-          "excerpt": "family=inteligencia-mercado 5/6 sampled pages fail: /inteligencia/acompanhamento/: 2 concrete specifics (min 3); /inteligencia/concorrencia/: 1 concrete specifics (min 3)",
+          "excerpt": "family=inteligencia-mercado 6/6 sampled pages fail: /inteligencia/: 2 concrete specifics (min 3); /inteligencia/acompanhamento/: 2 concrete specifics (min 3)",
           "severity": "warn"
         },
         {
@@ -1386,6 +1379,13 @@
         {
           "gate": "archetype_editorial_ready",
           "path": "seguranca-trabalho-apoio-tecnico/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=seguranca-trabalho-apoio-tecnico 1/1 sampled pages fail: /seguranca-trabalho-apoio-tecnico/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
+          "path": "seguranca-trabalho-apoio-tecnico/index.html",
           "reason": "archetype_specific_value_failed",
           "excerpt": "family=seguranca-trabalho-apoio-tecnico 1/1 sampled pages fail: /seguranca-trabalho-apoio-tecnico/: 1 concrete specifics (min 3)",
           "severity": "warn"
@@ -1434,6 +1434,13 @@
         },
         {
           "gate": "archetype_editorial_ready",
+          "path": "projeto-estrutural-residencial/index.html",
+          "reason": "archetype_caveats_preserved_failed",
+          "excerpt": "family=structural-residential-offer 1/1 sampled pages fail: /projeto-estrutural-residencial/: shows a figure or epistemic label with no limitation disclosed — removing raw jargon must not remove the uncertainty it carried",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
           "path": "como-trabalhamos/index.html",
           "reason": "archetype_public_safe_failed",
           "excerpt": "family=engineering-projects-commercial-architecture 1/6 sampled pages fail: abandoned entity in visible copy: 'AVCB'",
@@ -1462,6 +1469,13 @@
         },
         {
           "gate": "archetype_editorial_ready",
+          "path": "avaliacao-imoveis-urbanos/index.html",
+          "reason": "archetype_answer_first_failed",
+          "excerpt": "family=avaliacao-imoveis-urbanos 1/1 sampled pages fail: /avaliacao-imoveis-urbanos/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
+          "severity": "warn"
+        },
+        {
+          "gate": "archetype_editorial_ready",
           "path": "ferramentas/converter-shp-geojson/index.html",
           "reason": "archetype_answer_first_failed",
           "excerpt": "family=ferramentas-modelos-mapas-vistoria 2/6 sampled pages fail: /ferramentas/converter-shp-geojson/: first 3 paragraphs are shorter than 120 chars or open with a CTA; /ferramentas/criador-tour-360/: first 3 paragraphs are shorter than 120 chars or open with a CTA",
@@ -1471,7 +1485,7 @@
           "gate": "archetype_editorial_ready",
           "path": "ferramentas/converter-shp-geojson/index.html",
           "reason": "archetype_substantive_failed",
-          "excerpt": "family=ferramentas-modelos-mapas-vistoria 3/6 sampled pages fail: /ferramentas/diagrama-fluxo-de-obra/: 246 words; /ferramentas/geoportal/: 271 words",
+          "excerpt": "family=ferramentas-modelos-mapas-vistoria 3/6 sampled pages fail: /ferramentas/diagrama-fluxo-de-obra/: 240 words; /ferramentas/geoportal/: 265 words",
           "severity": "warn"
         },
         {
@@ -1625,8 +1639,8 @@
       "stats": {
         "schema": "indexation-evidence-v1",
         "families": 74,
-        "archetype_ready": 15,
-        "archetype_not_ready": 59,
+        "archetype_ready": 14,
+        "archetype_not_ready": 60,
         "materially_rejected": [],
         "materially_rejected_blocking": [],
         "materially_rejected_debt_tracked": [],
@@ -1790,17 +1804,16 @@
             "ready": false,
             "sample": [
               "/conteudos/",
-              "/conteudos/como-avaliar-imovel-para-venda/",
-              "/conteudos/diario-de-obra-excel/",
-              "/conteudos/laje-nervurada/",
+              "/conteudos/clausula-matriz-risco-abusiva-edital/",
+              "/conteudos/demolicao-nao-prevista-obra-publica/",
+              "/conteudos/infiltracao-apartamento-vizinho/",
               "/conteudos/patologias-construcao-civil/",
-              "/conteudos/reequilibrio-economico-financeiro-obra-publica/"
+              "/conteudos/reequilibrio-apos-fim-do-contrato/"
             ],
             "blocking": [
               "public_safe",
-              "answer_first",
               "specific_value",
-              "caveats_preserved"
+              "named_gate_verdict"
             ],
             "material": []
           },
@@ -2228,6 +2241,7 @@
               "/seguranca-trabalho-apoio-tecnico/"
             ],
             "blocking": [
+              "answer_first",
               "specific_value"
             ],
             "material": []
@@ -2279,7 +2293,8 @@
               "/projeto-estrutural-residencial/"
             ],
             "blocking": [
-              "answer_first"
+              "answer_first",
+              "caveats_preserved"
             ],
             "material": []
           },
@@ -2311,11 +2326,13 @@
             "material": []
           },
           "avaliacao-imoveis-urbanos": {
-            "ready": true,
+            "ready": false,
             "sample": [
               "/avaliacao-imoveis-urbanos/"
             ],
-            "blocking": [],
+            "blocking": [
+              "answer_first"
+            ],
             "material": []
           },
           "assistencia-tecnica-pericia-trabalhista": {
@@ -2510,20 +2527,6 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "conteudos/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/ blocking=public_safe,freshness",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/alvara-de-construcao-como-tirar/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/alvara-de-construcao-como-tirar/ blocking=public_safe",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
           "path": "conteudos/arquivo-dxf-o-que-e/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/arquivo-dxf-o-que-e/ blocking=citable_source",
@@ -2541,13 +2544,6 @@
           "path": "conteudos/aterramento-eletrico-tn-tt/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/aterramento-eletrico-tn-tt/ blocking=citable_source",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/avcb-clcb-o-que-e/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/avcb-clcb-o-que-e/ blocking=public_safe",
           "severity": "warn"
         },
         {
@@ -2755,20 +2751,6 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "conteudos/habite-se-como-tirar/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/habite-se-como-tirar/ blocking=public_safe",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/hidrante-de-incendio/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/hidrante-de-incendio/ blocking=public_safe",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
           "path": "conteudos/ifc-para-dwg/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/ifc-para-dwg/ blocking=citable_source",
@@ -2778,28 +2760,7 @@
           "gate": "instance_index_ready",
           "path": "conteudos/inspecao-predial-nbr-16747/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/inspecao-predial-nbr-16747/ blocking=public_safe,citable_source",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/junta-de-dilatacao/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/junta-de-dilatacao/ blocking=citable_source",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/laje-nervurada/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/laje-nervurada/ blocking=citable_source",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/laudo-spda/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/laudo-spda/ blocking=public_safe",
+          "excerpt": "/conteudos/inspecao-predial-nbr-16747/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -2828,13 +2789,6 @@
           "path": "conteudos/muro-de-arrimo-calculo/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/muro-de-arrimo-calculo/ blocking=citable_source",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/nr-10-instalacoes-eletricas/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/nr-10-instalacoes-eletricas/ blocking=public_safe",
           "severity": "warn"
         },
         {
@@ -2881,13 +2835,6 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "conteudos/plano-manutencao-predial-nbr-5674/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/plano-manutencao-predial-nbr-5674/ blocking=public_safe",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
           "path": "conteudos/quanto-custa-construir-casa/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/quanto-custa-construir-casa/ blocking=citable_source",
@@ -2909,16 +2856,16 @@
         },
         {
           "gate": "instance_index_ready",
-          "path": "conteudos/retrofit-predial/index.html",
+          "path": "conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/retrofit-predial/ blocking=public_safe",
+          "excerpt": "/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/ blocking=freshness,citable_source",
           "severity": "warn"
         },
         {
           "gate": "instance_index_ready",
-          "path": "conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/index.html",
+          "path": "conteudos/revisar-ou-refazer-orcamento-obra/index.html",
           "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/revisao-compatibilizacao-ou-elaboracao-projetos/ blocking=citable_source",
+          "excerpt": "/conteudos/revisar-ou-refazer-orcamento-obra/ blocking=freshness",
           "severity": "warn"
         },
         {
@@ -2940,13 +2887,6 @@
           "path": "conteudos/taxa-de-aco-concreto-armado/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/conteudos/taxa-de-aco-concreto-armado/ blocking=citable_source",
-          "severity": "warn"
-        },
-        {
-          "gate": "instance_index_ready",
-          "path": "conteudos/tipos-de-laje/index.html",
-          "reason": "indexable_without_evidence",
-          "excerpt": "/conteudos/tipos-de-laje/ blocking=citable_source",
           "severity": "warn"
         },
         {
@@ -3560,6 +3500,13 @@
         },
         {
           "gate": "instance_index_ready",
+          "path": "quantitativos-orcamento-obras/index.html",
+          "reason": "indexable_without_evidence",
+          "excerpt": "/quantitativos-orcamento-obras/ blocking=freshness",
+          "severity": "warn"
+        },
+        {
+          "gate": "instance_index_ready",
           "path": "radar/nacional-obras-publicas/index.html",
           "reason": "indexable_without_evidence",
           "excerpt": "/radar/nacional-obras-publicas/ blocking=public_safe",
@@ -3603,20 +3550,20 @@
       ],
       "stats": {
         "schema": "indexation-evidence-v1",
-        "scanned": 504,
-        "noindex": 92,
-        "instance_index_ready": 251,
+        "scanned": 482,
+        "noindex": 126,
+        "instance_index_ready": 205,
         "index_ready_but_noindex": [],
-        "indexable_without_evidence": 161,
+        "indexable_without_evidence": 151,
         "indexable_publication_holds": [],
         "noindex_without_reason": [],
         "candidate_noindex_pending_family_activation": [],
         "blocking_subgates": {
-          "freshness": 134,
-          "citable_source": 113,
+          "freshness": 136,
+          "citable_source": 110,
+          "named_gate_verdict": 77,
+          "public_safe": 67,
           "archetype_completeness": 43,
-          "public_safe": 43,
-          "named_gate_verdict": 43,
           "self_canonical": 30,
           "record_specific_content": 17,
           "not_redirect_source": 9,
