@@ -12,6 +12,8 @@
 .ct-yes li::marker{content:"+ ";color:#2d6f2d}
 .ct-no li::marker{content:"– ";color:#8a2a20}
 .ct-section{scroll-margin-top:5rem}
+/* The order loads after the page. The reserved height keeps the footer still. */
+.ct-decision{min-height:100vh}
 .ct-form,.ct-order{max-width:46rem;margin-top:1.25rem}
 .ct-form fieldset{border:0;margin:0;padding:0;min-width:0}
 .ct-form legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

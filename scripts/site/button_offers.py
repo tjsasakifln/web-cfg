@@ -289,7 +289,7 @@ def _hub(catalog: dict) -> str:
 
 def _decision() -> str:
     main = '''<main id="conteudo">
-<section class="section ct-section"><div class="container"><h1>Responder pedido</h1>
+<section class="section ct-section ct-decision"><div class="container"><h1>Responder pedido</h1>
 <p id="dc-state" role="status">Carregando o pedido.</p>
 <div class="ct-order" id="dc-order" hidden><h2 id="dc-title"></h2><dl id="dc-facts"></dl><ul id="dc-files"></ul>
 <div id="dc-answer" hidden><p id="dc-extra-row" hidden><label for="dc-extra">Deslocamento a somar, em reais inteiros</label><input id="dc-extra" type="number" min="0" max="10000" step="1" value="0" inputmode="numeric"/></p>
