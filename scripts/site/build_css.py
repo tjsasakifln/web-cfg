@@ -74,12 +74,6 @@ def assemble(css: str, blob: str) -> str:
 HOME_EDITORIAL_BLOCKS = (
     "Type roles",
     "Section rhythm",
-    "Plate:",
-    "Opening (home)",
-    "Area index",
-    "Deliveries",
-    "Responsibility",
-    "Public works band",
     "After send",
     "Contact hierarchy",
     "Motion",
