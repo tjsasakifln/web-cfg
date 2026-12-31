@@ -1,5 +1,5 @@
 // Preço público do plano de reforma (decisão do fundador de 29/11/2026).
-// Exibição autorizada na rota; checkout e margem validada continuam separados.
+// Exibição de 29/11/2026; checkout da unidade-base autorizado em 30/12/2026. Margem validada continua separada.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -20,10 +20,14 @@ const text = main.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 // Estados separados: exibir não é vender nem validar margem.
 assert.equal(record.price_gate_state, "PUBLICATION_AUTHORIZED");
 assert.equal(record.public_display_authorized, true);
-assert.equal(record.checkout_authorized, false);
-assert.equal(record.buyable, false);
+assert.equal(record.checkout_authorized, true);
+assert.equal(record.buyable, true);
+const button = json("data/commercial/button-offers.v1.json").offers.find((o) => o.id === "plano-de-reforma");
+assert.equal(button.options[0].amountCents, record.published_price.amount_cents);
+assert.equal(button.options[1].amountCents, record.published_price.amount_cents * 1.5);
+assert.ok(html.includes('href="/contratar/plano-de-reforma/"'));
 assert.equal(record.margin_validated, false);
-assert.ok(!record.capabilities.includes("checkout"));
+assert.ok(record.capabilities.includes("checkout"));
 assert.equal(record.founder_decision.decided_at, "2026-11-29");
 assert.equal(record.founder_decision.quote_pt_br, "preço na mediana dos concorrentes");
 

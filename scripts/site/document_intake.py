@@ -287,10 +287,17 @@ LOCAL_FILE_TOOLS = frozenset(
 }
 
 
+def order_upload_routes(root: Path | None = None) -> frozenset[str]:
+    """Purchase pages that really receive files (service-file, 2026-12-30)."""
+    catalog = json.loads(((root or ROOT) / "data/commercial/button-offers.v1.json").read_text(encoding="utf-8"))
+    return frozenset(f"contratar/{offer['id']}/index.html" for offer in catalog["offers"])
+
+
 class _FileControls(HTMLParser):
-    def __init__(self, local_tool):
+    def __init__(self, local_tool, order_upload=False):
         super().__init__()
         self.local_tool = local_tool
+        self.order_upload = order_upload
         self.form_depth = 0
         self.unsafe = False
 
@@ -299,6 +306,10 @@ class _FileControls(HTMLParser):
         if tag == "form":
             self.form_depth += 1
         if tag != "input" or (values.get("type") or "").casefold() != "file":
+            return
+        # The purchase module sends these files itself, tied to the order. They
+        # are never a named control of a form submission.
+        if self.order_upload and "data-envio-pedido" in values and not ({"name", "form", "formaction"} & values.keys()):
             return
         # A local picker must not be a successful control, including remote
         # form ownership by id. The marker alone never authorizes submission.
@@ -314,7 +325,7 @@ class _FileControls(HTMLParser):
 def capture_forms_with_file_input(html: str, route: str = "") -> bool:
     if "<input" not in html.casefold():
         return False
-    controls = _FileControls(route in LOCAL_FILE_TOOLS)
+    controls = _FileControls(route in LOCAL_FILE_TOOLS, route in order_upload_routes())
     controls.feed(html)
     controls.close()
     return controls.unsafe

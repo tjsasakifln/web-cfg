@@ -22,6 +22,7 @@ from scripts.pseo.html_shell import breadcrumb_jsonld, breadcrumbs_html  # noqa:
 from scripts.site.public_ia import breadcrumb_trail  # noqa: E402
 from scripts.site.shell_nav import load_brand, sync_text  # noqa: E402
 from scripts.site import valuation_checkout  # noqa: E402
+from scripts.site.button_offers import apply_band  # noqa: E402
 from scripts.site.credential_registry import claims_for_surface, load_registry  # noqa: E402
 
 # Hero trust line (competitive benchmark of 2026-12-16, extended from the
@@ -805,7 +806,7 @@ def render_condominium_hub(hub: dict, template: str) -> str:
     from scripts.site.search_metadata import normalize_metadata_html
 
     route = f'/{hub["route"]}/'
-    return normalize_metadata_html(sync_text(replace_hub_head(rendered, hub), load_brand(), route), route)
+    return apply_band(normalize_metadata_html(sync_text(replace_hub_head(rendered, hub), load_brand(), route), route), route)
 
 
 def replace_hub_head(document: str, hub: dict) -> str:
@@ -1003,7 +1004,7 @@ def render_page(page: dict, document: str) -> str:
     from scripts.site.search_metadata import normalize_metadata_html
 
     route = f'/{page["route"]}/'
-    return normalize_metadata_html(sync_text(rendered, load_brand(), route), route)
+    return apply_band(normalize_metadata_html(sync_text(rendered, load_brand(), route), route), route)
 
 
 def run(write: bool) -> int:

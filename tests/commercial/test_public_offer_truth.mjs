@@ -196,6 +196,10 @@ for (const offer of truth.offers) {
       ? brl(offer.price.amount_cents)
       : brl(offer.price.min_cents);
     assert(`${offer.offer_id}_visible_price`, text.includes(number), { number, sample: text.slice(0, 200) });
+    if (offer.commercial_mode === "DIRECT_ORDER") {
+      const direct = JSON.parse(read("data/commercial/button-offers.v1.json")).offers.find((o) => o.pages.includes(offer.route));
+      assert(`${offer.offer_id}_direct_order_same_price`, direct?.options[0].amountCents === offer.price.amount_cents && html.includes(`href="/contratar/${direct.id}/"`), direct?.id);
+    }
     if (offer.commercial_mode === "PILOT_NOT_BUYABLE") {
       assert(`${offer.offer_id}_pilot_not_checkout`, /proposta|análise de aderência/i.test(text) && /antes da cobrança|sem cobrança|não há compra|não abre compra/i.test(text) && !/href=["'][^"']*(?:checkout|pay\.asaas)/i.test(html), offer.offer_id);
     }

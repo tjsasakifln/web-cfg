@@ -620,7 +620,9 @@ def render_pages() -> dict[str, str]:
             page["section_order"].insert(page["section_order"].index("scope") + 1, "topics")
         pages.append(page)
     by_route = {page["route"]: page for page in pages}
-    return {page["route"]: _render(page, by_route) for page in pages}
+    from scripts.site.button_offers import apply_band
+
+    return {page["route"]: apply_band(_render(page, by_route), page["route"]) for page in pages}
 
 
 def run(*, write: bool) -> int:

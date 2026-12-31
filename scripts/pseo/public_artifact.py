@@ -51,6 +51,8 @@ PUBLIC_TOP_DIRS = frozenset(
         "servicos",
         "projetos",
         "projetos-prontos",
+        # Fixed-price services bought or requested online. Noindex.
+        "contratar",
         # Founder-authorized engineering marketplace. Noindex and disabled until
         # the independent private application passes operational activation.
         "profissionais",

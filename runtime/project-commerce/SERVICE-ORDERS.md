@@ -207,3 +207,34 @@ com transporte Firestore em memória e armazenamento residencial real em disco.
 Confere assinatura, vendedor, coincidência de credenciais, uma única consulta
 da ordem por notificação, repetição, devolução e falhas de dependências. Também
 confere a ligação do handler publicado. Nenhum teste cria cobrança externa.
+
+## Serviços com preço fechado (`product=offers`)
+
+Desde 30/12/2026 o mesmo endpoint vende os serviços de
+`data/commercial/button-offers.v1.json`, com páginas em `/contratar/<id>/`.
+A decisão está em `docs/campaigns/2026-12-30-ofertas-de-botao.md`.
+
+| Operação | Entrada e efeito |
+| --- | --- |
+| POST `op=service-quote` | `product`, `offer`, `option` e, se houver pergunta, `answer`. Informa se o pedido paga agora ou passa por conferência. |
+| POST `op=service-checkout` | Mesma seleção com dados do comprador. No modo `request` registra o pedido sem abrir pagamento. |
+| POST `op=service-file` | Exige o `receiptToken`. Recebe um arquivo em partes de 256 KB; parte repetida não grava de novo. |
+| GET `op=service-file-download` | Link assinado para um único arquivo, sempre como anexo. |
+| POST `op=service-decision` | Link assinado do aviso: `view`, `approve`, `decline` ou `balance`. Abrir o link não muda nada. |
+
+Estados novos: `requested`, à espera da resposta da CONFENGE, e `declined`.
+Aceitar abre o pagamento do mesmo pedido e envia o link ao cliente. O saldo de
+um serviço pago em duas partes é um segundo pedido, ligado por `balanceOf`.
+
+Quem tem o link de decisão pode aceitar, recusar ou cobrar o saldo. Não
+encaminhe o aviso de pedido. Os links são assinados com o segredo de callback
+do Mercado Pago: trocar esse segredo invalida os links antigos.
+
+### Conferir um pedido depois da publicação
+
+1. Abrir uma oferta com conferência prévia, como `/contratar/quesitos-para-pericia/`,
+   e enviar com o nome começando por `TESTE`. Nada é cobrado.
+2. Conferir a confirmação na tela, o e-mail do cliente e o aviso da CONFENGE,
+   com `[TESTE]` no assunto.
+3. Abrir o link de decisão e recusar o pedido de teste.
+4. Conferir em `node runtime/project-commerce/service-ops.cjs orders` o registro e os avisos enviados.

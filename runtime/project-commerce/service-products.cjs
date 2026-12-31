@@ -4,6 +4,7 @@
 // A product only states what it sells and where its buyer returns to.
 const projects = require('./service-policy.cjs');
 const valuation = require('./valuation-policy.cjs');
+const offers = require('./offers-policy.cjs');
 
 const PRODUCTS = {
   projects: {
@@ -26,6 +27,14 @@ const PRODUCTS = {
     attribution: { page_path: '/avaliacao-imoveis-urbanos/', route_family: 'avaliacao-imoveis-urbanos',
       intent_family: 'avaliar_imovel', canonical_service_family: 'property_valuation', nucleus_id: 'property_valuation' },
     nextAction: 'Confirmar pagamento, receber documentos, definir a vistoria e confirmar por escrito o início do prazo.'
+  },
+  // Route, attribution and next action of each service come from its snapshot.
+  offers: {
+    policy: offers,
+    route: '/contratar/',
+    contactUrl: '/contratar/',
+    label: q => `CONFENGE: ${q.offerName}`,
+    kind: 'fixed_price_technical_service'
   }
 };
 const productId = value => value === undefined ? 'projects' : Object.hasOwn(PRODUCTS, value) ? value : null;

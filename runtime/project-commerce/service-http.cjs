@@ -5,6 +5,8 @@ const { CommerceError, check, UUID, TOKEN, sha, sameSecret, safeText, termsFor, 
 const { PRODUCTS, productId } = require('./service-products.cjs');
 const { createServiceLedger, publicServiceOrder, providerIdValid } = require('./service-ledger.cjs');
 const { createServiceAlerts } = require('./service-alerts.cjs');
+const { createServiceFiles } = require('./service-files.cjs');
+const { createServiceLinks } = require('./service-links.cjs');
 
 const HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store',
   'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
@@ -12,8 +14,8 @@ const reply = (statusCode, value) => ({ statusCode, headers: HEADERS, body: JSON
 const header = (event, name) => Object.entries(event.headers || {}).find(([key]) => key.toLowerCase() === name)?.[1];
 const UNAVAILABLE = 'O pagamento online está temporariamente indisponível. A simulação continua disponível e você pode falar com a CONFENGE para contratar.';
 
-function body(event, keys = null) {
-  check(!event.isBase64Encoded && typeof event.body === 'string' && Buffer.byteLength(event.body) <= 16_384,
+function body(event, keys = null, max = 16_384) {
+  check(!event.isBase64Encoded && typeof event.body === 'string' && Buffer.byteLength(event.body) <= max,
     'INVALID_REQUEST', 400);
   check(/^application\/json(?:;|$)/i.test(header(event, 'content-type') || ''), 'INVALID_CONTENT_TYPE', 415);
   let value; try { value = JSON.parse(event.body); } catch { check(false, 'INVALID_REQUEST', 400); }
@@ -36,7 +38,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       if (volatileLimits.size >= 5000) volatileLimits.delete(volatileLimits.keys().next().value);
       volatileLimits.set(key, entry = { count: 0, at: clock() });
     }
-    check(++entry.count <= (kind === 'checkout' ? 15 : 60), 'TOO_MANY_REQUESTS', 429);
+    check(++entry.count <= ({ checkout: 15, file: 400 }[kind] || 60), 'TOO_MANY_REQUESTS', 429);
     return ip;
   }
   function dependencies(cfg) {
@@ -44,7 +46,9 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
     deps ||= { ledger: ledgerFactory({ storageRoot: cfg.storageRoot, mode: cfg.mode, clock }),
       provider: providerFactory({ accessToken: cfg.accessToken, webhookSecret: cfg.webhookSecret,
         sellerId: cfg.sellerId, mode: cfg.mode, sandboxPayerEmail: cfg.sandboxPayerEmail }),
-      alerts: cfg.mode === 'live' ? alertsFactory({ env, clock, onIncident }) : null };
+      links: createServiceLinks({ secret: cfg.webhookSecret }), files: createServiceFiles({ storageRoot: cfg.storageRoot, mode: cfg.mode, clock }),
+      alerts: null };
+    if (cfg.mode === 'live') deps.alerts ||= alertsFactory({ env, clock, onIncident, links: deps.links });
     return deps;
   }
   function failure(error) {
@@ -55,7 +59,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
   }
   // Never awaited by a payment response: the minute sweep retries what fails.
   function alertOrder(dep, order) {
-    if (!order || !dep.alerts || !(order.paidAt || order.refundedAt || order.status === 'review' || order.requests?.length)) return Promise.resolve(null);
+    if (!order || !dep.alerts || !dep.alerts.pending(order)) return Promise.resolve(null);
     return dep.alerts.deliver(dep.ledger, order.id).catch(() => { onIncident('SALE_ALERT_FAILED'); return null; });
   }
   async function sweep() {
@@ -68,6 +72,9 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       try { await refresh(dep, order); } catch { failed++; onIncident('SERVICE_SWEEP_RECONCILE_FAILED'); }
     }
     for (const { value } of dep.ledger.orders.list()) await alertOrder(dep, value);
+    for (const id of dep.ledger.expiredFiles()) {
+      try { dep.files.remove(id); dep.ledger.filesRemoved(id); } catch { onIncident('SERVICE_FILES_EXPIRY_FAILED'); }
+    }
     return { reconciled: stale.length - failed, failed };
   }
   async function reconcile(dep, providerId) {
@@ -80,7 +87,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
     return order;
   }
   async function refresh(dep, order) {
-    const providerId = order.providerId || await dep.provider.findOrderId({ reference: order.id, createdAt: order.createdAt });
+    const providerId = order.providerId || await dep.provider.findOrderId({ reference: order.id, createdAt: order.checkoutAt || order.createdAt });
     if (!providerId) return dep.ledger.uncertain(order.id);
     const next = await reconcile(dep, providerId);
     check(next?.id === order.id, 'PAYMENT_MISMATCH', 422);
@@ -118,12 +125,15 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       check((event.multiValueQueryStringParameters?.op || []).length <= 1 &&
         (event.multiValueQueryStringParameters?.id || []).length <= 1, 'INVALID_REQUEST', 400);
       const methods = { 'service-config': 'GET', 'service-quote': 'POST', 'service-checkout': 'POST',
-        'service-status': 'GET', 'service-support': 'POST' };
+        'service-status': 'GET', 'service-support': 'POST', 'service-file': 'POST',
+        'service-file-download': 'GET', 'service-decision': 'POST' };
       check(Object.hasOwn(methods, q.op), 'NOT_FOUND', 404);
       check(event.httpMethod === methods[q.op], 'METHOD_NOT_ALLOWED', 405);
       // The product comes from the query of read-only calls and from the body of
       // purchases; anything unknown is refused before an offer is loaded.
-      if (q.op === 'service-status' || q.op === 'service-support') return await ownedOrder(event, q);
+      if (['service-status', 'service-support', 'service-file'].includes(q.op)) return await ownedOrder(event, q);
+      if (q.op === 'service-file-download') return download(event, q);
+      if (q.op === 'service-decision') return await decision(event);
       const input = event.httpMethod === 'POST' ? body(event) : null;
       const productName = productId(input ? input.product : q.product);
       check(productName, 'INVALID_REQUEST', 422);
@@ -142,7 +152,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
             ready = true;
           }
         } catch { onIncident('CHECKOUT_READINESS_FAILED'); }
-        return reply(200, { enabled: true, purchasesEnabled: ready, pricing: policy.publicPricing(offer), terms: termsFor(offer),
+        return reply(200, { enabled: true, purchasesEnabled: ready, pricing: policy.publicPricing(offer), ...(offer.terms ? { terms: termsFor(offer) } : {}),
           supplier: offer.supplier, ...(offer.scope ? { scope: offer.scope } : {}), ...(offer.documents ? { documents: offer.documents } : {}),
           contactUrl: product.contactUrl,
           ...(!ready ? { message: UNAVAILABLE } : {}) });
@@ -168,36 +178,102 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
           normalized.input.termsVersion === selection.termsVersion && normalized.input.termsHash === selection.termsHash &&
           normalized.input.quoteHash === selection.quoteHash,
         'QUOTE_CHANGED', 409);
-        await dep.provider.verifySellerEnvironment();
-        const { created, order } = dep.ledger.start({ ...normalized, quote: selection, offer, ip, product: productName });
+        if (selection.mode !== 'request') await dep.provider.verifySellerEnvironment();
+        const sold = policy.snapshot ? policy.snapshot(selection, offer) : offer;
+        const { created, order } = dep.ledger.start({ ...normalized, quote: selection, offer: sold, ip, product: productName });
+        if (created) void alertOrder(dep, order);
         if (!created) return reply(order.status === 'creating' ? 202 : 200, publicServiceOrder(order));
-        try {
-          const fact = await dep.provider.createCheckoutOrder({ id: order.id, amountCents: order.quote.amountCents,
-            email: order.customer.email, label: product.label(order.quote),
-            items: order.quote.items.map(item => ({ title: item.title, amountCents: item.amountCents, quantity: 1 })),
-            returnUrl: `https://confenge.com.br${product.route}?pedido=${order.id}#pedido` });
-          check(fact.reference === order.id, 'PAYMENT_MISMATCH', 422);
-          return reply(201, publicServiceOrder(dep.ledger.observe(fact, { creation: true })));
-        } catch (error) {
-          if (isDefinitiveOrderRejection(error)) {
-            onIncident('CHECKOUT_CREATION_REJECTED');
-            return reply(200, publicServiceOrder(dep.ledger.rejected(order.id)));
-          }
-          onIncident('CHECKOUT_CREATION_UNCERTAIN');
-          return reply(202, publicServiceOrder(dep.ledger.uncertain(order.id)));
-        }
+        if (order.status === 'requested') return reply(201, publicServiceOrder(order));
+        const { statusCode, order: next } = await openPayment(dep, order);
+        return reply(statusCode, publicServiceOrder(next));
       }
     } catch (error) { return failure(error); }
+  }
+
+  // Creates the Mercado Pago payment of an order already stored.
+  async function openPayment(dep, order) {
+    const product = PRODUCTS[order.product || 'projects'];
+    try {
+      const fact = await dep.provider.createCheckoutOrder({ id: order.id, amountCents: order.quote.amountCents,
+        email: order.customer.email, label: product.label(order.quote),
+        items: order.quote.items.map(item => ({ title: item.title, amountCents: item.amountCents, quantity: 1 })),
+        returnUrl: `https://confenge.com.br${order.route || product.route}?pedido=${order.id}#pedido` });
+      check(fact.reference === order.id, 'PAYMENT_MISMATCH', 422);
+      return { statusCode: 201, order: dep.ledger.observe(fact, { creation: true }) };
+    } catch (error) {
+      if (isDefinitiveOrderRejection(error)) {
+        onIncident('CHECKOUT_CREATION_REJECTED');
+        return { statusCode: 200, order: dep.ledger.rejected(order.id) };
+      }
+      onIncident('CHECKOUT_CREATION_UNCERTAIN');
+      return { statusCode: 202, order: dep.ledger.uncertain(order.id) };
+    }
+  }
+
+  function download(event, q) {
+    const dep = dependencies(config());
+    throttle(event, 'status');
+    check(UUID.test(q.id || '') && UUID.test(q.file || ''), 'FILE_NOT_FOUND', 404);
+    const id = q.id.toLowerCase(), file = q.file.toLowerCase();
+    check(dep.links.validFile(id, file, q.key), 'FILE_NOT_FOUND', 404);
+    const record = dep.ledger.orders.get(id)?.files?.find(f => f.id === file);
+    check(record, 'FILE_NOT_FOUND', 404);
+    return { statusCode: 200, isBase64Encoded: true, body: dep.files.read(id, file).toString('base64'),
+      headers: { ...HEADERS, 'Content-Type': 'application/octet-stream', 'Content-Security-Policy': "sandbox; default-src 'none'",
+        'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(record.name).replace(/['()*]/g, c => `%${c.charCodeAt(0).toString(16)}`)}` } };
+  }
+
+  // Answer of the team to a request, through the signed link in its alert.
+  // Reading the link never changes anything; only the button does.
+  async function decision(event) {
+    const cfg = config();
+    requireOrigin(event, cfg);
+    const dep = dependencies(cfg);
+    throttle(event, 'status');
+    const input = body(event, ['orderId', 'key', 'action', 'extraCents']);
+    check(UUID.test(input.orderId || '') && ['view', 'approve', 'decline', 'balance'].includes(input.action), 'INVALID_REQUEST', 422);
+    const id = input.orderId.toLowerCase();
+    check(dep.links.validDecision(id, input.key), 'ORDER_NOT_FOUND', 404);
+    let order = dep.ledger.orders.get(id);
+    check(order, 'ORDER_NOT_FOUND', 404);
+    if (input.action === 'decline') order = dep.ledger.decide(id, 'decline');
+    if (input.action === 'approve') {
+      check(cfg.purchasesEnabled, 'PURCHASES_PAUSED', 503);
+      await dep.provider.verifySellerEnvironment();
+      ({ order } = await openPayment(dep, dep.ledger.decide(id, 'approve', input.extraCents)));
+    }
+    let balance = order.balanceOrderId ? dep.ledger.orders.get(order.balanceOrderId) : null;
+    if (input.action === 'balance') {
+      check(cfg.purchasesEnabled, 'PURCHASES_PAUSED', 503);
+      await dep.provider.verifySellerEnvironment();
+      const started = dep.ledger.balance(id);
+      balance = started.created ? (await openPayment(dep, started.order)).order : started.order;
+      void alertOrder(dep, balance);
+    }
+    void alertOrder(dep, order);
+    return reply(200, { ...publicServiceOrder(order), customer: order.customer, acceptsExtra: Boolean(order.service?.acceptsExtra && !order.decidedAt),
+      files: (order.files || []).map(f => ({ name: f.name, size: f.size, url: dep.links.fileUrl(id, f.id) })),
+      ...(balance ? { balance: publicServiceOrder(balance) } : {}) });
   }
 
   async function ownedOrder(event, q) {
       const cfg = config();
       if (event.httpMethod === 'POST') requireOrigin(event, cfg);
       const dep = dependencies(cfg);
-      throttle(event, 'status');
+      if (q.op !== 'service-file') throttle(event, 'status');
       const match = /^Bearer ([A-Za-z0-9_-]{43})$/.exec(header(event, 'authorization') || '');
       check(match && TOKEN.test(match[1]), 'ORDER_NOT_FOUND', 404);
       const receiptHash = sha(match[1]);
+      if (q.op === 'service-file') {
+        throttle(event, 'file');
+        const input = body(event, ['orderId', 'fileId', 'name', 'size', 'offset', 'data'], 400_000);
+        check(UUID.test(input.orderId || ''), 'INVALID_REQUEST', 422);
+        const id = input.orderId.toLowerCase(), order = dep.ledger.own(id, receiptHash);
+        check(order.product === 'offers' && !order.balanceOf && !['failed', 'declined', 'refunded'].includes(order.status), 'FILES_CLOSED', 409);
+        const file = dep.files.append(order, input);
+        if (file) dep.ledger.addFile(id, receiptHash, file);
+        return reply(file ? 201 : 202, { fileId: input.fileId, complete: Boolean(file) });
+      }
       if (q.op === 'service-support') {
         const input = body(event, ['orderId', 'requestId', 'kind', 'message']);
         check(UUID.test(input.orderId || '') && UUID.test(input.requestId || '') &&

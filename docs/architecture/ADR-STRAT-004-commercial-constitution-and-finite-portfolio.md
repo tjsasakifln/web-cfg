@@ -100,6 +100,10 @@ Nenhum deles é inferido do outro.
 - Reverter os arquivos desta decisão não altera HTML, dinheiro, captura, DNS ou
   produção.
 
+## Aplicação autorizada em 2026-12-30: ofertas de botão
+
+O fundador autorizou preço público e cobrança pelo site para as ofertas de `data/commercial/button-offers.v1.json`. São recortes de famílias de serviço que já existiam, sem família nova. A margem não foi validada: `MARGIN_VALIDATED` continua falso para todas.
+
 ## Alternativas rejeitadas
 
 - Expor os cinco núcleos como única linguagem de navegação.

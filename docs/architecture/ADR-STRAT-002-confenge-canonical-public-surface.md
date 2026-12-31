@@ -275,6 +275,10 @@ Priority is assessed with a shared model: `(demand × commercial relevance × re
 - The public runtime host for `confenge.com.br` is the nginx/Netcup VPS plane recorded in [RUNTIME-AUTHORITY.md](RUNTIME-AUTHORITY.md) (`confenge-nginx-node/v2`). Netlify is a leftover/preview plane, not production.
 - Navigation, footer, home, forms and rendered schema consume the public intent matrix for public and private engineering needs. Preserve the public-works specialization within that broader offer.
 
+## Aplicação autorizada em 2026-12-30: contratação direta
+
+A superfície pública passa a receber pedido, arquivo e pagamento de serviços com escopo, preço e prazo publicados, em `/contratar/`. O pagamento usa o fluxo do Mercado Pago já existente. O registro do pedido fica em `web-cfg` só para cobrar, confirmar e avisar; cadência, proposta sob medida e relacionamento continuam no Warmbly. Decisão e reversão: `docs/campaigns/2026-12-30-ofertas-de-botao.md`.
+
 ## Rejected alternatives
 
 - Maintaining SmartLic as an independent product or brand.

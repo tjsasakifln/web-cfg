@@ -990,13 +990,15 @@ def render_pages() -> dict[str, str]:
 
 
 def run(write: bool) -> int:
+    from scripts.site.button_offers import apply_band
+
     pages = render_pages()
     drift: list[str] = []
     for url, text in pages.items():
         path = ROOT / url.strip("/") / "index.html"
         current = path.read_text(encoding="utf-8") if path.exists() else None
         text = _preserve_staged_shell(text, current, url)
-        text = _preserve_managed_extensions(text, current)
+        text = apply_band(_preserve_managed_extensions(text, current), url)
         if current == text:
             continue
         drift.append(url)

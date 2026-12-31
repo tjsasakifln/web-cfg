@@ -7,11 +7,12 @@
   "price_gate_state": "PUBLICATION_AUTHORIZED",
   "capabilities": [
     "manual_proposal",
-    "public_display"
+    "public_display",
+    "checkout"
   ],
   "public_display_authorized": true,
-  "checkout_authorized": false,
-  "buyable": false,
+  "checkout_authorized": true,
+  "buyable": true,
   "margin_validated": false,
   "founder_decision": {
     "decision_id": "FD-20261129-REFORMA-PRECO",
@@ -42,7 +43,7 @@
       "assistência durante a obra e termo de encerramento",
       "urgência, quando tecnicamente segura e com agenda confirmada, com acréscimo de 50%"
     ],
-    "proposal_condition_pt_br": "O envio da demanda não inicia cobrança. A contratação começa com a proposta aceita."
+    "proposal_condition_pt_br": "O plano da unidade-base é contratado pelo site, em 5 dias úteis, ou em 2 dias úteis na urgência, por R$ 375. Nos demais casos, o envio da demanda não inicia cobrança e a contratação começa com a proposta aceita."
   },
   "field_area": {
     "in_person_pt_br": "Brasil",
@@ -52,6 +53,6 @@
   "display_surfaces": [
     "/conteudos/laudo-de-reforma/"
   ],
-  "catalog_note": "O price_model de data/offers/multivertical/catalog.v2.json permanece sem valor público por contrato do catálogo (modeling_is_not_publishing). Esta projeção de rota é a autoridade da exibição pública; checkout continua negado.",
+  "catalog_note": "O price_model de data/offers/multivertical/catalog.v2.json permanece sem valor público por contrato do catálogo (modeling_is_not_publishing). Esta projeção de rota é a autoridade da exibição pública; O checkout da unidade-base foi autorizado no pedido do fundador de 30/12/2026 e usa data/commercial/button-offers.v1.json.",
   "rollback": "Remover a seção #preco e as frases de preço do artigo, marcar public_display_authorized=false aqui e rodar os testes de preço da rota."
 }

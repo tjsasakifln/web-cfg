@@ -57,17 +57,22 @@ function setup(t, env = ENV) {
     refuse: fn => { refuse = fn; }, advance: ms => { time += ms; }, settle: () => new Promise(r => setTimeout(r, 30)),
     order: () => app.dependencies(config).ledger.orders.get(id) };
 }
+// Founder request of 30/12/2026: every new order is announced at once, before
+// payment, and the buyer of a project also gets a confirmation e-mail.
+const about = (s, word) => s.calls.filter(c => (c.body.title || c.body.subject).includes(word));
 const isPush = c => new URL(c.url).origin === 'https://ntfy.sh';
 
 test('a paid order is announced once by e-mail to both inboxes and once by push, without buyer data in the push', async t => {
   const s = setup(t);
   assert.equal((await s.buy()).statusCode, 201);
-  await s.settle(); assert.equal(s.calls.length, 0, 'an unpaid order is not announced');
+  await s.settle(); assert.equal(about(s, 'Novo pedido no site').length, 2, 'a new order is announced before payment'); s.calls.length = 0;
   s.advance(60_000); s.pay();
   assert.equal((await s.webhook()).statusCode, 200); await s.settle();
   await s.webhook(); await s.app.sweep(); await s.settle();
-  assert.equal(s.calls.length, 2);
-  const push = s.calls.find(isPush).body, email = s.calls.find(c => !isPush(c)).body;
+  assert.equal(s.calls.length, 3);
+  const push = s.calls.find(isPush).body, email = s.calls.find(c => !isPush(c) && c.body.subject.startsWith('Compra')).body;
+  const buyer = s.calls.find(c => c.body.to?.[0] === 'buyer@example.com').body;
+  assert.match(buyer.subject, /^Pagamento confirmado/); assert(buyer.text.includes(termsFor(readOffer()).text));
   assert.equal(push.priority, 5); assert.match(push.title, /^Compra paga de R\$ /);
   assert.doesNotMatch(JSON.stringify(push), /sintético|buyer@|99999|Florianópolis|esquina/);
   assert.deepEqual(email.to, ['ops@example.com', 'owner@example.com']);
@@ -76,21 +81,21 @@ test('a paid order is announced once by e-mail to both inboxes and once by push,
 });
 
 test('a refused channel is retried until accepted and the other channel is not repeated', async t => {
-  const s = setup(t); await s.buy(); s.advance(60_000); s.pay();
+  const s = setup(t); await s.buy(); await s.settle(); s.calls.length = 0; s.advance(60_000); s.pay();
   s.refuse(url => url.includes('resend'));
   assert.equal((await s.webhook()).statusCode, 200, 'alert failure never fails the payment confirmation');
   await s.settle(); assert.equal(s.order().status, 'paid');
   assert(s.incidents.includes('SALE_ALERT_DELIVERY_FAILED'));
   s.refuse(() => false); s.advance(61_000); await s.app.sweep(); s.advance(600_000); await s.app.sweep();
   assert.equal(s.calls.filter(isPush).length, 1);
-  assert.equal(s.calls.filter(c => !isPush(c)).length, 2);
+  assert.equal(about(s, 'Compra paga').filter(c => !isPush(c)).length, 2);
   assert(s.order().alerts['paid/email'].sentAt);
 });
 
 test('a purchase whose webhook was lost and whose browser closed is still found and announced', async t => {
-  const s = setup(t); await s.buy(); s.pay(); s.advance(61_000);
+  const s = setup(t); await s.buy(); await s.settle(); s.calls.length = 0; s.pay(); s.advance(61_000);
   await s.app.sweep(); await s.settle();
-  assert.equal(s.order().status, 'paid'); assert.equal(s.calls.length, 2);
+  assert.equal(s.order().status, 'paid'); assert.equal(s.calls.length, 3);
 });
 
 test('customer requests are announced and a missing configuration is reported, never hidden', async t => {
@@ -119,7 +124,7 @@ test('the server sweeps orders on its own only in production, one run at a time'
 
 test('a paid order within five days is urgent and reminds the team after fifteen minutes', async t => {
   const s = setup(t); await s.buy({ deadlineDays: 5 }); s.advance(60_000); s.pay(); await s.webhook(); await s.settle();
-  assert(s.calls.find(isPush).body.title.startsWith('URGENTE: compra paga'));
+  assert(s.calls.some(c => isPush(c) && c.body.title.startsWith('URGENTE: compra paga')));
   s.advance(16 * 60_000); await s.app.sweep(); await s.app.sweep();
   assert.equal(s.calls.filter(c => isPush(c) && c.body.title.startsWith('Lembrete')).length, 1);
 });
