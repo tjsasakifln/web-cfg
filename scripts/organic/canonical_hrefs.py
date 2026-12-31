@@ -53,17 +53,8 @@ QUERY_TO_DATA = {
     "archetype": "data-segment-key",
 }
 
-# #291 freeze: HTML mutation of these six pillars is not authorized until 2026-09-16.
-FROZEN_HTML_REL = frozenset(
-    {
-        "aditivos-obras-publicas/index.html",
-        "medicoes-glosas-obras-publicas/index.html",
-        "reequilibrio-obras-publicas/index.html",
-        "auditoria-orcamento-licitacao/index.html",
-        "diagnostico-b2g-360/index.html",
-        "diagnostico-pre-licitacao/index.html",
-    }
-)
+# O congelamento dos pilares (#291) foi revogado em 31/12/2026.
+FROZEN_HTML_REL: frozenset[str] = frozenset()
 
 # Issue #389 records these exact sibling hashes in
 # docs/evidence/389-measurement-glosa-canary/canary-contract.json. They remain
@@ -73,7 +64,6 @@ HASH_PINNED_HTML_REL = frozenset(
         "conteudos/glosa-de-medicao-obra-publica/index.html",
         "conteudos/medicao-de-obra-publica-rejeitada/index.html",
         "conteudos/fiscal-nao-assina-medicao-obra-publica/index.html",
-        "medicoes-glosas-obras-publicas/index.html",
     }
 )
 

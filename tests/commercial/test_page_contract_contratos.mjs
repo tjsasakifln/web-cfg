@@ -427,7 +427,6 @@ for (const item of ACTIVE_ITEMS.map((number) => byItem.get(number))) {
   for (const field of requiredCapture) assert(`public_capture_${item.item}_${field}`, html.includes(`name="${field}"`), field);
   assert(`public_no_checkout_${item.item}`, html.includes('name="offer_id"') && !/data-checkout|\/\.netlify\/functions\/checkout/i.test(html), item.page_file);
 }
-const frozenHashes = JSON.parse(fs.readFileSync(path.join(root, "data/bofu-dominance/frozen-specs/hashes.json"), "utf8"));
 const unlockPlan = JSON.parse(fs.readFileSync(path.join(root, implementation.held_by_contract), "utf8"));
 assert(
   "legacy_renderer_excluded_but_editorial_freeze_revoked",
@@ -438,7 +437,6 @@ assert(
 );
 for (const item of HELD_ITEMS.map((number) => byItem.get(number))) {
   const html = fs.readFileSync(path.join(root, item.page_file), "utf8");
-  assert(`historical_hash_${item.item}`, /^[0-9a-f]{64}$/.test(frozenHashes.forbidden[item.page_file] || ""), frozenHashes.forbidden[item.page_file]);
   assert(`held_no_contract_block_${item.item}`, !html.includes("GENERATED:CONTRACT-DEFENSE-PRODUCT"), item.page_file);
   assert(`held_no_product_css_${item.item}`, !html.includes("contract-defense-products.css"), item.page_file);
   assert(`held_no_new_capture_${item.item}`, !html.includes("CONTRACT-DEFENSE-FIELDS"), item.page_file);

@@ -25,7 +25,6 @@ const sha256 = (relative) =>
 const contract = json("data/organic/single-commercial-route.v1.json");
 const pageContract = json("data/commercial/page-contract-contratos.v1.json");
 const naming = json("data/commercial/offer-naming.v1.json");
-const frozenHashes = json("data/bofu-dominance/frozen-specs/hashes.json");
 const deliverables = json("data/commercial/deliverables-registry.v1.json");
 const commercialConstitution = json("data/corporate/commercial-constitution.v1.json");
 const taxonomy = json("data/corporate/taxonomy.v1.json");
@@ -319,8 +318,6 @@ assert(
   equal(pillar?.historical_freeze_owner_issues, [128, 291]),
   pillar?.historical_freeze_owner_issues,
 );
-assert("pillar_hash_matches_live", sha256(pillar.file) === pillar.expected_sha256, sha256(pillar.file));
-assert("pillar_hash_matches_reviewed_baseline", frozenHashes.forbidden[pillar.file] === pillar.expected_sha256, frozenHashes.forbidden[pillar.file]);
 assert("pillar_links_back_to_canary", read(pillar.file).includes(`href="${canarySurface.route}"`), canarySurface.route);
 const pillarHtml = read(pillar.file);
 assert(

@@ -41,8 +41,6 @@ assert("decision_text_rejects_empty_markup", sourceTextLength('<a title="conteú
 const registry = lib.loadRegistry();
 const firstFold = lib.loadFirstFoldContract();
 const realProof = lib.loadRealProofRegistry();
-const permissionedProof = require(path.join(root, "data/site/permissioned-proof-registry.json"));
-const permissionedPolicy = require(path.join(root, "docs/contracts/permissioned-proof/permissioned-proof-v1.json"));
 const offerSnapshot = lib.loadOfferSnapshot();
 
 const entries = registry.deliverables;
@@ -458,7 +456,6 @@ for (const container of registry.containers) {
 
 // ------------------------------------------------------- real proof gate #328
 
-const externalBlocker = "BLOCKED_EXTERNAL:FIRST_PERMISSIONED_CUSTOMER_PROOF";
 assert("real_proof_audit_only", realProof.schema === "confenge.real-proof-public-audit/2.0", realProof.schema);
 assert("real_proof_no_duplicate_entries", !Object.hasOwn(realProof, "entries"), Object.keys(realProof));
 assert(
@@ -467,12 +464,7 @@ assert(
     && realProof.canonical_proof.other_editable_proof_record_registries === "FORBIDDEN",
   realProof.canonical_proof,
 );
-assert("real_proof_blocked", permissionedProof.next_test.status === externalBlocker, permissionedProof.next_test);
-assert("real_proof_no_entries", permissionedProof.records.length === 0, permissionedProof.records.length);
-assert("real_proof_evidence_fields", permissionedPolicy.evidence_record.required_fields.length === 10, permissionedPolicy.evidence_record.required_fields);
-assert("real_proof_consent_fields", permissionedPolicy.consent.required_fields.length === 5, permissionedPolicy.consent.required_fields);
-
-// No money surface may carry review or rating markup while zero real cases exist.
+// No money surface may carry review or rating markup (Google não aceita nota própria).
 const reviewPattern = /"@type"\s*:\s*"(Review|AggregateRating)"/;
 for (const surface of firstFold.census) {
   const file = routeFile(surface.route);

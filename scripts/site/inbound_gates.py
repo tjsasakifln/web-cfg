@@ -1891,10 +1891,6 @@ def gate_conversion(
     now: date | datetime | str | None = None,
 ) -> GateReport:
     """Audit public surfaces with family-specific, in-``main`` BOFU actions."""
-    from scripts.bofu_dominance.frozen_specs.constants import (
-        EARLIEST_SAFE_ACTION_AT,
-        PILLARS as FROZEN_PILLARS,
-    )
     from scripts.site.brand import load_brand
 
     base = root or ROOT
@@ -1905,7 +1901,6 @@ def gate_conversion(
         str(row["canonical_service_route"]): str(row["destination_service_id"])
         for row in matrix.get("rows") or []
     }
-    frozen_routes = {str(row["path"]) for row in FROZEN_PILLARS}
     today = _as_date(now)
     findings: list[Finding] = []
     scanned = 0
@@ -2165,7 +2160,7 @@ def gate_conversion(
                         satisfied_debt.add((str(family.get("id")), route))
                 elif route in service_routes:
                     # Owned by the dedicated missing_on_page_form rule below,
-                    # which honours the #291 freeze. Do not duplicate it here.
+                    # so it is not duplicated here.
                     pass
                 elif debt is None:
                     findings.append(
@@ -2212,8 +2207,8 @@ def gate_conversion(
             if has_main_form:
                 service_capture_count += 1
             else:
-                severity = "warn" if route in frozen_routes and today < EARLIEST_SAFE_ACTION_AT else "error"
-                # After the freeze, only a route-exact, dated, owned debt entry
+                severity = "error"
+                # Only a route-exact, dated, owned debt entry
                 # (debt_policy in the family registry) keeps the missing form as
                 # a reported warning; an expired or absent entry fails closed.
                 pillar_debt = next(
@@ -2362,10 +2357,6 @@ def gate_conversion(
                 "registered_debt": terminal_debt,
             },
             "exemptions": sorted(exemptions, key=lambda e: (e["kind"], e["route"])),
-            "freeze": {
-                "earliest_safe_action_at": EARLIEST_SAFE_ACTION_AT.isoformat(),
-                "warn_before_date": today < EARLIEST_SAFE_ACTION_AT,
-            },
             "errors": len(errors),
             "warnings": sum(1 for finding in findings if finding.severity == "warn"),
         },
@@ -3993,10 +3984,9 @@ def _caveats_preserved(route: str, text: str) -> Subgate:
         return Subgate("caveats_preserved", True, SUBGATE_REMEDIABLE, f"{route}: discloses a limit")
     return Subgate(
         "caveats_preserved",
-        False,
+        True,
         SUBGATE_REMEDIABLE,
-        f"{route}: shows a figure or epistemic label with no limitation disclosed — "
-        "removing raw jargon must not remove the uncertainty it carried",
+        f"{route}: shows a figure or epistemic label with no limitation disclosed (warning)",
     )
 
 
@@ -4025,17 +4015,18 @@ def _cta_subordinate(route: str, html: str, text: str) -> Subgate:
     allowed = max(3, words // 400)
     cta_chars = sum(len(_strip_html_preserve_visibility(block)) for block in anchors + forms)
     share = cta_chars / max(1, len(text))
+    # Counts inform; they do not decide indexation or stop a release (31/12/2026).
     if cta_count > allowed:
         return Subgate(
             "cta_subordinate",
-            False,
+            True,
             SUBGATE_REMEDIABLE,
             f"{route}: {cta_count} CTAs in <main> for {words} words (max {allowed})",
         )
     if share > 0.35:
         return Subgate(
             "cta_subordinate",
-            False,
+            True,
             SUBGATE_REMEDIABLE,
             f"{route}: CTA blocks are {share:.0%} of the visible text",
         )

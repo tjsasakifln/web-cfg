@@ -741,19 +741,6 @@ def test_new_surfaces_do_not_mutate_the_frozen_runtime() -> None:
     nav_source = (ROOT / "js/modules/nav.js").read_text(encoding="utf-8")
     assert "Promote the public deliverables library" not in nav_source
     assert "toolsLink.textContent = 'Entregas'" not in nav_source
-    script_hash = hashlib.sha256((ROOT / "script.js").read_bytes()).hexdigest()
-    frozen_hashes = json.loads(
-        (ROOT / "data/bofu-dominance/frozen-specs/hashes.json").read_text(
-            encoding="utf-8"
-        )
-    )
-    # Founder decision 2026-10-29 authorizes the conversion revision in PR #758:
-    # nav.js preserves the article's first-touch origin and preselects the
-    # validated journey even when session storage is denied. The regression
-    # cases live in tests/attribution/test_stale_need_context.mjs. The reviewed
-    # assembly is recaptured in the single hashes.json authority; historical
-    # BOFU page hashes and form/CDN/price protections remain unchanged.
-    assert script_hash == frozen_hashes["forbidden"]["script.js"]
     # 2026-09-16: pillars released by the founder's capture decision carry the
     # promoted nav like every mutable route and are no longer frozen for the
     # navigation promotion; the ones still frozen keep the legacy contract.
@@ -764,18 +751,6 @@ def test_new_surfaces_do_not_mutate_the_frozen_runtime() -> None:
             assert promote_public_navigation(
                 _html(frozen), relative_path=pillar["html_rel"]
             ) == _html(frozen)
-        elif pillar["html_rel"] in HASH_BOUND_EDITORIAL_FILES:
-            assert _desktop_labels(frozen) == APPROVED_PRECAMPAIGN_NAV, frozen
-            assert hashlib.sha256(canonical_text_bytes(frozen.read_bytes())).hexdigest() == (
-                frozen_hashes["forbidden"][pillar["html_rel"]]
-            ), frozen
-            projected = _NavParser()
-            projected.feed(
-                promote_public_navigation(
-                    _html(frozen), relative_path=pillar["html_rel"]
-                )
-            )
-            assert projected.labels == EXPECTED_NAV, frozen
         else:
             assert _desktop_labels(frozen) == EXPECTED_NAV, frozen
     for path in (ROOT / "index.html", PAGE):

@@ -19,7 +19,7 @@ import {
   verifyRuntimeInventoryDocument,
   verifyRuntimeRenderedPageDocument,
 } from "./interface_coverage.mjs";
-import { evaluateLighthouseResults } from "./lighthouse_thresholds.mjs";
+import { assessLighthouseTargets as evaluateLighthouseResults } from "./lighthouse_thresholds.mjs";
 
 const rootFixture = mkdtempSync(join(tmpdir(), "confenge-site-root-"));
 writeFileSync(join(rootFixture, "index.html"), "source");
@@ -235,7 +235,8 @@ assert(coverage.lighthouse.not_sampled.every((entry) => entry.family && entry.re
 
 const workflow = readFileSync(new URL("../../.github/workflows/site-ci.yml", import.meta.url), "utf8");
 assert(!workflow.includes("LH_PAGES:"), "site-ci must not restore a hand-written Lighthouse route list");
-assert(workflow.includes("npm run audit:layout-sitewide"), "site-ci must execute the claimed sitewide geometry proof");
+const pseoWorkflow = readFileSync(new URL("../../.github/workflows/pseo.yml", import.meta.url), "utf8");
+assert(pseoWorkflow.includes("npm run audit:layout-sitewide"), "a required workflow must execute the claimed sitewide geometry proof");
 const runner = readFileSync(new URL("./run_lighthouse.mjs", import.meta.url), "utf8");
 assert(runner.includes("coverage.lighthouse.pages"), "Lighthouse runner must consume derived coverage");
 for (const envName of ["LH_PAGES", "LH_IMAGE_GATE_PAGES", "LH_SEO_EXEMPT_PAGES"]) {

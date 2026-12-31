@@ -29,9 +29,10 @@ não geram um molde repetido entre páginas.
 - **Hub:** parte das situações e leva à página que resolve cada uma.
 - **Institucional:** abre pelo que a pessoa precisa decidir sobre a empresa.
 
-Documentos legais, políticas, recibos, páginas de erro e conteúdo aprovado por
-hash seguem a própria finalidade. Conteúdo aprovado ou congelado só muda com a
-decisão e a recaptura previstas para ele.
+Documentos legais, políticas, recibos e páginas de erro seguem a própria
+finalidade. Nenhuma página fica congelada por aprovação antiga ou janela de
+medição (decisão do fundador em 31/12/2026): a data da mudança é registrada e a
+leitura das métricas separa antes e depois.
 
 ## Limites
 
@@ -44,9 +45,8 @@ tornar a frase mais forte. Continuam valendo `AGENTS.md`,
 ## Revisão
 
 Antes de publicar, dar nota 0 (ausente), 1 (fraco) ou 2 (cumpre) a cada etapa,
-com o trecho que sustenta a nota. Publicar com as quatro em 2, ou registrar o
-impedimento (aprovação por hash, corpo congelado, janela de medição aberta).
-A revisão deve ser feita por quem não escreveu o texto.
+com o trecho que sustenta a nota. A nota orienta a melhoria e não impede a
+publicação. A revisão deve ser feita por quem não escreveu o texto.
 
 Os gates automáticos não medem AIDA. Eles continuam cobrindo partes dela:
 contato funcional por rota, linguagem proibida, paridade entre texto visível e

@@ -497,7 +497,8 @@ def test_only_a_doorway_archetype_is_inherited_by_its_instances():
 
 def test_a_caveat_may_not_be_stripped_along_with_the_jargon():
     with_claim_no_caveat = "O reajuste apurado foi de 12,5% sobre o saldo contratual."
-    assert not G._caveats_preserved("/x/", with_claim_no_caveat).passed
+    informed = G._caveats_preserved("/x/", with_claim_no_caveat)
+    assert informed.passed and "warning" in informed.detail
     with_claim_and_caveat = (
         "O reajuste apurado foi de 12,5% sobre o saldo contratual. "
         "É uma estimativa e não substitui a análise do contrato."

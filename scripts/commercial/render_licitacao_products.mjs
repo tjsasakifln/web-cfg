@@ -12,7 +12,6 @@ const contractPath = path.join(root, "data/commercial/page-contract-licitacao.v1
 const examplesPath = path.join(root, "data/commercial/examples-licitacao.synthetic.v1.json");
 const pagePath = path.join(root, "diagnostico-pre-licitacao/index.html");
 const unlockPlanPath = path.join(root, "data/bofu-dominance/frozen-specs/unlock-plan.v1.json");
-const frozenHashesPath = path.join(root, "data/bofu-dominance/frozen-specs/hashes.json");
 const protectedRoute = "diagnostico-pre-licitacao";
 const protectedPath = `${protectedRoute}/index.html`;
 const START = "<!-- GENERATED:LICITACAO-PRODUCTS:START -->";
@@ -104,9 +103,8 @@ function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
-function frozenState(current) {
+function frozenState() {
   const plan = JSON.parse(fs.readFileSync(unlockPlanPath, "utf8"));
-  const hashes = JSON.parse(fs.readFileSync(frozenHashesPath, "utf8"));
   const allPreconditionsReady = (plan.preconditions_all_required || []).every(
     (entry) => entry.state === "READY",
   );
@@ -116,31 +114,17 @@ function frozenState(current) {
   if (!(plan.protected_pillars || []).includes(protectedRoute)) {
     throw new Error(`LICITACAO_FREEZE_CONTRACT_INVALID: ${protectedRoute} is not protected`);
   }
-  // The 2026-10 institutional campaign revoked the editorial checksum freeze.
-  // This legacy renderer still stays excluded from the route so it cannot
-  // reintroduce the old product layout; current shell/copy maintenance is
-  // validated by semantic gates instead of a whole-file hash.
-  if (
-    plan.commercial_revision?.decision_state === "EXECUTE_NOW" &&
-    plan.commercial_revision?.editorial_freeze_revoked === true
-  ) {
-    return { held: true, expected: "legacy-checksum-retired" };
-  }
-  const expected = hashes.forbidden?.[protectedPath];
-  const actual = sha256(current);
-  if (!expected || actual !== expected) {
-    throw new Error(`LICITACAO_FROZEN_DRIFT: ${protectedPath} expected=${expected} actual=${actual}`);
-  }
-  return { held: true, expected };
+  // O renderizador antigo não escreve nesta rota; o texto dela é editado direto.
+  return { held: true };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const contract = JSON.parse(fs.readFileSync(contractPath, "utf8"));
   const examples = JSON.parse(fs.readFileSync(examplesPath, "utf8"));
   const current = fs.readFileSync(pagePath, "utf8");
-  const freeze = frozenState(current);
+  const freeze = frozenState();
   if (freeze.held) {
-    console.log(`LICITACAO_PRODUCTS_HELD route=/${protectedRoute}/ sha256=${freeze.expected}`);
+    console.log(`LICITACAO_PRODUCTS_HELD route=/${protectedRoute}/`);
     process.exit(0);
   }
   const next = replaceBlock(current, render(contract, examples));

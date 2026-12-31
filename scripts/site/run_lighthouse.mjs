@@ -671,6 +671,7 @@ summary.unmeasured = unmeasured.map((row) => ({
 const summaryName = evidenceLabel ? `summary-${evidenceLabel}.json` : "summary.json";
 writeFileSync(join(OUT, summaryName), JSON.stringify(summary, null, 2));
 console.log("Wrote", join(OUT, summaryName), summary.terminal_state);
+for (const warning of evaluation.warnings) console.log(`::warning title=Velocidade e nota, não bloqueia::${warning}`);
 if (!evaluation.ok) console.error("Lighthouse gates failed", JSON.stringify(evaluation));
 else if (diagnosticRunCount) {
   console.log(

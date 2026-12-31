@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { evaluateLighthouseResults, seoScoreWithoutCrawlability } from "./lighthouse_thresholds.mjs";
+import { assessLighthouseTargets as evaluateLighthouseResults, seoScoreWithoutCrawlability } from "./lighthouse_thresholds.mjs";
 
 const route = "/oportunidades/00394429000100-1-002200/2026/";
 const row = (extra = {}) => ({

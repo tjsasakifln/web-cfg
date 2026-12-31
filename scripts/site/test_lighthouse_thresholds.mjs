@@ -8,7 +8,7 @@ import {
   LCP_MS_CAP,
   CRITICAL_MONEY_PATHS,
   DECLARED_CLS_MAX,
-  evaluateLighthouseResults,
+  assessLighthouseTargets as evaluateLighthouseResults,
   percentile75,
   readDeclaredBudget,
   seoScoreWithoutCrawlability,

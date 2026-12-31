@@ -20,18 +20,6 @@ const serviceRows = matrix.rows || [];
 const pages = serviceRows.map(({ canonical_service_route }) =>
   `${canonical_service_route.replace(/^\/+|\/+$/g, "")}/index.html`,
 );
-const frozenBaseline = JSON.parse(
-  fs.readFileSync(path.join(root, "data/bofu-dominance/frozen-specs/hashes.json"), "utf8"),
-);
-const frozenPages = new Set(Object.keys(frozenBaseline.pillars || {}).map((slug) => `${slug}/index.html`));
-const constantsSource = fs.readFileSync(
-  path.join(root, "scripts/bofu_dominance/frozen_specs/constants.py"),
-  "utf8",
-);
-const safeDateMatch = constantsSource.match(/EARLIEST_SAFE_ACTION_AT\s*=\s*date\((\d+),\s*(\d+),\s*(\d+)\)/);
-if (!safeDateMatch) throw new Error("EARLIEST_SAFE_ACTION_AT missing");
-const earliestSafeActionAt = `${safeDateMatch[1]}-${safeDateMatch[2].padStart(2, "0")}-${safeDateMatch[3].padStart(2, "0")}`;
-const auditDate = process.env.BOFU_GATE_DATE || new Date().toISOString().slice(0, 10);
 const genericPrefill = "Olá, Tiago. Gostaria de analisar uma demanda relacionada a licitação, contrato ou obra pública.";
 const requiredCatalogKey = new Map([
   ["defesa-tecnica-contratos-publicos/index.html", "sancao_notificacao"],
@@ -69,9 +57,7 @@ for (const rel of pages) {
   }
   if (count === 0) issues.push({ rel, error: "no_wa_link" });
   if (genericFound) {
-    const finding = { rel, error: "generic_prefill_on_service_page" };
-    if (frozenPages.has(rel) && auditDate < earliestSafeActionAt) warnings.push(finding);
-    else issues.push(finding);
+    issues.push({ rel, error: "generic_prefill_on_service_page" });
   }
 }
 
@@ -435,8 +421,6 @@ const out = {
   svg_path_fixtures: fixtureResults,
   svg_path_parser_regressions: parserRegressionCases.length,
   svg_path_extraction_regressions: extractionRegressionCases.length,
-  earliest_safe_action_at: earliestSafeActionAt,
-  audit_date: auditDate,
   warnings,
   issues,
 };

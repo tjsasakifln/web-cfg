@@ -35,7 +35,10 @@ and repository setting are verified together.
 
 ## Repo-controlled guarantees (on `main`)
 
-- Both workflows run on **pull_request** → `main` and **push** → `main`
+- Both workflows run on every **pull_request**. On **push** → `main`,
+  `netcup-release` calls them only when `scripts/site/approved_tree.py` cannot
+  prove that main has the exact tree the pull request approved; otherwise it runs
+  `release-build.yml` (production build, purchase, form, security, live pages)
 - Install is hard **`npm ci`** (no `|| npm install`)
 - No `continue-on-error: true` on site-ci, pSEO, or CodeQL central fail paths
 - Shape asserted by `python3 scripts/site/test_workflow_gates.py` / `npm run test:workflow-gates`
@@ -70,7 +73,10 @@ python3 scripts/site/test_workflow_gates.py
 
 ## Product quality bar inside `site-ci` (Story 1.3 / UX-02)
 
-GitHub required contexts remain **`site-ci`** + **`pSEO quality gates`**. The following are **non-bypass product gates** executed inside `site-ci` (merge cannot skip them without failing the job):
+GitHub required contexts remain **`site-ci`** + **`pSEO quality gates`**. Since
+2026-12-31, scores, counts and style only warn (lines starting with `~` in
+`run_gates.py`, Lighthouse targets, excellence scorecard, CSS inventory). The
+following run inside `site-ci`; the ones about style are warnings:
 
 | npm script | Role |
 |------------|------|

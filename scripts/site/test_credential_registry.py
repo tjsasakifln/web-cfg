@@ -414,13 +414,14 @@ def test_active_cases_never_render():
         assert "processo nº" not in blob.lower()
 
 
-def test_client_proof_remains_zero():
-    assert client_proof_approved_count() == 0
+def test_client_proof_comes_only_from_the_registry():
     registry = json.loads(
         (ROOT / "data" / "site" / "permissioned-proof-registry.json").read_text(encoding="utf-8")
     )
-    assert registry["approved_public_proof_count"] == 0
-    assert registry["records"] == []
+    active = [row for row in registry["records"] if row.get("withdrawn_at") is None]
+    assert client_proof_approved_count() == len(active)
+    if active:
+        return
     for html in _surface_html().values():
         low = html.lower()
         assert "caso de sucesso" not in low

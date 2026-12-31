@@ -2,9 +2,9 @@
   "ok": true,
   "found": 53,
   "service_pages": 13,
-  "html_scanned": 384,
-  "svg_files_scanned": 97,
-  "svg_paths_checked": 4327,
+  "html_scanned": 636,
+  "svg_files_scanned": 107,
+  "svg_paths_checked": 5825,
   "svg_path_fixtures": [
     {
       "id": "corrupt-whatsapp-glyph",
@@ -39,8 +39,6 @@
   ],
   "svg_path_parser_regressions": 15,
   "svg_path_extraction_regressions": 23,
-  "earliest_safe_action_at": "2026-09-16",
-  "audit_date": "2026-11-09",
   "warnings": [],
   "issues": []
 }

@@ -28,7 +28,8 @@ def test_release_reuses_site_ci_and_never_rebuilds() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
     assert "uses: ./.github/workflows/site-ci.yml" in text
     assert "uses: ./.github/workflows/pseo.yml" in text
-    assert "needs: [gates, pseo_gates]" in text
+    assert "uses: ./.github/workflows/release-build.yml" in text
+    assert "needs: [preflight, release_build, gates, pseo_gates]" in text
     pseo = PSEO.read_text(encoding="utf-8")
     assert "workflow_call:" in pseo.split("jobs:", 1)[0]
     assert "export_public_artifact: true" in text

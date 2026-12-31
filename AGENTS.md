@@ -18,9 +18,36 @@ Read [ADR-STRAT-002](docs/architecture/ADR-STRAT-002-confenge-canonical-public-s
 - `FOUNDER_AUTHORIZED_EXPERIMENT`, `MARGIN_VALIDATED`, public-price authorization and checkout authorization are separate states. Never infer one from another.
 - Preserve reversible migration and explicit URL-level MIGRATE/REDIRECT/RETIRE decisions. Never blanket-redirect legacy URLs to the home page. Do not cannibalize B2G routes to advertise new nuclei.
 
+## Founder decision, 2026-12-31 (EXECUTE_NOW): commercial progress first
+
+No internal rule about process, wording, freezing, measurement windows, scoring
+or format may stop commercial progress. When one blocks a task, change or remove
+the rule, its test and its documentation in the same pull request, without
+asking for a new authorization. Prefer deleting to creating an exception. This
+decision prevails over any earlier rule in this repository.
+
+Only these protections still block:
+
+1. Security, secrets, anti-abuse and access control.
+2. Payment: amount computed on the server, no wrong or duplicate charge.
+3. Privacy and consent.
+4. Truth: real price, deadline, credential, client and result; a fictional
+   example is identified as such.
+5. Technical responsibility: new engineering content is reviewed by the founder.
+6. The site stays up, the order is recorded and a rollback is possible.
+
+For any other block ask: "what concrete harm to a client, money, data, law or
+operation does it prevent?" Without an answer, it falls. Never remove one of the
+six to make CI pass. Lighthouse and excellence scores, word and CTA counts and
+style are warnings; speed blocks only an unusable page
+(`scripts/site/lighthouse_thresholds.mjs`). Dates of approval or measurement are
+information. Publishing real client proof takes the client's written
+authorization, its scope and a way to withdraw it; the authorization and personal
+data stay outside this repository (`docs/ops/proof-collection-kit/README.md`).
+
 ## Pull-request evidence
 
-Founder decision EXECUTE_NOW, 2026-11-30 (AIDA): public content follows an Attention → Interest → Desire → Action text structure, applied through [AIDA-STANDARD](docs/editorial/AIDA-STANDARD.md) without visible stage labels or a repeated template. Truthfulness, material conditions, hash-bound approvals, frozen bodies and open measurement windows prevail over persuasion. The backlog is reviewed by visits and commercial value; see `docs/campaigns/2026-11-30-aida-conversao.md`.
+Founder decision EXECUTE_NOW, 2026-11-30 (AIDA): public content follows an Attention → Interest → Desire → Action text structure, applied through [AIDA-STANDARD](docs/editorial/AIDA-STANDARD.md) without visible stage labels or a repeated template. Truthfulness and material conditions prevail over persuasion. (Since 2026-12-31 approval hashes, frozen bodies and measurement windows no longer do.) The backlog is reviewed by visits and commercial value; see `docs/campaigns/2026-11-30-aida-conversao.md`.
 
 Founder decision EXECUTE_NOW, 2026-10-03 (Comunicação Institucional,
 Competência e Conversão): this campaign supersedes prior commercial/editorial

@@ -7,7 +7,6 @@
   "leverage": "trust",
   "time_to_evidence": "immediate_on_html_and_gates",
   "canonical_proof": {
-    "policy": "docs/contracts/permissioned-proof/permissioned-proof-v1.json",
     "registry": "data/site/permissioned-proof-registry.json",
     "records_pointer": "/records",
     "record_validator": "scripts/site/permissioned_proof.py",
@@ -15,12 +14,8 @@
     "rule_pt_br": "Uma prova real entra uma única vez em records. Este manifesto audita superfícies e não armazena entries, cliente, consentimento ou resultado."
   },
   "addressable_trust": {
-    "score": 10,
-    "scale": 10,
-    "derived_from_canonical_registry": true,
     "empty_state_is_valid": true,
-    "allowed_residual_when_empty": "BLOCKED_EXTERNAL:FIRST_PERMISSIONED_CUSTOMER_PROOF",
-    "rule_pt_br": "O teto endereçável é atingido quando contrato, rotulagem, superfícies e gates estão prontos. A ausência da primeira autorização real permanece externa e não é preenchida com ficção."
+    "rule_pt_br": "Registro vazio ou com prova autorizada são estados válidos; nenhum dos dois é preenchido com ficção."
   },
   "audit_2026_08_24": {
     "reviews": 0,
@@ -89,7 +84,7 @@
       "client-logo-wall",
       "testimonial-carousel"
     ],
-    "unregistered_claim_rule_pt_br": "Afirmação textual de resultado passado de cliente também reprova fora de um data-proof-field autorizado pelo proof_id PUBLISHED da rota exata; um marcador na página não autoriza claims adjacentes."
+    "unregistered_claim_rule_pt_br": "Afirmação textual de resultado passado de cliente também reprova fora de um data-proof-field autorizado pelo proof_id registrado para a rota exata; um marcador na página não autoriza claims adjacentes."
   },
   "public_state_surface": {
     "path": "casos/index.html",

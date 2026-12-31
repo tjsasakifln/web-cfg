@@ -143,8 +143,8 @@ def test_site_ci_shape():
     # Triggers
     if "pull_request" not in text:
         errors.append("site-ci must run on pull_request")
-    if "branches: [main]" not in text and "- main" not in text:
-        errors.append("site-ci push must include main")
+    if _event_block(text, "push"):
+        errors.append("site-ci must not run again on push: netcup-release owns main")
 
     # Hard npm ci — no soft fallback that hides lock desync
     install = ""
@@ -250,8 +250,6 @@ def test_site_ci_shape():
         errors.append("site-ci must install Chrome before npm run audit:axe")
     if 'UI_GEOMETRY_REQUIRED: "1"' not in text:
         errors.append("site-ci must fail closed when UI geometry cannot launch Chrome")
-    if "npm run audit:layout-sitewide" not in text:
-        errors.append("site-ci must execute the full sitewide layout audit claimed by #293")
     if "node scripts/site/measure_first_fold.mjs --artifact --report build/reports/first-fold-current.json" not in text:
         errors.append("site-ci must measure the exact rendered artifact, not only read historical first-fold records")
     fold_upload = text.split("- name: Preserve mandatory first-fold evidence", 1)[-1].split("- name:", 1)[0]
@@ -275,14 +273,9 @@ def test_site_ci_shape():
             return match.start() if match else -1
 
         stale_at = executable_line_at("rm -f docs/lighthouse-runs/summary.json")
-        measure_at = executable_line_at("npm run test:lighthouse")
-        verify_at = executable_line_at("LH_REQUIRE_RAW_EVIDENCE=1 npm run test:lighthouse-gates")
-        performance_at = executable_line_at("npm run audit:performance")
-        if not (0 <= stale_at < measure_at < verify_at < performance_at):
-            errors.append(
-                "site-ci must remove stale Lighthouse evidence, measure the built artifact, "
-                "then verify and audit the fresh raw evidence"
-            )
+        measure_at = executable_line_at("npm run test:lighthouse:sales")
+        if not (0 <= stale_at < measure_at):
+            errors.append("site-ci must measure the built artifact, never committed evidence")
     if text.count("npm run test:lighthouse-gates") != 1:
         errors.append(
             "site-ci must validate Lighthouse gates exactly once, after the canonical measurement"
@@ -315,8 +308,8 @@ def test_pseo_shape():
 
     if "pull_request" not in text:
         errors.append("pseo must run on pull_request")
-    if "branches: [main]" not in text and "- main" not in text:
-        errors.append("pseo push must remain scoped to main")
+    if _event_block(text, "push"):
+        errors.append("pseo must not run again on push: netcup-release owns main")
 
     if "npm ci" not in text:
         errors.append("pseo must run npm ci")
@@ -342,7 +335,9 @@ def test_pseo_shape():
         "npm run audit:public-artifact",
         "npm run pseo:validate",
         "npm run pseo:audit",
-        "npm test",
+        "npm run pseo:test",
+        "npm run test:ui",
+        "npm run audit:layout-sitewide",
     ):
         if needle not in text:
             errors.append(f"pseo missing required step command: {needle}")
@@ -357,11 +352,11 @@ def test_pseo_shape():
         errors.append(f'pseo must pin node-version: "{node_major}"')
 
     chrome_at = text.find("browser-actions/setup-chrome")
-    npm_test_at = text.find("npm test")
+    npm_test_at = text.find("npm run test:ui")
     if chrome_at < 0:
         errors.append("pseo must install Chrome via browser-actions/setup-chrome")
     if chrome_at >= 0 and npm_test_at >= 0 and chrome_at > npm_test_at:
-        errors.append("pseo must install Chrome before npm test")
+        errors.append("pseo must install Chrome before its browser suites")
     if 'UI_GEOMETRY_REQUIRED: "1"' not in text:
         errors.append("pseo must fail closed when UI geometry cannot launch Chrome")
 
@@ -599,7 +594,7 @@ def test_merge_workflows_have_no_path_skip():
             raise AssertionError(f"{label} on.paths would skip merge work")
         if re.search(r"(?m)^\s+paths-ignore:", on):
             raise AssertionError(f"{label} on.paths-ignore would skip merge work")
-        if "test:affected" in text:
+        if re.search(r"test:affected(?!-selector)", text):
             raise AssertionError(
                 f"{label} must not run test:affected (local feedback only; merge stays full)"
             )
@@ -628,12 +623,52 @@ def test_merge_workflows_cover_every_pr_base():
     _assert_unfiltered_pull_request(PSEO, "pseo")
 
 
-def test_pseo_still_requires_full_npm_test():
-    text = _read(PSEO)
-    if "npm test" not in text:
-        raise AssertionError("pseo.yml must keep the full `npm test` merge gate")
-    if re.search(r"npm test\s*\|\|", text) or "npm run test:affected" in text:
-        raise AssertionError("pseo.yml must not soften or replace npm test with test:affected")
+def test_required_workflows_cover_every_npm_test_suite():
+    """No suite of `npm test` may disappear when the two workflows share it."""
+    scripts = json.loads(_read(PACKAGE_JSON))["scripts"]
+
+    def expand(name: str, seen: set[str]) -> set[str]:
+        if name not in seen:
+            seen.add(name)
+            for child in re.findall(r"npm run ([\w:.-]+)", scripts.get(name, "")):
+                expand(child, seen)
+        return seen
+
+    covered: set[str] = set()
+    for path in (SITE_CI, PSEO):
+        for name in re.findall(r"npm run ([\w:.-]+)", _read(path)):
+            expand(name, covered)
+    missing = set(re.findall(r"npm run ([\w:.-]+)", scripts["test"])) - covered
+    assert not missing, f"suites that no required workflow runs: {sorted(missing)}"
+
+
+def test_release_repeats_the_suites_unless_the_exact_tree_was_approved():
+    netcup = _read(WORKFLOWS_DIR / "netcup-release.yml")
+    short = _read(WORKFLOWS_DIR / "release-build.yml")
+    assert "python3 scripts/site/approved_tree.py" in _job_block(netcup, "preflight")
+    assert "if: needs.preflight.outputs.approved == 'true'" in _job_block(netcup, "release_build")
+    for job in ("gates", "pseo_gates"):
+        assert "if: needs.preflight.outputs.approved != 'true'" in _job_block(netcup, job)
+    package = _job_block(netcup, "package")
+    for needle in (
+        "needs.preflight.outputs.approved == 'true' && needs.release_build.result == 'success'",
+        "needs.preflight.outputs.approved != 'true' && needs.gates.result == 'success' && needs.pseo_gates.result == 'success'",
+    ):
+        assert needle in package, needle
+    # A skipped path upstream makes GitHub skip any job that relies on the
+    # implicit success(), so each later job states the result it needs.
+    for job, needed in (("stage", "package"), ("qualify", "package"), ("promote", "stage"),
+                        ("promote", "qualify"), ("public_project_inspection", "promote")):
+        block = _job_block(netcup, job)
+        assert "!cancelled()" in block and f"needs.{needed}.result == 'success'" in block, job
+    for needle in (
+        "npm run test:ready-projects", "npm run test:lead-function", "npm run test:secrets-scan",
+        "node tests/project-commerce/orders-browser.mjs", "npm run test:contact-journeys",
+        "npm run test:csp-browser", "npm run audit:public-artifact", "RELEASE_BLOCKED",
+        "name: site-ci-public-${{ github.sha }}", "name: site-ci-routes-${{ github.sha }}",
+    ):
+        assert needle in short, f"release-build lost {needle}"
+    assert "continue-on-error" not in short
 
 
 def test_browser_actions_use_the_puppeteer_chrome_contract():
@@ -842,8 +877,6 @@ def test_site_excellence_precedes_the_netcup_release_artifact():
         raise AssertionError("scorecard must consume the current private axe evidence")
     if "uses: ./.github/workflows/site-ci.yml" not in netcup:
         raise AssertionError("Netcup release must continue to reuse the exact site-ci gate")
-    if "needs: [gates, pseo_gates]" not in netcup:
-        raise AssertionError("Netcup package must wait for site-ci and pSEO on the exact SHA")
 
 
 def test_required_execution_evidence_fails_closed_after_the_gate_job():
@@ -1070,7 +1103,8 @@ def main() -> int:
         test_merge_workflows_have_no_path_skip,
         test_legacy_netlify_preview_cannot_skip_main_commits,
         test_merge_workflows_cover_every_pr_base,
-        test_pseo_still_requires_full_npm_test,
+        test_required_workflows_cover_every_npm_test_suite,
+        test_release_repeats_the_suites_unless_the_exact_tree_was_approved,
         test_browser_actions_use_the_puppeteer_chrome_contract,
         test_post_build_browser_gates_use_public_artifact,
         test_lighthouse_covers_article_cover_regression_routes,

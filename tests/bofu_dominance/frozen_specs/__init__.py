@@ -1,1 +1,0 @@
-"""Frozen-spec tests."""

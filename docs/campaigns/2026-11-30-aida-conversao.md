@@ -1,5 +1,8 @@
 # AIDA e conversão nas páginas mais visitadas (30/11/2026)
 
+> Revogado em 31/12/2026: os impedimentos por aprovação com hash, corpo congelado
+> e janela de medição citados abaixo não valem mais. Ver `AGENTS.md`.
+
 ## Decisão
 
 `EXECUTE_NOW`, por pedido do fundador: todo conteúdo público segue a estrutura

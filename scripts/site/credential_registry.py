@@ -20,6 +20,13 @@ from html import escape, unescape
 from pathlib import Path
 from typing import Any
 
+import sys
+
+if str(Path(__file__).resolve().parents[2]) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.site.permissioned_proof import published  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_PATH = ROOT / "data" / "site" / "credential-registry.json"
 PERMISSIONED_PROOF_PATH = ROOT / "data" / "site" / "permissioned-proof-registry.json"
@@ -1061,8 +1068,7 @@ def sync_owned_pages(
 
 def client_proof_approved_count(path: Path | None = None) -> int:
     target = path or PERMISSIONED_PROOF_PATH
-    data = json.loads(target.read_text(encoding="utf-8"))
-    return int(data.get("approved_public_proof_count") or 0)
+    return len(published(json.loads(target.read_text(encoding="utf-8"))))
 
 
 def visible_text_of(html: str) -> str:
