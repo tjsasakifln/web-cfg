@@ -39,6 +39,9 @@ export function referenceProject(pricing, selection) {
 }
 
 /** What the page sends with a request: choices only, never an amount. */
+const CHOICE_FIELD = { 'rp-area': 'quote_area_m2', 'rp-deadline': 'quote_deadline_days', 'rp-floors': 'quote_floors',
+  'rp-building-type': 'quote_building_type', 'rp-terrain': 'quote_terrain' };
+
 export function quoteFields(selection) {
   return {
     quote_area_m2: selection.areaM2 > 0 ? String(selection.areaM2) : '',
@@ -247,12 +250,22 @@ if (form) {
     return chosenModel && planModel(pricing, { ...selection, modelId: chosenModel }) ? { ...selection, modelId: chosenModel } : selection;
   };
   const enquiry = $('formulario-contato');
-  function shareSelection() {
+  // Only what the visitor chose goes with the form. The simulator opens with an
+  // example (100 m², one storey, architecture): as a choice, it would price the
+  // wrong house in the e-mail.
+  const chosen = new Set();
+  let sharedArea = '';
+  function shareSelection(everything = false) {
     if (!enquiry) return;
     const typed = enquiry.querySelector('[name="quote_area_m2"]');
     const selection = select();
     for (const [name, value] of Object.entries(quoteFields(selection))) {
-      if (name === 'quote_area_m2') { if (typed) typed.value = value; continue; }
+      if (!everything && !chosen.has(name) && name !== 'quote_model_id') continue;
+      if (name === 'quote_area_m2') {
+        // An area typed in the form itself is newer than the simulator's.
+        if (typed && (everything || [sharedArea, ''].includes(typed.value))) { typed.value = value; sharedArea = value; }
+        continue;
+      }
       let input = enquiry.querySelector(`[name="${name}"]`);
       if (!input) {
         input = Object.assign(document.createElement('input'), { type: 'hidden', name });
@@ -389,7 +402,7 @@ if (form) {
   function requestProposal() {
     observeStep('proposal_requested');
     const selection = select();
-    shareSelection();
+    shareSelection(true);
     const option = id => $(id).selectedOptions[0]?.textContent || 'Não informado';
     const context = ['Solicitação de proposta pelo simulador.',
       `Área construída: ${number(selection.areaM2)} m².`, `Pavimentos: ${option('rp-floors')}.`,
@@ -699,11 +712,12 @@ if (form) {
     restore();
   }
 
-  for (const node of form.querySelectorAll('#rp-config-fields input, #rp-config-fields select, input[name="disciplines"]')) node.addEventListener('input', () => { observeStep('started'); invalidate(); });
-  for (const button of form.querySelectorAll('[data-deadline]')) button.addEventListener('click', () => { $('rp-deadline').value = button.dataset.deadline; observeStep('started'); invalidate(); });
+  for (const node of form.querySelectorAll('#rp-config-fields input, #rp-config-fields select, input[name="disciplines"]')) node.addEventListener('input', () => { chosen.add(CHOICE_FIELD[node.id] || 'quote_disciplines'); observeStep('started'); invalidate(); });
+  for (const button of form.querySelectorAll('[data-deadline]')) button.addEventListener('click', () => { $('rp-deadline').value = button.dataset.deadline; chosen.add('quote_deadline_days'); observeStep('started'); invalidate(); });
   for (const link of document.querySelectorAll('[data-select-discipline]')) link.addEventListener('click', () => {
     const requested = link.dataset.selectDiscipline;
     for (const input of form.querySelectorAll('input[name="disciplines"]')) input.checked = input.value === requested;
+    chosen.add('quote_disciplines');
     invalidate();
   });
   // A plan model only pre-fills area and floors; the visitor still reviews
@@ -715,6 +729,7 @@ if (form) {
     if (Number.isFinite(area) && area > 0) $('rp-area').value = String(area);
     if (['1', '2'].includes(link.dataset.floors)) $('rp-floors').value = link.dataset.floors;
     $('rp-building-type').value = 'new-residential';
+    for (const name of ['quote_area_m2', 'quote_floors', 'quote_building_type']) chosen.add(name);
     observeStep('started');
     invalidate();
   });
@@ -763,7 +778,9 @@ if (form) {
       chosenModel = given.model;
       chosenModelLabel = document.querySelector(`[data-select-model="${given.model}"]`)?.dataset.modelLabel || 'Modelo de planta';
     }
-    if (given.area || given.days || given.disciplines.length) shareSelection();
+    for (const [name, value] of [['quote_area_m2', given.area], ['quote_deadline_days', given.days], ['quote_floors', given.floors],
+      ['quote_terrain', given.terrain], ['quote_disciplines', given.disciplines.length]]) if (value) chosen.add(name);
+    shareSelection();
   }
   $('rp-config-fields').disabled = false;
   $('rp-discipline-fields').disabled = false;

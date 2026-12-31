@@ -110,6 +110,7 @@ jobs:
           node tests/ready-projects/browser.mjs
           node tests/project-commerce/orders-browser.mjs
           node tests/project-commerce/service-browser.mjs
+          node tests/project-commerce/valuation-browser.mjs
           node tests/project-commerce/offers-browser.mjs
       - name: Contact journeys and enforced CSP
         env:

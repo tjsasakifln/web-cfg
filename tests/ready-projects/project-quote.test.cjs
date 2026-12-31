@@ -135,8 +135,11 @@ test('the structural page prices only a house project', async () => {
   const base = { intent: '', route_family: 'structural-residential', asset_id: 'structural-residential', estagio: 'projeto, revisão ou compatibilização',
     jornada: 'projeto', project_kind: undefined, city: undefined, uf: undefined, ...Object.fromEntries(Object.keys(selection).map(k => [k, undefined])) };
   await post(body({ ...base, quote_area_m2: '150', quote_disciplines: 'estrutura', quote_building_type: 'new-residential', quote_system: 'conventional' }));
-  assert.match(customer()[0].subject, /^Referência de preço do seu projeto: R\$ 2\.080,13/);
+  assert.match(customer()[0].subject, /^Referência de preço do seu projeto ·/);
+  assert.match(customer()[0].text, /R\$ 2\.080,13/);
   assert.match(customer()[0].text, /quantos pavimentos/);
+  assert.match(customer()[0].text, /Este valor não inclui: Projeto arquitetônico/);
+  assert.match(customer()[0].text, /projetos-prontos\/\?area=150/);
   await post(body({ ...base, email: 'outra@example.com', quote_other_service: '1' }));
   await post(body({ ...base, email: 'terceira@example.com' }));
   assert.equal(customer().length, 1);

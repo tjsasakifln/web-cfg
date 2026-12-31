@@ -193,6 +193,8 @@ async function assertPurchaseButtonRecovery() {
   assert.equal(callCount('service-checkout'), initialCheckouts);
   checks.push('missing-terrain-click-guides-buyer-without-requesting-quote');
 
+  assert.deepEqual(await guidance.evaluate(() => [...document.querySelectorAll('#formulario-contato [name^="quote_"]')].map(n => n.name).filter(n => n !== 'quote_area_m2' && n !== 'quote_model_id')), [],
+    'the example the simulator opens with is not sent as the buyer\'s choice');
   await guidance.select('#rp-building-type', 'other');
   await guidance.select('#rp-terrain', 'other');
   await guidance.$eval('#rp-deadline', node => { node.value = '52'; node.dispatchEvent(new Event('input', { bubbles: true })); });

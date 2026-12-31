@@ -33,7 +33,7 @@ const INVENTORY = buildFunctionInventory();
 
 test("inventory discovers every current file and every top-level handler automatically", () => {
   const inventory = INVENTORY;
-  assert.equal(inventory.file_count, 63);
+  assert.equal(inventory.file_count, 64);
   assert.equal(inventory.function_count, 25);
   assert.equal(inventory.validation.ok, true);
   assert.equal(inventory.validation.loaded_handlers, 25);

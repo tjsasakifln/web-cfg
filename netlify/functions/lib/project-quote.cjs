@@ -14,8 +14,8 @@ const CHOICES = {
   terrain: ['flat-or-gentle', 'other'],
   system: ['conventional', 'other'],
 };
-// Above this the table's rate per m² says little about the real work.
-const REFERENCE_AREA_MAX = 5000;
+// Twice the table. Above it, the rate per m² says little about the real work.
+const REFERENCE_AREA_MAX = 2000;
 const REASONS = {
   area_missing: 'área construída não informada',
   area_below: 'área menor que a da tabela',
@@ -123,7 +123,7 @@ const titles = (q, offer) => offer.pricing.disciplines.filter(d => q.disciplines
 
 function checkoutUrl(q) {
   const params = new URLSearchParams({ area: String(q.area_m2), prazo: String(q.deadline_days), disciplinas: q.disciplines.join(','),
-    pavimentos: q.floors, terreno: 'flat-or-gentle', ...(q.model_id ? { modelo: q.model_id } : {}) });
+    ...(q.floors ? { pavimentos: q.floors } : {}), ...(q.kind === 'table' ? { terreno: 'flat-or-gentle' } : {}), ...(q.model_id ? { modelo: q.model_id } : {}) });
   return `https://confenge.com.br/projetos-prontos/?${params}#monte-seu-projeto`;
 }
 
@@ -142,7 +142,8 @@ function teamQuoteLines(record, offer = readOffer()) {
     `Prazo: ${q.deadline_days} dias${q.deadline_assumed ? ' (não informado; usado o prazo padrão)' : ''}`,
     `Por que não foi pela compra online: ${q.reasons.map(r => REASONS[r]).join('; ')}`,
     !record.customer_quote_email ? 'O cliente não recebe o preço por e-mail: envie na resposta.' :
-      q.amount_cents === null ? 'O cliente recebe os valores da tabela por e-mail, com o que falta informar.' : 'O cliente recebe este valor por e-mail automaticamente.',
+      q.amount_cents === null ? 'Os valores da tabela seguem para o e-mail do cliente, com o que falta informar. Se o envio falhar, o sistema tenta de novo.' :
+        'Este valor segue para o e-mail do cliente. Se o envio falhar, o sistema tenta de novo.',
     ...(/^\d{10,11}$/.test(phone) ? [`Responder no WhatsApp: https://wa.me/55${phone}?text=${encodeURIComponent(reply)}`] : []),
   ];
 }
@@ -160,6 +161,8 @@ function composeCustomerQuote(record, offer = readOffer()) {
     ...(q.disciplines.length ? [`Projetos: ${titles(q, offer).join(', ')}`] : []),
     ...(q.kind === 'rates' ? [] : [`Prazo de elaboração: ${q.deadline_days} dias corridos${q.deadline_assumed ? ', o prazo inicial do simulador' : ''}`]),
   ];
+  const left = offer.pricing.disciplines.filter(d => !q.disciplines.includes(d.id)).map(d => d.title);
+  if (q.kind !== 'rates' && left.length) selection.push(`Este valor não inclui: ${left.join(', ')}`);
   const parts = q.items.length > 1 ? q.items.map(i => `• ${i.title}: ${money(i.amount_cents)}`) : [];
   const missing = q.reasons.filter(r => r !== 'prefers_contact').map(r => `• ${ASK[r]}`);
   const scope = [
@@ -177,11 +180,13 @@ function composeCustomerQuote(record, offer = readOffer()) {
       next: ['Para contratar com esses dados já preenchidos:', checkoutUrl(q), '', `Prefere conversar antes? Chame no WhatsApp: ${whatsapp}`],
     },
     reference: {
-      subject: `Referência de preço do seu projeto: ${money(q.amount_cents ?? 0)}`,
+      subject: 'Referência de preço do seu projeto',
       open: [`A referência para o seu projeto é ${money(q.amount_cents ?? 0)}. Ela ainda não é o preço fechado.`, '', ...selection, ...parts, '',
         'O cálculo usa a tabela de casa nova, em sistema convencional e terreno plano, com a área que você informou.', '',
         'Falta confirmar para fechar o preço:', ...missing],
-      next: [`Envie esses dados pelo WhatsApp para receber a proposta: ${whatsapp}`],
+      next: q.reasons.every(r => r.endsWith('_missing')) ?
+        ['Complete esses dados no simulador para ver o preço fechado e contratar:', checkoutUrl(q), '', `Ou envie pelo WhatsApp: ${whatsapp}`] :
+        [`Envie esses dados pelo WhatsApp para receber a proposta: ${whatsapp}`],
     },
     rates: {
       subject: 'Quanto custa o projeto da sua casa',
