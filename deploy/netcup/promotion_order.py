@@ -57,7 +57,7 @@ def fetch_main(repository: Path, store: Path) -> str:
     for attempt in range(1, FETCH_ATTEMPTS + 1):
         try:
             git(
-                store, "fetch", "--quiet", "--no-tags", "--filter=tree:0",
+                store, "fetch", "--quiet", "--no-tags", "--no-auto-maintenance", "--filter=tree:0",
                 origin, f"+refs/heads/main:{MAIN_REF}",
             )
             break
@@ -97,7 +97,9 @@ def check_order(repository: Path, candidate: str, live: str) -> str:
     for name, value in (("candidate", candidate), ("live release", live)):
         if not SHA.fullmatch(value):
             raise OrderError(f"{name} is not a full commit SHA")
-    with tempfile.TemporaryDirectory(prefix="release-order-") as directory:
+    # git may still be writing when the folder goes: a leftover in the runner's
+    # temporary folder must not stop a qualified release (31/12/2026).
+    with tempfile.TemporaryDirectory(prefix="release-order-", ignore_cleanup_errors=True) as directory:
         return decide(Path(directory) / "main.git", repository, candidate, live)
 
 

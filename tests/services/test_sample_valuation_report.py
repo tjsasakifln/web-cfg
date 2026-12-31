@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/site"))
-from build_sample_valuation_report import PDF, PREVIEW, compute, overall_grade, report_html  # noqa: E402
+from build_sample_valuation_report import BUILD, PDF, PREVIEW, compute, overall_grade, report_html  # noqa: E402
 from valuation_statistics import f_upper, t_quantile  # noqa: E402
 
 GUIDE = (ROOT / "conteudos/modelo-laudo-avaliacao-imovel/index.html").read_text(encoding="utf-8")
@@ -34,7 +34,7 @@ def test_result_is_reproducible_from_the_printed_figures():
 
 def test_only_the_grade_the_calculation_supports_is_declared():
     r = compute()
-    assert r["grade"] == 2 and overall_grade(r["items"]) == (2, 14) and r["precision"] == 3
+    assert r["grade"] == 2 and overall_grade(r["items"]) == (2, 16) and r["precision"] == 3
     assert "grau II de fundamentação" in TEXT(report_html(r))
 
 
@@ -70,3 +70,29 @@ def test_llms_txt_matches_the_authorized_prices():
         assert f'{brl(d["rateCents"])} (mínimo de {brl(d["minCents"])})' in text
     assert "de 5 a 90 dias" in text and (pricing["deadlineMin"], pricing["deadlineMax"]) == (5, 90)
     assert "50 a 1.000 m²" in text and (pricing["areaMin"], pricing["areaMax"]) == (50, 1000)
+
+
+def test_report_covers_the_standard_and_its_annexes():
+    r = compute(); full = TEXT(report_html(r, full=True)); d = r["data"]
+    for letter in "ABCDEFG":
+        assert f"Anexo {letter}." in full
+    assert full.count("Dado ") >= len(d["sample"]) and "Dado 24" in full
+    # NBR 14653-1 item 9 and NBR 14653-2 item 10.1: every listed requirement points somewhere.
+    rows = report_html(r, full=True).split("Conteúdo do laudo completo", 1)[1].split("</table>", 1)[0].split("<tr>")[2:]
+    cells = [re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row) for row in rows]
+    assert {c[1] for c in cells} >= set("abcdefghijklm") and {c[2] for c in cells} >= set("abcdefghijklm")
+    assert all(re.search(r"Ite(m|ns) \d", c[3]) for c in cells)
+
+
+def test_plan_adds_up_and_photos_are_named_illustrative():
+    r = compute(); p = r["data"]["property"]
+    assert abs(sum(q["box"][2] * q["box"][3] for q in p["rooms"]) - p["area_m2"]) < 1e-9
+    assert "Imagens ilustrativas criadas para este exemplo" in TEXT(report_html(r))
+
+
+def test_page_count_is_the_one_in_the_file():
+    pages = json.loads(BUILD.read_text(encoding="utf-8"))["pages"]
+    assert pages == len(re.findall(rb"/Type\s*/Page\b", PDF.read_bytes()))
+    assert f"O PDF tem {pages} páginas" in TEXT(GUIDE) and f"em {pages} páginas" in TEXT(OFFER)
+    assert f"laudo fictício de {pages} páginas" in TEXT(OFFER)
+    assert b"/avaliacao-imoveis-urbanos/#comprar" in PDF.read_bytes()

@@ -177,6 +177,13 @@
 .fig-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 2rem;margin:1.25rem 0 0}
 @media (min-width:800px){.fig-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fig-pair .plate{margin:0}
+/* Sample report: charts, plan and photos */
+.article-main .laudo-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 1.25rem}
+.article-main .laudo-grafico svg{max-width:40rem}
+.article-main .laudo-par text{font-size:17px}
+.article-main .laudo-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 1.25rem}
+.article-main .laudo-formula{font-weight:700;overflow-wrap:anywhere}
+@media (max-width:640px){.article-main .laudo-grafico text{font-size:17px}.article-main .laudo-grafico :is([viewBox="0 0 520 422"],[viewBox="0 0 520 512"]) text{font-size:14px}}
 /* Responsive SVG variants: keep diagram text at a readable physical size. */
 .plate__sheet>img[src$="/assets/quantitativos-orcamento-obras/banco-disciplinas.svg"]{
   content:url("/assets/quantitativos-orcamento-obras/banco-disciplinas-wide.svg");

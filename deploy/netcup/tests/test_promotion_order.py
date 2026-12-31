@@ -127,3 +127,20 @@ def test_a_passing_network_failure_does_not_withdraw_the_release(history: Histor
     stdout, stderr = process.communicate(timeout=60)
     assert process.returncode == 0, stderr
     assert "NETCUP_PROMOTE_ORDER_OK" in stdout
+
+
+def test_a_leftover_in_the_temporary_folder_does_not_stop_the_release(history: History, monkeypatch) -> None:
+    """31/12/2026: git was still writing to the folder while it was being removed."""
+    monkeypatch.syspath_prepend(str(SCRIPT.parent))
+    import promotion_order
+
+    live, candidate = (history.commit(name) for name in ("live", "candidate"))
+    history.set_main(candidate)
+    checkout = history.checkout(candidate, "leftover")
+
+    def busy(*args, **kwargs):
+        raise OSError(39, "Directory not empty")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("os.rmdir", busy)
+        assert promotion_order.check_order(checkout, candidate, live) == "candidate is the tip of main"
