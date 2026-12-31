@@ -50,8 +50,10 @@ def test_buyer_answers_match_visible_faq_and_contextual_contact():
         raw, body = body_for(route)
         faq_section = body.split('id="duvidas-contratacao"', 1)[1].split("</section>", 1)[0]
         links = re.findall(r"<a\b[^>]*>", body)
+        # The report is sold on its page, so its first action is the purchase.
+        action, target = ("buy", "#comprar") if route == "avaliacao-imoveis-urbanos" else ("proposal", anchor)
         assert any(
-            f'data-cta-id="{route}-hero-proposal"' in a and f'href="{anchor}"' in a
+            f'data-cta-id="{route}-hero-{action}"' in a and f'href="{target}"' in a
             for a in links
         )
         assert body.count(f'id="{anchor[1:]}"') == 1

@@ -96,17 +96,13 @@ try {
   assert(identity.loaded); assert.match(identity.alt,/CONFENGE/);
   pass('real DWG opens in branded local OpenCAD');
 
-  // The CI browser explicitly uses SwiftShader. Acknowledge its real warning
-  // before interacting with the drawing, without changing visitor preferences.
-  await frame.waitForFunction(async()=>{
-    const state=await window.ocsControl.request({op:'state'});
-    return state.modal==='GpuWarning'||state.tool_windows?.includes('GpuWarning');
-  },{timeout:15000});
-  await act({op:'action',name:'close_modal'});
+  // The CI browser explicitly uses SwiftShader. The page replaces the engine's
+  // warning, which covered the drawing, with a line of its own.
+  await page.waitForFunction(()=>/desenhos grandes podem responder devagar/.test(document.querySelector('.cad-status').textContent),{timeout:15000});
   const afterWarning=await state();
   assert.notEqual(afterWarning.modal,'GpuWarning');
   assert(!afterWarning.tool_windows.includes('GpuWarning'));
-  pass('software-rendering warning acknowledged in the test browser');
+  pass('software-rendering warning leaves the drawing in view');
 
   await act({op:'run',cmd:'LINE 6500,1000 7200,1900'});
   assert.equal((await raw({op:'entities'})).total,count+1);
@@ -153,6 +149,30 @@ try {
   await page.click('[data-page]');
   assert.equal((await state()).document_id,currentId);
   pass('Escape, expanded view and return to page preserve the drawing');
+
+  // Between 1024px and 1239px the commands used to cover the file name.
+  const topBar=()=>page.evaluate(()=>{
+    const box=selector=>{const r=document.querySelector(`#cad-editor ${selector}`).getBoundingClientRect();
+      return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width};};
+    return {bar:box('.cad-bar'),name:box('.cad-doc-text'),actions:box('.cad-actions'),page:box('[data-page]')};
+  });
+  const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+  for (const expanded of [false,true]) {
+    if (expanded) await page.click('[data-expand]');
+    for (const width of [768,1024,1100,1239,1240,1440]) {
+      await page.setViewport({width,height:800});
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      const {bar,name,actions,page:back}=await topBar();
+      const where=`${width}px${expanded?' expanded':''}`;
+      assert(name.width>=120,`File name has no room at ${where}: ${name.width}px`);
+      assert(!overlap(name,actions)&&!overlap(name,back)&&!overlap(actions,back),`Editor top bar overlaps at ${where}`);
+      assert(Math.max(name.right,actions.right,back.right)<=bar.right+1,`Editor top bar overflows at ${where}`);
+      if (width===1024||width===768) await page.screenshot({path:path.join(output,`top-bar-${width}${expanded?'-expanded':''}.png`)});
+    }
+    if (expanded) await page.click('[data-expand]');
+  }
+  await page.setViewport({width:1440,height:1000});
+  pass('file name and commands never overlap from tablet to desktop widths');
 
   const completed = new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(new Error('DWG download did not complete')),120000);

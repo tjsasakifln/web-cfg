@@ -21,6 +21,8 @@ if str(ROOT) not in sys.path:
 from scripts.pseo.html_shell import breadcrumb_jsonld, breadcrumbs_html  # noqa: E402
 from scripts.site.public_ia import breadcrumb_trail  # noqa: E402
 from scripts.site.shell_nav import load_brand, sync_text  # noqa: E402
+from scripts.site import valuation_checkout  # noqa: E402
+from scripts.site.button_offers import apply_band  # noqa: E402
 from scripts.site.credential_registry import claims_for_surface, load_registry  # noqa: E402
 
 # Hero trust line (competitive benchmark of 2026-12-16, extended from the
@@ -113,16 +115,31 @@ def bind_route_offer(page: dict) -> dict:
         and offer["route"] == f'/{page["route"]}/'
         and offer["price_gate_state"] == "PUBLICATION_AUTHORIZED"
         and offer["public_display_authorized"] is True
-        and offer["checkout_authorized"] is False
-        and offer["buyable"] is False
+        # An online purchase needs both flags; one alone is an incoherent record.
+        and type(offer["checkout_authorized"]) is bool
+        and offer["buyable"] is offer["checkout_authorized"]
         and offer["contact"]["channel"] == "whatsapp"
         and price["currency"] == "BRL"
         and type(amount) is int and amount > 0
         and type(days) is int and days > 0
     ):
         raise ValueError(f"invalid authorization or terms for {ref}")
-    reais, centavos = divmod(amount, 100)
-    label = f"R$ {reais:,}".replace(",", ".") + (f",{centavos:02d}" if centavos else "")
+    express = offer.get("express_delivery")
+    if express and not (
+        type(express["amount_cents"]) is int and express["amount_cents"] > amount
+        and type(express["hours"]) is int and express["hours"] > 0
+    ):
+        raise ValueError(f"invalid express delivery terms for {ref}")
+
+    def money(cents):
+        reais, centavos = divmod(cents, 100)
+        return f"R$ {reais:,}".replace(",", ".") + (f",{centavos:02d}" if centavos else "")
+
+    terms = {"{{price}}": money(amount), "{{business_days}}": str(days),
+             "{{starts_at}}": offer["delivery"]["starts_at_pt_br"]}
+    if express:
+        terms |= {"{{express_price}}": money(express["amount_cents"]), "{{express_hours}}": str(express["hours"]),
+                  "{{express_starts_at}}": express["starts_at_pt_br"]}
 
     def bind(value):
         if isinstance(value, dict):
@@ -130,9 +147,10 @@ def bind_route_offer(page: dict) -> dict:
         if isinstance(value, list):
             return [bind(item) for item in value]
         if isinstance(value, str):
-            return (value.replace("{{price}}", label)
-                    .replace("{{business_days}}", str(days))
-                    .replace("{{starts_at}}", offer["delivery"]["starts_at_pt_br"]))
+            for name, text in terms.items():
+                value = value.replace(name, text)
+            if "{{" in value:
+                raise ValueError(f"unbound offer term in {ref}: {value!r}")
         return value
 
     return {**bind(page), "public_offer": offer}
@@ -312,7 +330,11 @@ def render_hero(page: dict, document: str) -> str:
         hero_detail_after = hero_detail_before + hero_detail_after
         hero_detail_before = f'<p class="svc-open__lead hero-substance"><strong>{esc(price["headline"])}</strong> {esc(price["terms"])}</p>\n'
         lead_class = "svc-open__lead hero-lead"
-        actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} {offer_contact_attributes(offer)} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
+        if offer["buyable"]:
+            actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-buy" data-cta-position="hero" {attr} data-offer-id="{esc(offer['offer_id'])}" href="#comprar">{esc(hero['buy_cta'])} {arrow}</a>
+<a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} {offer_contact_attributes(offer)} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])}</a>'''
+        else:
+            actions = f'''<a class="button button-primary button-lg" data-cta-id="{esc(page['route'])}-hero-whatsapp" data-cta-position="hero" {attr} {offer_contact_attributes(offer)} href="{esc(whatsapp)}" rel="noopener" target="_blank">{esc(offer['contact']['label_pt_br'])} {arrow}</a>
 <a class="hero-secondary" data-cta-id="{esc(page['route'])}-hero-proposal" data-cta-position="hero" {attr} href="#{esc(contact_id)}">{esc(hero['cta'])}</a>'''
         channels_note = f'''<p class="svc-open__note">Se não usa WhatsApp, <a data-cta-id="{esc(page['route'])}-hero-calm" {calm_attr} href="/#contato">preencha o formulário de contato</a>.</p>'''
     else:
@@ -627,6 +649,8 @@ def render_contact(page: dict, document: str) -> str:
             f'<time datetime="{esc(page["last_material_change"])}">'
             f'{esc(page["last_material_change_label"])}</time>.</p>'
         )
+    prep_for, prep_help = (("o atendimento", "no atendimento") if (page.get("public_offer") or {}).get("buyable")
+                           else ("a proposta", "a preparar a proposta"))
     boundary = esc(contact["boundary"])
     privacy_label = "Política de Privacidade"
     if privacy_label in contact["boundary"]:
@@ -639,7 +663,7 @@ def render_contact(page: dict, document: str) -> str:
     return f'''<section aria-labelledby="contact-title" class="sec sec--dark" data-journey="{esc(page['journey'])}" data-section-archetype="cta_formal" id="{esc(contact_id)}">
 <div class="container"><div class="capture-grid">
 <div><span class="t-kicker">Próximo passo</span><h2 class="t-editorial" id="contact-title">{esc(contact['title'])}</h2><p data-form-value>{esc(contact['intro'])}</p>{render_response_note(page, short=True)}<h3>Fale com a CONFENGE</h3>{channels}{calm}{revision}</div>
-<aside aria-label="Informações para a proposta"><h3>Informações que ajudam a preparar a proposta</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{boundary}</p></aside>
+<aside aria-label="Informações para {prep_for}"><h3>Informações que ajudam {prep_help}</h3><ul>{prep}</ul><p class="contact-note" data-form-boundary>{boundary}</p></aside>
 </div></div>
 </section>'''
 
@@ -690,6 +714,13 @@ def update_structured_faq(document: str, page: dict) -> str:
             if item.get("@type") == "Service" and page.get("public_offer"):
                 item["areaServed"] = {"@type": "Country", "name": "Brasil"}
                 item["serviceType"] = page["hero"]["title"]
+                if page["public_offer"]["buyable"]:
+                    item["offers"] = [
+                        {"@type": "Offer", "name": o["title"], "price": f'{o["amountCents"] / 100:.2f}',
+                         "priceCurrency": "BRL", "availability": "https://schema.org/InStock",
+                         "url": f'https://confenge.com.br/{page["route"]}/#comprar'}
+                        for o in valuation_checkout.load_offer(page["public_offer"])["options"]
+                    ]
     graph = [item for item in graph if item.get("@type") != "FAQPage"]
     graph.append(
         {
@@ -757,13 +788,14 @@ def render_condominium_hub(hub: dict, template: str) -> str:
     sample_section = f'''<section aria-labelledby="amostras-title" class="sec" id="amostras-demonstrativas"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Conteúdo técnico</span><h2 class="t-editorial" id="amostras-title">Critérios e entregas para as decisões do condomínio.</h2><p>Conheça o trabalho desenvolvido em cada frente, os documentos entregues e como eles apoiam a intervenção ou a análise técnica de uma disputa.</p></header><div class="grid-2">{samples}</div></div></section>'''
     hero = hub["hero"]
     attr = tracking_attributes(hub)
+    hero_message = quote(hub["contact"]["whatsapp_message"])
     main = f'''<main id="conteudo">
 {breadcrumbs_html(crumbs)}
-<section aria-labelledby="service-title" class="svc-open" data-section-archetype="hero_split"><div class="container"><div class="svc-open__grid"><div class="svc-open__copy"><p class="eyebrow t-kicker">{esc(hero['eyebrow'])}</p><h1 class="t-service" id="service-title">{esc(hero['title'])}</h1><p class="svc-open__lead">{esc(hero['lead'])}</p><p class="measure">{esc(hero['value'])}</p><div class="svc-open__actions"><a class="button button-primary button-lg" data-cta-id="condominios-hero-proposal" data-cta-position="hero" {attr} href="#contato-condominios">{esc(hero['cta'])} <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="hero-secondary" href="#situacoes-condominio">Escolher pela situação</a></div></div><aside class="aside-note" aria-labelledby="service-signal-title"><h2 id="service-signal-title">{esc(hero['signal_title'])}</h2><dl>{''.join(f'<div><dt>{esc(title)}</dt><dd>{esc(text)}</dd></div>' for title, text in hero['signals'])}</dl></aside></div></div></section>
+<section aria-labelledby="service-title" class="svc-open" data-section-archetype="hero_split"><div class="container"><div class="svc-open__grid"><div class="svc-open__copy"><p class="eyebrow t-kicker">{esc(hero['eyebrow'])}</p><h1 class="t-service" id="service-title">{esc(hero['title'])}</h1><p class="svc-open__lead">{esc(hero['lead'])}</p><p class="measure">{esc(hero['value'])}</p><div class="svc-open__actions"><a class="button button-primary button-lg" data-cta-id="condominios-hero-proposal" data-cta-position="hero" {attr} href="#contato-condominios">{esc(hero['cta'])} <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="button button-secondary" data-cta-id="condominios-hero-whatsapp" data-cta-position="hero" {attr} href="https://wa.me/5548988344559?text={hero_message}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a><a class="hero-secondary" href="#situacoes-condominio">Escolher pela situação</a></div></div><aside class="aside-note" aria-labelledby="service-signal-title"><h2 id="service-signal-title">{esc(hero['signal_title'])}</h2><dl>{''.join(f'<div><dt>{esc(title)}</dt><dd>{esc(text)}</dd></div>' for title, text in hero['signals'])}</dl></aside></div></div></section>
 <section aria-labelledby="situacoes-title" class="sec sec--soft" id="situacoes-condominio"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Três situações de entrada</span><h2 class="t-editorial" id="situacoes-title">Comece pelo que precisa ser decidido no condomínio.</h2><p>O tipo de documento e a participação de síndico, conselho, administradora, advogado ou outros responsáveis dependem da situação. A proposta reúne as atividades necessárias sem obrigar uma sequência artificial de compras.</p></header><ol class="list-ruled">{situations}</ol></div></section>
 {process}
 {continuity}
-<section aria-labelledby="cobertura-title" class="sec" id="atendimento"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Base e atendimento</span><h2 class="t-editorial" id="cobertura-title">Atendimento prioritário na Grande Florianópolis, com escopo confirmado antes da visita.</h2><p>{esc(hub['coverage'])}</p></header></div></section>
+<section aria-labelledby="cobertura-title" class="sec" id="atendimento"><div class="container"><header class="sec-head sec-head--split"><span class="t-kicker">Base e atendimento</span><h2 class="t-editorial" id="cobertura-title">Atendimento em todo o Brasil, com escopo confirmado antes da visita.</h2><p>{esc(hub['coverage'])}</p></header></div></section>
 {sample_section}
 {render_faq(hub['faq'])}
 {render_condominium_contact(hub)}
@@ -774,7 +806,7 @@ def render_condominium_hub(hub: dict, template: str) -> str:
     from scripts.site.search_metadata import normalize_metadata_html
 
     route = f'/{hub["route"]}/'
-    return normalize_metadata_html(sync_text(replace_hub_head(rendered, hub), load_brand(), route), route)
+    return apply_band(normalize_metadata_html(sync_text(replace_hub_head(rendered, hub), load_brand(), route), route), route)
 
 
 def replace_hub_head(document: str, hub: dict) -> str:
@@ -933,11 +965,14 @@ def render_page(page: dict, document: str) -> str:
         if page["route"] == "inspecao-diagnostico-edificacoes"
         else ""
     )
+    offer = page.get("public_offer")
+    buyable = bool(offer and offer["buyable"])
     main_parts = [
             '<main id="conteudo">',
             breadcrumb_html,
             render_hero(page, document),
             route_specific,
+            *([valuation_checkout.render(offer, offer_whatsapp(page, "https://wa.me/5548988344559"))] if buyable else []),
             ordered,
             related_guides,
     ]
@@ -948,6 +983,8 @@ def render_page(page: dict, document: str) -> str:
     if page["route"] == "compatibilizacao-projetos-engenharia":
         new_main = new_main.replace('href="#condicoes-e-limites"', 'href="#proposta-tecnica"')
     rendered = document.replace(old_main, new_main)
+    if buyable:
+        rendered = valuation_checkout.link_assets(rendered)
     if title := page.get("search_title"):
         rendered = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", rendered, count=1)
     if page.get("description"):
@@ -967,7 +1004,7 @@ def render_page(page: dict, document: str) -> str:
     from scripts.site.search_metadata import normalize_metadata_html
 
     route = f'/{page["route"]}/'
-    return normalize_metadata_html(sync_text(rendered, load_brand(), route), route)
+    return apply_band(normalize_metadata_html(sync_text(rendered, load_brand(), route), route), route)
 
 
 def run(write: bool) -> int:

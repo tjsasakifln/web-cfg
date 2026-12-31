@@ -3,7 +3,7 @@ import { monthlyProOffer } from './tool-offers.mjs';
 
 const ENDPOINT = '/api/web/tool-credits';
 const ORDER_KEY = 'confenge-tool-orders-v1';
-const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos7';
+const CREDIT_STYLES = '/assets/css/tool-credits.css?v=creditos8';
 const localWallets = new Map();
 // A page can host a tool wallet and the shared wallet simultaneously. These
 // keys stay in memory and never enter analytics or browser storage.
@@ -186,9 +186,9 @@ function exportNotice(text, { receipt, retry, referral, software } = {}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }));
   if (retry) notice.append(btn('Retomar exportação', retry));
-  if (referral) notice.append(btn('Indique um colega e ganhe 1 crédito', referral));
-  if (software) notice.append(software);
   notice.append(btn('Fechar', () => notice.remove()));
+  if (referral) notice.append(referral);
+  if (software) notice.append(software);
   document.body.append(notice);
 }
 
@@ -238,19 +238,18 @@ export async function printToolResultSnapshot(content, { assertCurrent = () => {
 /** Fail-closed export entitlement UI with consent-aware aggregate referral measurement. */
 export function createToolCredits({ toolId, root = document.body, fetchImpl = fetch, shared = false } = {}) {
   if (!toolId) throw new Error('toolId is required');
-  let config, firebase, auth, account, dialog, init, provisionedUid, opening, renderVersion = 0, pollTimer;
+  let config, firebase, auth, account, dialog, init, provisionedUid, opening, renderVersion = 0, pollTimer, watchedOrder;
   let preferredFlow = 'pix';
   let referralFocusPending = false;
   const referralPanelsTracked = new Set();
   let pendingExport, selectedPackageId;
   referralFirstTouch();
   let defaultReferralKind = 'catalog';
-  if (!shared) {
-    if (toolId === 'modela-memoria') defaultReferralKind = 'modela';
-    else if (toolId === 'cad-editor') defaultReferralKind = 'dwg';
-    else if (toolId.startsWith('bim-')) defaultReferralKind = 'bim';
-    else if (toolId === 'planilhas-engenharia') defaultReferralKind = 'planilhas';
-  }
+  // The invitation opens the same tool the visitor has just used.
+  if (toolId === 'cad-editor') defaultReferralKind = 'dwg';
+  else if (toolId.startsWith('bim-')) defaultReferralKind = 'bim';
+  else if (toolId === 'planilhas-engenharia') defaultReferralKind = 'planilhas';
+  else if (!shared && toolId === 'modela-memoria') defaultReferralKind = 'modela';
   let referralKind = defaultReferralKind;
   const measure = (event, kind, props = {}) => {
     const walletId = !shared && toolId === 'modela-memoria' ? toolId : 'shared-wallet';
@@ -259,6 +258,12 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
   const commerceStep = (step, props = {}) => observe('tool_commerce_step', {
     step, tool_id: shared && toolId === 'modela-memoria' ? 'shared-wallet' : toolId, ...props,
   });
+  const noCreditsMessage = () => {
+    const single = config?.purchasesEnabled && config.packages?.find(pack => pack.credits === 1);
+    return (account?.freeMonthlyLimit > 0 ? 'Suas exportações grátis deste mês já foram usadas.' : 'Você não tem créditos disponíveis.')
+      + (single ? ` Com 1 crédito, por ${BRL.format(single.amountCents / 100)}, você baixa este resultado agora.` : '');
+  };
+  const failure = error => error?.error === 'NO_CREDITS' ? noCreditsMessage() : message(error);
   const packageProps = id => config?.packages?.some(pack => pack.id === id && pack.id === `creditos-${pack.credits}`)
     ? { package_id: id } : {};
   const url = (op, more = '') => `${ENDPOINT}?op=${encodeURIComponent(op)}${more}`;
@@ -286,6 +291,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       await auth.authStateReady?.();
       firebase.onAuthStateChanged(auth, () => {
         clearTimeout(pollTimer);
+        watchedOrder = undefined;
         account = undefined;
         provisionedUid = undefined;
         preferredFlow = 'pix';
@@ -517,16 +523,87 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     layout.append(intro, panel);
     host.append(layout);
   };
+  // The confirmation often happens in another tab or on the phone.
+  const checkEmail = async (remaining = 60) => {
+    clearTimeout(pollTimer);
+    const user = auth?.currentUser;
+    const waiting = () => dialog?.open && user && auth.currentUser === user && dialog.querySelector('[data-await-email]');
+    if (!waiting()) return;
+    try { await user.reload(); } catch { /* try again on the next look */ }
+    if (!waiting()) return;
+    if (user.emailVerified) await render('E-mail confirmado.');
+    else if (remaining > 0) pollTimer = setTimeout(() => checkEmail(remaining - 1), 6000);
+  };
   const verifyView = (host, notice) => {
     const user = auth.currentUser;
     const hasEmail = typeof user?.email === 'string' && user.email.length > 0;
     host.append(el('h2', hasEmail ? 'Confirme seu e-mail' : 'E-mail não confirmado'));
     host.append(el('p', hasEmail
-      ? `Abra a mensagem enviada para ${user.email} e volte aqui.`
+      ? `Abra a mensagem enviada para ${user.email} e toque no link. Esta página continua sozinha. Se não encontrar, confira a caixa de spam.`
       : 'Este provedor não forneceu um e-mail para guardar créditos. Escolha outro método de acesso.'));
     note(host, notice);
+    if (hasEmail) { host.dataset.awaitEmail = ''; clearTimeout(pollTimer); pollTimer = setTimeout(() => checkEmail(), 6000); }
     if (hasEmail) host.append(btn('Já confirmei', () => render()), btn('Reenviar confirmação', async () => { try { await firebase.sendEmailVerification(user); render('Confirmação reenviada.'); } catch (e) { render(message(e)); } }));
     host.append(btn(hasEmail ? 'Sair' : 'Escolher outro método', () => firebase.signOut(auth)));
+  };
+  const invitationFor = kind => {
+    const destination = referralDestinations[kind];
+    const link = new URL(destination.url, 'https://confenge.com.br'); link.searchParams.set('ref', account.referralCode);
+    return { linkText: link.href, text: [
+      destination.pitch,
+      'Você tem 2 exportações grátis por mês depois que confirma o e-mail.',
+      `Abra meu link e teste com os dados do seu próximo trabalho.\n${link.href}`,
+      'Quando você fizer sua primeira exportação, mesmo grátis, eu ganho 1 crédito de cortesia pela indicação.',
+    ].join('\n\n') };
+  };
+  const openShare = (channel, address, report, selectLink) => {
+    const popup = window.open('about:blank', '_blank');
+    if (!popup) {
+      selectLink();
+      report(channel, 'blocked', 'O navegador bloqueou a nova janela. Copie o link abaixo para compartilhar.');
+      return;
+    }
+    try {
+      popup.opener = null;
+      const navigation = popup.document.createElement('a');
+      navigation.href = address;
+      navigation.referrerPolicy = 'no-referrer';
+      popup.document.body.append(navigation);
+      navigation.click();
+      report(channel, 'success', 'Abrimos a opção de compartilhamento em uma nova janela.');
+    } catch {
+      popup.close();
+      selectLink();
+      report(channel, 'failure', 'Não foi possível abrir a nova janela. Copie o link abaixo para compartilhar.');
+    }
+  };
+  // Right after the file is delivered, the invitation is one tap away.
+  const exportInvitation = () => {
+    if (!referralAvailable(config) || account?.blocked || !validReferral(account?.referralCode)) return null;
+    const kind = defaultReferralKind, placement = 'export_notice';
+    const { linkText, text } = invitationFor(kind);
+    const box = el('section'); box.className = 'tool-credits__invite'; box.setAttribute('aria-label', 'Indique e ganhe créditos');
+    const input = el('input'); input.readOnly = true; input.value = linkText; input.hidden = true;
+    input.setAttribute('aria-label', 'Seu link pessoal de indicação');
+    const feedback = el('p'); feedback.setAttribute('role', 'status'); feedback.hidden = true;
+    const selectLink = () => { input.hidden = false; input.focus(); input.select?.(); };
+    const report = (channel, outcome, status) => {
+      feedback.hidden = false; feedback.textContent = status;
+      measure('tool_referral_action', kind, { share_channel: channel, action_outcome: outcome, placement });
+    };
+    const send = btn('Enviar pelo WhatsApp', () => openShare('whatsapp', `https://wa.me/?text=${encodeURIComponent(text)}`, report, selectLink));
+    send.className = 'tool-credits__invite-send';
+    const rules = btn('Ver regras e outras opções', () => openReferral());
+    rules.className = 'tool-credits__invite-rules';
+    box.append(el('strong', 'Indique um colega e ganhe 1 crédito'),
+      el('p', 'A conta nova já vem com 2 exportações grátis por mês. Você recebe 1 crédito quando ela confirmar o e-mail e fizer a primeira exportação, mesmo grátis. Até 5 por mês.'),
+      send,
+      btn('Copiar meu link', async () => {
+        try { await navigator.clipboard.writeText(linkText); report('copy', 'success', 'Link copiado. Cole na conversa com seu colega.'); }
+        catch { selectLink(); report('copy', 'failure', 'O link está selecionado para você copiar.'); }
+      }), rules, input, feedback);
+    measure('tool_referral_panel_view', kind, { placement });
+    return box;
   };
   const shareView = host => {
     if (!referralAvailable(config) || account?.blocked || !validReferral(account?.referralCode)) return;
@@ -537,40 +614,13 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     section.append(title,
       el('p', 'Seu convite abre a página “' + destination.title + '”. Você recebe 1 crédito de cortesia quando a nova conta indicada confirmar o e-mail e fizer a primeira exportação, mesmo de cortesia. Até 5 créditos por mês.'),
       el('p', 'O primeiro link de indicação válido aberto nesse navegador fica atribuído por 30 dias e precisa estar ativo ao confirmar a nova conta. A indicação vale para contas novas com e-mail diferente do indicador. Se essa primeira exportação usou crédito comprado, o estorno do pagamento cancela a cortesia conforme os termos.'));
-    const link = new URL(destination.url, 'https://confenge.com.br'); link.searchParams.set('ref', account.referralCode);
-    const linkText = link.href;
-    const text = [
-      destination.pitch,
-      'Você tem 2 exportações grátis por mês depois que confirma o e-mail.',
-      `Abra meu link e teste com os dados do seu próximo trabalho.\n${linkText}`,
-      'Quando você fizer sua primeira exportação, mesmo grátis, eu ganho 1 crédito de cortesia pela indicação.',
-    ].join('\n\n');
+    const { linkText, text } = invitationFor(kind);
     const input = el('input'); input.readOnly = true; input.value = linkText; input.setAttribute('aria-label', 'Seu link pessoal de indicação');
     const invitation = el('textarea'); invitation.readOnly = true; invitation.value = text; invitation.rows = 6;
     invitation.setAttribute('aria-label', 'Mensagem do convite'); invitation.hidden = true;
     const feedback = el('p'); feedback.className = 'tool-credits__notice'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite'); feedback.hidden = true;
     const report = (channel, outcome, status) => { feedback.hidden = false; feedback.textContent = status; measure('tool_referral_action', kind, { share_channel: channel, action_outcome: outcome }); };
-    const external = (channel, destination) => {
-      const popup = window.open('about:blank', '_blank');
-      if (!popup) {
-        input.focus(); input.select();
-        report(channel, 'blocked', 'O navegador bloqueou a nova janela. Copie o link abaixo para compartilhar.');
-        return;
-      }
-      try {
-        popup.opener = null;
-        const navigation = popup.document.createElement('a');
-        navigation.href = destination;
-        navigation.referrerPolicy = 'no-referrer';
-        popup.document.body.append(navigation);
-        navigation.click();
-        report(channel, 'success', 'Abrimos a opção de compartilhamento em uma nova janela.');
-      } catch {
-        popup.close();
-        input.focus(); input.select();
-        report(channel, 'failure', 'Não foi possível abrir a nova janela. Copie o link abaixo para compartilhar.');
-      }
-    };
+    const external = (channel, address) => openShare(channel, address, report, () => { input.focus(); input.select(); });
     const copy = (label, field, success, failure) => btn(label, async () => {
       try { await navigator.clipboard.writeText(field.value); report('copy', 'success', success); }
       catch { field.hidden = false; field.focus(); field.select(); report('copy', 'failure', failure); }
@@ -608,15 +658,19 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     summary.append(el('strong', balance));
     if (courtesy) summary.append(el('span', `${courtesy} de cortesia`));
     if (Number.isInteger(account?.freeMonthlyLimit) && Number.isFinite(account?.freeResetsAt)) summary.append(el('p', `Cortesias do mês: ${free} de ${account.freeMonthlyLimit}. Renovam em ${new Date(account.freeResetsAt).toLocaleDateString('pt-BR')}.`));
+    // Someone waiting for a file needs the price next, not a tour of the balance.
+    const buying = Boolean(pendingExport) && amount < 1;
+    if (buying && (!notice || notice === 'Conta acessada.' || notice === 'E-mail confirmado.')) notice = noCreditsMessage();
     if(experimental) summary.append(el('p','Você pode ter uma exportação gratuita experimental nesta ferramenta, nos formatos elegíveis. Confira ao exportar.'));
     else if(account?.experimental?.available) summary.append(el('p','Há uma exportação experimental disponível apenas em ferramentas básicas elegíveis.'));
-    if (config.sharedExportsEnabled) summary.append(el('p', 'Use o mesmo saldo em qualquer ferramenta com exportação por créditos.'));
+    if (config.sharedExportsEnabled && !buying) summary.append(el('p', 'Use o mesmo saldo em qualquer ferramenta com exportação por créditos.'));
     if (account?.subscriptionCredits) summary.append(el('p', account.subscriptionCredits + ' créditos Pro, válidos até ' +
       new Date(account.subscriptionExpiresAt).toLocaleDateString('pt-BR')));
     if(account?.futureSubscriptionCredits) summary.append(el('p',account.futureSubscriptionCredits+' créditos Pro reservados para o ciclo que começa em '+new Date(account.futureSubscriptionStartsAt).toLocaleDateString('pt-BR')));
-    summary.append(el('p', (account?.paid || 0) + ' créditos comprados, sem vencimento.'));
+    if (!buying) summary.append(el('p', account?.paid === 1 ? '1 crédito comprado, sem vencimento.' : (account?.paid || 0) + ' créditos comprados, sem vencimento.'));
     host.append(summary);
     note(host, notice);
+    let plan;
     const pro = monthlyProOffer(config);
     if (pro || account?.subscription) {
       const section = el('section'); section.append(el('h3', 'Confenge Pro'));
@@ -666,7 +720,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
           action('subscription',{method:'POST',body:JSON.stringify({offerId:pro.id,termsVersion:pro.termsVersion,termsHash:pro.termsHash,accepted:true})});
         }));
       }
-      section.append(feedback); host.append(section);
+      section.append(feedback); plan = section;
     }
     if (pendingExport && (!pendingExport.uid || pendingExport.uid === auth.currentUser?.uid)) {
       pendingExport.uid ||= auth.currentUser?.uid;
@@ -674,21 +728,26 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       resume.className = 'tool-credits__resume';
       resume.append(el('h3', 'Concluir sua exportação'), el('p', amount > 0
         ? 'O resultado preparado continua nesta página. Confirme abaixo para baixar o arquivo.'
-        : 'O resultado preparado continua nesta página. Após a confirmação do pagamento, conclua a exportação aqui.'));
-      const continueExport = btn(account?.subscriptionCredits ? 'Concluir exportação com 1 crédito Pro' : experimental ? 'Concluir exportação gratuita' : account?.freeAvailable ? 'Concluir exportação grátis' : 'Concluir exportação por 1 crédito', async () => {
+        : 'O resultado preparado continua nesta página. Escolha um pacote abaixo; quando o pagamento for confirmado, este botão libera o arquivo.'));
+      const [resumeLabel, consented] = account?.freeAvailable ? ['Concluir exportação grátis', ['free']]
+        : account?.subscriptionCredits ? ['Concluir exportação com 1 crédito Pro', ['subscription']]
+          : experimental ? ['Concluir exportação gratuita', ['experiment', 'free']] : ['Concluir exportação por 1 crédito', ['promo', 'paid']];
+      const continueExport = btn(resumeLabel, async () => {
         const pending = pendingExport;
         const user = auth.currentUser;
         if (!pending || pending.uid !== user?.uid) return;
         // Returning to the result is a separate, explicit action. Neither
         // login nor a confirmed payment authorizes a debit or a download.
         dialog.close();
-        try { await pending.resume(user); } catch { /* the export path displays its own recovery state */ }
+        try { await pending.resume(user, consented); } catch { /* the export path displays its own recovery state */ }
       });
       continueExport.dataset.resumeExport = '';
       continueExport.disabled = amount < 1 || account?.blocked || config.exportsPaused === true;
       resume.append(continueExport);
       host.append(resume);
     }
+    // With a file waiting, a single credit comes before the monthly plan.
+    if (plan && !pendingExport) host.append(plan);
     const section = el('section'); section.append(el('h3', config.checkoutEnabled ? 'Comprar créditos' : 'Comprar por Pix'));
     if (account?.blocked) section.append(el('p', 'Sua conta está em análise. Fale com a CONFENGE pelo contato nos termos.'));
     else if (!config.purchasesEnabled) section.append(el('p', 'As compras ainda não estão disponíveis.'));
@@ -701,10 +760,12 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
           paymentMethod.append(option);
         }
         paymentMethod.value = preferredFlow;
-        paymentMethod.onchange = () => { preferredFlow = paymentMethod.value; };
+        const checkoutHint = el('p', 'Na página de pagamento do Mercado Pago, você verá as opções disponíveis para sua compra.');
+        checkoutHint.hidden = paymentMethod.value !== 'checkout';
+        paymentMethod.onchange = () => { preferredFlow = paymentMethod.value; checkoutHint.hidden = preferredFlow !== 'checkout'; };
         const label = el('label', 'Forma de pagamento');
         label.append(paymentMethod);
-        section.append(label, el('p', 'Na página de pagamento do Mercado Pago, você verá as opções disponíveis para sua compra.'));
+        section.append(label, checkoutHint);
       }
       if (validReferral(account?.referralCode)) {
         // The free path to more exports sits beside the purchase, not below it.
@@ -718,22 +779,32 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       accepted.type = 'checkbox';
       termsLabel.append(accepted, ' Li e aceito os termos aplicáveis.');
       cards.className = 'tool-credits__packs';
+      const termsNotice = el('p'); termsNotice.className = 'tool-credits__notice'; termsNotice.setAttribute('role', 'alert'); termsNotice.hidden = true;
+      accepted.onchange = () => { if (accepted.checked) termsNotice.hidden = true; };
       const selected = config.packages?.find(pack => pack.id === selectedPackageId);
       if (selected) section.append(el('p', `Pacote escolhido: ${selected.credits} crédito${selected.credits === 1 ? '' : 's'} por ${BRL.format(selected.amountCents / 100)}. Confira a forma de pagamento e os termos antes de comprar.`));
       for (const pack of config.packages || []) {
         const unit = BRL.format(pack.amountCents / pack.credits / 100);
         const quantity = `${pack.credits} crédito${pack.credits === 1 ? '' : 's'}`;
         const price = BRL.format(pack.amountCents / 100);
-        const choice = btn('', () => createOrder(pack.id, accepted.checked, paymentMethod.value || 'pix'));
+        const choice = btn('', () => {
+          if (accepted.checked) return createOrder(pack.id, paymentMethod.value || 'pix');
+          // Keep the visitor where they are: only the missing step is pointed out.
+          selectedPackageId = pack.id;
+          termsNotice.hidden = false;
+          termsNotice.textContent = `Confirme que leu os termos e escolha de novo o pacote de ${quantity}.`;
+          termsLabel.scrollIntoView?.({ block: 'center' });
+          accepted.focus({ preventScroll: true });
+        });
         choice.dataset.packageId = pack.id;
         choice.setAttribute('aria-label', `Comprar ${quantity} por ${price}. ${unit} por crédito.`);
         choice.append(el('span', quantity), el('strong', price), el('small', `${unit} por crédito`));
         if (pack.id === selectedPackageId) choice.append(el('small', 'Pacote escolhido'));
         cards.append(choice);
       }
-      section.append(termsLabel, cards);
+      section.append(termsLabel, termsNotice, cards);
     }
-    host.append(section); const legal = el('p'); const terms = el('a', 'Termos de uso'); terms.href = '/termos-de-uso/#creditos-ferramentas'; const privacy = el('a', 'Política de privacidade'); privacy.href = '/privacidade/'; legal.append('Consulte os ', terms, ' e a ', privacy, '. Créditos comprados não expiram.'); host.append(legal); shareView(host);
+    host.append(section); if (plan && pendingExport) host.append(plan); const legal = el('p'); const terms = el('a', 'Termos de uso'); terms.href = '/termos-de-uso/#creditos-ferramentas'; const privacy = el('a', 'Política de privacidade'); privacy.href = '/privacidade/'; legal.append('Consulte os ', terms, ' e a ', privacy, '. Créditos comprados não expiram.'); host.append(legal); shareView(host);
     const previous = [...(account?.recentOrders || []), ...Object.values(getStore(orderKey())).filter(item => item?.id)].filter((item, index, all) => all.findIndex(x => x.id === item.id) === index);
     if (previous.length) { const recent = el('section'); recent.append(el('h3', 'Pagamentos recentes')); for (const item of previous) recent.append(btn(`Consultar pedido ${item.id}`, () => checkOrder(item.id))); host.append(recent); } host.append(btn('Sair', () => firebase.signOut(auth)));
   };
@@ -742,6 +813,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     const host = dialog.querySelector('.tool-credits__content');
     preserveDialogFocus(host);
     host.replaceChildren();
+    delete host.dataset.awaitEmail;
     const user = auth?.currentUser;
     dialog.classList?.toggle?.('tool-credits--auth', !user);
     const version = ++renderVersion;
@@ -749,9 +821,10 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     if (!user.emailVerified) return verifyView(host, notice);
     try { await refresh(); } catch (error) { notice = message(error); } if (version !== renderVersion) return; accountView(host, notice);
   };
-  const createOrder = async (packageId, accepted, paymentFlow) => {
+  const createOrder = async (packageId, paymentFlow) => {
     selectedPackageId = packageId;
-    if (!accepted) return render('Confirme que leu os termos para continuar.');
+    // The new purchase replaces the code on screen, so stop following the old one.
+    clearTimeout(pollTimer); watchedOrder = undefined;
     const key = orderKey(), store = getStore(key);
     const attempt = `${config.termsVersion}:${paymentFlow}:${packageId}`;
     const requestId = store.creating?.[attempt] || makeId();
@@ -770,15 +843,63 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       }
     } catch (e) { if (key === orderKey()) render(`${message(e)} Você pode tentar novamente; a identificação do pedido será preservada.`); }
   };
-  const checkOrder = async (id, remaining = 15) => {
+  // Paying takes a visitor to the bank app and back. Keep watching for about
+  // ten minutes, and look again as soon as this page is visible.
+  const PAYMENT_CHECKS = 50;
+  const checking = new Set();
+  const watchOrder = (order, remaining) => {
+    clearTimeout(pollTimer);
+    watchedOrder = { id: order.id, remaining };
+    if (remaining > 0) pollTimer = setTimeout(() => checkOrder(order.id, remaining - 1, true), remaining > PAYMENT_CHECKS - 15 ? 8000 : 14000);
+  };
+  const checkOrder = async (id, remaining = PAYMENT_CHECKS, quiet = false) => {
+    if (quiet && checking.has(id)) return;
+    checking.add(id);
     const key = orderKey();
+    const superseded = () => key !== orderKey() || (quiet && watchedOrder?.id !== id);
     try {
       const order = await api('order', {}, `&id=${encodeURIComponent(id)}`);
-      if (key === orderKey() && dialog?.open) { saveOrder(order); showOrder(order, remaining); }
-    } catch (e) { if (key === orderKey() && dialog?.open) render(message(e)); }
+      if (superseded()) return;
+      saveOrder(order);
+      if (!dialog?.open) {
+        // The visitor closed the window and paid: bring the confirmation back.
+        if (order.status !== 'paid') return watchOrder(order, remaining);
+        dialog.showModal();
+      }
+      // While nothing changed, leave the code, the scroll and the choices alone.
+      const shown = dialog.querySelector('.tool-credits__payment');
+      if (quiet && shown?.dataset.orderId === order.id && shown.dataset.orderStatus === order.status) watchOrder(order, remaining);
+      else await showOrder(order, remaining);
+    } catch (e) {
+      if (superseded()) return;
+      // A dropped connection must not take the Pix code off the screen.
+      if (quiet) watchOrder({ id }, remaining);
+      else if (dialog?.open) render(message(e));
+    } finally { checking.delete(id); }
   };
-  const showOrder = async (order, remaining = 15) => {
+  // A payment left halfway comes back to the top of the window, ahead of the packages.
+  const resumeOrder = async () => {
+    const key = orderKey(), version = renderVersion;
+    const id = watchedOrder?.id || Object.values(getStore(key))
+      .filter(item => item?.id && ['creating', 'pending'].includes(item.status)).sort((a, b) => b.at - a.at)[0]?.id;
+    if (!id) return;
+    try {
+      const order = await api('order', {}, `&id=${encodeURIComponent(id)}`);
+      if (key !== orderKey() || version !== renderVersion || !dialog?.open) return;
+      if (['failed', 'reversed'].includes(order.status)) { dropOrder(id); watchedOrder = undefined; return; }
+      await showOrder(order, PAYMENT_CHECKS, 'Você tem um pagamento em andamento.');
+    } catch { /* The order stays listed under recent payments. */ }
+  };
+  document.addEventListener?.('visibilitychange', () => {
+    if (document.hidden) return;
+    if (watchedOrder) {
+      clearTimeout(pollTimer);
+      void checkOrder(watchedOrder.id, PAYMENT_CHECKS, true);
+    } else if (dialog?.open && dialog.querySelector('[data-await-email]')) void checkEmail();
+  });
+  const showOrder = async (order, remaining = PAYMENT_CHECKS, waiting = 'Aguardando o pagamento.') => {
     clearTimeout(pollTimer);
+    watchedOrder = undefined;
     const key = orderKey();
     if (['paid', 'failed', 'review', 'reversed'].includes(order.status)) {
       const measurementKey = `${key}:${order.id}`;
@@ -788,16 +909,25 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
           ...(['pix', 'checkout'].includes(order.paymentFlow) ? { payment_flow: order.paymentFlow } : {}) });
       }
       dropOrder(order.id);
-      const shown = await render(order.status === 'paid' ? 'Pagamento confirmado. Seus créditos foram atualizados.' : order.status === 'review' ? 'Pedido em análise. Consulte os termos para falar com a CONFENGE.' : order.status === 'reversed' ? 'Pagamento estornado.' : 'Não foi possível concluir este pagamento.');
+      const rendering = render(order.status === 'paid' ? (pendingExport ? 'Pagamento confirmado. Seu arquivo está pronto: conclua a exportação abaixo.' : 'Pagamento confirmado. Seus créditos foram atualizados.') : order.status === 'review' ? 'Pedido em análise. Consulte os termos para falar com a CONFENGE.' : order.status === 'reversed' ? 'Pagamento estornado.' : 'Não foi possível concluir este pagamento.');
+      const version = renderVersion, shown = await rendering;
+      if (version !== renderVersion) return shown;
       const invite = order.status === 'paid' && key === orderKey() && softwareInvite(toolId, 'receipt');
       if (invite) dialog?.querySelector('.tool-credits__content')?.append(invite);
+      if (order.status === 'paid' && pendingExport) {
+        const resume = dialog?.querySelector('[data-resume-export]');
+        resume?.scrollIntoView?.({ block: 'center' });
+        resume?.focus?.({ preventScroll: true });
+      }
       return shown;
     }
     const checkout = order.paymentFlow === 'checkout';
-    await render(order.status === 'creating' ? 'Preparando o pagamento.' : 'Aguardando o pagamento.');
-    if (!dialog?.open || key !== orderKey()) return;
+    await render(order.status === 'creating' ? 'Preparando o pagamento.' : waiting);
+    if (key !== orderKey()) return;
+    if (!dialog?.open) return watchOrder(order, remaining);
     const host = dialog.querySelector('.tool-credits__content'), section = el('section');
     section.className = 'tool-credits__payment';
+    section.dataset.orderId = order.id; section.dataset.orderStatus = order.status;
     section.append(el('h3', checkout ? 'Pague no Mercado Pago' : 'Pague por Pix'));
     if (order.qrImage) {
       const img = el('img'); img.src = `data:image/png;base64,${order.qrImage}`; img.alt = 'QR Code Pix'; section.append(img);
@@ -810,11 +940,12 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       section.append(btn(checkout ? 'Abrir pagamento no Mercado Pago' : 'Abrir Pix no Mercado Pago',
         () => window.open(order.checkoutUrl, '_blank', 'noopener,noreferrer')));
     }
-    section.append(btn('Atualizar pagamento', () => checkOrder(order.id)));
+    section.append(el('p', 'Depois de pagar, volte a esta página: o saldo se atualiza sozinho.'),
+      btn('Atualizar pagamento', () => checkOrder(order.id)));
     host.prepend(section);
-    if (remaining > 0) pollTimer = setTimeout(() => checkOrder(order.id, remaining - 1), 8000);
+    watchOrder(order, remaining);
   };
-  const ensure = () => { if (dialog) return; loadStyles(); dialog = el('dialog'); dialog.className = 'tool-credits'; dialog.setAttribute('aria-label', 'Créditos CONFENGE'); const close = btn('×', () => dialog.close()); close.className = 'tool-credits__close'; close.setAttribute('aria-label', 'Fechar'); const content = el('div'); content.className = 'tool-credits__content'; dialog.append(close, content); dialog.addEventListener('close', () => clearTimeout(pollTimer)); dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); root.append(dialog); };
+  const ensure = () => { if (dialog) return; loadStyles(); dialog = el('dialog'); dialog.className = 'tool-credits'; dialog.setAttribute('aria-label', 'Créditos CONFENGE'); const close = btn('×', () => dialog.close()); close.className = 'tool-credits__close'; close.setAttribute('aria-label', 'Fechar'); const content = el('div'); content.className = 'tool-credits__content'; dialog.append(close, content); dialog.addEventListener('close', () => { clearTimeout(pollTimer); if (watchedOrder) watchOrder(watchedOrder, watchedOrder.remaining); }); dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); root.append(dialog); };
   const open = async options => {
     if (opening) return opening;
     opening = (async () => {
@@ -827,7 +958,9 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
         commerceStep('wallet_view');
         if (!auth.currentUser) commerceStep('auth_required');
       }
+      const forReferral = referralFocusPending;
       await render(typeof notice === 'string' ? notice : undefined);
+      if (auth.currentUser && !forReferral) void resumeOrder();
       return true;
     })();
     try { return await opening; } finally { opening = undefined; }
@@ -841,7 +974,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
   const attempts = new Map();
   const confirmations = new Map();
   const preparedResults = new WeakMap();
-  async function confirmExport(input,user) {
+  async function confirmExport(input,user,consented) {
     const key='cfg-export-consent:'+user.uid+':'+input.requestId;
     let saved=confirmations.get(key);
     try{saved ||=sessionStorage.getItem(key);}catch{}
@@ -851,7 +984,8 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       subscription:'1 crédito Pro do ciclo pago',promo:'1 crédito promocional',paid:'1 crédito comprado, sem vencimento'};
     if(!descriptions[quote.bucket]||quote.credits!==1||typeof quote.token!=='string')throw new Error('Não foi possível confirmar o tipo de crédito.');
     requireUser(user);
-    if(!quote.recovery&&!window.confirm('Autorizar esta exportação usando '+descriptions[quote.bucket]+'?'))return null;
+    // The resume button already named this kind of credit: that click is the consent.
+    if(!quote.recovery&&!consented?.includes(quote.bucket)&&!window.confirm('Autorizar esta exportação usando '+descriptions[quote.bucket]+'?'))return null;
     confirmations.set(key,quote.token);
     try{sessionStorage.setItem(key,quote.token);}catch{}
     return quote.token;
@@ -862,7 +996,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
     confirmations.delete(key);try{sessionStorage.removeItem(key);}catch{}
   }
   let exporting = false, interrupted;
-  async function deliverLocal(result, expectedUser = auth?.currentUser) {
+  async function deliverLocal(result, expectedUser = auth?.currentUser, consented) {
     if (exporting) return false;
     if (interrupted && interrupted.result !== result) {
       exportNotice('Há uma emissão pendente nesta página. Retome-a antes de exportar outro resultado.',
@@ -922,7 +1056,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       checkCurrent();
       stage = 'request';
       if(config.exportAuthorization) {
-        const authorization=await confirmExport(input,user);
+        const authorization=await confirmExport(input,user,consented);
         if(!authorization)return false;
         input.authorization=authorization;
       }
@@ -946,9 +1080,9 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       attempts.delete(key);
       forgetConsent(user,requestId);
       try { sessionStorage.removeItem(key); } catch { /* storage is optional */ }
-      exportNotice('Exportação autorizada. O comprovante identifica este resultado.', {
+      exportNotice('Pronto! Seu arquivo foi exportado.', {
         receipt,
-        ...(referralAvailable(config) ? { referral: () => openReferral() } : {}),
+        referral: exportInvitation(),
         software: softwareInvite(toolId, 'export'),
       });
       return true;
@@ -966,12 +1100,12 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
       }
       if(['EXPORT_CONFIRMATION_CHANGED','EXPORT_CONFIRMATION_REQUIRED'].includes(error.error)) {
         forgetConsent(expectedUser||auth?.currentUser,requestId);
-        if(ownerUid===auth?.currentUser?.uid)pendingExport={uid:ownerUid,resume:user=>deliverLocal(result,user)};
+        if(ownerUid===auth?.currentUser?.uid)pendingExport={uid:ownerUid,resume:(user,consented)=>deliverLocal(result,user,consented)};
         exportNotice('O saldo ou a validade do benefício mudou. Confirme novamente a exportação.',{retry:()=>deliverLocal(result)});
         return false;
       }
       if (['AUTH_REQUIRED', 'EMAIL_UNVERIFIED', 'NO_CREDITS'].includes(error.error)) {
-        if (!ownerUid || ownerUid === auth.currentUser?.uid) pendingExport = { uid: ownerUid, resume: user => deliverLocal(result, user) };
+        if (!ownerUid || ownerUid === auth.currentUser?.uid) pendingExport = { uid: ownerUid, resume: (user, consented) => deliverLocal(result, user, consented) };
         if (error.error === 'NO_CREDITS') commerceStep('credits_required');
       } else commerceStep('export_failed', { failure_reason: exportFailureReason(error, stage) });
       if (started && (!error.status || error.status >= 500 || error.error === 'ACCOUNT_CHANGED')) {
@@ -990,28 +1124,28 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
         attempts.delete(key);
         try { sessionStorage.removeItem(key); } catch { /* storage is optional */ }
       }
-      try { if (await open(message(error))) return false; } catch { /* also show failures before login */ }
+      try { if (await open(failure(error))) return false; } catch { /* also show failures before login */ }
       exportNotice('Não foi possível autorizar a exportação. Tente novamente no mesmo resultado.');
       return false;
     } finally { exporting = false; }
   }
 
   async function exportReport({ payload, requestId = makeId(), deliver } = {}, expectedUser = auth?.currentUser,
-    preparedBody = JSON.stringify({ toolId, requestId, payload })) {
+    preparedBody = JSON.stringify({ toolId, requestId, payload }), consented) {
     if (!await ready()) return null;
     const user = expectedUser || auth.currentUser;
     const ownerUid = user?.uid;
     let started = false, stage = 'request';
-    const resume = nextUser => {
+    const resume = (nextUser, agreed) => {
       if (ownerUid && nextUser?.uid !== ownerUid) { exportNotice(message({error:'ACCOUNT_CHANGED'})); return false; }
-      return exportReport({ payload, requestId, deliver }, nextUser, preparedBody);
+      return exportReport({ payload, requestId, deliver }, nextUser, preparedBody, agreed);
     };
     try {
       requireUser(user);
       await provision(user);
       let body=preparedBody;
       if(config.exportAuthorization) {
-        const input=JSON.parse(preparedBody),authorization=await confirmExport(input,user);
+        const input=JSON.parse(preparedBody),authorization=await confirmExport(input,user,consented);
         if(!authorization)return null;
         body=JSON.stringify({...input,authorization});
       }
@@ -1051,7 +1185,7 @@ export function createToolCredits({ toolId, root = document.body, fetchImpl = fe
         } else exportNotice(message(error));
         throw error;
       }
-      try { await open(message(error)); } catch {}
+      try { await open(failure(error)); } catch {}
       throw error;
     }
   }

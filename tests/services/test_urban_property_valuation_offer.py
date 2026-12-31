@@ -26,15 +26,21 @@ def json_file(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-def test_offer_authorization_is_exact_route_and_does_not_activate_checkout():
+def test_offer_authorization_is_exact_route_and_matches_the_checkout_offer():
     record = json_file("data/commercial/urban-property-valuation-public-price.v1.json")
     assert record["route"] == ROUTE
     assert record["public_display_authorized"] is True
-    for field in ("checkout_authorized", "buyable", "margin_validated"):
-        assert record[field] is False
+    assert record["checkout_authorized"] is True and record["buyable"] is True
+    assert record["margin_validated"] is False
+    checkout = json_file("data/commercial/urban-property-valuation-checkout.v1.json")
+    assert [o["amountCents"] for o in checkout["options"]] == [89900, 179800]
+    assert checkout["authorization"]["checkout"] is True and checkout["authorization"]["marginValidated"] is False
     assert record["published_price"]["amount_cents"] == 89900
     assert record["published_price"]["currency"] == "BRL"
     assert record["delivery"]["business_days"] == 10
+    express = record["express_delivery"]
+    assert express["amount_cents"] == 2 * record["published_price"]["amount_cents"] == 179800
+    assert express["hours"] == 24
     assert (ROOT / record["founder_decision"]["record"]).is_file()
     registry = json_file("data/organic/public-family-registry.json")
     family = next(f for f in registry["families"] if ROUTE in f["match"].get("routes", []))
@@ -45,21 +51,27 @@ def test_offer_authorization_is_exact_route_and_does_not_activate_checkout():
     assert offer["sla_window"]["public_days"] is None
 
 
-def test_first_fold_terms_and_both_primary_agenda_links():
+def test_first_fold_terms_purchase_and_contact_links():
     landing = page(ROUTE)
     hero = landing.split('class="svc-open"', 1)[1].split("</section>", 1)[0]
     visible = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", hero)))
-    for phrase in ("R$ 899 por imóvel", "laudo e ART incluídos", "10 dias úteis", "todo o Brasil",
-                   "disponibilidade da agenda pelo WhatsApp", "documentos necessários"):
+    for phrase in ("R$ 899 por imóvel", "laudo e ART incluídos", "10 dias úteis", "24 horas após documentos completos e vistoria, se necessária, por R$ 1.798", "todo o Brasil",
+                   "Comprar o laudo online", "documentos necessários", "Conferimos cada envio em até um dia útil"):
         assert phrase in visible, phrase
     assert "R$ 599" not in landing
-    assert "{{price}}" not in landing and "{{business_days}}" not in landing
+    assert "{{" not in landing
+    # A página diz quando a contagem começa: a regra geral no topo, a regra
+    # das 24 horas por inteiro uma vez e a resposta da dúvida em outras palavras.
+    assert "O prazo começa na data de início confirmada" in visible
+    assert "A contagem começa quando eles estão completos e a vistoria, se for necessária, já foi feita" in landing
     assert "O prazo começa na data de início confirmada, após o recebimento dos documentos necessários." in landing
-    assert not re.search(r"a partir de R\$|ART quando aplicável ao ato|comprar agora|pagar agora", landing, re.I)
+    assert not re.search(r"a partir de R\$|ART quando aplicável ao ato", landing, re.I)
     contact = landing.split('id="contato-avaliacao-imoveis-urbanos"', 1)[1]
+    assert re.search(r'<a\b[^>]*class="button button-primary[^>]*href="#comprar"', hero)
+    assert landing.count('id="comprar"') == 1 and 'id="vc-form"' in landing
     for section in (hero, contact):
-        primary = re.search(r'<a\b[^>]*class="button button-primary[^>]*href="([^"]+)"', section)
-        href = urlsplit(html.unescape(primary.group(1)))
+        link = re.search(r'href="(https://wa\.me/5548988344559[^"]+)"', section)
+        href = urlsplit(html.unescape(link.group(1)))
         assert (href.scheme, href.netloc, href.path) == ("https", "wa.me", "/5548988344559")
         message = parse_qs(href.query)["text"][0]
         assert SITE + ROUTE in message and all(q in message for q in ("Tipo de imóvel:", "Município/UF:", "Finalidade:"))

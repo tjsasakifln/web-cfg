@@ -3,7 +3,7 @@
   "campaign": "CONFENGE-FORTUNE-CONVERSION-SEO-01",
   "content_library_by_disposition": {
     "noindex": 30,
-    "manter": 200,
+    "manter": 211,
     "consolidar": 3
   },
   "generic_boilerplate_stripped_pages": 116,
@@ -2850,6 +2850,94 @@
       "classification": "guia_pratico",
       "disposition": "manter",
       "reason": "As built tem 12,1 mil buscas mensais no Ubersuggest Brasil com dificuldade 11 e 'projeto as built', 880 com dificuldade 12. Entrega o que especificar, a conta do erro de medição e a conferência no recebimento, e leva ao levantamento do construído."
+    },
+    {
+      "slug": "steel-frame",
+      "path": "/conteudos/steel-frame/",
+      "title": "Steel frame: preço por m² e alvenaria comparados",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Steel frame tem 40,5 mil buscas mensais no Ubersuggest Brasil e casa steel frame, 9,9 mil. Abre a conta do m² com o CUB de novembro de 2026, mostra por que os estudos divergem e leva ao projeto estrutural residencial."
+    },
+    {
+      "slug": "alvenaria-estrutural",
+      "path": "/conteudos/alvenaria-estrutural/",
+      "title": "Alvenaria estrutural: o que não se pode cortar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Bloco estrutural tem 12,1 mil buscas mensais no Ubersuggest Brasil e alvenaria estrutural, 5,4 mil. Mostra como reconhecer a parede, as classes de bloco e a conta da carga ao abrir um vão, e leva à verificação e ao projeto de reforço."
+    },
+    {
+      "slug": "planta-de-casa",
+      "path": "/conteudos/planta-de-casa/",
+      "title": "Planta de casa: modelos de 2 e 3 quartos por lote",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Planta de casa e planta de casas somam de 50 a 60 mil buscas mensais no Ubersuggest Brasil; planta baixa tem 27,1 mil e planta de casa com 3 quartos, 14,8 mil. Mostra plantas do próprio site com áreas por cômodo, resolve a conta do lote e leva ao projeto a partir de um modelo."
+    },
+    {
+      "slug": "retrofit-predial",
+      "path": "/conteudos/retrofit-predial/",
+      "title": "Retrofit predial: o que é e o que checar antes",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Retrofit tem 18,1 mil buscas mensais no Ubersuggest Brasil. Responde o que é e a diferença para reforma, mostra a conta de carga na mudança de escritório para apartamento e a lista do que investigar antes de comprar, e leva ao diagnóstico do edifício."
+    },
+    {
+      "slug": "nr-12-maquinas-e-equipamentos",
+      "path": "/conteudos/nr-12-maquinas-e-equipamentos/",
+      "title": "NR-12: o que é, o que exige e checklist de máquina",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR 12 tem 49,5 mil buscas mensais no Ubersuggest Brasil e 'nr 12 o que é', 6,6 mil. Os líderes explicam a norma em termos gerais; este guia aplica 12 conferências com item da norma a uma máquina concreta e leva o resultado ao inventário e ao plano de ação do PGR."
+    },
+    {
+      "slug": "nr-10-instalacoes-eletricas",
+      "path": "/conteudos/nr-10-instalacoes-eletricas/",
+      "title": "NR-10 atualizada: regra atual, 2027 e prontuário",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR 10 tem 40,5 mil buscas mensais no Ubersuggest Brasil. Os líderes tratam de curso ou resumem a norma; este guia separa o texto vigente até 31/05/2027 do que entra em 01/06/2027, resolve a conta dos 75 kW e mostra como montar o prontuário a partir do que a empresa já tem."
+    },
+    {
+      "slug": "nr-17-ergonomia",
+      "path": "/conteudos/nr-17-ergonomia/",
+      "title": "NR-17: AEP ou AET? Quando cada uma é exigida",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR-17 tem 40,5 mil buscas mensais e 'análise ergonômica do trabalho', 880, no Ubersuggest Brasil. Entrega os quatro gatilhos da AET com exemplo, a regra por porte e um posto resolvido até a linha do inventário, e leva ao PGR com fatores ergonômicos."
+    },
+    {
+      "slug": "nr-33-espaco-confinado",
+      "path": "/conteudos/nr-33-espaco-confinado/",
+      "title": "NR-33: o que é espaço confinado e como liberar",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "NR-33 tem 22,2 mil buscas mensais e 'espaço confinado', 5,4 mil, no Ubersuggest Brasil. Entrega o critério aplicado a nove locais de obra e condomínio, a leitura de gases resolvida e a divisão entre contratante e contratada, e leva à documentação de SST da obra."
+    },
+    {
+      "slug": "cno-cadastro-nacional-de-obras",
+      "path": "/conteudos/cno-cadastro-nacional-de-obras/",
+      "title": "CNO: como inscrever a obra e calcular o INSS",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "CNO tem 18,1 mil buscas mensais, 'cno obra', 5,4 mil, e 'cnd obra', 2,9 mil, no Ubersuggest Brasil. Resolve a conta oficial do INSS da obra em cinco cenários, mostra o degrau dos 100 m² e a mudança da certidão no cartório, e leva ao projeto com quadro de áreas e ART."
+    },
+    {
+      "slug": "usucapiao-planta-e-memorial-descritivo",
+      "path": "/conteudos/usucapiao-planta-e-memorial-descritivo/",
+      "title": "Planta e memorial descritivo para usucapião",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "Usucapião tem 90,5 mil buscas mensais no Ubersuggest Brasil, e a consulta técnica 'planta e memorial descritivo para usucapião' é atendida por páginas sem exemplo numérico. Entrega memorial com vértices, azimutes e área que fecham, os casos de dispensa com artigo e a regra rural vigente, e leva à avaliação quando falta o valor do imóvel."
+    },
+    {
+      "slug": "pncp-lei-14133",
+      "path": "/conteudos/pncp-lei-14133/",
+      "title": "PNCP e Lei 14.133: como consultar e ler contratos",
+      "classification": "guia_pratico",
+      "disposition": "manter",
+      "reason": "PNCP tem 165 mil buscas mensais no Ubersuggest Brasil, e quem procura o portal é o mesmo público da Lei 14.133. Reúne consulta, prazos e valores vigentes e acrescenta o que falta nas páginas já posicionadas: a leitura de contratos fechados, com um recorte real e reproduzível, que leva ao diagnóstico pré-licitação e à inteligência de mercado."
     }
   ],
   "notes": [

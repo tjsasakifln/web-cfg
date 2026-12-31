@@ -730,6 +730,12 @@ function readyGscHistory(asOf, nowIso) {
   });
   if (phoneValueRejected.ok) fail("gsc_ingest_rejects_phone_like_value", phoneValueRejected);
   else pass("gsc_ingest_rejects_phone_like_value", phoneValueRejected.error);
+  const newsIdAccepted = ops._validateGscInsights({
+    ...currentInsights,
+    analyses: [{ page: "https://confenge.com.br/noticias/contratos-publicos/obra-em-sao-paulo-a35d567928507741/" }],
+  });
+  if (!newsIdAccepted.ok) fail("gsc_ingest_accepts_generated_news_id", newsIdAccepted);
+  else pass("gsc_ingest_accepts_generated_news_id");
   const phoneAsRunIdRejected = ops._validateGscInsights({
     ...currentInsights,
     run_id: "+55 (48) 99999-0000",

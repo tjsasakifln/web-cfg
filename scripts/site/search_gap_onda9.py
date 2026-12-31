@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from search_gap_common import cta, valuation_agenda_link
+from search_gap_common import cta, valuation_purchase_link
 
 SERVICE = "/avaliacao-imoveis-urbanos/"
 MODEL = "/conteudos/modelo-laudo-avaliacao-imovel/"
@@ -17,7 +17,7 @@ def decision(slug: str, source: str) -> str:
 <h2>Quando você precisa de um valor fundamentado</h2>
 <p>Se a sua decisão depende de um valor de mercado documentado, consulte as condições da avaliação de imóveis urbanos com laudo e ART.</p>
 <p>{cta(SERVICE, 'Conhecer a avaliação de imóveis com laudo e ART', f'guia-{slug}-servico', primary=True)}</p>
-<p>Para verificar a disponibilidade, {valuation_agenda_link(source, f'guia-{slug}-agenda')}.</p>
+<p>O laudo sai em 10 dias úteis ou em 24 horas, contadas dos documentos completos e da vistoria, quando ela for necessária. {valuation_purchase_link(f'guia-{slug}-agenda')}.</p>
 """
 
 

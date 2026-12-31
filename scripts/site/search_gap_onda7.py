@@ -102,6 +102,62 @@ MIX_CALCULATOR = f"""
 </section>"""
 
 
+def septic_field(name: str, label: str, value: str = "", hint: str = "", options: list[tuple[str, str]] | None = None) -> str:
+    ids = f"fossa-{name}-dica fossa-{name}-erro" if hint else f"fossa-{name}-erro"
+    if options:
+        items = "".join(f'<option value="{key}"{" selected" if key == value else ""}>{text}</option>' for key, text in options)
+        control = f'<select id="fossa-{name}" name="{name}" aria-describedby="{ids}">{items}</select>'
+    else:
+        control = f'<input id="fossa-{name}" name="{name}" inputmode="decimal" autocomplete="off" maxlength="8" value="{value}" aria-describedby="{ids}"/>'
+    tip = f'<p class="wall-hint" id="fossa-{name}-dica">{hint}</p>' if hint else ""
+    return (
+        f'<div class="wall-field"><label for="fossa-{name}">{label}</label>{control}{tip}'
+        f'<p class="wall-error" id="fossa-{name}-erro" role="alert"></p></div>'
+    )
+
+
+# Os números publicados são os da casa de 5 pessoas do guia, iguais aos de
+# assets/modelos/fossa-septica.mjs. tests/fossa-septica.test.mjs confere.
+SEPTIC_CALCULATOR = f"""
+<section id="calculadora" class="material-calc wall-calc septic-calc" data-calculadora-fossa>
+<h2>Calculadora de fossa séptica, filtro e sumidouro</h2>
+<p>Informe quantas pessoas moram na casa e veja os volumes pela NBR 17076:2024, com a conta aberta logo abaixo.</p>
+<form novalidate>
+<div class="material-calc-grid">
+{septic_field("pessoas", "Pessoas na casa", "5")}
+{septic_field("padrao", "Padrão da casa", "medio", options=[("alto", "Alto (160 L por pessoa)"), ("medio", "Médio (130 L por pessoa)"), ("baixo", "Baixo (100 L por pessoa)"), ("rural", "Área rural (100 L por pessoa)")])}
+{septic_field("temperatura", "Temperatura média do mês mais frio", "ate20", options=[("ate10", "Até 10 °C"), ("ate15", "Acima de 10 e abaixo de 15 °C"), ("ate20", "De 15 a 20 °C"), ("ate25", "Acima de 20 e até 25 °C"), ("mais25", "Acima de 25 °C")])}
+{septic_field("limpeza", "Limpeza da fossa a cada", "1", options=[("1", "1 ano"), ("2", "2 anos"), ("3", "3 anos"), ("4", "4 anos"), ("5", "5 anos")])}
+{septic_field("taxa", "Taxa de infiltração do solo (m³/m²/dia)", "", "Vem do teste de percolação no terreno. Em branco, o sumidouro fica sem área.")}
+</div>
+<details class="wall-advanced">
+<summary>Opções: esgoto medido e diâmetro do sumidouro</summary>
+<div class="material-calc-grid">
+{septic_field("contribuicao", "Esgoto medido (L por pessoa por dia)", "", "Valor da companhia de saneamento ou 80% do consumo médio de água de pelo menos um ano, por morador. Substitui o padrão da casa.")}
+{septic_field("diametro", "Diâmetro interno do sumidouro (m)", "1,20", "Mínimo de 1,00 m.")}
+</div>
+</details>
+<button class="button button-primary" type="submit" disabled>Calcular o sistema</button>
+</form>
+<ul class="wall-results" aria-label="Tamanho do sistema para a casa informada">
+{mix_result("tanque", "Fossa séptica", "1.975 L", "volume útil, com 1,20 a 2,20 m de profundidade útil")}
+{mix_result("filtro", "Filtro anaeróbio", "1.040 L", "volume útil pela fórmula, com pelo menos 1,20 m de altura útil")}
+{mix_result("sumidouro", "Sumidouro", "Falta o teste", "A área só sai com a taxa do teste de percolação do terreno.")}
+</ul>
+<h3>Memória da conta</h3>
+<ol class="septic-memory">
+<li><strong>Esgoto por dia:</strong> <span data-saida="conta-vazao">Q = 5 × 130 = 650 L por dia.</span></li>
+<li><strong>Parâmetros da fossa:</strong> <span data-saida="conta-parametros">T = 1,00 dia (tabela A.1), K = 65 dias (tabela A.2) e Lf = 1 L por pessoa por dia (tabela 1).</span></li>
+<li><strong>Fossa séptica (Anexo A):</strong> <span data-saida="conta-tanque">V = 1.000 + 5 × (130 × 1,00 + 65 × 1) = 1.975 L. Um tanque cilíndrico de 1,45 m de diâmetro interno com 1,20 m de profundidade útil tem 1,98 m³.</span></li>
+<li><strong>Filtro anaeróbio (Anexo D):</strong> <span data-saida="conta-filtro">Vu = 1,6 × 5 × 130 × 1,00 = 1.040 L.</span></li>
+<li><strong>Sumidouro (Anexo K):</strong> <span data-saida="conta-sumidouro">A = Q ÷ Tx, com Q = 0,65 m³/dia. Informe a taxa (Tx) do teste de percolação para ver a área.</span></li>
+</ol>
+<p class="wall-status" data-status role="status"></p>
+<noscript><p>Os números acima são de uma casa de padrão médio com 5 pessoas. Ative o JavaScript para calcular com os dados da sua.</p></noscript>
+<p>A conta vale para um tanque único em residência, até 12.000 L de esgoto por dia. O limite de 3,80 kg de DBO por dia, os demais requisitos do filtro e as distâncias no lote são conferidos no <a href="{HIDRO}">projeto hidrossanitário</a>, junto com o teste de percolação.</p>
+</section>"""
+
+
 GUIDES = [
     # ------------------------------------------------------------------ E13
     {
@@ -590,11 +646,13 @@ GUIDES = [
         "search_title": "Fossa séptica e sumidouro: cálculo pela NBR 17076:2024",
         "h1": "Fossa séptica, filtro e sumidouro: como dimensionar pela NBR 17076:2024",
         "description": "Fórmulas, tabelas e distâncias mínimas da NBR 17076:2024 para dimensionar fossa séptica, filtro e sumidouro, com o exemplo de uma casa de 5 pessoas.",
-        "modified": "2026-12-21",
-        "modified_label": "21 de dezembro de 2026",
+        "modified": "2026-12-28",
+        "modified_label": "28 de dezembro de 2026",
+        "head": '<link rel="stylesheet" href="/assets/modelos/alvenaria.css"/>\n<link rel="stylesheet" href="/assets/modelos/muro-arrimo.css"/>\n<link rel="stylesheet" href="/assets/modelos/fossa-septica.css"/>\n<script type="module" src="/assets/modelos/fossa-septica.mjs"></script>',
+        "opening": SEPTIC_CALCULATOR,
         "image": IMG_HIDRO,
         "image_alt": IMG_HIDRO_ALT,
-        "search": "fossa filtro e sumidouro o que é sumidouro filtro anaeróbio dimensionamento fossa séptica e sumidouro como dimensionar tamanho da fossa séptica para 5 pessoas cálculo do volume do tanque séptico nbr 17076 nbr 7229 substituída nbr 13969 sumidouro distância do poço teste de percolação quanto custa fossa séptica biodigestor",
+        "search": "calculadora de fossa séptica calculadora de sumidouro fossa filtro e sumidouro o que é sumidouro filtro anaeróbio dimensionamento fossa séptica e sumidouro como dimensionar tamanho da fossa séptica para 5 pessoas cálculo do volume do tanque séptico nbr 17076 nbr 7229 substituída nbr 13969 sumidouro distância do poço teste de percolação quanto custa fossa séptica biodigestor",
         "toc": [("norma", "Qual norma vale"), ("conjunto", "O que cada um faz"), ("volume", "Volume da fossa"), ("exemplo", "Exemplo de 5 pessoas"), ("geometria", "Medidas mínimas"), ("filtro", "Volume do filtro"), ("sumidouro", "Sumidouro"), ("distancias", "Distâncias mínimas"), ("fontes", "Fontes")],
         "body": f"""
 <section id="norma">

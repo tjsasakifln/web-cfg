@@ -320,7 +320,7 @@ const specA = {
 
 const specB = {
   presentation: "demonstrative",
-  h1: "Passe a documentação de SST para quem vai executar",
+  h1: "Assessoria em segurança do trabalho: documentos prontos para a empresa",
   canonical: "https://confenge.com.br/seguranca-trabalho-apoio-tecnico/",
   must: [
     "PGR",

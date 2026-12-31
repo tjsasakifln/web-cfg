@@ -24,7 +24,7 @@ test('all deadlines are monotonic and the browser agrees with server cents for f
   const { estimateProject } = await load();
   for (const areaM2 of [50, 99.99, 100, 100.01, 113.37, 199.99, 250, 300, 999.99, 1000]) {
     let previous = Infinity;
-    for (let deadlineDays = 15; deadlineDays <= 90; deadlineDays++) {
+    for (let deadlineDays = 5; deadlineDays <= 90; deadlineDays++) {
       const selection = { ...selected, areaM2, deadlineDays, disciplines: ['arquitetura', 'estrutura', 'eletrica', 'hidrossanitario'] };
       const estimate = estimateProject(pricing, selection);
       const authoritative = quote(selection, readOffer());
@@ -37,7 +37,7 @@ test('all deadlines are monotonic and the browser agrees with server cents for f
 
 test('the calculator does not offer impossible area/deadline input as an amount', async () => {
   const { estimateProject } = await load();
-  for (const patch of [{ areaM2: NaN }, { areaM2: 49 }, { areaM2: 1000.01 }, { deadlineDays: 14 }, { deadlineDays: 91 }, { deadlineDays: 30.5 }]) {
+  for (const patch of [{ areaM2: NaN }, { areaM2: 49 }, { areaM2: 1000.01 }, { deadlineDays: 4 }, { deadlineDays: 91 }, { deadlineDays: 30.5 }]) {
     assert.equal(estimateProject(pricing, { ...selected, ...patch }), null);
   }
 });

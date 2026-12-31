@@ -146,6 +146,16 @@ assert.equal(workbenchFamily?.seo_exempt, false, "noindex must not disable the e
 assert.equal(workbenchFamily?.seo_only_exempt, true, "only local crawlability is inapplicable to the execution workspace");
 assert(isNoindex(readFileSync(routeToFile(ROOT, workbenchRoute), "utf8")));
 assert(coverage.lighthouse.pages.includes(workbenchRoute), "the new analysis workspace must be measured in Lighthouse");
+// 2026-12-30: the hiring pages are noindex by design. They stay measured, and
+// only crawlability is left out of their score.
+const hiringRoutes = ["/contratar/visita-tecnica-condominio/", "/contratar/decisao/"];
+for (const route of hiringRoutes) {
+  const family = coverage.lighthouse.families.find((entry) => entry.lighthouse_representative === route);
+  assert.equal(family?.seo_exempt, false, `noindex must not disable the entire SEO score: ${route}`);
+  assert.equal(family?.seo_only_exempt, true, `only crawlability is inapplicable: ${route}`);
+  assert(isNoindex(readFileSync(routeToFile(ROOT, route), "utf8")));
+  assert(coverage.lighthouse.pages.includes(route), `hiring page must be measured in Lighthouse: ${route}`);
+}
 const runtimeWorkbenchRoute = "/ferramentas/medir-planta-pdf/workbench/";
 const runtimeWorkbenchFamily = coverage.lighthouse.families.find((entry) => entry.id === "ferramentas-aec-runtime");
 assert.equal(runtimeWorkbenchFamily?.lighthouse_representative, runtimeWorkbenchRoute);
@@ -153,9 +163,9 @@ assert.equal(runtimeWorkbenchFamily?.seo_exempt, false, "the noindex runtime mus
 assert.equal(runtimeWorkbenchFamily?.seo_only_exempt, true, "only crawlability is inapplicable to the local runtime");
 assert(isNoindex(readFileSync(routeToFile(ROOT, runtimeWorkbenchRoute), "utf8")));
 assert(coverage.lighthouse.pages.includes(runtimeWorkbenchRoute), "the runtime wrapper must be measured in Lighthouse");
-assert.deepEqual(new Set(coverage.lighthouse.seo_only_exempt_pages), new Set([newsRoute, workbenchRoute, runtimeWorkbenchRoute]));
+assert.deepEqual(new Set(coverage.lighthouse.seo_only_exempt_pages), new Set([newsRoute, workbenchRoute, runtimeWorkbenchRoute, ...hiringRoutes]));
 const localSeoOnly = localArtifactSeoOnlyExemptPages(coverage);
-assert.deepEqual(new Set(localSeoOnly), new Set([newsRoute, workbenchRoute, runtimeWorkbenchRoute]));
+assert.deepEqual(new Set(localSeoOnly), new Set([newsRoute, workbenchRoute, runtimeWorkbenchRoute, ...hiringRoutes]));
 for (const origin of ["https://confenge.com.br", "http://127.0.0.1:8766"]) {
   assert.deepEqual([...localArtifactSeoOnlyExemptPages(coverage, origin)], [], "an explicit origin needs its own state evidence");
 }

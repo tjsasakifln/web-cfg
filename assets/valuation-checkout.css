@@ -1,0 +1,30 @@
+.vc-section [hidden]{display:none!important}
+.vc-form legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vc-section{scroll-margin-top:5rem}
+.vc-form,.vc-order{max-width:46rem;margin-top:1.5rem}
+.vc-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.vc-options{display:grid;gap:.75rem}
+.vc-option{display:flex;gap:.75rem;align-items:flex-start;padding:1rem;border:2px solid #c5ced8;cursor:pointer;background:#fff}
+.vc-option:has(input:checked){border-color:#2d6f2d;background:#f3f9f1}
+.vc-option:focus-within{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring)}
+.vc-option input{width:1.4rem;height:1.4rem;margin:.15rem 0 0;flex:none;accent-color:#2d6f2d}
+.vc-option span{display:grid;gap:.15rem}
+.vc-option b{font-size:1.5rem;color:#061a33}
+.vc-option small{font-size:.95rem;color:#3a4a5c}
+.vc-grid{display:grid;gap:1rem;margin:1.25rem 0}
+.vc-grid label,.vc-order label{display:block;font-weight:600;margin-bottom:.3rem}
+.vc-section input:not([type=radio]):not([type=checkbox]),.vc-section select,.vc-section textarea{width:100%;min-height:48px;padding:.65rem .75rem;border:1px solid #7a8794;font:inherit;font-size:1rem;background:#fff;color:#061a33}
+.vc-section [aria-invalid=true]{border-color:#a3231b;border-width:2px}
+.vc-consent{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;margin-bottom:.75rem}
+.vc-consent input{width:1.5rem;height:1.5rem;flex:none;accent-color:#2d6f2d}
+.vc-message{color:#a3231b;font-weight:600}
+.vc-note{margin-top:1rem}
+.vc-terms summary,.vc-order summary{min-height:44px;padding:.6rem 0;font-weight:600;cursor:pointer}
+.vc-terms div p{white-space:pre-line}
+#vc-pay{width:100%}
+.vc-order{padding:1.25rem;border:2px solid #2d6f2d;background:#fff;scroll-margin-top:5rem}
+.vc-order dl div{display:flex;gap:.5rem;flex-wrap:wrap}
+.vc-order dt{font-weight:600}
+.vc-order dd{margin:0;overflow-wrap:anywhere}
+.vc-text{min-height:44px;padding:.5rem;border:0;background:none;font:inherit;color:#061a33;text-decoration:underline;cursor:pointer}
+@media (min-width:40rem){.vc-options,.vc-grid{grid-template-columns:1fr 1fr}.vc-wide{grid-column:1/-1}#vc-pay{width:auto}}

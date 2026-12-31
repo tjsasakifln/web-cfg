@@ -71,6 +71,7 @@ GUIDES = [
     },
     {
         "slug": "georreferenciamento-de-imovel",
+        "modified": "2026-12-28",
         "bridge": "projetos-infraestrutura",
         "theme": "Geoprocessamento",
         "stage": "antes",
@@ -89,7 +90,7 @@ GUIDES = [
 </section>
 <section id="rural">
 <h2>Imóvel rural: exigência da Lei 10.267/2001</h2>
-<p>A Lei 10.267/2001 alterou a Lei de Registros Públicos para exigir, nos casos de desmembramento, parcelamento, remembramento e transferência de imóveis rurais, a identificação do imóvel por memorial descritivo georreferenciado, com a precisão posicional fixada pelo INCRA. A exigência foi implantada de forma escalonada pela área do imóvel, em prazos definidos por decreto. O memorial precisa ser certificado pelo INCRA, pelo SIGEF, antes do registro em cartório.</p>
+<p>A Lei 10.267/2001 alterou a Lei de Registros Públicos para exigir, nos casos de desmembramento, parcelamento, remembramento e transferência de imóveis rurais, a identificação do imóvel por memorial descritivo georreferenciado, com a precisão posicional fixada pelo INCRA. A exigência foi implantada de forma escalonada pela área do imóvel, em prazos definidos por decreto. O <a href="https://www.planalto.gov.br/ccivil_03/decreto/2002/d4449.htm">Decreto 4.449/2002</a>, na redação de 2025, adiou a exigência no cartório para 21 de outubro de 2029, mas uma <a href="https://www.irib.org.br/justica-federal-reestabelece-obrigatoriedade-de-certificacao-georreferenciada-pelo-incra/">liminar de maio de 2026</a> suspendeu o adiamento para as áreas maiores cujo prazo antigo já tinha vencido. Em ação judicial, a regra é outra: veja o quadro no guia de <a href="/conteudos/usucapiao-planta-e-memorial-descritivo/">planta e memorial para usucapião</a>. O memorial precisa ser certificado pelo INCRA, pelo SIGEF, antes do registro em cartório.</p>
 </section>
 <section id="processo">
 <h2>Como é feito</h2>

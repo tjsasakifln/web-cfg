@@ -302,8 +302,9 @@ test('news integration preserves the approved shared bundle and uses the existin
   assert.deepEqual(proof.forbidden, { ...proofParent.forbidden, [switchedPath]: digest });
   expectedPillars[switchedPillar] = digest;
   assert.deepEqual(proof.pillars, expectedPillars, 'only the medições pillar may change');
-  assert.equal(gate.expected_sha256_previous, previous);
-  assert.equal(gate.expected_sha256, expectedPillars[switchedPillar]);
+  assert.ok(measurementHistory.some(entry => entry.expected_sha256 === digest &&
+    entry.expected_sha256_previous === previous),
+  'the demonstration digest must keep its reviewed predecessor in the commercial history');
 
   // The 2026-12-17 opening review changes only Reequilíbrio: H1, purchase
   // questions and conditions. Price, form, events and Medições stay put.
@@ -330,6 +331,75 @@ test('news integration preserves the approved shared bundle and uses the existin
     expectedPillars[openingPillar] = after;
     assert.deepEqual(opening.pillars, expectedPillars, 'only the reequilíbrio pillar may change');
   }
+
+  // The 2026-12-28 guide campaign changes only the guide library of the
+  // pre-bid pillar: one sentence, the count and one item, all leading to the
+  // PNCP guide. Offer, conditions, form and contact stay put.
+  const pncpKind = 'guias-ubersuggest-pncp';
+  const pncpIndex = checkpoints.findIndex(entry => entry.recapture_evidence?.kind === pncpKind);
+  assert.ok(pncpIndex > openingIndex, 'missing the isolated PNCP guide review');
+  assert.equal(checkpoints.findLastIndex(entry => entry.recapture_evidence?.kind === pncpKind), pncpIndex);
+  {
+    const pncp = checkpoints[pncpIndex];
+    const pncpParent = checkpoints[pncpIndex - 1];
+    const pncpEvidence = pncp.recapture_evidence;
+    const pncpPillar = 'diagnostico-pre-licitacao';
+    const pncpPath = `${pncpPillar}/index.html`;
+    const before = expectedPillars[pncpPillar];
+    const after = pncp.pillars[pncpPillar];
+    assert.equal(before, '66f9faa394a4ff5826efdca95b7c2e11520c8c83b24956941b8ab3b8054e5f77');
+    assert.equal(after, '8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa');
+    assert.equal(pncpEvidence.source_commit, pncp.baseline_commit);
+    assert.equal(pncp.previous_baseline_commit, pncpParent.baseline_commit);
+    assert.equal(pncpEvidence.decision_record, 'docs/seo/2026-12-28-lacunas-ubersuggest.md');
+    assert.ok(existsSync(new URL(pncpEvidence.decision_record, root)));
+    assert.equal(pncpEvidence.human_review_claimed, false);
+    assert.deepEqual(pncpParent.pillars, expectedPillars);
+    assert.deepEqual([...pncpEvidence.changed_protected_paths].sort(), [pncpPath, 'sitemap.txt', 'sitemap.xml']);
+    const changed = { [pncpPath]: after };
+    for (const path of ['sitemap.txt', 'sitemap.xml']) changed[path] = pncp.forbidden[path];
+    for (const [path, current] of Object.entries(changed)) {
+      assert.deepEqual(pncpEvidence.changed_protected_hashes[path], { previous: pncpParent.forbidden[path], current });
+    }
+    assert.deepEqual(pncp.forbidden, { ...pncpParent.forbidden, ...changed });
+    expectedPillars[pncpPillar] = after;
+    assert.deepEqual(pncp.pillars, expectedPillars, 'only the pre-bid pillar may change');
+  }
+  // Founder request of 2026-12-30: the fixed-price band, with the price and
+  // deadline already published for D18, D19 and D22, enters exactly three pillars.
+  const bandKind = 'button-offers-band';
+  const bandIndex = checkpoints.findIndex(entry => entry.recapture_evidence?.kind === bandKind);
+  assert.ok(bandIndex > pncpIndex, 'missing the fixed-price band review');
+  assert.equal(checkpoints.findLastIndex(entry => entry.recapture_evidence?.kind === bandKind), bandIndex);
+  {
+    const band = checkpoints[bandIndex];
+    const bandParent = checkpoints[bandIndex - 1];
+    const bandEvidence = band.recapture_evidence;
+    const bandPillars = ['aditivos-obras-publicas', 'medicoes-glosas-obras-publicas', 'reequilibrio-obras-publicas'];
+    const previousMeasurement = expectedPillars[switchedPillar];
+    assert.equal(bandEvidence.source_commit, band.baseline_commit);
+    assert.equal(band.previous_baseline_commit, bandParent.baseline_commit);
+    assert.equal(bandEvidence.decision_record, 'docs/campaigns/2026-12-30-ofertas-de-botao.md');
+    assert.ok(existsSync(new URL(bandEvidence.decision_record, root)));
+    assert.equal(bandEvidence.human_review_claimed, false);
+    assert.deepEqual(bandParent.pillars, expectedPillars);
+    assert.deepEqual([...bandEvidence.changed_protected_paths].sort(), bandPillars.map(pillar => `${pillar}/index.html`));
+    const changed = {};
+    for (const pillar of bandPillars) {
+      const path = `${pillar}/index.html`;
+      changed[path] = band.pillars[pillar];
+      assert.notEqual(changed[path], expectedPillars[pillar]);
+      assert.deepEqual(bandEvidence.changed_protected_hashes[path], { previous: expectedPillars[pillar], current: changed[path] });
+      const html = readFileSync(new URL(path, root), 'utf8');
+      assert.match(html, /<!-- oferta-direta:inicio -->[\s\S]*href="\/contratar\/dossie-de-/);
+      expectedPillars[pillar] = changed[path];
+    }
+    assert.deepEqual(band.forbidden, { ...bandParent.forbidden, ...changed });
+    assert.deepEqual(band.pillars, expectedPillars, 'only the three pillars with the band may change');
+    assert.ok(measurementHistory.some(entry => entry.expected_sha256 === expectedPillars[switchedPillar] &&
+      entry.expected_sha256_previous === previousMeasurement));
+  }
+  assert.equal(gate.expected_sha256, expectedPillars[switchedPillar]);
   assert.deepEqual(frozen.pillars, expectedPillars, 'no unreviewed pillar may drift');
   for (const [pillar, digest] of Object.entries(expectedPillars)) {
     assert.equal(createHash('sha256').update(readFileSync(new URL(`${pillar}/index.html`, root))).digest('hex'), digest);

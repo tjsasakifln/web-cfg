@@ -24,6 +24,14 @@ site gates, immutable package, stage verification and atomic promotion. Manual
 diagnosis and recovery, and require the exact observed `main` SHA to prevent a
 moving-branch race.
 
+A release takes about two hours, so `main` may advance while it runs. That no
+longer discards it: `promotion_order.py` promotes a qualified release that is
+still in the history of `main`, descends from the live release and contains
+nothing new that `main` has reverted. The newest merge waits in the queue and
+follows with its own release; intermediate merges in the queue are superseded
+by it. To stop a release that is already running, cancel its run or revert the
+change on `main`.
+
 Stage (`stage_verify`) still does not swap `current`. Promotion remains behind
 the GitHub environment `netcup-production` and
 `NETCUP_CUTOVER_AUTHORIZED=CONFENGE_NETCUP_CUTOVER_APPROVED`. This README does
@@ -125,12 +133,23 @@ Two measurements are deliberately made identical on both sides
   budget number never moves; the allowance is evidence, visible in
   `netcup-runtime-acceptance-<sha>-<run_attempt>` and recomputable from the raw
   report. Reruns retain a separate artifact for every attempt.
+- **Qualification of a rerun**: each `qualify` attempt stores its own
+  `netcup-qualification-<sha>-<run_attempt>`, and `promote` downloads the exact
+  id exposed by the latest `qualify`. Repeating only `promote` reuses that id.
+  Selecting by a shared name is unsafe: `download-artifact` keeps the highest id
+  per name, and ids do not follow creation order (run 52396134527).
 - **Infrastructure failures are not measurements**: when the browser or its
   debugging session dies before a result exists (Lighthouse's own asynchronous
   `Protocol error … Session with given id not found`, run 34532136335, killed
   the runner after the first edge run had passed every budget), the attempt is
-  repeated with a fresh browser, at most three times, and logged. A measured
-  result is never re-sampled; a recorded row is never replaced.
+  repeated with a fresh browser, at most three times, and logged. A recorded
+  row is never replaced, and on the edge a measured result is never re-sampled.
+- **Isolated low performance score (lab only, 2026-12-28)**: an ordinary page
+  whose single run scores below the floor is measured twice more and the median
+  of the three rows must meet the same floor. All rows stay in the summary
+  (`performance_confirmations` lists the pages), every other budget applies to
+  each row, and beyond five such pages nothing else is confirmed and the run
+  fails. Critical money routes keep three runs with the worst one deciding.
 - **Protocol**: the runner's Chrome disables QUIC (`--disable-quic`). Lantern
   models multiplexing only for `h2`; an `h3` session is simulated as HTTP/1.1
   with a handshake per connection, which inflated the edge LCP by ~300 ms on

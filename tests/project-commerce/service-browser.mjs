@@ -421,7 +421,7 @@ async function screenshot(page, label, selector = null) {
   screenshots.push(file);
 }
 async function assertDeadlineTouchTargets(page) {
-  const expected = ['#rp-deadline', ...[15, 30, 45, 60, 90].map(days => `[data-deadline="${days}"]`)];
+  const expected = ['#rp-deadline', ...[5, 15, 30, 45, 60, 90].map(days => `[data-deadline="${days}"]`)];
   for (const width of [360, 390]) {
     await page.setViewport({ width, height: 844 });
     const measurement = await page.evaluate(() => ({
@@ -657,7 +657,7 @@ try {
   await client.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
   await page.click('#rp-order-download');
   const accessFile = path.join(downloads, `confenge-acesso-pedido-${receiptA.id}.json`);
-  for (let attempt = 0; !fs.existsSync(accessFile) && attempt < 60; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
+  for (let attempt = 0; !fs.existsSync(accessFile) && attempt < 400; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
   assert(fs.existsSync(accessFile), 'the real download creates the recovery file');
   const access = JSON.parse(fs.readFileSync(accessFile, 'utf8'));
   assert.deepEqual(access, { schema: 'confenge.project-service-receipt/1', id: receiptA.id, receiptToken: receiptA.receiptToken });

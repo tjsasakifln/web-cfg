@@ -45,7 +45,7 @@ contratação segundo a área e o prazo escolhidos e fixa o resumo aceito.
 | Trio | Estrutural + elétrico + hidrossanitário | R$ 2.870,25 |
 | Quatro disciplinas | Arquitetônico + estrutural + elétrico + hidrossanitário | R$ 4.472,00 |
 
-As mesmas 15 seleções aceitam qualquer prazo inteiro de 15 a 90 dias e área de
+As mesmas 15 seleções aceitam qualquer prazo inteiro de 5 a 90 dias e área de
 50 a 1.000 m², com até duas casas decimais. Cada disciplina mantém o mínimo
 correspondente a até 100 m². O fator de prazo é `0,85 + 13,5 / dias`, aplicado
 por item, com arredondamento monetário antes da soma. Não há desconto de pacote.

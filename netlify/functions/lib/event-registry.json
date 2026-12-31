@@ -237,6 +237,7 @@
       "schema_version": "1.0.0",
       "producers": [
         "assets/js/market-answer.js",
+        "assets/js/offer-exposure.mjs",
         "ferramentas/diagnostico-defesa-margem/index.html",
         "js/modules/nav.js"
       ],
@@ -261,7 +262,7 @@
         "netlify/functions/lib/analytics-agg.cjs",
         "netlify/functions/lib/closed-loop.cjs"
       ],
-      "semantic": "Canonical CTA activation. Engagement; not a lead or pipeline. destination_type (form | anchor | route | whatsapp | email | tel | tool_action) qualifies the destination: tool_action is a local tool-use click, never commercial intent, successful application, saved file or payment; only form/whatsapp/email/tel are intent (closed-loop stage cta, analytics-agg cta_clicks); route/anchor are navigation and tool_action is local use (all in cta_nav_clicks); absent = legacy_unclassified, counted as intent and labelled. Since web-cfg#706 W3, an internal link whose destination path is masked for PII (e.g. a long digit run in the URL) still emits destination_type=route: it is a real route navigation, only the path is withheld, so it no longer falls into legacy_unclassified. Series break 2026-09-19 (JOR-02): an internal link to ANOTHER route whose fragment is a capture anchor (#captura*, #pedido*, #triagem*; #contato* already behaved this way) counts as cta_click destination_type=form with destination_path set to the target route (before: content_to_service). This covers the article and case CTAs '/{pilar}/#captura-pilar' that replaced '/?tema=...#contato'; cta_clicks / view_to_cta / cta_to_start from that date are not comparable with the days before it."
+      "semantic": "Canonical CTA activation. Engagement; not a lead or pipeline. destination_type (form | anchor | route | whatsapp | email | tel | tool_action) qualifies the destination: tool_action is a local tool-use click, never commercial intent, successful application, saved file or payment; only form/whatsapp/email/tel are intent (closed-loop stage cta, analytics-agg cta_clicks); route/anchor are navigation and tool_action is local use (all in cta_nav_clicks); absent = legacy_unclassified, counted as intent and labelled. Since web-cfg#706 W3, an internal link whose destination path is masked for PII (e.g. a long digit run in the URL) still emits destination_type=route: it is a real route navigation, only the path is withheld, so it no longer falls into legacy_unclassified. Series break 2026-09-19 (JOR-02): an internal link to ANOTHER route whose fragment is a capture anchor (#captura*, #pedido*, #triagem*; #contato* already behaved this way) counts as cta_click destination_type=form with destination_path set to the target route (before: content_to_service). This covers the article and case CTAs '/{pilar}/#captura-pilar' that replaced '/?tema=...#contato'; cta_clicks / view_to_cta / cta_to_start from that date are not comparable with the days before it. Series break 2026-12-28: destination_type=download (site file or blob:) and destination_type=external on a WhatsApp share link without a number (wa.me/?text=) are usage, counted in cta_nav_clicks; before that date the download was content_to_service and the share was whatsapp_click."
     },
     "sst_cta_click": {
       "layer": "engagement",
@@ -405,7 +406,7 @@
         "netlify/functions/collect.cjs",
         "netlify/functions/lib/analytics-agg.cjs"
       ],
-      "semantic": "One physical click from an editorial/data/tool origin to a canonical service/offer. Carries source_path, source_asset_id, source_asset_family, destination_path, destination_service_id, cta_id, route_family, event_id. Engagement only; never a lead, qualified lead, pipeline, or won/lost. Unknown dest is UNKNOWN_SERVICE. Series break 2026-09-19 (JOR-02): a link whose fragment is a capture anchor of the destination route (#captura*, #contato*, #pedido*, #triagem*) is a contact click and emits cta_click destination_type=form instead of content_to_service; transitions counted before that date include those clicks."
+      "semantic": "One physical click from an editorial/data/tool origin to a canonical service/offer. Carries source_path, source_asset_id, source_asset_family, destination_path, destination_service_id, cta_id, route_family, event_id. Engagement only; never a lead, qualified lead, pipeline, or won/lost. Unknown dest is UNKNOWN_SERVICE. Series break 2026-09-19 (JOR-02): a link whose fragment is a capture anchor of the destination route (#captura*, #contato*, #pedido*, #triagem*) is a contact click and emits cta_click destination_type=form instead of content_to_service; transitions counted before that date include those clicks. Series break 2026-12-28: a link to a site file (.xlsx .docx .pdf .csv .zip .dwg .dxf .ifc) or blob: is a download and emits cta_click destination_type=download; transitions counted before that date include those downloads."
     },
     "outbound_click": {
       "layer": "engagement",
@@ -539,7 +540,8 @@
         "assets/market-radar/radar.mjs",
         "avaliacao-imoveis-urbanos/inferencia/app.mjs",
         "ferramentas/gerador-etp/etp.mjs",
-        "assets/js/tool-credits.mjs"
+        "assets/js/tool-credits.mjs",
+        "assets/tool-showcase/showcase.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -557,15 +559,16 @@
       "required_properties": ["tool_id", "step", "entry", "device"],
       "property_allowlist": {
         "tool_id": ["cad-editor", "visualizador-step-iges", "converter-shp-geojson", "relatorio-fotografico-vistoria", "criador-tour-360", "croqui-de-obra", "editor-svg", "organizar-pranchas-pdf", "visualizador-nuvem-pontos"],
-        "step": ["view", "started", "ready", "failed", "edited", "exported"],
+        "step": ["view", "started", "ready", "failed", "left", "edited", "exported"],
         "entry": ["share", "other"],
         "device": ["compact", "wide"],
         "format": ["dwg", "dxf", "step", "iges", "3dm", "shp", "pdf", "panorama", "croqui", "svg", "octree", "unknown"],
         "input": ["file", "example", "new", "import"],
         "size_band": ["none", "up-to-1-mib", "up-to-10-mib", "over-10-mib"],
-        "duration_band": ["under-2s", "under-8s", "8s-or-more"]
+        "duration_band": ["under-2s", "under-8s", "under-30s", "under-90s", "90s-or-more", "8s-or-more"],
+        "failure_reason": ["empty", "too_large", "old_version", "new_version", "damaged", "compressed", "other_format", "unrecognized", "read_error", "example_unavailable", "engine_start", "engine_timeout", "engine_open", "engine_state"]
       },
-      "semantic": "A tool page view or the first observation of a workflow stage per attempt. Shared entry means a recognized public sharing campaign marker. Ready means the tool produced a usable result. Exported means delivery initiated; never a sale, qualified lead or receipt. Finite fields only."
+      "semantic": "A tool page view or the first observation of a workflow stage per attempt. Shared entry means a recognized public sharing campaign marker. Ready means the tool produced a usable result. Left means the page closed while the tool was still loading. A failure carries a finite reason, never the message or the file. Exported means delivery initiated; never a sale, qualified lead or receipt. Finite fields only."
     },
     "tool_commerce_step": {
       "layer": "engagement",
@@ -713,7 +716,8 @@
       "consumers": ["netlify/functions/collect.cjs", "netlify/functions/lib/analytics-agg.cjs"],
       "property_allowlist": {
         "tool_id": ["modela-memoria", "shared-wallet"],
-        "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"]
+        "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"],
+        "placement": ["export_notice"]
       },
       "semantic": "The authenticated referral panel became visible. Carries only the finite tool and destination category; never account, referral code, balance, invitee, or payment data. Engagement, not a reward."
     },
@@ -727,7 +731,8 @@
         "tool_id": ["modela-memoria", "shared-wallet"],
         "destination_kind": ["modela", "catalog", "dwg", "bim", "planilhas"],
         "share_channel": ["copy", "linkedin", "whatsapp", "native"],
-        "action_outcome": ["success", "failure", "cancelled", "blocked"]
+        "action_outcome": ["success", "failure", "cancelled", "blocked"],
+        "placement": ["export_notice"]
       },
       "semantic": "A personal-referral sharing attempt. Finite channel and outcome only; never referral code, URL query, account, recipient, message, or payment data. Engagement, not a reward or conversion."
     },
@@ -742,8 +747,10 @@
         "avaliacao-imoveis-urbanos/inferencia/app.mjs",
         "ferramentas/gerador-etp/etp.mjs",
         "assets/js/tool-credits.mjs",
+        "assets/tool-showcase/showcase.mjs",
         "assets/modelos/muro-arrimo.mjs",
-        "assets/modelos/traco-concreto.mjs"
+        "assets/modelos/traco-concreto.mjs",
+        "assets/modelos/fossa-septica.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",
@@ -1105,7 +1112,8 @@
         "avaliacao-imoveis-urbanos/inferencia/app.mjs",
         "ferramentas/gerador-etp/etp.mjs",
         "assets/modelos/muro-arrimo.mjs",
-        "assets/modelos/traco-concreto.mjs"
+        "assets/modelos/traco-concreto.mjs",
+        "assets/modelos/fossa-septica.mjs"
       ],
       "consumers": [
         "netlify/functions/collect.cjs",

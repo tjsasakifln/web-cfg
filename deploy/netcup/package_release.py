@@ -476,6 +476,9 @@ def build_release(
             "data/offers/provider-mapping.json",
             "data/projects-ready/catalog.v1.json",
             "data/projects-ready/service-offer.v1.json",
+            "data/commercial/button-offers.v1.json",
+            "data/commercial/urban-property-valuation-checkout.v1.json",
+            "data/commercial/urban-property-valuation-public-price.v1.json",
         ):
             source = repo_root / relative
             destination = payload / relative

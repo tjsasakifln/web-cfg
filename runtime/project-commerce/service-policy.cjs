@@ -24,7 +24,7 @@ function readOffer(filename = OFFER_PATH) {
     o.currency === 'BRL' && o.authorization?.publicPrices === true && o.authorization?.checkout === true,
   'INVALID_SERVICE_OFFER', 503);
   const p = o.pricing;
-  check(p?.areaMin === 50 && p.areaMax === 1000 && p.deadlineMin === 15 && p.deadlineMax === 90 &&
+  check(p?.areaMin === 50 && p.areaMax === 1000 && p.deadlineMin === 5 && p.deadlineMax === 90 &&
     Array.isArray(p.disciplines) && p.disciplines.length === 4 &&
     p.disciplines.every(d => ['arquitetura', 'estrutura', 'eletrica', 'hidrossanitario'].includes(d.id) &&
       safeText(d.title, 1, 140) && Number.isSafeInteger(d.rateCents) && d.rateCents > 0 &&
@@ -96,10 +96,12 @@ function quote(input, offer) {
 }
 
 const SELECTION_KEYS = ['areaM2', 'deadlineDays', 'disciplines', 'floors', 'buildingType', 'terrain', 'modelId'];
-const CHECKOUT_KEYS = [...SELECTION_KEYS, 'requestId', 'receiptToken', 'name', 'email', 'phone', 'city', 'state',
+const BUYER_KEYS = ['requestId', 'receiptToken', 'name', 'email', 'phone', 'city', 'state',
   'reference', 'acceptedTerms', 'consent', 'pricingVersion', 'termsVersion', 'termsHash', 'quoteHash'];
-function normalizeCheckout(input) {
-  check(plain(input) && Object.keys(input).every(k => CHECKOUT_KEYS.includes(k)) && REQUEST_ID.test(input.requestId || '') &&
+const CHECKOUT_KEYS = [...SELECTION_KEYS, ...BUYER_KEYS];
+const normalizeCheckout = input => normalizeBuyer(input, CHECKOUT_KEYS);
+function normalizeBuyer(input, keys) {
+  check(plain(input) && Object.keys(input).every(k => keys.includes(k)) && REQUEST_ID.test(input.requestId || '') &&
     TOKEN.test(input.receiptToken || '') && safeText(input.name, 2, 150) && safeText(input.email, 5, 254) &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim()) && safeText(input.phone, 8, 30) &&
     /^\+?[\d\s().-]{8,30}$/.test(input.phone.trim()) && /^\d{10,13}$/.test(input.phone.replace(/\D/g, '')) &&
@@ -143,5 +145,5 @@ function loadServiceConfig(env = process.env) {
     sandboxPayerEmail: mode === 'sandbox' ? env.PROJECT_SERVICE_MP_TEST_BUYER || 'test_payer@example.com' : '' };
 }
 
-module.exports = { CommerceError, check, UUID, TOKEN, OFFER_PATH, SELECTION_KEYS, CHECKOUT_KEYS,
+module.exports = { CommerceError, check, UUID, TOKEN, OFFER_PATH, SELECTION_KEYS, CHECKOUT_KEYS, BUYER_KEYS, normalizeBuyer,
   sha, sameSecret, safeText, readOffer, termsFor, publicPricing, validateSelection, quote, normalizeCheckout, loadServiceConfig };

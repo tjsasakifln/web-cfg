@@ -345,6 +345,40 @@ TARGETS: dict[str, tuple[str, tuple[str, ...]]] = {
         "trinca-na-parede", "como-ler-projeto-estrutural", "taxa-de-aco-concreto-armado")),
     "projeto-as-built": ("Projeto as built: o que deve conter", (
         "habite-se-como-tirar", "termo-recebimento-provisorio-definitivo-obra", "vistoria-entrega-chaves-checklist")),
+    # Lote de 28/12/2026 (Ubersuggest)
+    "steel-frame": ("Steel frame: preço e comparação", (
+        "quanto-custa-construir-casa", "cub-custo-unitario-basico", "fundacao-de-casa-qual-escolher",
+        "radier-o-que-e", "tipos-de-laje")),
+    "alvenaria-estrutural": ("Alvenaria estrutural: o que pode cortar", (
+        "trinca-na-parede", "reforma-em-condominio-sindico", "junta-de-dilatacao",
+        "sapata-de-fundacao", "radier-o-que-e")),
+    "planta-de-casa": ("Planta de casa: teste no seu lote", (
+        "alvara-de-construcao-como-tirar", "quanto-custa-construir-casa",
+        "fundacao-de-casa-qual-escolher", "como-ler-projeto-estrutural")),
+    "retrofit-predial": ("Retrofit: o que conferir no prédio", (
+        "inspecao-predial-nbr-16747", "projeto-as-built", "nbr-9050-acessibilidade",
+        "avcb-clcb-o-que-e", "inspecao-predial-e-obrigatoria")),
+    "nr-12-maquinas-e-equipamentos": ("NR-12: o que conferir na máquina", (
+        "nr-1-inventario-de-riscos", "pgr-obrigatorio", "apr-analise-preliminar-de-risco",
+        "nr-16-periculosidade", "mei-pequena-empresa-precisa-de-pgr")),
+    "nr-10-instalacoes-eletricas": ("NR-10: prontuário e regra de 2027", (
+        "laudo-spda", "aterramento-eletrico-tn-tt", "como-dimensionar-disjuntor",
+        "planilha-demanda-eletrica-residencial", "recarga-veiculo-eletrico-condominio")),
+    "nr-17-ergonomia": ("NR-17: quando a AET é exigida", (
+        "nr-1-inventario-de-riscos", "riscos-psicossociais-pgr-nr-1",
+        "mei-pequena-empresa-precisa-de-pgr", "pgr-obrigatorio")),
+    "nr-33-espaco-confinado": ("NR-33: o que é espaço confinado", (
+        "apr-analise-preliminar-de-risco", "nr-35-zona-livre-de-queda", "pgr-construcao-civil-nr-18",
+        "nr-18-guarda-corpo", "dimensionamento-caixa-dagua")),
+    "cno-cadastro-nacional-de-obras": ("CNO: inscrição e INSS da obra", (
+        "art-crea-o-que-e", "como-contratar-projetos-complementares", "cub-custo-unitario-basico")),
+    "usucapiao-planta-e-memorial-descritivo": ("Usucapião: planta e memorial", (
+        "georreferenciamento-de-imovel", "modelo-memorial-descritivo-obra",
+        "modelo-laudo-avaliacao-imovel", "como-avaliar-imovel-para-venda")),
+    "pncp-lei-14133": ("PNCP e Lei 14.133: como usar", (
+        "lei-14133-prazos-limites-obras", "analise-edital-obra-publica-construtora",
+        "garantia-proposta-licitacao-obra", "visita-tecnica-licitacao-obra-publica",
+        "orcamento-sigiloso-licitacao-obra")),
 }
 
 

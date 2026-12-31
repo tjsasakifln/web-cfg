@@ -33,6 +33,8 @@ for(const [name,sha] of Object.entries(manifest.runtime.files)) {
 const start=await readFile(path.join(editor,'start.js'),'utf8');
 const worker=await readFile(path.join(editor,'ocs-parse-worker.js'),'utf8');
 assert.match(start,/openCadStudioSaveFile/);
+assert.equal(Number(start.match(/ENGINE_BYTES = (\d+)/)?.[1]),(await stat(path.join(editor,'confenge-cad_bg.wasm'))).size,
+  'The loading bar needs the size of the packaged engine');
 assert.match(start,/confenge-cad\.js\?v=[a-f0-9]{16}/);
 assert.match(worker,/ocs_web_worker_bg\.wasm\?v=[a-f0-9]{16}/);
 assert(!start.includes('serviceWorker.register'));

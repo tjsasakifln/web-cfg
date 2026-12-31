@@ -279,7 +279,7 @@ if (form) {
     listItems(items, quote.items);
     const total = element('p', 'Total ', 'rp-confirmed-total');
     total.append(element('strong', money(quote.amountCents)));
-    const note = element('p', 'Elaboração sob encomenda. Um prazo único para todas as disciplinas. Lista de insumos em até 2 dias úteis após pagamento. Com pagamento confirmado e documentos completos, o prazo começa até o terceiro dia útil; o aviso por escrito registra o início e a data final. Inclui ART ou RRT de projeto e duas rodadas de ajustes. Sem taxas, levantamentos em campo ou aprovação administrativa.', 'rp-small');
+    const note = element('p', 'Elaboração sob encomenda. Um prazo único para todas as disciplinas. Lista de insumos em até 2 dias úteis após pagamento. Com pagamento confirmado e documentos completos, o prazo começa até o terceiro dia útil; o aviso por escrito registra o início e a data final. Nos prazos de 5 a 14 dias, cada etapa leva até 1 dia útil. Inclui ART ou RRT de projeto e duas rodadas de ajustes. Sem taxas, levantamentos em campo ou aprovação administrativa.', 'rp-small');
     container.replaceChildren(facts, items, total, note);
     $('rp-terms-text').textContent = config.terms.text;
     const supplier = config.supplier;
@@ -439,7 +439,7 @@ if (form) {
     fact(facts, 'Condições aceitas', order.termsVersion || 'Conforme pedido');
     listItems($('rp-order-items'), order.items);
     $('rp-order-next').textContent = order.status === 'paid' ?
-      'Em até 2 dias úteis após o pagamento, a equipe envia a lista específica de insumos. Em até 3 dias úteis de cada envio, confirma o início ou aponta as pendências específicas. Com pagamento confirmado e documentos completos, o prazo começa até o terceiro dia útil após o recebimento completo; o aviso por escrito registra o início e a data final. Um único prazo cobre todas as disciplinas do pedido.' :
+      'Em até 2 dias úteis após o pagamento, a equipe envia a lista específica de insumos. Em até 3 dias úteis de cada envio, confirma o início ou aponta as pendências específicas. Com pagamento confirmado e documentos completos, o prazo começa até o terceiro dia útil após o recebimento completo; o aviso por escrito registra o início e a data final. Nos prazos de 5 a 14 dias, cada etapa leva até 1 dia útil. Um único prazo cobre todas as disciplinas do pedido.' :
       order.status === 'pending' ? 'Salve seu acesso ao pedido e siga ao Mercado Pago. Ao voltar, atualize a situação. O retorno à página, sozinho, não confirma pagamento.' :
         order.status === 'failed' ? 'Clique em “Tentar contratar novamente” para conferir seus dados e iniciar uma nova tentativa. O registro desta tentativa continua disponível no seu arquivo de acesso.' :
         order.status === 'refunded' ? 'O provedor confirmou a devolução integral. O prazo para o crédito aparecer depende do meio de pagamento utilizado.' :

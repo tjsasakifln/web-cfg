@@ -91,6 +91,7 @@ MIXED_INTENT_FAMILIES = frozenset({"orcar_planejar_decidir"})
 BUDGET_FAMILY_IDS = frozenset(
     {
         "private-engineering-quantities-budget",
+        "private-engineering-quantities-guides",
         "cost_planning_feasibility",
     }
 )

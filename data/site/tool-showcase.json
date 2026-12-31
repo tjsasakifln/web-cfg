@@ -69,7 +69,7 @@
           "visualizador-step-iges",
           "pdf-cad"
         ],
-        "updated": "2026-11-23",
+        "updated": "2026-12-28",
         "share_fragment": "exemplo-dwg"
       }
     },
@@ -934,14 +934,14 @@
       "mark": "ART. 18",
       "keywords": "gerador de etp estudo técnico preliminar etp licitação lei 14133 art 18 modelo de etp preenchido word pdf dispensa inexigibilidade adesão ata dfd termo de referência etp digital obras serviços tic prefeitura",
       "page": {
-        "title": "Gerador de ETP Lei 14.133: Estudo Técnico Preliminar",
-        "desc": "Monte o ETP da Lei 14.133 com entrevista guiada: os 13 elementos do art. 18, quando é obrigatório e minuta em Word e PDF para obras, serviços, bens e TIC.",
+        "title": "Gerador de ETP com IA: Estudo Técnico Preliminar, Lei 14.133",
+        "desc": "Gere o ETP online com IA: responda à entrevista, veja o que falta nos 13 elementos do art. 18 e baixe a minuta em Word e PDF. Com modelo preenchido.",
         "related": [
           "radar-mercado-publico",
           "orcamento-de-obras"
         ],
         "export_terms": false,
-        "updated": "2026-11-26"
+        "updated": "2026-12-29"
       }
     },
     {
@@ -1223,7 +1223,7 @@
       "keywords": "bdi benefícios despesas indiretas custo preço lucro tributos",
       "page": {
         "title": "Calculadora de BDI grátis: taxa e preço de venda",
-        "desc": "Calcule BDI e preço de venda grátis. Use a taxa no orçamento de obras e exporte a composição CSV conforme as condições da conta.",
+        "desc": "Calcule o BDI pela fórmula do Acórdão 2.622/2013 do TCU e veja o preço de venda em reais. Grátis no navegador, com um exemplo de R$ 100 mil para conferir.",
         "related": [
           "orcamento-de-obras"
         ],
@@ -1245,8 +1245,8 @@
       "mark": "VIGA",
       "keywords": "viga flecha momento cortante reações estrutura engaste",
       "page": {
-        "title": "Cálculo estrutural grátis: análise de vigas contínuas",
-        "desc": "Calcule reações, cortantes, momentos e flechas de vigas com até seis vãos grátis no navegador. Exporte a memória CSV conforme as condições da conta.",
+        "title": "Viga contínua: cálculo online grátis de até seis vãos",
+        "desc": "Calcule grátis no navegador reações, cortantes, momentos e flechas de uma viga com até seis vãos. Traz um exemplo resolvido com dois vãos de 5 m.",
         "related": [
           "dwg"
         ],
@@ -1272,10 +1272,11 @@
       "mark": "XLSX",
       "keywords": "planilha sinapi orçamento obra orçamento custo etapa composições",
       "page": {
-        "title": "Orçamento de obra grátis: planilha SINAPI online",
-        "desc": "Monte seu orçamento com SINAPI e BDI. Salve e reabra o projeto JSON grátis. Exporte Excel com fórmulas ou CSV conforme as condições da conta.",
+        "title": "Orçamento de obras online grátis: planilha com SINAPI",
+        "desc": "Monte a planilha por etapa, com preços próprios ou do SINAPI e BDI. Salvar o projeto é grátis. Excel e CSV: 2 cortesias por mês em conta verificada.",
         "related": [
-          "calculadora-bdi"
+          "calculadora-bdi",
+          "gerador-etp"
         ],
         "updated": "2026-11-19"
       }
@@ -1348,7 +1349,8 @@
         "desc": "Pesquise contratos públicos por objeto, UF e publicação. Compare compradores e fornecedores e investigue fins de vigência registrados com fontes do PNCP.",
         "related": [
           "cnpj",
-          "aditivos"
+          "aditivos",
+          "gerador-etp"
         ],
         "updated": "2026-11-11"
       }

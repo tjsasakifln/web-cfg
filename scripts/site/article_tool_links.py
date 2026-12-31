@@ -44,6 +44,7 @@ IFCQ = ("/bim/guias/quantitativos-ifc-para-excel/", "guia de quantitativos do IF
 IFC = ("/bim/", "visualizador de IFC")
 BCF = ("/ferramentas/federacao-bcf/", "federação IFC com apontamentos BCF")
 DWG = ("/cad/", "editor de DWG")
+ETP = ("/ferramentas/gerador-etp/", "gerador de ETP online")
 FOTO = ("/ferramentas/relatorio-fotografico-vistoria/", "relatório fotográfico de vistoria")
 
 # route -> (sentence with {0}, {1}... placeholders, tools in placeholder order)
@@ -98,6 +99,10 @@ MAP: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         "Para separar o que vai à revisão, abra as plantas no {0} e os modelos no {1}.", (DWG, IFC)),
     "/conteudos/laudo-de-reforma/": (
         "Para registrar o estado do apartamento antes da obra, gere um {0}.", (FOTO,)),
+    "/conteudos/contratacao-integrada-semi-integrada-obra/": (
+        "Do lado do órgão, quem ainda precisa justificar o regime pode organizar alternativas, valor e conclusão do estudo no {0}.", (ETP,)),
+    "/conteudos/orcamento-sigiloso-licitacao-obra/": (
+        "Do lado do órgão, o {0} permite marcar o orçamento como sigiloso e registrar só a justificativa e a referência do anexo.", (ETP,)),
 }
 
 

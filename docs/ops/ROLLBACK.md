@@ -78,6 +78,10 @@ main
 ```
 
 Cada push em `main` executa automaticamente a cadeia completa até a promoção.
+Se outro merge entrar durante a execução, a versão já qualificada é promovida
+assim mesmo, desde que continue no histórico de `main`, seja mais nova que a
+versão no ar e não contenha mudança nova já revertida em `main`
+(`deploy/netcup/promotion_order.py`). O merge mais recente sai na sequência.
 Dispatch manual é apenas o caminho de diagnóstico/recuperação e exige o SHA
 exato observado antes do disparo:
 

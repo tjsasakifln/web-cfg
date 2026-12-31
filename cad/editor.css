@@ -42,11 +42,22 @@
 #cad-editor .cad-invite-title { font-weight:750; font-size:var(--text-h3); line-height:1.25; text-wrap:balance; }
 #cad-editor .cad-invite .button { color:var(--white); background:var(--green-700); border-color:var(--green-700); }
 #cad-editor .cad-invite .button:hover { background:var(--green-600); }
+#cad-editor .cad-invite-alt { display:inline-flex; align-items:center; min-height:var(--touch-min); color:var(--white); font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
 #cad-editor .cad-invite :focus-visible { outline-color:var(--white); }
 #cad-editor .cad-stage[data-over="true"] { outline:4px solid var(--lime); outline-offset:-4px; }
 #cad-editor .cad-stage iframe { display:block; width:100%; height:clamp(29rem,69vh,55rem); border:0; }
+/* The engine boots behind the welcome text while the visitor picks a file. */
+#cad-editor .cad-stage iframe.cad-warming { position:absolute; inset:0; height:100%; opacity:0; pointer-events:none; }
+/* On a phone the engine keeps the width its menus need and is scaled to fit. */
+#cad-editor .cad-stage[data-scaled="true"] { overflow:hidden; }
+#cad-editor .cad-stage[data-scaled="true"] iframe { position:absolute; inset:0 auto auto 0; max-width:none; transform-origin:0 0; }
+#cad-editor .cad-stage[data-scaled="true"]:has(iframe:not(.cad-warming)) { min-height:clamp(23rem,66svh,44rem); }
+#cad-editor .cad-loading progress { width:min(100%,20rem); height:.5rem; accent-color:var(--lime); }
+#cad-editor .cad-loading [data-loading-text] { font-weight:700; overflow-wrap:anywhere; }
 #cad-editor .cad-foot { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem; padding:.7rem clamp(.85rem,2vw,1.4rem); background:var(--soft); border-top:1px solid var(--line); }
 #cad-editor .cad-status { font-size:var(--text-small); line-height:1.45; overflow-wrap:anywhere; flex:1 1 20rem; }
+#cad-editor .cad-software { flex:0 1 auto; font-size:var(--text-small); line-height:1.35; }
+#cad-editor .cad-software a { display:inline-flex; align-items:center; min-height:var(--touch-min); color:var(--green-700); font-weight:750; text-decoration:underline; text-underline-offset:.2em; }
 #cad-editor .cad-status[data-error="true"] { font-weight:750; color:var(--ink); }
 #cad-editor .cad-export { display:inline-flex; align-items:center; gap:.25rem; }
 #cad-editor .cad-export:has([data-save][hidden]) { display:none; }
@@ -64,6 +75,30 @@ html.cad-page-locked { overflow:hidden; overscroll-behavior:none; }
   overflow:auto; overscroll-behavior:contain;
 }
 #cad-editor.cad-working [data-example] { display:none; }
+/* While a drawing is open, the screen belongs to the drawing. */
+#cad-editor.cad-working .cad-bar { padding-block:.4rem; }
+#cad-editor.cad-working:not(.cad-expanded) .cad-brand { display:none; }
+#cad-editor.cad-working .cad-foot { padding-block:.3rem; }
+#cad-editor.cad-working .cad-issue { display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; padding-block:0; }
+#cad-editor.cad-working .cad-help { margin-block:0; }
+/* Below 1240px one row leaves no width for the file name: name on top, commands below. */
+@media (min-width:661px) and (max-width:1239px) and (min-height:501px) {
+  #cad-editor.cad-working .cad-bar { gap:.35rem 1.25rem; }
+  #cad-editor.cad-working .cad-doc { flex:1 1 0; }
+  #cad-editor.cad-working .cad-doc-text { display:flex; flex:1 1 0; align-items:baseline; gap:.75rem; }
+  #cad-editor.cad-working .cad-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  #cad-editor.cad-working .cad-caption { flex:none; }
+  #cad-editor.cad-working [data-page] { order:0; }
+  #cad-editor.cad-working .cad-actions { flex:1 0 100%; }
+}
+@media (min-width:1240px) and (min-height:501px) {
+  #cad-editor.cad-working .cad-bar, #cad-editor.cad-working .cad-actions { flex-wrap:nowrap; }
+  #cad-editor.cad-working .cad-doc { flex:0 1 auto; }
+  #cad-editor.cad-working .cad-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  #cad-editor.cad-working .cad-caption { white-space:nowrap; }
+  #cad-editor.cad-working .cad-actions { margin-left:auto; }
+  #cad-editor.cad-working .cad-actions button, #cad-editor.cad-working [data-page] { white-space:nowrap; padding-inline:.65rem; }
+}
 #cad-editor [data-page] { order:1; }
 #cad-editor.cad-working .cad-stage { flex:1 0 8rem; display:grid; }
 #cad-editor.cad-working .cad-stage iframe { height:100%; min-height:8rem; }
@@ -84,6 +119,7 @@ html.cad-page-locked { overflow:hidden; overscroll-behavior:none; }
   #cad-editor.cad-working .cad-doc, #cad-editor.cad-working .cad-actions { gap:.35rem; }
   #cad-editor.cad-working .cad-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   #cad-editor.cad-working .cad-brand { width:3.75rem; }
+  #cad-editor.cad-working .cad-caption, #cad-editor.cad-working [data-new] { display:none; }
   #cad-editor.cad-working [data-page] { order:0; font-size:.78rem; padding:.35rem .5rem; }
   #cad-editor.cad-working .cad-actions { grid-column:1/-1; }
   #cad-editor.cad-working .cad-actions button {
@@ -93,6 +129,8 @@ html.cad-page-locked { overflow:hidden; overscroll-behavior:none; }
   #cad-editor.cad-working .cad-actions [data-save] { font-size:.8rem; gap:.3rem; }
   #cad-editor.cad-working [data-expand] span { position:absolute; clip-path:inset(50%); }
   #cad-editor.cad-working .cad-foot { padding:.35rem .55rem; gap:.25rem; }
+  #cad-editor.cad-working .cad-software { font-size:.8rem; }
+  #cad-editor.cad-working .cad-software a { min-height:1.75rem; }
   #cad-editor.cad-working .cad-help { margin:0 .55rem; }
 }
 @media (max-height:500px) and (min-width:661px) {

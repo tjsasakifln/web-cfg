@@ -86,6 +86,8 @@ def test_commercial_sitemap_is_finite_and_uses_material_date(monkeypatch, tmp_pa
     }
     for route in public_routes:
         material_date = "2026-11-28" if route in updated else "2026-10-14"
+        if route == "/inteligencia/":
+            material_date = "2026-12-29"  # secao para fornecedores de qualquer setor
         assert f"<loc>https://confenge.com.br{route}</loc>\n <lastmod>{material_date}</lastmod>" in sitemap
 
 
@@ -109,9 +111,9 @@ def test_expansion_hero_connects_the_decision_to_verifiable_proof_and_existing_c
     assert re.search(r'<textarea\b[^>]*id="mensagem"[^>]*aria-describedby="captura-estudo-exemplo"', market)
     assert 'id="captura-estudo-exemplo"' not in root
     assert "Minha empresa fornece __. Regiões que considero __. O que preciso decidir __." in unquote(market)
-    for html in (root, market):
-        assert '<time datetime="2026-11-28">28/11/2026</time>' in html
-        assert '"dateModified":"2026-11-28"' in html
+    for html, iso, shown in ((root, "2026-12-29", "29/12/2026"), (market, "2026-11-28", "28/11/2026")):
+        assert f'<time datetime="{iso}">{shown}</time>' in html
+        assert f'"dateModified":"{iso}"' in html
 
 
 def test_only_approved_analyses_render_in_the_public_proof_block():

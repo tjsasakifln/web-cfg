@@ -34,7 +34,15 @@ The aggregate PII allowlist is empty. `nome`, `email`, `telefone`, CNPJ, query t
 
 O funil de indicação mede apenas interações agregadas. `tool_referral_visit` registra uma atribuição válida com `touch_outcome=accepted` e `storage_mode=persistent|memory`. `tool_referral_panel_view` registra a abertura do painel autenticado com `tool_id=modela-memoria|shared-wallet` e `destination_kind=modela|catalog`. `shared-wallet` reúne o catálogo e as ferramentas com saldo compartilhado. `tool_referral_action` registra uma tentativa de compartilhar com `share_channel=copy|linkedin|whatsapp|native` e `action_outcome=success|failure|cancelled|blocked`.
 
+`placement=export_notice` identifica o convite que aparece junto do arquivo exportado; sem o campo, a ação ocorreu no painel da conta. Como esse convite aparece em toda exportação, suas visualizações são lidas à parte das aberturas do painel.
+
 Esses campos são enums fechados. Código de indicação, URL com query, conta, pessoa indicada, destinatário, mensagem, saldo e pagamento não entram na telemetria. As métricas de créditos concedidos ou revertidos vêm do livro transacional do comércio, em relatório operacional separado; uma interação de compartilhamento não é conversão.
+
+## Etapas de uso das ferramentas
+
+`tool_workflow_step` acompanha cada tentativa: `view`, `started`, `ready`, `failed`, `left`, `edited` e `exported`. `left` registra que a página foi fechada durante o carregamento. `failed` leva `failure_reason`, uma categoria fechada (por exemplo `too_large`, `other_format` ou `engine_open`), nunca a mensagem, o nome ou o conteúdo do arquivo. `duration_band` usa `under-2s`, `under-8s`, `under-30s`, `under-90s` e `90s-or-more`; `8s-or-more` continua aceito para os registros anteriores.
+
+As calculadoras sem ciclo próprio registram `tool_view` e `tool_start` por `assets/tool-showcase/showcase.mjs`. O resultado delas aparece durante o preenchimento, e a exportação segue em `tool_commerce_step`.
 
 ## Form validation category
 

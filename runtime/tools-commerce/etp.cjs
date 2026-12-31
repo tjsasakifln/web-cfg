@@ -10,14 +10,24 @@ const leaseMs = 150_000;
 const maxArtifactBytes = 512 * 1024;
 const maxAttempts = 2;
 const recentLimit = 5;
+// A second call is made inside the same request or lease only while there is time for it to finish.
+const interviewRetryMs = 10_000;
+const redraftMs = 60_000;
+const redraftable = new Set(['ETP_PROVIDER_RESPONSE', 'ETP_PROVIDER_UNAVAILABLE', 'ETP_UNSUPPORTED_FACT']);
+// A failure on our side gives the daily allowance back, up to this many times a day per account.
+const dailyLimit = { interview: 6, generate: 4 };
 // A confirmation must outlive the drafting lease, or the debit would fail after the provider was paid.
 const minQuoteMs = leaseMs + 10_000;
+// Files are staged first and debited right after. A page that asks in between must keep waiting instead of
+// asking the person to confirm twice; if the process stops there, confirmation is offered once this ends.
+const settleMs = 15_000;
 const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit' });
 const getDay = now => calendar.format(now);
 const get = async (tx, ref) => (await tx.get(ref)).data();
 const validKeys = (input, keys) => input && typeof input === 'object' && !Array.isArray(input) && Object.keys(input).length === keys.length &&
   keys.every(k => Object.hasOwn(input, k));
 const formatReply = (statusCode, body) => ({ statusCode, body });
+const awaitsConfirmation = (j, now) => j.state === ETP_EXPORT_READY && !(j.settleUntil > now);
 const expires = j => j.deleteAfter?.toMillis?.() ?? new Date(j.deleteAfter).valueOf();
 const validFiles = ({ docx, pdf }) => Buffer.isBuffer(docx) && Buffer.isBuffer(pdf) && docx.subarray(0,4).equals(Buffer.from('504b0304','hex')) &&
   pdf.subarray(0,5).toString('ascii') === '%PDF-' && docx.length + pdf.length <= maxArtifactBytes;
@@ -73,26 +83,42 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
     check(j.digest === digest, 'REQUEST_CONFLICT', 409);
     check(expires(j) > now, 'ETP_EXPIRED', 410);
   }
-  async function reserve(tx, uid, op, amount, settings, now, active, recentId) {
+  // Reads and checks the monthly budget; the caller writes `next` after its own reads.
+  async function hold(tx, op, amount, settings, now) {
+    const budget = doc('etpBudgets', getDay(now).slice(0, 7));
+    const spend = await get(tx, budget) || { reservedMicros: 0, interviewMicros: 0, requests: 0, completed: 0, observedMicros: 0 };
+    check(spend.reservedMicros + amount <= settings.budgetMicros &&
+      (op !== 'interview' || spend.interviewMicros + amount <= Math.floor(settings.budgetMicros / 4)), 'ETP_BUDGET_PAUSED', 503);
+    return { budget, next: { ...spend, requests: spend.requests + 1, reservedMicros: spend.reservedMicros + amount,
+      interviewMicros: spend.interviewMicros + (op === 'interview' ? amount : 0) } };
+  }
+  async function reserve(tx, uid, op, amount, settings, now, active, recentId, resumed = false) {
     const day = getDay(now);
     const userRef = usageRef(uid);
-    const budget = doc('etpBudgets', day.slice(0, 7));
     const storedUser = await get(tx, userRef);
     const sameDay = storedUser?.day === day;
     const used = { day, interview: sameDay ? storedUser.interview || 0 : 0, generate: sameDay ? storedUser.generate || 0 : 0 };
-    const spend = await get(tx, budget) || { reservedMicros: 0, interviewMicros: 0, requests: 0, completed: 0, observedMicros: 0 };
     const concurrency = storedUser?.active;
     if (active) check(!concurrency || concurrency.until <= now, 'ETP_ACTIVE_REQUEST', 409);
-    check(used[op] < (op === 'interview' ? 6 : 4), 'ETP_DAILY_LIMIT', 429);
-    check(spend.reservedMicros + amount <= settings.budgetMicros &&
-      (op !== 'interview' || spend.interviewMicros + amount <= Math.floor(settings.budgetMicros / 4)), 'ETP_BUDGET_PAUSED', 503);
+    check(resumed || used[op] < dailyLimit[op], 'ETP_DAILY_LIMIT', 429);
+    const { budget, next } = await hold(tx, op, amount, settings, now);
     const recentList = recentId ? [{ requestId: recentId, at: now },
       ...(storedUser?.recent || []).filter(r => r.requestId !== recentId)].slice(0, recentLimit) : storedUser?.recent;
     tx.set(userRef, { ...(storedUser || {}), ...used, ...(active || concurrency ? { active: active || concurrency } : {}),
-      ...(recentList ? { recent: recentList } : {}), [op]: used[op] + 1 });
-    tx.set(budget, { ...spend, requests: spend.requests + 1, reservedMicros: spend.reservedMicros + amount,
-      interviewMicros: spend.interviewMicros + (op === 'interview' ? amount : 0) });
+      ...(recentList ? { recent: recentList } : {}), [op]: used[op] + (resumed ? 0 : 1) });
+    tx.set(budget, next);
     return budget;
+  }
+  // The published daily allowance counts reviews and drafts delivered, not our failures.
+  async function giveBack(uid, op) {
+    const ref = usageRef(uid);
+    try { await db.runTransaction(async tx => {
+      const user = await get(tx, ref);
+      const day = getDay(clock());
+      const returned = user?.returned?.day === day ? user.returned : { day, interview: 0, generate: 0 };
+      if (user?.day !== day || !(user[op] > 0) || returned[op] >= dailyLimit[op]) return;
+      tx.update(ref, { [op]: user[op] - 1, returned: { ...returned, [op]: returned[op] + 1 } });
+    }); } catch { notify('ETP_ALLOWANCE_UNAVAILABLE'); }
   }
   // Settles a reservation once against the usage the provider reported. Without a report the conservative
   // hold stays, because the call may have been billed.
@@ -134,9 +160,9 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       if (includeFiles) body.files = unseal(j.artifact, aad(uid, requestId, j.digest));
       return formatReply(200, body);
     }
-    if (j.state === ETP_EXPORT_READY) return formatReply(200, { status: 'confirm', expiresAt: expires(j) });
-    if (j.state === 'working' && j.leaseUntil > now) return formatReply(200, { status: 'working' });
-    return formatReply(200, { status: 'failed', error: j.failure || 'ETP_INTERRUPTED', retryable: j.attempts < maxAttempts });
+    if (awaitsConfirmation(j, now)) return formatReply(200, { status: 'confirm', expiresAt: expires(j) });
+    if (j.state === ETP_EXPORT_READY || j.state === 'working' && j.leaseUntil > now) return formatReply(200, { status: 'working' });
+    return formatReply(200, { status: 'failed', error: j.failure || 'ETP_INTERRUPTED', retryable: j.state === 'working' || j.attempts < maxAttempts });
   }
 
   async function complete(uid, requestId, job) {
@@ -148,34 +174,75 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       throw err;
     }
   }
-  async function continueJob({ uid, requestId, ref, lease, charge, request, input, settings, budget }) {
-    let observed;
+  // Drafts and checks the document. A refused draft is written once more under the same lease, so the person
+  // waits a few seconds longer instead of starting over; both calls count toward maxAttempts.
+  async function draft({ uid, requestId, ref, lease, charge, request, input, settings, budget }) {
+    const began = clock();
+    let held = budget, timeoutMs = request.timeoutMs;
+    while (true) {
+      let observed, failure;
+      try {
+        const { output, actualMicros } = await provider({ key: settings.key, request: { ...request, timeoutMs } });
+        observed = actualMicros;
+        return seal(renderer(verifyDocument(output, input)), aad(uid, requestId, charge.digest));
+      } catch (error) {
+        observed ??= error?.actualMicros;
+        failure = error;
+      } finally {
+        await observe(held, observed, request.reservedMicros, 'generate');
+      }
+      const elapsed = clock() - began;
+      if (!redraftable.has(failure?.message) || elapsed > redraftMs) throw failure;
+      timeoutMs = Math.min(request.timeoutMs, leaseMs - 10_000 - elapsed);
+      held = await db.runTransaction(async tx => {
+        const j = await get(tx, ref);
+        const now = clock();
+        if (j?.lease !== lease || j.state !== 'working' || j.leaseUntil <= now || j.attempts >= maxAttempts) return null;
+        const { budget, next } = await hold(tx, 'generate', request.reservedMicros, settings, now);
+        tx.set(budget, next);
+        tx.update(ref, { attempts: j.attempts + 1 });
+        return budget;
+      }).catch(() => null);
+      if (!held) throw failure;
+      notify(failure.message + '_RETRIED');
+    }
+  }
+  async function continueJob(job) {
+    const { uid, requestId, ref, lease, charge } = job;
     try {
-      const { output, actualMicros } = await provider({ key: settings.key, request }).catch(error => {
-        observed = error?.actualMicros; throw error;
-      });
-      observed = actualMicros;
-      const artifact = seal(renderer(verifyDocument(output, input)), aad(uid, requestId, charge.digest));
+      const artifact = await draft(job);
       const staged = await db.runTransaction(async tx => {
         const j = await get(tx, ref);
         if (j?.lease !== lease || j.state !== 'working' || j.leaseUntil <= clock()) return false;
-        tx.update(ref, { artifact, state: ETP_EXPORT_READY, deleteAfter: new Date(clock() + retentionMs), leaseUntil: 0 });
+        tx.update(ref, { artifact, state: ETP_EXPORT_READY, deleteAfter: new Date(clock() + retentionMs), leaseUntil: 0,
+          settleUntil: clock() + settleMs });
         return true;
       });
-      if (staged) await complete(uid, requestId, charge);
+      if (staged) {
+        let settled;
+        try { settled = (await complete(uid, requestId, charge)).body.status === 'ready'; }
+        finally {
+          // The debit was refused or is uncertain: offer the confirmation now instead of after the wait.
+          if (!settled) await db.runTransaction(async tx => {
+            if ((await get(tx, ref))?.state === ETP_EXPORT_READY) tx.update(ref, { settleUntil: 0 });
+          }).catch(() => {});
+        }
+      }
     } catch (error) {
       // The paid write is atomic with job readiness. On uncertain delivery a staged
       // artifact can be finalized with a fresh quote, without another model call.
       try {
         const failure = jobFailures.has(error?.message) ? error.message : 'ETP_INTERRUPTED';
-        await db.runTransaction(async tx => {
+        const failed = await db.runTransaction(async tx => {
           const j = await get(tx, ref);
-          if (j?.lease === lease && j.state === 'working') tx.update(ref, { state: 'failed', failure, leaseUntil: 0 });
+          if (j?.lease !== lease || j.state !== 'working') return false;
+          tx.update(ref, { state: 'failed', failure, leaseUntil: 0 });
+          return true;
         });
+        if (failed) await giveBack(uid, 'generate');
         notify(failure);
       } catch { notify('ETP_JOB_STATE_UNAVAILABLE'); }
     } finally {
-      await observe(budget, observed, request.reservedMicros, 'generate');
       try {
         const userRef = usageRef(uid);
         await db.runTransaction(async tx => {
@@ -190,20 +257,33 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
     const account = await ledger.account(uid);
     check(!account.blocked, 'ACCOUNT_BLOCKED', 409);
     const request = agentRequest('interview', input, missing);
-    const budget = await db.runTransaction(tx => reserve(tx, uid, 'interview', request.reservedMicros, settings, clock()));
-    let output;
-    try {
-      const reply = await provider({ key: settings.key, request });
-      output = reply.output;
+    const began = clock();
+    let budget = await db.runTransaction(tx => reserve(tx, uid, 'interview', request.reservedMicros, settings, clock()));
+    let questions, timeoutMs = request.timeoutMs;
+    for (let retried = false; !questions; retried = true) {
+      let observed, failure;
+      try {
+        const reply = await provider({ key: settings.key, request: { ...request, timeoutMs } });
+        observed = reply.actualMicros;
+        questions = verifyInterview(reply.output);
+      } catch (error) {
+        observed ??= error?.actualMicros;
+        failure = error;
+      }
       // Measurement must not add provider latency to the HTTP handler.
-      void observe(budget, reply.actualMicros, request.reservedMicros, 'interview');
-    } catch (error) {
-      void observe(budget, error?.actualMicros, request.reservedMicros, 'interview');
+      void observe(budget, observed, request.reservedMicros, 'interview');
+      if (!failure) break;
       // A bad key, a retired model or a refused parameter must be visible to the operator.
-      notify(error?.message === 'ETP_PROVIDER_RESPONSE' ? 'ETP_INTERVIEW_RESPONSE' : 'ETP_INTERVIEW_UNAVAILABLE');
-      throw error;
+      notify(failure.message === 'ETP_PROVIDER_RESPONSE' ? 'ETP_INTERVIEW_RESPONSE' : 'ETP_INTERVIEW_UNAVAILABLE');
+      const elapsed = clock() - began;
+      budget = retried || elapsed > interviewRetryMs ? null : await db.runTransaction(async tx => {
+        const { budget, next } = await hold(tx, 'interview', request.reservedMicros, settings, clock());
+        tx.set(budget, next);
+        return budget;
+      }).catch(() => null);
+      if (!budget) { await giveBack(uid, 'interview'); throw failure; }
+      timeoutMs = request.timeoutMs - elapsed;
     }
-    const questions = verifyInterview(output);
     const ref = usageRef(uid);
     await db.runTransaction(async tx => {
       const user = await get(tx, ref);
@@ -221,8 +301,8 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       if (typeof requestId !== 'string' || !UUID.test(requestId)) continue;
       const j = (await jobRef(uid, requestId).get()).data();
       if (!j || expires(j) <= now) continue;
-      const status = j.state === 'ready' ? 'ready' : j.state === ETP_EXPORT_READY ? 'confirm' :
-        j.state === 'working' && j.leaseUntil > now ? 'working' : 'failed';
+      const status = j.state === 'ready' ? 'ready' : awaitsConfirmation(j, now) ? 'confirm' :
+        j.state === ETP_EXPORT_READY || j.state === 'working' && j.leaseUntil > now ? 'working' : 'failed';
       items.push({ requestId, status, expiresAt: expires(j) });
     }
     return formatReply(200, { items });
@@ -280,6 +360,7 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
     if (op === 'etp-generate' && current?.state === 'ready') return formatReply(200, { status: 'ready' });
     if (op === 'etp-generate' && current?.state === 'working' && current.leaseUntil > clock()) return formatReply(202, { status: 'working' });
     // Refuse a draft that cannot be sent before quoting a credit for it.
+    check(!(current?.state === 'failed' && current.attempts >= maxAttempts), 'ETP_RETRY_LIMIT', 429);
     const request = current?.state === ETP_EXPORT_READY ? null : agentRequest('generate', input);
     const quote = await ledger.quoteExport({ uid, requestId, digest, bytes, ...packing });
     // A finished issuance whose files were already removed cannot be recovered or charged again.
@@ -307,7 +388,7 @@ function createEtpService({ db, cfg, ledger, clock = Date.now, provider = callAg
       const interrupted = j?.state === 'working';
       const attempts = (j?.attempts || 0) + (interrupted ? 0 : 1);
       check(attempts <= maxAttempts, 'ETP_RETRY_LIMIT', 429);
-      const budget = await reserve(tx, uid, 'generate', request.reservedMicros, settings, now, { lease, until: now + leaseMs }, requestId);
+      const budget = await reserve(tx, uid, 'generate', request.reservedMicros, settings, now, { lease, until: now + leaseMs }, requestId, interrupted);
       tx.set(ref, { state: 'working', digest, bytes, attempts,
         lease, leaseUntil: now + leaseMs, deleteAfter: new Date(now + retentionMs) });
       return { status: 'started', budget };

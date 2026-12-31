@@ -34,7 +34,17 @@ const files = documents.renderEtp({
   sources: [], scopeNote: 'Minuta para teste em navegador.',
 });
 const payloads = [];
-let enabled = true, emittedId, refusePrepare = false;
+let enabled = true, emittedId, refusePrepare = false, laterFailure = false;
+// Failures a person meets in real use: the next answers of an operation, each 'drop', 'restart' or a reply.
+const trouble = { config: ['restart'] };
+const disturb = (op, res) => {
+  const next = trouble[op]?.shift();
+  if (!next) return false;
+  if (next === 'drop') res.destroy();
+  else if (next === 'restart') send(res, '<h1>502</h1>', 'text/html', 502);
+  else send(res, next[1], 'application/json', next[0]);
+  return true;
+};
 
 const mime = {
   '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png',
@@ -47,6 +57,7 @@ const server = createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const op = u.searchParams.get('op');
   if (u.pathname === '/api/web/tool-credits') {
+    if (disturb(op, res)) return;
     if (op === 'config') return send(res, {
       enabled: true, etpEnabled: enabled, sharedExportsEnabled: true,
       tools: enabled ? ['modela-memoria', 'gerador-etp'] : ['modela-memoria'], firebase:{ apiKey:'fixture' },
@@ -62,7 +73,7 @@ const server = createServer(async (req, res) => {
       : send(res, { quote: { token: 'fixture-quote', bucket: 'paid' } });
     if (op === 'etp-generate') { emittedId = body.requestId; return send(res, { status: 'working' }, 'application/json', 202); }
     // Recovery comes from the account, not the tab: a new tab with no stored id still finds the issuance.
-    if (op === 'etp-recent') return send(res, { items: emittedId ? [{ requestId: emittedId, status: 'ready', expiresAt: Date.now() + 60_000 }] : [] });
+    if (op === 'etp-recent') return send(res, { items: emittedId ? [...(laterFailure ? [{ requestId: '11111111-1111-4111-8111-111111111111', status: 'failed', expiresAt: Date.now() + 60_000 }] : []), { requestId: emittedId, status: 'ready', expiresAt: Date.now() + 60_000 }] : [] });
     if (op === 'etp-result') {
       return body.requestId === emittedId ? send(res, {
         status: 'ready', expiresAt: Date.now() + 60_000,
@@ -237,6 +248,16 @@ try {
   assert.match(await q('#etp-inciso-XII .etp-chip').textContent(), /Justificado/);
   await q('button[data-go="2"]').first().click();
   assert.match(await q('#etp-progress').textContent(), /Tudo pronto/);
+  const idle = () => page.waitForFunction(() => !document.getElementById('etp-form').hasAttribute('aria-busy'));
+  const status = () => q('#etp-status').textContent();
+  // A failed review says so, keeps every answer and leaves the button ready for another click.
+  trouble['etp-interview'] = [[502, { error: 'ETP_PROVIDER_RESPONSE' }], 'restart'];
+  await q('#etp-prepare').click(); await idle();
+  assert.match(await status(), /revisão automática não respondeu/);
+  await q('#etp-prepare').click(); await idle();
+  assert.match(await status(), /servidor não respondeu a tempo/);
+  assert.equal(await q('#etp-meter-text').textContent(), '13 de 13 itens prontos');
+  assert.equal(await q('#etp-prepare').isEnabled(), true);
   await q('#etp-prepare').click();
   await q('#etp-gaps a').waitFor();
   assert.equal(payloads[1][0], 'etp-interview');
@@ -261,7 +282,27 @@ try {
   await q('#etp-prepare').click();
   await q('#etp-generate').waitFor();
   assert.match(await q('#etp-quote').textContent(), /Um crédito/);
+  // The request is lost on the way: nothing was charged and the person is told how to go on.
+  trouble['etp-generate'] = [[504, { error: 'handler_timeout' }]];
+  // The five-second polling wait passes at once, and the page's clock moves with it.
+  await page.evaluate(() => {
+    const wait = globalThis.setTimeout, clock = Date.now.bind(Date);
+    let skew = 0;
+    Date.now = () => clock() + skew;
+    globalThis.setTimeout = (run, ms, ...rest) => wait(() => { if (ms === 5_000) skew += 5_000; run(...rest); }, ms === 5_000 ? 300 : ms);
+  });
   await q('#etp-generate').click();
+  await page.waitForFunction(() => !document.getElementById('etp-working').hidden);
+  // It may still be on its way, so nothing is concluded before the server's own limit.
+  assert.doesNotMatch(await status(), /nenhum crédito/);
+  await idle();
+  assert.match(await status(), /não chegou ao servidor/);
+  await q('#etp-prepare').click();
+  await q('#etp-generate').waitFor(); await idle();
+  // The connection drops while the draft is written: the page keeps following the same issuance.
+  trouble['etp-result'] = ['drop', 'restart'];
+  await q('#etp-generate').click();
+  await page.waitForFunction(() => /conexão oscilou/.test(document.getElementById('etp-status').textContent));
   await q('#etp-downloads').waitFor();
   assert.equal(await q('#etp-working').isVisible(), false);
   // Consent withdrawn while the sign-in token is loading: nothing is sent.
@@ -279,14 +320,14 @@ try {
   assert.equal(docx.suggestedFilename(), 'estudo-tecnico-preliminar.docx');
   assert.equal(pdf.suggestedFilename(), 'estudo-tecnico-preliminar.pdf');
   assert.equal(payloads.filter(([op]) => op === 'etp-generate').length, 1);
-  // One view, start, completion and delivery; one download per file; the refusal keeps its category.
+  // One view, start, completion and delivery; one download per file; two failed reviews and the refusal keep their category.
   const measured = () => page.evaluate(() => (window.dataLayer || []).filter(entry => /^tool_/.test(entry.event)));
   const events = await measured();
   const steps = events.map(entry => entry.event === 'tool_commerce_step'
     ? [entry.step, entry.failure_reason].filter(Boolean).join(':') : entry.event);
   const total = name => steps.filter(step => step === name).length;
   assert.deepEqual(['tool_view', 'tool_start', 'tool_complete', 'tool_download', 'export_delivered', 'export_failed:server_error']
-    .map(total), [1, 1, 1, 2, 1, 1], steps.join(' '));
+    .map(total), [1, 1, 1, 2, 1, 3], steps.join(' '));
   assert.ok(events.every(entry => (entry.tool || entry.tool_id) === 'gerador-etp'));
   assert.doesNotMatch(JSON.stringify(events), /Órgão Fictício|trecho autorizado|aquisição de equipamentos|equipamento|etp-test-verified|fixture-/i);
   const stored = await page.evaluate(() => Object.fromEntries(Object.entries(sessionStorage)));
@@ -300,6 +341,10 @@ try {
   await q('#etp-resume').click();
   await q('#etp-downloads').waitFor();
   assert.equal(payloads.filter(([op]) => op === 'etp-generate').length, 1);
+  await idle();
+  laterFailure = true;
+  await q('#etp-resume').click(); await idle();
+  assert.match(await status(), /emissão anterior.*não usou crédito/);
   // Recovering an earlier issuance is a visit, not a new completion or delivery.
   assert.deepEqual((await measured()).filter(entry => entry.event === 'tool_complete' || entry.step === 'export_delivered'), []);
   assert.deepEqual(errors, []);

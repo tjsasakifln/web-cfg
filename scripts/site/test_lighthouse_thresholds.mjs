@@ -371,7 +371,10 @@ const historicalSeoOnlyExempt = new Set(committedSummary.coverage.seo_only_exemp
 assert.deepEqual(historicalSeoOnlyExempt, new Set(["/noticias/contratos-publicos/"]),
   "the immutable November 19 Lighthouse snapshot must preserve its original noindex allowance");
 assert.deepEqual(new Set([...seoOnlyExempt].filter((route) => !historicalSeoOnlyExempt.has(route))),
-  new Set(["/ferramentas/analises-de-obra/", "/ferramentas/medir-planta-pdf/workbench/"]),
+  // 2026-12-30: /contratar/ is noindex by design (the service page owns the
+  // search intent). Only is-crawlable is excluded; both are measured in CI.
+  new Set(["/contratar/decisao/", "/contratar/visita-tecnica-condominio/",
+    "/ferramentas/analises-de-obra/", "/ferramentas/medir-planta-pdf/workbench/"]),
   "new noindex workspaces must receive live Lighthouse measurement");
 const measuredPages = interfaceCoverage.lighthouse.pages.filter((path) => !seoExempt.has(path));
 // The committed November 19 matrix is immutable. The current CI Lighthouse
@@ -392,12 +395,16 @@ assert.deepEqual(
   [
     "/profissionais/",
     ...engineeringSoftwareMeasuredPages,
+    "/conteudos/comparar-propostas-execucao-obra/",
     "/sequencias-tecnicas/",
     "/ferramentas/analises-de-obra/",
     "/conteudos/laudo-de-reforma/",
     "/projeto-estrutural-residencial/",
+    "/projetos/infraestrutura/",
     "/ferramentas/converter-shp-geojson/",
     "/ferramentas/medir-planta-pdf/workbench/",
+    "/contratar/visita-tecnica-condominio/",
+    "/contratar/decisao/",
     "/conteudos/documentos-reequilibrio-obra-publica/",
   ],
   "CI must measure each current addition and migrated canonical outside the historical matrix",
@@ -506,7 +513,8 @@ if (process.env.LH_REQUIRE_RAW_EVIDENCE === "1") {
 for (const row of process.env.LH_REQUIRE_RAW_EVIDENCE === "1" ? measuredSummary.results : []) {
   assert.equal(row.status, undefined, `committed Lighthouse evidence contains an error for ${row.path}`);
   const slug = row.path === "/" ? "home" : row.path.replace(/\//g, "_").replace(/^_|_$/g, "");
-  const filename = CRITICAL_MONEY_PATHS.has(row.path)
+  // Run 1 of an ordinary page has no suffix; its confirmation runs do.
+  const filename = CRITICAL_MONEY_PATHS.has(row.path) || row.run > 1
     ? `${slug}-run-${row.run}.json`
     : `${slug}.json`;
   const report = JSON.parse(
