@@ -8,6 +8,9 @@ frase de serviço, em `service_links.py`.
 from __future__ import annotations
 
 import re
+from urllib.parse import quote
+
+from search_gap_common import WHATSAPP
 
 # guia: (rota do serviço, frase com a âncora entre colchetes)
 INVITES: dict[str, tuple[str, str]] = {
@@ -69,13 +72,28 @@ WITHOUT_INVITE = frozenset({
 WHATSAPP_RE = re.compile(r'href="(https://wa\.me/55\d+\?text=[^"]+)"')
 
 
+# Guias que terminam na compra online: o bloco final não tem link de WhatsApp de
+# onde tirar a mensagem, então ela vem daqui.
+PURCHASE_GUIDES = frozenset({
+    "ptam-ou-laudo-de-avaliacao", "modelo-laudo-avaliacao-imovel", "como-avaliar-imovel-para-venda",
+})
+PURCHASE_MESSAGE = (
+    "Olá, CONFENGE. Quero confirmar a agenda da avaliação de um imóvel urbano. Tipo de imóvel: ___. "
+    "Município/UF: ___. Finalidade: ___. Li https://confenge.com.br/conteudos/{slug}/"
+)
+
+
 def contact(html: str, slug: str) -> str:
     """Frase de contato, com a mensagem que o bloco final do guia já usa."""
     found = WHATSAPP_RE.search(html)
-    if not found:
+    if found:
+        url = found[1]
+    elif slug in PURCHASE_GUIDES:
+        url = f"{WHATSAPP}?text={quote(PURCHASE_MESSAGE.format(slug=slug), safe='')}"
+    else:
         return ""
     return (
-        f' Para receber uma proposta, <a href="{found[1]}" data-cta-id="convite-{slug}-whatsapp" '
+        f' Para receber uma proposta, <a href="{url}" data-cta-id="convite-{slug}-whatsapp" '
         'data-cta-position="article_body">conte o que precisa e o município pelo WhatsApp</a>.'
     )
 
