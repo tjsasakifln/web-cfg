@@ -34,8 +34,8 @@ export function estimateProject(pricing, selection) {
 
 /** Same formula for areas outside the table. The server computes it again. */
 export function referenceProject(pricing, selection) {
-  if (!(selection.areaM2 > 0) || selection.areaM2 > 5000) return null;
-  return estimateProject({ ...pricing, areaMin: 0, areaMax: 5000 }, { ...selection, modelId: undefined });
+  if (!(selection.areaM2 > 0) || selection.areaM2 > 2000) return null;
+  return estimateProject({ ...pricing, areaMin: 0, areaMax: 2000 }, { ...selection, modelId: undefined });
 }
 
 /** What the page sends with a request: choices only, never an amount. */

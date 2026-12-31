@@ -377,7 +377,8 @@ async function assertOversizeMobileProposal() {
 
     await setInput(page, '#rp-area', 1000.01);
     assert.match(await contents(page, '#rp-review-button'), /Solicitar proposta para meu caso/);
-    assert.equal((await contents(page, '#rp-total')).trim(), 'Sob proposta');
+    assert.match(await contents(page, '#rp-total'), /R\$/, 'just above the table the page shows the same reference as the e-mail');
+    assert.match(await page.$eval('#rp-total', n => n.previousElementSibling.textContent), /Referência, a confirmar/);
     assert.equal(await page.$eval('#rp-payment-availability', node => node.hidden), true);
     const notes = 'Observação de ensaio para manter no contato.';
     await page.$eval('#mensagem', (node, value) => { node.value = value; }, notes);
