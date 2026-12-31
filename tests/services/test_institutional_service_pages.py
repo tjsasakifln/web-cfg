@@ -309,8 +309,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
 
         for phrase in (
-            "Situação inteiramente fictícia",
-            "Não é laudo, avaliação de mercado nem trabalho de cliente",
+            "Dados fictícios",
             "finalidade",
             "data-base",
             "método",

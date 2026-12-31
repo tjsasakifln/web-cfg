@@ -217,7 +217,7 @@
       "editorial_decision": "REJECT_DUPLICATE_OR_WEAK",
       "indexability": "reject",
       "reviewer": "grok-build-editorial-audit",
-      "page_material_hash": "40c3e6f82415539eab0fb530692a44f522d7ae955b701a18a1491bb50d38d87f"
+      "page_material_hash": "ba3c11c6b46dfeb47a783db0e4fcb7a98dfea8ea109b8331bd3fb7e344d3b4f1"
     },
     {
       "page_id": "price-manutencao-predial-engenharia-rs",
@@ -268,7 +268,7 @@
       "editorial_decision": "REJECT_DUPLICATE_OR_WEAK",
       "indexability": "reject",
       "reviewer": null,
-      "page_material_hash": "9d0fe28d200d8c03a8647754707aa295745599a1dbe1844e44757b2d419b4e66"
+      "page_material_hash": "682bf1b374f17cca4dc5434d992f5d02f427a844b43ac8ae4b12d8962e4f0d16"
     },
     {
       "page_id": "price-edificacoes-publicas-mg",

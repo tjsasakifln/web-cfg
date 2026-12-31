@@ -54,9 +54,10 @@
         "suppliers<3",
         "temporal_span_days<180",
         "max_single_day_share>0.70",
-        "score=83"
+        "data_age_days>120",
+        "score=77"
       ],
-      "score": 83
+      "score": 77
     },
     {
       "url": "/inteligencia/precos/manutencao-predial-engenharia-rs/",
@@ -65,9 +66,10 @@
         "temporal_span_days<90",
         "max_buyer_share>0.60",
         "no_comparison_group",
-        "score=73"
+        "data_age_days>180",
+        "score=67"
       ],
-      "score": 73
+      "score": 67
     },
     {
       "url": "/inteligencia/precos/edificacoes-publicas-mg/",
@@ -231,7 +233,7 @@
       "url": "/inteligencia/mercados/pavimentacao-infraestrutura-viaria-sc/",
       "status": "reject",
       "score": 71,
-      "path": "inteligencia\\mercados\\pavimentacao-infraestrutura-viaria-sc\\index.html",
+      "path": "inteligencia/mercados/pavimentacao-infraestrutura-viaria-sc/index.html",
       "reasons": [
         "contracts<15",
         "data_age_days>90"
@@ -242,7 +244,7 @@
       "url": "/inteligencia/mercados/pavimentacao-infraestrutura-viaria-pi/",
       "status": "reject",
       "score": 65,
-      "path": "inteligencia\\mercados\\pavimentacao-infraestrutura-viaria-pi\\index.html",
+      "path": "inteligencia/mercados/pavimentacao-infraestrutura-viaria-pi/index.html",
       "reasons": [
         "contracts<15",
         "data_age_days>90"
@@ -253,7 +255,7 @@
       "url": "/inteligencia/mercados/edificacoes-publicas-mg/",
       "status": "reject",
       "score": 69,
-      "path": "inteligencia\\mercados\\edificacoes-publicas-mg\\index.html",
+      "path": "inteligencia/mercados/edificacoes-publicas-mg/index.html",
       "reasons": [
         "contracts<15",
         "data_age_days>90"
@@ -264,7 +266,7 @@
       "url": "/inteligencia/mercados/edificacoes-publicas-rs/",
       "status": "reject",
       "score": 69,
-      "path": "inteligencia\\mercados\\edificacoes-publicas-rs\\index.html",
+      "path": "inteligencia/mercados/edificacoes-publicas-rs/index.html",
       "reasons": [
         "contracts<15",
         "data_age_days>90"
@@ -274,28 +276,30 @@
     {
       "url": "/inteligencia/orgaos/mrs-prefeitura-municipal-de-caxias-do-sul-rs/engenharia/",
       "status": "reject",
-      "score": 83,
-      "path": "inteligencia\\orgaos\\mrs-prefeitura-municipal-de-caxias-do-sul-rs\\engenharia\\index.html",
+      "score": 77,
+      "path": "inteligencia/orgaos/mrs-prefeitura-municipal-de-caxias-do-sul-rs/engenharia/index.html",
       "reasons": [
         "agency_name_ingestion_prefix",
         "suppliers<3",
         "temporal_span_days<180",
         "max_single_day_share>0.70",
-        "score=83"
+        "data_age_days>120",
+        "score=77"
       ],
       "previously_public": true
     },
     {
       "url": "/inteligencia/precos/manutencao-predial-engenharia-rs/",
       "status": "reject",
-      "score": 73,
-      "path": "inteligencia\\precos\\manutencao-predial-engenharia-rs\\index.html",
+      "score": 67,
+      "path": "inteligencia/precos/manutencao-predial-engenharia-rs/index.html",
       "reasons": [
         "buyers<3",
         "temporal_span_days<90",
         "max_buyer_share>0.60",
         "no_comparison_group",
-        "score=73"
+        "data_age_days>180",
+        "score=67"
       ],
       "previously_public": true
     },
@@ -303,7 +307,7 @@
       "url": "/inteligencia/precos/edificacoes-publicas-mg/",
       "status": "reject",
       "score": 71,
-      "path": "inteligencia\\precos\\edificacoes-publicas-mg\\index.html",
+      "path": "inteligencia/precos/edificacoes-publicas-mg/index.html",
       "reasons": [
         "temporal_span_days<90",
         "no_comparison_group",
@@ -315,7 +319,7 @@
       "url": "/inteligencia/precos/pavimentacao-infraestrutura-viaria-pi/",
       "status": "reject",
       "score": 70,
-      "path": "inteligencia\\precos\\pavimentacao-infraestrutura-viaria-pi\\index.html",
+      "path": "inteligencia/precos/pavimentacao-infraestrutura-viaria-pi/index.html",
       "reasons": [
         "obs<15",
         "primary_contracts<15",
@@ -329,7 +333,7 @@
       "url": "/inteligencia/precos/edificacoes-publicas-rs/",
       "status": "reject",
       "score": 69,
-      "path": "inteligencia\\precos\\edificacoes-publicas-rs\\index.html",
+      "path": "inteligencia/precos/edificacoes-publicas-rs/index.html",
       "reasons": [
         "obs<15",
         "primary_contracts<15",
@@ -342,7 +346,7 @@
       "url": "/inteligencia/precos/pavimentacao-infraestrutura-viaria-sc/",
       "status": "reject",
       "score": 69,
-      "path": "inteligencia\\precos\\pavimentacao-infraestrutura-viaria-sc\\index.html",
+      "path": "inteligencia/precos/pavimentacao-infraestrutura-viaria-sc/index.html",
       "reasons": [
         "obs<15",
         "primary_contracts<15",
@@ -355,7 +359,7 @@
       "url": "/inteligencia/concorrencia/manutencao-predial-engenharia-rs/",
       "status": "reject",
       "score": 67,
-      "path": "inteligencia\\concorrencia\\manutencao-predial-engenharia-rs\\index.html",
+      "path": "inteligencia/concorrencia/manutencao-predial-engenharia-rs/index.html",
       "reasons": [
         "suppliers<3",
         "data_age_days>90",
@@ -367,7 +371,7 @@
       "url": "/radar/edificacoes-publicas-pr/",
       "status": "reject",
       "score": 74,
-      "path": "radar\\edificacoes-publicas-pr\\index.html",
+      "path": "radar/edificacoes-publicas-pr/index.html",
       "reasons": [
         "zero_used_for_missing_value=1",
         "radar_stale_hours>72",
@@ -379,7 +383,7 @@
       "url": "/radar/pavimentacao-infraestrutura-viaria-sc/",
       "status": "reject",
       "score": 59,
-      "path": "radar\\pavimentacao-infraestrutura-viaria-sc\\index.html",
+      "path": "radar/pavimentacao-infraestrutura-viaria-sc/index.html",
       "reasons": [
         "radar_stale_hours>72",
         "score=59"
@@ -390,7 +394,7 @@
       "url": "/radar/saneamento-hidraulica-sc/",
       "status": "reject",
       "score": 59,
-      "path": "radar\\saneamento-hidraulica-sc\\index.html",
+      "path": "radar/saneamento-hidraulica-sc/index.html",
       "reasons": [
         "radar_stale_hours>72",
         "score=59"
@@ -401,7 +405,7 @@
       "url": "/radar/pavimentacao-infraestrutura-viaria-rs/",
       "status": "reject",
       "score": 56,
-      "path": "radar\\pavimentacao-infraestrutura-viaria-rs\\index.html",
+      "path": "radar/pavimentacao-infraestrutura-viaria-rs/index.html",
       "reasons": [
         "open<3",
         "open<3",
@@ -414,7 +418,7 @@
       "url": "/radar/edificacoes-publicas-sc/",
       "status": "reject",
       "score": 56,
-      "path": "radar\\edificacoes-publicas-sc\\index.html",
+      "path": "radar/edificacoes-publicas-sc/index.html",
       "reasons": [
         "open<3",
         "open<3",
@@ -427,7 +431,7 @@
       "url": "/radar/pavimentacao-infraestrutura-viaria-pr/",
       "status": "reject",
       "score": 49,
-      "path": "radar\\pavimentacao-infraestrutura-viaria-pr\\index.html",
+      "path": "radar/pavimentacao-infraestrutura-viaria-pr/index.html",
       "reasons": [
         "open<3",
         "open<3",
@@ -440,7 +444,7 @@
       "url": "/radar/edificacoes-publicas-rs/",
       "status": "reject",
       "score": 56,
-      "path": "radar\\edificacoes-publicas-rs\\index.html",
+      "path": "radar/edificacoes-publicas-rs/index.html",
       "reasons": [
         "open<3",
         "open<3",
@@ -451,15 +455,15 @@
     }
   ],
   "hubs": [
-    "inteligencia\\index.html",
-    "inteligencia\\mercados\\index.html",
-    "inteligencia\\orgaos\\index.html",
-    "inteligencia\\precos\\index.html",
-    "inteligencia\\concorrencia\\index.html",
-    "inteligencia\\acompanhamento\\index.html",
-    "inteligencia\\pesquisa-sob-encomenda\\index.html",
-    "inteligencia\\cenarios\\index.html",
-    "radar\\index.html"
+    "inteligencia/index.html",
+    "inteligencia/mercados/index.html",
+    "inteligencia/orgaos/index.html",
+    "inteligencia/precos/index.html",
+    "inteligencia/concorrencia/index.html",
+    "inteligencia/acompanhamento/index.html",
+    "inteligencia/pesquisa-sob-encomenda/index.html",
+    "inteligencia/cenarios/index.html",
+    "radar/index.html"
   ],
   "market_intelligence_analyses": [
     "inteligencia/relacoes-compradores-fornecedores/index.html",
@@ -467,7 +471,7 @@
     "inteligencia/fornecedores-climatizacao-contratos-publicos/index.html"
   ],
   "sitemap": "sitemap-inteligencia.xml",
-  "registry": "data\\pseo\\registry.json",
+  "registry": "data/pseo/registry.json",
   "policy": {
     "max_publish_pages": null,
     "human_review_required": true,

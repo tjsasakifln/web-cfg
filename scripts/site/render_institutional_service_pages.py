@@ -589,7 +589,7 @@ def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
         if offer.get("buyable") and page["hero"].get("buy_cta"):
             buy = (
                 f'<a class="button button-primary" data-cta-id="{esc(page["route"])}-contact-buy" '
-                f'data-cta-position="contact" data-offer-id="{esc(offer["offer_id"])}" '
+                f'data-cta-position="contact" data-journey="{esc(page["journey"])}" data-offer-id="{esc(offer["offer_id"])}" '
                 f'href="#comprar">{esc(page["hero"]["buy_cta"])}</a>\n'
             )
             opening = opening.replace("button button-primary", "button button-secondary", 1)
