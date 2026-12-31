@@ -221,7 +221,7 @@ GUIDES = [
         ]),
         "decision": decisao(
             "Chegue à perícia de periculosidade com a prova técnica pronta",
-            "Quesito genérico recebe resposta genérica. A CONFENGE formula perguntas sobre distância, volume e rotina, analisa o laudo e fundamenta o parecer, para a empresa ou para o trabalhador; o acompanhamento da diligência entra quando previsto na proposta. Diga a etapa do processo, o prazo e o risco discutido. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "Quesito genérico recebe resposta genérica. A CONFENGE formula perguntas sobre distância, volume e rotina, analisa o laudo e fundamenta o parecer, para a empresa ou para o trabalhador; o acompanhamento da diligência entra quando previsto na proposta. Diga a etapa do processo, o prazo e o risco discutido. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             PERICIA, "Solicitar proposta de assistência técnica", "nr-16-periculosidade",
             "Olá, CONFENGE. Li o guia de periculosidade e preciso de assistência técnica. Etapa do caso: ___. Risco discutido: ___. Prazo: ___."),
         "aside": [("/conteudos/quesitos-pericia-insalubridade-periculosidade/", "Modelo de quesitos"), ("/conteudos/nr-15-insalubridade/", "NR-15: graus e dose de ruído"), ("/conteudos/impugnacao-laudo-pericial-engenharia/", "Impugnação ao laudo pericial")],

@@ -52,7 +52,7 @@
       "href_params": "jornada=contrato",
       "obrigado": "/obrigado-contrato",
       "wa_message": "Olá, CONFENGE. Tenho um problema urgente em contrato público e quero solicitar uma proposta.",
-      "response_sla": "Retorno inicial em até 1 dia útil nos casos urgentes; demais em até 2 dias úteis. O canal de envio é escolhido posteriormente.",
+      "response_sla": "Retorno inicial em até 1 dia útil. O canal de envio é escolhido posteriormente.",
       "next_step": "Registramos o pedido de canal seguro. Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp; para material confidencial, combinamos o envio reservado. Cada caso recebe análise fundamentada e recomendação técnica; a decisão permanece com a Administração."
     },
     {
@@ -67,7 +67,7 @@
       "href_params": "jornada=edital",
       "obrigado": "/obrigado-edital",
       "wa_message": "Olá, CONFENGE. Tenho um edital em análise e quero solicitar uma proposta.",
-      "response_sla": "Triagem inicial em até 2 dias úteis após dados essenciais. O canal de envio é escolhido posteriormente.",
+      "response_sla": "Triagem inicial em até 1 dia útil após dados essenciais. O canal de envio é escolhido posteriormente.",
       "next_step": "Registramos o pedido de canal seguro. Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp; para material confidencial, combinamos o envio reservado. Indicamos se o caso pede leitura rápida, Operação de Proposta para Licitação Crítica ou recusa fundamentada."
     },
     {
@@ -82,7 +82,7 @@
       "href_params": "jornada=operacao",
       "obrigado": "/obrigado-operacao",
       "wa_message": "Olá, CONFENGE. Quero solicitar o Diagnóstico da Operação em Obras Públicas e entender se a Diretoria Fracionada para o Mercado Público se encaixa.",
-      "response_sla": "Agendamento ou retorno de enquadramento em até 2 dias úteis.",
+      "response_sla": "Agendamento ou retorno de enquadramento em até 1 dia útil.",
       "next_step": "Conversamos com quem decide a frente pública para combinar o escopo do diagnóstico pontual ou do apoio contínuo à operação."
     }
   ],

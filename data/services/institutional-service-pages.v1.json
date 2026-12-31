@@ -1309,8 +1309,8 @@
         ],
         "first_contact": "Recebeu a intimação da nomeação do perito, a data da vistoria ou o laudo? Para começar, informe o assunto técnico, a etapa, o prazo em curso e o município. Número do processo e nomes das partes entram depois da verificação de conflito."
       },
-      "response_note": "Retorno em até 2 dias úteis após a solicitação, com a leitura do caso, o que será entregue e o que falta para a proposta.",
-      "response_note_short": "Retorno em até 2 dias úteis.",
+      "response_note": "Retorno em até 1 dia útil após a solicitação, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+      "response_note_short": "Retorno em até 1 dia útil.",
       "team_note": "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados, legal e tecnicamente, de acordo com a necessidade de cada cliente.",
       "stages": {
         "kicker": "Etapa do caso",
@@ -1620,7 +1620,7 @@
         "buy_cta": "Comprar o laudo online"
       },
       "response_note": "A lista de documentos está junto do botão de compra. Conferimos cada envio em até um dia útil.",
-      "response_note_short": "Dúvidas antes da compra: retorno em até 2 dias úteis. Documentos de pedido pago: conferência em até um dia útil.",
+      "response_note_short": "Dúvidas antes da compra: retorno em até 1 dia útil. Documentos de pedido pago: conferência em até um dia útil.",
       "team_note": "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados, legal e tecnicamente, de acordo com a necessidade de cada cliente.",
       "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} h após documentos e vistoria.",
       "deliverables": {
@@ -1865,8 +1865,8 @@
         ],
         "first_contact": "Para começar, informe a etapa da perícia, o prazo em curso, o agente ou a atividade discutida (ruído, calor, agentes químicos, inflamáveis, eletricidade ou outro) e o município. Nomes de trabalhadores, número do processo e documentos entram depois da verificação de conflito."
       },
-      "response_note": "Retorno em até 2 dias úteis após a solicitação, com a leitura do caso, o que será entregue e o que falta para a proposta.",
-      "response_note_short": "Retorno em até 2 dias úteis.",
+      "response_note": "Retorno em até 1 dia útil após a solicitação, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+      "response_note_short": "Retorno em até 1 dia útil.",
       "team_note": "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados, legal e tecnicamente, de acordo com a necessidade de cada cliente.",
       "description": "Assistente técnico de engenharia de segurança do trabalho para empresa ou reclamante em perícia de insalubridade (NR-15) e periculosidade (NR-16): quesitos, vistoria e parecer sobre o laudo.",
       "deliverables": {

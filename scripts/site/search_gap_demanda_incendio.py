@@ -114,7 +114,7 @@ GUIDES = [
         ], "O exemplo da loja é demonstrativo."),
         "decision": decisao(
             "Saiba o que o Corpo de Bombeiros vai exigir antes de gastar com obra",
-            "O projeto de prevenção e combate a incêndio da CONFENGE começa pela classificação do imóvel e pelo que já atende. Você recebe plantas, memoriais e ART para o processo no Corpo de Bombeiros. Para pedir, basta dizer município, uso, área, pavimentos e o que mudou no imóvel. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "O projeto de prevenção e combate a incêndio da CONFENGE começa pela classificação do imóvel e pelo que já atende. Você recebe plantas, memoriais e ART para o processo no Corpo de Bombeiros. Para pedir, basta dizer município, uso, área, pavimentos e o que mudou no imóvel. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             INCENDIO, "Solicitar proposta de projeto de incêndio", "avcb-clcb-o-que-e",
             "Olá, CONFENGE. Li o guia de AVCB e quero uma proposta. Município: ___. Uso do imóvel: ___. Área: ___. Pavimentos: ___."),
         "aside": [("/conteudos/hidrante-de-incendio/", "Hidrante: pressão e reserva"), ("/conteudos/laudo-spda/", "Laudo de SPDA"), ("/conteudos/alvara-de-construcao-como-tirar/", "Alvará de construção")],
@@ -212,7 +212,7 @@ GUIDES = [
         ]),
         "decision": decisao(
             "Tenha água e pressão onde o incêndio pode começar",
-            "Informe o município, o uso, a área, o número de pavimentos e onde fica o reservatório. A CONFENGE calcula reserva, bomba e tubulação, posiciona os hidrantes e entrega o projeto de incêndio com memorial e ART, coordenado com a estrutura e a hidráulica. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "Informe o município, o uso, a área, o número de pavimentos e onde fica o reservatório. A CONFENGE calcula reserva, bomba e tubulação, posiciona os hidrantes e entrega o projeto de incêndio com memorial e ART, coordenado com a estrutura e a hidráulica. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             INCENDIO, "Solicitar proposta de projeto de hidrantes", "hidrante-de-incendio",
             "Olá, CONFENGE. Li o guia de hidrantes e quero uma proposta. Município: ___. Uso: ___. Área: ___. Pavimentos: ___."),
         "aside": [("/conteudos/avcb-clcb-o-que-e/", "AVCB e CLCB"), ("/conteudos/dimensionamento-caixa-dagua/", "Dimensionamento da caixa-d’água"), ("/projeto-hidrossanitario/", "Projeto hidrossanitário")],
@@ -304,7 +304,7 @@ GUIDES = [
         ]),
         "decision": decisao(
             "Descubra se o seu para-raios protege o prédio inteiro",
-            "Laudo com não conformidades pede projeto para corrigi-las. A CONFENGE levanta o sistema existente, faz a análise de risco e entrega o projeto de SPDA novo ou de adequação, com captação, descidas, aterramento, equipotencialização e ART. Envie o último laudo, se houver, com município, uso, dimensões e altura do prédio. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "Laudo com não conformidades pede projeto para corrigi-las. A CONFENGE levanta o sistema existente, faz a análise de risco e entrega o projeto de SPDA novo ou de adequação, com captação, descidas, aterramento, equipotencialização e ART. Envie o último laudo, se houver, com município, uso, dimensões e altura do prédio. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             SPDA, "Solicitar proposta de SPDA", "laudo-spda",
             "Olá, CONFENGE. Li o guia de laudo de SPDA e quero uma proposta. Município: ___. Uso do prédio: ___. Dimensões e altura: ___. Data do último laudo: ___."),
         "aside": [("/conteudos/aterramento-eletrico-tn-tt/", "Esquemas de aterramento"), ("/conteudos/avcb-clcb-o-que-e/", "AVCB e CLCB"), ("/projeto-eletrico/", "Projeto elétrico")],
