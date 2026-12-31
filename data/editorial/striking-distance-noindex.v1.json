@@ -4,9 +4,9 @@
   "decision_state": "VALIDATE",
   "as_of": "2026-08-19",
   "owner": "tiago.sasaki",
-  "canary_cap": 2,
+  "canary_cap": 3,
   "gsc_export": "seo/gsc-2026-08-09",
-  "note": "Demand is a review signal, not an index warrant. HTML generation is not index permission. A valid hash-bound NAMED_HUMAN_APPROVAL or OWNER_DELEGATED_APPROVAL record is required before each authorized robots flip. On 2026-12-21 the owner ended the issue 127 hold for the vigência page only; the cap went from 1 to 2 and the remaining sister stays held.",
+  "note": "Demand is a review signal, not an index warrant. HTML generation is not index permission. A valid hash-bound NAMED_HUMAN_APPROVAL or OWNER_DELEGATED_APPROVAL record is required before each authorized robots flip. On 2026-12-21 the owner ended the issue 127 hold for the vigência page only; the cap went from 1 to 2. On 2026-12-31 the owner opened to search every page without a reasoned hold; the aditivo page was released and the cap went to 3.",
   "urls": [
     {
       "path": "/conteudos/chuva-prorrogacao-prazo-obra-publica/",
@@ -64,8 +64,8 @@
     {
       "path": "/conteudos/aditivo-qualitativo-quantitativo/",
       "html": "conteudos/aditivo-qualitativo-quantitativo/index.html",
-      "decision": "KEEP_NOINDEX",
-      "canary": false,
+      "decision": "REWRITE_THEN_INDEX",
+      "canary": true,
       "owner": "tiago.sasaki",
       "mapped_service": "/aditivos-obras-publicas/",
       "gsc": {
@@ -74,9 +74,29 @@
         "position": 6.09,
         "sample_quality": "very_low"
       },
-      "reason": "answer_still_generic and the commercial job is already owned by the aditivos pillar. Hold until the chuva canary has a 28d GSC outcome.",
-      "rewrite_complete": false,
-      "approve_cli_indexable": false
+      "reason": "Distinct job: tell a design change from a quantity change under art. 124, I. Rewritten on 2026-11-27 and released after the owner decision of 2026-12-31 and an independent review of the page.",
+      "rewrite_complete": true,
+      "approve_cli_indexable": true,
+      "approval": {
+        "approval_type": "OWNER_DELEGATED_APPROVAL",
+        "status": "INDEXABLE",
+        "decision_authority": "owner / Tiago Sasaki",
+        "material_author": "agente da reescrita noindex onda 2 / 2026-11-27",
+        "reviewer_executor": "revisão adversarial independente / agente revisor 2026-12-31",
+        "approval_basis": "owner decision 2026-12-31: expor à busca o que não tem motivo para ficar fora",
+        "approved_at": "2026-12-31",
+        "manual_human_review": false,
+        "material_hash": "sha256:4051590c0c5436d573f3f4e6c007853bf427114a29b55c1c6b870e790077a10d",
+        "review_results": {
+          "factual_legal_adversarial": true,
+          "originality_anti_doorway": true,
+          "query_ownership_cannibalization": true,
+          "responsive_js_off_keyboard_accessibility": true,
+          "skeptical_visitor_copy_ux": true
+        },
+        "notes": "Tiago Sasaki decidiu em 31/12/2026 expor à busca toda página sem motivo fundamentado para ficar fora. Um agente que não escreveu o texto conferiu os artigos da Lei 14.133 no Planalto, a ementa e trechos da decisão do Acórdão 1753/2026 e a Decisão 215/1999, e aprovou nos cinco critérios, sem defeito bloqueante. Depois da revisão entraram só os dois ajustes que ele pediu (link para o inteiro teor do acórdão e tabelas que cabem na tela) e um link para o serviço de aditivos. Não houve revisão humana manual, leitura integral do voto nem teste com leitor de tela.",
+        "approval_hash": "sha256:02fa59df7212efeb47afd713e39c2092e78c4493225f6595d3356c2bc8a65346"
+      }
     },
     {
       "path": "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",

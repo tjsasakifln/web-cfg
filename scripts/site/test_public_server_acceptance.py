@@ -795,6 +795,38 @@ def test_non_html_http_bytes_cannot_be_normalized_or_served_from_old_cache(tmp_p
     assert report["non_html_assets"]["passed"] == 0
 
 
+@pytest.mark.parametrize("named,origin_new,cache,accepted", [
+    (False, True, "HIT", True),
+    (True, True, "HIT", False),
+    (False, False, "HIT", False),
+    (False, True, "MISS", False),
+])
+def test_old_edge_copy_passes_only_for_a_stylesheet_no_page_loads(tmp_path, named, origin_new, cache, accepted):
+    fixture = _fixture(tmp_path)
+    css = b".novo{color:#000}"
+    (fixture["site"] / "assets").mkdir(exist_ok=True)
+    (fixture["site"] / "assets/fonte.css").write_bytes(css)
+    (fixture["site"] / "assets/nota.css").write_text("/* origem: (assets/fonte.css) */", encoding="utf-8")
+    if named:
+        (fixture["site"] / "assets/usa.js").write_text('load("/assets/fonte.css")', encoding="utf-8")
+    inventory = json.loads(fixture["inventory"].read_text(encoding="utf-8"))
+    for rel in ("assets/fonte.css", "assets/nota.css", *(["assets/usa.js"] if named else [])):
+        inventory["non_html_sha256"][rel] = hashlib.sha256((fixture["site"] / rel).read_bytes()).hexdigest()
+    fixture["inventory"].write_text(json.dumps(inventory), encoding="utf-8")
+    delegate = _asset_fetcher(fixture)
+
+    def fetch(url, timeout):
+        if "/assets/fonte.css" in url:
+            fresh = "?release=" in url and origin_new
+            entry, body = _probe_entry(url, 200, css if fresh else b".velho{}", "MISS" if fresh else cache)
+            entry["headers"]["content-type"] = "text/css; charset=utf-8"
+            return entry, body
+        return delegate(url, timeout)
+
+    report = _run(tmp_path, fixture, asset_fetcher=fetch)
+    assert report["ok"] is accepted, report["errors"]
+
+
 @pytest.mark.parametrize(
     "content_type,accepted",
     [

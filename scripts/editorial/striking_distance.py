@@ -18,13 +18,16 @@ ROOT = Path(__file__).resolve().parents[2]
 DECISIONS_PATH = ROOT / "data" / "editorial" / "striking-distance-noindex.v1.json"
 ALLOWED = frozenset({"REWRITE_THEN_INDEX", "KEEP_NOINDEX", "CONSOLIDATE"})
 # O dono encerrou em 2026-12-21 a trava da issue 127 para a página de vigência e
-# execução. O teto subiu de uma para duas páginas; a terceira segue retida.
-CANARY_CAP = 2
+# execução e, em 2026-12-31, para a de aditivo qualitativo e quantitativo.
+CANARY_CAP = 3
 OWNER_DELEGATED_BASIS = "owner-delegated review 2026-08-29"
 # Decisão posterior do dono vale só para a rota que ele nomeou.
 OWNER_ROUTE_BASES = {
     "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/": (
         "owner decision 2026-12-21: encerrar a trava da issue 127"
+    ),
+    "/conteudos/aditivo-qualitativo-quantitativo/": (
+        "owner decision 2026-12-31: expor à busca o que não tem motivo para ficar fora"
     ),
 }
 APPROVAL_TYPES = frozenset({"NAMED_HUMAN_APPROVAL", "OWNER_DELEGATED_APPROVAL"})

@@ -38,7 +38,11 @@ Até 10 arquivos de 20 MB, em partes de 256 KB, na área privada do servidor. A 
 
 ## Indexação
 
-`/contratar/` e as páginas de oferta são `noindex,follow`. As páginas de serviço continuam donas das buscas, sem mudança de URL, título, canônica ou sitemap.
+Decisão do fundador de 31/12/2026: `/contratar/` e as 20 páginas de oferta são indexáveis e entram no `sitemap.xml`. As páginas de serviço mantêm URL, título e canônica. `/contratar/decisao/`, resposta interna aberta por link assinado, continua `noindex,nofollow`.
+
+Medição: comparar, em 30 dias, as consultas das páginas de serviço e das páginas de oferta. Se uma oferta tomar cliques da página de serviço sem gerar pedido, ajustar o título da oferta.
+
+Reversão: voltar o valor padrão de `robots` em `_document` (`scripts/site/button_offers.py`), rodar `--write` e tirar as URLs do mapa do site.
 
 ## Reversão
 

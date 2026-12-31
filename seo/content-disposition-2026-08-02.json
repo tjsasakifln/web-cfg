@@ -95,15 +95,16 @@
       "path": "/conteudos/aditivo-qualitativo-quantitativo/",
       "title": "Aditivo qualitativo ou quantitativo: a diferença que muda o pleito",
       "words": 1847,
-      "answer_still_generic": true,
+      "answer_still_generic": false,
       "criteria_templated": false,
-      "classification": "aprofundar",
+      "classification": "manter",
       "priority_gsc": false,
       "deepened_handcrafted": false,
       "consolidate_into": null,
-      "disposition": "noindex",
+      "disposition": "manter",
       "generic_boilerplate_removed": true,
-      "noindex_reason": "thin_or_template_pending_rewrite"
+      "reclassified_at": "2026-12-31",
+      "reclassification": "Liberada por decisão do fundador de 31/12/2026, após revisão independente (data/editorial/striking-distance-noindex.v1.json)."
     },
     {
       "slug": "administracao-local-orcamento-obra-publica",

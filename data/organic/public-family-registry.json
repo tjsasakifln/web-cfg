@@ -942,7 +942,7 @@
       "declared_at": "2026-11-21",
       "owner_issue": 865,
       "debt": [],
-      "note": "Rota exata de execução interativa, noindex enquanto o catálogo /ferramentas/ permanece a entrada pública indexável. Sem autorização automática de revisão profissional, assinatura ou preço adicional."
+      "note": "Rota exata de execução interativa, indexável por decisão do fundador em 31/12/2026: as 48 análises não têm outra página de apresentação. Sem autorização automática de revisão profissional, assinatura ou preço adicional."
     },
     {
       "id": "ferramentas",
@@ -2599,7 +2599,7 @@
           "official_live",
           "citable_source"
         ],
-        "reason": "Contratação da própria CONFENGE, fora da indexação para não disputar busca com as páginas de serviço. Preço, prazo e escopo vêm do catálogo que o servidor cobra.",
+        "reason": "Contratação da própria CONFENGE, aberta à busca por decisão do fundador em 31/12/2026. Preço, prazo e escopo vêm do catálogo que o servidor cobra.",
         "authority": [
           "docs/architecture/ADR-STRAT-002-confenge-canonical-public-surface.md",
           "docs/architecture/ADR-STRAT-004-commercial-constitution-and-finite-portfolio.md",
@@ -2608,7 +2608,7 @@
         "declared_at": "2026-12-30",
         "owner_issue": 611
       },
-      "note": "Páginas noindex,follow ligadas a partir de cada página de serviço."
+      "note": "Páginas indexáveis, ligadas a partir de cada página de serviço. A resposta interna /contratar/decisao/ continua fora da busca."
     },
     {
       "id": "button_offers_decision",

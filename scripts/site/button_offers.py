@@ -227,7 +227,7 @@ def _main(offer: dict, catalog: dict) -> str:
 </main>'''
 
 
-def _document(path: str, title: str, description: str, main: str, script: Path | None, robots: str = "noindex,follow") -> str:
+def _document(path: str, title: str, description: str, main: str, script: Path | None, robots: str = "index,follow,max-image-preview:large") -> str:
     from scripts.site.shell_nav import load_brand, sync_text
 
     shell = SHELL.read_text(encoding="utf-8")

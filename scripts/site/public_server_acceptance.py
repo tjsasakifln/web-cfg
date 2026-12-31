@@ -1046,6 +1046,26 @@ def verify_robots_policy(
     }
 
 
+def asset_named_by_site(site: Path, rel: str) -> bool:
+    """True when any served page, script or stylesheet names this file."""
+    own = site / rel
+    # A quoted or url() reference, with or without a folder in front. A mention
+    # in a comment loads nothing.
+    loads = re.compile(
+        rb"[\"'(](?:[^\"'()\s<>]*/)?" + re.escape(Path(rel).name.encode()) + rb"[\"')?#]"
+    )
+    for path in site.rglob("*"):
+        if path == own or path.suffix not in {".html", ".js", ".mjs", ".cjs", ".css"}:
+            continue
+        if path.is_file():
+            body = path.read_bytes()
+            if path.suffix == ".css":
+                body = re.sub(rb"/\*.*?\*/", b"", body, flags=re.S)
+            if loads.search(body):
+                return True
+    return False
+
+
 def verify_non_html_assets(
     *, site: Path, inventory: dict[str, Any], overlay: dict[str, Any],
     base: str, fetcher: Callable | None, concurrency: int, timeout: float,
@@ -1201,6 +1221,27 @@ def verify_non_html_assets(
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
         rows = list(pool.map(verify_one, requests))
+    # 2026-12-31: a release was rolled back because the CDN still held the old
+    # copy of a stylesheet source that no page loads (pages load the
+    # fingerprinted copy). An old edge copy is accepted only when no served
+    # document names the file AND the origin already answers the exact bytes.
+    release = str(inventory.get("release_sha") or "")
+    for index, (item, row) in enumerate(zip(requests, rows)):
+        request_path, rel = item
+        if (
+            row["ok"] or not release or Path(rel).suffix != ".css"
+            or "?" in request_path or row["status"] != 200 or row["error"] is not None
+            or row["location"] is not None or not row["content_type_ok"]
+            or str((row["headers"] or {}).get("cf-cache-status") or "").upper() != "HIT"
+            or asset_named_by_site(site, rel)
+        ):
+            continue
+        origin = verify_attempt((f"{request_path}?release={release}", rel), timeout)
+        if origin["ok"]:
+            rows[index] = {
+                **row, "ok": True, "edge_stale_unreferenced": True,
+                "origin_sha256": origin["http_sha256"],
+            }
     failures = [row for row in rows if not row["ok"]]
     if failures:
         errors.append(f"public_non_html_response_failures:{len(failures)}")

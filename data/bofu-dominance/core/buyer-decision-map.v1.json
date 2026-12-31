@@ -49,7 +49,7 @@
     },
     {
       "path": "data/organic/public-family-registry.json",
-      "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
+      "sha256": "af448f2d33fe3d6f495f9077e14c991a58c7a812222a47309f2065575d61ef8a"
     },
     {
       "path": "data/bofu-dominance/frozen-specs/query-ownership.json",
@@ -57,7 +57,7 @@
     },
     {
       "path": "data/organic/medicoes-glosas-query-ownership.v1.json",
-      "sha256": "f5340ae23f707fed829910ad7f15112681813b17ebdbecfa400f3af5003da856"
+      "sha256": "a44aaf8a59c9b7e8b5d6889255a92166de2c2b7c2d540eb8e2390b9e7ae9f29f"
     },
     {
       "path": "data/bofu-dominance/core/gsc-live-overlay.v1.json",
@@ -2070,7 +2070,7 @@
         {
           "path": "data/organic/public-family-registry.json",
           "previous_sha256": "fe2bad5aaf604a8a62786d6c4612e4e2112079789c5a31a997acea164757d5e6",
-          "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
+          "sha256": "af448f2d33fe3d6f495f9077e14c991a58c7a812222a47309f2065575d61ef8a"
         }
       ]
     },
@@ -2080,8 +2080,8 @@
       "changed_sources": [
         {
           "path": "data/organic/public-family-registry.json",
-          "previous_sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826",
-          "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
+          "previous_sha256": "af448f2d33fe3d6f495f9077e14c991a58c7a812222a47309f2065575d61ef8a",
+          "sha256": "af448f2d33fe3d6f495f9077e14c991a58c7a812222a47309f2065575d61ef8a"
         }
       ]
     },
@@ -2105,7 +2105,7 @@
         {
           "path": "data/organic/public-family-registry.json",
           "previous_sha256": "a415512e47949cfb5ad3a08d4a58a020dfd85fd3717f07c8441c8a30c3d43b23",
-          "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
+          "sha256": "af448f2d33fe3d6f495f9077e14c991a58c7a812222a47309f2065575d61ef8a"
         }
       ]
     }

@@ -222,8 +222,7 @@
       {
         "family_id": "analises-de-obra-workbench",
         "route": "/ferramentas/analises-de-obra/",
-        "reason": "Representative of the locally processed construction-analysis workspace, including its calculator, input and results journey.",
-        "seo_only_exempt_reason": "The execution workspace is intentionally noindex,follow while /ferramentas/ is its indexable discovery entry. Only the local crawlability audit is excluded; other SEO checks and all quality thresholds remain required."
+        "reason": "Representative of the locally processed construction-analysis workspace, including its calculator, input and results journey."
       },
       {
         "family_id": "ferramentas",
@@ -469,8 +468,7 @@
       {
         "family_id": "button_offers",
         "route": "/contratar/visita-tecnica-condominio/",
-        "reason": "formulário de contratação com preço, prazo, envio de arquivos e pagamento",
-        "seo_only_exempt_reason": "A página é noindex,follow porque a página do serviço é a dona da busca. Só a auditoria is-crawlable sai do cálculo; acessibilidade, boas práticas, desempenho e as demais auditorias mantêm os limites."
+        "reason": "formulário de contratação com preço, prazo, envio de arquivos e pagamento"
       },
       {
         "family_id": "button_offers_decision",
