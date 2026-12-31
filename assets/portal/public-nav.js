@@ -1,5 +1,14 @@
 (() => {
-  void import('/assets/marketplace/discovery.js').catch(() => {});
+  // Complementos que não mudam a primeira tela entram depois do load: antes
+  // disso, disputavam a rede com o texto principal em conexões lentas.
+  const loadExtras = () => {
+    void import('/assets/marketplace/discovery.js').catch(() => {});
+    for (const { dataset } of document.querySelectorAll('[data-late-script]')) {
+      void import(dataset.lateScript).catch(() => {});
+    }
+  };
+  if (document.readyState === 'complete') loadExtras();
+  else window.addEventListener('load', loadExtras, { once: true });
 
   const initialize = () => {
 

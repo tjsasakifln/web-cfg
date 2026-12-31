@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-31T04:07:36.869Z",
+  "measured_at": "2026-12-31T08:03:34.384Z",
   "measured_on": "2026-12-31",
-  "commit_sha": "3783eecee7dcd9a10b662506ed300f2a2f25056d",
+  "commit_sha": "f4b79799a818ef4a7a46e30aa9cfda3ff335b0bd",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -25,7 +25,6 @@
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/engineering-software.css": "bd4575ab0ea981854a4b0cca9f7fae44e9f78b81acd807dfdf03e770d219eab6",
     "assets/home-10x.css": "2286b3a53eb7c4d353272ab4a136cf9dcbd49dccc8c300f8165d32a49440bd11",
-    "assets/home-areas.js": "dae500f13e6eb6b6221e798c1ed629e881ab2110aa33146577cf22ca35b77b2a",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/offer-checkout.mjs": "303d456832482f2885ef4bd5ad6262c402033e8d6e4701025fc221bd9d235e4f",
     "assets/js/offer-exposure.mjs": "66a575388337c246fd16f18a2820f6fb254bbffc95e9ce909190eb4ca23a696d",
@@ -94,7 +93,7 @@
     "engenharia-condominios/index.html": "7be5dce184bf5d4f67989022e8c56a7f2dbf87bd1ef973f33684985c1f537fde",
     "entregas/index.html": "aa66d224eb32fc139d52c6d8062b610632ff4ee5592650f23f0a56ec71c215c7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
+    "index.html": "ac7cfd31fbdb2e258f6b7e9e564542e27143e30d2d48b9254371f37f4c090413",
     "inspecao-diagnostico-edificacoes/index.html": "179ad298d3271a3a17b4d33bbca0140d333e1e6b8827c02bcc5edc290b3b98f9",
     "laudo-estrutural/index.html": "664afad05316eb91e40996e92196cd5c941bb715a17153eafc4ee3796195b9a2",
     "medicoes-glosas-obras-publicas/index.html": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
@@ -179,7 +178,7 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
+      "html_sha256": "ac7cfd31fbdb2e258f6b7e9e564542e27143e30d2d48b9254371f37f4c090413",
       "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
@@ -7379,19 +7378,19 @@
               "selector": ".content-lead",
               "box": {
                 "top": 260,
-                "bottom": 318,
+                "bottom": 289,
                 "left": 83,
-                "right": 798,
-                "width": 715,
-                "height": 58
+                "right": 831,
+                "width": 748,
+                "height": 29
               },
               "text": "Mostramos o que mudou, por ordem de quem, quanto custa e quanto prazo consome."
             },
             "substance": {
               "selector": ".offer-substance",
               "box": {
-                "top": 484,
-                "bottom": 514,
+                "top": 455,
+                "bottom": 485,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -7402,11 +7401,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 420,
-                "bottom": 464,
+                "top": 391,
+                "bottom": 435,
                 "left": 83,
-                "right": 246,
-                "width": 163,
+                "right": 249,
+                "width": 166,
                 "height": 44
               },
               "text": "Contratar agora"
@@ -7417,11 +7416,11 @@
               "text": "Contratar agora",
               "href": "#contratar",
               "box": {
-                "top": 420,
-                "bottom": 464,
+                "top": 391,
+                "bottom": 435,
                 "left": 83,
-                "right": 246,
-                "width": 163,
+                "right": 249,
+                "width": 166,
                 "height": 44
               }
             }
@@ -7471,8 +7470,8 @@
             "substance": {
               "selector": ".offer-substance",
               "box": {
-                "top": 639,
-                "bottom": 665,
+                "top": 665,
+                "bottom": 692,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -7483,11 +7482,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 521,
-                "bottom": 565,
+                "top": 548,
+                "bottom": 592,
                 "left": 18,
-                "right": 181,
-                "width": 163,
+                "right": 184,
+                "width": 166,
                 "height": 44
               },
               "text": "Contratar agora"
@@ -7498,11 +7497,11 @@
               "text": "Contratar agora",
               "href": "#contratar",
               "box": {
-                "top": 521,
-                "bottom": 565,
+                "top": 548,
+                "bottom": 592,
                 "left": 18,
-                "right": 181,
-                "width": 163,
+                "right": 184,
+                "width": 166,
                 "height": 44
               }
             }
