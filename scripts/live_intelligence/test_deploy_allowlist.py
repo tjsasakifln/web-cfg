@@ -6,6 +6,7 @@ missing from that allowlist would never be reachable in production."""
 
 from __future__ import annotations
 
+import tempfile
 import shutil
 import sys
 from pathlib import Path
@@ -29,7 +30,7 @@ def test_live_intelligence_dirs_are_in_the_deploy_allowlist():
 
 
 def test_assembled_artifact_actually_contains_the_routes():
-    dest_name = "_site_test_live_intelligence_allowlist"
+    dest_name = tempfile.mkdtemp(prefix="site_test_live_intelligence_allowlist_")  # outside the tree other suites scan
     try:
         assemble_public_artifact(root=ROOT, dest_name=dest_name)
         dest = ROOT / dest_name

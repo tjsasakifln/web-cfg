@@ -160,6 +160,7 @@ await checkAsync("publication: only the declared modules join existing JS candid
       "assets/js/tool-referral.mjs",
       "assets/js/tool-offers.mjs",
       "assets/js/offer-exposure.mjs",
+      "assets/js/measurement-notice.mjs",
       "assets/portal/public-nav.js",
       "assets/marketplace/discovery.js",
     ]);

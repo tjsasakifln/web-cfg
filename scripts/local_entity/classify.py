@@ -157,6 +157,9 @@ def classify_graph(
         credential_registry, "person-crea-active"
     )
 
+    crea_number = _verified_person_credential(credential_registry, "person-crea-sc")
+    crea_schema = (((crea_number or {}).get("schema") or {}).get("Person") or {}).get("hasCredential")
+
     org_id = snap.get("organization_id")
     claims.append(
         _claim(
@@ -236,8 +239,7 @@ def classify_graph(
             status="VERIFIED" if active_crea_credential else "UNKNOWN",
             basis="credential-registry:person-crea-active source_class=official_professional_registry",
             notes=(
-                "Active professional registration is verified and may be stated without "
-                "publishing the CREA or RNP identifiers. Badges, ratings and experience "
+                "Active professional registration is verified and may be stated. Badges, ratings and experience "
                 "figures remain outside this claim."
             ),
             as_of=str((active_crea_credential or {}).get("as_of") or CAMPAIGN_AS_OF),
@@ -249,11 +251,15 @@ def classify_graph(
             entity="Person",
             field="credentials",
             value=snap.get("hasCredential"),
-            status="NOT_PUBLIC" if not snap.get("hasCredential") else "UNKNOWN",
-            basis="absent_jsonld",
+            status=(
+                "NOT_PUBLIC"
+                if not snap.get("hasCredential")
+                else "VERIFIED" if snap.get("hasCredential") == crea_schema else "UNKNOWN"
+            ),
+            basis="credential-registry:person-crea-sc source_class=official_professional_registry",
             notes=(
-                "No schema.org hasCredential node is published because private CREA and RNP "
-                "identifiers are intentionally excluded. Inventing one is a defect."
+                "The CREA number is published by founder decision of 2026-12-31. "
+                "Any other hasCredential value is a defect."
             ),
         )
     )

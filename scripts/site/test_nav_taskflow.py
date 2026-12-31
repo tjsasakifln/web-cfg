@@ -320,37 +320,6 @@ def main() -> int:
     ) is not None:
         failures.append("undeclared route received a value-first CTA exception")
 
-    # --- 2b. The freeze exception is declared, bounded and label-consistent --
-    # The six BOFU pillars are byte-frozen by CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01
-    # until their evidence is reapproved. A capture release permits its local capture
-    # flow, but does not authorize edits to a separately hash-bound editorial page.
-    # Those pages are excluded from the shell corpus, whose canonical public header
-    # is verified above; this gate must not demand a byte-pinned source be rewritten.
-    from scripts.bofu_dominance.frozen_specs.constants import (  # noqa: PLC0415
-        FORBIDDEN_RELATIVE_PATHS,
-    )
-
-    # 2026-09-16: the founder's capture decision (unlock-plan capture.authorization)
-    # lifts the shell-freeze subset. It does not override a material hash pin: those
-    # released-but-hash-bound pages retain their approved shell until reapproval.
-    campaign_frozen = {r for r in FORBIDDEN_RELATIVE_PATHS if r.endswith("/index.html")}
-    released = campaign_frozen - set(FROZEN_SHELL_FILES)
-    if set(FROZEN_SHELL_FILES) != campaign_frozen - released:
-        failures.append(
-            f"shell sync skip list {sorted(FROZEN_SHELL_FILES)} "
-            f"!= frozen campaign HTML {sorted(campaign_frozen)} minus released {sorted(released)}"
-        )
-    for rel in sorted(campaign_frozen):
-        html = (SHELL_ROOT / rel).read_text(encoding="utf-8", errors="replace")
-        labels = [label for _, label in nav_links(html, "desktop-nav")]
-        if rel in HASH_BOUND_EDITORIAL_FILES:
-            continue
-        wanted = [label for _, label in expected] if rel in released else FROZEN_NAV_LABELS
-        if labels != wanted:
-            failures.append(
-                f"{rel}: {'released' if rel in released else 'frozen'} page labels {labels} != {wanted}"
-            )
-
     # --- 3. Active state is visible and inherited by descendant/task routes -
     active_cases = {
         problems["url"]: services["url"],

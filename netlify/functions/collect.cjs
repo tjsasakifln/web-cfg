@@ -72,6 +72,25 @@ function originOk(event) {
     : { ok: true, origin: "https://confenge.com.br" };
 }
 
+/**
+ * Reduz o user-agent a classes finitas no recebimento. O texto original não é
+ * gravado. Robôs que se declaram ficam separados das visitas.
+ */
+function clientClass(event) {
+  const h = event.headers || {};
+  const ua = String(h["user-agent"] || h["User-Agent"] || "").slice(0, 400);
+  const app = /Instagram/i.test(ua) ? "instagram"
+    : /FBAN|FBAV|FB_IAB/i.test(ua) ? "facebook"
+      : /musical_ly|Bytedance|TikTok/i.test(ua) ? "tiktok"
+        : /LinkedInApp/i.test(ua) ? "linkedin" : "";
+  const automated = !ua
+    || /(?<!cu)bot\b|(?<!cu)bot[/;_-]|crawl|spider|slurp|headless|lighthouse|pagespeed|google-|googleother|bingpreview|facebookexternalhit|python|curl|wget|node-fetch|undici|axios|phantom|selenium|playwright|puppeteer|gptbot|claude|perplexity|bytespider|semrush|ahrefs|uptime|monitor/i.test(ua);
+  const device = !ua ? "unknown"
+    : /iPad|Tablet|Android(?!.*Mobile)/i.test(ua) ? "tablet"
+      : /Mobi|iPhone|Android/i.test(ua) ? "mobile" : "desktop";
+  return { device, ...(app ? { app } : {}), ...(automated ? { automated: true } : {}) };
+}
+
 function scrubPropsCompat(props) {
   return scrubProps(props);
 }
@@ -264,6 +283,7 @@ exports.handler = async (event) => {
     .digest("hex")
     .slice(0, 12);
 
+  const client = clientClass(event);
   const accepted = [];
   const rejected = [];
   // Admission uses a candidate set. Durable failures must remain retryable in
@@ -289,6 +309,7 @@ exports.handler = async (event) => {
       ts: new Date().toISOString(),
       ip_hash,
       sid: admitted.event.sid,
+      client,
     };
     accepted.push(safe);
 
@@ -359,6 +380,7 @@ exports.handler = async (event) => {
 
 // test helper
 exports._recent = () => recent.slice();
+exports.clientClass = clientClass;
 exports._scrubProps = scrubPropsCompat;
 exports._admitEvent = admitEvent;
 exports._setBlobStoreForTests = (store) => {

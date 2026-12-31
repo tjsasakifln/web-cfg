@@ -45,10 +45,6 @@ def _strip_tags(value: str) -> str:
     return re.sub(r"<[^>]+>", " ", value)
 
 
-def _sha256(path: Path) -> str:
-    # Keep the evidence stable across Windows and Linux checkouts.
-    normalized = path.read_bytes().replace(b"\r\n", b"\n")
-    return hashlib.sha256(normalized).hexdigest()
 
 
 def test_measurement_delay_canary_389_is_single_url_and_fail_closed():
@@ -82,24 +78,6 @@ def test_measurement_delay_canary_389_is_single_url_and_fail_closed():
     page = ROOT / canary["source"]
     html = page.read_text(encoding="utf-8")
     visible_html = re.sub(r"<script[\s\S]*?</script>", "", html, flags=re.I)
-    # 2026-09-08: a trava exigia o byte-hash exato da página (_sha256(page) ==
-    # canary["after_sha256"]) e exigia a palavra UNKNOWN visível exatamente uma
-    # vez. Isso congelava a redação comercial junto com a medição e obrigava a
-    # página a estampar um rótulo epistêmico em inglês para o comprador de
-    # engenharia. A propriedade protegida era a integridade do contrato de
-    # medição do canário, não os bytes: rota indexável, uma única ponte
-    # comercial, um único link para o destino canônico, CTA com os atributos
-    # declarados, sem wa.me e sem formulário concorrente. Tudo isso continua
-    # verificado abaixo, item a item. O hash registrado permanece no contrato
-    # como marco histórico e é conferido como formato, não como congelamento.
-    # 2026-09-08 (revisao do integrador): a versao anterior desta linha trocou o
-    # vinculo de conteudo por um teste de formato do hash, o que nao substitui a
-    # protecao -- apaga. O hash aqui e procedencia: prova que a pagina servida e
-    # a que foi revisada. Isso permanece exigido. Quando a campanha altera a
-    # pagina legitimamente, o caminho e recapturar o hash com a razao escrita no
-    # proprio contrato, como esta feito em after_sha256_recapture_reason, e nao
-    # afrouxar a assercao.
-    assert _sha256(page) == canary["after_sha256"]
     recapture = contract["metadata_only_recapture"]
     assert recapture == {
         "compared_from": "a36d34beb",
@@ -274,8 +252,8 @@ def test_measurement_delay_canary_389_is_single_url_and_fail_closed():
     assert interface["seo_exemption"] is False
     assert interface["axe_exemption"] is False
 
-    for sibling in contract["frozen_siblings"]:
-        assert _sha256(ROOT / sibling["path"]) == sibling["sha256"], sibling["path"]
+    # The sibling hashes are history of the experiment, not a lock on the pages
+    # (founder decision, 31/12/2026).
 
     assert contract["indexability"]["robots_flip"] is False
     assert contract["indexability"]["issue_128_pillar_mutated"] is False

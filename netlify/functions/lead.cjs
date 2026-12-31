@@ -33,6 +33,8 @@ const {
   verifyTurnstile,
   deliverAll,
   deliverResendEmail,
+  deliverCustomerQuote,
+  customerQuoteAllowed,
   NATIVE_OPS_EMAIL,
   READY_PROJECT_OPS_TEMPLATE,
   nativeOpsEmailEnabled,
@@ -111,7 +113,7 @@ const STANDARD_IDEMPOTENCY_MATERIAL_FIELDS = Object.freeze([
   "faixa_contrato", "risco_em_jogo", "frequencia", "maturidade_documental",
   "capacidade_interna", "public_contract_id", "public_entity_id", "public_id_slug",
   "cnpj", "offer_id", "terms_id", "document_intent", "intent_kind", "canal_seguro",
-  "radar_params", "project_interest",
+  "radar_params", "project_interest", "project_quote_selection",
 ]);
 
 function standardIdempotencyMaterialHash(lead) {
@@ -120,6 +122,8 @@ function standardIdempotencyMaterialHash(lead) {
   for (const field of STANDARD_IDEMPOTENCY_MATERIAL_FIELDS) {
     // Preserve pre-launch hashes for every existing, non-residential form.
     if (field === "project_interest" && !lead.project_interest) continue;
+    if (field === "project_quote_selection" &&
+        (!lead[field] || !Object.values(lead[field]).some((v) => (Array.isArray(v) ? v.length : v)))) continue;
     if (field === "radar_params" && lead.radar_params) {
       const radar = lead.radar_params;
       material[field] = {
@@ -878,6 +882,14 @@ exports.handler = async (event) => {
   const received_at = new Date().toISOString();
   const ip_hash = crypto.createHash("sha256").update(ip + (process.env.IP_HASH_SALT || "confenge")).digest("hex").slice(0, 16);
 
+  if (lead.project_quote_selection) {
+    try {
+      lead.project_quote = require("./lib/project-quote.cjs").buildProjectQuote(lead.project_quote_selection);
+    } catch (err) {
+      // A pricing problem never costs the request itself.
+      safeLog("error", "project_quote_failed", { lead_id, code: String((err && err.code) || "error").slice(0, 40) });
+    }
+  }
   const record = buildLeadRecord({
     lead_id,
     lead,
@@ -971,6 +983,13 @@ exports.handler = async (event) => {
       idempotency_key: qaEmailIdempotencyKey(record),
       release_sha: qaEmailAuthorization.expected_sha,
     };
+  }
+
+  // Decided before the durable write, so the team's alert says whether the
+  // customer gets the price and a retry repeats exactly the same message.
+  if (turnstile.ok && !turnstile.skipped && await customerQuoteAllowed(store, record)) {
+    record.customer_quote_email = true;
+    record.delivery = { ...(record.delivery || {}), customer_quote: { status: "pending", attempts: 0 } };
   }
 
   // Load establishment_digest from live-intelligence result if available.
@@ -1195,7 +1214,12 @@ exports.handler = async (event) => {
     }
   };
 
-  const [, deliverySettled] = await Promise.allSettled([warmblyTask(), deliveryTask()]);
+  const [, deliverySettled, customerQuoteSettled] = await Promise.allSettled([
+    warmblyTask(), deliveryTask(), record.customer_quote_email ? deliverCustomerQuote(record) : null,
+  ]);
+  const customerQuote = record.customer_quote_email
+    ? customerQuoteSettled.value || { status: "error", reason: "unexpected" }
+    : null;
   // deliveryTask never rejects (deliverAll errors are mapped above); keep the
   // fallback so an unexpected rejection still yields a truthful "error" state.
   const delivery =
@@ -1252,6 +1276,7 @@ exports.handler = async (event) => {
             // operator (and the drain retry) know a resend is safe.
             ...(delivery?.email?.idempotency_key ? { idempotency_key: delivery.email.idempotency_key } : {}),
           },
+          ...(customerQuote ? { customer_quote: { ...customerQuote, attempts: 1 } } : {}),
         },
         status:
           notify_status === "ok" || email_status === "ok" ? "persisted_notified" : "persisted",
@@ -1262,6 +1287,7 @@ exports.handler = async (event) => {
             event: "delivery_attempt",
             notify: notify_status,
             email: email_status,
+            ...(customerQuote ? { customer_quote: customerQuote.status } : {}),
             ...(qaEmailAuthorization.ok ? { qa_email: qaEmail?.status || "blocked" } : {}),
           },
         ],

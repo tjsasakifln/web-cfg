@@ -72,6 +72,7 @@ const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript",
+  ".mjs": "application/javascript",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
 };

@@ -256,10 +256,6 @@ def main() -> None:
             "source_outside_shared_navigation_footer_byte_identical": without_chrome(before) == without_chrome(after),
             "public_outside_shared_navigation_footer_css_fingerprint_byte_identical": without_fingerprint(without_chrome(before_public)) == without_fingerprint(without_chrome(after_public)),
         }
-        frozen = json.loads((baseline_root / "data/bofu-dominance/frozen-specs/hashes.json").read_text())
-        protected = list(frozen["forbidden"])
-        checks["sixteen_protected_files_unchanged"] = len(protected) == 17 and all((ROOT/name).read_bytes() == (baseline_root/name).read_bytes() for name in protected if name != "styles.css")
-        checks["six_source_pillars_unchanged"] = len(frozen["pillars"]) == 6 and all((ROOT/slug/"index.html").read_bytes() == (baseline_root/slug/"index.html").read_bytes() for slug in frozen["pillars"])
         checks["shared_stylesheet_outside_navigation_byte_identical"] = assert_navigation_css_only(
             (baseline_root/"styles.css").read_bytes(), (ROOT/"styles.css").read_bytes(),
             (baseline_root/"css/navigation.css").read_bytes(), (ROOT/"css/navigation.css").read_bytes(),

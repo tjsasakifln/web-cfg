@@ -192,7 +192,37 @@ export function seoScoreWithoutCrawlability(category, audits) {
   ) / weight);
 }
 
+/**
+ * A page is unusable when even its best run takes this long to paint its main
+ * content or blocks the main thread this long, or when it could not be measured
+ * at all. This is the only speed criterion that blocks (founder decision,
+ * 31/12/2026). Every other target below is a warning.
+ */
+export const UNUSABLE_LCP_MS = 6000;
+export const UNUSABLE_TBT_MS = 3000;
+
 export function evaluateLighthouseResults(results, options = {}) {
+  const errors = [];
+  const paths = new Set([...results.map((row) => row.path), ...(options.measuredPages || [])]);
+  if (!paths.size) errors.push("no page was measured");
+  for (const path of paths) {
+    const rows = results.filter((row) => row.path === path && !row.error
+      && Number.isFinite(row.lcp_ms) && Number.isFinite(row.tbt_ms));
+    if (!rows.length) {
+      errors.push(`${path}: no completed measurement`);
+      continue;
+    }
+    const lcp = Math.min(...rows.map((row) => row.lcp_ms - (Number(row.lcp_network_allowance_ms) || 0)));
+    const tbt = Math.min(...rows.map((row) => row.tbt_ms));
+    if (lcp > UNUSABLE_LCP_MS) errors.push(`${path}: best LCP ${lcp}ms > ${UNUSABLE_LCP_MS}ms`);
+    if (tbt > UNUSABLE_TBT_MS) errors.push(`${path}: best TBT ${tbt}ms > ${UNUSABLE_TBT_MS}ms`);
+  }
+  const targets = assessLighthouseTargets(results, options);
+  return { ok: errors.length === 0, errors, warnings: targets.errors, home: targets.home };
+}
+
+/** Quality targets. Reported as warnings; they do not stop a release. */
+export function assessLighthouseTargets(results, options = {}) {
   const homeRuns = Number(options.homeRuns || 1);
   const imageGatePages = options.imageGatePages || new Set();
   const seoExemptPages = options.seoExemptPages || new Set();

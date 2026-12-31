@@ -58,16 +58,11 @@ BRAND_PATH = ROOT / "data" / "site" / "brand.json"
 PUBLIC_FAMILY_REGISTRY_PATH = ROOT / "data" / "organic" / "public-family-registry.json"
 EDITORIAL_DECISIONS_PATH = ROOT / "data" / "editorial" / "striking-distance-noindex.v1.json"
 CONTRACT_ANALYSIS_APPROVALS_PATH = ROOT / "data" / "editorial" / "contract-analysis" / "approvals.json"
+# Artigos de engenharia com aprovação técnica. Páginas comerciais não entram aqui.
 ORIGIN_MAIN_PINNED_FILES = frozenset(
     {
-        "aditivos-obras-publicas/index.html",
-        "auditoria-orcamento-licitacao/index.html",
         "conteudos/custos-indiretos-atraso-administracao-obra/index.html",
         "conteudos/jogo-de-planilha-aditivo-obra-publica/index.html",
-        "diagnostico-b2g-360/index.html",
-        "diagnostico-pre-licitacao/index.html",
-        "medicoes-glosas-obras-publicas/index.html",
-        "reequilibrio-obras-publicas/index.html",
     }
 )
 
@@ -91,59 +86,20 @@ SKIP_DIR_PARTS = frozenset(
     }
 )
 
-# BOFU pillar HTML frozen by campaign CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01
-# (issues #128/#226) until EARLIEST_SAFE_ACTION_AT = 2026-09-16 or evidential close.
-# Their bytes are hash-pinned in data/bofu-dominance/frozen-specs/hashes.json. The
-# navigation/body remain frozen, but a founder-authorized correction to a shared
-# commercial footer must still propagate. `run()` therefore applies only the footer
-# sync to these files; the pin records the resulting reviewed byte drift.
-_FROZEN_FALLBACK = (
-    "aditivos-obras-publicas/index.html",
-    "medicoes-glosas-obras-publicas/index.html",
-    "reequilibrio-obras-publicas/index.html",
-    "auditoria-orcamento-licitacao/index.html",
-    "diagnostico-b2g-360/index.html",
-    "diagnostico-pre-licitacao/index.html",
+# Nenhuma página comercial fica fora da casca comum: o congelamento dos pilares
+# foi revogado pelo fundador em 31/12/2026. O nome segue porque outros testes o importam.
+FROZEN_SHELL_FILES: frozenset[str] = frozenset()
+# Escrito aqui porque este módulo também roda no pacote do servidor, sem scripts/bofu_dominance.
+COMMERCIAL_PILLAR_FILES = frozenset(
+    {
+        "aditivos-obras-publicas/index.html",
+        "medicoes-glosas-obras-publicas/index.html",
+        "reequilibrio-obras-publicas/index.html",
+        "auditoria-orcamento-licitacao/index.html",
+        "diagnostico-b2g-360/index.html",
+        "diagnostico-pre-licitacao/index.html",
+    }
 )
-
-
-_UNLOCK_PLAN = ROOT / "data" / "bofu-dominance" / "frozen-specs" / "unlock-plan.v1.json"
-
-
-def _capture_unfrozen_pillars() -> frozenset[str]:
-    """Pillars whose on-page capture the founder authorized (2026-09-16).
-
-    The hash pin stays (every byte drift is still a reviewed recapture), but the
-    shared shell no longer stays behind on these pages: a page that carries its
-    own form must not keep a header that sends the visitor to the home form.
-    """
-    try:
-        plan = json.loads(_UNLOCK_PLAN.read_text(encoding="utf-8"))
-    except Exception:  # noqa: BLE001 — absent plan means nothing is unfrozen
-        return frozenset()
-    authorization = (plan.get("capture") or {}).get("authorization") or {}
-    if authorization.get("decision_state") != "EXECUTE_NOW":
-        return frozenset()
-    return frozenset(f"{slug}/index.html" for slug in plan.get("protected_pillars") or [])
-
-
-def _frozen_shell_files() -> frozenset[str]:
-    """Read the freeze from the campaign itself so the two can never diverge."""
-    frozen: set[str] = set()
-    try:
-        from scripts.bofu_dominance.frozen_specs.constants import (  # noqa: PLC0415
-            FORBIDDEN_RELATIVE_PATHS,
-        )
-
-        frozen = {rel for rel in FORBIDDEN_RELATIVE_PATHS if rel.endswith("/index.html")}
-    except Exception:  # noqa: BLE001 — never let the sync depend on that package
-        pass
-    if not frozen:
-        frozen = set(_FROZEN_FALLBACK)
-    return frozenset(frozen - _capture_unfrozen_pillars())
-
-
-FROZEN_SHELL_FILES = _frozen_shell_files()
 
 
 def _hash_bound_editorial_files() -> frozenset[str]:
@@ -189,7 +145,8 @@ def _hash_bound_editorial_files() -> frozenset[str]:
         for sibling in contract.get("frozen_siblings") or []:
             if sibling.get("path") and re.fullmatch(r"[a-f0-9]{64}", str(sibling.get("sha256") or "")):
                 protected.add(sibling["path"])
-    return frozenset(protected)
+    # Página comercial nunca fica presa, mesmo citada em evidência antiga (31/12/2026).
+    return frozenset(protected - COMMERCIAL_PILLAR_FILES)
 
 
 HASH_BOUND_EDITORIAL_FILES = _hash_bound_editorial_files()

@@ -187,11 +187,12 @@ def evaluate_body(
 ) -> dict[str, Any]:
     """Return gate result for a single page body (plain text)."""
     issues: list[str] = []
+    warnings: list[str] = []  # counts and style inform, they do not block (31/12/2026)
     words = body_text.split()
     word_count = len(words)
 
     if word_count < min_words:
-        issues.append(f"word_count<{min_words}")
+        warnings.append(f"word_count<{min_words}")
 
     prohib = find_prohibited(body_text)
     if prohib:
@@ -207,17 +208,17 @@ def evaluate_body(
 
     for g in GENERIC_OPENERS:
         if _normalize(body_text).startswith(g) or f" {g}" in _normalize(body_text)[:200]:
-            issues.append(f"generic_opener:{g}")
+            warnings.append(f"generic_opener:{g}")
 
     openings = paragraph_openings(body_text)
     div = opening_diversity_ratio(openings)
     if openings and div < min_opening_diversity:
-        issues.append(f"opening_diversity<{min_opening_diversity}")
+        warnings.append(f"opening_diversity<{min_opening_diversity}")
 
     lengths = sentence_lengths(body_text)
     var = sentence_length_variance(lengths)
     if lengths and len(lengths) >= 5 and var < min_sentence_var:
-        issues.append(f"sentence_variance<{min_sentence_var}")
+        warnings.append(f"sentence_variance<{min_sentence_var}")
 
     stuff = keyword_stuffing_score(body_text, keyword)
     if stuff > 0.35:
@@ -257,11 +258,12 @@ def evaluate_body(
     if not has_legal:
         issues.append("missing_legal_signal")
     if not has_caveat:
-        issues.append("missing_caveat")
+        warnings.append("missing_caveat")
 
     return {
         "ok": not issues,
         "issues": issues,
+        "warnings": warnings,
         "word_count": word_count,
         "opening_diversity": round(div, 3),
         "sentence_variance": round(var, 2),

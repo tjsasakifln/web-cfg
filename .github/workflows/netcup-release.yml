@@ -31,7 +31,13 @@ jobs:
   preflight:
     name: exact main release preflight
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    outputs:
+      approved: ${{ steps.approved_tree.outputs.approved }}
     steps:
       - name: Require canonical main SHA
         env:
@@ -62,10 +68,27 @@ jobs:
             echo "NETCUP_RELEASE_BLOCKED: unsupported release event" >&2
             exit 1
           fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Compare main with the tree its pull request approved
+        # true: release_build. false or any doubt: the full suites run again.
+        id: approved_tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: python3 scripts/site/approved_tree.py | tee -a "$GITHUB_OUTPUT"
+
+  release_build:
+    name: approved tree, production build
+    needs: preflight
+    if: needs.preflight.outputs.approved == 'true'
+    uses: ./.github/workflows/release-build.yml
+    permissions:
+      contents: read
 
   gates:
     name: exact SHA through site-ci
     needs: preflight
+    if: needs.preflight.outputs.approved != 'true'
     uses: ./.github/workflows/site-ci.yml
     with:
       export_public_artifact: true
@@ -79,13 +102,21 @@ jobs:
   pseo_gates:
     name: exact SHA through pSEO
     needs: preflight
+    if: needs.preflight.outputs.approved != 'true'
     uses: ./.github/workflows/pseo.yml
     permissions:
       contents: read
 
   package:
     name: immutable release package and attestation
-    needs: [gates, pseo_gates]
+    needs: [preflight, release_build, gates, pseo_gates]
+    # Exactly one of the two paths must have succeeded; a skipped one is the
+    # path that was not taken.
+    if: >-
+      !cancelled() && needs.preflight.result == 'success' && (
+        (needs.preflight.outputs.approved == 'true' && needs.release_build.result == 'success') ||
+        (needs.preflight.outputs.approved != 'true' && needs.gates.result == 'success' && needs.pseo_gates.result == 'success')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -132,7 +163,6 @@ jobs:
           node --test runtime/science-tools/tests/platform.test.cjs
           node --test runtime/science-tools/tests/http.test.mjs
           OPENBLAS_NUM_THREADS=1 runtime/science-tools/python/bin/python3.12 -B runtime/science-tools/tests/test_mesh.py
-          python3 -B runtime/science-tools/tests/validate_runtime.py
           source_date_epoch=$(git show -s --format=%ct "$RELEASE_SHA")
           node_version=$(node --version)
           python_version=$(python3 --version | awk '{print $2}')
@@ -164,7 +194,8 @@ jobs:
           node -e 'const {sdk}=require(process.argv[1]); for (const module of ["app","auth","firestore"]) sdk("firebase-admin/"+module)' "$smoke/runtime/tools-commerce/firebase.cjs"
           tar -xzf "dist/netcup/$RELEASE_SHA/confenge-web-$RELEASE_SHA.tar.gz" -C "$smoke" --wildcards 'runtime/science-tools/*'
           # Run from the extracted location with isolated Python and a scrubbed
-          # child environment, proving the interpreter is relocatable.
+          # child environment, proving the interpreter is relocatable. This is
+          # the only full validation: it exercises the bytes that are released.
           python3 -B "$smoke/runtime/science-tools/tests/validate_runtime.py"
           rm -rf "$smoke"
       - name: Attest immutable deploy artifact
@@ -181,7 +212,11 @@ jobs:
 
   stage:
     name: Netcup stage and host-local verify
-    if: github.event_name == 'push' || inputs.operation == 'stage_verify' || inputs.operation == 'promote'
+    # `!cancelled()` plus an explicit result: GitHub's implicit success() also
+    # looks at the skipped test path upstream and would skip this job.
+    if: >-
+      !cancelled() && needs.package.result == 'success' &&
+      (github.event_name == 'push' || inputs.operation == 'stage_verify' || inputs.operation == 'promote')
     needs: package
     outputs:
       expected_current: ${{ steps.stage_control.outputs.expected_current }}
@@ -319,8 +354,11 @@ jobs:
     # overlay branch remain verified after promotion, by the steps that already
     # do so and that stay blocking.
     name: Pre-promotion candidate qualification
-    if: github.event_name == 'push' || inputs.operation == 'promote'
-    needs: stage
+    if: >-
+      !cancelled() && needs.package.result == 'success' &&
+      (github.event_name == 'push' || inputs.operation == 'promote')
+    # Runs beside `stage`: it measures the packaged artifact, not the host.
+    needs: package
     outputs:
       # The record of the latest attempt of THIS job. When only `promote` is
       # repeated, `qualify` does not run again and its outputs are kept, so the
@@ -381,10 +419,10 @@ jobs:
           # Remove the checkout's historical reports before measuring. Neither
           # acceptance nor the diagnostic artifact may inherit older evidence.
           rm -f docs/lighthouse-runs/*.json
-          # The runner's own server over the exact gated tree, the same
-          # thresholds, the same counts. A candidate that cannot be measured to
-          # a passing terminal state does not reach the visitors.
-          node scripts/site/run_lighthouse.mjs
+          # The runner's own server over the exact gated tree: home and the
+          # pages that sell. Only an unusable page stops the release; scores
+          # and budgets are printed as warnings.
+          node scripts/site/run_lighthouse.mjs --only=/,/avaliacao-imoveis-urbanos/,/projetos-prontos/,/projeto-estrutural-residencial/,/entregas/
       - name: Emit the qualification bound to this candidate and this run
         if: always()
         env:
@@ -436,7 +474,9 @@ jobs:
 
   promote:
     name: Authorized atomic promote
-    if: github.event_name == 'push' || inputs.operation == 'promote'
+    if: >-
+      !cancelled() && needs.stage.result == 'success' && needs.qualify.result == 'success' &&
+      (github.event_name == 'push' || inputs.operation == 'promote')
     needs: [stage, qualify]
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -912,6 +952,7 @@ jobs:
   public_project_inspection:
     name: Published project offer evidence
     needs: promote
+    if: "!cancelled() && needs.promote.result == 'success'"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

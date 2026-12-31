@@ -11,7 +11,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
+from pathlib import Path
 from typing import Any
 from urllib.request import Request, urlopen
 
@@ -26,6 +28,18 @@ RELEASE_ONLY_STEPS = {
     "Export exact gated public artifact",
     "Export the private route inventory generated for this release",
     "Read durable GSC consumer (#413)",
+}
+# These run only when the change touches what they check. The "scope" step that
+# decides it is itself mandatory. self_test() keeps this list equal to the workflow.
+PATH_SCOPED_STEPS = {
+    "IFC editor browser round-trip with real WASM",
+    "Published DXF hydraulic and schedule calculation journeys",
+    "FreeCAD creation recovery and authorized exports in Chrome",
+    "Deferred IFC viewer file and example journeys",
+    "CSS usage inventory",
+    "Tools UI/UX E2E",
+    "OpenCAD real DWG editing and export under production CSP",
+    "OpenCAD export acknowledgement and cancellation in the real engine",
 }
 
 
@@ -61,6 +75,8 @@ def validate_run(payload: dict[str, Any], *, expected_sha: str, required_job: st
     for name, step in by_name.items():
         conclusion = step.get("conclusion")
         if conclusion == "skipped" and name in RELEASE_ONLY_STEPS and not release_artifact:
+            continue
+        if conclusion == "skipped" and name in PATH_SCOPED_STEPS:
             continue
         if conclusion != SUCCESS:
             errors.append(f"validation step {name!r} did not execute successfully: {conclusion!r}")
@@ -126,6 +142,15 @@ def self_test() -> int:
     optional["jobs"][0]["steps"].append({"name": "Pin release build clock to the commit", "conclusion": "skipped"})
     assert not validate_run(optional, expected_sha="a" * 40, required_job="site-ci", required_steps=["Build public site"])
     assert validate_run(optional, expected_sha="a" * 40, required_job="site-ci", required_steps=["Build public site"], release_artifact=True)
+    scoped = json.loads(json.dumps(good))
+    scoped["jobs"][0]["steps"].append({"name": "CSS usage inventory", "conclusion": "skipped"})
+    assert not validate_run(scoped, expected_sha="a" * 40, required_job="site-ci", required_steps=["Build public site"])
+    assert validate_run(scoped, expected_sha="a" * 40, required_job="site-ci", required_steps=["CSS usage inventory"])
+    scoped["jobs"][0]["steps"][-1]["conclusion"] = "failure"
+    assert validate_run(scoped, expected_sha="a" * 40, required_job="site-ci", required_steps=["Build public site"])
+    workflow = (Path(__file__).resolve().parents[2] / ".github/workflows/site-ci.yml").read_text(encoding="utf-8")
+    declared = re.findall(r"- name: (.+)\n(?: +id: .+\n)? +if: steps\.scope\.outputs\.", workflow)
+    assert set(declared) == PATH_SCOPED_STEPS, sorted(set(declared) ^ PATH_SCOPED_STEPS)
     unlisted = json.loads(json.dumps(good))
     unlisted["jobs"][0]["steps"].append({"name": "Additional mandatory check", "conclusion": "skipped"})
     assert validate_run(unlisted, expected_sha="a" * 40, required_job="site-ci", required_steps=["Build public site"])

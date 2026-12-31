@@ -1,7 +1,7 @@
 # Template de case anonimizável
 
 Rascunho operacional. Não é página pública e não é case de cliente até
-existir autorização ativa, fonte e aprovação humana vinculada ao hash.
+existir autorização escrita, escopo autorizado e forma de retirar.
 
 Substituir colchetes só com campos do escopo autorizado. Se o campo não
 estiver no recibo, apagar o bloco — nunca inventar.

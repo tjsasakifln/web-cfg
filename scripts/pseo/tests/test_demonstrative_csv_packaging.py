@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import tempfile
 import hashlib
 import shutil
 import sys
@@ -37,7 +38,7 @@ def test_allowed_nested_data_dir_is_exact() -> None:
 
 
 def test_four_demonstrative_csvs_are_copied_with_matching_bodies(tmp_path: Path | None = None) -> None:
-    dest_name = "_site_test_demonstrative_csv_packaging"
+    dest_name = tempfile.mkdtemp(prefix="site_test_demonstrative_csv_packaging_")  # outside the tree other suites scan
     dest = ROOT / dest_name
     try:
         report = assemble_public_artifact(root=ROOT, dest_name=dest_name)

@@ -13,7 +13,6 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const contract = JSON.parse(fs.readFileSync(path.join(root, "data/commercial/page-contract-contratos.v1.json"), "utf8"));
 const ctaFormContract = JSON.parse(fs.readFileSync(path.join(root, "data/commercial/cta-form-next-state.v1.json"), "utf8"));
 const unlockPlan = JSON.parse(fs.readFileSync(path.join(root, "data/bofu-dominance/frozen-specs/unlock-plan.v1.json"), "utf8"));
-const frozenHashes = JSON.parse(fs.readFileSync(path.join(root, "data/bofu-dominance/frozen-specs/hashes.json"), "utf8"));
 const mutationAuthorized = unlockPlan.html_mutation_authorized === true &&
   (unlockPlan.preconditions_all_required || []).every((entry) => entry.state === "READY");
 // DEC-B2G-20261129: o fundador autorizou em 29/11/2026 exibir nos proprios
@@ -65,24 +64,10 @@ function ensureCss(html) {
   return found ? next : next.replace("</head>", `${link}\n</head>`);
 }
 
-function isHeldProtected(item, current) {
+function isHeldProtected(item) {
   const slug = item.route?.replace(/^\/|\/$/g, "");
   if (!slug || !heldProtectedSlugs.has(slug)) return false;
-  // Whole-file hashes belonged to the retired editorial freeze. Keep these
-  // routes outside this legacy product renderer, while allowing reviewed
-  // institutional shell and contact maintenance to evolve under semantic
-  // tests.
-  if (
-    unlockPlan.commercial_revision?.decision_state === "EXECUTE_NOW" &&
-    unlockPlan.commercial_revision?.editorial_freeze_revoked === true
-  ) {
-    return true;
-  }
-  const expected = frozenHashes.forbidden?.[item.page_file];
-  const actual = createHash("sha256").update(current).digest("hex");
-  if (!expected || actual !== expected) {
-    throw new Error(`CONTRACT_DEFENSE_FROZEN_DRIFT: ${item.page_file} expected=${expected} actual=${actual}`);
-  }
+  // O renderizador antigo não escreve nestas rotas; o texto delas é editado direto.
   return true;
 }
 

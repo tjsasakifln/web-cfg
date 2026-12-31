@@ -535,14 +535,6 @@ def test_global_shell_nav_contracts_are_explicit_after_mv09_activation():
         if relative_path in FROZEN_NAV_HTML_PATHS:
             expected = LEGACY_NAV
         elif relative_path in HASH_BOUND_EDITORIAL_FILES:
-            frozen_hashes = json.loads(
-                (ROOT / "data/bofu-dominance/frozen-specs/hashes.json").read_text(
-                    encoding="utf-8"
-                )
-            )
-            assert hashlib.sha256(canonical_text_bytes(path.read_bytes())).hexdigest() == (
-                frozen_hashes["forbidden"][relative_path]
-            ), path
             assert labels == APPROVED_PRECAMPAIGN_NAV, path
             projected = _DesktopNav()
             projected.feed(

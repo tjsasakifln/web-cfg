@@ -1072,12 +1072,12 @@ def test_brand_logo_assets_fit_their_render_box():
 
 def test_shipped_pages_use_versioned_proportional_logos():
     """Every mutable page uses the content-addressed payload; frozen pages stay exact."""
-    from scripts.bofu_dominance.frozen_specs.constants import FORBIDDEN_RELATIVE_PATHS
 
     # Pillars released by the founder's capture decision (2026-09-16) carry the
     # canonical lockup like every other route; the legacy 800x208 raster is
     # tolerated only on pages that are still shell-frozen.
-    frozen = _capture_unfrozen({rel for rel in FORBIDDEN_RELATIVE_PATHS if rel.endswith(".html")})
+    # Nenhuma rota comercial fica fora da regra (31/12/2026).
+    frozen: set[str] = set()
     skip = {
         ".claude",
         ".git",

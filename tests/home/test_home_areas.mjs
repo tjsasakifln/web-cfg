@@ -11,6 +11,14 @@ const script = read("assets/home-areas.js");
 const manifest = JSON.parse(read("assets/areas/manifest.json"));
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1] ?? "";
 
+// O palco entra depois do load: carregado antes, disputava a rede com o texto
+// principal e levava o LCP simulado da home a 2.056 ms (31/12/2026).
+assert.ok(!/<script\b[^>]*home-areas\.js/.test(html), "home-areas.js fora do carregamento inicial");
+assert.match(html, /\sdata-late-script="\/assets\/home-areas\.js\?v=\d{8}"/, "home-areas.js declarado para depois do load");
+const nav = read("assets/portal/public-nav.js");
+assert.match(nav, /addEventListener\('load', loadExtras/, "complementos entram no load");
+assert.equal(nav.match(/import\(/g).length, 2, "nenhum outro import antes do load");
+
 const strip = html.match(/<ul class="areas__regua"[\s\S]*?<\/ul>/)?.[0] ?? "";
 const links = [...strip.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0]);
 assert.equal(links.length, 18, "a régua mostra 18 áreas");

@@ -13,10 +13,7 @@ no signal. The page set is now *derived* from the repository — every shipped
 HTML file, via `scripts.site.shell_nav.shipped_html_files()` — the same
 enumeration `shell_nav.py` itself uses to keep chrome in sync. Reusing it
 means the two writers can never disagree about what "shipped" means, and it
-already excludes the BOFU pillar pages frozen by
-`data/bofu-dominance/frozen-specs/hashes.json` (campaign
-CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01, `FROZEN_SHELL_FILES`) — exactly the
-set this rewrite must not touch.
+already excludes the hash-bound engineering articles this rewrite must not touch.
 
 One additional skip this module owns on top of that: anything under
 `politica-editorial/v/` is a frozen historical policy-version archive. Its

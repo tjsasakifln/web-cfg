@@ -199,18 +199,12 @@ export function evaluateProofGate({
 } = {}) {
   const problems = [];
   const records = Array.isArray(registry.records) ? registry.records : [];
-  const published = records.filter((record) => record?.state === "PUBLISHED");
+  const published = records.filter((record) => record && (record.withdrawn_at ?? null) === null);
   const publishedIds = new Set(published.map((record) => record.proof_id));
   if (config.canonical_proof?.registry !== CANONICAL_REGISTRY_REL) problems.push("canonical_registry_pointer_invalid");
   if (config.canonical_proof?.other_editable_proof_record_registries !== "FORBIDDEN") problems.push("duplicate_record_registry_not_forbidden");
   if (Object.hasOwn(config, "entries")) problems.push("audit_manifest_must_not_store_entries");
-  if (registry.approved_public_proof_count !== published.length) problems.push("canonical_published_count_mismatch");
 
-  const expectedResidual = config.addressable_trust?.allowed_residual_when_empty;
-  const nextTest = registry.next_test ?? {};
-  if (published.length === 0 && (nextTest.status !== expectedResidual || nextTest.blocker !== expectedResidual)) {
-    problems.push("external_blocker_not_exact");
-  }
   const statePath = config.public_state_surface?.path;
   const stateHtml = pages.get(statePath) ?? "";
   const stateMatch = PROOF_STATE_RE.exec(stateHtml);
@@ -236,11 +230,11 @@ export function evaluateProofGate({
   const surfaceByProof = new Map();
   const authorizationBySurface = new Map();
   for (const record of published) {
-    const rel = surfaceToRelPath(record.publication?.public_url?.replace("https://confenge.com.br", ""));
+    const rel = surfaceToRelPath(String(record.public_url ?? "").replace("https://confenge.com.br", ""));
     surfaceByProof.set(record.proof_id, rel);
     authorizationBySurface.set(rel, {
       proofId: record.proof_id,
-      publicFields: record.consent?.scope?.public_fields ?? [],
+      publicFields: record.public_fields ?? [],
     });
     const html = pages.get(rel) ?? "";
     if (!html) problems.push(`published_proof_surface_missing:${record.proof_id}:${rel}`);

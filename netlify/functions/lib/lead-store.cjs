@@ -800,6 +800,8 @@ function buildLeadRecord({ lead_id, lead, received_at, ip_hash, fingerprint, sta
     // never rendered into analytics, fixtures or git.
     radar_params: lead.radar_params || null,
     ...(lead.project_interest ? { project_interest: lead.project_interest, intent: "ready_project_interest", marketing_opt_in: false } : {}),
+    // Computed by the server from the selection; see project-quote.cjs.
+    ...(lead.project_quote ? { project_quote: lead.project_quote } : {}),
     external_reference: lead.external_reference || null,
     document_intent: lead.document_intent || null,
     // Live-intelligence next action. Already narrowed to the server-side

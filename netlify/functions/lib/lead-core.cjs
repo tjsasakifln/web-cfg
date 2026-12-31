@@ -1379,6 +1379,9 @@ function validateAndNormalize(data) {
     lead.auto_send = false;
   }
 
+  const quoteSelection = require("./project-quote.cjs").normalizeProjectSelection({ ...data, route_family: lead.route_family });
+  if (quoteSelection) lead.project_quote_selection = quoteSelection;
+
   // Server-derived, from sanitized fields only; see deriveOriginClass.
   lead.origin_class = deriveOriginClass(lead);
   // FAMILIAS-PUBLICAS-05: os pilares congelados capturam sem deliverable_id

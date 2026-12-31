@@ -28,15 +28,6 @@ assert.equal(config.canonical_proof.registry, "data/site/permissioned-proof-regi
 assert.equal(config.canonical_proof.records_pointer, "/records");
 assert.equal(config.canonical_proof.other_editable_proof_record_registries, "FORBIDDEN");
 assert.equal(Object.hasOwn(config, "entries"), false, "audit manifest must not duplicate proof records");
-assert.equal(config.addressable_trust.score, 10);
-assert.equal(config.addressable_trust.scale, 10);
-assert.equal(
-  config.addressable_trust.allowed_residual_when_empty,
-  "BLOCKED_EXTERNAL:FIRST_PERMISSIONED_CUSTOMER_PROOF",
-);
-assert.equal(registry.records.length, 0, "zero permissioned proof is an honest valid state");
-assert.equal(registry.next_test.status, "BLOCKED_EXTERNAL:FIRST_PERMISSIONED_CUSTOMER_PROOF");
-assert.equal(registry.next_test.blocker, "BLOCKED_EXTERNAL:FIRST_PERMISSIONED_CUSTOMER_PROOF");
 assert.ok(pages.size >= config.public_scan_scope.minimum_pages_expected, `public page floor: ${pages.size}`);
 
 const liveProblems = evaluateProofGate({ config, registry, pages });
@@ -266,6 +257,25 @@ assert.equal(
 const publicBlob = [...pages.values()].join("\n");
 assert.equal(/itemprop=["'](?:ratingValue|aggregateRating|reviewBody)["']/i.test(publicBlob), false);
 assert.equal(/(?:logo-carousel|client-logo-wall|testimonial-carousel)/i.test(publicBlob), false);
+
+// Prova autorizada em página comercial: entra com registro e marcação, sai com a retirada.
+const proofPage = "avaliacao-imoveis-urbanos/index.html";
+const testRecord = {
+  proof_id: "prova-de-teste", public_url: "https://confenge.com.br/avaliacao-imoveis-urbanos/",
+  permission_class: "redacted", public_fields: ["comment"],
+  authorization: { written: true, obtained_at: "2026-12-01", private_ref: "private://provas/prova-de-teste" },
+  withdrawal: { how: "Pedido por escrito." }, withdrawn_at: null,
+};
+const withProof = new Map(pages);
+withProof.set(proofPage, `${pages.get(proofPage)}<div data-proof-id="prova-de-teste" data-permission-class="redacted"><p data-proof-field="comment">A cliente economizou 20%.</p></div>`);
+withProof.set(statePath, pages.get(statePath).replace('data-proof-state="none"', 'data-proof-state="published"'));
+const withRecord = { ...registry, records: [...registry.records.filter((row) => row.withdrawn_at), testRecord] };
+assert.deepEqual(evaluateProofGate({ config, registry: withRecord, pages: withProof }), []);
+const afterWithdrawal = { ...withRecord, records: [{ ...testRecord, withdrawn_at: "2026-12-31" }] };
+assert.ok(
+  evaluateProofGate({ config, registry: afterWithdrawal, pages: withProof }).includes(`orphan_real_proof_marker:${proofPage}:prova-de-teste`),
+  "prova retirada não pode continuar na página",
+);
 assert.ok(fs.existsSync(path.join(root, "docs/ops/proof-collection-kit/README.md")));
 
 console.log(`real-proof-registry: canonical_records=${registry.records.length} public_pages=${pages.size} problems=0`);

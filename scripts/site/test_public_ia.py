@@ -320,7 +320,6 @@ def test_hash_bound_editorial_canary_is_not_rewritten_by_shell_sync():
         "conteudos/glosa-de-medicao-obra-publica/index.html",
         "conteudos/medicao-de-obra-publica-rejeitada/index.html",
         "conteudos/fiscal-nao-assina-medicao-obra-publica/index.html",
-        "medicoes-glosas-obras-publicas/index.html",
         "analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/index.html",
     }
     mutable = {path.relative_to(ROOT).as_posix() for path in _shell_sync_files()}

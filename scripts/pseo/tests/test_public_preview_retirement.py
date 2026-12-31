@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import tempfile
 import json
 import shutil
 import sys
@@ -49,7 +50,7 @@ def test_preview_sources_are_preserved_but_not_packaged() -> None:
     for group in groups.values():
         assert (ROOT / group["source_root"]).exists(), group["source_root"]
 
-    dest_name = "_site_test_public_preview_retirement"
+    dest_name = tempfile.mkdtemp(prefix="site_test_public_preview_retirement_")  # outside the tree other suites scan
     try:
         assemble_public_artifact(root=ROOT, dest_name=dest_name)
         dest = ROOT / dest_name

@@ -32,6 +32,43 @@ export function estimateProject(pricing, selection) {
   return { items, amountCents: items.reduce((total, item) => total + item.amountCents, 0) };
 }
 
+/** Same formula for areas outside the table. The server computes it again. */
+export function referenceProject(pricing, selection) {
+  if (!(selection.areaM2 > 0) || selection.areaM2 > 2000) return null;
+  return estimateProject({ ...pricing, areaMin: 0, areaMax: 2000 }, { ...selection, modelId: undefined });
+}
+
+/** What the page sends with a request: choices only, never an amount. */
+const CHOICE_FIELD = { 'rp-area': 'quote_area_m2', 'rp-deadline': 'quote_deadline_days', 'rp-floors': 'quote_floors',
+  'rp-building-type': 'quote_building_type', 'rp-terrain': 'quote_terrain' };
+
+export function quoteFields(selection) {
+  return {
+    quote_area_m2: selection.areaM2 > 0 ? String(selection.areaM2) : '',
+    quote_deadline_days: String(selection.deadlineDays || ''),
+    quote_disciplines: selection.disciplines.join(','),
+    quote_floors: [1, 2].includes(selection.floors) ? String(selection.floors) : 'other',
+    quote_building_type: selection.buildingType,
+    quote_terrain: selection.terrain,
+    quote_model_id: selection.modelId || '',
+  };
+}
+
+/** Selection carried by a link from the price e-mail or another page. */
+export function selectionFromUrl(search, pricing) {
+  const params = new URLSearchParams(search);
+  const area = Number(params.get('area')), days = Number(params.get('prazo'));
+  const ids = (params.get('disciplinas') || '').split(',').filter(id => pricing.disciplines.some(d => d.id === id));
+  const pick = (key, allowed) => allowed.includes(params.get(key)) ? params.get(key) : '';
+  const model = params.get('modelo') || '';
+  return {
+    area: area >= pricing.areaMin && area <= pricing.areaMax ? area : null,
+    days: Number.isInteger(days) && days >= pricing.deadlineMin && days <= pricing.deadlineMax ? days : null,
+    disciplines: ids, floors: pick('pavimentos', ['1', '2']), terrain: pick('terreno', ['flat-or-gentle']),
+    model: pricing.planModels && Object.hasOwn(pricing.planModels.models, model) ? model : '',
+  };
+}
+
 export function paymentDestination(value) {
   try {
     const url = new URL(value);
@@ -113,6 +150,29 @@ function explain(error) {
   return copy[error?.code] || 'Não foi possível concluir esta etapa. Tente novamente ou fale com a CONFENGE pelo atendimento.';
 }
 
+// Measurement of the simulator: step and area band only, never what was typed.
+export function areaBand(value) {
+  const area = Number(value);
+  if (!Number.isFinite(area) || area <= 0) return 'none';
+  return area <= 100 ? 'up-to-100' : area <= 250 ? '101-250' : area <= 500 ? '251-500' : area <= 1000 ? '501-1000' : 'over-1000';
+}
+
+const FAILURE = {
+  PURCHASES_PAUSED: 'unavailable', PAYMENT_UNAVAILABLE: 'unavailable', QUOTE_CHANGED: 'quote_changed',
+  REQUEST_CONFLICT: 'conflict', TOO_MANY_REQUESTS: 'rate_limited', STORAGE_UNAVAILABLE: 'storage', NETWORK_ERROR: 'network',
+};
+const observedSteps = new Set();
+function observeStep(step, failure) {
+  const key = failure ? `${step}:${failure}` : step;
+  if (observedSteps.has(key)) return;
+  try {
+    if (typeof window.confengeTrack !== 'function') return;
+    window.confengeTrack('project_order_step', { step, area_band: areaBand($('rp-area').value), ...(failure ? { failure_reason: failure } : {}) });
+    observedSteps.add(key);
+  } catch { /* Measurement never interferes with the purchase. */ }
+}
+const observeFailure = error => observeStep('failed', FAILURE[error?.code] || 'rejected');
+
 function readRecords() {
   try {
     const value = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
@@ -189,6 +249,31 @@ if (form) {
     // Editing area or floors turns the choice into a custom project without the model discount.
     return chosenModel && planModel(pricing, { ...selection, modelId: chosenModel }) ? { ...selection, modelId: chosenModel } : selection;
   };
+  const enquiry = $('formulario-contato');
+  // Only what the visitor chose goes with the form. The simulator opens with an
+  // example (100 m², one storey, architecture): as a choice, it would price the
+  // wrong house in the e-mail.
+  const chosen = new Set();
+  let sharedArea = '';
+  function shareSelection(everything = false) {
+    if (!enquiry) return;
+    const typed = enquiry.querySelector('[name="quote_area_m2"]');
+    const selection = select();
+    for (const [name, value] of Object.entries(quoteFields(selection))) {
+      if (!everything && !chosen.has(name) && name !== 'quote_model_id') continue;
+      if (name === 'quote_area_m2') {
+        // An area typed in the form itself is newer than the simulator's.
+        if (typed && (everything || [sharedArea, ''].includes(typed.value))) { typed.value = value; sharedArea = value; }
+        continue;
+      }
+      let input = enquiry.querySelector(`[name="${name}"]`);
+      if (!input) {
+        input = Object.assign(document.createElement('input'), { type: 'hidden', name });
+        enquiry.append(input);
+      }
+      input.value = value;
+    }
+  }
   const sameSelection = () => confirmed && confirmedSelection === JSON.stringify(select());
 
   function eligibility(selection) {
@@ -228,6 +313,8 @@ if (form) {
     const needsProposal = issue?.kind === 'scope';
     const all = estimateProject(pricing, { ...selection, disciplines: pricing.disciplines.map(d => d.id) });
     const selected = estimateProject(pricing, selection);
+    const reference = needsProposal && selection.disciplines.length ? referenceProject(pricing, selection) : null;
+    const referenceAll = reference && referenceProject(pricing, { ...selection, disciplines: pricing.disciplines.map(d => d.id) });
     $('rp-deadline-output').textContent = `${selection.deadlineDays} dias`;
     $('rp-deadline').setAttribute('aria-valuetext', `${selection.deadlineDays} dias corridos`);
     $('rp-summary-area').textContent = Number.isFinite(selection.areaM2) ? `${number(selection.areaM2)} m²` : 'Informe a área';
@@ -236,14 +323,15 @@ if (form) {
     for (const button of form.querySelectorAll('[data-deadline]')) button.setAttribute('aria-pressed', String(Number(button.dataset.deadline) === selection.deadlineDays));
     for (const node of form.querySelectorAll('[data-discipline-price]')) {
       const item = all?.items.find(item => item.id === node.dataset.disciplinePrice);
-      node.textContent = needsProposal ? 'Sob proposta' : item ? money(item.amountCents) : 'Sob consulta';
+      node.textContent = needsProposal ? (reference ? money(referenceAll.items.find(item => item.id === node.dataset.disciplinePrice).amountCents) : 'Sob proposta') : item ? money(item.amountCents) : 'Sob consulta';
     }
-    if (needsProposal) {
+    if (needsProposal && !reference) {
       $('rp-summary-items').replaceChildren(...pricing.disciplines.filter(d => selection.disciplines.includes(d.id)).map(d => element('li', d.title)));
-    } else listItems($('rp-summary-items'), selected?.items || []);
-    $('rp-total').textContent = needsProposal ? 'Sob proposta' : selected && selection.disciplines.length ? money(selected.amountCents) : 'Selecione seu projeto';
+    } else listItems($('rp-summary-items'), (reference || selected)?.items || []);
+    $('rp-total').previousElementSibling.textContent = needsProposal ? 'Referência, a confirmar' : 'Total das disciplinas';
+    $('rp-total').textContent = needsProposal ? reference ? money(reference.amountCents) : 'Sob proposta' : selected && selection.disciplines.length ? money(selected.amountCents) : 'Selecione seu projeto';
     const saving = selected ? selected.amountCents - selected.items.reduce((total, item) => total + item.baseAmountCents, 0) : 0;
-    $('rp-savings').textContent = needsProposal ? 'O valor e o prazo serão definidos na proposta para o seu caso.' : saving > 0 ? `Com 90 dias, este projeto fica ${money(saving)} mais econômico.` :
+    $('rp-savings').textContent = needsProposal ? reference ? 'Valor da tabela de casa nova em terreno plano, com a sua área. Não é o preço fechado: a proposta confirma o valor e o prazo do seu caso.' : 'O valor e o prazo serão definidos na proposta para o seu caso.' : saving > 0 ? `Com 90 dias, este projeto fica ${money(saving)} mais econômico.` :
       selected?.items.length ? 'Você escolheu o menor valor desta faixa de prazo.' : 'O total é a soma das disciplinas escolhidas.';
     const modelNote = $('rp-model-note');
     if (modelNote) {
@@ -258,6 +346,8 @@ if (form) {
   }
 
   function invalidate() {
+    // Only a deliberate change is sent; the initial values are examples.
+    shareSelection();
     quoteSequence++;
     confirmed = null;
     confirmedSelection = '';
@@ -310,7 +400,9 @@ if (form) {
   }
 
   function requestProposal() {
+    observeStep('proposal_requested');
     const selection = select();
+    shareSelection(true);
     const option = id => $(id).selectedOptions[0]?.textContent || 'Não informado';
     const context = ['Solicitação de proposta pelo simulador.',
       `Área construída: ${number(selection.areaM2)} m².`, `Pavimentos: ${option('rp-floors')}.`,
@@ -357,7 +449,7 @@ if (form) {
     updateActions();
     try {
       if (!config?.purchasesEnabled) await loadConfig();
-      if (!config) { showReviewError('A consulta do pagamento não respondeu. Tente revisar novamente ou use o atendimento abaixo.'); return; }
+      if (!config) { observeStep('failed', 'network'); showReviewError('A consulta do pagamento não respondeu. Tente revisar novamente ou use o atendimento abaixo.'); return; }
       if (sequence !== quoteSequence || JSON.stringify(selection) !== JSON.stringify(select())) return;
       const currentIssue = eligibility(selection);
       if (currentIssue) { guideSelection(currentIssue); return; }
@@ -376,11 +468,13 @@ if (form) {
       confirmedSelection = JSON.stringify(selection);
       $('rp-accept-terms').checked = false;
       renderConfirmed(result);
+      observeStep('summary_opened');
       $('rp-purchase-details').hidden = false;
       message($('rp-checkout-message'), config.purchasesEnabled ? '' : 'Seu resumo está disponível. O pagamento online está temporariamente indisponível; fale com a CONFENGE para contratar.');
       $('rp-purchase-title').focus({ preventScroll: true });
       $('rp-purchase-details').scrollIntoView({ behavior: 'auto', block: 'start' });
     } catch (error) {
+      observeFailure(error);
       showReviewError(explain(error));
       if (error.code === 'QUOTE_CHANGED') { confirmed = null; confirmedSelection = ''; $('rp-accept-terms').checked = false; }
     }
@@ -487,7 +581,7 @@ if (form) {
     if (busy || importBusy) return;
     if (!sameSelection()) { await review(); return; }
     if (!form.reportValidity()) return;
-    if (!config?.purchasesEnabled) { message($('rp-checkout-message'), explain(requestError('PAYMENT_UNAVAILABLE'))); return; }
+    if (!config?.purchasesEnabled) { observeStep('failed', 'unavailable'); message($('rp-checkout-message'), explain(requestError('PAYMENT_UNAVAILABLE'))); return; }
     if (currentRecord && currentOrder && !['paid', 'failed', 'cancelled', 'refunded'].includes(currentOrder.status)) {
       message($('rp-checkout-message'), 'Você já iniciou um pedido nesta aba. Confira a situação abaixo antes de tentar outra compra.');
       await refreshOrder(currentRecord, true);
@@ -517,12 +611,14 @@ if (form) {
       saveRecord(checkoutAttempt.receipt);
       const result = await api('service-checkout', { method: 'POST', body: checkoutAttempt.body });
       renderOrder(result, checkoutAttempt.receipt, true);
+      observeStep('order_created');
       message($('rp-checkout-message'), result.status === 'paid' ? 'Pagamento confirmado. Consulte abaixo os próximos passos e salve seu acesso ao pedido.' : result.status === 'pending' ?
         'Pedido registrado. Você pode salvar seu acesso e seguir para o Mercado Pago no botão abaixo.' :
         result.status === 'failed' ? 'Esta tentativa não foi concluída. Use “Tentar contratar novamente” abaixo para continuar.' :
         'O pedido foi registrado e está em conferência. Consulte sua situação antes de iniciar outra compra.');
       $('rp-accept-terms').checked = false;
     } catch (error) {
+      observeFailure(error);
       const rejectedBeforeCreation = ['INVALID_REQUEST', 'INVALID_CONTENT_TYPE', 'TERMS_REQUIRED', 'OUTSIDE_SERVICE_SCOPE', 'QUOTE_CHANGED'].includes(error.code);
       if (checkoutAttempt && rejectedBeforeCreation && !checkoutAttempt.uncertain) {
         // An initial definitive validation refusal did not create an order.
@@ -616,11 +712,12 @@ if (form) {
     restore();
   }
 
-  for (const node of form.querySelectorAll('#rp-config-fields input, #rp-config-fields select, input[name="disciplines"]')) node.addEventListener('input', invalidate);
-  for (const button of form.querySelectorAll('[data-deadline]')) button.addEventListener('click', () => { $('rp-deadline').value = button.dataset.deadline; invalidate(); });
+  for (const node of form.querySelectorAll('#rp-config-fields input, #rp-config-fields select, input[name="disciplines"]')) node.addEventListener('input', () => { chosen.add(CHOICE_FIELD[node.id] || 'quote_disciplines'); observeStep('started'); invalidate(); });
+  for (const button of form.querySelectorAll('[data-deadline]')) button.addEventListener('click', () => { $('rp-deadline').value = button.dataset.deadline; chosen.add('quote_deadline_days'); observeStep('started'); invalidate(); });
   for (const link of document.querySelectorAll('[data-select-discipline]')) link.addEventListener('click', () => {
     const requested = link.dataset.selectDiscipline;
     for (const input of form.querySelectorAll('input[name="disciplines"]')) input.checked = input.value === requested;
+    chosen.add('quote_disciplines');
     invalidate();
   });
   // A plan model only pre-fills area and floors; the visitor still reviews
@@ -632,9 +729,12 @@ if (form) {
     if (Number.isFinite(area) && area > 0) $('rp-area').value = String(area);
     if (['1', '2'].includes(link.dataset.floors)) $('rp-floors').value = link.dataset.floors;
     $('rp-building-type').value = 'new-residential';
+    for (const name of ['quote_area_m2', 'quote_floors', 'quote_building_type']) chosen.add(name);
+    observeStep('started');
     invalidate();
   });
   $('rp-review-button').addEventListener('click', review);
+  $('rp-order-pay').addEventListener('click', () => observeStep('payment_opened'));
   $('rp-print-summary').addEventListener('click', () => printSummary('review'));
   $('rp-order-print').addEventListener('click', () => printSummary('order'));
   $('rp-order-download').addEventListener('click', downloadAccess);
@@ -667,6 +767,21 @@ if (form) {
     $('rp-support-message-hint').textContent = cancellation ? '(opcional para cancelamento)' : '(obrigatória para atendimento)';
   });
   form.addEventListener('submit', checkout);
+  if (pricing) {
+    const given = selectionFromUrl(location.search, pricing);
+    if (given.area) $('rp-area').value = given.area;
+    if (given.days) $('rp-deadline').value = given.days;
+    if (given.floors) $('rp-floors').value = given.floors;
+    if (given.terrain) $('rp-terrain').value = given.terrain;
+    if (given.disciplines.length) for (const input of form.querySelectorAll('input[name="disciplines"]')) input.checked = given.disciplines.includes(input.value);
+    if (given.model) {
+      chosenModel = given.model;
+      chosenModelLabel = document.querySelector(`[data-select-model="${given.model}"]`)?.dataset.modelLabel || 'Modelo de planta';
+    }
+    for (const [name, value] of [['quote_area_m2', given.area], ['quote_deadline_days', given.days], ['quote_floors', given.floors],
+      ['quote_terrain', given.terrain], ['quote_disciplines', given.disciplines.length]]) if (value) chosen.add(name);
+    shareSelection();
+  }
   $('rp-config-fields').disabled = false;
   $('rp-discipline-fields').disabled = false;
   renderEstimate();

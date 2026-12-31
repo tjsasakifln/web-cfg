@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 from scripts.organic.canonical_hrefs import (
-    FROZEN_HTML_REL,
     HASH_PINNED_HTML_REL,
     canonicalize_href,
     is_functional_query_href,
@@ -85,7 +84,7 @@ def test_rewrite_does_not_duplicate_existing_data_attr():
     assert 'href="/svc/"' in out
 
 
-def test_scan_flags_internal_query_but_exempts_frozen_html(tmp_path: Path):
+def test_scan_flags_internal_query_on_every_page(tmp_path: Path):
     page = tmp_path / "conteudos" / "x" / "index.html"
     page.parent.mkdir(parents=True)
     page.write_text(
@@ -101,8 +100,7 @@ def test_scan_flags_internal_query_but_exempts_frozen_html(tmp_path: Path):
     hits = scan_public_parameterized_hrefs(tmp_path)
     by_path = {h["path"]: h for h in hits}
     assert by_path["conteudos/x/index.html"]["exception"] is None
-    assert by_path["diagnostico-b2g-360/index.html"]["exception"] == "frozen_html"
-    assert FROZEN_HTML_REL
+    assert by_path["diagnostico-b2g-360/index.html"]["exception"] is None
 
 
 def test_frozen_and_hash_bound_exceptions_are_key_scoped(tmp_path: Path):
@@ -137,7 +135,7 @@ def test_issue_389_hash_pin_is_exact_and_key_scoped(tmp_path: Path):
     assert hit["exception"] is None
 
 
-def test_rewrite_public_html_skips_frozen_pillars(tmp_path: Path):
+def test_rewrite_public_html_covers_former_frozen_pillars(tmp_path: Path):
     frozen_rel = "diagnostico-b2g-360/index.html"
     frozen = tmp_path / frozen_rel
     frozen.parent.mkdir(parents=True)
@@ -147,8 +145,8 @@ def test_rewrite_public_html_skips_frozen_pillars(tmp_path: Path):
     other.parent.mkdir(parents=True)
     other.write_text('<a href="/svc/?origem=/conteudos/y/">go</a>', encoding="utf-8")
     report = rewrite_public_html(tmp_path)
-    assert frozen_rel in report["skipped_frozen"]
-    assert frozen.read_text(encoding="utf-8") == original
+    assert report["skipped_frozen"] == []
+    assert "?jornada" not in frozen.read_text(encoding="utf-8")
     rewritten = other.read_text(encoding="utf-8")
     assert 'href="/svc/"' in rewritten
     assert "data-origem=" in rewritten

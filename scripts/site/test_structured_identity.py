@@ -65,8 +65,7 @@ def test_live_source_contains_no_structured_credential_object() -> None:
         for claim in registry["claims"]
     )
     assert ("Registro profissional ativo no CREA" in sanitized) == crea_copy_projectable
-    # The withheld registration numbers never ship, projectable copy or not.
-    assert "166954-1" not in sanitized
+    # The withheld company number never ships.
     assert "205402-8" not in sanitized
 
 

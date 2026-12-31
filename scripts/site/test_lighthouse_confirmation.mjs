@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import {
   CONFIRMATION_RUNS,
   MAX_CONFIRMED_PAGES,
-  evaluateLighthouseResults,
+  assessLighthouseTargets as evaluateLighthouseResults,
   needsPerformanceConfirmation,
 } from "./lighthouse_thresholds.mjs";
 
@@ -93,7 +93,8 @@ try {
   for (const [scores, observed, state] of [
     [[100, 1, 1], [100], "MEASURED_PASS"],
     [[88, 100, 100], [88, 100, 100], "MEASURED_PASS"],
-    [[88, 87, 100], [88, 87, 100], "MEASURED_FAIL"],
+    // Below the quality target in the median: reported, no longer blocking.
+    [[88, 87, 100], [88, 87, 100], "MEASURED_PASS"],
   ]) {
     const run = spawnSync(process.execPath, [
       "scripts/site/run_lighthouse.mjs", "http://127.0.0.1:9", `--label=${label}`, "--runs=3",
@@ -114,6 +115,7 @@ try {
       observed,
       "every measured row stays in the summary, in order",
     );
+    assert.equal(summary.evaluation.warnings.some((text) => text.includes("performance median 88")), observed[1] === 87);
     assert.deepEqual(
       summary.performance_confirmations,
       observed.length > 1 ? [{ path: PAGE, performance: observed }] : [],

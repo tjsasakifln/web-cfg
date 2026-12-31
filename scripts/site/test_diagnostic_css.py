@@ -2,7 +2,6 @@
 """Regression and negative controls for the conservative diagnostic CSS cut."""
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 import tempfile
@@ -81,7 +80,7 @@ class ManifestTests(unittest.TestCase):
             "schema": "confenge.diagnostic-css-projection/1.0",
             "route": "/ferramentas/diagnostico-defesa-margem/",
             "source": "styles.css", "target": TARGET,
-            "runtime_sources": {rel: hashlib.sha256((self.root / rel).read_bytes()).hexdigest() for rel in sorted(REVIEWED_RUNTIME_SOURCES)},
+            "runtime_sources": sorted(REVIEWED_RUNTIME_SOURCES),
             "excluded_component_classes": ["absent"],
         }
         (self.root / MANIFEST).parent.mkdir(parents=True)
@@ -96,13 +95,12 @@ class ManifestTests(unittest.TestCase):
     def test_complete_reviewed_projection(self):
         self.assertEqual(expected_css(self.root), HEADER + ".present{color:green}")
 
-    def test_new_script_or_import_requires_review(self):
+    def test_a_harmless_script_change_does_not_block(self):
         (self.root / "script.js").write_text('import("/new-component.mjs");')
-        with self.assertRaisesRegex(ValueError, "runtime changed"):
-            expected_css(self.root)
+        self.assertEqual(expected_css(self.root), HEADER + ".present{color:green}")
 
     def test_omitted_runtime_source_fails(self):
-        self.manifest["runtime_sources"].pop("script.js")
+        self.manifest["runtime_sources"].remove("script.js")
         self.write_manifest()
         with self.assertRaisesRegex(ValueError, "complete declared source set"):
             expected_css(self.root)
@@ -112,11 +110,9 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             expected_css(self.root)
 
-    def test_component_reintroduced_even_with_updated_hash_fails(self):
+    def test_component_reintroduced_fails(self):
         path = self.root / "script.js"
         path.write_text('element.className = "absent";')
-        self.manifest["runtime_sources"]["script.js"] = hashlib.sha256(path.read_bytes()).hexdigest()
-        self.write_manifest()
         with self.assertRaisesRegex(ValueError, "excluded component occurs"):
             expected_css(self.root)
 

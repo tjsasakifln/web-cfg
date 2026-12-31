@@ -17,38 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EXCLUDED_PARTS = {".git", ".claude", ".worktrees", "_site", "node_modules"}
 MIN_EXPECTED_ROUTES = 128
-_FROZEN_BOFU_PATHS = {
-    "aditivos-obras-publicas/index.html",
-    "auditoria-orcamento-licitacao/index.html",
-    "diagnostico-b2g-360/index.html",
-    "diagnostico-pre-licitacao/index.html",
-    "medicoes-glosas-obras-publicas/index.html",
-    "reequilibrio-obras-publicas/index.html",
-}
-
-
-def _capture_unfrozen(paths: set[str]) -> set[str]:
-    """Drop pillars whose on-page capture the founder authorized (2026-09-16).
-
-    The hash pin still records every byte, but the freeze that kept the raster
-    title card on these routes ended with that decision: they follow the same
-    coverless article hero as every other route.
-    """
-    import json
-
-    plan_path = ROOT / "data" / "bofu-dominance" / "frozen-specs" / "unlock-plan.v1.json"
-    try:
-        plan = json.loads(plan_path.read_text(encoding="utf-8"))
-    except Exception:  # noqa: BLE001 — absent plan means nothing is unfrozen
-        return paths
-    authorization = (plan.get("capture") or {}).get("authorization") or {}
-    if authorization.get("decision_state") != "EXECUTE_NOW":
-        return paths
-    released = {f"{slug}/index.html" for slug in plan.get("protected_pillars") or []}
-    return paths - released
-
-
-FROZEN_BOFU_PATHS = _capture_unfrozen(set(_FROZEN_BOFU_PATHS))
+# O congelamento dos pilares foi revogado em 31/12/2026.
+FROZEN_BOFU_PATHS: frozenset[str] = frozenset()
 
 META_RE = re.compile(r"<meta\b[^>]*>", re.I)
 ATTR_RE = re.compile(r"([:\w-]+)\s*=\s*([\"'])(.*?)\2", re.I | re.S)

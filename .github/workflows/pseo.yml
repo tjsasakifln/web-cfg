@@ -1,8 +1,6 @@
 name: pSEO quality gates
 on:
   workflow_call:
-  push:
-    branches: [main]
   # Do not filter PRs by base branch. A stacked PR must run the same required
   # gates as a PR opened directly against main (#405).
   pull_request:
@@ -68,10 +66,6 @@ jobs:
         id: setup-chrome
         with:
           chrome-version: ${{ steps.browser_contract.outputs.version }}
-      - name: Measure source first fold on the clean candidate
-        env:
-          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
-        run: node scripts/site/measure_first_fold.mjs --write
       - name: Workflow gate shape
         run: npm run test:workflow-gates
       - name: Legacy Netlify preview must publish the gated _site artifact
@@ -103,12 +97,60 @@ jobs:
         run: npm run pseo:validate
       - name: pSEO audit
         run: npm run pseo:audit
-      - name: Full test suite
+      - name: Suites that site-ci does not run
+        # `npm test` repeated here almost everything site-ci already runs. This
+        # job keeps only what is exclusive to it, plus the pSEO engine and the
+        # browser geometry that used to lengthen site-ci (31/12/2026).
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
           UI_GEOMETRY_REQUIRED: "1"
           PUBLIC_ARTIFACT_REQUIRED: "1"
-        run: npm test
+        run: |
+          python3 scripts/site/run_gates.py <<'GATES'
+          npm run pseo:test
+          npm run test:host-contract
+          npm run test:migration-manifesto
+          npm run test:inbound-handoff
+          npm run test:commercial-event
+          npm run test:single-commercial-route
+          ~ npm run test:value-first-copy
+          npm run test:attribution-allowlist
+          npm run test:report-model
+          npm run test:deliverables-hub
+          npm run test:deliverable-models
+          npm run test:visible-parity
+          npm run test:report-model-ui
+          npm run test:site-excellence
+          npm run test:ops-docs
+          npm run test:nurture-pages
+          npm run test:ferramentas-footer
+          npm run test:hub-truth
+          npm run test:nav
+          npm run test:live-intelligence
+          npm run test:wave1-fields
+          npm run test:minify-public-js
+          npm run test:indexnow
+          npm run test:research-pack
+          npm run test:trust-session-protocol
+          npm run test:sitemap-graph
+          npm run test:conversion
+          npm run test:knowledge-funnel
+          npm run test:affected-selector
+          npm run test:sst-conversion-correction
+          GATES
+      - name: UI geometry, narrow breakpoints and computed cascade
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+          UI_GEOMETRY_REQUIRED: "1"
+          PUBLIC_ARTIFACT_REQUIRED: "1"
+          FONT_FALLBACK_BROWSER_REQUIRED: "1"
+        run: |
+          npm run test:ui
+      - name: Sitewide layout geometry
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+          UI_GEOMETRY_REQUIRED: "1"
+        run: npm run audit:layout-sitewide
       - name: HTTP smoke on _site artifact
         run: |
           python3 - <<'PY'

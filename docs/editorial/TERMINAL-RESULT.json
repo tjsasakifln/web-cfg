@@ -1,9 +1,9 @@
 {
   "schema_version": "3.0.0",
   "terminal_status": "READY_FOR_RELEASE",
-  "commit_sha": "2da08de3b0e8b7b80c466fc46c8706c8bead54bc",
+  "commit_sha": "43dd374f99d9da5096922b0bf64dbd58d0859644",
   "commit_sha_role": "informational_only",
-  "derived_at": "2026-12-28T22:17:26Z",
+  "derived_at": "2026-12-31T14:58:23Z",
   "first_cohort_total": 2,
   "indexable_count": 2,
   "human_approved_count": 2,
@@ -18,8 +18,8 @@
     "lei-item-novo-desconto"
   ],
   "awaiting_page_ids": [],
-  "public_indexable_conteudos": 200,
-  "hub_claimed_guides": 200,
+  "public_indexable_conteudos": 211,
+  "hub_claimed_guides": 211,
   "editorial_sitemap_locs": 4,
   "contradictions": [],
   "will_not_impersonate_named_human": true,

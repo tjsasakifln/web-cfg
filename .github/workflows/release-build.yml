@@ -1,0 +1,137 @@
+name: release-build
+
+# Used only by netcup-release, and only when approved_tree.py proved that main
+# carries exactly the tree whose pull request passed site-ci and pSEO. It builds
+# that tree with the production identity and repeats what protects a visitor who
+# is buying: purchase, form, security and pages that answer. Everything else
+# already ran on the same bytes (founder decision, 31/12/2026).
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: purchase, form and security on the source
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          npm ci --engine-strict
+          python -m pip install --disable-pip-version-check -r requirements-ci.txt
+      - name: Purchase, lead and security suites
+        run: |
+          python3 scripts/site/run_gates.py <<'GATES'
+          npm run test:ready-projects
+          npm run test:lead-function
+          npm run test:form-funnel
+          npm run test:cta-form-next-state
+          npm run test:lead-store-production
+          npm run test:checkout-negatives
+          npm run test:pricing-policy
+          npm run test:ops-auth
+          npm run test:privacy
+          npm run test:secrets-scan
+          npm run test:external-runtime
+          npm run test:workflow-gates
+          GATES
+
+  artifact:
+    name: production artifact, purchase in the browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # build:site and its audits read ancestor commits.
+          fetch-depth: 0
+      - name: Pin release build clock to the commit
+        run: echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          npm ci --engine-strict
+          python -m pip install --disable-pip-version-check -r requirements-ci.txt
+      - name: Resolve contracted Chrome version
+        id: browser_contract
+        run: node scripts/site/resolve_chrome_version.mjs >> "$GITHUB_OUTPUT"
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2
+        id: setup-chrome
+        with:
+          chrome-version: ${{ steps.browser_contract.outputs.version }}
+      - name: Build public site
+        env:
+          CONTEXT: production
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: npm run build:site
+      - name: Release artifact carries a usable anti-abuse widget
+        run: |
+          set -euo pipefail
+          # The production lead endpoint refuses every submission when Turnstile
+          # is unconfigured, so an artifact whose form has no site key is a page
+          # that cannot convert. This was silent: the key existed as a repository
+          # variable and simply was not wired into the build, so the release
+          # shipped `data-turnstile-sitekey=""` and `environment: local`.
+          if grep -q 'data-turnstile-sitekey=""' _site/index.html; then
+            echo "RELEASE_BLOCKED: the exported artifact has an empty Turnstile site key" >&2
+            exit 1
+          fi
+          environment=$(python3 -c "import json;print(json.load(open('_site/.well-known/build-info.json'))['environment'])")
+          if [ "$environment" != "production" ]; then
+            echo "RELEASE_BLOCKED: exported artifact identity is '$environment', expected production" >&2
+            exit 1
+          fi
+          echo "RELEASE_ARTIFACT_IDENTITY_OK environment=$environment turnstile=configured"
+      - name: Public artifact audit and robots policy
+        run: |
+          npm run audit:public-artifact
+          ROBOTS_PACKAGE_REQUIRED=1 python3 -m pytest scripts/site/test_public_server_acceptance.py scripts/site/test_robots_policy.py -q
+      - name: Verify project offer and private operations in Chrome
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          node tests/ready-projects/browser.mjs
+          node tests/project-commerce/orders-browser.mjs
+          node tests/project-commerce/service-browser.mjs
+          node tests/project-commerce/valuation-browser.mjs
+          node tests/project-commerce/offers-browser.mjs
+      - name: Contact journeys and enforced CSP
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+          SITE_ROOT: _site
+          CSP_BROWSER_REQUIRED: "1"
+        run: |
+          npm run test:csp-browser
+          npm run test:contact-journeys
+      - name: Export exact gated public artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: site-ci-public-${{ github.sha }}
+          path: _site/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+      - name: Export the private route inventory generated for this release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: site-ci-routes-${{ github.sha }}
+          path: seo/PUBLIC-ARTIFACT-MANIFEST.json
+          if-no-files-found: error
+          retention-days: 7

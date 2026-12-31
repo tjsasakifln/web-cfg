@@ -99,7 +99,7 @@ def test_hero_names_coordinator_registered_credentials_and_reply_time(route: str
         for phrase in claims[cid].get("forbidden_wording") or []:
             assert phrase.lower() not in lowered, (route, cid, phrase)
     # Private identifiers never project.
-    for cid in ("person-crea-sc", "person-rnp"):
+    for cid in ("person-rnp",):
         assert claims[cid]["projection_surfaces"] == []
         for wording in claims[cid]["allowed_wording"]:
             number = re.sub(r"^\D+", "", wording)

@@ -465,13 +465,7 @@ assert("synthetic_examples_no_direct_pii_keys", !/\b(cpf|cnpj|email|telefone|wha
 
 const protectedPagePath = path.join(root, "diagnostico-pre-licitacao/index.html");
 const protectedPage = fs.readFileSync(protectedPagePath, "utf8");
-const frozenHashes = JSON.parse(fs.readFileSync(path.join(root, "data/bofu-dominance/frozen-specs/hashes.json"), "utf8"));
 const unlockPlan = JSON.parse(fs.readFileSync(path.join(root, "data/bofu-dominance/frozen-specs/unlock-plan.v1.json"), "utf8"));
-assert(
-  "historical_checksum_is_retained_for_audit",
-  /^[0-9a-f]{64}$/.test(frozenHashes.forbidden["diagnostico-pre-licitacao/index.html"] || ""),
-  frozenHashes.forbidden["diagnostico-pre-licitacao/index.html"],
-);
 assert("dedicated_route_has_no_product_renderer", !protectedPage.includes("GENERATED:LICITACAO-PRODUCTS"));
 assert("dedicated_route_has_no_new_capture", !protectedPage.includes('id="captura-licitacao"'));
 assert(
@@ -522,7 +516,6 @@ assert(
     doc.public_implementation?.rendered_from_contract === false &&
     doc.public_implementation?.catalog_route === "/entregas/" &&
     doc.public_implementation?.catalog_product_sections === 5 &&
-    typeof doc.public_implementation?.protected_hash_note === "string" &&
     doc.public_implementation?.checkout_enabled === false,
   doc.public_implementation,
 );

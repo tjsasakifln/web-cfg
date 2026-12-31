@@ -123,7 +123,8 @@
   const pronto = () => { root.dataset.pronto = ''; };
   if (celular.matches) {
     const liberar = () => { pronto(); mostrar(0, false); };
-    addEventListener('scroll', liberar, { once: true, passive: true });
+    if (scrollY > 0) liberar();
+    else addEventListener('scroll', liberar, { once: true, passive: true });
   } else {
     pronto();
   }

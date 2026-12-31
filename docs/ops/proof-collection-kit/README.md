@@ -1,31 +1,34 @@
-# Kit de coleta da primeira prova autorizada
+# Como publicar uma prova real de cliente
 
-Pacote operacional, não página pública. Estes modelos preparam a primeira
-autorização real de um titular. Nenhum deles é case de cliente, review,
-logo ou resultado publicado.
+Bastam três coisas (decisão do fundador, 31/12/2026):
 
-`data/site/permissioned-proof-registry.json#records` é o único ponto de
-entrada de uma prova real. O manifesto comercial apenas audita essa fonte e
-nunca recebe uma segunda cópia. Enquanto o registro estiver vazio, o residual
-é `BLOCKED_EXTERNAL:FIRST_PERMISSIONED_CUSTOMER_PROOF` e o site publica zero
-prova de cliente.
+1. **Autorização escrita** do cliente. E-mail ou mensagem com o texto aprovado serve; [autorizacao.md](autorizacao.md) é um modelo.
+2. **Escopo autorizado**: o que pode aparecer e se o nome entra ou não.
+3. **Forma de retirar**: como o cliente pede a saída.
 
-## Conteúdo
+Guarde a autorização fora deste repositório, que é público. Nome, contato e documento do cliente nunca entram no registro.
 
-1. [questionario.md](questionario.md) — o que perguntar antes de redigir.
-2. [autorizacao.md](autorizacao.md) — recibo de autorização de publicação.
-3. [redaction-checklist.md](redaction-checklist.md) — o que omitir.
-4. [case-template.md](case-template.md) — rascunho anonimizável.
+## No repositório
 
-## Regras
+Acrescente um item em `records`, em `data/site/permissioned-proof-registry.json`:
 
-- Consentimento de contato comercial não vale como autorização de prova.
-- Recibos, PII e material bruto ficam em estoque privado (`private://`).
-- O registro público só aceita hashes, referências opacas e campos do
-  schema versionado: fonte, autorização, escopo permitido, anonimização,
-  baseline, intervenção, resultado observável, limitações, revisor e
-  expiração.
-- Sem autorização ativa, sem fonte ou com autorização vencida, o gate
-  reprova. Não preencher com sintético.
-- Não iniciar outreach nem solicitar depoimento automaticamente. Este kit só é
-  usado depois que uma autorização real chegar por processo humano.
+```json
+{
+  "proof_id": "laudo-inventario-2027",
+  "public_url": "https://confenge.com.br/avaliacao-imoveis-urbanos/",
+  "permission_class": "redacted",
+  "public_fields": ["comment"],
+  "authorization": { "written": true, "obtained_at": "2027-01-10", "private_ref": "private://provas/laudo-inventario-2027" },
+  "withdrawal": { "how": "Pedido por escrito; sai na publicação seguinte." },
+  "withdrawn_at": null
+}
+```
+
+- `permission_class`: `consented` (cliente identificado) ou `redacted` (sem identificar).
+- `valid_until`, dentro de `authorization`, só se o cliente impôs um prazo.
+
+Na página, marque o bloco com `data-proof-id` e `data-permission-class`, e cada trecho autorizado com `data-proof-field`. Em `casos/index.html`, troque `data-proof-state="none"` por `"published"` na primeira prova.
+
+**Para retirar:** preencha `withdrawn_at` e apague o bloco da página.
+
+Apoio opcional: [questionario.md](questionario.md), [redaction-checklist.md](redaction-checklist.md) e [case-template.md](case-template.md).
