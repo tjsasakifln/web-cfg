@@ -118,22 +118,22 @@ def test_hero_names_coordinator_registered_credentials_and_reply_time(route: str
     if route == "avaliacao-imoveis-urbanos":
         assert "Conferimos cada envio em até um dia útil" in opening
     else:
-        assert "Retorno em até 2 dias úteis" in opening
+        assert "Retorno em até 1 dia útil" in opening
     assert opening.index('class="svc-open__actions"') < opening.index('class="svc-open__response"')
     contact = document.split('data-section-archetype="cta_formal"', 1)[1].split("</section>", 1)[0]
-    assert "etorno em até 2 dias úteis." in contact
+    assert "etorno em até 1 dia útil." in contact
 
 
 def test_reply_time_matches_the_thank_you_page() -> None:
     thanks = plain((ROOT / "obrigado.html").read_text(encoding="utf-8"))
-    assert "retorno em até 2 dias úteis" in thanks
+    assert "retorno em até 1 dia útil" in thanks
     data = json.loads((ROOT / "data/services/institutional-service-pages.v1.json").read_text(encoding="utf-8"))
     for page in data["pages"]:
         if page["route"] == "avaliacao-imoveis-urbanos":
-            assert "retorno em até 2 dias úteis" in page["response_note_short"]
+            assert "retorno em até 1 dia útil" in page["response_note_short"]
         elif page["route"] in ROUTES:
-            assert page["response_note"].startswith("Retorno em até 2 dias úteis "), page["route"]
-            assert page["response_note_short"] == "Retorno em até 2 dias úteis."
+            assert page["response_note"].startswith("Retorno em até 1 dia útil "), page["route"]
+            assert page["response_note_short"] == "Retorno em até 1 dia útil."
 
 
 def test_trust_line_is_fail_closed_on_the_registry(monkeypatch) -> None:
