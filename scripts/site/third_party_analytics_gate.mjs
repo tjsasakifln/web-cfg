@@ -6,7 +6,11 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const DECISION_PATH = "data/ops/third-party-conversion-decision.v1.json";
 
-const CONTRACT = "CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.2";
+const CONTRACT = "CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.3";
+const REPLAY_PROVIDER = "microsoft_clarity";
+const REPLAY_PROJECT_ID = "101htbw88t5";
+const REPLAY_CONSENT_KEY = "confenge_clarity_consent";
+const REPLAY_SETTER = "confengeSetClarityConsent";
 const PROVIDER = "google_analytics_4";
 const MEASUREMENT_ID = "G-MT2G5L4KBR";
 const PROPERTY_ID = "494051528";
@@ -162,8 +166,8 @@ export function generatedHtmlErrors(root, required = false) {
 export function validateDecision(decision, hits, options = {}) {
   const errors = [];
   const exists = options.pathExists || (() => false);
-  if (decision.contract !== CONTRACT || decision.schema_version !== "1.2.0") {
-    errors.push("decision contract/schema must be CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.2");
+  if (decision.contract !== CONTRACT || decision.schema_version !== "1.3.0") {
+    errors.push("decision contract/schema must be CONFENGE_THIRD_PARTY_CONVERSION_DECISION/1.3");
   }
   if (decision.issue !== "https://github.com/tjsasakifln/web-cfg/issues/247") {
     errors.push("decision must remain bound to web-cfg issue #247");
@@ -206,6 +210,23 @@ export function validateDecision(decision, hits, options = {}) {
     errors.push("GA4 consent contract must be default-denied, revocable and non-retroactive");
   }
 
+  const replay = decision.session_replay_contract || {};
+  const replayConsent = replay.consent || {};
+  const replayPrivacy = replay.privacy || {};
+  if (
+    replay.provider !== REPLAY_PROVIDER || replay.project_id !== REPLAY_PROJECT_ID ||
+    replay.authorized !== true || !nonEmpty(replay.approved_by) || !isIsoDate(replay.approved_at) ||
+    replayConsent.storage_key !== REPLAY_CONSENT_KEY || replayConsent.setter !== REPLAY_SETTER ||
+    replayConsent.default_state !== "denied" || replayConsent.withdrawal_supported !== true ||
+    replayConsent.inferred_from_earlier_ga4_choice !== false || replayConsent.ad_storage !== "denied" ||
+    replayPrivacy.text_masking !== "all_page_text" || replayPrivacy.password_pages_excluded !== true ||
+    replayPrivacy.unknown_query_or_personal_data_in_url !== "do_not_load" ||
+    replayPrivacy.advertising_cookie_sync_host_allowed !== false ||
+    !isSafeRepoRef(replay.enforcement_test_ref) || !exists(replay.enforcement_test_ref)
+  ) {
+    errors.push("Clarity contract must be authorized, default-denied, masked, revocable and free of advertising storage");
+  }
+
   const exportPolicy = decision.event_export_policy || {};
   if (
     !sameSet(exportPolicy.allowlisted_events, ALLOWED_EVENTS) ||
@@ -243,8 +264,8 @@ export function validateDecision(decision, hits, options = {}) {
   if (unauthorizedRuntimeFiles.length) {
     errors.push(`GA4 loader/export is present in an unauthorized runtime file: ${[...new Set(unauthorizedRuntimeFiles)].join(", ")}`);
   }
-  if (providers.length !== 1 || providers[0] !== PROVIDER) {
-    errors.push("runtime must contain exactly the authorized GA4 provider");
+  if (!sameSet(providers, [PROVIDER, REPLAY_PROVIDER])) {
+    errors.push("runtime must contain exactly the authorized GA4 and Clarity providers");
   }
   if (channels.length !== 1 || channels[0] !== "browser_tag") {
     errors.push("server-side analytics forwarding remains forbidden");
@@ -352,6 +373,15 @@ export function runGate(root = ROOT, options = {}) {
       if (!source.includes(`'${param}'`) && !source.includes(`"${param}"`)) {
         errors.push(`${label} must declare the campaign parameter allowlist entry ${param}`);
       }
+    }
+    for (const literal of [
+      REPLAY_PROJECT_ID, REPLAY_CONSENT_KEY, REPLAY_SETTER, "www.clarity.ms/tag/",
+      "data-clarity-mask", "consentv2", "ad_Storage", "analytics_Storage", 'input[type="password"]',
+    ]) {
+      if (!source.includes(literal)) errors.push(`${label} missing Clarity consent contract literal ${literal}`);
+    }
+    if (/ad_Storage\s*:\s*["']granted["']/.test(source)) {
+      errors.push(`${label} must keep Clarity ad_Storage=denied`);
     }
     if (!source.includes("googletagmanager.com/gtag/js")) {
       errors.push(`${label} missing the reviewed GA4 loader`);

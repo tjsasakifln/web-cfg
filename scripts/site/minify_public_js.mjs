@@ -33,6 +33,7 @@ export const PUBLIC_MODULE_PATHS = Object.freeze([
   "assets/js/tool-referral.mjs",
   "assets/js/tool-offers.mjs",
   "assets/js/offer-exposure.mjs",
+  "assets/js/measurement-notice.mjs",
   // Loaded on every public page, so their whitespace counted against each
   // critical route's payload budget (~1.6 KB gzip together).
   "assets/portal/public-nav.js",

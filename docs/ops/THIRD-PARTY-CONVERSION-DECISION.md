@@ -36,6 +36,26 @@ The first-party collector remains source `CONFENGE_WEB`, with
 `aggregate_allowlist_empty`. Refusing GA4 does not disable that separate
 collector. The existing first-party master opt-out also denies GA4.
 
+## Microsoft Clarity (founder decision, 2026-12-31)
+
+Clarity project `101htbw88t5` is authorized for heatmaps and recordings.
+Between 2026-12-15 and 2026-12-28 the first-party collector counted about 1,070
+sessions and GA4 only 5, because consent was offered solely in the footer. One
+visible notice now asks for both providers with equal accept and refuse actions.
+
+- Nothing loads before acceptance. An earlier GA4 grant does not cover Clarity,
+  and a refusal is not asked again.
+- All page text is masked in code (`data-clarity-mask`) and in the dashboard
+  (Strict). Advertising storage stays denied and the `c.bing.com` cookie-sync
+  host stays outside the CSP.
+- Account, order, intranet and tool routes, pages with a password field, and
+  URLs with unknown query keys or personal data never load it.
+- Visitor job: find where visitors stop or hesitate. Hypothesis: a visible
+  choice raises measured sessions from under 1% to a usable sample. Review on
+  2027-01-28 by comparing Clarity sessions with first-party sessions.
+- Rollback: remove the Clarity block, its CSP hosts and
+  `session_replay_contract`.
+
 ## Paid advertising remains blocked
 
 This authorization does not approve Google Ads, remarketing, marketing

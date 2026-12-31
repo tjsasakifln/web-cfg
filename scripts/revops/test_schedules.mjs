@@ -377,7 +377,7 @@ else {
   const y = readFileSync(wf, "utf8");
   if (!y.includes("cron:") || !y.includes("15 11 * * *")) fail("daily_cron", y.slice(0, 200));
   else pass("daily_cron");
-  if (!y.includes("0 12 * * 1")) fail("weekly_cron");
+  if (!y.includes("7 4 * * 1")) fail("weekly_cron");
   else pass("weekly_cron");
   if (!y.includes("17 * * * *") || !y.includes("scheduled_inbound_drain.mjs")) fail("hourly_inbound_drain");
   else pass("hourly_inbound_drain");

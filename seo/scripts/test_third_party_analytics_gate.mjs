@@ -28,8 +28,8 @@ const repo = runGate();
 assert.deepEqual(repo.errors, [], `repository gate failed: ${repo.errors.join("; ")}`);
 assert(repo.hits.length >= 2, "reviewed GA4 runtime must exist in module and shipped bundle");
 assert(
-  repo.hits.every((hit) => hit.provider === "google_analytics_4" && hit.channel === "browser_tag"),
-  "only the authorized GA4 browser provider may be detected",
+  repo.hits.every((hit) => ["google_analytics_4", "microsoft_clarity"].includes(hit.provider) && hit.channel === "browser_tag"),
+  "only the authorized GA4 and Clarity browser providers may be detected",
 );
 assert.deepEqual(
   [...new Set(repo.hits.flatMap((hit) => hit.measurement_ids))],
@@ -55,9 +55,10 @@ const gaRuntime = detectExternalAnalytics([
   ["js/modules/analytics.js", `
     const id = "G-MT2G5L4KBR";
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    clarity.src = "https://www.clarity.ms/tag/101htbw88t5";
   `],
 ]);
-assert.equal(gaRuntime.length, 1, "reviewed GA4 loader must be detected");
+assert.deepEqual(gaRuntime.map((hit) => hit.provider), ["google_analytics_4", "microsoft_clarity"], "reviewed GA4 and Clarity loaders must be detected");
 assert.deepEqual(gaRuntime[0].measurement_ids, ["G-MT2G5L4KBR"]);
 assert.deepEqual(validateDecision(base, gaRuntime, { pathExists: refExists }), []);
 
@@ -120,6 +121,15 @@ expectFailure((d) => { d.event_export_policy.allowlisted_properties_scope = "ent
 expectFailure((d) => { d.event_export_policy.provider_added_protocol_fields_acknowledged = false; }, "allowlist");
 expectFailure((d) => { d.event_export_policy.custom_event_properties = true; }, "allowlist");
 expectFailure((d) => { d.event_export_policy.forbidden = d.event_export_policy.forbidden.filter((v) => v !== "lead_id"); }, "privacy exclusions");
+for (const mutate of [
+  (d) => { delete d.session_replay_contract; },
+  (d) => { d.session_replay_contract.project_id = "outro"; },
+  (d) => { d.session_replay_contract.consent.default_state = "granted"; },
+  (d) => { d.session_replay_contract.consent.inferred_from_earlier_ga4_choice = true; },
+  (d) => { d.session_replay_contract.consent.ad_storage = "granted"; },
+  (d) => { d.session_replay_contract.privacy.text_masking = "balanced"; },
+]) expectFailure(mutate, "Clarity contract");
+expectFailure(() => {}, "GA4 and Clarity providers", gaRuntime.slice(0, 1));
 expectFailure((d) => { d.first_party_baseline.required = false; }, "first-party collector");
 expectFailure((d) => { d.promotion_gate.explicit_consent.retroactive_export = true; }, "default-denied consent");
 expectFailure((d) => { d.promotion_gate.paid_advertising_gate.google_ads_authorized = true; }, "issue #87");
@@ -201,6 +211,8 @@ for (const phrase of [
   "dispositivo",
   "localização aproximada",
   "coletor de primeira parte",
+  "microsoft clarity",
+  "textos ocultos",
 ]) {
   assert(privacyLower.includes(phrase), `privacy notice missing ${JSON.stringify(phrase)}`);
 }
@@ -210,5 +222,5 @@ assert(!/Google Analytics[^<]{0,180}(?:an[oô]nim|anonimiz)/i.test(privacy), "po
 console.log("THIRD_PARTY_ANALYTICS_POLICY_TEST_OK", JSON.stringify({
   current_state: repo.decision.decision_state,
   provider: repo.decision.decision.provider,
-  adversarial_cases: 28,
+  adversarial_cases: 35,
 }));

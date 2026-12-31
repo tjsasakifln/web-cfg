@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-31T08:03:34.384Z",
+  "measured_at": "2026-12-31T14:43:55.412Z",
   "measured_on": "2026-12-31",
-  "commit_sha": "f4b79799a818ef4a7a46e30aa9cfda3ff335b0bd",
+  "commit_sha": "3b703cc8dcec476191b1a711c0b7eb37134fe07d",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -25,10 +25,11 @@
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/engineering-software.css": "bd4575ab0ea981854a4b0cca9f7fae44e9f78b81acd807dfdf03e770d219eab6",
     "assets/home-10x.css": "2286b3a53eb7c4d353272ab4a136cf9dcbd49dccc8c300f8165d32a49440bd11",
+    "assets/home-areas.js": "dae500f13e6eb6b6221e798c1ed629e881ab2110aa33146577cf22ca35b77b2a",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/offer-checkout.mjs": "303d456832482f2885ef4bd5ad6262c402033e8d6e4701025fc221bd9d235e4f",
     "assets/js/offer-exposure.mjs": "66a575388337c246fd16f18a2820f6fb254bbffc95e9ce909190eb4ca23a696d",
-    "assets/js/ready-project-services.mjs": "1150f5b7d3871be43018ffe6ec7241058ad7855fd2df993c2b6955b54e45f971",
+    "assets/js/ready-project-services.mjs": "75dadb303c92779bc3cfd1d02a19458160edef34bc7a3c07f268c9aa217c9c34",
     "assets/js/structural-residential.mjs": "3122af2c91bf551ed1004bf1d01f4a855b8868f5d09ae9e483f914c1ef6af85a",
     "assets/js/valuation-checkout.mjs": "4238f39c1b75daebf6ac62d6d9b2ef65506bd96f35e10dbf590c3113ce68963f",
     "assets/project-practices.css": "b30fa84e9f77d8890abec2f361e02abbb3248739fe92d06eeca84217f53e125a",
@@ -93,7 +94,7 @@
     "engenharia-condominios/index.html": "7be5dce184bf5d4f67989022e8c56a7f2dbf87bd1ef973f33684985c1f537fde",
     "entregas/index.html": "aa66d224eb32fc139d52c6d8062b610632ff4ee5592650f23f0a56ec71c215c7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "ac7cfd31fbdb2e258f6b7e9e564542e27143e30d2d48b9254371f37f4c090413",
+    "index.html": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
     "inspecao-diagnostico-edificacoes/index.html": "179ad298d3271a3a17b4d33bbca0140d333e1e6b8827c02bcc5edc290b3b98f9",
     "laudo-estrutural/index.html": "664afad05316eb91e40996e92196cd5c941bb715a17153eafc4ee3796195b9a2",
     "medicoes-glosas-obras-publicas/index.html": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
@@ -107,7 +108,7 @@
     "projeto-prevencao-incendio/index.html": "8baaebab19542ba04f722e704299b8d424455a131a8ae538fcc601213f0fda9c",
     "projeto-spda/index.html": "e8e0b8b80a25bd612700c9a106ec6bfac7df72783b90bd7d2312c65d83db2e0e",
     "projetos-complementares-engenharia/index.html": "b6e04b2c6fedcb94b573686d05228b02657687d5d959fb3b6e4b301fc0e5ef51",
-    "projetos-prontos/index.html": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
+    "projetos-prontos/index.html": "e626655a4565113e2e00413b65d19b8a8b2476c1169409cd45ad7df1db411cfc",
     "projetos/estruturas/index.html": "5842040d694296b458b100ff193366abcb1233b766bc04b8a7096237aaffdf77",
     "projetos/infraestrutura/index.html": "7c6265aaa2d0d9a9af8331925ebf31bf9e363ac510fe70450320e974bd54a41b",
     "projetos/instalacoes/index.html": "e987294cd0e76a31bfa3821dbb6f9ba0797767a7bcf30d1eaf9044c7d42c65ca",
@@ -116,7 +117,7 @@
     "reforco-estrutural/index.html": "b1f03d46f0e7dd1cbabec4879f3820661ebd4a1ef1b580f5b8f1ec7735c1c323",
     "revisao-atualizacao-pgr/index.html": "e907ed17cffe765817de9baa22dc740a4c4291b638f7f21c6d55804d47ee3891",
     "revisao-tecnica-projetos-engenharia/index.html": "8ad14a9514512538e2c74350a205657f4c195affdbc4ee7b6bff0119a39ab4dd",
-    "script.js": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94",
+    "script.js": "9de43de27055f44271b06cd13968f80539cb5a681cba4cb2b81fa725c37b0ccf",
     "servicos-obras-publicas/index.html": "808220921066440bcd3db85c45779596fc2e8ac8ec245abf87754aa459d25eb9",
     "servicos/software-sob-medida-engenharia/index.html": "2be4efad93881b49b281857bb7f7f7b6a228c0984100e0741abcefdb20ccf3ff",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
@@ -178,7 +179,7 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "ac7cfd31fbdb2e258f6b7e9e564542e27143e30d2d48b9254371f37f4c090413",
+      "html_sha256": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
       "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
@@ -947,7 +948,7 @@
     },
     {
       "route": "/projetos-prontos/",
-      "html_sha256": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
+      "html_sha256": "e626655a4565113e2e00413b65d19b8a8b2476c1169409cd45ad7df1db411cfc",
       "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {

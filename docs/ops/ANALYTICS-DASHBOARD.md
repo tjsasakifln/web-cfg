@@ -30,6 +30,17 @@ Closed-loop fixture report (visit → qualified opportunity → revenue): [docs/
 - tempo até atendimento (observação Warmbly read-only; ausência é `UNKNOWN`)
 - proporção formulário × WhatsApp × e-mail
 
+## Relatório semanal
+
+`GET /.netlify/functions/ops?action=visit_report` (Bearer) devolve só agregados; `weekly_email` envia o mesmo conteúdo. O agendamento `7 4 * * 1` (segunda, 01h07 em São Paulo) fecha a semana de segunda a domingo e compara com a anterior. O código fica em `netlify/functions/lib/visit-report.cjs`.
+
+- **Visita:** um `sid` com ação na página, 10 s ou mais, origem externa ou link marcado. O restante sai como não confirmado.
+- **Automático:** user-agent que se declara robô, `navigator.webdriver` ou 20 visitas sem ação do mesmo endereço no mesmo dia.
+- **Equipe:** abrir `https://confenge.com.br/#medicao-equipe` uma vez em cada navegador; `#medicao-visitante` desfaz.
+- **Origem:** o UTM do link prevalece sobre o site de origem, que os aplicativos escondem.
+- **`antibot_pending`:** formulário válido, retido pela verificação antirrobô. Antes entrava como `required`.
+- **Pedido:** registro real no servidor. Clique em WhatsApp nunca conta como pedido.
+
 ## Consulta de saúde da coleta
 
 ```bash

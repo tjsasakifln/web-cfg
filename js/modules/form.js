@@ -567,8 +567,30 @@
       const turnstileReady = () => Boolean(turnstileSlotEl && !turnstileSlotEl.hidden
         && window.turnstile && typeof window.turnstile.render === 'function');
       const turnstileToken = () => String(form.querySelector('[name="cf-turnstile-response"]')?.value || '').trim();
+      let turnstileBlocks = 0;
+      // Quem fica preso na verificação duas vezes recebe um caminho direto,
+      // com os mesmos canais já publicados na página.
+      const offerDirectContact = () => {
+        if (!statusEl || typeof document.createTextNode !== 'function') return;
+        const chat = document.querySelector('a[href^="https://wa.me/"]');
+        const options = [
+          chat && [chat.getAttribute('href'), 'WhatsApp'],
+          ['mailto:tiago.sasaki@confenge.com.br', 'e-mail'],
+        ].filter(Boolean);
+        statusEl.appendChild(document.createTextNode(' Se ela não abrir ou não concluir, fale direto por '));
+        options.forEach(([href, label], index) => {
+          if (index) statusEl.appendChild(document.createTextNode(' ou '));
+          const link = document.createElement('a');
+          link.setAttribute('href', href);
+          link.textContent = label;
+          statusEl.appendChild(link);
+        });
+        statusEl.appendChild(document.createTextNode('.'));
+      };
       const pointToTurnstile = () => {
         showFormStatus(TURNSTILE_PENDING_MESSAGE, 'error');
+        turnstileBlocks += 1;
+        if (turnstileBlocks > 1) offerDirectContact();
         if (!turnstileSlotEl) return;
         if (!turnstileSlotEl.hasAttribute('tabindex')) turnstileSlotEl.setAttribute('tabindex', '-1');
         withInstantScroll(() => {
@@ -628,15 +650,15 @@
         if (usesFetch && turnstileReady() && !turnstileToken()) {
           event.preventDefault();
           pointToTurnstile();
-          // A verificacao e uma condicao obrigatoria do envio: categoria finita
-          // existente, sem token nem texto do visitante.
+          // Categoria propria: misturada a 'required', escondia quem preencheu
+          // tudo e ficou preso na verificacao. Sem token nem texto do visitante.
           track('lead_form_error', {
             page_path: pagePath,
             content_cluster: defaultCluster,
             device_context: deviceContext,
             destination_type: 'form',
             form_step: formStep,
-            validation_category: 'required',
+            validation_category: 'antibot_pending',
           });
           return;
         }
@@ -1112,6 +1134,28 @@
     }
   };
 
+  /**
+   * Origem marcada no link (UTM), equipe e automação declarada. Só valores
+   * curtos em formato de código entram; o resto da URL nunca é copiado.
+   */
+  const entryMeasurement = () => {
+    const out = {};
+    try {
+      const params = new URLSearchParams(window.location.search);
+      for (const [prop, name] of [['entry_source', 'utm_source'], ['entry_medium', 'utm_medium'],
+        ['entry_campaign', 'utm_campaign'], ['entry_content', 'utm_content']]) {
+        const value = String(params.get(name) || '').trim().toLowerCase();
+        if (/^[a-z][a-z0-9._-]{1,59}$/.test(value) && !/\d{8}/.test(value)) out[prop] = value;
+      }
+      if (navigator.webdriver === true) out.automation = 'webdriver';
+      const hash = window.location.hash;
+      if (hash === '#medicao-equipe') localStorage.setItem('confenge_team', '1');
+      if (hash === '#medicao-visitante') localStorage.removeItem('confenge_team');
+      if (localStorage.getItem('confenge_team') === '1') out.audience = 'team';
+    } catch (_) { /* a medição nunca afeta a página */ }
+    return out;
+  };
+
   const safeInit = () => {
     try {
       init();
@@ -1148,6 +1192,7 @@
           referrer_host: (() => {
             try { return document.referrer ? new URL(document.referrer).hostname.slice(0, 80) : ''; } catch (_) { return ''; }
           })(),
+          ...entryMeasurement(),
         });
         if (document.body && document.body.getAttribute('data-lead-success') === '1') {
           track('confirmation_view', {

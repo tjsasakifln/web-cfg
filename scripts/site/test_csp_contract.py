@@ -265,7 +265,8 @@ def _headers_with_script_src(
         f"script-src {script_src}; "
         "script-src-attr 'none'; frame-src 'self' https://www.youtube-nocookie.com "
         "https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com "
-        "https://www.google-analytics.com https://region1.google-analytics.com; "
+        "https://www.google-analytics.com https://region1.google-analytics.com "
+        "https://*.clarity.ms; "
         "object-src 'none'; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; "
         "upgrade-insecure-requests\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n"
@@ -317,11 +318,13 @@ def test_new_third_party_host_fails() -> None:
 
 def test_exact_ga4_measurement_hosts_pass_without_ads() -> None:
     text = _headers_with_script_src(
-        "'self' https://challenges.cloudflare.com https://www.googletagmanager.com"
+        "'self' https://challenges.cloudflare.com https://www.googletagmanager.com "
+        "https://www.clarity.ms https://scripts.clarity.ms"
     )
     directives = csp_directives_from_text(text)
     errors = evaluate_security_headers(directives, parse_header_rules(text))
     assert errors == []
+    assert "bing.com" not in text, "Clarity advertising cookie sync must stay blocked"
 
 
 def test_ads_doubleclick_and_ga_wildcards_remain_forbidden() -> None:

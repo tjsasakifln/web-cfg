@@ -42,6 +42,8 @@ Esses campos são enums fechados. Código de indicação, URL com query, conta, 
 
 `tool_workflow_step` acompanha cada tentativa: `view`, `started`, `ready`, `failed`, `left`, `edited` e `exported`. `left` registra que a página foi fechada durante o carregamento. `failed` leva `failure_reason`, uma categoria fechada (por exemplo `too_large`, `other_format` ou `engine_open`), nunca a mensagem, o nome ou o conteúdo do arquivo. `duration_band` usa `under-2s`, `under-8s`, `under-30s`, `under-90s` e `90s-or-more`; `8s-or-more` continua aceito para os registros anteriores.
 
+O simulador de projetos residenciais registra `project_order_step` por `assets/js/ready-project-services.mjs`: etapa, faixa de área e categoria de falha, uma vez por carregamento. Nenhuma etapa significa pagamento; pedido pago vem do registro de pedidos.
+
 As calculadoras sem ciclo próprio registram `tool_view` e `tool_start` por `assets/tool-showcase/showcase.mjs`. O resultado delas aparece durante o preenchimento, e a exportação segue em `tool_commerce_step`.
 
 ## Form validation category

@@ -17,6 +17,7 @@
  *   GET  system_health       (probes/QA separated)
  *   GET  analytics_summary
  *   GET  weekly_report       (real-only)
+ *   GET  visit_report        (visits, channels and funnel; aggregates only)
  *   POST weekly_email        (real-only)
  *   GET  gsc_history         (auth required, versioned/hash-verified)
  *   GET  gsc_insights        (auth required)
@@ -65,6 +66,7 @@ const {
   normalizeKind,
 } = require("./lib/record-kind.cjs");
 const { aggregateEvents, attributeLeads, summarizeMoneyAssetLoop, countPersistedContactsByServiceOrigin } = require("./lib/analytics-agg.cjs");
+const { buildVisitReport, renderVisitReport, REPORT_DAYS } = require("./lib/visit-report.cjs");
 const { reconcileEmailDeliveries } = require("./lib/lead-delivery.cjs");
 const { sanitizeProviderId } = require("./lib/qa-email.cjs");
 const { validateHistoryState } = require("./lib/gsc-history.cjs");
@@ -320,14 +322,14 @@ async function listLeads(store) {
   return [];
 }
 
-function loadLocalAnalytics(event) {
+function loadLocalAnalytics(event, days = 14) {
   const cfg = resolveStorageConfig(process.env, event);
   if (!cfg.ok || cfg.backend !== "filesystem") return [];
   const opened = createHostBackend(process.env, { event });
   if (!opened.backend) return [];
   const namespace = opened.backend.namespace("analytics-events");
   const events = [];
-  const cutoff = Date.now() - 14 * 864e5;
+  const cutoff = Date.now() - days * 864e5;
   // Each event is written once, on arrival. Reading the whole retained history
   // blocked the single runtime process past the proxy limit, so older files are
   // skipped before opening. The extra day tolerates a client clock running ahead.
@@ -341,8 +343,8 @@ function loadLocalAnalytics(event) {
   return events;
 }
 
-async function loadRecentAnalytics(event) {
-  const events = loadLocalAnalytics(event);
+async function loadRecentAnalytics(event, days = 14) {
+  const events = loadLocalAnalytics(event, days);
   const cfg = resolveStorageConfig(process.env, event);
   if (!cfg.ok || cfg.backend !== "netlify-blobs") return events;
   try {
@@ -917,6 +919,12 @@ exports.handler = async (event) => {
     return json(200, report, origin);
   }
 
+  if (action === "visit_report" && event.httpMethod === "GET") {
+    if (!store) return json(503, { ok: false, error: "store_unavailable" }, origin);
+    const leads = filterCommercialLeads(await listLeads(store));
+    return json(200, buildVisitReport(await loadRecentAnalytics(event, REPORT_DAYS), leads), origin);
+  }
+
   if (action === "weekly_email" && event.httpMethod === "POST") {
     const to = process.env.OPS_REPORT_EMAIL || process.env.LEAD_NOTIFY_EMAIL;
     if (!to) return json(503, { ok: false, error: "ops_report_email_not_configured" }, origin);
@@ -926,30 +934,8 @@ exports.handler = async (event) => {
     if (!store) return json(503, { ok: false, error: "store_unavailable" }, origin);
     const leads = await listLeads(store);
     const real = filterCommercialLeads(leads);
-    const funnel = funnelRates(real, { commercialOnly: false });
-    const health = systemHealth(leads);
-    const weekAgo = Date.now() - 7 * 864e5;
-    const newLeads = real.filter((l) => Date.parse(l.received_at || 0) >= weekAgo);
-    const html = `
-      <h1>CONFENGE — relatório semanal RevOps (real-only)</h1>
-      <p>Gerado em ${new Date().toISOString()}</p>
-      <ul>
-        <li>Leads reais (total): ${real.length}</li>
-        <li>Leads reais novos (7d): ${newLeads.length}</li>
-        <li>Excluídos (synthetic/qa/spam/internal): ${leads.length - real.length}</li>
-        <li>Pipeline real: R$ ${funnel.pipeline_value}</li>
-        <li>Receita real: R$ ${funnel.revenue}</li>
-        <li>Contatados: ${funnel.counts.contacted}</li>
-        <li>Reuniões: ${funnel.counts.meeting}</li>
-        <li>Propostas: ${funnel.counts.proposal}</li>
-        <li>Ganhos: ${funnel.counts.won}</li>
-        <li>Perdidos: ${funnel.counts.lost}</li>
-        <li>Última conversão real: ${health.last_real_conversion || "—"}</li>
-      </ul>
-      <p>Probes/QA nunca entram nestes totais. System Health: synthetic=${health.synthetic_leads} qa=${health.qa_leads} spam=${health.spam_leads}.</p>
-      <p>Métrica principal: pipeline qualificado e receita atribuível ao conteúdo — não sessões.</p>
-      <p>Dashboard: https://confenge.com.br/ops/</p>
-    `;
+    const report = buildVisitReport(await loadRecentAnalytics(event, REPORT_DAYS), real);
+    const mail = renderVisitReport(report);
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -959,8 +945,8 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         from: process.env.RESEND_FROM || "CONFENGE Ops <ops@confenge.com.br>",
         to: [to],
-        subject: `[CONFENGE] Semanal real — ${newLeads.length} leads · pipeline R$${funnel.pipeline_value}`,
-        html,
+        subject: mail.subject,
+        html: mail.html,
       }),
     });
     if (!res.ok) {

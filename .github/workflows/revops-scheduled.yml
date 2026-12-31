@@ -5,8 +5,8 @@
 # Daily (11:15 UTC, 08:15 America/Sao_Paulo):
 #   health, isolated probe, GSC sync, analytics, uncontacted reals,
 #   Resend/storage signals, deploy-vs-main, critical URLs, nurture tick
-# Weekly (Monday 12:00 UTC):
-#   real-only weekly report email via ops
+# Weekly (Monday 04:07 UTC, 01:07 America/Sao_Paulo; the week closes on Sunday):
+#   visits, channels, funnel and real requests by email via ops
 #
 # Manual: Actions → revops-scheduled → Run workflow
 name: revops-scheduled
@@ -17,8 +17,8 @@ on:
     - cron: "17 * * * *"
     # Daily ops — 11:15 UTC
     - cron: "15 11 * * *"
-    # Weekly report — Mondays 12:00 UTC
-    - cron: "0 12 * * 1"
+    # Weekly report — Mondays 04:07 UTC. GitHub delays schedules by hours.
+    - cron: "7 4 * * 1"
   workflow_dispatch:
     inputs:
       job:
@@ -207,7 +207,7 @@ jobs:
   weekly:
     name: weekly-report
     if: >
-      github.event_name == 'schedule' && github.event.schedule == '0 12 * * 1'
+      github.event_name == 'schedule' && github.event.schedule == '7 4 * * 1'
       || github.event_name == 'workflow_dispatch' && (github.event.inputs.job == 'weekly' || github.event.inputs.job == 'all')
     runs-on: ubuntu-latest
     timeout-minutes: 15
