@@ -1,7 +1,7 @@
 {
   "schema": "bofu_frozen_hashes/v1",
   "campaign": "CONFENGE-WEB-BOFU-FROZEN-PILLAR-SPECS-01",
-  "baseline_commit": "943cbef4588d52d0e53246ede5b238c5738e3fed",
+  "baseline_commit": "16057358d12f6c102e2aaf5c8f88902feb7839d7",
   "recaptured_at": "2026-12-31T04:54:27Z",
   "recapture_reason": "Medição de visitas e comportamento (pedido do fundador de 31/12/2026): Microsoft Clarity com consentimento, códigos do link na visita e saída por WhatsApp e e-mail quando a verificação antirrobô retém o formulário. Nenhum dos três pilares nem seus textos muda.",
   "html_mutation": false,
@@ -20,7 +20,7 @@
     "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
     "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
     "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
-    "script.js": "c7ff24459dc1cc6a2ff365b8c8166414705f23a51681f4b94cb859be57a04917",
+    "script.js": "9de43de27055f44271b06cd13968f80539cb5a681cba4cb2b81fa725c37b0ccf",
     "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
@@ -30,7 +30,7 @@
     "sitemap-index.xml": "78cb6b15fe3860ff8154cdfeb6cb9f77b73643714c4fdb053045839aeb625019",
     "_redirects": "e1cd3d961b0080cc806314587f8441f8be4a8e62971c4c9d460aa715cc8a7fdb",
     "data/organic/content-service-map.json": "d114283956ae53b7e7d9ead323fbfbf443c12644e72b54d193a675e3c65ad4c5",
-    "js/modules/analytics.js": "5b81aed10597c87e497d294e58a7bed720069f7aad4852d97db2a1f1a1600bcf"
+    "js/modules/analytics.js": "47a3cc230b3eb22d51cebebe868e9f02cf108b0493f2dfc040377acc9435d7ae"
   },
   "previous_baseline_commit": "b1bf31c832bbc8f4f9c6ca13df79094562b121fe",
   "recapture_history": [
@@ -7362,7 +7362,7 @@
   "recapture_evidence": {
     "kind": "visit-measurement-and-form-exit",
     "base_commit": "d255938d24c5750ed2f96eea4e853b002f66030c",
-    "source_commit": "943cbef4588d52d0e53246ede5b238c5738e3fed",
+    "source_commit": "16057358d12f6c102e2aaf5c8f88902feb7839d7",
     "decision_record": "docs/campaigns/2026-12-31-medicao-e-conversao.md",
     "changed_protected_paths": [
       "js/modules/analytics.js",
@@ -7371,11 +7371,11 @@
     "changed_protected_hashes": {
       "script.js": {
         "previous": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94",
-        "current": "c7ff24459dc1cc6a2ff365b8c8166414705f23a51681f4b94cb859be57a04917"
+        "current": "9de43de27055f44271b06cd13968f80539cb5a681cba4cb2b81fa725c37b0ccf"
       },
       "js/modules/analytics.js": {
         "previous": "4f778d545d6bc68f6240d651957baad4ac11143a24f0fefb8f7a4b908c250c88",
-        "current": "5b81aed10597c87e497d294e58a7bed720069f7aad4852d97db2a1f1a1600bcf"
+        "current": "47a3cc230b3eb22d51cebebe868e9f02cf108b0493f2dfc040377acc9435d7ae"
       }
     },
     "added_urls": [],
