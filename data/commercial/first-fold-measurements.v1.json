@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-31T04:07:36.869Z",
+  "measured_at": "2026-12-31T06:29:53.329Z",
   "measured_on": "2026-12-31",
-  "commit_sha": "3783eecee7dcd9a10b662506ed300f2a2f25056d",
+  "commit_sha": "9ee936504d59d523ad03502b63e26559fc50cb09",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -29,7 +29,7 @@
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/offer-checkout.mjs": "303d456832482f2885ef4bd5ad6262c402033e8d6e4701025fc221bd9d235e4f",
     "assets/js/offer-exposure.mjs": "66a575388337c246fd16f18a2820f6fb254bbffc95e9ce909190eb4ca23a696d",
-    "assets/js/ready-project-services.mjs": "1150f5b7d3871be43018ffe6ec7241058ad7855fd2df993c2b6955b54e45f971",
+    "assets/js/ready-project-services.mjs": "75dadb303c92779bc3cfd1d02a19458160edef34bc7a3c07f268c9aa217c9c34",
     "assets/js/structural-residential.mjs": "3122af2c91bf551ed1004bf1d01f4a855b8868f5d09ae9e483f914c1ef6af85a",
     "assets/js/valuation-checkout.mjs": "4238f39c1b75daebf6ac62d6d9b2ef65506bd96f35e10dbf590c3113ce68963f",
     "assets/project-practices.css": "b30fa84e9f77d8890abec2f361e02abbb3248739fe92d06eeca84217f53e125a",
@@ -108,7 +108,7 @@
     "projeto-prevencao-incendio/index.html": "8baaebab19542ba04f722e704299b8d424455a131a8ae538fcc601213f0fda9c",
     "projeto-spda/index.html": "e8e0b8b80a25bd612700c9a106ec6bfac7df72783b90bd7d2312c65d83db2e0e",
     "projetos-complementares-engenharia/index.html": "b6e04b2c6fedcb94b573686d05228b02657687d5d959fb3b6e4b301fc0e5ef51",
-    "projetos-prontos/index.html": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
+    "projetos-prontos/index.html": "e626655a4565113e2e00413b65d19b8a8b2476c1169409cd45ad7df1db411cfc",
     "projetos/estruturas/index.html": "5842040d694296b458b100ff193366abcb1233b766bc04b8a7096237aaffdf77",
     "projetos/infraestrutura/index.html": "7c6265aaa2d0d9a9af8331925ebf31bf9e363ac510fe70450320e974bd54a41b",
     "projetos/instalacoes/index.html": "e987294cd0e76a31bfa3821dbb6f9ba0797767a7bcf30d1eaf9044c7d42c65ca",
@@ -117,7 +117,7 @@
     "reforco-estrutural/index.html": "b1f03d46f0e7dd1cbabec4879f3820661ebd4a1ef1b580f5b8f1ec7735c1c323",
     "revisao-atualizacao-pgr/index.html": "e907ed17cffe765817de9baa22dc740a4c4291b638f7f21c6d55804d47ee3891",
     "revisao-tecnica-projetos-engenharia/index.html": "8ad14a9514512538e2c74350a205657f4c195affdbc4ee7b6bff0119a39ab4dd",
-    "script.js": "789898b21af766db54b49141d950b55abd0bcf50669f3b93726171a13aa21f94",
+    "script.js": "c7ff24459dc1cc6a2ff365b8c8166414705f23a51681f4b94cb859be57a04917",
     "servicos-obras-publicas/index.html": "808220921066440bcd3db85c45779596fc2e8ac8ec245abf87754aa459d25eb9",
     "servicos/software-sob-medida-engenharia/index.html": "2be4efad93881b49b281857bb7f7f7b6a228c0984100e0741abcefdb20ccf3ff",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
@@ -948,7 +948,7 @@
     },
     {
       "route": "/projetos-prontos/",
-      "html_sha256": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
+      "html_sha256": "e626655a4565113e2e00413b65d19b8a8b2476c1169409cd45ad7df1db411cfc",
       "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
@@ -7379,19 +7379,19 @@
               "selector": ".content-lead",
               "box": {
                 "top": 260,
-                "bottom": 318,
+                "bottom": 289,
                 "left": 83,
-                "right": 798,
-                "width": 715,
-                "height": 58
+                "right": 831,
+                "width": 748,
+                "height": 29
               },
               "text": "Mostramos o que mudou, por ordem de quem, quanto custa e quanto prazo consome."
             },
             "substance": {
               "selector": ".offer-substance",
               "box": {
-                "top": 484,
-                "bottom": 514,
+                "top": 455,
+                "bottom": 485,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -7402,11 +7402,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 420,
-                "bottom": 464,
+                "top": 391,
+                "bottom": 435,
                 "left": 83,
-                "right": 246,
-                "width": 163,
+                "right": 249,
+                "width": 166,
                 "height": 44
               },
               "text": "Contratar agora"
@@ -7417,11 +7417,11 @@
               "text": "Contratar agora",
               "href": "#contratar",
               "box": {
-                "top": 420,
-                "bottom": 464,
+                "top": 391,
+                "bottom": 435,
                 "left": 83,
-                "right": 246,
-                "width": 163,
+                "right": 249,
+                "width": 166,
                 "height": 44
               }
             }
@@ -7471,8 +7471,8 @@
             "substance": {
               "selector": ".offer-substance",
               "box": {
-                "top": 639,
-                "bottom": 665,
+                "top": 665,
+                "bottom": 692,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -7483,11 +7483,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 521,
-                "bottom": 565,
+                "top": 548,
+                "bottom": 592,
                 "left": 18,
-                "right": 181,
-                "width": 163,
+                "right": 184,
+                "width": 166,
                 "height": 44
               },
               "text": "Contratar agora"
@@ -7498,11 +7498,11 @@
               "text": "Contratar agora",
               "href": "#contratar",
               "box": {
-                "top": 521,
-                "bottom": 565,
+                "top": 548,
+                "bottom": 592,
                 "left": 18,
-                "right": 181,
-                "width": 163,
+                "right": 184,
+                "width": 166,
                 "height": 44
               }
             }
