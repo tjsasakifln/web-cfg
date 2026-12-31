@@ -8,7 +8,7 @@
 
 ## O que muda
 
-1. Microsoft Clarity (projeto `101htbw88t5`) e aviso visível, com a mesma força para permitir e recusar. O aviso sai da tela de quem usa um formulário.
+1. Microsoft Clarity (projeto `101htbw88t5`) e aviso visível, com a mesma força para permitir e recusar. O aviso sai da tela de quem usa um formulário. O desenho dele fica em `assets/js/measurement-notice.mjs`, baixado só quando vai aparecer, para as páginas críticas ficarem abaixo de 150 KB.
 2. `page_view` leva os códigos curtos do link (`entry_source`, `entry_medium`, `entry_campaign`, `entry_content`). O coletor grava tipo de aparelho, aplicativo e robô declarado, sem o user-agent.
 3. Formulário válido retido pela verificação antirrobô passa a ser `antibot_pending`. Na segunda tentativa, a página oferece WhatsApp e e-mail. A verificação não foi afrouxada.
 4. O e-mail semanal existente passa a trazer visitas, origem, páginas, etapas até o pedido e falhas do formulário.

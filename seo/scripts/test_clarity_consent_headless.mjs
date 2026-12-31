@@ -12,7 +12,7 @@ const publicRoot = process.env.SITE_ROOT ? resolve(root, process.env.SITE_ROOT) 
 const csp = readFileSync(join(root, '_headers'), 'utf8').match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1];
 const chrome = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 assert(existsSync(chrome), `Chrome not found: ${chrome}`);
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.woff2': 'font/woff2' };
 const server = createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   let file = join(publicRoot, pathname);

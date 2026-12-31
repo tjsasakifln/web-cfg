@@ -709,29 +709,10 @@
     const ask = () => {
       if (asked || busy || !undecided()) return;
       asked = true;
-      notice = document.createElement('section');
-      notice.id = 'confenge-measurement-notice';
-      notice.setAttribute('aria-label', 'Medição opcional');
-      // CSSOM only: the site CSP forbids style attributes.
-      notice.style.cssText = 'position:fixed;z-index:80;left:12px;bottom:12px;box-sizing:border-box;width:min(380px,100vw - 100px);padding:14px;border:1px solid #c4d0d9;border-radius:10px;background:#fff;color:#061a33;font-size:14px;line-height:1.4;box-shadow:0 8px 28px rgba(6,26,51,.22)';
-      const text = document.createElement('p');
-      text.style.cssText = 'margin:0 0 10px';
-      text.append('Podemos medir sua visita para melhorar o site? O Microsoft Clarity grava cliques e rolagem, com os textos ocultos, e o Google Analytics conta os acessos. ');
-      const more = privacyLink('Privacidade');
-      more.style.cssText = 'color:#061a33;text-decoration:underline';
-      text.append(more);
-      const actions = document.createElement('div');
-      actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
-      for (const [label, choice] of [['Permitir', 'granted'], ['Não permitir', 'denied']]) {
-        const button = measurementButton(label);
-        button.style.cssText = 'flex:1 1 112px;min-height:44px;padding:8px 10px;border:1px solid #061a33;border-radius:8px;background:#fff;color:#061a33;font:inherit;font-weight:700;cursor:pointer';
-        button.addEventListener('click', () => choose(choice));
-        actions.append(button);
-      }
-      notice.append(text, actions);
-      document.body.append(notice);
-      window.addEventListener('beforeprint', () => { if (notice) notice.hidden = true; });
-      window.addEventListener('afterprint', () => { if (notice) notice.hidden = false; });
+      // The drawing is fetched only now; the visitor may start a form meanwhile.
+      import('/assets/js/measurement-notice.mjs?v=20261231').then(({ showMeasurementNotice }) => {
+        if (!busy && undecided()) notice = showMeasurementNotice(choose);
+      }).catch(() => { /* sem aviso, a preferência continua no rodapé */ });
     };
     window.addEventListener('scroll', ask, { once: true, passive: true });
     setTimeout(ask, 4000);
