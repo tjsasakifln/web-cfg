@@ -440,15 +440,15 @@ class TestProjectPages(unittest.TestCase):
         thanks = (ROOT / "obrigado.html").read_text(encoding="utf-8")
         thanks_plain = " ".join(re.sub(r"<[^>]+>", " ", thanks).split())
         # The promise shown before the form is the one the receipt page keeps.
-        self.assertIn("retorno em até 2 dias úteis", thanks_plain)
+        self.assertIn("retorno em até 1 dia útil", thanks_plain)
         for page in self.pages:
             route = page["route"]
             with self.subTest(route=route):
                 source = self.rendered[route]
                 hero = source.split('<section class="pp-hero"', 1)[1].split("</section>", 1)[0]
                 contact = source.split('id="contato-projetos"', 1)[1].split("</section>", 1)[0]
-                self.assertIn("Retorno em até 2 dias úteis", hero)
-                self.assertIn("Retorno em até 2 dias úteis", contact)
+                self.assertIn("Retorno em até 1 dia útil", hero)
+                self.assertIn("Retorno em até 1 dia útil", contact)
                 listed = route in claims["person-analyzed-volume"]["projection_surfaces"]
                 team_text = "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados"
                 self.assertIn(f'<p class="pp-team">{team_text}', hero)

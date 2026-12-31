@@ -99,7 +99,7 @@ GUIDES = [
         ], NOTA_6118),
         "decision": decisao(
             "Defina a laje junto com as vigas e a fundação",
-            "Trocar a laje depois do cálculo muda a carga das vigas. No projeto estrutural da CONFENGE, laje, vigas, pilares e fundações são dimensionados juntos, e você recebe plantas de forma, armaduras e memória de cálculo com ART. Para começar, envie a arquitetura, o município e a fase da obra. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "Trocar a laje depois do cálculo muda a carga das vigas. No projeto estrutural da CONFENGE, laje, vigas, pilares e fundações são dimensionados juntos, e você recebe plantas de forma, armaduras e memória de cálculo com ART. Para começar, envie a arquitetura, o município e a fase da obra. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             CONCRETO, "Solicitar proposta de projeto estrutural", "tipos-de-laje",
             "Olá, CONFENGE. Li o guia de tipos de laje e quero uma proposta de projeto estrutural. Município: ___. Área: ___. Fase da obra: ___."),
         "aside": [("/conteudos/laje-nervurada/", "Laje nervurada: medidas"), ("/conteudos/trinca-na-parede/", "Trinca na parede: causas"), ("/conteudos/como-ler-projeto-estrutural/", "Como ler projeto estrutural")],
@@ -184,7 +184,7 @@ GUIDES = [
         ], NOTA_6118),
         "decision": decisao(
             "Projete a nervurada com as instalações já resolvidas",
-            "Altura, cubetas, regiões maciças e armaduras são definidas pela CONFENGE com as passagens das instalações já coordenadas. O projeto sai com plantas e memória de cálculo, com ART. Mande a arquitetura, os vãos desejados, o uso e o município. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "Altura, cubetas, regiões maciças e armaduras são definidas pela CONFENGE com as passagens das instalações já coordenadas. O projeto sai com plantas e memória de cálculo, com ART. Mande a arquitetura, os vãos desejados, o uso e o município. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             CONCRETO, "Solicitar proposta de projeto estrutural", "laje-nervurada",
             "Olá, CONFENGE. Li o guia de laje nervurada e quero uma proposta. Maior vão: ___. Área por pavimento: ___. Município: ___."),
         "aside": [("/conteudos/tipos-de-laje/", "Tipos de laje comparados"), ("/conteudos/como-ler-projeto-estrutural/", "Como ler projeto estrutural"), ("/compatibilizacao-projetos-engenharia/", "Compatibilização de projetos")],
@@ -274,7 +274,7 @@ GUIDES = [
         ], "As contas são exemplos demonstrativos e não substituem o dimensionamento."),
         "decision": decisao(
             "Dimensione a sapata com o solo do seu terreno",
-            "Ainda não tem sondagem? A CONFENGE indica a investigação que falta e compara as soluções antes de dimensionar. O projeto traz locação, dimensões, armaduras e memória de cálculo com ART. Conte o município, o tipo de obra e o que já existe: arquitetura, cargas ou sondagem. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "Ainda não tem sondagem? A CONFENGE indica a investigação que falta e compara as soluções antes de dimensionar. O projeto traz locação, dimensões, armaduras e memória de cálculo com ART. Conte o município, o tipo de obra e o que já existe: arquitetura, cargas ou sondagem. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             FUNDACOES, "Solicitar proposta de projeto de fundações", "sapata-de-fundacao",
             "Olá, CONFENGE. Li o guia de sapatas e quero uma proposta de projeto de fundações. Município: ___. Tipo de obra: ___. Tenho sondagem: sim/não."),
         "aside": [("/conteudos/fundacao-de-casa-qual-escolher/", "Como escolher a fundação"), ("/conteudos/radier-o-que-e/", "Radier: o que é"), ("/conteudos/capacidade-carga-estaca/", "Capacidade de carga de estaca")],
@@ -362,7 +362,7 @@ GUIDES = [
         ], "As contas são exemplos demonstrativos. O projeto confere a edição vigente de cada norma."),
         "decision": decisao(
             "Resolva a junta no projeto, antes que a fissura escolha o lugar",
-            "Posição e abertura da junta saem do cálculo dos movimentos do prédio, e o detalhe precisa atravessar estrutura, revestimento e instalações. É isso que o projeto da CONFENGE entrega, com ART. Informe as dimensões, o município e envie a arquitetura ou o projeto existente. O retorno sai em até 2 dias úteis, com a leitura do caso, o que será entregue e o que falta para a proposta.",
+            "Posição e abertura da junta saem do cálculo dos movimentos do prédio, e o detalhe precisa atravessar estrutura, revestimento e instalações. É isso que o projeto da CONFENGE entrega, com ART. Informe as dimensões, o município e envie a arquitetura ou o projeto existente. O retorno sai em até 1 dia útil, com a leitura do caso, o que será entregue e o que falta para a proposta.",
             CONCRETO, "Solicitar proposta de projeto estrutural", "junta-de-dilatacao",
             "Olá, CONFENGE. Li o guia de junta de dilatação e quero uma proposta. Comprimento do prédio: ___. Sistema construtivo: ___. Município: ___."),
         "aside": [("/conteudos/trinca-na-parede/", "Trinca na parede: causas"), ("/conteudos/tipos-de-laje/", "Tipos de laje"), ("/inspecao-diagnostico-edificacoes/", "Inspeção e diagnóstico")],
