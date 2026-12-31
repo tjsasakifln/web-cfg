@@ -6,6 +6,7 @@ import json
 import re
 from typing import Any
 
+from scripts.site.credential_registry import is_projectable, load_registry
 from scripts.site.authority import INVENTED_CREDENTIAL_PATTERNS, _strip_tags as credential_visible_text
 
 from scripts.local_entity.census import validate_census, validate_gsc_live
@@ -80,9 +81,15 @@ def audit_graph_honesty(graph: dict[str, Any], html: str = "") -> list[str]:
             errors.append("invented_review_markup")
         cred = node.get("hasCredential")
         if cred:
-            blob = json.dumps(cred, ensure_ascii=False)
-            if re.search(r"\bcrea\b", blob, re.I):
-                errors.append("invented_credential:crea")
+            published = [
+                c["schema"]["Person"]["hasCredential"]
+                for c in load_registry()["claims"]
+                if c["id"] == "person-crea-sc" and is_projectable(c)
+            ]
+            for item in cred if isinstance(cred, list) else [cred]:
+                blob = json.dumps(item, ensure_ascii=False)
+                if re.search(r"\bcrea\b", blob, re.I) and item not in published:
+                    errors.append("invented_credential:crea")
     # Share block-aware extraction: adjacent cards cannot manufacture a
     # rating, and inline markup cannot hide an actual customer-rating claim.
     blob = credential_visible_text(html).lower() if html else ""

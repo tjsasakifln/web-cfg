@@ -40,7 +40,7 @@ def test_run_campaign_on_real_specialist(tmp_path: Path) -> None:
     assert obs["invented_nap"] is False
     assert obs["invented_review"] is False
     assert obs["self_attested_not_upgraded"] is True
-    assert obs["third_party_verified_count"] == 3
+    assert obs["third_party_verified_count"] == 4
     assert obs["credential_registry_verified_count"] == 9
     assert obs["legacy_third_party_verified_count"] == 0
     assert first["artifacts"]["entity-graph.json"]["as_of"] == "2026-09-26"

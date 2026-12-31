@@ -54,6 +54,12 @@ def test_invented_crea_badge_credential_rejected() -> None:
     assert "invented_credential" in joined
 
 
+def test_only_the_registered_crea_number_is_accepted() -> None:
+    page = '<script type="application/ld+json">{"@type":"Person","hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"ProfessionalLicense","name":"CREA-SC %s","identifier":"%s"}}</script>'
+    assert audit_html_honesty(page % ("166954-1", "166954-1")) == []
+    assert "invented_credential:crea" in audit_html_honesty(page % ("999999-9", "999999-9"))
+
+
 def test_technical_360_review_is_not_a_customer_rating() -> None:
     assert audit_html_honesty("<p>Avaliação 360 do contrato e revisão dos documentos.</p>") == []
     assert any("invented_credential" in error for error in audit_html_honesty("<p>Avaliação 4,9 de clientes.</p>"))

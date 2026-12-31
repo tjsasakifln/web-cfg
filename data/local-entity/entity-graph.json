@@ -17,7 +17,10 @@
     "email": "tiago.sasaki@confenge.com.br",
     "telephone": "+55-48-98834-4559",
     "founder": {
-      "@id": "https://confenge.com.br/#tiago"
+      "@id": "https://confenge.com.br/#tiago",
+      "@type": "Person",
+      "name": "Tiago Jun Sasaki",
+      "url": "https://confenge.com.br/especialista/tiago-jun-sasaki/"
     },
     "contactPoint": {
       "@type": "ContactPoint",
@@ -51,18 +54,22 @@
       "Licitações e execução sob a Lei nº 14.133/2021"
     ],
     "name": "Tiago Jun Sasaki",
-    "sameAs": [
-      "https://github.com/tjsasakifln"
-    ],
     "jobTitle": "Engenheiro Civil e Engenheiro de Segurança do Trabalho",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "Universidade de São Paulo"
+    },
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "ProfessionalLicense",
+      "name": "CREA-SC 166954-1",
+      "identifier": "166954-1"
     }
   },
   "raw_types": [
     "BreadcrumbList",
     "ContactPoint",
+    "EducationalOccupationalCredential",
     "Organization",
     "Person",
     "ProfessionalService",
@@ -126,18 +133,23 @@
       "status": "VERIFIED",
       "basis": "credential-registry:person-crea-active source_class=official_professional_registry",
       "third_party_verified": true,
-      "notes": "Active professional registration is verified and may be stated without publishing the CREA or RNP identifiers. Badges, ratings and experience figures remain outside this claim.",
+      "notes": "Active professional registration is verified and may be stated. Badges, ratings and experience figures remain outside this claim.",
       "as_of": "2026-09-26"
     },
     {
       "id": "person-hasCredential",
       "entity": "Person",
       "field": "credentials",
-      "value": null,
-      "status": "NOT_PUBLIC",
-      "basis": "absent_jsonld",
-      "third_party_verified": false,
-      "notes": "No schema.org hasCredential node is published because private CREA and RNP identifiers are intentionally excluded. Inventing one is a defect.",
+      "value": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "ProfessionalLicense",
+        "name": "CREA-SC 166954-1",
+        "identifier": "166954-1"
+      },
+      "status": "VERIFIED",
+      "basis": "credential-registry:person-crea-sc source_class=official_professional_registry",
+      "third_party_verified": true,
+      "notes": "The CREA number is published by founder decision of 2026-12-31. Any other hasCredential value is a defect.",
       "as_of": "2026-08-19"
     },
     {
@@ -185,9 +197,7 @@
       "id": "person-sameAs",
       "entity": "Person",
       "field": "sameAs",
-      "value": [
-        "https://github.com/tjsasakifln"
-      ],
+      "value": null,
       "status": "UNKNOWN",
       "basis": "absent_jsonld",
       "third_party_verified": false,
@@ -416,17 +426,6 @@
       "third_party_verified": false,
       "notes": "Volume acumulado de obra pública sob análise técnica do titular ao longo da trajetória profissional, somando iniciativa privada e Administração Pública. Declarado pelo próprio em 2026-08-30. É volume analisado, não é valor recuperado, economizado nem resultado assegurado a cliente. Sem lastro documental neste repositório: é declaração do titular, e é por isso que a verification_class é self_attested_owner e não uma classe verificada por terceiro. Legacy non-credential claims in data/site/proof.json that use self-attested classes remain SELF_DECLARED. Personal professional credentials are classified separately from data/site/credential-registry.json and may be VERIFIED only when backed by an official source there. NAP, reviews, cases and track record are never upgraded by a credential record.",
       "as_of": "2026-08-19"
-    },
-    {
-      "id": "proof:proof-metodo-limites-publicados",
-      "entity": "ProofRecord",
-      "field": "credentials",
-      "value": "Método e limites de atuação publicados pela CONFENGE",
-      "status": "SELF_DECLARED",
-      "basis": "proof.json source=conteudo-institucional-publicado verification_class=content_published",
-      "third_party_verified": false,
-      "notes": "Fato observável na superfície própria: /confianca/ identifica método, critérios de prova, limites e exemplos de entrega. Não constitui credencial externa nem resultado de cliente. Legacy non-credential claims in data/site/proof.json that use self-attested classes remain SELF_DECLARED. Personal professional credentials are classified separately from data/site/credential-registry.json and may be VERIFIED only when backed by an official source there. NAP, reviews, cases and track record are never upgraded by a credential record.",
-      "as_of": "2026-08-19"
     }
   ],
   "claim_statuses": [
@@ -446,7 +445,7 @@
     "worksFor"
   ],
   "self_attested_not_upgraded": true,
-  "third_party_verified_count": 3,
+  "third_party_verified_count": 4,
   "credential_registry_verified_count": 9,
   "legacy_third_party_verified_count": 0
 }

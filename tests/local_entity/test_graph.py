@@ -44,7 +44,7 @@ def test_real_specialist_graph_has_required_fields() -> None:
     statuses = {c["status"] for c in classified["claims"]}
     assert statuses <= CLAIM_STATUSES
     assert classified["self_attested_not_upgraded"] is True
-    assert classified["third_party_verified_count"] == 3
+    assert classified["third_party_verified_count"] == 4
     assert classified["credential_registry_verified_count"] == 9
     assert classified["legacy_third_party_verified_count"] == 0
     assert classified["as_of"] == "2026-09-26"
@@ -62,7 +62,8 @@ def test_real_specialist_graph_has_required_fields() -> None:
     has_credential = next(
         c for c in classified["claims"] if c["id"] == "person-hasCredential"
     )
-    assert has_credential["status"] == "NOT_PUBLIC"
+    assert has_credential["status"] == "VERIFIED"
+    assert has_credential["value"]["name"] == "CREA-SC 166954-1"
     same_as = [c for c in classified["claims"] if c["field"] == "sameAs"]
     assert same_as
     assert all(c["status"] == "UNKNOWN" for c in same_as)
