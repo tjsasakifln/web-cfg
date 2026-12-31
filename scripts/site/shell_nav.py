@@ -37,7 +37,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.pseo.html_shell import breadcrumbs_html  # noqa: E402
-from scripts.bofu_dominance.frozen_specs.constants import PILLARS  # noqa: E402
 from scripts.site.navigation_discovery import render_navigation, sync_discovery_bar
 from scripts.site.brand import footer_blurb  # noqa: E402
 from scripts.site.svg_sprite import ensure_sprite  # noqa: E402
@@ -90,6 +89,17 @@ SKIP_DIR_PARTS = frozenset(
 # Nenhuma página comercial fica fora da casca comum: o congelamento dos pilares
 # foi revogado pelo fundador em 31/12/2026. O nome segue porque outros testes o importam.
 FROZEN_SHELL_FILES: frozenset[str] = frozenset()
+# Escrito aqui porque este módulo também roda no pacote do servidor, sem scripts/bofu_dominance.
+COMMERCIAL_PILLAR_FILES = frozenset(
+    {
+        "aditivos-obras-publicas/index.html",
+        "medicoes-glosas-obras-publicas/index.html",
+        "reequilibrio-obras-publicas/index.html",
+        "auditoria-orcamento-licitacao/index.html",
+        "diagnostico-b2g-360/index.html",
+        "diagnostico-pre-licitacao/index.html",
+    }
+)
 
 
 def _hash_bound_editorial_files() -> frozenset[str]:
@@ -136,7 +146,7 @@ def _hash_bound_editorial_files() -> frozenset[str]:
             if sibling.get("path") and re.fullmatch(r"[a-f0-9]{64}", str(sibling.get("sha256") or "")):
                 protected.add(sibling["path"])
     # Página comercial nunca fica presa, mesmo citada em evidência antiga (31/12/2026).
-    return frozenset(protected - {item["html_rel"] for item in PILLARS})
+    return frozenset(protected - COMMERCIAL_PILLAR_FILES)
 
 
 HASH_BOUND_EDITORIAL_FILES = _hash_bound_editorial_files()
