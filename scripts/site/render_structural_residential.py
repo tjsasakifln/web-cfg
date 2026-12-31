@@ -136,9 +136,8 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
 <p class="pp-eyebrow eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
 <p class="pp-lead hero-lead">{esc(page['lead'])}</p>
 <p class="sl-match__text"><strong data-topic-match-label>{esc(default['label'])}</strong> <a class="sl-match__link" href="#temas" data-topic-match-link>{esc(default['text'])}</a></p></div>
-<div class="sl-hero__actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="hero-simulator", position="hero")}>Calcular o preço e contratar</a>
+<div class="sl-hero__actions"><a class="pp-button" data-hero-simulator href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="hero-simulator", position="hero")}>Calcular o preço e contratar</a>{_form_cta(page, "Pedir proposta em 3 passos", cta="hero-form", position="hero", css="pp-button", need="").replace("<a ", "<a data-hero-form hidden ", 1)}
 {_whatsapp(page, GENERIC_MESSAGE, "Falar no WhatsApp", cta="hero-whatsapp", position="hero", css="pp-button pp-button--outline sl-wa")}
-{_form_cta(page, "Pedir proposta em 3 passos", cta="hero-form", position="hero", css="sl-link", need="")}
 <p class="pp-response">{esc(page['response_note'])}</p></div></div>
 <div class="sl-offers">
 <article class="sl-offer" aria-labelledby="oferta-projeto"><h2 id="oferta-projeto">Projeto completo com ART</h2>

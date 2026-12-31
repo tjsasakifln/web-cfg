@@ -64,6 +64,9 @@ try {
   assert.match(await rateCard(), /Preço por proposta/);
   assert.doesNotMatch(await rateCard(), /R\$/);
   assert.equal(await page.$eval('[data-rate-cta]', a => a.getAttribute('href')), '#formulario-contato');
+  const shown = sel => page.$eval(sel, n => getComputedStyle(n).display !== 'none');
+  assert.equal(await shown('[data-hero-simulator]'), false);
+  assert.equal(await shown('[data-hero-form]'), true);
   assert.ok(prices.every(bottom => bottom <= 812), `both offers in the phone fold: ${prices}`);
 
   // A topic opened by its anchor replaces the context without claiming a video.
@@ -77,6 +80,8 @@ try {
   await page.evaluate(() => { location.hash = '#casa-terrea'; });
   await page.waitForFunction(() => /A partir de R\$/.test(document.querySelector('.sl-offer').textContent));
   assert.match(await page.$eval('[data-rate-cta]', a => a.getAttribute('href')), /^\/projetos-prontos\//);
+  assert.equal(await shown('[data-hero-simulator]'), true);
+  assert.equal(await shown('[data-hero-form]'), false);
 
   // A general button keeps the service of the topic that brought the visitor.
   page = await open('?utm_source=youtube&utm_content=tirar-parede-longo');

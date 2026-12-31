@@ -7386,21 +7386,6 @@
           ]
         },
         {
-          "cta_id": "structural-residential-hero-whatsapp",
-          "position": "hero",
-          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
-          "stage": "talk",
-          "commitment": "medium",
-          "current_label": "Falar no WhatsApp",
-          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
-          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
-          "field_purpose": "not_applicable",
-          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
-          "event_semantics": [
-            "whatsapp_click"
-          ]
-        },
-        {
           "cta_id": "structural-residential-hero-form",
           "position": "hero",
           "href": "#formulario-contato",
@@ -7414,6 +7399,21 @@
           "event_semantics": [
             "project_cta_click",
             "cta_view"
+          ]
+        },
+        {
+          "cta_id": "structural-residential-hero-whatsapp",
+          "position": "hero",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Falar no WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
           ]
         },
         {
