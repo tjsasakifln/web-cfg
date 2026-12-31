@@ -49,7 +49,7 @@ GRADES = (
     ("Imóvel avaliado", "Todas as características analisadas", "Características usadas no modelo", "Situação hipotética"),
     ("Quantidade de dados", "6 × (k + 1)", "4 × (k + 1)", "3 × (k + 1)"),
     ("Identificação da amostra", "Tudo o que foi analisado, com foto e vistoria do autor no local", "Tudo o que foi analisado", "O que entrou no modelo"),
-    ("Extrapolação", "Nenhuma", "Uma variável, com efeito de até 15%", "Com efeito de até 20%"),
+    ("Extrapolação", "Nenhuma", "Uma variável, até o dobro do maior dado ou metade do menor, com efeito de até 15% no valor", "Mesmos limites de medida, com efeito de até 20% no valor"),
     ("Significância de cada variável", "Até 10%", "Até 20%", "Até 30%"),
     ("Significância do modelo", "Até 1%", "Até 2%", "Até 5%"))
 
@@ -123,7 +123,7 @@ def report_html(r, level=3, image=str, full=False):
              fig("Dados por faixa de distância", figures.frequency([s["distance_km"] for s in sample], [.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], "Distância ao centro, km", 1, "Histograma: quantidade de dados por faixa de distância"), "A faixa de 1,0 a 1,5 km contém o imóvel avaliado.")),
         pair(fig("Preço por m² e área", figures.price_by(r, "area_m2", [50, 60, 70, 80, 90, 100, 110, 120], "Área privativa, m²", 0, "Gráfico de pontos: preço por metro quadrado e área"), "Preços observados, sem ajuste."),
              fig("Preço por m² e distância", figures.price_by(r, "distance_km", [.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], "Distância ao centro, km", 1, "Gráfico de pontos: preço por metro quadrado e distância"), "Preços observados, sem ajuste.")),
-        table("Equilíbrio das variáveis de dois valores", ["Variável", "Dados com valor 1", "Dados com valor 0", "Mínimo da norma"], [
+        table("Dados por padrão e tipo de preço", ["Variável", "Dados com valor 1", "Dados com valor 0", "Mínimo da norma"], [
             ("Padrão alto", sum(s["finish_high"] for s in sample), sum(not s["finish_high"] for s in sample), "3 em cada grupo"), ("Preço pedido", sum(s["offer"] for s in sample), len(closed), "3 em cada grupo")]),
 
         h("9. Modelo estatístico"),
@@ -133,6 +133,8 @@ def report_html(r, level=3, image=str, full=False):
         table("Formas de equação testadas", ["Preço", "Área", "Distância", "R² em R$/m²", "Pior significância", "Valor do imóvel"],
               [(*f["form"], num(f["r2"], 3), pct(f["worst"], 2), brl(f["value"])) for f in a["forms"]]),
         para(f'Foi adotada a quarta forma, com ln no preço e na área. Ela dá o efeito de cada característica em porcentagem e tem ajuste próximo ao das demais. Entre as seis formas, o valor varia de {brl(min(f["value"] for f in a["forms"]))} a {brl(max(f["value"] for f in a["forms"]))}.'),
+        pair(fig("Preço e área na escala da equação", figures.transformed(r, 0, [3.9, 4.1, 4.3, 4.5, 4.7, 4.9], "ln(área)", 1, "Gráfico de pontos: ln do preço por metro quadrado e ln da área"), "Os pontos seguem uma tendência de queda, sem curva definida."),
+             fig("Preço e distância na escala da equação", figures.transformed(r, 2, [.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], "Distância ao centro, km", 1, "Gráfico de pontos: ln do preço por metro quadrado e distância"), "Os pontos seguem uma tendência de queda, sem curva definida.")),
         sub("Equação adotada"),
         f'<p class="laudo-formula">ln(R$/m²) = {coefficient(0)} {signed(1)} × ln(área) {signed(2)} × padrão alto {signed(3)} × distância {signed(4)} × preço pedido</p>',
         para("A mesma equação, com o preço por m² na forma direta:"),
@@ -155,21 +157,22 @@ def report_html(r, level=3, image=str, full=False):
         para("Os quatro efeitos têm o sentido esperado: o m² vale menos em apartamentos maiores e mais distantes, e vale mais em padrão alto e em preço pedido."),
         pair(fig("Efeito da área no preço por m²", figures.area_effect(r), CURVE), fig("Efeito da distância ao centro no preço por m²", figures.distance_effect(r), CURVE)),
         table("Características testadas e deixadas de fora", ["Característica", "Significância ao entrar no modelo", "Decisão"],
-              [(label, pct(a["tried"][key]["p"][5]), "Fora: acima de 10%") for label, key in (("Dormitórios", "bedrooms"), ("Idade", "age"), ("Andar", "floor"))]
+              [(label, pct(a["tried"][key]["p"][5]), "Fora: acima de 10%") for label, key in (("Dormitórios", "bedrooms"), ("Idade", "age"), ("Andar", "floor"), ("Época do negócio, em meses até a data-base", "month"))]
               + [("Vagas e conservação", "Sem teste", "Iguais em toda a amostra e no imóvel")]),
         para(d["homogeneity"]),
         table("Efeitos combinados testados", ["Combinação", "Significância ao entrar no modelo", "Decisão"],
               [(f"{SHORT[q[0]]} e {SHORT[q[1]]}".capitalize(), pct(f["p"][5]), "Fora: acima de 10%") for q, f in a["crossed"].items()]),
+        para(f'A combinação de {SHORT[a["closest"][0]]} e {SHORT[a["closest"][1]]} ficou perto do limite. Só um dado reúne padrão médio e negócio fechado, o que não basta para medir esse efeito. Com ela, o valor seria {brl(a["combined"])}, diferença de {signed_pct(a["combined"] / r["total"] - 1)}.'),
 
         h("10. Verificação do modelo"),
         table("Pressupostos da regressão", ["Pressuposto", "Verificação", "Resultado"], [
             ("Quantidade de dados", f"Mínimo de 3 × (k + 1) = {3 * (k + 1)} dados", f"Atendido: {n} dados"),
             ("Resíduos próximos da curva normal", f'Jarque-Bera = {num(a["jb"][0], 2)}; significância {pct(a["jb"][1])}', "Atendido: acima de 10%"),
-            ("Variância constante", f'White, forma reduzida: LM = {num(a["white"][0], 2)}; significância {pct(a["white"][1])}. Park, pela área: {pct(a["park"])}. Breusch-Pagan: {pct(r["bp_p"])}', "Atendido: acima de 10% nos três testes"),
+            ("Variância constante", f'White, forma reduzida: LM = {num(a["white"][0], 2)}; significância {pct(a["white"][1])}. Park, pela área: {pct(a["park"])}. Breusch-Pagan, pelo preço estimado: {pct(r["bp_p"])}', "Atendido: acima de 10% nos três testes"),
             ("Resíduos independentes", f'Durbin-Watson, com os dados em ordem de preço estimado: {num(r["dw"], 2)}', "Perto de 2, sem sinal de dependência"),
-            ("Variáveis sem repetição entre si", f'Maior correlação entre duas variáveis: {num(corr, 2)}, entre {SHORT[i]} e {SHORT[j]}', "Atendido: abaixo de 0,80"),
-            ("Variáveis sem repetição em conjunto", f'Maior R² de uma variável explicada pelas outras: {num(max(a["auxiliary"]), 3)}', "Sem dependência forte"),
-            ("Dados atípicos", f"Maior resíduo padronizado: {num(std_max, 2)}", "Nenhum além de 2"),
+            ("Variáveis pouco correlacionadas, duas a duas", f'Maior correlação entre duas variáveis: {num(corr, 2)}, entre {SHORT[i]} e {SHORT[j]}', "Atendido: abaixo de 0,80"),
+            ("Variáveis pouco correlacionadas, em conjunto", f'Maior R² de uma variável explicada pelas outras: {num(max(a["auxiliary"]), 3)}', "Sem dependência forte"),
+            ("Dados atípicos", f'Maior resíduo padronizado: {num(std_max, 2)}. Ajustado pelo peso h: {num(abs(a["adjusted"][a["farthest"]]), 2)}, no dado {a["farthest"] + 1}', f'O dado {a["farthest"] + 1} é o mais distante. Foi conferido e mantido'),
             ("Dados influentes", f'Maior distância de Cook: {num(max(r["cook"]), 3)}, no dado {top}', "Abaixo de 1, referência usual")]),
         table("Resíduos comparados à curva normal", ["Faixa de resíduo padronizado", "Na amostra", "Na curva normal"], [(f"De \u2212{z} a {z}", pct(v, 0), e) for z, v, e in zip(("1", "1,64", "1,96"), r["within"], ("68%", "90%", "95%"))]),
         pair(fig("Preço observado e preço estimado", figures.adherence(r), "Quanto mais perto da linha, menor a diferença entre o preço da amostra e o do modelo."),
@@ -178,7 +181,7 @@ def report_html(r, level=3, image=str, full=False):
              fig("Resíduos e distância", figures.residuals_by(r, "distance_km", [.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], "Distância ao centro, km", 1, "Gráfico de pontos: resíduos padronizados e distância"), "Sem padrão definido.")),
         pair(fig("Distribuição dos resíduos", figures.histogram(r), "A linha é a curva normal esperada para 24 dados."),
              fig("Resíduos em ordem e curva normal", figures.quantiles(r), "Pontos próximos da linha indicam distribuição próxima da normal.")),
-        fig("Influência de cada dado", figures.cook(r), f'O dado {top} tem a maior influência. Foi conferido e mantido. Sem ele, o valor seria {brl(a["without"])}, diferença de {signed_pct(a["without"] / r["total"] - 1)}.'),
+        fig("Influência de cada dado", figures.cook(r), f'O dado {top} tem a maior influência. Foi conferido e mantido. Sem ele, o valor seria {brl(a["without"])}, diferença de {signed_pct(a["without"] / r["total"] - 1)}, e a significância da área iria a {pct(a["without_p"][1])}, dentro do limite do grau II.'),
         sub("Validação"),
         para("Cada dado foi retirado, o modelo foi refeito com os outros 23 e o preço do dado retirado foi estimado."),
         table("Resultado da validação", ["Medida", "Resultado"], [("Erro médio, sem considerar o sinal", pct(a["mean_error"])), ("Maior erro", pct(a["max_error"])), ("Dados com erro de até 10%", f'{a["within_10"]} de {n}')]),
@@ -189,12 +192,12 @@ def report_html(r, level=3, image=str, full=False):
         "<ol>",
         f'<li>ln(R$/m²) = {coefficient(0)} {signed(1)} × {num(x[0], 6)} {signed(2)} × {x[1]} {signed(3)} × {num(x[2], 1)} {signed(4)} × 0 = {num(r["log_value"], 6)}</li>',
         f'<li>Preço por m² = e<sup>{num(r["log_value"], 6)}</sup> = {brl(r["centre"], 2)}</li>',
-        f'<li>Meia largura do intervalo de confiança, em ln = t × s × √h = {num(r["t_critical"], 3)} × {num(m["s"], 4)} × √{num(a["target_leverage"], 4)} = {num(r["t_critical"] * m["s"] * math.sqrt(a["target_leverage"]), 4)}</li>',
-        f'<li>Intervalo de confiança de 80% da média: {brl(r["low"], 2)} a {brl(r["high"], 2)} por m²</li>',
+        f'<li>Meia largura do intervalo de confiança, em ln = t × s × raiz de h = {num(r["t_critical"], 3)} × {num(m["s"], 4)} × raiz de {num(a["target_leverage"], 4)} = {num(r["t_critical"] * m["s"] * math.sqrt(a["target_leverage"]), 4)}</li>',
+        f'<li>Intervalo de confiança de 80%: {brl(r["low"], 2)} a {brl(r["high"], 2)} por m²</li>',
         f'<li>Valor total = {num(p["area_m2"], 0)} m² × {brl(r["centre"], 2)} = {brl(r["total"], 2)}</li>',
         f'<li>Valor arredondado = {brl(r["value"])}, diferença de {pct(abs(r["value"] / r["total"] - 1), 2)}. A norma admite até 1%</li>', "</ol>",
         table("Faixas em torno do valor calculado", ["Faixa", "De", "Até", "O que indica"], [
-            ("Intervalo de confiança de 80%", brl(r["low_total"]), brl(r["high_total"]), "Onde deve estar o preço médio de imóveis iguais"),
+            ("Intervalo de confiança de 80%", brl(r["low_total"]), brl(r["high_total"]), "Onde deve estar o valor central de imóveis iguais"),
             ("Intervalo de predição de 80%", *map(brl, r["single"]), "Onde deve estar o preço de uma venda isolada"),
             ("Campo de arbítrio de 15%", brl(r["total"] * .85), brl(r["total"] * 1.15), "Até onde o avaliador pode ajustar o valor, com justificativa"),
             ("Valores admissíveis", brl(max(r["low_total"], r["total"] * .85)), brl(min(r["high_total"], r["total"] * 1.15)), "Parte comum ao intervalo de confiança e ao campo de arbítrio")]),
@@ -204,8 +207,8 @@ def report_html(r, level=3, image=str, full=False):
         h("12. Graus de fundamentação e precisão"),
         para("São os graus que esta conta alcançaria se os dados fossem reais e estivessem conferidos."),
         table(f"O que a norma pede em cada grau, com k = {k} variáveis", ["Item", "Grau III", "Grau II", "Grau I"], GRADES),
-        table("Pontos de fundamentação", ["Item", "Grau", "Pontos", "Situação neste exemplo"], [(t, ROMAN[g], g, why) for t, g, why in r["items"]] + [("Total", ROMAN[r["grade"]], r["points"], "Enquadramento abaixo")]),
-        table("Enquadramento global", ["Exigência", "Grau III", "Grau II", "Neste exemplo"], [
+        table("Pontos de fundamentação", ["Item", "Grau", "Pontos", "Situação neste exemplo"], [(t, ROMAN[g], g, why) for t, g, why in r["items"]] + [("Total", ROMAN[r["grade"]], r["points"], "Ver tabela abaixo")]),
+        table("Grau alcançado", ["Exigência", "Grau III", "Grau II", "Neste exemplo"], [
             ("Pontos mínimos", 16, 10, r["points"]),
             ("Quantidade de dados, extrapolação e os dois testes de significância", "Todos no grau III", "Todos no grau II ou III", f'Quantidade no grau {ROMAN[r["items"][1][1]]}; demais no grau III'),
             ("Outros itens", "Grau II ou III", "Grau I ou acima", "Graus III e II")]),
@@ -214,7 +217,7 @@ def report_html(r, level=3, image=str, full=False):
         para(f'Resultado: <strong>grau {ROMAN[r["precision"]]} de precisão</strong>.'),
 
         h("13. Conclusão"),
-        para(f'O valor de mercado do imóvel fictício, na data-base de {d["reference_date"]}, é de <strong>{brl(r["value"])}</strong>, para venda à vista e livre de ônus. O laudo alcança grau {ROMAN[r["grade"]]} de fundamentação e grau {ROMAN[r["precision"]]} de precisão.'),
+        para(f'O valor de mercado do imóvel fictício, na data-base de {d["reference_date"]}, é de <strong>{brl(r["value"])}</strong>, para venda à vista e livre de ônus. Neste exemplo, a conta corresponde ao grau {ROMAN[r["grade"]]} de fundamentação e ao grau {ROMAN[r["precision"]]} de precisão.'),
         para(f'Município Fictício, {d["issue_date"]}.'),
 
         h("14. Onde cada exigência da norma é atendida"),
@@ -232,10 +235,10 @@ def report_html(r, level=3, image=str, full=False):
             ("Quantidade mínima e equilíbrio dos dados", "A.2, a e b", "Itens 8 e 10"), ("Hipóteses sobre as variáveis", "A.1.4", "Item 9"),
             ("Variáveis relevantes, irrelevantes e combinadas", "A.2, f", "Item 9"), ("Linearidade e formas da equação", "A.2.1.1", "Itens 8 e 9"),
             ("Normalidade", "A.2.1.2", "Item 10"), ("Variância constante", "A.2.1.3", "Item 10"), ("Independência dos resíduos", "A.2.1.4", "Item 10"),
-            ("Correlação entre variáveis", "A.2.1.5", "Item 10; anexo E"), ("Dados atípicos e influentes", "A.2.1.6", "Item 10"),
+            ("Correlação entre variáveis", "A.2.1.5", "Item 10; anexo E"), ("Dados atípicos e influentes", "A.2.1.6", "Item 10"), ("Resíduos comparados a cada variável", "A.2, h", "Item 10"),
             ("Testes de significância", "A.3", "Itens 9 e 10"), ("Poder de explicação", "A.4", "Item 9"), ("Preço na forma direta", "A.9", "Item 9"),
             ("Coerência e elasticidades", "9.2.1.5", "Item 9"), ("Campo de arbítrio e valores admissíveis", "8.2.1.5 e A.10", "Item 11"),
-            ("Símbolos e unidades", "4", "Anexo F")]),
+            ("Graus de fundamentação e precisão", "9.2", "Item 12"), ("Símbolos e unidades", "4", "Anexo F")]),
 
         h("15. Responsabilidade técnica"),
         para("No laudo contratado, esta parte traz o nome, a qualificação, o registro e a assinatura do engenheiro responsável, com o número da ART. Neste exemplo fictício os campos ficam vazios."),
@@ -248,7 +251,7 @@ def report_html(r, level=3, image=str, full=False):
         h("Anexo B. Planta e ambientes"),
         fig("Planta esquemática", figures.floor_plan(rooms), "Áreas medidas até o eixo das paredes. As aberturas em branco são portas; os traços azuis são janelas."),
         table("Ambientes vistoriados", ["Ambiente", "Área (m²)", "Piso", "Paredes", "Teto", "Estado"], [(q["name"], num(area(q)), *q["finish"]) for q in rooms] + [("Total", num(sum(map(area, rooms))), *[DASH] * 4)]),
-        table("Conferência de medidas no local", ["Ambiente", "Planta (m²)", "Medida (m²)", "Diferença"], [(t, num(u), num(v), pct(v / u - 1, 2)) for t, u, v in p["measured"]]),
+        table("Conferência de medidas no local", ["Ambiente", "Na planta, de parede a parede", "Medida no local", "Diferença na área"], [(t, f"{num(u)} × {num(v)} m", f"{num(w)} × {num(z)} m", pct(w * z / (u * v) - 1, 2)) for t, u, v, w, z in p["measured"]]),
         h("Anexo C. Relatório fotográfico"),
         para("Imagens ilustrativas criadas para este exemplo. Não mostram um imóvel real."), f'<div class="laudo-fotos">{photos}</div>']
     if full: return "\n".join(out + detailed_annexes(r, h, sub, para))
@@ -279,7 +282,8 @@ def detailed_annexes(r, h, sub, para):
         h("Anexo F. Símbolos e termos"),
         table("Símbolos e unidades", ["Símbolo", "Significado", "Unidade ou escala"], d["symbols"]), table("Termos usados", ["Termo", "Significado"], d["terms"]),
         h("Anexo G. ART e assinatura"),
-        table("Campos preenchidos no laudo contratado", ["Campo", "Neste exemplo"], [(t, "Vazio") for t in ("Engenheiro responsável", "Título profissional", "Registro no Crea", "Número da ART", "Local e data da assinatura", "Assinatura")]),
+        para("Neste exemplo, os campos abaixo ficam vazios. No laudo do seu imóvel, eles vêm preenchidos, com a ART registrada no Crea."),
+        table("Campos do laudo contratado", ["Campo", "O que você recebe"], [("Responsável técnico", "Nome, título profissional e registro no Crea"), ("ART", "Número e cópia da ART do serviço"), ("Assinatura", "Assinatura do responsável, com local e data")]),
     ]
 
 

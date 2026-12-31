@@ -94,3 +94,5 @@ def test_page_count_is_the_one_in_the_file():
     pages = json.loads(BUILD.read_text(encoding="utf-8"))["pages"]
     assert pages == len(re.findall(rb"/Type\s*/Page\b", PDF.read_bytes()))
     assert f"O PDF tem {pages} páginas" in TEXT(GUIDE) and f"em {pages} páginas" in TEXT(OFFER)
+    assert f"laudo fictício de {pages} páginas" in TEXT(OFFER)
+    assert b"/avaliacao-imoveis-urbanos/#comprar" in PDF.read_bytes()

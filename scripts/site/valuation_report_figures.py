@@ -23,8 +23,8 @@ def figure(number, title, picture, caption):
     return f'<figure class="laudo-grafico">{picture}<figcaption><strong>Figura {number}. {title}.</strong> {caption}</figcaption></figure>'
 
 
-def scatter(xs, ys, x_ticks, y_ticks, x_label, y_label, places):
-    p = Plot(x_ticks, y_ticks, x_label, y_label, places)
+def scatter(xs, ys, x_ticks, y_ticks, x_label, y_label, places, y_places=0):
+    p = Plot(x_ticks, y_ticks, x_label, y_label, places, y_places)
     for n, (a, b) in enumerate(zip(xs, ys), 1): p.dot(a, b, f"Dado {n}")
     return p
 
@@ -32,6 +32,12 @@ def scatter(xs, ys, x_ticks, y_ticks, x_label, y_label, places):
 def price_by(r, key, grid, x_label, places, label):
     xs = [s[key] for s in r["data"]["sample"]]
     return scatter(xs, r["observed"], grid, ticks(r["observed"], 1000), x_label, "R$/m²", places).svg(label)
+
+
+def transformed(r, column, grid, x_label, places, label):
+    """Both variables on the scale used in the equation (NBR 14653-2, A.2.1.1)."""
+    ys = [math.log(v) for v in r["observed"]]
+    return scatter(r["columns"][column], ys, grid, ticks(ys, .2), x_label, "ln(R$/m²)", places, 1).svg(label)
 
 
 def residuals_by(r, key, grid, x_label, places, label):

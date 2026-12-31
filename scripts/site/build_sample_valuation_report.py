@@ -27,6 +27,7 @@ from valuation_statistics import fit, mean_interval, t_quantile  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data/services/sample-valuation-report.v1.json"
 PDF = ROOT / "assets/avaliacao-imobiliaria/laudo-de-avaliacao-exemplo-ficticio.pdf"
+CHECKOUT = ROOT / "data/commercial/urban-property-valuation-checkout.v1.json"
 BUILD = ROOT / "data/services/sample-valuation-report.build.json"
 PREVIEW = PDF.with_name("laudo-exemplo-ficticio-pagina-1.jpg")
 PAGES = json.loads(BUILD.read_text(encoding="utf-8")).get("pages")
@@ -115,20 +116,27 @@ def report_html(r=None, level=3, image=str, full=False):
 STYLE = """@page{size:A4;margin:24mm 17mm 20mm}*{box-sizing:border-box}body{font:10.5pt/1.45 Arial,Helvetica,sans-serif;color:#1c1c1c;margin:0}
 h1{font-size:20pt;line-height:1.15;margin:0 0 3mm}h2{font-size:13pt;color:#224663;margin:7mm 0 2mm;break-after:avoid}h3{font-size:10.5pt;margin:4mm 0 2mm;break-after:avoid}p{margin:0 0 3mm}li{margin-bottom:1mm}
 table{border-collapse:collapse;width:calc(100% - .4mm);margin:2mm 0 4mm;font-size:8.8pt}caption{text-align:left;font-weight:bold;margin-bottom:1mm}th,td{border:.3mm solid #b8c1c9;padding:1.2mm 1.6mm;text-align:left;vertical-align:top}thead th{background:#e9eef2}tr{break-inside:avoid}thead{display:table-header-group}.table-scroll,ol{break-inside:avoid}
-figure{margin:3mm 0 5mm;break-inside:avoid}svg{width:112mm;height:auto;display:block}figcaption{font-size:9pt}.laudo-par{break-inside:avoid}.laudo-par figure{min-width:0}.laudo-par svg{width:100%}.laudo-par text{font-size:16px}.long{font-size:7.8pt}.long :is(td,thead th){white-space:nowrap}.long :is(th,td){padding-block:.85mm}.laudo-par,.laudo-fotos{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.laudo-fotos img{width:100%;height:auto;display:block}.laudo-formula{background:#f3f5f7;padding:3mm;font-weight:bold}.fichas{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.ficha{font-size:7.8pt}.ficha :is(th,td){padding-block:.45mm}.nova-folha{break-after:page}.laudo-fotos figcaption{margin-top:1mm}.ficha thead{display:none}.ficha caption{color:#224663;font-size:9.5pt}.ficha th{width:32%}.sumario{break-inside:avoid;margin-top:6mm}.sumario ol{columns:2;column-gap:8mm;padding-left:6mm;margin:0 0 3mm}.sumario ul{columns:2;column-gap:8mm;padding-left:6mm;margin:0}.aviso{border:.6mm solid #9a4a1c;padding:3mm;margin:0 0 5mm}"""
+figure{margin:3mm 0 5mm;break-inside:avoid}svg{width:112mm;height:auto;display:block}figcaption{font-size:9pt}.laudo-par{break-inside:avoid}.laudo-par figure{min-width:0}.laudo-par svg{width:100%}.laudo-par text{font-size:16px}.long{font-size:7.8pt}.long :is(td,thead th){white-space:nowrap}.long :is(th,td){padding-block:.85mm}.laudo-par,.laudo-fotos{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.laudo-fotos img{width:100%;height:auto;display:block}.laudo-formula{background:#f3f5f7;padding:3mm;font-weight:bold}.fichas{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.ficha{font-size:7.8pt}.ficha :is(th,td){padding-block:.45mm}.compra{border-left:1mm solid #1d6fb8;padding:2mm 3mm;background:#f3f6f9;break-inside:avoid}.compra a{color:#14588f;font-weight:bold}.nova-folha{break-after:page}.laudo-fotos figcaption{margin-top:1mm}.ficha thead{display:none}.ficha caption{color:#224663;font-size:9.5pt}.ficha th{width:32%}.sumario{break-inside:avoid;margin-top:6mm}.sumario ol{columns:2;column-gap:8mm;padding-left:6mm;margin:0 0 3mm}.sumario ul{columns:2;column-gap:8mm;padding-left:6mm;margin:0}.aviso{border:.6mm solid #9a4a1c;padding:3mm;margin:0 0 5mm}"""
 
 
 def embedded(path):
     return "data:image/jpeg;base64," + base64.b64encode((ROOT / path.lstrip("/")).read_bytes()).decode()
 
 
+def purchase(sentence):
+    """Same price the server charges."""
+    option = json.loads(CHECKOUT.read_text(encoding="utf-8"))["options"][0]
+    return (f'<p class="compra">{sentence} <a href="https://confenge.com.br/avaliacao-imoveis-urbanos/#comprar">Compre o laudo do seu imóvel</a>, '
+            f'com ART, em {option["label"]}, por {brl(option["amountCents"] / 100)}.</p>')
+
+
 def document(r):
     d = r["data"]
     listed = lambda items, tag: f"<{tag}>" + "".join(f"<li>{i}</li>" for i in items) + f"</{tag}>"
     contents = f'<section class="sumario"><h2>Sumário</h2>{listed(SECTIONS, "ol")}<h3>Anexos</h3>{listed(ANNEXES, "ul")}</section>'
-    body = report_html(r, 2, embedded, full=True).replace("<h2>2. ", contents + "<h2>2. ", 1)
+    body = report_html(r, 2, embedded, full=True).replace("<h2>2. ", purchase("Precisa de um laudo assinado?") + contents + "<h2>2. ", 1)
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>{d["title"]}</title><style>{STYLE}</style></head><body><h1>{d["title"]}</h1>'
-            f'<p class="aviso"><strong>{d["notice"]}.</strong> {d["about"]} Sem assinatura, registro ou ART. Não use como laudo.</p>{body}</body></html>')
+            f'<p class="aviso"><strong>{d["notice"]}.</strong> {d["about"]} Sem assinatura, registro ou ART. Não use como laudo.</p>{body}{purchase("Este foi um exemplo fictício.")}</body></html>')
 
 
 PRINT = """import fs from 'node:fs';import puppeteer from 'puppeteer-core';import {resolveChromePath} from '%s/scripts/site/resolve_chrome.mjs';

@@ -12,12 +12,12 @@
   "area_m2": 82,
   "finish_high": 1,
   "distance_km": 1.4,
-  "description": "Apartamento no 3º andar, com três dormitórios, uma suíte, sala, cozinha, área de serviço e uma vaga. Edifício de oito pavimentos, com elevador. Construído há 11 anos.",
+  "description": "Apartamento no 3º andar, com três dormitórios, sendo uma suíte, sala, cozinha, área de serviço e uma vaga. Edifício de oito pavimentos, com elevador. Construído há 11 anos.",
   "documents": "Os cinco documentos são fictícios. A área privativa de 82 m² é a mesma na matrícula, no IPTU, na planta e na convenção. Não foi encontrada divergência entre eles.",
   "inspection": [
    "Acabamento de padrão alto: piso de porcelanato, bancadas de pedra e esquadrias de alumínio.",
    "Conservação boa, com pintura recente e instalações em uso no dia da visita.",
-   "Sala e dormitório 2 medidos no local, com diferença inferior a 1% em relação à planta.",
+   "Sala e dormitório 2 medidos no local, com diferença inferior a 1% em relação às medidas internas da planta.",
    "Sala e dormitórios 1 e 2 com janela para a rua. Luz natural em todos os dormitórios.",
    "Ocupação pela pessoa proprietária, que acompanhou a visita."
   ],
@@ -91,7 +91,7 @@
    [
     "Convenção do condomínio",
     "Registro fictício",
-    "Uso residencial e vaga vinculada à unidade"
+    "Área privativa, uso residencial e vaga vinculada à unidade"
    ],
    [
     "Lei de uso do solo",
@@ -150,7 +150,7 @@
    ],
    [
     "Equipamentos comunitários",
-    "Escola a 600 m, posto de saúde a 900 m e praça a 500 m"
+    "Escola a 600 m, posto de saúde a 900 m, base da polícia a 1,1 km, biblioteca a 1,2 km e praça a 500 m"
    ]
   ],
   "rooms": [
@@ -312,13 +312,17 @@
   "measured": [
    [
     "Sala",
-    20.0,
-    19.88
+    3.85,
+    4.85,
+    3.84,
+    4.83
    ],
    [
     "Dormitório 2",
-    10.8,
-    10.74
+    2.85,
+    3.45,
+    2.84,
+    3.44
    ]
   ],
   "age": 11,
@@ -861,7 +865,7 @@
  "photos": [
   [
    "fachada",
-   "Fachada do edifício, com desgaste leve na pintura"
+   "Trecho da fachada, com desgaste leve e uniforme na pintura"
   ],
   [
    "sala",
@@ -873,7 +877,7 @@
   ],
   [
    "suite",
-   "Dormitório 1, com acesso ao closet"
+   "Dormitório 1, visto da entrada"
   ],
   [
    "banheiro",
@@ -1020,7 +1024,7 @@
   ],
   [
    "Vistoria dos dados",
-   "Externa, sem entrada nas unidades. Por isso a identificação da amostra ficou no grau II"
+   "Externa, sem entrada nas unidades"
   ],
   [
    "Pagamento",
@@ -1114,12 +1118,16 @@
    "Resíduo dividido pelo erro padrão da regressão"
   ],
   [
+   "Resíduo ajustado",
+   "Resíduo padronizado corrigido pelo peso h do dado"
+  ],
+  [
    "Significância",
-   "Chance de encontrar um efeito deste tamanho se a característica não afetasse o preço. Quanto menor, melhor"
+   "Chance de encontrar um efeito deste tamanho ou maior se a característica não afetasse o preço. Quanto menor, melhor"
   ],
   [
    "Intervalo de confiança",
-   "Faixa em torno do preço médio de imóveis iguais ao avaliado"
+   "Faixa em torno da estimativa central para imóveis iguais ao avaliado"
   ],
   [
    "Intervalo de predição",
@@ -1144,6 +1152,6 @@
  ],
  "source_short": [
   "Imobiliária fictícia, com escritura",
-  "Portal fictício, com ligação"
+  "Portal fictício, confirmado por telefone"
  ]
 }

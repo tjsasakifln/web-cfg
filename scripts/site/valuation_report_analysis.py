@@ -1,6 +1,7 @@
 """Model checks of the fictitious valuation report, item by item of NBR 14653-2:2011, Annex A."""
 from __future__ import annotations
 import math
+import re
 
 from valuation_statistics import fit
 
@@ -62,6 +63,10 @@ def analyse(r):
     e, n = m["residuals"], m["n"]; ys = [math.log(o) for o in r["observed"]]; hats = leverages(m, xs)
     added = lambda extra: fit([[*x, v] for x, v in zip(xs, extra)], ys)
     tried = {key: added([s[key] for s in sample]) for key in ("bedrooms", "age", "floor")}
+    # Months from the closing of the deal to the reference date; asking prices are current.
+    current = int(r["data"]["reference_date"].split("/")[1])
+    closing = [re.search(r"Fechado em (\d+)/", s["terms"]) for s in sample]
+    tried["month"] = added([current - int(c[1]) if c else 0 for c in closing])
     crossed = {pair: added([x[pair[0]] * x[pair[1]] for x in xs]) for pair in ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))}
     auxiliary = [fit([[x[j] for j in range(4) if j != i] for x in xs], [x[i] for x in xs])["r2"] for i in range(4)]
     squares = [v * v for v in e]
@@ -73,7 +78,12 @@ def analyse(r):
     top = max(range(n), key=lambda i: r["cook"][i])
     keep = [i for i in range(n) if i != top]
     without = fit([xs[i] for i in keep], [ys[i] for i in keep])
-    return dict(tried=tried, crossed=crossed, vif=[1 / (1 - v) for v in auxiliary], auxiliary=auxiliary,
+    adjusted = [z / math.sqrt(1 - h) for z, h in zip(r["std"], hats)]
+    farthest = max(range(n), key=lambda i: abs(adjusted[i]))
+    closest = min(crossed, key=lambda pair: crossed[pair]["p"][5])
+    i, j = closest; x = r["target"]
+    combined = math.exp(sum(c * v for c, v in zip(crossed[closest]["b"], [1, *x, x[i] * x[j]]))) * r["data"]["property"]["area_m2"]
+    return dict(adjusted=adjusted, farthest=farthest, closest=closest, combined=combined, without_p=without["p"], tried=tried, crossed=crossed, vif=[1 / (1 - v) for v in auxiliary], auxiliary=auxiliary,
                 jb=jarque_bera(e), white=(white, chi2_two(white)), park=park, left_out=left_out, errors=errors,
                 mean_error=sum(map(abs, errors)) / n, max_error=max(map(abs, errors)), within_10=sum(abs(v) <= .10 for v in errors),
                 quantiles=[(normal_quantile((k + .5) / n), r["std"][i]) for k, i in enumerate(order)],

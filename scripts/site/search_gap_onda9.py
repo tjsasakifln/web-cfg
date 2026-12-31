@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from build_sample_valuation_report import PAGES, compute, report_html
+import json
+
+from build_sample_valuation_report import CHECKOUT, PAGES, brl, compute, report_html
 from search_gap_common import cta, valuation_purchase_link
 
 SERVICE = "/avaliacao-imoveis-urbanos/"
@@ -12,6 +14,23 @@ SPU = "https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao/avaliacao-de
 ART = "https://www.confea.org.br/servicos-prestados/anotacao-de-responsabilidade-tecnica-art"
 SAMPLE_PDF = "/assets/avaliacao-imobiliaria/laudo-de-avaliacao-exemplo-ficticio.pdf"
 SAMPLE = compute()
+STANDARD = json.loads(CHECKOUT.read_text(encoding="utf-8"))["options"][0]
+
+
+def sample_purchase(place: str, lead: str = "") -> str:
+    """Price and deadline come from the offer the server charges."""
+    price = brl(STANDARD["amountCents"] / 100)
+    return (f'<p>{lead}{cta(SERVICE + "#comprar", f"Comprar o laudo do seu imóvel por {price}", f"guia-modelo-laudo-exemplo-{place}")}, '
+            f'com ART, em {STANDARD["label"]}.</p>')
+
+
+def sample_with_links() -> str:
+    """The purchase stays within reach after the summary and after the conclusion."""
+    parts = report_html(SAMPLE)
+    for heading, place in (("<h3>2. ", "resumo-compra"), ("<h3>14. ", "conclusao-compra")):
+        assert parts.count(heading) == 1, heading
+        parts = parts.replace(heading, sample_purchase(place) + heading)
+    return parts
 DATE = {"published": "2026-12-10", "published_label": "10 de dezembro de 2026"}
 
 
@@ -47,15 +66,18 @@ GUIDES = [
 <p><strong>{SAMPLE["data"]["notice"]}.</strong> {SAMPLE["data"]["about"]} Sem assinatura, registro ou ART. Não use como laudo.</p>
 <p>O exemplo avalia um apartamento de 82 m² para venda e segue as partes 1 e 2 da NBR 14653. Ele mostra a vistoria, os 24 dados de mercado, os testes do modelo e cada conta até o valor. O item 14 indica onde cada exigência da norma é atendida.</p>
 <p>O PDF tem {PAGES} páginas. Além do que está aqui, traz as fichas dos 24 dados, a planilha do modelo, as matrizes e o glossário.</p>
-<p><a href="{SAMPLE_PDF}" download>Baixar o laudo de exemplo em PDF</a> ou {cta(SERVICE + "#comprar", "comprar o laudo do seu imóvel", "guia-modelo-laudo-exemplo-compra")}.</p>
-{report_html(SAMPLE)}
-<p><a href="{SAMPLE_PDF}" download>Baixar as {PAGES} páginas em PDF</a> ou {cta(SERVICE + "#comprar", "comprar o laudo do seu imóvel", "guia-modelo-laudo-exemplo-fim-compra")}.</p>
+<p><a href="{SAMPLE_PDF}" download>Baixar o laudo de exemplo em PDF</a>.</p>
+{sample_purchase("compra")}
+<p>Quem assina o seu laudo é o engenheiro civil <a href="/especialista/tiago-jun-sasaki/">Tiago Jun Sasaki</a>, CREA-SC 166954-1. Todo laudo identifica o imóvel, os documentos, o método, o cálculo, o valor e o responsável. O método, a quantidade de dados e os graus variam com o imóvel e o mercado.</p>
+{sample_with_links()}
+<p><a href="{SAMPLE_PDF}" download>Baixar as {PAGES} páginas em PDF</a>.</p>
+{sample_purchase("fim-compra")}
 </section>
 <section id="modelo">
 <h2>Modelo de laudo em Word e PDF para organizar o pedido</h2>
 <p>Um laudo de avaliação de imóvel identifica o bem, explica como os dados foram analisados e apresenta um valor fundamentado para uma finalidade e uma data. A tabela abaixo é um roteiro para organizar o pedido ou conferir um laudo recebido. Preencher o roteiro não determina o valor do imóvel nem substitui o laudo assinado por profissional habilitado.</p>
 <p><a href="/assets/avaliacao-imobiliaria/roteiro-para-laudo-avaliacao-imovel.docx" download>Baixar roteiro editável em Word (.docx)</a> ou <a href="/assets/avaliacao-imobiliaria/roteiro-para-laudo-avaliacao-imovel.pdf" download>baixar roteiro para impressão (.pdf)</a>. Se você recebeu um laudo assinado digitalmente, preserve o PDF original para conferir a assinatura.</p>
-<p>O exemplo usa uma loja fictícia com 68 m² de área privativa informada. A área é ilustrativa e o valor fica em branco de propósito.</p>
+<p>Este roteiro é separado do laudo do apartamento. Ele parte de uma loja fictícia de 68 m² e deixa o valor em branco, para você preencher com os dados do seu imóvel.</p>
 <div class="table-scroll"><table>
 <caption>Campos que você pode conferir no laudo de avaliação</caption>
 <thead><tr><th scope="col">Campo</th><th scope="col">O que observar</th></tr></thead>
