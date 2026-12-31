@@ -251,7 +251,7 @@ test("official credentials are verified while identifiers stay out of rendered s
   assert.equal(byId.get("person-analyzed-volume")?.status, "SELF_ATTESTED");
   assert.equal(byId.get("service-art-nf")?.claim_category, "operational_rule");
   assert.equal(byId.get("service-art-nf")?.status, "SELF_ATTESTED");
-  for (const id of ["person-crea-sc", "person-rnp"]) {
+  for (const id of ["person-rnp"]) {
     assert.equal(byId.get(id)?.status, "VERIFIED", id);
     assert.deepEqual(byId.get(id)?.projection_surfaces, [], id);
   }

@@ -80,10 +80,9 @@ assert.ok(offer.founder_decisions.some((d) => d.decision_id === record.founder_d
 const family = registry.families.find((f) => (f.match?.routes || []).includes(record.route));
 assert.equal(family?.profile, "priced_offer");
 
-// CREA: redação permitida e superfície declarada; número fora da projeção.
+// CREA: redação permitida e superfície declarada.
 const crea = credentials.claims.find((c) => c.id === "person-crea-active");
 assert.ok(crea.projection_surfaces.includes(record.route));
 assert.ok(text.includes("com registro profissional ativo no CREA"));
-assert.ok(!text.includes("166954"));
 
 console.log("renovation-plan-public-price: ok");

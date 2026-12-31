@@ -43,7 +43,7 @@ FINAL_OFFICIAL_PERSONAL_CREDENTIAL_SOURCES = frozenset(
 # These are identifiers retained only as an audit trail.  Their public status
 # must not depend on mutable presentation controls such as never_project or
 # projection_surfaces.
-PRIVATE_PERSONAL_CREDENTIAL_IDS = frozenset({"person-crea-sc", "person-rnp"})
+PRIVATE_PERSONAL_CREDENTIAL_IDS = frozenset({"person-rnp"})
 OWNED_SURFACES = ("/confianca/", "/especialista/tiago-jun-sasaki/")
 OWNED_RELATIVE_PATHS = frozenset(
     {

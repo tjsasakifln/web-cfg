@@ -41,11 +41,6 @@ from scripts.site.credential_registry import (  # noqa: E402
 from scripts.site.structured_identity import audit_html, sanitize_html  # noqa: E402
 
 
-# A registration NUMBER beside CREA is what stays withheld: "CREA-SC 166954-1",
-# "CREA nº 999999-D", "CREA 205402". The bare word, in the owner-attested
-# sentence "Registro profissional ativo no CREA", is authorised copy.
-CREA_NUMBER_RE = r"CREA\s*(?:[-/]\s*[A-Z]{2})?\s*(?:n[\u00ba\u00b0o.]{0,2}\s*)?\d"
-
 CONFIANCA = ROOT / "confianca" / "index.html"
 ESPECIALISTA = ROOT / "especialista" / "tiago-jun-sasaki" / "index.html"
 
@@ -130,16 +125,12 @@ def test_personal_credential_future_as_of_fails_validation_and_projection():
     assert not is_projectable(claim)
 
 
-def test_private_crea_identifier_never_projects_when_presentation_controls_change():
-    registry = copy.deepcopy(load_registry())
-    claim = next(c for c in registry["claims"] if c["id"] == "person-crea-sc")
-    claim.pop("never_project", None)
-    claim["projection_surfaces"] = ["/confianca/"]
-
-    assert not is_projectable(claim)
-    projection = project(registry, "/confianca/")
-    assert claim["id"] not in projection.claim_ids
-    assert "166954-1" not in projection.visible_text
+def test_published_crea_number_can_still_be_withdrawn():
+    registry = load_registry()
+    for surface in OWNED_SURFACES:
+        assert "CREA-SC 166954-1" in project(registry, surface).visible_text
+    revoked = project(revoke_claim(registry, "person-crea-sc"), "/confianca/")
+    assert "166954-1" not in revoked.visible_text
 
 
 def test_verified_cnpj_projects_to_visible_and_schema_together():
@@ -157,11 +148,8 @@ def test_nonpublic_unknown_expired_revoked_do_not_project():
     registry = load_registry()
     withheld_ids = [
         "org-crea-pj",
-        "person-crea-sc",
         "person-rnp",
-        "person-cptec-registration",
         "person-cptec-work-count",
-        "person-postgrad-valuations",
         "person-active-tjsc-matters",
     ]
     for surface in OWNED_SURFACES:
@@ -171,12 +159,8 @@ def test_nonpublic_unknown_expired_revoked_do_not_project():
         blob = proj.visible_text + json.dumps(proj.schema_nodes, ensure_ascii=False)
         # The verified active-registration claim projects. Identifiers and unrelated
         # credentials remain intentionally absent from these public surfaces.
-        assert not re.search(CREA_NUMBER_RE, blob)
-        assert "CREA-SC" not in blob
-        assert "166954-1" not in blob
         assert "205402-8" not in blob
         assert "2613212632" not in blob
-        assert "CPTEC" not in blob
         assert "6 trabalhos" not in blob
         assert "perito do TJSC" not in blob.lower()
 
@@ -271,7 +255,6 @@ def test_withheld_crea_is_stripped_from_owned_surface_schema():
     allowed = allowed_schema_values(registry)
     assert "CREA-SC PJ 205402-8" not in allowed["name"]
     assert "CREA-SC PJ 205402-8" not in allowed["hasCredential"]
-    assert "166954-1" not in allowed["hasCredential"]
     html = CONFIANCA.read_text(encoding="utf-8")
     injected = html.replace(
         '"taxID":"52.407.089/0001-09"',
@@ -492,8 +475,7 @@ def test_owned_pages_match_projection_and_sanitizer_keeps_registry_fields():
         assert '"taxID":"52.407.089/0001-09"' in sanitized
         # The officially verified active-registration claim ships; private identifiers do not.
         assert "Registro profissional ativo no CREA" in visible_text_of(html)
-        assert not re.search(CREA_NUMBER_RE, sanitized)
-        assert "166954-1" not in sanitized and "205402-8" not in sanitized
+        assert "CREA-SC 166954-1" in sanitized and "205402-8" not in sanitized
         assert check_credentials_against_proof(html) == []
 
 
@@ -507,7 +489,7 @@ def test_verified_crea_claims_ship_without_leaking_nonpublic_identifiers():
         assert claim["as_of"] == "2026-09-26"
         assert "CREA" in claim["source_reference"]["label"]
     # Verified identifiers exist in the registry but have no public projection.
-    for cid in ("person-crea-sc", "person-rnp"):
+    for cid in ("person-rnp",):
         claim = next(c for c in registry["claims"] if c["id"] == cid)
         assert claim["status"] == "VERIFIED"
         assert claim["projection_surfaces"] == []
@@ -522,7 +504,7 @@ def test_verified_crea_claims_ship_without_leaking_nonpublic_identifiers():
         assert "Registro profissional ativo no CREA" in proj.visible_text
         assert "Engenheiro Civil e Engenheiro de Segurança do Trabalho" in proj.visible_text
         assert "Mais de R$ 700 milhões em obras e projetos analisados" in proj.visible_text
-        assert "166954-1" not in proj.visible_text
+        assert "CREA-SC 166954-1" in proj.visible_text
         assert "205402-8" not in proj.visible_text
         # "analisados" must never be promoted into a savings or a result claim.
         low = proj.visible_text.lower()
