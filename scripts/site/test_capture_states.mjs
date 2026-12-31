@@ -499,7 +499,7 @@ async function renderUnder(env) {
     await page.setViewport({ width: 400, height: 300, deviceScaleFactor: 1 });
     await page.setContent(FIXTURE, { waitUntil: "networkidle0" });
     let layout = await prepareFullPageCapture(page, state);
-    const shot = await page.screenshot({ fullPage: state.fullPage });
+    const shot = Buffer.from(await page.screenshot({ fullPage: state.fullPage }));
     layout = await verifyFullPageCapture(page, state, layout);
     const jsState = await page.evaluate(() => document.getElementById("js-state").textContent);
     const probeColor = await page.evaluate(

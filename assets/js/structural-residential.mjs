@@ -108,7 +108,7 @@ function initCalculator(doc) {
     area.setAttribute('aria-invalid', String(cents === null));
     box.classList.toggle('is-invalid', cents === null);
     if (buy) buy.href = cents === null ? '/projetos-prontos/#monte-seu-projeto' :
-      `/projetos-prontos/?area=${PLAIN_AREA(area.value)}&prazo=${days.value}&disciplinas=estrutura#monte-seu-projeto`;
+      `/projetos-prontos/?area=${Number(PLAIN_AREA(area.value))}&prazo=${Number(days.value)}&disciplinas=estrutura#monte-seu-projeto`;
     context.textContent = cents === null ? '' : `${area.value.trim()} m² em ${days.value} dias`;
     total.textContent = cents === null ? `Informe uma área de ${pricing.areaMin} a ${pricing.areaMax.toLocaleString('pt-BR')} m².` : money.format(cents / 100);
   };
