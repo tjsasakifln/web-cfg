@@ -149,7 +149,15 @@ Two measurements are deliberately made identical on both sides
   of the three rows must meet the same floor. All rows stay in the summary
   (`performance_confirmations` lists the pages), every other budget applies to
   each row, and beyond five such pages nothing else is confirmed and the run
-  fails. Critical money routes keep three runs with the worst one deciding.
+  fails. Critical money routes keep three runs with the worst one deciding,
+  except for LCP.
+- **LCP of the critical routes (2026-12-30)**: the median of the three rows must
+  meet the unchanged 2,000 ms budget, in the lab and for the home on the edge.
+  Lantern alternates between two simulated values on an unchanged artifact: in
+  the qualifications of `8e66505da` two routes gave 2,136 and 2,014 ms in one of
+  three rows while the real paint of those rows was 59 and 135 ms. A route slow
+  in two of three rows still fails, a missing or unmeasured row fails closed, and
+  every row stays in the summary.
 - **Protocol**: the runner's Chrome disables QUIC (`--disable-quic`). Lantern
   models multiplexing only for `h2`; an `h3` session is simulated as HTTP/1.1
   with a handshake per connection, which inflated the edge LCP by ~300 ms on
