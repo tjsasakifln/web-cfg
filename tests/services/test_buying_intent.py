@@ -89,7 +89,7 @@ def test_budget_routes_price_reference_and_contract_regime_to_different_guides()
 
 def test_valuation_distinguishes_formal_report_from_initial_opinion():
     raw, body = body_for("avaliacao-imoveis-urbanos")
-    assert "Laudo de avaliação de imóveis urbanos" in inspect_search_head(
+    assert "Laudo de avaliação de imóvel" in inspect_search_head(
         raw, "/avaliacao-imoveis-urbanos/"
     )["title"]
     assert "venda, compra, inventário ou partilha" in body[:body.index('id="service-signal-title"')]
@@ -113,7 +113,7 @@ def test_valuation_names_standard_purposes_field_base_and_dispute_bridge():
     assert "Qual a diferença entre PTAM e laudo de avaliação?" in body
     assert "Por quanto tempo o laudo é válido?" in body
     assert 'href="/assistencia-tecnica-pericial-engenharia/"' in body
-    assert 'href="/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos"' in body
+    assert 'href="/conteudos/modelo-laudo-avaliacao-imovel/#laudo-completo"' in body
     assert "—" not in body[body.index('id="service-title"'):]
 
 

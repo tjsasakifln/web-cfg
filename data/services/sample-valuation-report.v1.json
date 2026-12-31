@@ -1,0 +1,199 @@
+{
+ "schema": "confenge.sample-valuation-report/1.0",
+ "notice": "EXEMPLO FICTÍCIO",
+ "about": "Imóvel, pessoas, amostra, datas e valores criados para demonstração. Nenhum dado de cliente, anúncio ou negócio real.",
+ "title": "Laudo de avaliação de apartamento: exemplo fictício completo",
+ "reference_date": "30/11/2026",
+ "inspection_date": "25/11/2026",
+ "issue_date": "02/12/2026",
+ "property": {
+  "kind": "Apartamento residencial",
+  "address": "Rua do Exemplo, 100, apartamento 302, Bairro Modelo, Município Fictício",
+  "area_m2": 82,
+  "finish_high": 1,
+  "distance_km": 1.4,
+  "description": "Apartamento no 3º andar, com três dormitórios, uma suíte, sala, cozinha, área de serviço e uma vaga. Edifício de oito pavimentos, com elevador.",
+  "documents": "Matrícula, IPTU, planta e convenção do condomínio, todos fictícios. A área privativa de 82 m² é a mesma nos quatro documentos.",
+  "inspection": [
+   "Padrão de acabamento alto: piso de porcelanato, bancadas de pedra e esquadrias de alumínio.",
+   "Conservação boa. Pintura recente e instalações em uso no dia da visita.",
+   "Mancha seca no teto do banheiro social, sem umidade no dia da visita. Não foi feito ensaio.",
+   "Áreas medidas por amostragem em dois ambientes, com diferença inferior a 1% em relação à planta."
+  ]
+ },
+ "client": "Pessoa proprietária fictícia",
+ "purpose": "Determinar o valor de mercado para orientar a venda do imóvel, livre de ônus e pago à vista.",
+ "confidence": 0.8,
+ "discretion": 0.15,
+ "rounding": 1000,
+ "sample": [
+  {
+   "area_m2": 78,
+   "finish_high": 1,
+   "distance_km": 2.0,
+   "offer": 0,
+   "price": 456000
+  },
+  {
+   "area_m2": 66,
+   "finish_high": 1,
+   "distance_km": 1.1,
+   "offer": 0,
+   "price": 393000
+  },
+  {
+   "area_m2": 69,
+   "finish_high": 1,
+   "distance_km": 2.7,
+   "offer": 0,
+   "price": 376000
+  },
+  {
+   "area_m2": 112,
+   "finish_high": 1,
+   "distance_km": 1.7,
+   "offer": 0,
+   "price": 569000
+  },
+  {
+   "area_m2": 71,
+   "finish_high": 1,
+   "distance_km": 2.1,
+   "offer": 0,
+   "price": 360000
+  },
+  {
+   "area_m2": 78,
+   "finish_high": 1,
+   "distance_km": 0.8,
+   "offer": 0,
+   "price": 468000
+  },
+  {
+   "area_m2": 71,
+   "finish_high": 1,
+   "distance_km": 2.8,
+   "offer": 0,
+   "price": 377000
+  },
+  {
+   "area_m2": 81,
+   "finish_high": 0,
+   "distance_km": 2.2,
+   "offer": 0,
+   "price": 339000
+  },
+  {
+   "area_m2": 71,
+   "finish_high": 1,
+   "distance_km": 1.2,
+   "offer": 1,
+   "price": 467000
+  },
+  {
+   "area_m2": 66,
+   "finish_high": 1,
+   "distance_km": 1.0,
+   "offer": 1,
+   "price": 476000
+  },
+  {
+   "area_m2": 61,
+   "finish_high": 1,
+   "distance_km": 1.4,
+   "offer": 1,
+   "price": 396000
+  },
+  {
+   "area_m2": 112,
+   "finish_high": 0,
+   "distance_km": 1.8,
+   "offer": 1,
+   "price": 611000
+  },
+  {
+   "area_m2": 112,
+   "finish_high": 1,
+   "distance_km": 1.2,
+   "offer": 1,
+   "price": 605000
+  },
+  {
+   "area_m2": 104,
+   "finish_high": 0,
+   "distance_km": 2.3,
+   "offer": 1,
+   "price": 491000
+  },
+  {
+   "area_m2": 78,
+   "finish_high": 1,
+   "distance_km": 2.2,
+   "offer": 1,
+   "price": 530000
+  },
+  {
+   "area_m2": 66,
+   "finish_high": 1,
+   "distance_km": 1.7,
+   "offer": 1,
+   "price": 434000
+  },
+  {
+   "area_m2": 56,
+   "finish_high": 1,
+   "distance_km": 3.4,
+   "offer": 1,
+   "price": 352000
+  },
+  {
+   "area_m2": 108,
+   "finish_high": 0,
+   "distance_km": 2.9,
+   "offer": 1,
+   "price": 529000
+  },
+  {
+   "area_m2": 71,
+   "finish_high": 1,
+   "distance_km": 2.6,
+   "offer": 1,
+   "price": 380000
+  },
+  {
+   "area_m2": 69,
+   "finish_high": 0,
+   "distance_km": 1.9,
+   "offer": 1,
+   "price": 361000
+  },
+  {
+   "area_m2": 84,
+   "finish_high": 1,
+   "distance_km": 3.6,
+   "offer": 1,
+   "price": 462000
+  },
+  {
+   "area_m2": 81,
+   "finish_high": 0,
+   "distance_km": 1.5,
+   "offer": 1,
+   "price": 472000
+  },
+  {
+   "area_m2": 81,
+   "finish_high": 0,
+   "distance_km": 3.6,
+   "offer": 1,
+   "price": 401000
+  },
+  {
+   "area_m2": 52,
+   "finish_high": 1,
+   "distance_km": 0.9,
+   "offer": 1,
+   "price": 378000
+  }
+ ]
+}

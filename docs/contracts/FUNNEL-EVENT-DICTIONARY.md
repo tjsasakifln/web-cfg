@@ -44,6 +44,8 @@ Esses campos são enums fechados. Código de indicação, URL com query, conta, 
 
 O simulador de projetos residenciais registra `project_order_step` por `assets/js/ready-project-services.mjs`: etapa, faixa de área e categoria de falha, uma vez por carregamento. Nenhuma etapa significa pagamento; pedido pago vem do registro de pedidos.
 
+A compra do laudo de avaliação registra `valuation_order_step` por `assets/js/valuation-checkout.mjs`: etapa, opção de prazo e categoria de falha. `payment_confirmed` sai uma vez por pedido, só depois que o servidor informa o pedido como pago. O relatório semanal cruza essas etapas com a origem da visita, a abertura do laudo de exemplo e o download do PDF.
+
 As calculadoras sem ciclo próprio registram `tool_view` e `tool_start` por `assets/tool-showcase/showcase.mjs`. O resultado delas aparece durante o preenchimento, e a exportação segue em `tool_commerce_step`.
 
 ## Form validation category

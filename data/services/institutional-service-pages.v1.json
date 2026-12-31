@@ -1584,16 +1584,16 @@
       "route": "avaliacao-imoveis-urbanos",
       "journey": "avaliacao",
       "contact_id": "contato-avaliacao-imoveis-urbanos",
-      "last_material_change": "2026-12-29",
-      "last_material_change_label": "29 de dezembro de 2026",
+      "last_material_change": "2026-12-31",
+      "last_material_change_label": "31 de dezembro de 2026",
       "hero": {
         "eyebrow": "Avaliação imobiliária em todo o Brasil",
         "title": "Avaliação de imóveis urbanos com laudo e ART",
         "lead": "Saiba quanto vale seu imóvel com uma avaliação técnica para venda, compra, inventário ou partilha.",
         "value": "{{starts_at}}",
         "proof_link": {
-          "href": "/avaliacao-imoveis-urbanos/#amostra-avaliacao-imoveis-urbanos",
-          "label": "Veja no exemplo fictício por que os dados são conferidos antes do número"
+          "href": "/conteudos/modelo-laudo-avaliacao-imovel/#laudo-completo",
+          "label": "Leia um laudo de exemplo completo antes de comprar"
         },
         "cta": "Ver opções de contato",
         "signal_title": "Qual é o seu imóvel?",
@@ -1619,7 +1619,7 @@
         },
         "buy_cta": "Comprar o laudo online"
       },
-      "response_note": "Na compra online, a lista de documentos aparece assim que o pagamento é confirmado. Conferimos cada envio em até um dia útil.",
+      "response_note": "A lista de documentos está junto do botão de compra. Conferimos cada envio em até um dia útil.",
       "response_note_short": "Dúvidas antes da compra: retorno em até 2 dias úteis. Documentos de pedido pago: conferência em até um dia útil.",
       "team_note": "A CONFENGE atua nacionalmente com profissionais selecionados e habilitados, legal e tecnicamente, de acordo com a necessidade de cada cliente.",
       "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} h após documentos e vistoria.",
@@ -1772,7 +1772,7 @@
       ],
       "contact": {
         "title": "Ficou alguma dúvida antes de comprar?",
-        "intro": "Conte pelo WhatsApp o tipo de imóvel, o município e a finalidade. Se já decidiu, a compra é feita nesta página, com a lista de documentos logo após o pagamento.",
+        "intro": "Conte pelo WhatsApp o tipo de imóvel, o município e a finalidade. Se já decidiu, a compra é feita nesta página, com a lista de documentos ao lado do botão.",
         "boundary": "Não envie documentos pessoais na primeira mensagem. Indicamos um canal adequado aos documentos solicitados. O tratamento de dados segue a Política de Privacidade.",
         "prep": [
           [
@@ -1790,12 +1790,12 @@
         ]
       },
       "sharing": {
-        "title": "Laudo de avaliação de imóveis urbanos com ART | CONFENGE",
+        "title": "Laudo de avaliação de imóvel com ART por R$ 899 | CONFENGE",
         "description": "Laudo de avaliação de imóvel com ART em todo o Brasil, pela ABNT NBR 14653: {{price}} em {{business_days}} dias úteis ou {{express_price}} em {{express_hours}} h após documentos e vistoria.",
         "image": "https://confenge.com.br/assets/og-confenge.jpg"
       },
       "route_offer": "urban-property-valuation-public-price.v1.json",
-      "search_title": "Laudo de avaliação de imóveis urbanos com ART | CONFENGE",
+      "search_title": "Laudo de avaliação de imóvel com ART por R$ 899 | CONFENGE",
       "related_guides": {
         "kicker": "Entenda seu laudo",
         "title": "Orientações para avaliar um imóvel",

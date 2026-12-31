@@ -60,6 +60,25 @@ function newReceipt() {
   return { id: crypto.randomUUID(), token: btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
 }
 
+const FAILURE = { PURCHASES_PAUSED: 'unavailable', PAYMENT_UNAVAILABLE: 'unavailable', QUOTE_CHANGED: 'quote_changed',
+  TOO_MANY_REQUESTS: 'rate_limited', STORAGE_UNAVAILABLE: 'storage', NETWORK: 'network' };
+const observed = new Set();
+function observeStep(step, failure) {
+  const key = `${step}:${failure || ''}`;
+  if (observed.has(key)) return true;
+  try {
+    if (typeof window.confengeTrack !== 'function') return false;
+    window.confengeTrack('valuation_order_step', { step, delivery: form.querySelector('[name=delivery]:checked')?.value || 'unknown',
+      ...(failure ? { failure_reason: failure } : {}) });
+    observed.add(key);
+    return true;
+  } catch { return false; /* Measurement never interferes with the purchase. */ }
+}
+function observePaid(id) {
+  const key = `confenge:laudo-pago:${id}`;
+  try { if (!localStorage.getItem(key) && observeStep('payment_confirmed')) localStorage.setItem(key, '1'); } catch { /* not measured */ }
+}
+
 if (form) {
   let config = null, attempt = null, current = null, polls = 0, timer = 0, busy = false, last = '';
   const pay = $('vc-pay'), note = $('vc-message');
@@ -76,6 +95,7 @@ if (form) {
     $('vc-order-help').href = sendWith(`Olá, CONFENGE. Preciso de ajuda com o meu pedido do laudo de avaliação. Pedido ${id}.`);
   }
   function show(order, focus) {
+    if (order.status === 'paid') observePaid(order.id);
     last = order.status; $('vc-order-refresh').hidden = false; $('vc-order-help').hidden = true;
     if (order.status === 'failed') { attempt = null; forgetActive(); }
     $('pedido').hidden = false;
@@ -128,7 +148,7 @@ if (form) {
     return first;
   }
 
-  form.addEventListener('input', event => { event.target.removeAttribute('aria-invalid'); say(''); label(); });
+  form.addEventListener('input', event => { event.target.removeAttribute('aria-invalid'); say(''); label(); observeStep('started'); });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
@@ -155,11 +175,12 @@ if (form) {
       if (attempt?.fingerprint !== fingerprint) attempt = { fingerprint, receipt: newReceipt() };
       current = attempt.receipt; remember(current);
       const order = await api('service-checkout', { body: { ...base, requestId: current.id, receiptToken: current.token } });
+      observeStep('order_created');
       const url = paymentUrl(order.checkoutUrl);
-      if (url) { last = 'pending'; location.assign(url); return; }
+      if (url) { last = 'pending'; observeStep('payment_opened'); location.assign(url); return; }
       if (order.status === 'failed') { attempt = null; forgetActive(); throw Object.assign(Error(), { code: 'PAYMENT_UNAVAILABLE' }); }
       polls = 0; show(order, true);
-    } catch (error) { say(explain(error.code)); if (error.code === 'QUOTE_CHANGED') config = null; }
+    } catch (error) { observeStep('failed', FAILURE[error.code] || 'rejected'); say(explain(error.code)); if (error.code === 'QUOTE_CHANGED') config = null; }
     release();
   });
   // Coming back from Mercado Pago with the browser button restores the page as it was.

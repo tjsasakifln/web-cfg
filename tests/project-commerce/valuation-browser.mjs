@@ -52,6 +52,9 @@ try {
   const buy = await page.$eval('[data-cta-id$="-hero-buy"]', n => n.getBoundingClientRect().bottom);
   assert(buy < 844, 'the purchase button is on the first screen'); await shot('topo-390');
   await page.click('[data-cta-id$="-hero-buy"]'); await new Promise(r => setTimeout(r, 700)); await shot('compra-390');
+  const steps = []; await page.exposeFunction('seenStep', (name, data) => { if (name === 'valuation_order_step') steps.push(data); });
+  await page.evaluateOnNewDocument(() => Object.defineProperty(window, 'confengeTrack', { get: () => (name, data) => window.seenStep(name, data), set() {} }));
+  await page.evaluate(() => { window.confengeTrack = (name, data) => window.seenStep(name, data); });
   await page.click('#vc-pay');
   assert.match(await page.$eval('#vc-message', n => n.textContent), /Tipo de imóvel/);
   await page.click('[name=delivery][value=express]'); assert.equal(await page.$eval('#vc-pay', n => n.textContent), 'Pagar R$ 1.798');
@@ -61,9 +64,12 @@ try {
   await page.click('#vc-terms'); assert.equal(await page.$eval('#vc-message', n => n.hidden), true); await page.$eval('#vc-city', n => n.scrollIntoView()); await shot('preenchido-390');
   await Promise.all([page.waitForNavigation({ timeout: 15000 }), page.click('#vc-pay')]);
   assert.match(external, /^https:\/\/www\.mercadopago\.com\.br\/checkout\//); assert.equal(creations, 1);
+  assert.deepEqual(steps.map(x => x.step), ['started', 'order_created', 'payment_opened']); assert(steps.every(x => Object.keys(x).join() === 'step,delivery'));
   fact.state = 'paid'; fact.providerUpdatedAt = clock += 60_000;
   await page.goto(`${base}/avaliacao-imoveis-urbanos/?pedido=${fact.reference}#pedido`, { waitUntil: 'load' });
   await page.waitForFunction(() => !document.getElementById('vc-order-paid').hidden, { timeout: 10000 });
+  await page.reload({ waitUntil: 'load' }); await page.waitForFunction(() => !document.getElementById('vc-order-paid').hidden, { timeout: 10000 });
+  assert.equal(steps.filter(x => x.step === 'payment_confirmed').length, 1, 'a paid order is measured once');
   assert.equal(await page.$eval('#vc-form', n => n.hidden), true);
   assert.equal(await page.$eval('#vc-order-pay', n => getComputedStyle(n).display), 'none', 'a paid order offers no second payment');
   const send = new URL(await page.$eval('#vc-order-send', n => n.href)); assert.equal(send.host, 'wa.me');

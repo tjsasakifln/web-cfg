@@ -268,7 +268,7 @@ def esc(value: str) -> str:
 
 def focus_scroll_tables(body: str) -> str:
     """Name each keyboard-scrollable group from its own visible table caption."""
-    pattern = r'<div class="table-scroll">(<table>\s*)<caption>'
+    pattern = r'<div class="table-scroll">(<table(?: class="table-short")?>\s*)<caption>'
     number = 0
 
     def focusable(match: re.Match[str]) -> str:

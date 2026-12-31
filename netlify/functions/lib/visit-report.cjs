@@ -19,7 +19,7 @@ const ACTIONS = new Set([
   "scroll_depth", "cta_click", "sst_cta_click", "whatsapp_click", "sst_whatsapp_click", "email_click",
   "content_to_service", "outbound_click", "internal_search", "proof_expand", "method_open",
   "tool_start", "tool_complete", "tool_download", "tool_copy", "tool_to_whatsapp", "tool_to_form",
-  "tool_to_offer", "project_order_step", "lead_form_start", "sst_form_start", "lead_form_step", "lead_form_submit",
+  "tool_to_offer", "project_order_step", "valuation_order_step", "lead_form_start", "sst_form_start", "lead_form_step", "lead_form_submit",
   "sst_form_submit", "qualification_stage_select", "qualification_urgency_select",
 ]);
 const DIRECT_CONTACT = new Set(["whatsapp_click", "sst_whatsapp_click", "email_click", "tool_to_whatsapp"]);
@@ -32,6 +32,10 @@ const PROJECT_STEPS = [
   ["summary_opened", "Abriram o resumo da contratação"], ["order_created", "Criaram pedido"],
   ["payment_opened", "Seguiram para o pagamento"], ["failed", "Encontraram falha na compra"],
 ];
+// The example report, its PDF and the purchase page of the valuation report.
+const SAMPLE_PAGE = "/conteudos/modelo-laudo-avaliacao-imovel/";
+const SAMPLE_PDF = "laudo-de-avaliacao-exemplo-ficticio.pdf";
+const VALUATION_PAGE = "/avaliacao-imoveis-urbanos/";
 const AREA_LABEL = { none: "Área não informada", "up-to-100": "Até 100 m²", "101-250": "101 a 250 m²",
   "251-500": "251 a 500 m²", "501-1000": "501 a 1.000 m²", "over-1000": "Acima de 1.000 m²" };
 
@@ -94,7 +98,7 @@ function buildVisits(events) {
       v = { sid, first: at, last: at, landingAt: Infinity, landing: "", names: new Set(), paths: new Set(),
         address: ev.ip_hash || "", source: "", content: "", referrer: "", app: "", device: "unknown",
         automated: false, team: false, contactPaths: new Set(), antibot: false, formError: false, backendError: false,
-        projectSteps: new Set(), projectArea: "none" };
+        projectSteps: new Set(), projectArea: "none", valuationSteps: new Set(), sampleDownload: false };
       visits.set(sid, v);
     }
     const path = String(ev.path || props.page_path || "/").slice(0, 180);
@@ -119,6 +123,8 @@ function buildVisits(events) {
       v.projectSteps.add(props.step);
       if (props.area_band && props.area_band !== "none") v.projectArea = props.area_band;
     }
+    if (ev.event === "valuation_order_step") v.valuationSteps.add(props.step);
+    if (String(props.destination_path || "").includes(SAMPLE_PDF)) v.sampleDownload = true;
     if (ev.event === "lead_form_error") {
       v.formError = true;
       if (props.validation_category === "antibot_pending") v.antibot = true;
@@ -212,6 +218,11 @@ function summarize(visits, leads, from, to) {
       ...Object.fromEntries(PROJECT_STEPS.map(([step]) => [step, count((v) => v.projectSteps.has(step))])),
       areas: group((v) => (v.projectSteps.size ? v.projectArea : "")).map(({ key, visits: n }) => ({ key, visits: n })),
     },
+    valuation: channels.map(({ key }) => {
+      const n = (test) => count((v) => v.channel === key && test(v));
+      return { key, sample: n((v) => v.paths.has(SAMPLE_PAGE)), downloads: n((v) => v.sampleDownload), offer: n((v) => v.paths.has(VALUATION_PAGE)),
+        started: n((v) => v.valuationSteps.has("started")), orders: n((v) => v.valuationSteps.has("order_created")), paid: n((v) => v.valuationSteps.has("payment_confirmed")) };
+    }).filter((r) => r.sample || r.downloads || r.offer || r.orders || r.paid),
     channels,
     devices: group((v) => v.device),
     landings: group((v) => v.landing).slice(0, 12),
@@ -277,6 +288,7 @@ ${blocks("De onde vieram", table(["Origem", "Visitas", "Anterior", "Tentaram con
 ${blocks("Vídeos e links marcados", table(["Link", "Visitas", "Tentaram contato"], w.marked_links.map((c) => [c.key, c.visits, c.contact])))}
 ${blocks("Páginas de entrada", table(["Página", "Visitas", "Interagiram", "Tentaram contato"], w.landings.map((c) => [c.key, c.visits, c.acted, c.contact])))}
 ${blocks("Páginas onde tentaram contato", table(["Página", "Visitas"], w.contact_pages.map((c) => [c.key, c.contact])))}
+${blocks("Laudo de avaliação, por origem", table(["Origem", "Abriram o exemplo", "Baixaram o PDF", "Foram à compra", "Começaram a compra", "Criaram pedido", "Pagaram"], w.valuation.map((c) => [CHANNEL_LABEL[c.key] || c.key, c.sample, c.downloads, c.offer, c.started, c.orders, c.paid])))}
 ${blocks("Simulador de projetos residenciais", table(["Etapa", "Semana", "Anterior"], [["Visitas à página", w.projects.visits, p.projects.visits], ...PROJECT_STEPS.map(([k, label]) => [label, w.projects[k], p.projects[k]]), ...w.projects.areas.map((a) => [`Área calculada: ${AREA_LABEL[a.key] || a.key}`, a.visits, (p.projects.areas.find((x) => x.key === a.key) || { visits: 0 }).visits])]))}
 ${blocks("Problemas no formulário", table(["Problema", "Semana", "Anterior"], [["Visitas com campo ou verificação pendente", w.form_error, p.form_error], ["Presas na verificação antirrobô", w.form_blocked_antibot, p.form_blocked_antibot], ["Erro ao receber o pedido", w.form_backend_error, p.form_backend_error]]))}
 ${blocks("Aparelho", table(["Aparelho", "Visitas", "Tentaram contato"], w.devices.map((c) => [{ mobile: "Celular", desktop: "Computador", tablet: "Tablet", unknown: "Não registrado" }[c.key], c.visits, c.contact])))}

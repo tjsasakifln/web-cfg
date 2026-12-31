@@ -615,6 +615,46 @@
       },
       "semantic": "Observed step in the residential project simulator, once per step and page load. order_created follows the server response and payment_opened is the click that leaves for the provider; neither is a payment. Area band and failure category only; no price, name, contact, reference, order or receipt. Paid orders are read from the project order ledger, never from this event."
     },
+    "valuation_order_step": {
+      "layer": "engagement",
+      "owner": "web-cfg",
+      "schema_version": "1.0.0",
+      "producers": [
+        "assets/js/valuation-checkout.mjs"
+      ],
+      "consumers": [
+        "netlify/functions/collect.cjs",
+        "netlify/functions/lib/visit-report.cjs"
+      ],
+      "strict_property_allowlist": true,
+      "required_properties": [
+        "step",
+        "delivery"
+      ],
+      "property_allowlist": {
+        "step": [
+          "started",
+          "order_created",
+          "payment_opened",
+          "payment_confirmed",
+          "failed"
+        ],
+        "delivery": [
+          "standard",
+          "express",
+          "unknown"
+        ],
+        "failure_reason": [
+          "unavailable",
+          "rejected",
+          "quote_changed",
+          "rate_limited",
+          "storage",
+          "network"
+        ]
+      },
+      "semantic": "Observed step in the valuation report purchase, once per step and page load. order_created follows the server response and payment_opened is the click that leaves for the provider; neither is a payment. payment_confirmed is sent once per order and browser, only after the server reports the order as paid. Delivery option and failure category only; no price, name, contact, property, order or receipt. Orders and money are read from the order ledger, never from this event."
+    },
     "tool_commerce_step": {
       "layer": "engagement",
       "owner": "web-cfg",

@@ -279,7 +279,7 @@ class InstitutionalServicePagesTest(unittest.TestCase):
         pages = {page["route"]: page for page in data["pages"]}
 
         for route, date, label in (
-            ("avaliacao-imoveis-urbanos", "2026-12-29", "29 de dezembro de 2026"),
+            ("avaliacao-imoveis-urbanos", "2026-12-31", "31 de dezembro de 2026"),
             ("assistencia-tecnica-pericia-trabalhista", "2026-12-28", "28 de dezembro de 2026"),
         ):
             with self.subTest(route=route):

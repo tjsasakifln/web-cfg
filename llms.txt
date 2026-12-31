@@ -45,6 +45,20 @@ Obras públicas são uma especialidade da CONFENGE, não o limite da atuação c
 - Problemas de licitações e contratos: https://confenge.com.br/problemas-que-resolvemos/
 - Análises técnicas publicadas: https://confenge.com.br/analises-contratos-publicos/
 
+## Laudo de avaliação de imóvel e projeto de casa: preço, prazo e cobertura
+- Laudo de avaliação de imóvel urbano com ART: https://confenge.com.br/avaliacao-imoveis-urbanos/
+  Preço por imóvel: R$ 899 em 10 dias úteis ou R$ 1.798 em 24 horas, com laudo, ART e vistoria incluídos.
+  Prazo: conta do início confirmado, com os documentos completos. Na opção de 24 horas, conta também da vistoria, quando necessária.
+  Cobertura: imóvel urbano em todo o Brasil. Imóvel rural e avaliação em massa têm proposta própria.
+  Limites: a aceitação por cartório, juízo ou banco depende das regras de cada um. Imóvel isolado pode ter custo de deslocamento, informado antes do início.
+  Exemplo fictício completo, com amostra e memória de cálculo: https://confenge.com.br/conteudos/modelo-laudo-avaliacao-imovel/
+- Projeto de casa por disciplina, com responsabilidade técnica: https://confenge.com.br/projetos-prontos/
+  Preço por m² no prazo de 90 dias: arquitetônico R$ 14,90 (mínimo de R$ 1.490); estrutural R$ 12,90 (mínimo de R$ 1.290); elétrico R$ 6,90 (mínimo de R$ 690); hidrossanitário R$ 6,90 (mínimo de R$ 690).
+  Prazo: de 5 a 90 dias corridos, escolhido na compra. Prazos menores custam mais; o simulador da página mostra o total.
+  Cobertura: casa nova de 50 a 1.000 m², com até dois pavimentos, sistema convencional e terreno plano ou pouco inclinado. Os demais casos recebem proposta.
+  Projeto estrutural residencial avulso: https://confenge.com.br/projeto-estrutural-residencial/
+- Pagamento por Pix ou cartão no Mercado Pago. O consumidor pode cancelar em até sete dias da contratação, com devolução integral.
+
 ## Entregas, exemplos e preços publicados
 O catálogo em https://confenge.com.br/entregas/ separa serviços de engenharia, ofertas com preço publicado e exemplos demonstrativos. Os dados de um exemplo são sintéticos; o preço, o crédito e as condições da oferta publicada são reais e permanecem sujeitos aos termos mostrados no catálogo.
 
