@@ -358,7 +358,7 @@
           ],
           [
             "Responsabilidade",
-            "Tiago Sasaki, Engenheiro Civil formado pela EESC-USP e com registro profissional ativo no CREA, conduz os escopos compatíveis com suas atribuições; outras disciplinas recebem responsável habilitado definido na proposta."
+            "Tiago Sasaki, Engenheiro Civil formado pela EESC-USP e com registro ativo no CREA-SC 166954-1, conduz os escopos compatíveis com suas atribuições; outras disciplinas recebem responsável habilitado definido na proposta."
           ]
         ]
       },
@@ -1073,7 +1073,7 @@
           ],
           [
             "Responsabilidade",
-            "Tiago Sasaki, Engenheiro Civil formado pela EESC-USP e com registro profissional ativo no CREA, conduz os escopos compatíveis com suas atribuições. Outras disciplinas recebem profissional habilitado definido na proposta."
+            "Tiago Sasaki, Engenheiro Civil formado pela EESC-USP e com registro ativo no CREA-SC 166954-1, conduz os escopos compatíveis com suas atribuições. Outras disciplinas recebem profissional habilitado definido na proposta."
           ]
         ]
       },
@@ -1400,7 +1400,7 @@
           ],
           [
             "Responsabilidade",
-            "Tiago Sasaki, Engenheiro Civil formado pela EESC-USP e com registro profissional ativo no CREA, conduz os escopos compatíveis com suas atribuições e atua com ART quando cabível."
+            "Tiago Sasaki, Engenheiro Civil formado pela EESC-USP e com registro ativo no CREA-SC 166954-1, conduz os escopos compatíveis com suas atribuições e atua com ART quando cabível."
           ]
         ],
         "bridge": {
@@ -1642,7 +1642,7 @@
           ],
           [
             "Laudo assinado e ART",
-            "A CONFENGE tem como referência técnica Tiago Sasaki, Engenheiro Civil com registro profissional ativo no CREA. O laudo e a ART identificam o profissional com atribuição para a avaliação. As exigências do destinatário são conferidas antes da contratação."
+            "Tiago Jun Sasaki, engenheiro civil e responsável técnico da CONFENGE, CREA-SC 166954-1, assina o laudo. A ART registra o serviço no CREA."
           ]
         ]
       },
@@ -1729,7 +1729,7 @@
           ],
           [
             "Quem pode fazer a avaliação de um imóvel?",
-            "Na CONFENGE, a avaliação imobiliária de engenharia é conduzida por engenheiro civil habilitado para o serviço, com registro profissional no CREA. O laudo identifica o responsável e vem acompanhado da ART."
+            "Um engenheiro civil com registro no CREA pode fazer o laudo de avaliação. Na CONFENGE, quem assina é Tiago Jun Sasaki, engenheiro civil pela EESC-USP com pós-graduação em Avaliações de Imóveis Urbanos e Perícias, CREA-SC 166954-1. A ART acompanha o laudo."
           ],
           [
             "Como escolher uma empresa de avaliação de imóveis?",
@@ -1737,7 +1737,7 @@
           ],
           [
             "Posso contratar uma avaliação de imóvel online?",
-            "Sim. Você escolhe o prazo, informa o imóvel e paga por Pix ou cartão no Mercado Pago, de qualquer cidade do Brasil. Depois do pagamento, a página mostra os documentos necessários. A forma de vistoria é definida para cada imóvel e finalidade. Fora de Santa Catarina, a visita é feita por profissional parceiro da região, sem mudar o preço, e o laudo é assinado pelo engenheiro da CONFENGE."
+            "Sim. Você escolhe o prazo, informa o imóvel e paga por Pix ou cartão no Mercado Pago, de qualquer cidade do Brasil. A lista de documentos está ao lado do botão de compra. A forma de vistoria é definida para cada imóvel e finalidade. Fora de Santa Catarina, a visita é feita por profissional parceiro da região, sem mudar o preço, e o laudo é assinado pelo engenheiro da CONFENGE."
           ],
           [
             "O que preciso enviar para começar?",
@@ -1761,9 +1761,7 @@
           ]
         ]
       },
-      "preserve_sections": [
-        "amostra-avaliacao-imoveis-urbanos"
-      ],
+      "preserve_sections": [],
       "section_order": [
         "deliverables",
         "technical",

@@ -136,7 +136,8 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
 <p class="pp-eyebrow eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
 <p class="pp-lead hero-lead">{esc(page['lead'])}</p>
 <p class="sl-match__text"><strong data-topic-match-label>{esc(default['label'])}</strong> <a class="sl-match__link" href="#temas" data-topic-match-link>{esc(default['text'])}</a></p></div>
-<div class="sl-hero__actions">{_whatsapp(page, GENERIC_MESSAGE, "Falar no WhatsApp", cta="hero-whatsapp", position="hero", css="pp-button button-primary sl-wa")}
+<div class="sl-hero__actions"><a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="hero-simulator", position="hero")}>Calcular o preço e contratar</a>
+{_whatsapp(page, GENERIC_MESSAGE, "Falar no WhatsApp", cta="hero-whatsapp", position="hero", css="pp-button pp-button--outline sl-wa")}
 {_form_cta(page, "Pedir proposta em 3 passos", cta="hero-form", position="hero", css="sl-link", need="")}
 <p class="pp-response">{esc(page['response_note'])}</p></div></div>
 <div class="sl-offers">
@@ -208,6 +209,15 @@ def _price_section(data: dict[str, Any], offer: dict[str, Any]) -> str:
 </div></section>'''
 
 
+def _simulator_link(page: dict[str, Any], topic: dict[str, Any]) -> str:
+    if not topic.get("simulator"):
+        return ""
+    return (
+        '<a class="pp-button" href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" '
+        f'{_attrs(page, cta=topic["id"] + "-simulator", position="topic")}>Calcular o preço</a>'
+    )
+
+
 def _topics(data: dict[str, Any]) -> str:
     page = data["page"]
     blocks = []
@@ -218,7 +228,7 @@ def _topics(data: dict[str, Any]) -> str:
             f'data-topic-need="{esc(topic["need"])}"{" data-topic-own-proposal" if topic.get("own_proposal") else ""} data-topic-keywords="{esc(" ".join(topic["keywords"]))}" data-topic-message="{esc(topic["whatsapp"])}">'
             f'<h3>{esc(topic["title"])}</h3><div class="sl-topic__body"><p>{esc(topic["body"])}</p><p class="sl-topic__terms">{esc(topic["terms"])}</p></div>'
             f'<div class="sl-topic__scope"><p><strong>O projeto define</strong></p><ul>{items}</ul></div>'
-            f'<p class="sl-topic__actions">{_whatsapp(page, topic["whatsapp"], "Falar no WhatsApp", cta=topic["id"] + "-whatsapp", position="topic", css="pp-button sl-wa", tema=topic["subject"])}'
+            f'<p class="sl-topic__actions">{_simulator_link(page, topic)}{_whatsapp(page, topic["whatsapp"], "Falar no WhatsApp", cta=topic["id"] + "-whatsapp", position="topic", css="pp-button sl-wa", tema=topic["subject"])}'
             f'{_form_cta(page, "Pedir proposta", cta=topic["id"] + "-form", position="topic", css="sl-link", need=topic["need"], topic=topic["id"], tema=topic["subject"])}</p></article>'
         )
     return (

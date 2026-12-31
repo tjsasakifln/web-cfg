@@ -38,7 +38,7 @@ DATA = ROOT / "data/projects/project-pages.v1.json"
 # uses one explicit wording that must stay in its allowed_wording list.
 TRUST_WORDING = (
     ("person-titles-civil-sst", "Engenheiro Civil e Engenheiro de Segurança do Trabalho"),
-    ("person-crea-active", "Registro profissional ativo no CREA"),
+    ("person-crea-active", "Registro profissional ativo no CREA-SC 166954-1"),
     ("person-analyzed-volume", "Mais de R$ 700 milhões em obras e projetos analisados"),
 )
 SPECIALIST_ROUTE = "/especialista/tiago-jun-sasaki/"

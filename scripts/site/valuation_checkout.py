@@ -88,7 +88,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <div><label for="vc-phone">WhatsApp com DDD</label><input id="vc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required/></div>
 <div class="vc-wide"><label for="vc-email">E-mail</label><input id="vc-email" name="email" type="email" autocomplete="email" maxlength="180" required/></div>
 </div>
-<label class="vc-consent" for="vc-terms"><input id="vc-terms" name="acceptedTerms" type="checkbox" required/><span>Li e aceito as condições da compra e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+<label class="vc-consent" for="vc-terms"><input id="vc-terms" name="acceptedTerms" type="checkbox" required/><span>Li e aceito as <a href="#condicoes-da-compra" data-open-terms>condições da compra</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 <p class="vc-message" id="vc-message" role="alert" hidden></p>
 <button class="button button-primary button-lg" id="vc-pay" type="submit">Pagar {money(offer["options"][0]["amountCents"])}</button>
 </fieldset>

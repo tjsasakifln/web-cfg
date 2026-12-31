@@ -12,7 +12,7 @@
   "area_m2": 82,
   "finish_high": 1,
   "distance_km": 1.4,
-  "description": "Apartamento no 3º andar, com três dormitórios, uma suíte, sala, cozinha, área de serviço e uma vaga. Edifício de oito pavimentos, com elevador.",
+  "description": "Apartamento no 3º andar, com três dormitórios, uma suíte, sala, cozinha, área de serviço e uma vaga. Edifício de oito pavimentos, com elevador. Construído há 11 anos.",
   "documents": "Matrícula, IPTU, planta e convenção do condomínio, todos fictícios. A área privativa de 82 m² é a mesma nos quatro documentos.",
   "inspection": [
    "Padrão de acabamento alto: piso de porcelanato, bancadas de pedra e esquadrias de alumínio.",
@@ -24,8 +24,46 @@
  "client": "Pessoa proprietária fictícia",
  "purpose": "Determinar o valor de mercado para orientar a venda do imóvel, livre de ônus e pago à vista.",
  "confidence": 0.8,
- "discretion": 0.15,
  "rounding": 1000,
+ "market": [
+  "No recorte fictício do Bairro Modelo, a oferta de apartamentos usados é média e a procura se concentra em unidades de dois e três dormitórios com vaga. Os negócios da amostra levaram de dois a cinco meses para fechar.",
+  "O imóvel tem liquidez normal: área, padrão e localização estão entre os mais comuns da amostra."
+ ],
+ "homogeneity": "Todos os apartamentos da amostra têm uma vaga, conservação boa e idade entre 8 e 14 anos, como o imóvel avaliado. Por isso essas características não entram no modelo.",
+ "sources": [
+  [
+   "1 a 8",
+   "Negócios informados por duas imobiliárias fictícias, com escritura conferida",
+   "16/11 a 20/11/2026"
+  ],
+  [
+   "9 a 24",
+   "Anúncios de um portal fictício, com ligação ao anunciante",
+   "16/11 a 20/11/2026"
+  ]
+ ],
+ "variables": [
+  {
+   "name": "Área privativa",
+   "definition": "Área da matrícula em m², em logaritmo natural",
+   "expected": "Reduz"
+  },
+  {
+   "name": "Padrão",
+   "definition": "1 para alto: piso de porcelanato, bancadas de pedra e esquadrias de alumínio. 0 para médio: piso cerâmico e bancadas ou esquadrias simples",
+   "expected": "Aumenta"
+  },
+  {
+   "name": "Distância ao centro",
+   "definition": "Quilômetros pelo caminho de carro até a praça central",
+   "expected": "Reduz"
+  },
+  {
+   "name": "Tipo de preço",
+   "definition": "1 para preço pedido em anúncio. 0 para negócio fechado",
+   "expected": "Aumenta"
+  }
+ ],
  "sample": [
   {
    "area_m2": 78,

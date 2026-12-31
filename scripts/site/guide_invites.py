@@ -78,7 +78,7 @@ PURCHASE_GUIDES = frozenset({
     "ptam-ou-laudo-de-avaliacao", "modelo-laudo-avaliacao-imovel", "como-avaliar-imovel-para-venda",
 })
 PURCHASE_MESSAGE = (
-    "Olá, CONFENGE. Quero confirmar a agenda da avaliação de um imóvel urbano. Tipo de imóvel: ___. "
+    "Olá, CONFENGE. Quero tirar uma dúvida sobre o laudo de avaliação de um imóvel urbano. Tipo de imóvel: ___. "
     "Município/UF: ___. Finalidade: ___. Li https://confenge.com.br/conteudos/{slug}/"
 )
 
@@ -92,8 +92,9 @@ def contact(html: str, slug: str) -> str:
         url = f"{WHATSAPP}?text={quote(PURCHASE_MESSAGE.format(slug=slug), safe='')}"
     else:
         return ""
+    lead = "Se tiver dúvida antes de comprar" if slug in PURCHASE_GUIDES else "Para receber uma proposta"
     return (
-        f' Para receber uma proposta, <a href="{url}" data-cta-id="convite-{slug}-whatsapp" '
+        f' {lead}, <a href="{url}" data-cta-id="convite-{slug}-whatsapp" '
         'data-cta-position="article_body">conte o que precisa e o município pelo WhatsApp</a>.'
     )
 

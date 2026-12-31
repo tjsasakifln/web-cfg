@@ -100,8 +100,8 @@
 .dark-block p,.dark-block li,.dark-block dd{color:#d5dde6}
 .dark-block .eyebrow,.dark-block .tag{color:var(--lime)}
 .dark-block a:not(.button){color:#fff}
-.dark-block .button-secondary{color:#fff;border-color:rgba(255,255,255,.55)}
-.dark-block .button-secondary:hover,.dark-block .button-secondary:focus-visible{background:#fff;color:var(--ink);border-color:#fff}
+.dark-block .button-secondary,.sec--dark .contact-primary .button-secondary{color:#fff;border-color:rgba(255,255,255,.55)}
+.dark-block .button-secondary:hover,.dark-block .button-secondary:focus-visible,.sec--dark .contact-primary .button-secondary:hover,.sec--dark .contact-primary .button-secondary:focus-visible{background:#fff;color:var(--ink);border-color:#fff}
 .section--soft{background:var(--soft)}
 
 /* Tables: real data, own scroll region, tabular numerals -------------------- */

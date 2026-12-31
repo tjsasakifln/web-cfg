@@ -37,7 +37,7 @@ TRUST_APPOSITIVES = (
 )
 TRUST_ATTRIBUTES = (
     ("person-postgrad-valuations", "pós-graduação em Avaliações de Imóveis Urbanos e Perícias"),
-    ("person-crea-active", "Registro profissional ativo no CREA"),
+    ("person-crea-active", "Registro profissional ativo no CREA-SC 166954-1"),
     ("person-analyzed-volume", "Mais de R$ 700 milhões em obras e projetos analisados"),
 )
 # Wordings that keep their capital letters mid-sentence (formal titles).
@@ -585,7 +585,15 @@ def render_contact_channels(page: dict, channels: str, calm_attr: str) -> str:
         headline = price.get("contact_headline", price["headline"])
         terms_text = price.get("contact_terms", price["terms"])
         terms = f'<p class="contact-offer-terms"><strong>{esc(headline)}</strong>. {esc(terms_text)}</p>\n'
-        primary = f'{terms}{opening}>{esc(offer["contact"]["label_pt_br"])}</a>'
+        buy = ""
+        if offer.get("buyable") and page["hero"].get("buy_cta"):
+            buy = (
+                f'<a class="button button-primary" data-cta-id="{esc(page["route"])}-contact-buy" '
+                f'data-cta-position="contact" data-offer-id="{esc(offer["offer_id"])}" '
+                f'href="#comprar">{esc(page["hero"]["buy_cta"])}</a>\n'
+            )
+            opening = opening.replace("button button-primary", "button button-secondary", 1)
+        primary = f'{terms}{buy}{opening}>{esc(offer["contact"]["label_pt_br"])}</a>'
         options = [form.replace(' class="button button-primary"', '', 1), *options[1:]]
     alternatives = "\n".join(f"<li>{anchor}</li>" for anchor in options)
     return (
@@ -906,10 +914,11 @@ def append_deliverables_cta(page: dict, document: str, section: str) -> str:
     contact_id = page["contact_id"]
     family, asset = channel_meta(document, contact_id)
     attr = tracking_attributes({**page, "asset_id": asset or page.get("asset_id")}, family)
+    buy = page["hero"].get("buy_cta") if (page.get("public_offer") or {}).get("buyable") else None
     cta = (
-        f'<p class="deliverables-cta"><a class="button button-secondary" '
-        f'data-cta-id="{esc(page["route"])}-deliverables-proposal" data-cta-position="deliverables" '
-        f'{attr} href="#{esc(contact_id)}">{esc(page["hero"]["cta"])}</a></p>\n'
+        f'<p class="deliverables-cta"><a class="button {"button-primary" if buy else "button-secondary"}" '
+        f'data-cta-id="{esc(page["route"])}-deliverables-{"buy" if buy else "proposal"}" data-cta-position="deliverables" '
+        f'{attr} href="#{"comprar" if buy else esc(contact_id)}">{esc(buy or page["hero"]["cta"])}</a></p>\n'
     )
     closing = "</div></section>"
     if not section.endswith(closing):

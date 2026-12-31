@@ -82,6 +82,7 @@ function observePaid(id) {
 if (form) {
   let config = null, attempt = null, current = null, polls = 0, timer = 0, busy = false, last = '';
   const pay = $('vc-pay'), note = $('vc-message');
+  document.querySelector('[data-open-terms]')?.addEventListener('click', () => { $('condicoes-da-compra').open = true; });
   const say = text => { note.textContent = text; note.hidden = !text; };
   const label = () => { pay.textContent = `Pagar ${form.elements.delivery ? form.querySelector('[name=delivery]:checked').dataset.amount : ''}`; };
 

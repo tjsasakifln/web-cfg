@@ -83,7 +83,7 @@ O formulário registra uma solicitação de contato; não conclui contratação,
 - Método, fontes e limites: https://confenge.com.br/confianca/
 - Política de privacidade: https://confenge.com.br/privacidade/
 - A CONFENGE não promete aprovação, vitória em licitação, resultado pericial, decisão administrativa ou decisão judicial.
-- A CONFENGE não substitui o jurídico, não assina nem protocola pelo cliente e não opera credenciais do cliente.
+- A CONFENGE assina os próprios laudos e projetos, com ART. Não substitui o jurídico, não assina nem protocola documentos em nome do cliente e não opera credenciais do cliente.
 - O atendimento relacionado a uma obra não significa execução física da obra.
 
 ## Superfície pública canônica
