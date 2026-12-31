@@ -581,7 +581,7 @@ def test_attribution_does_not_promote_discovery_but_primary_overload_fails() -> 
     assert "(max " in _cta_subordinate("/", overloaded, prose).detail
     assert "(max " in _cta_subordinate("/", f'<main><p>{prose}</p>{shared_form * 5}</main>', prose).detail
     legacy_form = '<form action="/.netlify/functions/lead"><button>Solicitar contato</button></form>'
-    assert not _cta_subordinate("/", f'<main><p>{prose}</p>{legacy_form * 5}</main>', prose).passed
+    assert "(max " in _cta_subordinate("/", f'<main><p>{prose}</p>{legacy_form * 5}</main>', prose).detail
     utility_form = '<form action="/ferramentas/"><button>Calcular</button></form>'
     assert _cta_subordinate("/", f'<main><p>{prose}</p>{utility_form * 5}</main>', prose).passed
 
