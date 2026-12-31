@@ -104,6 +104,15 @@ const MIME = {
   ".avif": "image/avif",
 };
 
+// The build adds the portal script to every page (navigation_discovery.py), and
+// that script loads the home stage after `load`. The source page is measured
+// with the same script and stylesheet, otherwise the stage would never start here.
+const PORTAL_SCRIPT = '<script defer src="/assets/portal/public-nav.js"></script>';
+const PORTAL_STYLE = '<link rel="stylesheet" href="/assets/portal/public-nav.css">';
+const asPublished = (html) => (html.includes(PORTAL_SCRIPT)
+  ? html
+  : html.replace(/<head\b[^>]*>/i, (tag) => tag + PORTAL_STYLE).replace(/<\/head>/i, `${PORTAL_SCRIPT}</head>`));
+
 const server = createServer((req, res) => {
   let pathname = decodeURIComponent((req.url || "/").split("?")[0]);
   if (pathname.endsWith("/")) pathname += "index.html";
@@ -114,7 +123,7 @@ const server = createServer((req, res) => {
     return;
   }
   res.writeHead(200, { "Content-Type": MIME[extname(file)] || "application/octet-stream" });
-  res.end(readFileSync(file));
+  res.end(extname(file) === ".html" ? asPublished(readFileSync(file, "utf8")) : readFileSync(file));
 });
 await new Promise((resolveReady) => server.listen(PORT, "127.0.0.1", resolveReady));
 
