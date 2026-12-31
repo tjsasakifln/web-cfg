@@ -42,7 +42,14 @@
   },
   "overrides": {
     "@rushstack/node-core-library": {
-      "ajv": "8.20.0"
+      "ajv": "8.20.0",
+      "semver": "7.8.6"
+    },
+    "react-router-dom": "7.18.8",
+    "sanitize-html": "2.18.2",
+    "glob": "15.0.20",
+    "bullmq": {
+      "uuid": "11.1.1"
     }
   }
 }

@@ -300,6 +300,8 @@ body[data-content-cluster="home"] .home-service-links>a:hover span{color:#2d6f2d
 body[data-content-cluster="home"] .home-service-links span{color:#071a31;font-size:1.125rem;font-weight:740}
 body[data-content-cluster="home"] .home-service-links small{color:#5d6a7a;font-size:1rem;line-height:1.55}
 body[data-content-cluster="home"] .home-services__all{margin:2rem 0 0}
+body[data-content-cluster="home"] .home-tools{margin-top:3rem}
+body[data-content-cluster="home"] .home-services__planilhas+p{margin-top:1rem}
 
 /* O retrato e um recorte sem fundo: fica de pe sobre a base da secao escura,
    sem moldura nem cartao. */

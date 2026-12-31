@@ -20,6 +20,7 @@ import argparse
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -42,25 +43,29 @@ def git(repository: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
-def fetch_main(repository: Path) -> str:
-    """Read the current history of ``main``: commits only, no trees or files."""
-    depth = []
-    if git(repository, "rev-parse", "--is-shallow-repository") == "true":
-        depth = ["--unshallow"]
+def fetch_main(repository: Path, store: Path) -> str:
+    """Read the current history of ``main``: commits only, no trees or files.
+
+    It goes into an empty repository of its own. Adding a filtered history to the
+    runner's checkout makes git 2.56 repack the objects it already has there, and
+    that aborted a qualified release when ``main`` was ahead of the candidate.
+    """
+    origin = git(repository, "remote", "get-url", "origin")
+    git(repository, "init", "--quiet", "--bare", str(store))
     # The last check runs on an accepted release that is already live: a passing
     # network error must not be what withdraws it.
     for attempt in range(1, FETCH_ATTEMPTS + 1):
         try:
             git(
-                repository, "fetch", "--quiet", "--no-tags", *depth, "--filter=tree:0",
-                "origin", f"+refs/heads/main:{MAIN_REF}",
+                store, "fetch", "--quiet", "--no-tags", "--filter=tree:0",
+                origin, f"+refs/heads/main:{MAIN_REF}",
             )
             break
         except OrderError:
             if attempt == FETCH_ATTEMPTS:
                 raise
             time.sleep(2 * attempt)
-    return git(repository, "rev-parse", "--verify", f"{MAIN_REF}^{{commit}}")
+    return git(store, "rev-parse", "--verify", f"{MAIN_REF}^{{commit}}")
 
 
 def history(repository: Path, sha: str) -> set[str]:
@@ -92,17 +97,22 @@ def check_order(repository: Path, candidate: str, live: str) -> str:
     for name, value in (("candidate", candidate), ("live release", live)):
         if not SHA.fullmatch(value):
             raise OrderError(f"{name} is not a full commit SHA")
-    tip = fetch_main(repository)
+    with tempfile.TemporaryDirectory(prefix="release-order-") as directory:
+        return decide(Path(directory) / "main.git", repository, candidate, live)
+
+
+def decide(store: Path, repository: Path, candidate: str, live: str) -> str:
+    tip = fetch_main(repository, store)
     if candidate == tip:
         return "candidate is the tip of main"
-    if candidate not in history(repository, tip):
+    if candidate not in history(store, tip):
         raise OrderError(f"release {candidate} is not in the history of main {tip}")
     if candidate != live:
-        published = history(repository, candidate)
+        published = history(store, candidate)
         if live not in published:
             raise OrderError(f"release {candidate} does not descend from the live release {live}")
         revert = withdrawn_by_main(
-            repository, candidate, tip, published, history(repository, live))
+            store, candidate, tip, published, history(store, live))
         if revert:
             raise OrderError(f"main already withdraws part of release {candidate} in {revert}")
     return f"candidate precedes main {tip}; the newer commit follows in its own release"
