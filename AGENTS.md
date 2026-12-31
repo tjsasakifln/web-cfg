@@ -20,6 +20,8 @@ Read [ADR-STRAT-002](docs/architecture/ADR-STRAT-002-confenge-canonical-public-s
 
 ## Founder decision, 2026-12-31 (EXECUTE_NOW): commercial progress first
 
+Strategy shapes the locks, never the reverse (founder, 2026-12-31). An internal rule or test that hides a true credential, weakens authority, or reduces traffic or conversion is changed or removed in the same PR. The CREA number (CREA-SC 166954-1) may appear on any page.
+
 No internal rule about process, wording, freezing, measurement windows, scoring
 or format may stop commercial progress. When one blocks a task, change or remove
 the rule, its test and its documentation in the same pull request, without
