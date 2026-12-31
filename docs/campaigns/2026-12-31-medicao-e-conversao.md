@@ -20,7 +20,7 @@ A linha de base de visitas, contatos e pedidos fica fora deste repositório púb
 
 ## Verificação e retorno
 
-- Testes: `npm run test:attribution`, `npm run test:ga4-consent-browser`, `npm run test:third-party-analytics-gate`.
+- Testes: `npm run test:attribution`, `npm run test:ga4-consent-browser`, `node seo/scripts/test_third_party_analytics_gate.mjs`.
 - Medir em 28/01/2027: adesão ao aviso, sessões do Clarity contra as do coletor e casos de `antibot_pending`.
 - Reverter o PR desfaz tudo. Os eventos já gravados continuam legíveis.
 - ADR: nenhum muda. O coletor próprio segue como fonte de contagem.
