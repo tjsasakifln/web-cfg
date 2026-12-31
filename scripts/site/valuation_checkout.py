@@ -93,7 +93,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <button class="button button-primary button-lg" id="vc-pay" type="submit">Pagar {money(offer["options"][0]["amountCents"])}</button>
 </fieldset>
 <dl class="vc-facts">
-<div><dt>Quem assina</dt><dd>O responsável técnico da CONFENGE, <a href="/especialista/tiago-jun-sasaki/">Tiago Jun Sasaki</a>, engenheiro civil pela EESC-USP com pós-graduação em Avaliações de Imóveis Urbanos e Perícias, com registro ativo no CREA. A ART acompanha o laudo.</dd></div>
+<div><dt>Quem assina</dt><dd>O responsável técnico da CONFENGE, <a href="/especialista/tiago-jun-sasaki/">Tiago Jun Sasaki</a>, engenheiro civil pela EESC-USP com pós-graduação em Avaliações de Imóveis Urbanos e Perícias, CREA-SC 166954-1. A ART acompanha o laudo.</dd></div>
 <div><dt>Depois de pagar</dt><dd>Esta página confirma o pagamento e você envia os documentos pelo WhatsApp. Conferimos em até um dia útil e confirmamos por escrito o início do prazo.</dd></div>
 <div><dt>Documentos</dt><dd><ul>{documents}</ul></dd></div>
 <div><dt>Se desistir</dt><dd>Você pode cancelar em até sete dias da contratação, sem explicar o motivo, e recebe tudo de volta pelo Mercado Pago.</dd></div>
