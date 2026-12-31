@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-30T23:47:37.531Z",
-  "measured_on": "2026-12-30",
-  "commit_sha": "3abe5d4ba5d3a770d26a90205504bd92cebea53e",
+  "measured_at": "2026-12-31T04:07:36.869Z",
+  "measured_on": "2026-12-31",
+  "commit_sha": "3783eecee7dcd9a10b662506ed300f2a2f25056d",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -24,7 +24,7 @@
     "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/engineering-software.css": "bd4575ab0ea981854a4b0cca9f7fae44e9f78b81acd807dfdf03e770d219eab6",
-    "assets/home-10x.css": "9864e72ace123b2243ddbeaad5fb35731a683ca249c451aca868a6ceababa2c5",
+    "assets/home-10x.css": "2286b3a53eb7c4d353272ab4a136cf9dcbd49dccc8c300f8165d32a49440bd11",
     "assets/home-areas.js": "dae500f13e6eb6b6221e798c1ed629e881ab2110aa33146577cf22ca35b77b2a",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
     "assets/js/offer-checkout.mjs": "303d456832482f2885ef4bd5ad6262c402033e8d6e4701025fc221bd9d235e4f",
@@ -180,7 +180,7 @@
     {
       "route": "/",
       "html_sha256": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -387,7 +387,7 @@
     {
       "route": "/avaliacao-imoveis-urbanos/",
       "html_sha256": "1dca07909e5088de815c264ff2f37ef2c883999da5df444b23d040cc25bb51f6",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -575,7 +575,7 @@
     {
       "route": "/conteudos/laudo-de-reforma/",
       "html_sha256": "262a8ae4ff147001845a934999e95752a7bfb1df296fce5189e713d267704957",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -763,7 +763,7 @@
     {
       "route": "/projeto-estrutural-residencial/",
       "html_sha256": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -949,7 +949,7 @@
     {
       "route": "/projetos-prontos/",
       "html_sha256": "d42ba491bab13227dda4d8028be021b53b41ba149f8b1be006776f175386803f",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1138,7 +1138,7 @@
     {
       "route": "/servicos/software-sob-medida-engenharia/",
       "html_sha256": "2be4efad93881b49b281857bb7f7f7b6a228c0984100e0741abcefdb20ccf3ff",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1337,7 +1337,7 @@
     {
       "route": "/entregas/",
       "html_sha256": "aa66d224eb32fc139d52c6d8062b610632ff4ee5592650f23f0a56ec71c215c7",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1535,7 +1535,7 @@
     {
       "route": "/servicos-obras-publicas/",
       "html_sha256": "808220921066440bcd3db85c45779596fc2e8ac8ec245abf87754aa459d25eb9",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1728,7 +1728,7 @@
     {
       "route": "/problemas-que-resolvemos/",
       "html_sha256": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1918,7 +1918,7 @@
     {
       "route": "/diagnostico-b2g-expansao/",
       "html_sha256": "867d829ddf9568bbdb25416f03fc6df0ed10a89eaac0cc57510179d2ddf8ce3e",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2120,7 +2120,7 @@
     {
       "route": "/diagnostico-pre-licitacao/",
       "html_sha256": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2328,7 +2328,7 @@
     {
       "route": "/auditoria-orcamento-licitacao/",
       "html_sha256": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2537,7 +2537,7 @@
     {
       "route": "/bid-room-licitacoes-obras/",
       "html_sha256": "1291fbd44a4e9a625e44c0607ecaf690327a326cc71b127b25ad76a26e0dff05",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2737,7 +2737,7 @@
     {
       "route": "/defesa-margem-contratos-publicos/",
       "html_sha256": "97169e1c262e4cbb0abe05b5f573f4e26e5dc82206f2316a3a740ec0a6e2b203",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2938,7 +2938,7 @@
     {
       "route": "/medicoes-glosas-obras-publicas/",
       "html_sha256": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3142,7 +3142,7 @@
     {
       "route": "/aditivos-obras-publicas/",
       "html_sha256": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3348,7 +3348,7 @@
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
       "html_sha256": "3a8d1415f715a919bd9aa36ec5015116fdc0d80428d533ea6868a02b1b695d1f",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3552,7 +3552,7 @@
     {
       "route": "/reequilibrio-obras-publicas/",
       "html_sha256": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3759,7 +3759,7 @@
     {
       "route": "/defesa-tecnica-contratos-publicos/",
       "html_sha256": "5302fc4b1b4e55f1d61041c97496b744a099a4db5c74ec5c5a6201ceb535f4ff",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3960,7 +3960,7 @@
     {
       "route": "/diagnostico-b2g-360/",
       "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4173,7 +4173,7 @@
     {
       "route": "/acompanhamento-contratos-obras/",
       "html_sha256": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4376,7 +4376,7 @@
     {
       "route": "/diretoria-b2g/",
       "html_sha256": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4569,7 +4569,7 @@
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
       "html_sha256": "e172945064ab8cb01ad2e9afeaea7544e1de56c9b45cb0a994b1bb22b89e3f00",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4771,7 +4771,7 @@
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
       "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4973,7 +4973,7 @@
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
       "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5177,7 +5177,7 @@
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
       "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5381,7 +5381,7 @@
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
       "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5586,7 +5586,7 @@
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
       "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5786,7 +5786,7 @@
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
       "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5992,7 +5992,7 @@
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
       "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6196,7 +6196,7 @@
     {
       "route": "/assistencia-tecnica-pericial-engenharia/",
       "html_sha256": "58d00b36f45230f490949297a18a451ac53b3d2783a8a6bc7616ceaec8decc38",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6392,7 +6392,7 @@
     {
       "route": "/compatibilizacao-projetos-engenharia/",
       "html_sha256": "ad40539bf33ea270c19795024710bdcfbb9b01e91f3aa286f63d0a28295c0aac",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6584,7 +6584,7 @@
     {
       "route": "/contratar/",
       "html_sha256": "0937ac7af6c8f3a180333a1b7ee7ab3a6fc53d1e051e3524814850230cce9f9a",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6779,7 +6779,7 @@
     {
       "route": "/contratar/calculo-de-reajuste/",
       "html_sha256": "b250184b485415d2a4b146f71b0734875aa5111fb02c1da49f2e54218a56a78e",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6967,7 +6967,7 @@
     {
       "route": "/contratar/compatibilizacao-de-pavimento/",
       "html_sha256": "fb4280c6b5581149fde4df3a2b84e8167b19da89fead4978fecacd04d913741f",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7157,7 +7157,7 @@
     {
       "route": "/contratar/diagnostico-de-contrato-publico/",
       "html_sha256": "1aea45c8737eff2ff1be0a7c7e992d19d309d605ef57d1bc451405414e21d087",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7346,7 +7346,7 @@
     {
       "route": "/contratar/dossie-de-aditivo/",
       "html_sha256": "0436997e71067a30754e6bda0e7fc93cbe3ac9d87cbdc207adcabde5ec051659",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7379,19 +7379,19 @@
               "selector": ".content-lead",
               "box": {
                 "top": 260,
-                "bottom": 289,
+                "bottom": 318,
                 "left": 83,
-                "right": 831,
-                "width": 748,
-                "height": 29
+                "right": 798,
+                "width": 715,
+                "height": 58
               },
               "text": "Mostramos o que mudou, por ordem de quem, quanto custa e quanto prazo consome."
             },
             "substance": {
               "selector": ".offer-substance",
               "box": {
-                "top": 455,
-                "bottom": 485,
+                "top": 484,
+                "bottom": 514,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -7402,11 +7402,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 391,
-                "bottom": 435,
+                "top": 420,
+                "bottom": 464,
                 "left": 83,
-                "right": 249,
-                "width": 166,
+                "right": 246,
+                "width": 163,
                 "height": 44
               },
               "text": "Contratar agora"
@@ -7417,11 +7417,11 @@
               "text": "Contratar agora",
               "href": "#contratar",
               "box": {
-                "top": 391,
-                "bottom": 435,
+                "top": 420,
+                "bottom": 464,
                 "left": 83,
-                "right": 249,
-                "width": 166,
+                "right": 246,
+                "width": 163,
                 "height": 44
               }
             }
@@ -7471,8 +7471,8 @@
             "substance": {
               "selector": ".offer-substance",
               "box": {
-                "top": 665,
-                "bottom": 692,
+                "top": 639,
+                "bottom": 665,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -7483,11 +7483,11 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 548,
-                "bottom": 592,
+                "top": 521,
+                "bottom": 565,
                 "left": 18,
-                "right": 184,
-                "width": 166,
+                "right": 181,
+                "width": 163,
                 "height": 44
               },
               "text": "Contratar agora"
@@ -7498,11 +7498,11 @@
               "text": "Contratar agora",
               "href": "#contratar",
               "box": {
-                "top": 548,
-                "bottom": 592,
+                "top": 521,
+                "bottom": 565,
                 "left": 18,
-                "right": 184,
-                "width": 166,
+                "right": 181,
+                "width": 163,
                 "height": 44
               }
             }
@@ -7534,7 +7534,7 @@
     {
       "route": "/contratar/dossie-de-medicao/",
       "html_sha256": "d64300907879baa249a405947dc9426d3e80c95f373dedc7c7b1b40db93f3cea",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7722,7 +7722,7 @@
     {
       "route": "/contratar/dossie-de-prazo/",
       "html_sha256": "048e527abaade2228bef59ab69393b1049f283c0ea7953a675e4fffa09d898bc",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7908,7 +7908,7 @@
     {
       "route": "/contratar/dossie-de-reequilibrio/",
       "html_sha256": "91bf425c6cee23eb1c7c3b170264be9206baf389591616b2fe750f42a77e416e",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8097,7 +8097,7 @@
     {
       "route": "/contratar/estudo-inicial-de-projeto/",
       "html_sha256": "f6c17552f7a5e7ee5b7a2874680e9a46b34303fca84e0f78988ba0fe26d4a952",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8285,7 +8285,7 @@
     {
       "route": "/contratar/exigencia-dos-bombeiros/",
       "html_sha256": "86f2194ae18e4b1abe46d059a8a5a9c05d2c0a8585bf7f26f968c4c390202d2a",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8472,7 +8472,7 @@
     {
       "route": "/contratar/laudo-tecnico-edificacao/",
       "html_sha256": "a8f371f9ec3e15af5908b3922842c1e62ebda2b8162b7cafb5204a72fae19cdc",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8659,7 +8659,7 @@
     {
       "route": "/contratar/parecer-sobre-laudo/",
       "html_sha256": "5f8a7d069accfa529d1c76ec3d0f663506ab10f03f38275e39d5bacd9213ada0",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8845,7 +8845,7 @@
     {
       "route": "/contratar/plano-de-reforma/",
       "html_sha256": "183e7eb13e5e882fc836c26ca96e0414c848e561716c1b9e9dac2009b008949f",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9033,7 +9033,7 @@
     {
       "route": "/contratar/projeto-de-infraestrutura/",
       "html_sha256": "a9340dec04f6759e5755b6707bbb6ce2021cc99ec4db8abdb4997225912e7563",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9222,7 +9222,7 @@
     {
       "route": "/contratar/quantitativos-de-um-grupo/",
       "html_sha256": "e46660bc382a4f91aaca2e8b90a0f39d429dd144bd3b59f9e2bfdf6fe11cf251",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9408,7 +9408,7 @@
     {
       "route": "/contratar/quesitos-para-pericia/",
       "html_sha256": "d2e7d44ea464a08c6644468f4a69bd76cb12df99eeedae2cc0620fb70faa517e",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9595,7 +9595,7 @@
     {
       "route": "/contratar/relatorios-de-licitacoes/",
       "html_sha256": "07e1da1966060d9f9a7bc5d530ba0f184de739b1cf1b16aea9615f77ef97c682",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9784,7 +9784,7 @@
     {
       "route": "/contratar/resposta-a-notificacao/",
       "html_sha256": "40819c755100195762adbb8ae28b57af81a0f8637f1376bd5261d789711d4e6a",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9972,7 +9972,7 @@
     {
       "route": "/contratar/revisao-de-uma-disciplina/",
       "html_sha256": "9218862cab88aa813567ab94cec831aefaf3b6898b4ab30deacbf552614aaeae",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10159,7 +10159,7 @@
     {
       "route": "/contratar/revisao-do-pgr-da-obra/",
       "html_sha256": "565bcdac344209c1fe586102f732ad9535be488c0ca622260956b682bd0607d1",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10349,7 +10349,7 @@
     {
       "route": "/contratar/visita-tecnica-condominio/",
       "html_sha256": "1842f1f43552c35f6c01726a86014021df2630338a12525c328c689d6268af59",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10539,7 +10539,7 @@
     {
       "route": "/engenharia-condominios/",
       "html_sha256": "7be5dce184bf5d4f67989022e8c56a7f2dbf87bd1ef973f33684985c1f537fde",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10734,7 +10734,7 @@
     {
       "route": "/inspecao-diagnostico-edificacoes/",
       "html_sha256": "179ad298d3271a3a17b4d33bbca0140d333e1e6b8827c02bcc5edc290b3b98f9",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10930,7 +10930,7 @@
     {
       "route": "/laudo-estrutural/",
       "html_sha256": "664afad05316eb91e40996e92196cd5c941bb715a17153eafc4ee3796195b9a2",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11125,7 +11125,7 @@
     {
       "route": "/pgr-documentacao-sst-obras/",
       "html_sha256": "6ada4fd4502a3eb8dba6019114fb14092a969986448c7113d804a7f6023273f5",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11316,7 +11316,7 @@
     {
       "route": "/projeto-de-fundacoes/",
       "html_sha256": "8ff732f1e8a0d754d66253b729a8beb3d72ee89b72ec356e4fb435f50715ee98",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11514,7 +11514,7 @@
     {
       "route": "/projeto-eletrico/",
       "html_sha256": "156755cdce1ebe3fd90ffc23c1cc0983ea89fd548143709ce7ce692c21020006",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11711,7 +11711,7 @@
     {
       "route": "/projeto-estrutural-concreto-armado/",
       "html_sha256": "95543e6f79f8e11942ff29790a82ec3dc39a0c5b66d1b70c9be32d08f365e1ac",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11906,7 +11906,7 @@
     {
       "route": "/projeto-hidrossanitario/",
       "html_sha256": "0edfbcad62b764e8774094732ac47c21755609c6fc0153dea373855a2a815029",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12101,7 +12101,7 @@
     {
       "route": "/projeto-prevencao-incendio/",
       "html_sha256": "8baaebab19542ba04f722e704299b8d424455a131a8ae538fcc601213f0fda9c",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12295,7 +12295,7 @@
     {
       "route": "/projeto-spda/",
       "html_sha256": "e8e0b8b80a25bd612700c9a106ec6bfac7df72783b90bd7d2312c65d83db2e0e",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12489,7 +12489,7 @@
     {
       "route": "/projetos-complementares-engenharia/",
       "html_sha256": "b6e04b2c6fedcb94b573686d05228b02657687d5d959fb3b6e4b301fc0e5ef51",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12682,7 +12682,7 @@
     {
       "route": "/projetos/estruturas/",
       "html_sha256": "5842040d694296b458b100ff193366abcb1233b766bc04b8a7096237aaffdf77",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12875,7 +12875,7 @@
     {
       "route": "/projetos/infraestrutura/",
       "html_sha256": "7c6265aaa2d0d9a9af8331925ebf31bf9e363ac510fe70450320e974bd54a41b",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13074,7 +13074,7 @@
     {
       "route": "/projetos/instalacoes/",
       "html_sha256": "e987294cd0e76a31bfa3821dbb6f9ba0797767a7bcf30d1eaf9044c7d42c65ca",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13268,7 +13268,7 @@
     {
       "route": "/quantitativos-orcamento-obras/",
       "html_sha256": "8cc9dda0500e93dae823a0ef7c1915c51ff055bf4255b680b97719b7f1310339",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13464,7 +13464,7 @@
     {
       "route": "/reforco-estrutural/",
       "html_sha256": "b1f03d46f0e7dd1cbabec4879f3820661ebd4a1ef1b580f5b8f1ec7735c1c323",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13660,7 +13660,7 @@
     {
       "route": "/revisao-atualizacao-pgr/",
       "html_sha256": "e907ed17cffe765817de9baa22dc740a4c4291b638f7f21c6d55804d47ee3891",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13849,7 +13849,7 @@
     {
       "route": "/revisao-tecnica-projetos-engenharia/",
       "html_sha256": "8ad14a9514512538e2c74350a205657f4c195affdbc4ee7b6bff0119a39ab4dd",
-      "measured_on": "2026-12-30",
+      "measured_on": "2026-12-31",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
