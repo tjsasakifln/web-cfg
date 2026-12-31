@@ -12,7 +12,7 @@ Ver docs/campaigns/2026-12-06-guias-onda1-servicos.md.
 
 from __future__ import annotations
 
-from search_gap_common import cta, valuation_agenda_link, whatsapp_line
+from search_gap_common import cta, valuation_purchase_link, whatsapp_line
 
 IMG = "/assets/og-confenge.jpg"
 IMG_ALT = "CONFENGE Engenharia: inteligência técnica"
@@ -74,7 +74,7 @@ GUIDES = [
     # ------------------------------------------------------------------ S1
     {
         "slug": "riscos-psicossociais-pgr-nr-1",
-        "modified": "2026-12-10",
+        "modified": "2026-12-28",
         "bridge": "elaboracao-pgr",
         "theme": "Segurança do trabalho",
         "stage": "durante",
@@ -91,7 +91,7 @@ GUIDES = [
 <h2>O que mudou na NR-1</h2>
 <p>A Portaria MTE 1.419, de 27 de agosto de 2024, deu nova redação ao capítulo de gerenciamento de riscos ocupacionais da NR-1. O item 1.5.3.1.4 passou a dizer que o gerenciamento abrange os riscos de agentes físicos, químicos e biológicos, de acidentes e de fatores ergonômicos, <strong>incluindo os fatores de risco psicossociais relacionados ao trabalho</strong>. O item 1.5.3.2.1 manda considerar as condições de trabalho nos termos da NR-17.</p>
 <p>A vigência foi prorrogada pela Portaria MTE 765, de 15 de maio de 2025, e a nova redação vale desde 26 de maio de 2026. Segundo o documento de perguntas e respostas do Ministério do Trabalho e Emprego, os 90 dias seguintes tiveram atuação prioritariamente orientativa da Inspeção do Trabalho. Esse período já terminou.</p>
-<p>O fim desse período não se confunde com a decisão judicial. Em 10 de dezembro de 2026, a cautelar na ADPF 1.316 suspendia sanções relativas aos dispositivos impugnados no que diz respeito a esses fatores. Ela não suspendeu a NR-1. Veja as fontes da decisão e a regra geral no guia sobre <a href="/conteudos/pgr-obrigatorio/">quando o PGR é obrigatório</a>.</p>
+<p>O fim desse período não se confunde com a decisão judicial. A cautelar na ADPF 1.316 suspende sanções relativas aos dispositivos impugnados no que diz respeito a esses fatores e foi <a href="https://www.migalhas.com.br/quentes/470945/andre-mendonca-prorroga-ate-marco-suspensao-de-sancoes-da-nr-1">prorrogada por 90 dias, até março de 2027</a>. Ela não suspendeu a NR-1. Veja as fontes da decisão e a regra geral no guia sobre <a href="/conteudos/pgr-obrigatorio/">quando o PGR é obrigatório</a>.</p>
 <p>A norma não criou um programa separado. O fator psicossocial entra no mesmo inventário e no mesmo plano de ação dos demais riscos do PGR.</p>
 </section>
 <section id="documentos">
@@ -466,7 +466,7 @@ GUIDES = [
             "Saiba o que a inspeção do seu prédio precisa cobrir",
             "Envie a cidade, a idade da edificação, o número de pavimentos e os problemas já percebidos. A resposta indica o escopo da inspeção.",
             INSPECAO, "Solicitar inspeção predial", "guia-inspecao-obrigatoria-inspecao",
-            f'A <a href="{INSPECAO}">inspeção e diagnóstico de edificações</a> da CONFENGE entrega o laudo com as irregularidades classificadas por prioridade. A vistoria presencial é feita no litoral catarinense; em outras regiões, depende de proposta.',
+            f'A <a href="{INSPECAO}">inspeção e diagnóstico de edificações</a> da CONFENGE entrega o laudo com as irregularidades classificadas por prioridade. A vistoria presencial é feita em todas as regiões do Brasil, com agendamento.',
             "a inspeção do seu prédio",
         ),
         "aside": [("/conteudos/plano-manutencao-predial-nbr-5674/", "Plano de manutenção predial: modelo"), ("/conteudos/inspecao-predial-nbr-16747/", "Inspeção predial pela NBR 16747")],
@@ -545,7 +545,7 @@ GUIDES = [
             "Tenha apoio técnico na conferência dos planos",
             "Envie o plano de reforma recebido, a ART ou RRT e a convenção. A resposta indica o que falta e quais pontos pedem verificação antes da autorização.",
             CONDOMINIOS, "Solicitar apoio de engenharia", "guia-reforma-sindico-condominios",
-            f'A <a href="{CONDOMINIOS}">engenharia para condomínios</a> da CONFENGE apoia o síndico na conferência de planos de reforma, em vistorias e na manutenção do prédio. A vistoria presencial é feita no litoral catarinense; em outras regiões, depende de proposta.',
+            f'A <a href="{CONDOMINIOS}">engenharia para condomínios</a> da CONFENGE apoia o síndico na conferência de planos de reforma, em vistorias e na manutenção do prédio. A vistoria presencial é feita em todas as regiões do Brasil, com agendamento.',
             "as reformas do seu condomínio",
         ),
         "aside": [("/conteudos/laudo-de-reforma/", "Laudo e plano de reforma"), ("/conteudos/plano-manutencao-predial-nbr-5674/", "Plano de manutenção predial: modelo")],
@@ -624,9 +624,9 @@ GUIDES = [
             "Peça a avaliação com a finalidade definida",
             "Informe o tipo de imóvel, o município e a finalidade. Se alguém exigiu o documento, confirme o que precisa constar antes de contratar.",
             AVALIACAO, "Conhecer a avaliação de imóveis com laudo e ART", "guia-ptam-laudo-avaliacao",
-            'A CONFENGE avalia imóveis urbanos em todo o Brasil, com laudo e ART. Confirme a disponibilidade da agenda pelo WhatsApp. Na conversa, indicamos os documentos necessários e combinamos as condições de vistoria. Veja também o <a href="/conteudos/modelo-laudo-avaliacao-imovel/">modelo de laudo e checklist de documentos</a>.',
+            'A CONFENGE avalia imóveis urbanos em todo o Brasil, com laudo e ART. O laudo sai em 10 dias úteis ou em 24 horas, contadas dos documentos completos e da vistoria, quando ela for necessária. A lista de documentos aparece assim que o pagamento é confirmado. Veja também o <a href="/conteudos/modelo-laudo-avaliacao-imovel/">modelo de laudo e checklist de documentos</a>.',
             "a avaliação do seu imóvel",
-            contact=f'Para contratar, {valuation_agenda_link("/conteudos/ptam-ou-laudo-de-avaliacao/", "guia-ptam-agenda")}.',
+            contact=f'{valuation_purchase_link("guia-ptam-agenda")}.',
         ),
         "aside": [("/conteudos/impugnacao-laudo-pericial-engenharia/", "Manifestação sobre o laudo pericial"), ("/conteudos/modelo-laudo-avaliacao-imovel/", "Modelo de laudo de avaliação de imóvel"), ("/conteudos/laudo-tecnico-engenharia/", "Laudo técnico de engenharia")],
         "tool_backlinks": [],
@@ -715,7 +715,7 @@ GUIDES = [
             "Tenha um assistente técnico na perícia",
             "Envie a inicial, a contestação, o despacho que nomeou o perito e os documentos de segurança da empresa. A resposta indica os quesitos e o plano de acompanhamento da diligência.",
             PERICIA_TRAB, "Solicitar assistência técnica", "guia-quesitos-pericia-trabalhista",
-            f'A <a href="{PERICIA_TRAB}">assistência técnica em perícia trabalhista</a> da CONFENGE formula quesitos, acompanha a diligência e redige o parecer. A atuação é como assistente técnico da parte; o acompanhamento presencial é feito no litoral catarinense e, em outras regiões, depende de proposta.',
+            f'A <a href="{PERICIA_TRAB}">assistência técnica em perícia trabalhista</a> da CONFENGE formula quesitos, acompanha a diligência e redige o parecer. A atuação é como assistente técnico da parte; o acompanhamento presencial é feito em todo o Brasil, com agendamento.',
             "a perícia do seu processo",
         ),
         "aside": [("/conteudos/impugnacao-laudo-pericial-engenharia/", "Manifestação sobre o laudo pericial"), ("/conteudos/riscos-psicossociais-pgr-nr-1/", "Riscos psicossociais no PGR")],

@@ -312,6 +312,18 @@
     "cls_max": 0.05,
     "no_framework_runtime": true,
     "no_carousel_video_webgl_lottie": true,
+    "carousel_exceptions": [
+      {
+        "route": "/",
+        "component": "data-areas",
+        "decision": "EXECUTE_NOW, fundador, 2026-12-29",
+        "conditions": [
+          "todas as áreas ficam visíveis ao mesmo tempo como links de texto; a foto grande é complemento",
+          "botão de pausa sempre visível; troca automática desligada com movimento reduzido ou economia de dados",
+          "nenhum vídeo, WebGL ou biblioteca; peso e LCP seguem critical_content_bytes_max e critical_lcp_max_ms"
+        ]
+      }
+    ],
     "budget_notes": {
       "font": "Delta revisado de 2026-08-30 (canario de direcao visual na home): 0 -> 1 arquivo e 0 -> 60 KB gzip. O arquivo e Archivo v2.001 (Omnibus-Type, SIL OFL 1.1), subconjunto latino pt-BR, dois eixos com faixa reduzida ao que o CSS usa (wght 100-900, wdth 66-110) e tnum + zero ligados, medido em 58.7 KB. O eixo de largura custa ~34 KB e e a propria historia tipografica da direcao: rotulo de coluna condensado, titulo em 84% e linha de virada em 110%. Fixar wdth cairia para 24 KB e devolveria a home a uma grotesca de largura unica, que e o que a campanha existe para evitar. Servido de assets/archivo-var-latin-b19be0f7.woff2 e carregado apenas na home por assets/home-10x.css. O subconjunto cobre o vocabulario aritmetico da casa (m2, m3, +-, 1/2, (c), (r)), porque glifo ausente nao levanta erro: renderiza noutra fonte em silencio. Verificado por scripts/site/test_font_glyph_coverage.py. Os tetos do modulo nao se movem: FONT_FILES_CAP=6 e FONT_GZIP_CAP_KB=120 em scripts/site/audit_performance.py, entao um segundo webfont nao declarado continua reprovando. Recorte de 2026-09-19 (release 35443280330 reprovada por LCP simulado de /entregas/ a 2101 ms, 50 ms acima do teto em rotas cujo LCP e o h1 em texto): o eixo wdth foi restrito a 78-100, que e exatamente o que o CSS publicado usa (--narrow 78%, --wide 96%, normal 100%; nenhuma regra servida pede 66% ou 110%). O arquivo caiu de 60 KB para 42 KB, os contornos nas larguras/pesos usados sao os mesmos (verificado por comparacao de outlines, diferenca maxima 1,2 unidade em 1000), e o LCP simulado de /entregas/, /casos/ e /servicos/ caiu de ~1950 ms para 1650-1800 ms. A historia tipografica continua a mesma; so o que ninguem via saiu do arquivo.",
       "cls": "Enforced twice from this one key: scripts/site/lighthouse_thresholds.mjs applies it to the live headless-Chrome run CI performs on the built _site, and scripts/site/audit_performance.py applies it to the committed rows in docs/lighthouse-runs/summary.json. Observed baseline is 0.000 on every measured route.",

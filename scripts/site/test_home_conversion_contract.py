@@ -121,7 +121,13 @@ def _section(html: str, marker: str) -> str:
 
 
 def test_first_fold_answers_category_problem_result_trust_and_start() -> None:
-    hero = _section(_home(), r'class="hero')
+    # The decision panel follows the opening directly; both are judged together,
+    # and nothing may come between them.
+    opening = re.search(
+        r'<section\b[^>]*class="hero[^>]*>[\s\S]*?</section>\s*<div class="home-guia">[\s\S]*?</figure>', _home()
+    )
+    assert opening, "decision panel must follow the opening"
+    hero = opening.group(0)
     text = _visible(hero).casefold()
     assert PUBLIC_AND_PRIVATE.search(text)
     assert "empresa de engenharia" in text

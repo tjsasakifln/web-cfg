@@ -25,10 +25,19 @@ const PRICE_LANGUAGE =
   /(a partir de|por apenas|investimento de|valor do servi|pre[çc]o|honor[áa]rio|mensalidade|desconto|or[çc]amento a partir)/i;
 const MONEY_RESULT_LANGUAGE = /(economiz|recuper|gerou|poupou|retorno de)/i;
 
-/** Every money figure on the page must be a registry-backed credential, never an offer. */
+/** Prices of the fixed-price offers that belong to this page (2026-12-30). */
+function publishedOfferAmounts(route) {
+  const catalog = JSON.parse(fs.readFileSync(path.resolve("data/commercial/button-offers.v1.json"), "utf8"));
+  return new Set(catalog.offers.filter((offer) => offer.pages.includes(route))
+    .flatMap((offer) => offer.options.map((option) => (option.amountCents / 100).toLocaleString("pt-BR"))));
+}
+
+/** Every money figure is a registry-backed credential or the exact price of an offer of this page. */
 function unbackedMoneyProblems(html) {
   const backed = backedMoneyWordings();
-  const text = String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const offers = publishedOfferAmounts("/quantitativos-orcamento-obras/");
+  const text = String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
+    .replace(/R\$\s*(\d[\d.]*\d)(?!\d|,\d)/g, (figure, amount) => offers.has(amount) ? "preço da oferta" : figure);
   const problems = [];
   for (const match of text.matchAll(/R\$\s*\d/g)) {
     const window = text.slice(Math.max(0, match.index - 200), match.index + 200);

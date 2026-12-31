@@ -64,9 +64,9 @@
       "surface_class": "home",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
-        "finding": "H1 de y=186 a y=302; substância técnica de y=554 a y=629; ação primária inteira de y=478 a y=522 em 1366x768, e de y=453 a y=497 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=182 a y=298; substância técnica de y=489 a y=528; ação primária inteira de y=424 a y=468 em 1366x768, e de y=429 a y=473 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -74,9 +74,9 @@
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
-        "finding": "H1 de y=226 a y=326; substância técnica de y=417 a y=477; ação primária inteira de y=497 a y=541 em 1366x768, e de y=544 a y=588 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=226 a y=326; substância técnica de y=417 a y=506; ação primária inteira de y=526 a y=570 em 1366x768, e de y=597 a y=641 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -84,7 +84,7 @@
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=226 a y=353; substância técnica de y=482 a y=515; ação primária inteira de y=515 a y=559 em 1366x768, e de y=599 a y=658 em 390x844, dentro da dobra nos dois"
       }
@@ -94,7 +94,7 @@
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=229 a y=338; substância técnica de y=650 a y=706; ação primária inteira de y=344 a y=394 em 1366x768, e de y=328 a y=378 em 390x844, dentro da dobra nos dois"
       }
@@ -104,9 +104,19 @@
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=236 a y=425; substância técnica de y=559 a y=638; ação primária inteira de y=665 a y=723 em 1366x768, e de y=598 a y=651 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/servicos/software-sob-medida-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=286 a y=386; substância técnica de y=402 a y=552; ação primária inteira de y=574 a y=618 em 1366x768, e de y=579 a y=623 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -114,7 +124,7 @@
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=226 a y=376; substância técnica de y=469 a y=577; ação primária inteira de y=658 a y=702 em 1366x768, e de y=695 a y=739 em 390x844, dentro da dobra nos dois"
       },
@@ -125,7 +135,7 @@
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=226 a y=326; substância técnica de y=504 a y=590; ação primária inteira de y=446 a y=490 em 1366x768, e de y=523 a y=583 em 390x844, dentro da dobra nos dois"
       }
@@ -135,9 +145,9 @@
       "surface_class": "money_hub",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
-        "finding": "H1 de y=226 a y=376; substância técnica de y=554 a y=619; ação primária inteira de y=496 a y=540 em 1366x768, e de y=531 a y=575 em 390x844, dentro da dobra nos dois"
+        "finding": "H1 de y=226 a y=376; substância técnica de y=612 a y=677; ação primária inteira de y=496 a y=540 em 1366x768, e de y=531 a y=575 em 390x844, dentro da dobra nos dois"
       }
     },
     {
@@ -145,7 +155,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=202 a y=340; substância técnica de y=528 a y=575; ação primária inteira de y=660 a y=704 em 1366x768, e de y=716 a y=760 em 390x844, dentro da dobra nos dois"
       }
@@ -155,7 +165,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=181 a y=231; substância técnica de y=351 a y=486; ação primária inteira de y=510 a y=554 em 1366x768, e de y=626 a y=670 em 390x844, dentro da dobra nos dois"
       }
@@ -165,7 +175,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=181 a y=231; substância técnica de y=351 a y=486; ação primária inteira de y=510 a y=554 em 1366x768, e de y=593 a y=637 em 390x844, dentro da dobra nos dois"
       }
@@ -175,7 +185,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=234 a y=326; substância técnica de y=442 a y=512; ação primária inteira de y=613 a y=657 em 1366x768, e de y=699 a y=743 em 390x844, dentro da dobra nos dois"
       }
@@ -185,7 +195,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=234 a y=434; substância técnica de y=586 a y=632; ação primária inteira de y=528 a y=572 em 1366x768, e de y=570 a y=614 em 390x844, dentro da dobra nos dois"
       }
@@ -195,7 +205,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=181 a y=231; substância técnica de y=351 a y=459; ação primária inteira de y=483 a y=527 em 1366x768, e de y=552 a y=596 em 390x844, dentro da dobra nos dois"
       }
@@ -205,7 +215,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=181 a y=281; substância técnica de y=408 a y=543; ação primária inteira de y=567 a y=611 em 1366x768, e de y=679 a y=723 em 390x844, dentro da dobra nos dois"
       }
@@ -215,7 +225,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=226 a y=476; substância técnica de y=664 a y=711; ação primária inteira de y=606 a y=650 em 1366x768, e de y=594 a y=638 em 390x844, dentro da dobra nos dois"
       }
@@ -225,7 +235,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=181 a y=231; substância técnica de y=380 a y=488; ação primária inteira de y=512 a y=556 em 1366x768, e de y=648 a y=692 em 390x844, dentro da dobra nos dois"
       }
@@ -235,7 +245,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=226 a y=376; substância técnica de y=564 a y=611; ação primária inteira de y=506 a y=550 em 1366x768, e de y=561 a y=605 em 390x844, dentro da dobra nos dois"
       }
@@ -245,7 +255,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=181 a y=231; substância técnica de y=380 a y=515; ação primária inteira de y=539 a y=583 em 1366x768, e de y=650 a y=694 em 390x844, dentro da dobra nos dois"
       }
@@ -255,7 +265,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=226 a y=426; substância técnica de y=586 a y=655; ação primária inteira de y=528 a y=572 em 1366x768, e de y=535 a y=579 em 390x844, dentro da dobra nos dois"
       }
@@ -265,7 +275,7 @@
       "surface_class": "money_offer",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=234 a y=326; substância técnica de y=413 a y=460; ação primária inteira de y=665 a y=709 em 1366x768, e de y=791 a y=835 em 390x844, dentro da dobra nos dois"
       }
@@ -275,7 +285,7 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=245 a y=325; substância técnica de y=506 a y=545; ação primária inteira de y=561 a y=609 em 1366x768, e de y=605 a y=664 em 390x844, dentro da dobra nos dois"
       }
@@ -285,7 +295,7 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=251 a y=331; substância técnica de y=512 a y=551; ação primária inteira de y=567 a y=615 em 1366x768, e de y=605 a y=664 em 390x844, dentro da dobra nos dois"
       }
@@ -295,7 +305,7 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=264 a y=384; substância técnica de y=564 a y=604; ação primária inteira de y=620 a y=668 em 1366x768, e de y=678 a y=738 em 390x844, dentro da dobra nos dois"
       }
@@ -305,7 +315,7 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=272 a y=352; substância técnica de y=556 a y=596; ação primária inteira de y=612 a y=660 em 1366x768, e de y=662 a y=722 em 390x844, dentro da dobra nos dois"
       }
@@ -315,7 +325,7 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=309 a y=389; substância técnica de y=594 a y=633; ação primária inteira de y=649 a y=697 em 1366x768, e de y=684 a y=744 em 390x844, dentro da dobra nos dois"
       }
@@ -325,7 +335,7 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=278 a y=358; substância técnica de y=561 a y=601; ação primária inteira de y=617 a y=665 em 1366x768, e de y=643 a y=703 em 390x844, dentro da dobra nos dois"
       }
@@ -335,7 +345,7 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=252 a y=373; substância técnica de y=576 a y=615; ação primária inteira de y=631 a y=679 em 1366x768, e de y=708 a y=767 em 390x844, dentro da dobra nos dois"
       }
@@ -345,9 +355,419 @@
       "surface_class": "money_example",
       "evidence_state": "MEASURED_PASS",
       "measurement": {
-        "date": "2026-12-23",
+        "date": "2026-12-30",
         "viewport": "1366x768",
         "finding": "H1 de y=246 a y=367; substância técnica de y=547 a y=587; ação primária inteira de y=603 a y=651 em 1366x768, e de y=639 a y=699 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/assistencia-tecnica-pericial-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=535 a y=572; ação primária inteira de y=584 a y=628 em 1366x768, e de y=704 a y=763 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/compatibilizacao-projetos-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=433 a y=519; ação primária inteira de y=531 a y=575 em 1366x768, e de y=555 a y=615 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=368 a y=397; ação primária inteira de y=397 a y=441 em 1366x768, e de y=570 a y=614 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/calculo-de-reajuste/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/compatibilizacao-de-pavimento/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=573 a y=617 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/diagnostico-de-contrato-publico/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/dossie-de-aditivo/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=455 a y=485; ação primária inteira de y=391 a y=435 em 1366x768, e de y=548 a y=592 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/dossie-de-medicao/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=455 a y=485; ação primária inteira de y=391 a y=435 em 1366x768, e de y=548 a y=592 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/dossie-de-prazo/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=455 a y=485; ação primária inteira de y=391 a y=435 em 1366x768, e de y=548 a y=592 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/dossie-de-reequilibrio/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=574 a y=618 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/estudo-inicial-de-projeto/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=508 a y=537; ação primária inteira de y=444 a y=488 em 1366x768, e de y=626 a y=670 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/exigencia-dos-bombeiros/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/laudo-tecnico-edificacao/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/parecer-sobre-laudo/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=600 a y=644 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/plano-de-reforma/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/projeto-de-infraestrutura/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/quantitativos-de-um-grupo/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=580 a y=624 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/quesitos-para-pericia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=600 a y=644 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/relatorios-de-licitacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/resposta-a-notificacao/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=574 a y=618 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/revisao-de-uma-disciplina/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=547 a y=591 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/revisao-do-pgr-da-obra/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=573 a y=617 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/contratar/visita-tecnica-condominio/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=198 a y=244; substância técnica de y=484 a y=514; ação primária inteira de y=420 a y=464 em 1366x768, e de y=573 a y=617 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/engenharia-condominios/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=376; substância técnica de y=585 a y=622; ação primária inteira de y=634 a y=678 em 1366x768, e de y=795 a y=839 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/inspecao-diagnostico-edificacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=512 a y=575; ação primária inteira de y=587 a y=631 em 1366x768, e de y=705 a y=749 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/laudo-estrutural/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=474; substância técnica de y=497 a y=581; ação primária inteira de y=530 a y=574 em 1366x768, e de y=512 a y=556 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/pgr-documentacao-sst-obras/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=487 a y=568; ação primária inteira de y=616 a y=660 em 1366x768, e de y=674 a y=733 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projeto-de-fundacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=549; ação primária inteira de y=498 a y=542 em 1366x768, e de y=477 a y=521 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projeto-eletrico/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=549; ação primária inteira de y=498 a y=542 em 1366x768, e de y=477 a y=521 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projeto-estrutural-concreto-armado/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=549; ação primária inteira de y=498 a y=542 em 1366x768, e de y=512 a y=556 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projeto-hidrossanitario/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=549; ação primária inteira de y=498 a y=542 em 1366x768, e de y=477 a y=521 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projeto-prevencao-incendio/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=474; substância técnica de y=497 a y=581; ação primária inteira de y=530 a y=574 em 1366x768, e de y=541 a y=585 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projeto-spda/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=527; ação primária inteira de y=476 a y=520 em 1366x768, e de y=477 a y=521 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projetos-complementares-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=511 a y=596; ação primária inteira de y=608 a y=652 em 1366x768, e de y=709 a y=769 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projetos/estruturas/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=365; substância técnica de y=388 a y=495; ação primária inteira de y=444 a y=488 em 1366x768, e de y=477 a y=521 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projetos/infraestrutura/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=527; ação primária inteira de y=476 a y=520 em 1366x768, e de y=512 a y=556 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/projetos/instalacoes/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=549; ação primária inteira de y=498 a y=542 em 1366x768, e de y=477 a y=521 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/quantitativos-orcamento-obras/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=511 a y=596; ação primária inteira de y=608 a y=652 em 1366x768, e de y=698 a y=758 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/reforco-estrutural/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=256 a y=420; substância técnica de y=442 a y=527; ação primária inteira de y=476 a y=520 em 1366x768, e de y=512 a y=556 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/revisao-atualizacao-pgr/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=487 a y=568; ação primária inteira de y=616 a y=660 em 1366x768, e de y=679 a y=723 em 390x844, dentro da dobra nos dois"
+      }
+    },
+    {
+      "route": "/revisao-tecnica-projetos-engenharia/",
+      "surface_class": "money_hub",
+      "evidence_state": "MEASURED_PASS",
+      "measurement": {
+        "date": "2026-12-30",
+        "viewport": "1366x768",
+        "finding": "H1 de y=226 a y=326; substância técnica de y=458 a y=543; ação primária inteira de y=555 a y=599 em 1366x768, e de y=602 a y=646 em 390x844, dentro da dobra nos dois"
       }
     }
   ],
@@ -435,6 +855,13 @@
         },
         {
           "route": "/projetos-prontos/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
           "primary_actions_in_fold": {
             "1366x768": 1,
             "390x844": 1
@@ -607,9 +1034,296 @@
             "1366x768": 1,
             "390x844": 1
           }
+        },
+        {
+          "route": "/assistencia-tecnica-pericial-engenharia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/compatibilizacao-projetos-engenharia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/calculo-de-reajuste/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/compatibilizacao-de-pavimento/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/diagnostico-de-contrato-publico/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/dossie-de-aditivo/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/dossie-de-medicao/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/dossie-de-prazo/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/dossie-de-reequilibrio/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/estudo-inicial-de-projeto/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/exigencia-dos-bombeiros/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/laudo-tecnico-edificacao/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/parecer-sobre-laudo/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/plano-de-reforma/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/projeto-de-infraestrutura/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/quantitativos-de-um-grupo/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/quesitos-para-pericia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/relatorios-de-licitacoes/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/resposta-a-notificacao/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/revisao-de-uma-disciplina/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/revisao-do-pgr-da-obra/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/contratar/visita-tecnica-condominio/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/engenharia-condominios/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/inspecao-diagnostico-edificacoes/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/laudo-estrutural/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/pgr-documentacao-sst-obras/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projeto-de-fundacoes/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projeto-eletrico/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projeto-estrutural-concreto-armado/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projeto-hidrossanitario/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projeto-spda/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projetos/estruturas/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projetos/infraestrutura/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/projetos/instalacoes/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/quantitativos-orcamento-obras/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/revisao-atualizacao-pgr/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "primary_actions_in_fold": {
+            "1366x768": 1,
+            "390x844": 1
+          }
         }
       ],
-      "measured_at": "2026-12-23"
+      "measured_at": "2026-12-30"
     },
     "category_repetition": {
       "fields": [
@@ -630,10 +1344,10 @@
             "privadas"
           ],
           "lead_adds": [
+            "apoia",
             "confenge",
-            "contratar",
             "coordena",
-            "corrigir"
+            "decidir"
           ]
         },
         {
@@ -694,6 +1408,19 @@
           ]
         },
         {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "desenvolvimento"
+          ],
+          "lead_adds": [
+            "ajusta",
+            "confenge",
+            "cria",
+            "desenhos"
+          ]
+        },
+        {
           "route": "/entregas/",
           "ok": true,
           "eyebrow_adds": [
@@ -738,10 +1465,10 @@
           "route": "/diagnostico-b2g-expansao/",
           "ok": true,
           "eyebrow_adds": [
-            "capital",
-            "crescer",
-            "dispersar",
-            "escolher"
+            "escolher",
+            "estudo",
+            "licitar",
+            "obras"
           ],
           "lead_adds": [
             "comercial",
@@ -784,15 +1511,14 @@
           "route": "/bid-room-licitacoes-obras/",
           "ok": true,
           "eyebrow_adds": [
-            "capital",
-            "decisao",
-            "material"
+            "assessoria",
+            "obras"
           ],
           "lead_adds": [
+            "capital",
             "comprometer",
             "coordenacao",
-            "decida",
-            "disputar"
+            "decida"
           ]
         },
         {
@@ -1058,6 +1784,582 @@
             "camadas",
             "celula"
           ]
+        },
+        {
+          "route": "/assistencia-tecnica-pericial-engenharia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "disputa",
+            "parte"
+          ],
+          "lead_adds": [
+            "advogados",
+            "apoia",
+            "assistente",
+            "atua"
+          ]
+        },
+        {
+          "route": "/compatibilizacao-projetos-engenharia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "obra"
+          ],
+          "lead_adds": [
+            "ajustes",
+            "arquitetura",
+            "autores",
+            "conduz"
+          ]
+        },
+        {
+          "route": "/contratar/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratacao",
+            "direta"
+          ],
+          "lead_adds": [
+            "casos",
+            "conferencia",
+            "documentos",
+            "envia"
+          ]
+        },
+        {
+          "route": "/contratar/calculo-de-reajuste/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratos",
+            "obras",
+            "publicas"
+          ],
+          "lead_adds": [
+            "anexar",
+            "calculamos",
+            "clausula",
+            "contrato"
+          ]
+        },
+        {
+          "route": "/contratar/compatibilizacao-de-pavimento/",
+          "ok": true,
+          "eyebrow_adds": [
+            "engenharia",
+            "projetos"
+          ],
+          "lead_adds": [
+            "corrige",
+            "cruzamos",
+            "disciplinas",
+            "entregamos"
+          ]
+        },
+        {
+          "route": "/contratar/diagnostico-de-contrato-publico/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratos",
+            "obras",
+            "publicas"
+          ],
+          "lead_adds": [
+            "eventos",
+            "existe",
+            "falta",
+            "indicamos"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-aditivo/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratos",
+            "obras",
+            "publicas"
+          ],
+          "lead_adds": [
+            "consome",
+            "custa",
+            "mostramos",
+            "mudou"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-medicao/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratos",
+            "obras",
+            "publicas"
+          ],
+          "lead_adds": [
+            "calculo",
+            "cobrar",
+            "contestar",
+            "discutida"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-prazo/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratos",
+            "obras",
+            "publicas"
+          ],
+          "lead_adds": [
+            "calculamos",
+            "causa",
+            "cronograma",
+            "dias"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-reequilibrio/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratos",
+            "obras",
+            "publicas"
+          ],
+          "lead_adds": [
+            "base",
+            "conta",
+            "custo",
+            "demonstramos"
+          ]
+        },
+        {
+          "route": "/contratar/estudo-inicial-de-projeto/",
+          "ok": true,
+          "eyebrow_adds": [
+            "engenharia",
+            "projetos"
+          ],
+          "lead_adds": [
+            "completo",
+            "criterios",
+            "dimensionamento",
+            "escolha"
+          ]
+        },
+        {
+          "route": "/contratar/exigencia-dos-bombeiros/",
+          "ok": true,
+          "eyebrow_adds": [
+            "condominios",
+            "edificacoes"
+          ],
+          "lead_adds": [
+            "devolvemos",
+            "falta",
+            "item",
+            "lemos"
+          ]
+        },
+        {
+          "route": "/contratar/laudo-tecnico-edificacao/",
+          "ok": true,
+          "eyebrow_adds": [
+            "condominios",
+            "edificacoes"
+          ],
+          "lead_adds": [
+            "analisa",
+            "causa",
+            "descreve",
+            "existe"
+          ]
+        },
+        {
+          "route": "/contratar/parecer-sobre-laudo/",
+          "ok": true,
+          "eyebrow_adds": [
+            "pericias"
+          ],
+          "lead_adds": [
+            "assinado",
+            "conferimos",
+            "dados",
+            "entregamos"
+          ]
+        },
+        {
+          "route": "/contratar/plano-de-reforma/",
+          "ok": true,
+          "eyebrow_adds": [
+            "condominios",
+            "edificacoes"
+          ],
+          "lead_adds": [
+            "condominio",
+            "entregar",
+            "envia",
+            "feito"
+          ]
+        },
+        {
+          "route": "/contratar/projeto-de-infraestrutura/",
+          "ok": true,
+          "eyebrow_adds": [
+            "engenharia",
+            "projetos"
+          ],
+          "lead_adds": [
+            "certa",
+            "completar",
+            "conferimos",
+            "devolvemos"
+          ]
+        },
+        {
+          "route": "/contratar/quantitativos-de-um-grupo/",
+          "ok": true,
+          "eyebrow_adds": [
+            "engenharia",
+            "projetos"
+          ],
+          "lead_adds": [
+            "calculo",
+            "entregamos",
+            "levantamos",
+            "memoria"
+          ]
+        },
+        {
+          "route": "/contratar/quesitos-para-pericia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "pericias"
+          ],
+          "lead_adds": [
+            "advogado",
+            "caso",
+            "documentos",
+            "envia"
+          ]
+        },
+        {
+          "route": "/contratar/relatorios-de-licitacoes/",
+          "ok": true,
+          "eyebrow_adds": [
+            "inteligencia"
+          ],
+          "lead_adds": [
+            "corte",
+            "data",
+            "decisao",
+            "escolha"
+          ]
+        },
+        {
+          "route": "/contratar/resposta-a-notificacao/",
+          "ok": true,
+          "eyebrow_adds": [
+            "contratos",
+            "obras",
+            "publicas"
+          ],
+          "lead_adds": [
+            "anexos",
+            "cronologia",
+            "entregamos",
+            "juridico"
+          ]
+        },
+        {
+          "route": "/contratar/revisao-de-uma-disciplina/",
+          "ok": true,
+          "eyebrow_adds": [
+            "engenharia",
+            "projetos"
+          ],
+          "lead_adds": [
+            "confere",
+            "correcoes",
+            "devolve",
+            "engenheiro"
+          ]
+        },
+        {
+          "route": "/contratar/revisao-do-pgr-da-obra/",
+          "ok": true,
+          "eyebrow_adds": [
+            "seguranca",
+            "trabalho"
+          ],
+          "lead_adds": [
+            "acao",
+            "confere",
+            "corrige",
+            "devolve"
+          ]
+        },
+        {
+          "route": "/contratar/visita-tecnica-condominio/",
+          "ok": true,
+          "eyebrow_adds": [
+            "condominios",
+            "edificacoes"
+          ],
+          "lead_adds": [
+            "engenheiro",
+            "entrega",
+            "examina",
+            "fotos"
+          ]
+        },
+        {
+          "route": "/engenharia-condominios/",
+          "ok": true,
+          "eyebrow_adds": [
+            "condominio",
+            "decisao"
+          ],
+          "lead_adds": [
+            "administradoras",
+            "confenge",
+            "conselhos",
+            "contratar"
+          ]
+        },
+        {
+          "route": "/inspecao-diagnostico-edificacoes/",
+          "ok": true,
+          "eyebrow_adds": [
+            "diagnostico",
+            "edificacoes",
+            "vistoria"
+          ],
+          "lead_adds": [
+            "confenge",
+            "conferir",
+            "conforme",
+            "edificacao"
+          ]
+        },
+        {
+          "route": "/laudo-estrutural/",
+          "ok": true,
+          "eyebrow_adds": [
+            "estruturas",
+            "existentes"
+          ],
+          "lead_adds": [
+            "avaliacao",
+            "compromete",
+            "confenge",
+            "dano"
+          ]
+        },
+        {
+          "route": "/pgr-documentacao-sst-obras/",
+          "ok": true,
+          "eyebrow_adds": [
+            "civil",
+            "construcao",
+            "documental",
+            "execucao"
+          ],
+          "lead_adds": [
+            "confenge",
+            "contratada",
+            "digital",
+            "elabora"
+          ]
+        },
+        {
+          "route": "/projeto-de-fundacoes/",
+          "ok": true,
+          "eyebrow_adds": [
+            "estruturas"
+          ],
+          "lead_adds": [
+            "carga",
+            "cargas",
+            "casas",
+            "confenge"
+          ]
+        },
+        {
+          "route": "/projeto-eletrico/",
+          "ok": true,
+          "eyebrow_adds": [
+            "instalacoes"
+          ],
+          "lead_adds": [
+            "cargas",
+            "circuitos",
+            "comprar",
+            "confenge"
+          ]
+        },
+        {
+          "route": "/projeto-estrutural-concreto-armado/",
+          "ok": true,
+          "eyebrow_adds": [
+            "engenharia",
+            "estruturas"
+          ],
+          "lead_adds": [
+            "armaduras",
+            "arquitetura",
+            "confenge",
+            "coordenadas"
+          ]
+        },
+        {
+          "route": "/projeto-hidrossanitario/",
+          "ok": true,
+          "eyebrow_adds": [
+            "instalacoes"
+          ],
+          "lead_adds": [
+            "arquitetura",
+            "confenge",
+            "contratados",
+            "criterios"
+          ]
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "ok": true,
+          "eyebrow_adds": [
+            "instalacoes"
+          ],
+          "lead_adds": [
+            "altura",
+            "apresenta",
+            "area",
+            "classificacao"
+          ]
+        },
+        {
+          "route": "/projeto-spda/",
+          "ok": true,
+          "eyebrow_adds": [
+            "instalacoes"
+          ],
+          "lead_adds": [
+            "5419",
+            "abnt",
+            "atmosfericas",
+            "confenge"
+          ]
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "elaboracao",
+            "empreendimentos",
+            "privados",
+            "publicos"
+          ],
+          "lead_adds": [
+            "arquitetura",
+            "confenge",
+            "coordenado",
+            "desenvolver"
+          ]
+        },
+        {
+          "route": "/projetos/estruturas/",
+          "ok": true,
+          "eyebrow_adds": [
+            "estruturas",
+            "pratica"
+          ],
+          "lead_adds": [
+            "calculo",
+            "confenge",
+            "conforme",
+            "contratada"
+          ]
+        },
+        {
+          "route": "/projetos/infraestrutura/",
+          "ok": true,
+          "eyebrow_adds": [
+            "pratica"
+          ],
+          "lead_adds": [
+            "acessos",
+            "aprovar",
+            "base",
+            "confenge"
+          ]
+        },
+        {
+          "route": "/projetos/instalacoes/",
+          "ok": true,
+          "eyebrow_adds": [
+            "pratica"
+          ],
+          "lead_adds": [
+            "arquitetura",
+            "confenge",
+            "contrata",
+            "demais"
+          ]
+        },
+        {
+          "route": "/quantitativos-orcamento-obras/",
+          "ok": true,
+          "eyebrow_adds": [
+            "comparar",
+            "contratar",
+            "custos",
+            "propostas"
+          ],
+          "lead_adds": [
+            "auditavel",
+            "base",
+            "confenge",
+            "criterios"
+          ]
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "ok": true,
+          "eyebrow_adds": [
+            "estruturas"
+          ],
+          "lead_adds": [
+            "abertura",
+            "carga",
+            "confenge",
+            "correcao"
+          ]
+        },
+        {
+          "route": "/revisao-atualizacao-pgr/",
+          "ok": true,
+          "eyebrow_adds": [
+            "existente"
+          ],
+          "lead_adds": [
+            "acordadas",
+            "confenge",
+            "confere",
+            "conte"
+          ]
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "ok": true,
+          "eyebrow_adds": [
+            "conferencia",
+            "projeto",
+            "recebido"
+          ],
+          "lead_adds": [
+            "avancar",
+            "confenge",
+            "confere",
+            "contratacao"
+          ]
         }
       ],
       "recorded_findings": [
@@ -1068,7 +2370,7 @@
           "finding": "o texto repete a mesma categoria no eyebrow, no H1, no title e na navegação sem acrescentar decisão"
         }
       ],
-      "measured_at": "2026-12-23",
+      "measured_at": "2026-12-30",
       "method_pt_br": "Palavras de conteúdo com quatro letras ou mais, sem acento e sem palavras de ligação. O eyebrow precisa trazer ao menos uma palavra que o H1 não traz, e o lead ao menos uma que eyebrow e H1 não trazem."
     },
     "technical_substance": {
@@ -1091,14 +2393,14 @@
         {
           "route": "/avaliacao-imoveis-urbanos/",
           "content_words": [
+            "apos",
+            "completos",
             "dias",
+            "documentos",
             "entrega",
             "fixo",
-            "imovel",
-            "incluidos",
-            "laudo",
-            "preco",
-            "uteis"
+            "horas",
+            "imovel"
           ]
         },
         {
@@ -1135,6 +2437,19 @@
             "menor",
             "mercado",
             "pagar"
+          ]
+        },
+        {
+          "route": "/servicos/software-sob-medida-engenharia/",
+          "content_words": [
+            "ajusta",
+            "confenge",
+            "cria",
+            "desenhos",
+            "empresa",
+            "engenharia",
+            "levantamento",
+            "medicao"
           ]
         },
         {
@@ -1447,10 +2762,457 @@
             "nesta",
             "pagina"
           ]
+        },
+        {
+          "route": "/assistencia-tecnica-pericial-engenharia/",
+          "content_words": [
+            "agora",
+            "dias",
+            "engenharia",
+            "pedir",
+            "pericia",
+            "quesitos",
+            "uteis"
+          ]
+        },
+        {
+          "route": "/compatibilizacao-projetos-engenharia/",
+          "content_words": [
+            "agora",
+            "compatibilizacao",
+            "contratar",
+            "dias",
+            "partir",
+            "pavimento",
+            "tipo",
+            "uteis"
+          ]
+        },
+        {
+          "route": "/contratar/",
+          "content_words": [
+            "aqui",
+            "compatibilizacao",
+            "contratos",
+            "laudos",
+            "licitacoes",
+            "obras",
+            "orcamento",
+            "pericias"
+          ]
+        },
+        {
+          "route": "/contratar/calculo-de-reajuste/",
+          "content_words": [
+            "calculo",
+            "memoria",
+            "reajuste",
+            "recebe"
+          ]
+        },
+        {
+          "route": "/contratar/compatibilizacao-de-pavimento/",
+          "content_words": [
+            "interferencias",
+            "lista",
+            "pavimento",
+            "recebe"
+          ]
+        },
+        {
+          "route": "/contratar/diagnostico-de-contrato-publico/",
+          "content_words": [
+            "contrato",
+            "margem",
+            "recebe",
+            "relatorio",
+            "riscos"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-aditivo/",
+          "content_words": [
+            "aditivo",
+            "dossie",
+            "recebe",
+            "tecnico"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-medicao/",
+          "content_words": [
+            "dossie",
+            "medicao",
+            "recebe",
+            "tecnico"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-prazo/",
+          "content_words": [
+            "dossie",
+            "prorrogacao",
+            "recebe",
+            "tecnico"
+          ]
+        },
+        {
+          "route": "/contratar/dossie-de-reequilibrio/",
+          "content_words": [
+            "dossie",
+            "recebe",
+            "reequilibrio",
+            "tecnico"
+          ]
+        },
+        {
+          "route": "/contratar/estudo-inicial-de-projeto/",
+          "content_words": [
+            "dimensionamento",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "recebe"
+          ]
+        },
+        {
+          "route": "/contratar/exigencia-dos-bombeiros/",
+          "content_words": [
+            "atendimento",
+            "exigencia",
+            "item",
+            "recebe",
+            "relatorio"
+          ]
+        },
+        {
+          "route": "/contratar/laudo-tecnico-edificacao/",
+          "content_words": [
+            "laudo",
+            "recebe",
+            "tecnico"
+          ]
+        },
+        {
+          "route": "/contratar/parecer-sobre-laudo/",
+          "content_words": [
+            "parecer",
+            "recebe",
+            "tecnico"
+          ]
+        },
+        {
+          "route": "/contratar/plano-de-reforma/",
+          "content_words": [
+            "plano",
+            "recebe",
+            "reforma"
+          ]
+        },
+        {
+          "route": "/contratar/projeto-de-infraestrutura/",
+          "content_words": [
+            "falta",
+            "preco",
+            "recebe",
+            "relatorio",
+            "sequencia"
+          ]
+        },
+        {
+          "route": "/contratar/quantitativos-de-um-grupo/",
+          "content_words": [
+            "calculo",
+            "memoria",
+            "planilha",
+            "recebe"
+          ]
+        },
+        {
+          "route": "/contratar/quesitos-para-pericia/",
+          "content_words": [
+            "quesitos",
+            "recebe",
+            "word"
+          ]
+        },
+        {
+          "route": "/contratar/relatorios-de-licitacoes/",
+          "content_words": [
+            "escolhido",
+            "recebe",
+            "relatorio"
+          ]
+        },
+        {
+          "route": "/contratar/resposta-a-notificacao/",
+          "content_words": [
+            "base",
+            "recebe",
+            "resposta",
+            "tecnica"
+          ]
+        },
+        {
+          "route": "/contratar/revisao-de-uma-disciplina/",
+          "content_words": [
+            "correcoes",
+            "lista",
+            "prioridade",
+            "recebe"
+          ]
+        },
+        {
+          "route": "/contratar/revisao-do-pgr-da-obra/",
+          "content_words": [
+            "alteracoes",
+            "recebe",
+            "registro",
+            "revisado"
+          ]
+        },
+        {
+          "route": "/contratar/visita-tecnica-condominio/",
+          "content_words": [
+            "prioridades",
+            "recebe",
+            "relatorio",
+            "tecnica",
+            "visita"
+          ]
+        },
+        {
+          "route": "/engenharia-condominios/",
+          "content_words": [
+            "agora",
+            "condominio",
+            "contratar",
+            "dias",
+            "tecnica",
+            "uteis",
+            "visita"
+          ]
+        },
+        {
+          "route": "/inspecao-diagnostico-edificacoes/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "edificacao",
+            "laudo",
+            "problema",
+            "tecnico",
+            "uteis"
+          ]
+        },
+        {
+          "route": "/laudo-estrutural/",
+          "content_words": [
+            "agora",
+            "condominio",
+            "contratar",
+            "dias",
+            "tecnica",
+            "uteis",
+            "visita"
+          ]
+        },
+        {
+          "route": "/pgr-documentacao-sst-obras/",
+          "content_words": [
+            "acao",
+            "aplicavel",
+            "complementares",
+            "contratados",
+            "documentos",
+            "fiscal",
+            "inventario",
+            "nota"
+          ]
+        },
+        {
+          "route": "/projeto-de-fundacoes/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "partir",
+            "projeto"
+          ]
+        },
+        {
+          "route": "/projeto-eletrico/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "partir",
+            "projeto"
+          ]
+        },
+        {
+          "route": "/projeto-estrutural-concreto-armado/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "partir",
+            "projeto"
+          ]
+        },
+        {
+          "route": "/projeto-hidrossanitario/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "partir",
+            "projeto"
+          ]
+        },
+        {
+          "route": "/projeto-prevencao-incendio/",
+          "content_words": [
+            "agora",
+            "bombeiros",
+            "contratar",
+            "dias",
+            "exigencia",
+            "leitura",
+            "uteis"
+          ]
+        },
+        {
+          "route": "/projeto-spda/",
+          "content_words": [
+            "agora",
+            "bombeiros",
+            "contratar",
+            "dias",
+            "exigencia",
+            "leitura",
+            "uteis"
+          ]
+        },
+        {
+          "route": "/projetos-complementares-engenharia/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "partir",
+            "projeto"
+          ]
+        },
+        {
+          "route": "/projetos/estruturas/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "partir",
+            "projeto"
+          ]
+        },
+        {
+          "route": "/projetos/infraestrutura/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "falta",
+            "infraestrutura",
+            "leitura",
+            "projeto",
+            "uteis"
+          ]
+        },
+        {
+          "route": "/projetos/instalacoes/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "estudo",
+            "inicial",
+            "partir",
+            "projeto"
+          ]
+        },
+        {
+          "route": "/quantitativos-orcamento-obras/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "grupo",
+            "orcamento",
+            "partir",
+            "planilha",
+            "quantitativos"
+          ]
+        },
+        {
+          "route": "/reforco-estrutural/",
+          "content_words": [
+            "agora",
+            "condominio",
+            "contratar",
+            "dias",
+            "tecnica",
+            "uteis",
+            "visita"
+          ]
+        },
+        {
+          "route": "/revisao-atualizacao-pgr/",
+          "content_words": [
+            "acao",
+            "alteracoes",
+            "aplicavel",
+            "fiscal",
+            "inventario",
+            "nota",
+            "plano",
+            "realizadas"
+          ]
+        },
+        {
+          "route": "/revisao-tecnica-projetos-engenharia/",
+          "content_words": [
+            "agora",
+            "contratar",
+            "dias",
+            "disciplina",
+            "partir",
+            "projeto",
+            "revisao",
+            "tecnica"
+          ]
         }
       ],
       "method_pt_br": "O medidor registra uma linha visível de trabalho, disciplina, entrega ou valor de decisão. A automação exige ao menos duas palavras de conteúdo e não exige credencial, registro ou link de auditoria.",
-      "measured_at": "2026-12-23"
+      "measured_at": "2026-12-30"
     }
   },
   "automation_boundary": {

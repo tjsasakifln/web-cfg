@@ -1,0 +1,1386 @@
+{
+  "schema": "confenge.button-offers/1",
+  "version": "2026-12-30-v1",
+  "currency": "BRL",
+  "authorization": {
+    "state": "EXECUTE_NOW",
+    "date": "2026-12-30",
+    "reference": "Pedido do fundador de 30/12/2026: contratação direta no site, com escopo, preço e prazo publicados.",
+    "publicPrices": true,
+    "checkout": true,
+    "marginValidated": false
+  },
+  "responseBusinessDays": 1,
+  "supplier": {
+    "legalName": "Confenge Serviços de Desenhos Técnicos Ltda",
+    "registration": "52.407.089/0001-09",
+    "email": "tiago.sasaki@confenge.com.br",
+    "phone": "+5548988344559",
+    "address": "Avenida Prefeito Osmar Cunha, 416, sala 1108, Centro, Florianópolis/SC, CEP 88015-100",
+    "serviceLocation": "Atendimento online ou no local do cliente, mediante agendamento."
+  },
+  "groups": [
+    {
+      "id": "condominios",
+      "title": "Condomínios e edificações"
+    },
+    {
+      "id": "projetos",
+      "title": "Projetos e orçamento"
+    },
+    {
+      "id": "contratos",
+      "title": "Contratos de obras públicas"
+    },
+    {
+      "id": "pericias",
+      "title": "Perícias e pareceres"
+    },
+    {
+      "id": "seguranca",
+      "title": "Segurança do trabalho"
+    },
+    {
+      "id": "licitacoes",
+      "title": "Licitações"
+    }
+  ],
+  "external": [
+    {
+      "id": "avaliacao-de-imovel",
+      "name": "Laudo de avaliação de imóvel urbano",
+      "group": "pericias",
+      "url": "/avaliacao-imoveis-urbanos/#comprar",
+      "forWho": "Contadores, advogados, empresas e proprietários",
+      "price": "R$ 899 ou R$ 1.798",
+      "deadline": "10 dias úteis ou 24 horas",
+      "source": "data/commercial/urban-property-valuation-checkout.v1.json"
+    },
+    {
+      "id": "projetos-residenciais",
+      "name": "Projetos residenciais por m²",
+      "group": "projetos",
+      "url": "/projetos-prontos/#monte-seu-projeto",
+      "forWho": "Quem vai construir, arquitetos e construtoras de casas",
+      "price": "De R$ 6,90 a R$ 14,90 por m²",
+      "deadline": "5 a 90 dias corridos",
+      "source": "data/projects-ready/service-offer.v1.json"
+    }
+  ],
+  "offers": [
+    {
+      "id": "visita-tecnica-condominio",
+      "name": "Visita técnica ao condomínio",
+      "group": "condominios",
+      "intentFamily": "inspecionar_diagnosticar",
+      "serviceFamily": "building_condition_documentation",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois da visita",
+      "unit": "",
+      "question": {
+        "id": "local",
+        "label": "Onde fica o prédio?",
+        "options": [
+          {
+            "id": "florianopolis",
+            "label": "Florianópolis",
+            "mode": "pay"
+          },
+          {
+            "id": "sao-jose",
+            "label": "São José",
+            "mode": "pay"
+          },
+          {
+            "id": "palhoca",
+            "label": "Palhoça",
+            "mode": "pay"
+          },
+          {
+            "id": "biguacu",
+            "label": "Biguaçu",
+            "mode": "pay"
+          },
+          {
+            "id": "outra",
+            "label": "Outra cidade",
+            "mode": "request",
+            "extra": true,
+            "note": "O preço do serviço é o mesmo. Confirmamos antes o deslocamento e a data, e você só paga se concordar."
+          }
+        ]
+      },
+      "forWho": "Síndicos, administradoras e conselhos",
+      "when": "Apareceu fissura, infiltração, desplacamento ou armadura exposta e o condomínio precisa saber o que fazer primeiro.",
+      "lead": "Um engenheiro vai ao prédio, examina até três problemas e entrega um relatório com fotos, prioridades e o próximo passo de cada um.",
+      "options": [
+        {
+          "id": "unica",
+          "label": "Um prédio, uma visita, até três problemas",
+          "amountCents": 119000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Uma visita a um prédio, com horário combinado",
+        "Exame visual de até três problemas indicados por você",
+        "Relatório em PDF com fotos, localização, grau de prioridade e o que fazer em cada ponto",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Ensaios de laboratório, abertura de revestimento e acesso por corda ou balancim",
+        "Laudo que atribui causa ou responsabilidade",
+        "Inspeção predial completa e projeto de reparo"
+      ],
+      "inputs": [
+        "Fotos do problema, de perto e de longe",
+        "Endereço, idade do prédio e número de pavimentos",
+        "Nome e telefone de quem acompanha a visita"
+      ],
+      "details": "O que está acontecendo no prédio?",
+      "file": "optional",
+      "deliverable": "Relatório de visita técnica com prioridades",
+      "next": "Se um problema pedir laudo, projeto de reparo ou orçamento da obra, o relatório já diz qual e enviamos o preço junto.",
+      "limit": "O exame é visual. Quando a causa depender de ensaio ou abertura, o relatório diz qual e por quê. Se houver risco de queda ou de colapso, isole a área e chame a Defesa Civil antes de qualquer contratação.",
+      "pages": [
+        "/engenharia-condominios/",
+        "/laudo-estrutural/",
+        "/reforco-estrutural/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "laudo-tecnico-edificacao",
+      "name": "Laudo técnico de um problema da edificação",
+      "group": "condominios",
+      "intentFamily": "inspecionar_diagnosticar",
+      "serviceFamily": "building_condition_documentation",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois da visita",
+      "unit": "",
+      "question": {
+        "id": "local",
+        "label": "Onde fica o prédio?",
+        "options": [
+          {
+            "id": "florianopolis",
+            "label": "Florianópolis",
+            "mode": "pay"
+          },
+          {
+            "id": "sao-jose",
+            "label": "São José",
+            "mode": "pay"
+          },
+          {
+            "id": "palhoca",
+            "label": "Palhoça",
+            "mode": "pay"
+          },
+          {
+            "id": "biguacu",
+            "label": "Biguaçu",
+            "mode": "pay"
+          },
+          {
+            "id": "outra",
+            "label": "Outra cidade",
+            "mode": "request",
+            "extra": true,
+            "note": "O preço do serviço é o mesmo. Confirmamos antes o deslocamento e a data, e você só paga se concordar."
+          }
+        ]
+      },
+      "forWho": "Condomínios, proprietários, administradoras e empresas",
+      "when": "Você precisa de um documento assinado sobre uma fissura, uma infiltração ou outro defeito para decidir, cobrar ou contratar o reparo.",
+      "lead": "Um problema, um local e um laudo com ART que descreve o que existe, analisa a causa provável e recomenda a providência.",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Um problema em um local, com uma visita",
+          "amountCents": 219000,
+          "days": 7,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Uma visita ao local",
+        "Exame de um problema, com fotos e medidas",
+        "Leitura dos projetos e laudos anteriores que você tiver",
+        "Laudo em PDF com constatação, análise da causa provável e recomendação",
+        "ART do laudo"
+      ],
+      "outside": [
+        "Ensaios de laboratório e aberturas",
+        "Verificação da estrutura por cálculo",
+        "Projeto e acompanhamento do reparo"
+      ],
+      "inputs": [
+        "Fotos do problema, de perto e de longe",
+        "Endereço, idade do prédio e número de pavimentos",
+        "Projetos, reformas feitas e laudos anteriores, se houver"
+      ],
+      "details": "Descreva o problema e desde quando ele aparece",
+      "file": "optional",
+      "deliverable": "Laudo técnico com ART",
+      "next": "Projeto de reparo ou de reforço e orçamento da recuperação, com preço enviado junto com o laudo.",
+      "limit": "Quando a causa só puder ser confirmada com ensaio, o laudo registra a hipótese, o ensaio necessário e o motivo.",
+      "pages": [
+        "/inspecao-diagnostico-edificacoes/",
+        "/engenharia-condominios/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "plano-de-reforma",
+      "name": "Plano de reforma de apartamento ou sala",
+      "group": "condominios",
+      "intentFamily": "receber_entregar_reformar",
+      "serviceFamily": "building_condition_documentation",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": {
+        "id": "parede",
+        "label": "A reforma mexe em parede, viga, pilar ou laje?",
+        "options": [
+          {
+            "id": "nao",
+            "label": "Não",
+            "mode": "pay"
+          },
+          {
+            "id": "sim",
+            "label": "Sim ou não tenho certeza",
+            "mode": "request",
+            "note": "Retirar parede ou aumentar carga pede avaliação estrutural antes. Olhamos a planta e respondemos com o caminho e o preço."
+          }
+        ]
+      },
+      "forWho": "Moradores, arquitetos de interiores e síndicos",
+      "when": "A reforma está marcada e o condomínio pediu o plano conforme a NBR 16280.",
+      "lead": "Você envia a planta ou fotos e a lista do que será feito. Recebe o plano de reforma e a ART para entregar ao condomínio.",
+      "options": [
+        {
+          "id": "normal",
+          "label": "Prazo normal",
+          "amountCents": 25000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "urgente",
+          "label": "Urgência",
+          "amountCents": 37500,
+          "days": 2,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "priceNote": "A taxa da ART do Crea não está incluída. Você paga o boleto direto ao conselho, pelo valor da tabela em vigor.",
+      "inside": [
+        "Análise a distância da planta, das fotos e das regras do condomínio",
+        "Plano de reforma de uma unidade conforme a NBR 16280:2024",
+        "ART da atividade de engenharia"
+      ],
+      "outside": [
+        "Taxa da ART, paga ao Crea",
+        "Vistoria no local",
+        "Avaliação estrutural e projetos",
+        "Acompanhamento da obra e termo de encerramento"
+      ],
+      "inputs": [
+        "Planta ou fotos do imóvel",
+        "Lista do que será feito em cada ambiente",
+        "Regra do condomínio, data de início e nome da empresa que vai executar"
+      ],
+      "details": "O que será feito na reforma?",
+      "file": "optional",
+      "deliverable": "Plano de reforma com ART",
+      "next": "Laudo estrutural, projeto elétrico ou hidráulico, se a reforma pedir.",
+      "limit": "Quem autoriza o início da obra é o condomínio.",
+      "pages": [
+        "/conteudos/laudo-de-reforma/",
+        "/engenharia-condominios/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "exigencia-dos-bombeiros",
+      "name": "Leitura da exigência dos bombeiros",
+      "group": "condominios",
+      "intentFamily": "projetar_revisar_compatibilizar",
+      "serviceFamily": "engineering_projects_coordination",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Condomínios, hospitais, hotéis, indústrias, comércios e construtoras",
+      "when": "Chegou uma exigência, um relatório de vistoria ou um indeferimento do projeto de incêndio ou de para-raios.",
+      "lead": "Lemos a exigência com as plantas e devolvemos, item por item, o que fazer, quem faz e o preço do projeto que falta.",
+      "options": [
+        {
+          "id": "ate15",
+          "label": "Uma edificação, até 15 itens de exigência",
+          "amountCents": 109000,
+          "days": 3,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Leitura da exigência, das plantas e do projeto aprovado, a distância",
+        "Resposta para cada um de até 15 itens: providência, norma aplicada e responsável",
+        "Preço fechado do projeto de incêndio (PPCI) ou de para-raios (SPDA) que for necessário",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Projeto de incêndio ou de para-raios",
+        "Vistoria no local, testes e instalação de equipamentos",
+        "Taxas e protocolo no Corpo de Bombeiros"
+      ],
+      "inputs": [
+        "Exigência ou relatório dos bombeiros",
+        "Plantas atuais e área construída",
+        "Uso do prédio, altura e projeto aprovado, se houver"
+      ],
+      "details": "Uso do prédio, área aproximada e prazo dado pelos bombeiros",
+      "file": "required",
+      "deliverable": "Relatório de atendimento à exigência, item por item",
+      "next": "Projeto de incêndio ou de para-raios, com o preço que já vem no relatório.",
+      "limit": "Análise, vistoria e aprovação são do Corpo de Bombeiros, no prazo dele.",
+      "pages": [
+        "/projeto-prevencao-incendio/",
+        "/projeto-spda/",
+        "/engenharia-condominios/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "estudo-inicial-de-projeto",
+      "name": "Estudo inicial de uma disciplina de projeto",
+      "group": "projetos",
+      "intentFamily": "projetar_revisar_compatibilizar",
+      "serviceFamily": "engineering_projects_coordination",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": {
+        "id": "disciplina",
+        "label": "Qual disciplina?",
+        "options": [
+          {
+            "id": "fundacoes",
+            "label": "Fundações",
+            "mode": "pay"
+          },
+          {
+            "id": "estrutura",
+            "label": "Estrutura",
+            "mode": "pay"
+          },
+          {
+            "id": "eletrica",
+            "label": "Instalações elétricas",
+            "mode": "pay"
+          },
+          {
+            "id": "hidrossanitario",
+            "label": "Instalações hidrossanitárias",
+            "mode": "pay"
+          }
+        ]
+      },
+      "forWho": "Incorporadoras, construtoras, arquitetos e projetistas",
+      "when": "A arquitetura está pronta ou quase, e falta decidir fundações, estrutura ou instalações antes de contratar o projeto inteiro.",
+      "lead": "Escolha uma disciplina. Recebe a solução recomendada, os critérios, um pré-dimensionamento e o preço fechado do projeto completo.",
+      "options": [
+        {
+          "id": "ate500",
+          "label": "Até 500 m²",
+          "amountCents": 219000,
+          "days": 7,
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "501a1500",
+          "label": "De 501 a 1.500 m²",
+          "amountCents": 339000,
+          "days": 10,
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "1501a3000",
+          "label": "De 1.501 a 3.000 m²",
+          "amountCents": 499000,
+          "days": 12,
+          "payment": "half",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Uma disciplina de uma edificação, na área construída escolhida",
+        "Leitura da arquitetura e dos dados do terreno",
+        "Comparação de até duas soluções e recomendação",
+        "Pré-dimensionamento dos elementos principais, em prancha ou croqui e memorial",
+        "Lista do que falta para o projeto executivo e preço fechado do projeto completo",
+        "ART do estudo"
+      ],
+      "outside": [
+        "Projeto básico e executivo",
+        "Sondagem e topografia",
+        "Aprovação em concessionária ou prefeitura"
+      ],
+      "inputs": [
+        "Arquitetura em DWG ou PDF, mesmo preliminar",
+        "Cidade, área, pavimentos e uso",
+        "Sondagem, no caso de fundações"
+      ],
+      "details": "Uso do prédio, pavimentos e data em que o projeto precisa estar pronto",
+      "file": "required",
+      "deliverable": "Estudo inicial da disciplina com pré-dimensionamento",
+      "next": "Projeto completo da disciplina, pelo preço informado no estudo.",
+      "limit": "O estudo orienta a decisão e não serve para executar a obra. Sem sondagem, a fundação sai com premissas declaradas.",
+      "pages": [
+        "/projetos/estruturas/",
+        "/projetos/instalacoes/",
+        "/projeto-de-fundacoes/",
+        "/projeto-estrutural-concreto-armado/",
+        "/projeto-eletrico/",
+        "/projeto-hidrossanitario/",
+        "/projetos-complementares-engenharia/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "projeto-de-infraestrutura",
+      "name": "Leitura do que falta no projeto de infraestrutura",
+      "group": "projetos",
+      "intentFamily": "projetar_revisar_compatibilizar",
+      "serviceFamily": "engineering_projects_coordination",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": {
+        "id": "contratante",
+        "label": "Quem vai contratar?",
+        "options": [
+          {
+            "id": "privado",
+            "label": "Empresa ou pessoa física",
+            "mode": "pay"
+          },
+          {
+            "id": "publico",
+            "label": "Prefeitura ou outro órgão público",
+            "mode": "request",
+            "note": "O preço e o escopo são os mesmos. Respondemos com os documentos para a contratação pelo órgão, e o pagamento segue o empenho."
+          }
+        ]
+      },
+      "forWho": "Prefeituras, loteadoras e construtoras com projeto no contrato",
+      "when": "Há convênio, contrato integrado ou loteamento parado porque falta projeto ou documento técnico.",
+      "lead": "Conferimos o que existe de um trecho ou de uma obra e devolvemos a lista do que falta, na ordem certa, com o preço para completar.",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Uma obra ou um trecho",
+          "amountCents": 219000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Uma obra de pavimentação, drenagem, saneamento ou ponte",
+        "Leitura do projeto, do termo de referência e das exigências do convênio ou do contrato",
+        "Quadro do que está pronto, do que precisa corrigir e do que falta",
+        "Sequência dos próximos passos e preço fechado para completar o projeto",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Elaboração do projeto",
+        "Topografia, sondagem, ensaios e contagem de tráfego",
+        "Protocolo e acompanhamento no órgão"
+      ],
+      "inputs": [
+        "Projeto existente, mesmo incompleto",
+        "Termo de referência ou lista de exigências",
+        "Localização, extensão ou área e data limite de entrega"
+      ],
+      "details": "Obra, localização, extensão e data limite",
+      "file": "required",
+      "deliverable": "Relatório do que falta, com sequência e preço",
+      "next": "Projeto básico ou executivo, orçamento e memorial, só do que falta.",
+      "limit": "A aprovação e a liberação de recursos são decisões do órgão.",
+      "pages": [
+        "/projetos/infraestrutura/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "compatibilizacao-de-pavimento",
+      "name": "Compatibilização de um pavimento-tipo",
+      "group": "projetos",
+      "intentFamily": "projetar_revisar_compatibilizar",
+      "serviceFamily": "engineering_projects_coordination",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras, incorporadoras e escritórios de arquitetura",
+      "when": "Os projetos vieram de autores diferentes e a obra está perto de começar.",
+      "lead": "Cruzamos até quatro disciplinas de um pavimento e entregamos a lista de interferências com imagem, local, gravidade e quem corrige.",
+      "options": [
+        {
+          "id": "ate300",
+          "label": "Pavimento de até 300 m²",
+          "amountCents": 199000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "301a600",
+          "label": "Pavimento de 301 a 600 m²",
+          "amountCents": 299000,
+          "days": 7,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Um pavimento-tipo e até quatro disciplinas",
+        "Sobreposição e conferência em 2D ou em modelo BIM, conforme os arquivos recebidos",
+        "Lista de interferências com imagem, localização, gravidade e disciplina responsável",
+        "Uma rodada de conferência das correções feitas pelos autores",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Correção dos projetos",
+        "Modelagem BIM completa do edifício",
+        "Demais pavimentos"
+      ],
+      "inputs": [
+        "Projetos do pavimento na última versão, em DWG, IFC ou PDF",
+        "Lista das disciplinas e de quem fez cada uma",
+        "Data de início da obra"
+      ],
+      "details": "Quais disciplinas entram e quando a obra começa?",
+      "file": "required",
+      "deliverable": "Lista de interferências do pavimento",
+      "next": "Demais pavimentos, correção das interferências e quantitativos.",
+      "limit": "Cada autor continua responsável pelo próprio projeto.",
+      "pages": [
+        "/compatibilizacao-projetos-engenharia/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "revisao-de-uma-disciplina",
+      "name": "Revisão técnica de uma disciplina de projeto",
+      "group": "projetos",
+      "intentFamily": "projetar_revisar_compatibilizar",
+      "serviceFamily": "engineering_projects_coordination",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": {
+        "id": "contratante",
+        "label": "Quem vai contratar?",
+        "options": [
+          {
+            "id": "privado",
+            "label": "Empresa ou pessoa física",
+            "mode": "pay"
+          },
+          {
+            "id": "publico",
+            "label": "Prefeitura ou outro órgão público",
+            "mode": "request",
+            "note": "O preço e o escopo são os mesmos. Respondemos com os documentos para a contratação pelo órgão, e o pagamento segue o empenho."
+          }
+        ]
+      },
+      "forWho": "Construtoras, investidores e órgãos públicos",
+      "when": "O projeto chegou com dúvidas, o orçamento estourou ou houve troca de projetista.",
+      "lead": "Um engenheiro confere uma disciplina e devolve a lista de correções por prioridade, com a prancha e o motivo de cada uma.",
+      "options": [
+        {
+          "id": "ate15",
+          "label": "Até 15 pranchas",
+          "amountCents": 209000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "16a30",
+          "label": "De 16 a 30 pranchas",
+          "amountCents": 329000,
+          "days": 8,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Uma disciplina: estrutura, fundações, elétrica, hidrossanitária, incêndio ou infraestrutura",
+        "Conferência de critérios, normas, coerência entre pranchas e memorial",
+        "Lista de correções com prioridade, prancha e justificativa",
+        "Uma rodada de conferência das respostas do projetista",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Correção do projeto",
+        "Novo cálculo completo da estrutura ou das instalações",
+        "Compatibilização com as demais disciplinas"
+      ],
+      "inputs": [
+        "Projeto da disciplina em PDF ou DWG",
+        "Memorial descritivo e de cálculo, se houver",
+        "Lista das suas dúvidas"
+      ],
+      "details": "Qual disciplina e qual é a sua principal dúvida?",
+      "file": "required",
+      "deliverable": "Lista de correções por prioridade",
+      "next": "Projeto corrigido ou compatibilização, em outra contratação.",
+      "limit": "A revisão aponta e recomenda. O autor continua responsável pelo projeto original.",
+      "pages": [
+        "/revisao-tecnica-projetos-engenharia/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "quantitativos-de-um-grupo",
+      "name": "Quantitativos e orçamento de um grupo da planilha",
+      "group": "projetos",
+      "intentFamily": "orcar_planejar_decidir",
+      "serviceFamily": "cost_planning_feasibility",
+      "nucleus": "building_engineering_documentation",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": {
+        "id": "contratante",
+        "label": "Quem vai contratar?",
+        "options": [
+          {
+            "id": "privado",
+            "label": "Empresa ou pessoa física",
+            "mode": "pay"
+          },
+          {
+            "id": "publico",
+            "label": "Prefeitura ou outro órgão público",
+            "mode": "request",
+            "note": "O preço e o escopo são os mesmos. Respondemos com os documentos para a contratação pelo órgão, e o pagamento segue o empenho."
+          }
+        ]
+      },
+      "forWho": "Construtoras, prefeituras e projetistas",
+      "when": "Há edital aberto, aditivo em discussão ou planilha que não fecha com o projeto.",
+      "lead": "Levantamos as quantidades de um grupo da planilha e entregamos a memória de cálculo com os preços de referência.",
+      "options": [
+        {
+          "id": "ate20",
+          "label": "Até 20 itens, em até 10 pranchas",
+          "amountCents": 179000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "21a40",
+          "label": "De 21 a 40 itens, em até 20 pranchas",
+          "amountCents": 319000,
+          "days": 8,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "Um grupo de serviços, como estrutura, alvenaria ou instalações",
+        "Quantidades com memória de cálculo por item",
+        "Preço de referência na base, no estado e no mês combinados",
+        "Planilha aberta em Excel",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Orçamento completo da obra",
+        "Composições próprias e cotações com fornecedores",
+        "Cronograma e cálculo do BDI"
+      ],
+      "inputs": [
+        "Projetos e memorial do grupo",
+        "Planilha existente, se houver",
+        "Base de preços, estado e mês de referência"
+      ],
+      "details": "Qual grupo de serviços e para que serve o orçamento?",
+      "file": "required",
+      "deliverable": "Planilha com memória de cálculo",
+      "next": "Demais grupos da planilha, cronograma e revisão de projeto.",
+      "limit": "O levantamento segue o projeto enviado. Item sem detalhe no projeto sai com a premissa indicada.",
+      "pages": [
+        "/quantitativos-orcamento-obras/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "revisao-do-pgr-da-obra",
+      "name": "Revisão do PGR de uma obra",
+      "group": "seguranca",
+      "intentFamily": "organizar_sst",
+      "serviceFamily": "occupational_safety",
+      "nucleus": "occupational_safety",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras e empreiteiras",
+      "when": "A obra mudou de fase, a fiscalização pediu o documento ou o PGR foi copiado de outra obra.",
+      "lead": "Um engenheiro de segurança confere o PGR a distância, corrige o inventário de riscos e o plano de ação e devolve o documento revisado.",
+      "options": [
+        {
+          "id": "ate50",
+          "label": "Obra com até 50 trabalhadores",
+          "amountCents": 129000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "51a150",
+          "label": "Obra com 51 a 150 trabalhadores",
+          "amountCents": 209000,
+          "days": 7,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "inside": [
+        "PGR de uma obra, revisado a distância",
+        "Conferência do inventário de riscos, do plano de ação e das funções",
+        "Versão revisada em PDF e Word, com registro do que mudou",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Visita, medição e avaliação de agentes no local",
+        "Treinamento, PCMSO, exames e LTCAT",
+        "Elaboração de um PGR do zero"
+      ],
+      "inputs": [
+        "PGR atual",
+        "Tipo de obra, fase e número de trabalhadores",
+        "Lista de funções e de treinamentos, sem nomes de trabalhadores"
+      ],
+      "details": "Tipo de obra, fase atual e motivo da revisão",
+      "file": "required",
+      "deliverable": "PGR revisado, com registro das alterações",
+      "next": "PGR das outras obras e documentos complementares.",
+      "limit": "A revisão usa as informações enviadas pela empresa. Quando faltar medição ou visita, o documento diz qual.",
+      "pages": [
+        "/revisao-atualizacao-pgr/",
+        "/pgr-documentacao-sst-obras/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "quesitos-para-pericia",
+      "name": "Quesitos para perícia de engenharia",
+      "group": "pericias",
+      "intentFamily": "produzir_prova_tecnica",
+      "serviceFamily": "technical_evidence_disputes",
+      "nucleus": "expert_evidence_assistance",
+      "mode": "request",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "requestReason": "Antes do pagamento, conferimos se há conflito com alguma das partes. Você recebe a resposta e o link de pagamento por e-mail.",
+      "forWho": "Advogados e partes em processo ou arbitragem",
+      "when": "O perito foi nomeado e corre o prazo para apresentar quesitos.",
+      "lead": "Você envia os documentos técnicos do caso. Recebe os quesitos prontos para o advogado revisar e protocolar.",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Quesitos de um caso",
+          "amountCents": 69000,
+          "days": 3,
+          "payment": "full",
+          "mode": "request"
+        }
+      ],
+      "inside": [
+        "Leitura dos documentos técnicos do caso",
+        "Quesitos objetivos, ligados à prova e ao ponto técnico em disputa",
+        "Nota curta sobre o que cada quesito busca esclarecer",
+        "ART do serviço"
+      ],
+      "outside": [
+        "Acompanhamento da vistoria",
+        "Parecer sobre o laudo",
+        "Petição e protocolo, que ficam com o advogado"
+      ],
+      "inputs": [
+        "Nome de todas as partes",
+        "Prazo em curso e fase do processo",
+        "Inicial, contestação e documentos técnicos"
+      ],
+      "details": "Nome de todas as partes e data do prazo",
+      "file": "optional",
+      "deliverable": "Quesitos em Word e PDF",
+      "next": "Acompanhamento da vistoria e parecer sobre o laudo do perito.",
+      "limit": "O trabalho sustenta a parte técnica. O resultado depende do perito e do juiz.",
+      "pages": [
+        "/assistencia-tecnica-pericial-engenharia/"
+      ]
+    },
+    {
+      "id": "parecer-sobre-laudo",
+      "name": "Parecer técnico sobre laudo de perícia",
+      "group": "pericias",
+      "intentFamily": "produzir_prova_tecnica",
+      "serviceFamily": "technical_evidence_disputes",
+      "nucleus": "expert_evidence_assistance",
+      "mode": "request",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "requestReason": "Antes do pagamento, conferimos se há conflito com alguma das partes. Você recebe a resposta e o link de pagamento por e-mail.",
+      "forWho": "Advogados e partes em processo ou arbitragem",
+      "when": "O laudo do perito saiu e é preciso concordar, contestar ou pedir esclarecimentos.",
+      "lead": "Conferimos método, dados e respostas do laudo e entregamos um parecer assinado, com os pontos a esclarecer.",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Parecer sobre um laudo de engenharia",
+          "amountCents": 149000,
+          "days": 5,
+          "payment": "full",
+          "mode": "request"
+        }
+      ],
+      "inside": [
+        "Leitura do laudo, dos quesitos e dos documentos técnicos do caso",
+        "Conferência do método, dos dados e das respostas",
+        "Parecer com concordâncias, divergências e fundamento de cada uma",
+        "Perguntas de esclarecimento ao perito",
+        "ART do parecer"
+      ],
+      "outside": [
+        "Nova vistoria e ensaios",
+        "Participação em audiência",
+        "Petição e protocolo, que ficam com o advogado"
+      ],
+      "inputs": [
+        "Nome de todas as partes",
+        "Laudo do perito e quesitos",
+        "Prazo em curso e documentos técnicos"
+      ],
+      "details": "Nome de todas as partes e data do prazo",
+      "file": "optional",
+      "deliverable": "Parecer técnico em PDF",
+      "next": "Resposta aos esclarecimentos do perito e apoio em audiência.",
+      "limit": "O parecer diz o que os documentos sustentam, inclusive quando o laudo estiver correto.",
+      "pages": [
+        "/assistencia-tecnica-pericial-engenharia/"
+      ]
+    },
+    {
+      "id": "diagnostico-de-contrato-publico",
+      "name": "Diagnóstico de riscos à margem do contrato",
+      "group": "contratos",
+      "intentFamily": "executar_proteger_contrato_publico",
+      "serviceFamily": "public_contract_execution",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras com contrato público em andamento",
+      "file": "required",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Um contrato, até cinco eventos",
+          "amountCents": 290000,
+          "days": 5,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "when": "A obra está perdendo margem e você quer saber o que ainda dá para pedir, registrar ou calcular.",
+      "lead": "Lemos o contrato e os registros e indicamos quais eventos priorizar, com a prova que existe e a que falta.",
+      "inside": [
+        "Um contrato e até cinco eventos",
+        "Linha do tempo, obrigações e prazos",
+        "Impacto potencial, prova existente e lacunas de cada evento",
+        "Recomendação por evento: priorizar, registrar, quantificar, não pleitear ou levar ao jurídico"
+      ],
+      "outside": [
+        "Cálculo completo de cada pleito",
+        "Pedido formal ao órgão e peça jurídica"
+      ],
+      "inputs": [
+        "Contrato, aditivos e planilha",
+        "Cronograma, medições e diário de obra",
+        "Ofícios e pedidos já feitos"
+      ],
+      "details": "Órgão, objeto do contrato e data de término da vigência",
+      "deliverable": "Relatório de riscos à margem do contrato",
+      "next": "Dossiê do evento prioritário. Até R$ 2.900 do diagnóstico viram crédito em um dossiê contratado em 30 dias.",
+      "limit": "A decisão sobre qualquer pedido é do órgão contratante.",
+      "pages": [
+        "/defesa-margem-contratos-publicos/",
+        "/servicos-obras-publicas/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "calculo-de-reajuste",
+      "name": "Cálculo de reajuste contratual",
+      "group": "contratos",
+      "intentFamily": "executar_proteger_contrato_publico",
+      "serviceFamily": "public_contract_execution",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras com contrato público em andamento",
+      "file": "required",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Um contrato, uma data-base e um índice",
+          "amountCents": 290000,
+          "days": 4,
+          "payment": "full",
+          "mode": "pay"
+        }
+      ],
+      "when": "O contrato passou de 12 meses da data-base e o reajuste não foi pago ou veio errado.",
+      "lead": "Calculamos o reajuste pela cláusula do contrato e entregamos a memória pronta para anexar ao pedido.",
+      "inside": [
+        "Um contrato, uma data-base e um índice ou cláusula",
+        "Marco inicial, saldo reajustável e parcelas excluídas",
+        "Planilha com a memória de cálculo",
+        "Minuta técnica do cálculo"
+      ],
+      "outside": [
+        "Repactuação e reequilíbrio",
+        "Peça jurídica e protocolo"
+      ],
+      "inputs": [
+        "Contrato, edital e cláusula de reajuste",
+        "Medições e datas de pagamento",
+        "Aditivos e pedidos já feitos"
+      ],
+      "details": "Órgão, data da proposta e pedidos de reajuste já feitos",
+      "deliverable": "Memória de cálculo do reajuste",
+      "next": "Diagnóstico dos outros riscos do contrato.",
+      "limit": "O reconhecimento e o pagamento são decisões do órgão contratante.",
+      "pages": [
+        "/servicos-obras-publicas/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "dossie-de-medicao",
+      "name": "Dossiê de medição, glosa e pagamento",
+      "group": "contratos",
+      "intentFamily": "executar_proteger_contrato_publico",
+      "serviceFamily": "public_contract_execution",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras com contrato público em andamento",
+      "file": "required",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Uma medição ou um conjunto do mesmo período",
+          "amountCents": 490000,
+          "days": 5,
+          "payment": "half",
+          "mode": "pay"
+        }
+      ],
+      "when": "A fiscalização glosou, cortou ou não atestou parte da medição.",
+      "lead": "Organizamos cálculo e prova da parcela discutida para a empresa contestar ou cobrar.",
+      "inside": [
+        "Uma medição ou glosa, ou o conjunto inseparável do mesmo período",
+        "Itens em discussão, causa e valor apurado",
+        "Evidência ligada a cada item e lacunas",
+        "Parcela incontroversa e base técnica para a contestação"
+      ],
+      "outside": [
+        "Peça jurídica e protocolo",
+        "Outros períodos de medição"
+      ],
+      "inputs": [
+        "Contrato e critério de medição",
+        "Boletim, memória e diário de obra do período",
+        "Comunicação da glosa e nota fiscal"
+      ],
+      "details": "Órgão, período da medição e valor glosado",
+      "deliverable": "Dossiê técnico da medição",
+      "next": "Diagnóstico do contrato ou dossiê de outro evento.",
+      "limit": "Ateste e pagamento são decisões do órgão contratante.",
+      "pages": [
+        "/medicoes-glosas-obras-publicas/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "dossie-de-aditivo",
+      "name": "Dossiê de aditivo e serviço extra",
+      "group": "contratos",
+      "intentFamily": "executar_proteger_contrato_publico",
+      "serviceFamily": "public_contract_execution",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras com contrato público em andamento",
+      "file": "required",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Um evento de mudança",
+          "amountCents": 590000,
+          "days": 7,
+          "payment": "half",
+          "mode": "pay"
+        }
+      ],
+      "when": "O escopo mudou, o serviço já foi pedido ou executado e o aditivo não saiu.",
+      "lead": "Mostramos o que mudou, por ordem de quem, quanto custa e quanto prazo consome.",
+      "inside": [
+        "Um evento de mudança ou conjunto com a mesma causa",
+        "Comparação do escopo original com o alterado",
+        "Preço dos itens novos e saldo de acréscimos e supressões",
+        "Efeito em prazo e custo e matriz de documentos"
+      ],
+      "outside": [
+        "Peça jurídica e protocolo",
+        "Autorização para executar sem cobertura contratual"
+      ],
+      "inputs": [
+        "Contrato e planilha original",
+        "Ordem, autorização ou projeto alterado",
+        "Diário de obra, comunicações e cronograma"
+      ],
+      "details": "O que mudou e quem pediu a mudança?",
+      "deliverable": "Dossiê técnico do aditivo",
+      "next": "Dossiê de prazo, se a mudança também atrasou a obra.",
+      "limit": "A celebração do aditivo é decisão do órgão contratante.",
+      "pages": [
+        "/aditivos-obras-publicas/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "dossie-de-prazo",
+      "name": "Dossiê de atraso e prorrogação",
+      "group": "contratos",
+      "intentFamily": "executar_proteger_contrato_publico",
+      "serviceFamily": "public_contract_execution",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras com contrato público em andamento",
+      "file": "required",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Um período de atraso",
+          "amountCents": 590000,
+          "days": 7,
+          "payment": "half",
+          "mode": "pay"
+        }
+      ],
+      "when": "A obra atrasou por causa que não é da empresa e o prazo está acabando.",
+      "lead": "Ligamos cada causa ao cronograma e calculamos os dias a pedir.",
+      "inside": [
+        "Um período de atraso",
+        "Linha do tempo e ligação entre causa e efeito no cronograma",
+        "Cálculo dos dias impactados e das causas simultâneas",
+        "Medidas tomadas pela empresa e pedido técnico recomendado"
+      ],
+      "outside": [
+        "Peça jurídica e protocolo",
+        "Outros períodos de atraso"
+      ],
+      "inputs": [
+        "Cronograma original e atualizações",
+        "Diário de obra e comunicações",
+        "Liberações de frente, projetos e licenças"
+      ],
+      "details": "Causa do atraso e data de término da vigência",
+      "deliverable": "Dossiê técnico de prorrogação",
+      "next": "Reequilíbrio ou aditivo, se o atraso também gerou custo.",
+      "limit": "A prorrogação é decisão do órgão contratante.",
+      "pages": [
+        "/atrasos-prorrogacao-obras-publicas/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "resposta-a-notificacao",
+      "name": "Base técnica para responder notificação",
+      "group": "contratos",
+      "intentFamily": "executar_proteger_contrato_publico",
+      "serviceFamily": "public_contract_execution",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": {
+        "id": "prazo",
+        "label": "Quantos dias úteis faltam para responder?",
+        "options": [
+          {
+            "id": "cinco-ou-mais",
+            "label": "Cinco ou mais",
+            "mode": "pay"
+          },
+          {
+            "id": "menos-de-cinco",
+            "label": "Menos de cinco",
+            "mode": "request",
+            "note": "O prazo é curto. Conferimos antes se dá tempo de entregar e respondemos no mesmo dia útil, se o pedido chegar até as 15h."
+          }
+        ]
+      },
+      "forWho": "Construtoras com contrato público em andamento",
+      "file": "required",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Uma notificação ou um processo",
+          "amountCents": 690000,
+          "days": 5,
+          "payment": "half",
+          "mode": "pay"
+        }
+      ],
+      "when": "O órgão notificou a empresa ou abriu processo de multa ou sanção.",
+      "lead": "Separamos o que procede do que não procede e entregamos ao jurídico a cronologia, a prova e os anexos técnicos.",
+      "inside": [
+        "Uma notificação ou processo e uma matriz de alegações",
+        "Fatos admitidos e fatos controvertidos",
+        "Cronologia, obrigação, causa e medidas adotadas",
+        "Anexos técnicos organizados para o advogado"
+      ],
+      "outside": [
+        "Defesa jurídica, representação e protocolo"
+      ],
+      "inputs": [
+        "Notificação ou processo",
+        "Contrato, diário de obra e comunicações",
+        "Medições e provas do que foi feito"
+      ],
+      "details": "Órgão, motivo da notificação e data limite",
+      "deliverable": "Base técnica para a resposta",
+      "next": "Diagnóstico do contrato, para tratar a causa do problema.",
+      "limit": "A decisão sobre a sanção é do órgão contratante.",
+      "pages": [
+        "/defesa-tecnica-contratos-publicos/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "dossie-de-reequilibrio",
+      "name": "Dossiê de reequilíbrio econômico-financeiro",
+      "group": "contratos",
+      "intentFamily": "executar_proteger_contrato_publico",
+      "serviceFamily": "public_contract_execution",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras com contrato público em andamento",
+      "file": "required",
+      "options": [
+        {
+          "id": "unico",
+          "label": "Um evento e uma linha de base de custo",
+          "amountCents": 790000,
+          "days": 10,
+          "payment": "half",
+          "mode": "pay"
+        }
+      ],
+      "when": "Um fato posterior à proposta encareceu a obra além do risco assumido.",
+      "lead": "Demonstramos o fato, a ligação com o custo e a conta, com base na proposta e na matriz de riscos.",
+      "inside": [
+        "Um evento ou conjunto com a mesma causa",
+        "Análise da alocação de riscos do contrato",
+        "Linha de base, método e quantificação",
+        "Documentação e base técnica do pedido"
+      ],
+      "outside": [
+        "Tese e peça jurídica",
+        "Protocolo no órgão",
+        "Outros eventos"
+      ],
+      "inputs": [
+        "Contrato, matriz de riscos e aditivos",
+        "Proposta e composições de preço",
+        "Notas, cotações e prova do fato"
+      ],
+      "details": "O que mudou, quando, e data de término da vigência",
+      "deliverable": "Dossiê técnico de reequilíbrio",
+      "next": "Acompanhamento técnico das respostas ao órgão.",
+      "limit": "O pedido precisa ser feito durante a vigência e antes da prorrogação. O deferimento é decisão do órgão.",
+      "pages": [
+        "/reequilibrio-obras-publicas/"
+      ],
+      "requestReason": ""
+    },
+    {
+      "id": "relatorios-de-licitacoes",
+      "name": "Relatórios de licitações e mercado público",
+      "group": "licitacoes",
+      "intentFamily": "decidir_disputar_licitacao",
+      "serviceFamily": "public_bidder_decision",
+      "nucleus": "public_works_b2g",
+      "mode": "pay",
+      "startsAfter": "depois que os itens da lista chegarem completos",
+      "unit": "",
+      "question": null,
+      "forWho": "Construtoras e fornecedores do poder público",
+      "when": "A empresa disputa muito e ganha pouco, ou vai entrar em uma nova região.",
+      "lead": "Escolha o relatório pela decisão que você precisa tomar. Cada um sai com fontes públicas, data de corte e próximos passos.",
+      "options": [
+        {
+          "id": "oportunidades",
+          "label": "Radar de licitações prioritárias",
+          "amountCents": 59900,
+          "days": 3,
+          "rule": "Uma empresa e uma região. Aprofunda as 12 licitações abertas mais aderentes e indica avançar, condicionar, investigar ou recusar.",
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "base",
+          "label": "Base de mercado para expansão",
+          "amountCents": 69000,
+          "days": 5,
+          "rule": "Os dados que sustentam um módulo contratado, com dicionário, fórmulas e memória de cálculo.",
+          "mode": "request",
+          "payment": "full"
+        },
+        {
+          "id": "orgaos",
+          "label": "Mapa de órgãos com maior potencial",
+          "amountCents": 120000,
+          "days": 6,
+          "rule": "Até 20 órgãos priorizados em 36 meses de histórico, com recorrência e calendário de compra.",
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "renovacao",
+          "label": "Radar de contratos próximos da renovação",
+          "amountCents": 145000,
+          "days": 6,
+          "rule": "Até 30 contratos que terminam em 90 a 180 dias na região escolhida.",
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "concorrentes",
+          "label": "Mapa de concorrentes relevantes",
+          "amountCents": 190000,
+          "days": 7,
+          "rule": "Até 15 concorrentes, com faixa de contrato e concentração por órgão, em 36 meses.",
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "precos",
+          "label": "Referências de preços de obras públicas",
+          "amountCents": 240000,
+          "days": 7,
+          "rule": "Faixas de preço, dispersão e evolução em 36 meses para até cinco tipos de obra.",
+          "payment": "full",
+          "mode": "pay"
+        },
+        {
+          "id": "sintese",
+          "label": "Síntese executiva de expansão",
+          "amountCents": 89000,
+          "days": 3,
+          "rule": "Apresentação para reunião, a partir de uma análise que a CONFENGE já fez para você.",
+          "mode": "request",
+          "payment": "full"
+        },
+        {
+          "id": "plano",
+          "label": "Plano executivo de expansão",
+          "amountCents": 375000,
+          "days": 5,
+          "rule": "Plano com até quatro decisões, a partir dos relatórios que você já contratou.",
+          "mode": "request",
+          "payment": "full"
+        },
+        {
+          "id": "pacote",
+          "label": "Pacote de diagnóstico e expansão",
+          "amountCents": 800000,
+          "days": 15,
+          "rule": "O conjunto dos relatórios, com reunião de decisão. Prazo de 10 a 15 dias úteis, em pagamento único.",
+          "mode": "request",
+          "daysMin": 10,
+          "payment": "full"
+        }
+      ],
+      "requestReason": "Este item depende de análises anteriores ou de um recorte combinado. Conferimos e enviamos o link de pagamento por e-mail.",
+      "inside": [
+        "Um relatório, no recorte descrito em cada opção",
+        "Fontes públicas identificadas e data de corte",
+        "Arquivo em PDF e planilha de apoio, quando houver dados"
+      ],
+      "outside": [
+        "Montagem de proposta e habilitação",
+        "Peça jurídica e protocolo",
+        "Alertas contínuos"
+      ],
+      "inputs": [
+        "CNPJ da empresa",
+        "Estados ou raio de atuação",
+        "Tipos de obra ou produto que a empresa vende"
+      ],
+      "details": "CNPJ, região e tipos de obra ou produto",
+      "file": "optional",
+      "deliverable": "Relatório escolhido, em PDF",
+      "next": "Outro relatório ou o pacote. O valor de um relatório pago pode virar crédito no pacote em até 60 dias, conforme as condições da oferta.",
+      "limit": "O relatório apoia a decisão. O resultado da licitação depende da disputa.",
+      "pages": [
+        "/entregas/"
+      ]
+    }
+  ]
+}

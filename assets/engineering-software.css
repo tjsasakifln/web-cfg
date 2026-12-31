@@ -27,6 +27,15 @@
 .es-example dt { font-weight: 700; }
 .es-example dd { margin: .15rem 0 0; }
 .es-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.es-scopes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.es-scope { display: flex; flex-direction: column; scroll-margin-top: 7rem; }
+.es-scope h3 { margin-top: 0; }
+.es-scope .es-example { margin-block: .75rem 1rem; }
+.es-scope .es-actions { margin-top: auto; }
+.es-scope--start { background: #f1f6fb; }
+.es-scope--start .es-actions { margin-top: .5rem; }
+.es-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; margin-block: 0 .65rem; }
+.es-price strong { font-size: 1.75rem; line-height: 1.2; }
 .es-copy-width { max-width: min(100%, 76ch); }
 .es-steps, .es-list, .es-tool-links { padding-inline-start: 1.45rem; }
 .es-steps { list-style: decimal; max-width: 73ch; }
@@ -39,10 +48,11 @@
 .es-contact { scroll-margin-top: 7rem; }
 .es-contact .es-email { color: inherit; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .18em; }
 @media (max-width: 760px) {
-  .es-hero-grid, .es-grid { grid-template-columns: minmax(0, 1fr); }
+  .es-hero-grid, .es-grid, .es-scopes { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* A secondary path after tool search or workspace controls. */
-.tool-software-note a { color: var(--ts-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.tool-software-note { margin-block: 1.25rem; }
-.tool-software-note p { border-inline-start: 3px solid var(--ts-link); margin: 0; padding: .5rem 0 .5rem .9rem; }
+.tool-software-note { margin-block: 1.5rem; }
+.tool-software-note p { border-inline-start: 4px solid var(--ts-link); margin: 0; padding: 0 0 .65rem 1rem; max-width: 76ch; }
+.tool-software-note .tool-software-note__offer { padding-block: .65rem .25rem; font-size: 1.1875rem; font-weight: 750; line-height: 1.3; }
+.tool-software-note a { display: inline-block; padding-block: .35rem; color: var(--ts-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

@@ -13,14 +13,14 @@
 <link href="/styles.css" rel="stylesheet"/>
 <script defer="" src="/script.js"></script>
 <meta content="CONFENGE" name="author"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","applicationCategory":"DesignApplication","operatingSystem":"Web","isAccessibleForFree":true,"name":"Editor de DWG online da CONFENGE","url":"https://confenge.com.br/cad/","inLanguage":"pt-BR","dateModified":"2026-11-23","@id":"https://confenge.com.br/cad/#aplicativo","description":"Abra, edite e salve DWG ou DXF diretamente no navegador. Confira camadas, blocos, textos e medidas. Experimente com uma planta de exemplo.","featureList":["Abrir arquivos DWG e DXF","Editar desenhos 2D e conferir camadas","Baixar cópias em DWG ou DXF"],"publisher":{"@type":"Organization","name":"CONFENGE","url":"https://confenge.com.br/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://confenge.com.br/"},{"@type":"ListItem","position":2,"name":"Editor de DWG","item":"https://confenge.com.br/cad/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","applicationCategory":"DesignApplication","operatingSystem":"Web","isAccessibleForFree":true,"name":"Editor de DWG online da CONFENGE","url":"https://confenge.com.br/cad/","inLanguage":"pt-BR","dateModified":"2026-12-28","@id":"https://confenge.com.br/cad/#aplicativo","description":"Abra, edite e salve DWG ou DXF diretamente no navegador. Confira camadas, blocos, textos e medidas. Experimente com uma planta de exemplo.","featureList":["Abrir arquivos DWG e DXF","Editar desenhos 2D e conferir camadas","Baixar cópias em DWG ou DXF"],"publisher":{"@type":"Organization","name":"CONFENGE","url":"https://confenge.com.br/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://confenge.com.br/"},{"@type":"ListItem","position":2,"name":"Editor de DWG","item":"https://confenge.com.br/cad/"}]}]}</script>
 <link rel="stylesheet" href="/cad/editor.css"/>
 <script type="module" src="/cad/editor.js"></script>
 <!-- tool-showcase:head -->
 <title>Abrir DWG online e editar arquivos CAD | CONFENGE</title>
 <meta name="description" content="Abra DWG ou DXF no navegador, sem cadastro. Teste com uma planta de exemplo, confira camadas e medidas, edite e salve uma cópia em DWG ou DXF."/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
-<meta property="og:updated_time" content="2026-11-23"/>
+<meta property="og:updated_time" content="2026-12-28"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="pt_BR"/>
 <meta property="og:site_name" content="CONFENGE"/>
@@ -39,7 +39,7 @@
 <meta name="twitter:image:alt" content="Abrir DWG online e editar arquivos CAD, ilustração da ferramenta CONFENGE"/>
 <link rel="stylesheet" href="/assets/tool-showcase/showcase.css"/>
 <link rel="stylesheet" href="/assets/engineering-software.css"/>
-<script type="module" src="/assets/tool-showcase/showcase.mjs?v=indicacao20261213"></script>
+<script type="module" src="/assets/tool-showcase/showcase.mjs?v=software20261229"></script>
 <!-- /tool-showcase:head -->
 </head>
 <body >
@@ -106,6 +106,7 @@
         <div class="cad-export">
           <button type="button" class="button" data-save hidden><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Salvar como</span></button>
         </div>
+        <button type="button" class="button" data-menus hidden aria-pressed="false" aria-label="Mostrar menus"><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <button type="button" class="button" data-fit hidden><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m13-5v5h-5M7 8h10v8H7Z"/></svg>Mostrar desenho inteiro</button>
         <button type="button" class="button" data-expand hidden aria-pressed="false"><svg class="cad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Ampliar editor</span></button>
         <input type="file" data-leitura-local data-file accept=".dwg,.dxf" hidden>
@@ -129,20 +130,23 @@
       </div>
       <div class="cad-loading" hidden>
         <div class="cad-loading-body">
-          <p>Carregando a área de desenho…</p>
+          <p data-loading-text>Carregando a área de desenho…</p>
+          <progress data-loading-bar max="1" value="0" aria-label="Carregamento do editor" hidden></progress>
           <div class="cad-invite">
-            <p class="cad-invite-title">Precisa de um software personalizado para engenharia?</p>
-            <p>A CONFENGE desenvolve ferramentas de cálculo, CAD, BIM e relatórios para a rotina do seu escritório ou da sua empresa.</p>
-            <a class="button button-primary" href="https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Gostaria%20de%20conversar%20sobre%20um%20software%20personalizado%20para%20engenharia.%0A%0ATarefa%20e%20frequ%C3%AAncia%3A%0AResultado%20esperado%3A%0AUso%20individual%20ou%20em%20equipe%3A%0A%0AP%C3%A1gina%3A%20https%3A%2F%2Fconfenge.com.br%2Fcad%2F" target="_blank" rel="noopener" aria-describedby="cad-invite-note" data-event-name="whatsapp_click" data-journey="outro" data-tema="Software sob encomenda para engenharia" data-cta-id="cad-loading-engineering-software" data-cta-position="cad_loading" data-route-family="software-sob-medida-engenharia">Conversar pelo WhatsApp</a>
-            <p class="cad-invite-note" id="cad-invite-note">Abre em outra aba. O editor permanece nesta.</p>
+            <p class="cad-invite-title">Criamos softwares de engenharia sob encomenda</p>
+            <p>Ajustar desenhos em lote, medir, orçar, montar relatórios: o que você repete em todo projeto pode virar um programa feito para você.</p>
+            <a class="button button-primary" href="/servicos/software-sob-medida-engenharia/" target="_blank" rel="noopener" aria-describedby="cad-invite-note" data-offer-exposure data-navigation-link="true" data-event-name="cta_click" data-cta-id="cad-loading-software-page" data-cta-position="cad_loading">Ver o que podemos criar</a>
+            <a class="cad-invite-alt" href="https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Gostaria%20de%20conversar%20sobre%20um%20software%20personalizado%20para%20engenharia.%0A%0ATarefa%20e%20frequ%C3%AAncia%3A%0AResultado%20esperado%3A%0AUso%20individual%20ou%20em%20equipe%3A%0A%0AP%C3%A1gina%3A%20https%3A%2F%2Fconfenge.com.br%2Fcad%2F" target="_blank" rel="noopener" aria-describedby="cad-invite-note" data-event-name="whatsapp_click" data-journey="outro" data-tema="Software sob encomenda para engenharia" data-cta-id="cad-loading-engineering-software" data-cta-position="cad_loading" data-route-family="software-sob-medida-engenharia">Conversar pelo WhatsApp</a>
+            <p class="cad-invite-note" id="cad-invite-note">Abre em outra aba.</p>
           </div>
         </div>
       </div>
     </div>
-    <div class="cad-issue" hidden><p></p><details><summary>Ver ocorrências do desenho</summary><ul></ul></details></div>
     <div class="cad-foot">
-      <p class="cad-status" role="status" aria-live="polite">Escolha um DWG ou DXF do seu dispositivo.</p>
+      <p class="cad-status" role="status" aria-live="polite">Escolha um DWG ou DXF do seu dispositivo. Ver e editar não pede cadastro.</p>
+      <p class="cad-software"><a href="/servicos/software-sob-medida-engenharia/" target="_blank" rel="noopener" data-offer-exposure data-navigation-link="true" data-event-name="cta_click" data-cta-id="cad-bar-software" data-cta-position="cad_bar" aria-label="Criamos softwares de engenharia sob encomenda (abre em outra aba)">Criamos softwares de engenharia sob encomenda</a></p>
     </div>
+    <div class="cad-issue" hidden><p></p><details><summary>Ver ocorrências do desenho</summary><ul></ul></details></div>
     <details class="cad-help" hidden><summary>Controles do editor</summary>
       <p>Use a roda do mouse para aproximar ou afastar. Segure o botão do meio e arraste para percorrer a planta. Clique em um objeto para selecioná-lo. Pressione Esc para encerrar o comando atual.</p>
       <p>Para desenhar uma linha, digite L, pressione Enter e clique nos dois pontos. Para voltar uma alteração, use Ctrl+Z. Use Salvar como para escolher o nome, o formato e a versão da cópia.</p>
@@ -162,6 +166,9 @@
 <nav class="cad-related" aria-label="Ferramentas de projeto"><a href="/bim/" data-event-name="cta_click" data-cta-id="cad-ferramentas-bim" data-cta-position="cad_entrada"><strong>Ferramentas BIM</strong> · Ver IFC em 3D e converter pranchas <span aria-hidden="true">→</span></a></nav>
 </div>
 <div class="container article-layout"><article class="article-main" aria-label="Como usar o editor de DWG">
+<h2 id="visualizar-dwg">Visualizador de DWG online: veja a planta sem ter o AutoCAD</h2>
+<p>Recebeu uma planta em DWG e só precisa ver o que há nela? Clique em <a href="#cad-editor">Abrir DWG</a> e escolha o arquivo. O desenho aparece na área acima, sem instalar programa e sem criar conta. A leitura acontece no navegador, e o arquivo fica no seu dispositivo.</p>
+<p>Gire a roda do mouse para aproximar um ambiente e use <strong>Mostrar desenho inteiro</strong> para voltar à planta toda. Em <strong>Camadas</strong>, desligue o que atrapalha a leitura, como o mobiliário sobre as paredes. Antes de confiar em uma distância obtida em <strong>Medição</strong>, <a href="/cad/guias/escala-e-unidade-do-dwg/">confira a unidade do desenho</a>.</p>
 <h2 id="como-usar">Como editar uma planta em DWG</h2>
 <ol><li><strong>Abra o arquivo.</strong> Clique em <strong>Abrir DWG</strong> e escolha um DWG ou DXF de até 64 MiB. Para conhecer os comandos, escolha <strong>Experimentar um exemplo</strong>.</li>
 <li><strong>Localize o trecho.</strong> Aproxime a vista, selecione uma linha e confira a camada à qual ela pertence. Em uma planta com arquitetura e instalações, isso ajuda a distinguir uma parede da tubulação que passa junto dela.</li>
@@ -193,7 +200,7 @@
 <ul><li><a href="/cad/guias/escala-e-unidade-do-dwg/">Como conferir a unidade e a escala do DWG</a>. Experimente com um eixo de 4 m e confira que medida deve aparecer em uma folha a 1:50.</li>
 <li><a href="/bim/guias/pdf-escaneado-para-dwg/">Como recuperar um DWG editável a partir de uma prancha escaneada</a>. Calibre uma medida conhecida antes de transformar os contornos em linhas.</li>
 <li><a href="/bim/guias/dwg-para-ifc-paredes/">Como gerar paredes IFC com eixos desenhados em DWG</a>. Escolha a camada e confira o encontro das paredes no modelo.</li></ul>
-<p class="article-meta">Atualizado em <time datetime="2026-11-23">23 de novembro de 2026</time>.</p>
+<p class="article-meta">Atualizado em <time datetime="2026-12-28">28 de dezembro de 2026</time>.</p>
 <details class="cad-credits"><summary>Créditos e licenças</summary><p><a href="/cad/editor/licencas/fontes-e-codigo.txt">Componentes, autores e licenças de uso</a></p></details>
 </article><aside class="article-aside"><section class="aside-card"><p class="eyebrow">Da prancha à obra</p><h2>O que você precisa conferir antes de usar o desenho?</h2>
 <p>Se duas versões mostram medidas diferentes, a revisão localiza a divergência e documenta o que precisa ser corrigido antes de usar a prancha.</p>
@@ -201,7 +208,7 @@
 <p>Se a dúvida estiver no encontro entre arquitetura, estrutura e instalações, veja como funciona a <a href="/compatibilizacao-projetos-engenharia/" data-event-name="cta_click" data-cta-id="cad-decidir-compatibilizar" data-cta-position="cad_contato">compatibilização entre disciplinas</a>.</p>
 <p><a class="button button-primary" href="https://wa.me/5548988344559?text=Gostaria%20de%20conversar%20sobre%20a%20revis%C3%A3o%20dos%20desenhos%20e%20das%20medidas%20do%20meu%20projeto." data-cta-position="cad_contato">Conversar sobre a revisão do meu projeto</a></p></section></aside></div>
 <!-- tool-showcase:share -->
-<aside class="container tool-software-note" aria-label="Software sob encomenda"><p>Precisa adaptar camadas, padronizar pranchas ou processar desenhos em lote? <a href="/servicos/software-sob-medida-engenharia/" data-navigation-link="true" data-event-name="cta_click" data-cta-id="tool-dwg-engineering-software" data-cta-position="related_resources">Conhecer o desenvolvimento sob encomenda</a>.</p></aside>
+<aside class="container tool-software-note" aria-label="Software sob encomenda"><p class="tool-software-note__offer">Criamos softwares de engenharia sob encomenda</p><p>Precisa adaptar camadas, padronizar pranchas ou processar desenhos em lote? <a href="/servicos/software-sob-medida-engenharia/" data-offer-exposure data-navigation-link="true" data-event-name="cta_click" data-cta-id="tool-dwg-engineering-software" data-cta-position="related_resources">Ver o que podemos criar</a></p></aside>
 <section class="tool-share container" aria-labelledby="tool-share-title" data-tool-share data-share-title="Editor de DWG e DXF">
 <h2 id="tool-share-title">Compartilhe o exemplo da ferramenta</h2>
 <p>Seu colega recebe um link para experimentar com dados de demonstração. O seu trabalho fica no seu dispositivo.</p>

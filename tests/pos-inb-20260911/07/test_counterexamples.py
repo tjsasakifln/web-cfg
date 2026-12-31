@@ -148,10 +148,12 @@ def test_cnpj_required_for_pessoa_fisica_is_detected() -> None:
     assert has_required_cnpj_for_pessoa_fisica(original) is False
     mutated = original.replace("</form>", CNPJ_REQUIRED + "</form>", 1)
     if mutated == original:
-        mutated = original.replace(
-            "Pessoa física não precisa informar CNPJ para começar.",
-            "Pessoa física deve informar o CNPJ obrigatório para começar." + CNPJ_REQUIRED,
-            1,
+        # /servicos/ não tem formulário desde 8cc14cec9: injeta o campo no bloco de avaliação.
+        mutated = re.sub(
+            r'(<article\b[^>]*id="servico-avaliacao"[^>]*>)',
+            lambda m: m.group(1) + CNPJ_REQUIRED,
+            original,
+            count=1,
         )
     assert mutated != original
     assert has_required_cnpj_for_pessoa_fisica(mutated) is True

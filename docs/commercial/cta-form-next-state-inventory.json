@@ -29,13 +29,13 @@
       "commercial_configuration"
     ],
     "baseline_sha": "81c600b7c26dcc606d3a03e648ecd9820d9c1c37",
-    "expected_declared_ctas": 389
+    "expected_declared_ctas": 418
   },
   "coverage": {
     "authority": "data/organic/public-family-registry.json",
     "manual_route_allowlist": false,
     "active_capture_routes": 44,
-    "declared_ctas": 389,
+    "declared_ctas": 418,
     "protected_routes_with_capture": [
       "/aditivos-obras-publicas/",
       "/auditoria-orcamento-licitacao/",
@@ -321,6 +321,21 @@
         {
           "cta_id": "",
           "position": "",
+          "href": "/contratar/dossie-de-aditivo/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
           "href": "#captura-pilar",
           "stage": "request_fit_review",
           "commitment": "medium",
@@ -518,6 +533,21 @@
           "current_label": "07 Enviar o evento",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "/contratar/dossie-de-prazo/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
@@ -2358,6 +2388,21 @@
           ]
         },
         {
+          "cta_id": "",
+          "position": "",
+          "href": "/contratar/diagnostico-de-contrato-publico/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
           "cta_id": "contato-direto",
           "position": "pillar_inline",
           "href": "#captura-pilar",
@@ -2663,6 +2708,21 @@
           "current_label": "07 Enviar o contexto",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "/contratar/resposta-a-notificacao/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
@@ -4410,6 +4470,291 @@
           ]
         },
         {
+          "cta_id": "home-area-em-destaque",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#pontes",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Pontes e viadutos Projeto, cálculo e verificação de pontes, viadutos e passarelas.",
+          "useful_next_state": "Abre o destino declarado por “Pontes e viadutos Projeto, cálculo e verificação de pontes, viadutos e passarelas.” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-pontes",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#pontes",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Pontes e viadutos",
+          "useful_next_state": "Abre o destino declarado por “Pontes e viadutos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-fundacoes",
+          "position": "hero_areas",
+          "href": "/projeto-de-fundacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Fundações e contenções",
+          "useful_next_state": "Abre o destino declarado por “Fundações e contenções” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-concreto",
+          "position": "hero_areas",
+          "href": "/projeto-estrutural-concreto-armado/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Estruturas de concreto",
+          "useful_next_state": "Abre o destino declarado por “Estruturas de concreto” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-metalicas",
+          "position": "hero_areas",
+          "href": "/projeto-estrutura-metalica/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Estruturas metálicas",
+          "useful_next_state": "Abre o destino declarado por “Estruturas metálicas” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-madeira",
+          "position": "hero_areas",
+          "href": "/projetos/estruturas/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Estruturas de madeira",
+          "useful_next_state": "Abre o destino declarado por “Estruturas de madeira” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-reforco",
+          "position": "hero_areas",
+          "href": "/reforco-estrutural/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Reforço estrutural",
+          "useful_next_state": "Abre o destino declarado por “Reforço estrutural” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-instalacoes",
+          "position": "hero_areas",
+          "href": "/projetos/instalacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Instalações prediais",
+          "useful_next_state": "Abre o destino declarado por “Instalações prediais” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-pavimentacao",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#pavimentacao",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Pavimentação",
+          "useful_next_state": "Abre o destino declarado por “Pavimentação” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-drenagem",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#drenagem",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Drenagem e saneamento",
+          "useful_next_state": "Abre o destino declarado por “Drenagem e saneamento” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-sinalizacao",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#sinalizacao",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Sinalização viária",
+          "useful_next_state": "Abre o destino declarado por “Sinalização viária” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-aeroportos",
+          "position": "hero_areas",
+          "href": "/projetos/infraestrutura/#aeroportos",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Aeroportos",
+          "useful_next_state": "Abre o destino declarado por “Aeroportos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-orcamento",
+          "position": "hero_areas",
+          "href": "/quantitativos-orcamento-obras/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Orçamento de obras",
+          "useful_next_state": "Abre o destino declarado por “Orçamento de obras” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-inspecao",
+          "position": "hero_areas",
+          "href": "/inspecao-diagnostico-edificacoes/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Inspeções e laudos",
+          "useful_next_state": "Abre o destino declarado por “Inspeções e laudos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-pericia",
+          "position": "hero_areas",
+          "href": "/assistencia-tecnica-pericial-engenharia/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Perícia judicial",
+          "useful_next_state": "Abre o destino declarado por “Perícia judicial” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-avaliacao",
+          "position": "hero_areas",
+          "href": "/avaliacao-imoveis-urbanos/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Avaliação de imóveis",
+          "useful_next_state": "Abre o destino declarado por “Avaliação de imóveis” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-sst",
+          "position": "hero_areas",
+          "href": "/seguranca-trabalho-apoio-tecnico/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Segurança do trabalho",
+          "useful_next_state": "Abre o destino declarado por “Segurança do trabalho” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-contratos-publicos",
+          "position": "hero_areas",
+          "href": "/inteligencia/#vender-ao-governo",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Licitações e contratos",
+          "useful_next_state": "Abre o destino declarado por “Licitações e contratos” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
+          "cta_id": "home-area-inteligencia",
+          "position": "hero_areas",
+          "href": "/inteligencia/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Inteligência de mercado",
+          "useful_next_state": "Abre o destino declarado por “Inteligência de mercado” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "home-residential-price",
           "position": "hero",
           "href": "/projetos-prontos/#monte-seu-projeto",
@@ -5630,6 +5975,21 @@
           ]
         },
         {
+          "cta_id": "im-hub-vender-governo",
+          "position": "content",
+          "href": "#captura-estudo",
+          "stage": "request_fit_review",
+          "commitment": "medium",
+          "current_label": "Contar o que minha empresa vende",
+          "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
+          "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "cta_click"
+          ]
+        },
+        {
           "cta_id": "im-hub-v1-whatsapp",
           "position": "",
           "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20contratar%20uma%20pesquisa%20de%20mercado.%20Minha%20necessidade%20%C3%A9%3A%20informe%20a%20necessidade%2C%20o%20setor%20ou%20produto%20e%20o%20recorte%20que%20j%C3%A1%20conhece.",
@@ -6554,6 +6914,21 @@
           "current_label": "07 Descrever a medição",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "/contratar/dossie-de-medicao/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
@@ -8384,6 +8759,21 @@
         },
         {
           "cta_id": "",
+          "position": "",
+          "href": "/contratar/dossie-de-reequilibrio/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
           "position": "pillar_inline",
           "href": "#captura-pilar",
           "stage": "request_fit_review",
@@ -8563,6 +8953,21 @@
           ]
         },
         {
+          "cta_id": "hub-servicos-empresa-whatsapp",
+          "position": "hub_services",
+          "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Tenho%20um%20problema%20urgente%20em%20contrato%20p%C3%BAblico%20%28glosa%2C%20medi%C3%A7%C3%A3o%2C%20aditivo%2C%20reequil%C3%ADbrio%20ou%20atraso%29%20e%20preciso%20de%20an%C3%A1lise%20inicial.",
+          "stage": "talk",
+          "commitment": "medium",
+          "current_label": "Descrever o contrato pelo WhatsApp",
+          "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
+          "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "whatsapp_click"
+          ]
+        },
+        {
           "cta_id": "",
           "position": "",
           "href": "#captura-contrato",
@@ -8571,6 +8976,36 @@
           "current_label": "09 Registrar o evento",
           "useful_next_state": "Leva ao formulário que registra o contexto mínimo e só confirma depois da persistência.",
           "actual_receipt": "lead_id ou receipt_id persistido antes da confirmação",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "/contratar/diagnostico-de-contrato-publico/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
+          "field_purpose": "not_applicable",
+          "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
+          "event_semantics": [
+            "no_direct_event_declared"
+          ]
+        },
+        {
+          "cta_id": "",
+          "position": "",
+          "href": "/contratar/calculo-de-reajuste/",
+          "stage": "compare",
+          "commitment": "low",
+          "current_label": "Contratar",
+          "useful_next_state": "Abre o destino declarado por “Contratar” para continuar a decisão.",
+          "actual_receipt": "Destino renderizado; esta ação isolada não emite receipt.",
           "field_purpose": "not_applicable",
           "boundary": "Compartilhe referências técnicas não sigilosas por e-mail ou WhatsApp. Para documentos confidenciais, combinamos uma forma reservada de envio.",
           "event_semantics": [
@@ -8598,7 +9033,7 @@
           "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Sou%20de%20um%20%C3%B3rg%C3%A3o%20p%C3%BAblico%20planejando%20a%20contrata%C3%A7%C3%A3o%20de%20uma%20obra%20e%20quero%20estruturar%20escopo%2C%20or%C3%A7amento%20e%20crit%C3%A9rios%20de%20medi%C3%A7%C3%A3o.",
           "stage": "talk",
           "commitment": "medium",
-          "current_label": "Descrever pelo WhatsApp",
+          "current_label": "Falar pelo WhatsApp",
           "useful_next_state": "Abre uma conversa no WhatsApp com o contexto desta rota para continuar o enquadramento.",
           "actual_receipt": "Protocolo CFG-WA anexado no clique; não simula o receipt do formulário.",
           "field_purpose": "not_applicable",
@@ -8944,6 +9379,24 @@
       "nojs_degradation": "noscript_note"
     },
     {
+      "route": "/avaliacao-imoveis-urbanos/",
+      "form_id": "vc-form",
+      "form_class": "vc-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/avaliacao-imoveis-urbanos/",
+      "form_id": "vc-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
       "route": "/avaliacao-imoveis-urbanos/inferencia/",
       "form_id": "model-form",
       "form_class": "",
@@ -8963,6 +9416,15 @@
     },
     {
       "route": "/conteudos/calculadora-de-tijolos-por-m2/",
+      "form_id": "",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "",
+      "method": "get",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/conteudos/fossa-septica-sumidouro-dimensionamento/",
       "form_id": "",
       "form_class": "",
       "kind": "tool_form",
@@ -8995,6 +9457,366 @@
       "kind": "tool_form",
       "action": "",
       "method": "get",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/calculo-de-reajuste/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/calculo-de-reajuste/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/compatibilizacao-de-pavimento/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/compatibilizacao-de-pavimento/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/diagnostico-de-contrato-publico/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/diagnostico-de-contrato-publico/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-aditivo/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-aditivo/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-medicao/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-medicao/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-prazo/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-prazo/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-reequilibrio/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/dossie-de-reequilibrio/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/estudo-inicial-de-projeto/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/estudo-inicial-de-projeto/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/exigencia-dos-bombeiros/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/exigencia-dos-bombeiros/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/laudo-tecnico-edificacao/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/laudo-tecnico-edificacao/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/parecer-sobre-laudo/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/parecer-sobre-laudo/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/plano-de-reforma/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/plano-de-reforma/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/projeto-de-infraestrutura/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/projeto-de-infraestrutura/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/quantitativos-de-um-grupo/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/quantitativos-de-um-grupo/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/quesitos-para-pericia/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/quesitos-para-pericia/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/relatorios-de-licitacoes/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/relatorios-de-licitacoes/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/resposta-a-notificacao/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/resposta-a-notificacao/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/revisao-de-uma-disciplina/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/revisao-de-uma-disciplina/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/revisao-do-pgr-da-obra/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/revisao-do-pgr-da-obra/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/visita-tecnica-condominio/",
+      "form_id": "ct-form",
+      "form_class": "ct-form",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-checkout",
+      "method": "post",
+      "nojs_degradation": "noscript_note"
+    },
+    {
+      "route": "/contratar/visita-tecnica-condominio/",
+      "form_id": "ct-support-form",
+      "form_class": "",
+      "kind": "tool_form",
+      "action": "/api/web/project-orders?op=service-support",
+      "method": "post",
       "nojs_degradation": "noscript_note"
     },
     {

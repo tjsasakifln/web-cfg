@@ -54,7 +54,7 @@ REUSED = [
         "origin": "Retrato do responsável técnico (Engº Tiago Sasaki); recorte «sem fundo» do master PNG; AVIF derivado do PNG (docs/campaigns/2026-09-08-comunicacao-publica-comercial.md). Commit inicial 2477b111b.",
         "license": "não documentada (direito de imagem/autor da foto sem arquivo de consentimento no repositório; é o responsável técnico da empresa)",
         "veracity": "real autorizada",
-        "pages": ["/", "/especialista/tiago-jun-sasaki/"],
+        "pages": ["/especialista/tiago-jun-sasaki/"],
         "editable_source": "assets/tiago-sasaki-foto-v11-sem-fundo.png (1080x1350, master raster)",
         "exported_version": "v11 · 560x700",
     },

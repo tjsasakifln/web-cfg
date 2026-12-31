@@ -166,13 +166,13 @@ def test_contact_block_leads_with_the_expected_channel_and_keeps_alternatives() 
         block = re.search(r'<div class="contact-primary">[\s\S]*?</div>', document).group(0)
         primary = re.findall(r'<a\b[^>]*class="button button-primary"[^>]*>([^<]*)</a>', block)
         offer = route == "avaliacao-imoveis-urbanos"
-        assert primary == ["Confirmar agenda pelo WhatsApp" if offer else "Preencher a solicitação"], route
+        assert primary == ["Tirar dúvidas pelo WhatsApp" if offer else "Preencher a solicitação"], route
         first = re.search(r'<a\b[^>]*class="button button-primary"[^>]*>', block).group(0)
         form = re.search(r'<a\b[^>]*-contact-calm[^>]*>', block).group(0)
         assert 'href="/#contato"' in form, route
         assert ('href="https://wa.me/' in first) if offer else first == form, route
         whatsapp = re.search(r'<a\b[^>]*href="https://wa\.me/[^>]*>([^<]*)</a>', block)
-        label = "Confirmar agenda pelo WhatsApp" if offer else "Conversar pelo WhatsApp"
+        label = "Tirar dúvidas pelo WhatsApp" if offer else "Conversar pelo WhatsApp"
         assert whatsapp and whatsapp.group(1) == label, route
         assert ("button" in whatsapp.group(0).split("href")[0]) is offer, route
         # One contextual form CTA per contact section, not a duplicate note.

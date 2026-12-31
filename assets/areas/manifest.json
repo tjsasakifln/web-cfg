@@ -1,0 +1,218 @@
+{
+  "schema": "confenge.home-areas-images/1.0",
+  "gerado_em": "2026-12-29",
+  "origem": "Google Flow, conta da CONFENGE; ampliação 2K oficial",
+  "natureza": "imagem ilustrativa, não representa obra nem cliente da CONFENGE",
+  "uso": [
+    "/"
+  ],
+  "pessoas_identificaveis": false,
+  "marcas": false,
+  "regua": [
+    "regua.avif",
+    "regua.webp",
+    "regua-celular.avif",
+    "regua-celular.webp"
+  ],
+  "imagens": [
+    {
+      "area": "pontes",
+      "conferencia_tecnica": "Viaduto de vigas sobre pilares altos de seção retangular, com travessas e aparelhos de apoio.",
+      "google_flow_media_id": "93798a1b-69c6-46d0-bbf3-2ec9c845b080",
+      "arquivos": [
+        "pontes-1120.avif",
+        "pontes-1120.webp",
+        "pontes-480.avif",
+        "pontes-720.avif",
+        "pontes-720.webp"
+      ]
+    },
+    {
+      "area": "fundacoes",
+      "conferencia_tecnica": "Sapatas isoladas com malha inferior sobre lastro, espaçadores, formas travadas e arranques de pilar; contenção de concreto ao fundo.",
+      "google_flow_media_id": "8fe2ee00-b094-45c1-83f9-ff7b991e47a3",
+      "arquivos": [
+        "fundacoes-1120.avif",
+        "fundacoes-1120.webp",
+        "fundacoes-720.avif",
+        "fundacoes-720.webp"
+      ]
+    },
+    {
+      "area": "concreto",
+      "conferencia_tecnica": "Pórtico regular de pilares, vigas e lajes, com guarda-corpo em todas as bordas, inclusive na cobertura.",
+      "google_flow_media_id": "319bb4b8-09cf-4a1a-902e-3ecaa0a8234c",
+      "arquivos": [
+        "concreto-1120.avif",
+        "concreto-1120.webp",
+        "concreto-720.avif",
+        "concreto-720.webp"
+      ]
+    },
+    {
+      "area": "metalicas",
+      "conferencia_tecnica": "Pórticos de alma cheia com mísula, ligação de cumeeira parafusada, terças e contraventamento em X.",
+      "google_flow_media_id": "3d841285-eabf-404a-9ada-623efe12b798",
+      "arquivos": [
+        "metalicas-1120.avif",
+        "metalicas-1120.webp",
+        "metalicas-720.avif",
+        "metalicas-720.webp"
+      ]
+    },
+    {
+      "area": "madeira",
+      "conferencia_tecnica": "Arcos de madeira laminada colada com base metálica parafusada sobre bloco de concreto, tirantes e terças.",
+      "google_flow_media_id": "93abbf4b-e6d9-4dfd-be05-99b603aac23d",
+      "arquivos": [
+        "madeira-1120.avif",
+        "madeira-1120.webp",
+        "madeira-720.avif",
+        "madeira-720.webp"
+      ]
+    },
+    {
+      "area": "reforco",
+      "conferencia_tecnica": "Pilar com superfície apicoada e armadura complementar envolvente para encamisamento; escoras sob a viga vizinha.",
+      "google_flow_media_id": "94fe34f5-fcda-429c-9b52-2e0bb0ca9831",
+      "arquivos": [
+        "reforco-1120.avif",
+        "reforco-1120.webp",
+        "reforco-720.avif",
+        "reforco-720.webp"
+      ]
+    },
+    {
+      "area": "instalacoes",
+      "conferencia_tecnica": "Incêndio em vermelho e água em verde, em conjuntos separados; bomba principal, reserva e de pressurização no incêndio; quadro elétrico.",
+      "google_flow_media_id": "d0d88036-2a88-4f5e-a63e-b50f79065ce0",
+      "arquivos": [
+        "instalacoes-1120.avif",
+        "instalacoes-1120.webp",
+        "instalacoes-720.avif",
+        "instalacoes-720.webp"
+      ]
+    },
+    {
+      "area": "pavimentacao",
+      "conferencia_tecnica": "Corte com duas camadas asfálticas, camadas granulares e subleito em ordem correta.",
+      "google_flow_media_id": "652c3c49-8780-4275-9c41-c99c72bed8fb",
+      "arquivos": [
+        "pavimentacao-1120.avif",
+        "pavimentacao-1120.webp",
+        "pavimentacao-720.avif",
+        "pavimentacao-720.webp"
+      ]
+    },
+    {
+      "area": "drenagem",
+      "conferencia_tecnica": "Bueiro celular duplo com testa, alas, laje de saída e enrocamento.",
+      "google_flow_media_id": "4cf41848-1b16-4603-ae53-b11c15d71838",
+      "arquivos": [
+        "drenagem-1120.avif",
+        "drenagem-1120.webp",
+        "drenagem-720.avif",
+        "drenagem-720.webp"
+      ]
+    },
+    {
+      "area": "sinalizacao",
+      "conferencia_tecnica": "Curva à direita com linhas de bordo e de eixo, placa de advertência, marcadores de alinhamento e defensa no lado externo.",
+      "google_flow_media_id": "2615f878-d6b6-4f4b-9802-382661f4c8aa",
+      "arquivos": [
+        "sinalizacao-1120.avif",
+        "sinalizacao-1120.webp",
+        "sinalizacao-720.avif",
+        "sinalizacao-720.webp"
+      ]
+    },
+    {
+      "area": "aeroportos",
+      "conferencia_tecnica": "Pátio de concreto com aeronave turboélice sem marca, linha amarela de táxi e pista de táxi asfaltada. Sem cabeceira de pista na foto.",
+      "google_flow_media_id": "5a7784ff-ccc9-4f76-a14d-c69335a4c8f9",
+      "arquivos": [
+        "aeroportos-1120.avif",
+        "aeroportos-1120.webp",
+        "aeroportos-720.avif",
+        "aeroportos-720.webp"
+      ]
+    },
+    {
+      "area": "orcamento",
+      "conferencia_tecnica": "Modelo de estrutura e instalações por cor. Recorte da foto; nomes de programa e barra do sistema desfocados.",
+      "google_flow_media_id": "fc78bd5b-e037-4bf6-a219-5aaf06958227",
+      "arquivos": [
+        "orcamento-1120.avif",
+        "orcamento-1120.webp",
+        "orcamento-720.avif",
+        "orcamento-720.webp"
+      ]
+    },
+    {
+      "area": "inspecao",
+      "conferencia_tecnica": "Fissura inclinada a partir do canto inferior da janela, com medidor de abertura de plástico sobre ela. Medidor sem valores numéricos.",
+      "google_flow_media_id": "fec6d7f6-0478-4fda-8ff3-80dd85e691ab",
+      "arquivos": [
+        "inspecao-1120.avif",
+        "inspecao-1120.webp",
+        "inspecao-720.avif",
+        "inspecao-720.webp"
+      ]
+    },
+    {
+      "area": "pericia",
+      "conferencia_tecnica": "Laudo com registro fotográfico e planta, lupa e trena. Texto ilegível de propósito.",
+      "google_flow_media_id": "4286236e-c082-4622-a298-38c9d2eb71e4",
+      "arquivos": [
+        "pericia-1120.avif",
+        "pericia-1120.webp",
+        "pericia-720.avif",
+        "pericia-720.webp"
+      ]
+    },
+    {
+      "area": "avaliacao",
+      "conferencia_tecnica": "Bairro com imóveis de tipos variados e terreno vago. Lugar fictício.",
+      "google_flow_media_id": "e8eb7ae7-7c3e-4f3f-a8eb-703ceab8bece",
+      "arquivos": [
+        "avaliacao-1120.avif",
+        "avaliacao-1120.webp",
+        "avaliacao-720.avif",
+        "avaliacao-720.webp"
+      ]
+    },
+    {
+      "area": "sst",
+      "conferencia_tecnica": "Guarda-corpo com travessão superior, intermediário, rodapé e tela; pessoa de costas, não identificável.",
+      "google_flow_media_id": "7d1a833d-e475-4b06-bffd-f2591834d11c",
+      "arquivos": [
+        "sst-1120.avif",
+        "sst-1120.webp",
+        "sst-720.avif",
+        "sst-720.webp"
+      ]
+    },
+    {
+      "area": "contratos-publicos",
+      "conferencia_tecnica": "Uniformes, caixas, mobiliário escolar e furgão sem marca legível: fornecimento de qualquer setor.",
+      "google_flow_media_id": "f8c88c95-de73-4dc4-87b9-9271a1b817a0",
+      "arquivos": [
+        "contratos-publicos-1120.avif",
+        "contratos-publicos-1120.webp",
+        "contratos-publicos-720.avif",
+        "contratos-publicos-720.webp"
+      ]
+    },
+    {
+      "area": "inteligencia",
+      "conferencia_tecnica": "Gráficos sem valores nem mapa, para não sugerir dado real.",
+      "google_flow_media_id": "7663ab82-eeb9-4b03-9f17-41da6ae08792",
+      "arquivos": [
+        "inteligencia-1120.avif",
+        "inteligencia-1120.webp",
+        "inteligencia-720.avif",
+        "inteligencia-720.webp"
+      ]
+    }
+  ]
+}

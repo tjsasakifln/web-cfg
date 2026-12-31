@@ -64,7 +64,7 @@ test("review keeps educational references separate from the contracted scope", (
 
 test("proposal path supports live channels and controlled documents", () => {
   const main = mainOf(pages.landing);
-  assert.match(main, /Solicitar proposta de revisão técnica/);
+  assert.match(main, /Solicitar revisão do meu projeto/);
   assert.equal((pages.landing.match(/data-fallback-channel=/g) || []).length, 3);
   assert.match(main, /https:\/\/wa\.me\/5548988344559/);
   assert.match(main, /mailto:tiago\.sasaki@confenge\.com\.br/);

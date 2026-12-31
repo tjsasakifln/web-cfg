@@ -1,0 +1,35 @@
+{
+  "schema": "confenge.route-public-price/1.0",
+  "offer_id": "engineering_software_diagnostic_prototype",
+  "nucleus_id": "building_engineering_documentation",
+  "route": "/servicos/software-sob-medida-engenharia/",
+  "anchor": "#diagnostico",
+  "price_gate_state": "PUBLICATION_AUTHORIZED",
+  "capabilities": [
+    "manual_proposal",
+    "public_display"
+  ],
+  "public_display_authorized": true,
+  "checkout_authorized": false,
+  "buyable": false,
+  "margin_validated": false,
+  "founder_decision": {
+    "decision_id": "FD-20261229-SOFTWARE-DIAGNOSTICO-PRECO",
+    "decided_at": "2026-12-29",
+    "quote_pt_br": "Publicar R$ 990",
+    "record": "docs/campaigns/2026-12-29-software-sob-medida-exposicao.md"
+  },
+  "published_price": {
+    "label_pt_br": "R$ 990",
+    "amount_cents": 99000,
+    "currency": "BRL",
+    "unit_base_pt_br": "Diagnóstico com protótipo de uma tarefa: mapa da rotina, protótipo de uma etapa com arquivos do cliente e proposta para o restante.",
+    "excludes_pt_br": [
+      "desenvolvimento do software completo, com preço e prazo na proposta"
+    ]
+  },
+  "display_surfaces": [
+    "/servicos/software-sob-medida-engenharia/"
+  ],
+  "rollback": "Remover o parágrafo es-price de #diagnostico, marcar public_display_authorized=false aqui, devolver a família ao perfil commercial_content e rodar npm run validate:seo."
+}

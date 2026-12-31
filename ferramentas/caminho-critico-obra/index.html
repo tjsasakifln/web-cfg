@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/tool-showcase/showcase.css"/>
 <link rel="stylesheet" href="/assets/engineering-software.css"/>
 <script type="module" src="/assets/tool-showcase/showcase.mjs"></script>
+<link rel="expect" href="#tool-hero" blocking="render"/>
 <!-- /tool-showcase:head -->
 </head><body>
 <a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
@@ -68,7 +69,7 @@
 <!-- BEGIN NAV DISCOVERY --><nav class="nav-discovery-region" aria-label="Acesso direto"><div class="nav-discovery" data-nav-discovery="true"><div class="container nav-discovery__inner"><div class="nav-discovery__shortcuts"><span class="nav-discovery__label">Acesso direto</span><a href="/cad/" data-cta-position="header_shortcut" data-cta-id="nav-header_shortcut-cad" data-event-name="cta_click" data-navigation-link="true">Editor DWG</a><a href="/bim/" data-cta-position="header_shortcut" data-cta-id="nav-header_shortcut-bim" data-event-name="cta_click" data-navigation-link="true">BIM e IFC</a><a href="/projetos-prontos/" data-cta-position="header_shortcut" data-cta-id="nav-header_shortcut-projetos-prontos" data-event-name="cta_click" data-navigation-link="true">Projetos prontos</a><a href="/ferramentas/radar-mercado-publico/" data-cta-position="header_shortcut" data-cta-id="nav-header_shortcut-radar" data-event-name="cta_click" data-navigation-link="true">Radar público</a></div><a class="nav-discovery__company" href="/empresa/" data-cta-position="header_utility" data-cta-id="nav-header_utility-empresa" data-event-name="cta_click" data-navigation-link="true">A CONFENGE</a></div></div></nav><!-- END NAV DISCOVERY -->
 <main id="conteudo">
 <nav class="breadcrumbs container" aria-label="Caminho da página"><ol><li><a href="/">Início</a></li><li><a href="/ferramentas/">Ferramentas</a></li><li aria-current="page">Caminho crítico da obra</li></ol></nav>
-<header class="tool-page-hero"><div class="container tool-shell">
+<header class="tool-page-hero" id="tool-hero"><div class="container tool-shell">
 <p class="eyebrow">Planejamento de obras</p>
 <h1>Calculadora de caminho crítico da obra (CPM)</h1>
 <p class="content-lead" data-tool-job>Descubra quais serviços determinam a data de entrega. Cole as atividades da sua planilha para calcular o prazo e a folga de cada frente.</p>
@@ -125,7 +126,7 @@ E;Entrega;0;D</textarea></div>
 <p>Converse com a CONFENGE sobre as atividades afetadas, os registros da obra e a análise do cronograma. Em contrato público, veja como a CONFENGE <a class="text-link" href="/atrasos-prorrogacao-obras-publicas/" data-cta-id="tool-service-caminho-critico-obra" data-asset-id="caminho-critico-obra" data-asset-family="tool" data-route-family="ferramentas" data-cta-position="tool_contact">analisa atrasos e prorrogações com o caminho crítico e o registro contemporâneo</a>.</p>
 <a href="https://wa.me/5548988344559?text=Quero%20conversar%20sobre%20o%20cronograma%20da%20obra." data-tool-to-whatsapp data-journey="contrato" data-cta-position="tool_contact" data-cta-channel="whatsapp" target="_blank" rel="noopener">Conversar sobre o cronograma pelo WhatsApp</a></div>
 </div><!-- tool-showcase:share -->
-<aside class="container tool-software-note" aria-label="Software sob encomenda"><p>Atualiza cronogramas de obra toda semana e quer o caminho crítico ligado às suas medições? <a href="/servicos/software-sob-medida-engenharia/" data-navigation-link="true" data-event-name="cta_click" data-cta-id="tool-caminho-critico-obra-engineering-software" data-cta-position="related_resources">Conhecer o desenvolvimento sob encomenda</a>.</p></aside>
+<aside class="container tool-software-note" aria-label="Software sob encomenda"><p class="tool-software-note__offer">Criamos softwares de engenharia sob encomenda</p><p>Atualiza cronogramas de obra toda semana e quer o caminho crítico ligado às suas medições? <a href="/servicos/software-sob-medida-engenharia/" data-offer-exposure data-navigation-link="true" data-event-name="cta_click" data-cta-id="tool-caminho-critico-obra-engineering-software" data-cta-position="related_resources">Ver o que podemos criar</a></p></aside>
 <section class="tool-share container" aria-labelledby="tool-share-title" data-tool-share data-share-title="Caminho crítico da obra">
 <h2 id="tool-share-title">Compartilhe esta ferramenta</h2>
 <p>Envie o link da ferramenta para um colega. O link não leva os dados do seu trabalho.</p>

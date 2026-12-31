@@ -4,14 +4,14 @@
   "nucleus_id": "property_valuation",
   "route": "/avaliacao-imoveis-urbanos/",
   "price_gate_state": "PUBLICATION_AUTHORIZED",
-  "capabilities": ["manual_proposal", "public_display"],
+  "capabilities": ["manual_proposal", "public_display", "online_checkout"],
   "public_display_authorized": true,
-  "checkout_authorized": false,
-  "buyable": false,
+  "checkout_authorized": true,
+  "buyable": true,
   "margin_validated": false,
   "founder_decision": {
-    "decision_id": "FD-20261223-AVALIACAO-IMOBILIARIA-PRECO",
-    "decided_at": "2026-12-23",
+    "decision_id": "FD-20261229-AVALIACAO-IMOBILIARIA-24H",
+    "decided_at": "2026-12-29",
     "record": "docs/seo/2026-12-10-avaliacao-imobiliaria.md"
   },
   "published_price": {
@@ -23,10 +23,15 @@
     "business_days": 10,
     "starts_at_pt_br": "O prazo começa na data de início confirmada, após o recebimento dos documentos necessários."
   },
+  "express_delivery": {
+    "amount_cents": 179800,
+    "hours": 24,
+    "starts_at_pt_br": "As 24 horas contam a partir da confirmação dos documentos completos e da vistoria realizada, quando ela for necessária."
+  },
   "contact": {
     "channel": "whatsapp",
-    "label_pt_br": "Confirmar agenda pelo WhatsApp",
-    "message_pt_br": "Olá, CONFENGE. Quero confirmar a agenda para avaliação de um imóvel urbano. Tipo de imóvel: ___. Município/UF: ___. Finalidade: ___. Vi a oferta em"
+    "label_pt_br": "Tirar dúvidas pelo WhatsApp",
+    "message_pt_br": "Olá, CONFENGE. Tenho uma dúvida sobre o laudo de avaliação de um imóvel urbano. Tipo de imóvel: ___. Município/UF: ___. Finalidade: ___. Vi a oferta em"
   },
-  "catalog_note": "O catálogo multivertical modela o serviço sem publicar preço ou prazo. Esta autorização vale somente para a exibição na rota indicada; não comprova margem, capacidade irrestrita ou checkout."
+  "catalog_note": "O catálogo multivertical modela o serviço sem publicar preço ou prazo. Esta autorização vale para a exibição e a compra online na rota indicada, pela oferta em urban-property-valuation-checkout.v1.json; não comprova margem nem capacidade irrestrita."
 }

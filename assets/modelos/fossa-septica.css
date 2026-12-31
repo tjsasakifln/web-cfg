@@ -1,0 +1,7 @@
+.septic-calc .wall-results li { grid-row: span 3; }
+.septic-calc select { width: 100%; min-height: 48px; box-sizing: border-box; font: inherit; }
+.septic-memory { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .septic-calc .wall-results li { grid-row: auto; }
+  .septic-calc .wall-results .wall-parts { grid-column: 1 / -1; }
+}

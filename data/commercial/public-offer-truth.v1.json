@@ -202,10 +202,10 @@
         "defesa-margem-contratos-publicos"
       ],
       "frozen": false,
-      "commercial_mode": "PILOT_NOT_BUYABLE",
+      "commercial_mode": "DIRECT_ORDER",
       "public_state": "VALIDATE",
       "buyable": false,
-      "buyable_note": "Preço-piloto do registro. Não há compra imediata; o envio abre análise de aderência e capacidade.",
+      "buyable_note": "O checkout do catálogo continua fechado. A contratação direta acontece em /contratar/diagnostico-de-contrato-publico/, com o preço do registro, autorizada pelo fundador em 30/12/2026.",
       "page_publishes_price": true,
       "page_price_as": "pilot",
       "jsonld_offer_price": false,

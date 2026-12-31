@@ -71,6 +71,7 @@ GUIDES = [
     },
     {
         "slug": "georreferenciamento-de-imovel",
+        "modified": "2026-12-28",
         "bridge": "projetos-infraestrutura",
         "theme": "Geoprocessamento",
         "stage": "antes",
@@ -89,7 +90,7 @@ GUIDES = [
 </section>
 <section id="rural">
 <h2>Imóvel rural: exigência da Lei 10.267/2001</h2>
-<p>A Lei 10.267/2001 alterou a Lei de Registros Públicos para exigir, nos casos de desmembramento, parcelamento, remembramento e transferência de imóveis rurais, a identificação do imóvel por memorial descritivo georreferenciado, com a precisão posicional fixada pelo INCRA. A exigência foi implantada de forma escalonada pela área do imóvel, em prazos definidos por decreto. O memorial precisa ser certificado pelo INCRA, pelo SIGEF, antes do registro em cartório.</p>
+<p>A Lei 10.267/2001 alterou a Lei de Registros Públicos para exigir, nos casos de desmembramento, parcelamento, remembramento e transferência de imóveis rurais, a identificação do imóvel por memorial descritivo georreferenciado, com a precisão posicional fixada pelo INCRA. A exigência foi implantada de forma escalonada pela área do imóvel, em prazos definidos por decreto. O <a href="https://www.planalto.gov.br/ccivil_03/decreto/2002/d4449.htm">Decreto 4.449/2002</a>, na redação de 2025, adiou a exigência no cartório para 21 de outubro de 2029, mas uma <a href="https://www.irib.org.br/justica-federal-reestabelece-obrigatoriedade-de-certificacao-georreferenciada-pelo-incra/">liminar de maio de 2026</a> suspendeu o adiamento para as áreas maiores cujo prazo antigo já tinha vencido. Em ação judicial, a regra é outra: veja o quadro no guia de <a href="/conteudos/usucapiao-planta-e-memorial-descritivo/">planta e memorial para usucapião</a>. O memorial precisa ser certificado pelo INCRA, pelo SIGEF, antes do registro em cartório.</p>
 </section>
 <section id="processo">
 <h2>Como é feito</h2>
@@ -416,9 +417,10 @@ GUIDES = [
         "bridge": "projetos-infraestrutura",
         "theme": "Terraplenagem",
         "stage": "antes",
-        "title": "Declividade do terreno: como calcular em % e em graus",
+        "title": "Declividade do terreno: fórmula e cálculo em % e em graus",
+        "search_title": "Declividade do terreno: fórmula e cálculo em % e em graus",
         "h1": "Como calcular a declividade do terreno em porcentagem e em graus",
-        "description": "Calcule a declividade: desnível dividido pela distância horizontal. Veja a conversão para graus, exemplos de rampa, esgoto e lote, e os limites da NBR 9050 e da Lei 6.766.",
+        "description": "A fórmula da declividade do terreno com exemplo resolvido, a tabela de % para graus e os limites para rampa, esgoto e parcelamento do solo.",
         "image": "/assets/og-confenge.jpg",
         "image_alt": "CONFENGE: guia de cálculo de declividade",
         "search": "declividade como calcular porcentagem graus terreno inclinação rampa nbr 9050 8,33% esgoto 1% 2% lei 6766 30% declividade de lote converter graus em porcentagem",

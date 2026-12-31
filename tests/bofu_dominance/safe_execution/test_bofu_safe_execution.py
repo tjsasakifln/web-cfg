@@ -465,6 +465,8 @@ def test_existing_css_js_only():
         # ad-hoc stylesheet", not the file path.
         assert all(
             h.startswith("/styles.css") or h.startswith("/styles-") or h.startswith("/assets/editorial")
+            # 2026-12-30: first-party sheet of the fixed-price band and of /contratar/.
+            or h == "/assets/contratar.css"
             for h in hrefs
         ), f"{slug} unexpected stylesheet {hrefs}"
         scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html, flags=re.I)

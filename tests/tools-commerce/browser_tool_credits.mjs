@@ -787,9 +787,12 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   assert.ok(!JSON.stringify(attempts[0]).includes('dado privado'));
   await page.waitForFunction(() => document.querySelector('.tool-credits__export-notice')?.textContent.includes('Baixar comprovante'));
   assert.match(await page.$eval('.tool-credits__export-notice', notice => notice.textContent), /Indique um colega e ganhe 1 crédito/);
+  assert.match(await page.$eval('.tool-credits__invite', invite => invite.textContent), /conta nova já vem com 2 exportações grátis por mês.*Você recebe 1 crédito quando ela confirmar o e-mail e fizer a primeira exportação, mesmo grátis\. Até 5 por mês/);
+  assert.deepEqual(await page.$$eval('.tool-credits__invite button', buttons => buttons.map(button => button.textContent)),
+    ['Enviar pelo WhatsApp', 'Copiar meu link', 'Ver regras e outras opções']);
   assert.equal(await page.$('dialog[open]'), null, 'successful export must not open a referral popup');
   assert.ok(await page.$eval('.tool-credits__export-notice', node => parseFloat(getComputedStyle(node).borderTopLeftRadius) > 0));
-  await activateVisibleControl(page, '.tool-credits__export-notice button:nth-of-type(2)');
+  await activateVisibleControl(page, '.tool-credits__invite-rules');
   await page.waitForSelector('dialog[open] #tool-credits-referral');
   assert.match(await page.$eval('dialog[open] #tool-credits-referral', section => section.textContent), /primeira exportação, mesmo de cortesia/);
   assert.equal(await page.$eval('dialog[open] #tool-credits-referral input', input => input.value),
@@ -869,10 +872,18 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   await activateVisibleControl(resumePage,'dialog[open] .tool-credits__packs button');
   await resumePage.waitForSelector('dialog[open] textarea');
   assert.equal(await resumePage.evaluate(()=>window.resumeDelivered),1,'starting payment cannot export');
+  // Closing the window keeps the purchase: the same code returns, without a second order.
+  const ordersBeforeClosing = orderRequests.length;
+  await resumePage.evaluate(()=>document.querySelector('dialog[open]').close());
+  await resumePage.evaluate(()=>window.resumeWallet.open());
+  await resumePage.waitForSelector('dialog[open] .tool-credits__payment textarea');
+  assert.match(await resumePage.$eval('dialog[open]',node=>node.textContent),/pagamento em andamento/);
+  assert.equal(orderRequests.length,ordersBeforeClosing);
   fixtureAccount = {...fixtureAccount,paid:1};
   fixtureExportRequiresCredits = false;
   fixtureMayConfirm = true;
-  await resumePage.evaluate(()=>[...document.querySelectorAll('dialog[open] button')].find(node=>node.textContent==='Atualizar pagamento').click());
+  // Back from the bank with the window closed: the confirmation comes to the visitor.
+  await resumePage.evaluate(()=>{document.querySelector('dialog[open]').close();document.dispatchEvent(new Event('visibilitychange'));});
   await resumePage.waitForSelector('dialog[open] [data-resume-export]:not([disabled])');
   assert.equal(attempts.length,beforeCreditExport+1,'confirmed payment cannot debit or export automatically');
   assert.equal(await resumePage.evaluate(()=>window.resumeDelivered),1);
@@ -933,6 +944,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   assert.equal(attempts.length,beforeHybrid+1);
   assert.equal(await hybridPage.evaluate(()=>window.hybridDelivered),0);
   assert.equal(attempts.at(-1).authorization,'fixture-confirmation-1');
+  assert.equal(await hybridPage.evaluate(()=>window.hybridConfirmations.length),0,'the labelled resume click is the consent for that same kind of credit');
   await hybridPage.evaluate(async()=>window.hybridWallet.deliverLocal(window.hybridResult));
   assert.equal(attempts.length,beforeHybrid+1,'declining a changed paid source cannot debit');
   await hybridPage.evaluate(async()=>{window.acceptPaid=true;await window.hybridWallet.deliverLocal(window.hybridResult);});
@@ -941,7 +953,7 @@ async function openAndSignIn(page, { referral = false, shared = false } = {}) {
   assert.deepEqual(attempts[beforeHybrid].payload,attempts[beforeHybrid+1].payload);
   assert.equal(attempts[beforeHybrid].requestId,attempts[beforeHybrid+1].requestId);
   assert.equal(attempts.at(-1).authorization,'fixture-confirmation-3');
-  assert.equal(await hybridPage.evaluate(()=>window.hybridConfirmations.length),3);
+  assert.equal(await hybridPage.evaluate(()=>window.hybridConfirmations.length),2,'a different kind of credit is always confirmed');
   await hybridPage.close();fixtureHybrid=null;fixtureAccount=savedFixture;toolCreditsConfig=savedConfig;
 
   const selectionPage = await browser.newPage();

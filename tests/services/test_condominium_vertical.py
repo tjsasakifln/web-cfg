@@ -122,7 +122,7 @@ def test_central_route_has_search_sharing_and_valid_structured_data():
 def test_central_route_preserves_scope_coverage_and_contact_context():
     document = read(HUB)
     required = (
-        "Grande Florianópolis",
+        "Atendimento em todo o Brasil",
         "A conversa inicial e a leitura documental podem ocorrer a distância",
         "disponibilidade de visita",
         "no local do cliente, mediante agendamento",
@@ -189,7 +189,7 @@ def test_specialist_pages_answer_purchase_questions_without_losing_general_buyer
     assistance = read(ASSISTANCE)
     for phrase in (
         "condomínios, proprietários, empresas, construtoras",
-        "Como os honorários são definidos?",
+        "Quanto custa uma inspeção predial ou um laudo técnico?",
         "A visita é sempre necessária?",
         "sem abandono depois do diagnóstico",
         "Fotografias localizam e registram sinais",

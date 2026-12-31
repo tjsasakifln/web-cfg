@@ -163,10 +163,10 @@ function aggregateEvents(events, opts) {
     if (name === "tool_workflow_step") {
       const admitted = admitEvent(ev);
       if (!admitted.ok) continue;
-      const { tool_id, step, entry, device, format, input, size_band, duration_band } = admitted.event.props;
-      const key = [day, tool_id, step, entry, device, format, input, size_band, duration_band].join("|");
+      const { tool_id, step, entry, device, format, input, size_band, duration_band, failure_reason } = admitted.event.props;
+      const key = [day, tool_id, step, entry, device, format, input, size_band, duration_band, failure_reason].join("|");
       if (!toolWorkflow.has(key)) {
-        toolWorkflow.set(key, { day, tool_id, step, entry, device, format, input, size_band, duration_band, count: 0 });
+        toolWorkflow.set(key, { day, tool_id, step, entry, device, format, input, size_band, duration_band, ...(failure_reason ? { failure_reason } : {}), count: 0 });
       }
       toolWorkflow.get(key).count += 1;
     }

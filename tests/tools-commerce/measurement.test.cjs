@@ -164,3 +164,38 @@ test('the generators named in the funnel emit usage events without visitor conte
     assert.match(sender[1].replace(/\s/g, ''), new RegExp(`^tool:['"]${tool}['"](,model_id:model\\.slug)?$`), path);
   }
 });
+
+test('the CAD steps carry a finite reason, and every mirror agrees on it', () => {
+  const workflow = contract.getRegistry().events.tool_workflow_step.property_allowlist;
+  const producer = read('assets/js/aec-tool-metrics.mjs');
+  const reasons = [...producer.match(/FAILURE_REASONS = Object\.freeze\(\[([^\]]+)/)[1].matchAll(/'([a-z_]+)'/g)].map(match => match[1]);
+  assert.deepEqual(workflow.failure_reason, reasons);
+  const client = read('js/modules/analytics.js');
+  const mirror = client.slice(client.indexOf('TOOL_WORKFLOW_PROPERTIES = {'), client.indexOf('TOOL_COMMERCE_PROPERTIES = {'));
+  for (const [key, values] of Object.entries(workflow)) {
+    const listed = [...mirror.match(new RegExp(`\\b${key}: \\[([^\\]]+)`))[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(listed, values, key);
+  }
+  // Every reason the editor can raise is one the collector admits.
+  const raised = [...(read('cad/host-protocol.mjs') + read('cad/editor.js'))
+    .matchAll(/(?:drawingError\(|reason: |reason \|\|=? |step = )'([a-z_]+)'/g)].map(match => match[1]);
+  assert.ok(raised.length > 10);
+  for (const reason of raised) assert.ok(reasons.includes(reason), reason);
+  const props = { tool_id: 'cad-editor', step: 'failed', entry: 'other', device: 'compact', format: 'dwg', input: 'file',
+    duration_band: 'under-30s', failure_reason: 'too_large' };
+  assert.equal(contract.admitEvent({ event: 'tool_workflow_step', props }).ok, true);
+  assert.equal(contract.admitEvent({ event: 'tool_workflow_step', props: (({ failure_reason, ...rest }) => ({ ...rest, step: 'left' }))(props) }).ok, true);
+  assert.equal(contract.admitEvent({ event: 'tool_workflow_step', props: { ...props, failure_reason: 'planta do cliente.dwg' } }).ok, false);
+});
+
+test('calculators without a lifecycle of their own are measured by the shared page module', () => {
+  const module = read('assets/tool-showcase/showcase.mjs');
+  const slugs = [...module.match(/LIFECYCLE_BY_PAGE = new Set\(\[([^\]]+)/)[1].matchAll(/'([a-z0-9-]+)'/g)].map(match => match[1]);
+  assert.ok(slugs.length > 20);
+  for (const slug of slugs) {
+    const html = read(`ferramentas/${slug}/index.html`);
+    assert.match(html, /\/assets\/tool-showcase\/showcase\.mjs/, slug);
+    assert.doesNotMatch(html, /tool_start|bindToolLifecycle/, `${slug} would be counted twice`);
+    assert.equal(contract.admitEvent({ event: 'tool_start', props: { tool: slug } }).ok, true);
+  }
+});

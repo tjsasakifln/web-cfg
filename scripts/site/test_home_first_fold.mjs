@@ -128,6 +128,25 @@ const failures = [];
 const reports = [];
 const panelReports = [];
 function inspectPanel() {
+  // Régua de áreas: a gama inteira visível de uma vez, legível, tocável e com destino próprio.
+  const inspectAreas = (copy, overlap) => {
+    const found = [];
+    const links = [...document.querySelectorAll(".areas__regua a[data-area]")];
+    if (links.length < 18) found.push("areas_missing:" + links.length);
+    const ids = new Set(links.map((link) => link.dataset.ctaId));
+    if (ids.size !== links.length) found.push("areas_duplicate_cta");
+    for (const link of links) {
+      const box = link.getBoundingClientRect();
+      const label = link.innerText.trim();
+      if (!label || !link.getAttribute("href")?.startsWith("/") || link.dataset.eventName !== "cta_click") found.push("area_link_incomplete:" + link.dataset.area);
+      if (box.height < 44 || box.width < 44 || box.left < 0 || box.right > innerWidth + 1) found.push("area_target:" + link.dataset.area);
+      if (Number.parseFloat(getComputedStyle(link).fontSize) < 14) found.push("area_font:" + link.dataset.area);
+    }
+    const stage = document.querySelector(".areas__palco")?.getBoundingClientRect();
+    if (!stage || stage.height < 160) found.push("areas_stage_missing");
+    else if (overlap(copy, stage)) found.push("areas_stage_copy_overlap");
+    return found;
+  };
   const sheet = document.querySelector(".home-opening__sheet");
   const figure = sheet?.closest("figure");
   const portrait = document.querySelector(".home-company__portrait picture");
@@ -167,7 +186,11 @@ function inspectPanel() {
   if (Number.parseFloat(getComputedStyle(portrait).borderBottomWidth) !== 0) problems.push("portrait_bottom_border");
   const copy = document.querySelector(".home-opening__copy").getBoundingClientRect();
   const figureBox = figure.getBoundingClientRect();
-  if (innerWidth > 900 && copy.right > figureBox.left) problems.push("panel_copy_overlap");
+  // O painel de decisão fica numa faixa abaixo do texto: vale a sobreposição real, nos dois eixos.
+  const overlap = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
+    && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+  if (overlap(copy, figureBox)) problems.push("panel_copy_overlap");
+  problems.push(...inspectAreas(copy, overlap));
   return { ok: problems.length === 0, min_font_px: Math.min(...fonts), text_nodes: leaves.length, problems };
 }
 
@@ -541,6 +564,19 @@ try {
     panelReports.push({ width, ...panel });
     if (!panel.ok) failures.push(`HOME_PANEL ${width}: ${panel.problems.join(",")}`);
   }
+  // Trocar a área troca foto, título e destino juntos, e o uso manual pausa a troca automática.
+  await page.setViewport({ width: 1366, height: 768, deviceScaleFactor: 1 });
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "networkidle0" });
+  await page.click("[data-areas-proxima]");
+  const areaChange = await page.waitForFunction(() => {
+    const current = document.querySelector(".areas__regua [data-atual]");
+    const photo = document.querySelector("[data-areas-stage] > img");
+    const caption = document.querySelector("[data-areas-legenda]");
+    return current.dataset.area !== "pontes" && photo?.currentSrc.includes(`/${current.dataset.area}-`)
+      && caption.querySelector("strong").textContent === current.textContent && caption.href === current.href
+      && document.querySelector("[data-areas-alternar]").dataset.tocando === "false";
+  }, { timeout: 8000 }).then(() => true, () => false);
+  if (!areaChange) failures.push("HOME_AREAS next_area_did_not_update_photo_title_and_link");
   // Deliberate visual regressions must make the rendered gate fail.
   const smallText = await page.addStyleTag({ content: ".home-opening__sheet dd{font-size:8px!important}" });
   if (!(await page.evaluate(inspectPanel)).problems.includes("panel_text_below_16px_or_missing")) failures.push("PANEL_COUNTERPROOF small_text_did_not_fail");

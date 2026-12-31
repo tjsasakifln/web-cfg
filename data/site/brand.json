@@ -27,15 +27,15 @@
     "eyebrow": "Empresa de engenharia para necessidades públicas e privadas",
     "h1": "Projetos, laudos e revisão técnica.",
     "h1_html": "Projetos, laudos e <span>revisão técnica.</span>",
-    "subheadline": "A CONFENGE elabora e coordena projetos de estruturas, instalações e infraestrutura. Entregamos pranchas, laudos e planilhas com memória para você decidir o que contratar, corrigir ou executar.",
+    "subheadline": "A CONFENGE elabora e coordena projetos de edificações e infraestrutura, faz laudos e apoia quem vende ao governo, em qualquer setor. Você recebe pranchas, laudos e planilhas para decidir.",
     "cta_primary": "Solicitar proposta",
     "cta_secondary": "Ver serviços",
     "cta_secondary_wa": "Olá, CONFENGE. Quero conversar sobre um projeto ou serviço de engenharia e solicitar uma proposta.",
     "microcopy": "Projetos · Orçamento · Inspeção e perícia · Avaliação e SST · Obras públicas",
     "meta_title": "Projetos de engenharia, laudos e revisão técnica | CONFENGE",
-    "meta_description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços para obras públicas e privadas e vistorias na Grande Florianópolis.",
+    "meta_description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços e vistorias em todo o Brasil, para obras públicas e privadas.",
     "og_title": "Projetos de engenharia, laudos e revisão técnica | CONFENGE",
-    "og_description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços para obras públicas e privadas e vistorias na Grande Florianópolis."
+    "og_description": "Contrate projetos de engenharia, inspeções e laudos, revisão, compatibilização ou orçamento. Serviços e vistorias em todo o Brasil, para obras públicas e privadas."
   },
   "journeys": [
     {
@@ -190,9 +190,9 @@
       "services": {
         "label": "Obras públicas",
         "url": "/servicos-obras-publicas/",
-        "title": "Serviços para licitações e contratos de obras públicas",
-        "description": "Dossiês de medição e glosa, aditivo, atraso e reequilíbrio, leitura de edital e planejamento técnico da contratação para órgãos, em obras públicas.",
-        "h1": "Serviços para licitações e contratos de obras públicas",
+        "title": "Consultoria em licitações e contratos de obras",
+        "description": "Consultoria em licitações e contratos de obras públicas: edital, orçamento, proposta, medição e glosa, aditivo, atraso e reequilíbrio. Peça proposta.",
+        "h1": "Consultoria em licitações e contratos de obras públicas",
         "lead": "Antes da disputa, analisamos edital e orçamento para a sua empresa decidir se participa. Na execução, organizamos medições, prazos e impactos para sustentar a posição técnica no contrato.",
         "proof": "Preços e prazos publicados ficam nas ofertas. Nos demais casos, a proposta define o escopo. O trabalho tem responsabilidade técnica definida, ART quando aplicável e nota fiscal. Veja um dossiê demonstrativo sem cadastro.",
         "eyebrow": "Do edital à execução",

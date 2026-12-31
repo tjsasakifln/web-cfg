@@ -81,6 +81,17 @@ alegar atualização contínua, interesse comercial, autoria ou revisão humana.
 extra-cli continua dono dos fatos e da proveniência; Warmbly recebe o pedido e
 mantém ação, proposta e resultado. Não há campanha outbound autorizada.
 
+## Aplicação autorizada de 2026-12-29: licitações e contratos em qualquer setor
+
+O fundador autorizou apresentar, já na abertura da home, a inteligência de
+negócios e a consultoria em licitações e contratos públicos para empresas de
+qualquer setor (medicamentos, veículos, vestuário e outros), e não só de
+engenharia. A oferta é explicada em `/inteligencia/#vender-ao-governo` e usa a
+captura já existente nessa página. Não há taxonomia, preço, checkout, domínio
+ou jornada nova; `public_works_b2g` segue como vertical especializada em obras
+e o seu catálogo não muda. Atos privativos de advogado ficam com o advogado da
+empresa; a CONFENGE entrega o apoio técnico e documental.
+
 ## Amendment 2026-10-03 (current editorial application)
 
 The founder's Comunicação Institucional, Competência e Conversão decision
@@ -263,6 +274,10 @@ Priority is assessed with a shared model: `(demand × commercial relevance × re
 - Existing implementation role names may remain temporarily for compatibility but do not define architectural ownership.
 - The public runtime host for `confenge.com.br` is the nginx/Netcup VPS plane recorded in [RUNTIME-AUTHORITY.md](RUNTIME-AUTHORITY.md) (`confenge-nginx-node/v2`). Netlify is a leftover/preview plane, not production.
 - Navigation, footer, home, forms and rendered schema consume the public intent matrix for public and private engineering needs. Preserve the public-works specialization within that broader offer.
+
+## Aplicação autorizada em 2026-12-30: contratação direta
+
+A superfície pública passa a receber pedido, arquivo e pagamento de serviços com escopo, preço e prazo publicados, em `/contratar/`. O pagamento usa o fluxo do Mercado Pago já existente. O registro do pedido fica em `web-cfg` só para cobrar, confirmar e avisar; cadência, proposta sob medida e relacionamento continuam no Warmbly. Decisão e reversão: `docs/campaigns/2026-12-30-ofertas-de-botao.md`.
 
 ## Rejected alternatives
 

@@ -24,7 +24,10 @@
  *
  *      MEASURED               a valid, complete measurement exists. Whether it
  *                             meets the budgets is decided later, by the
- *                             thresholds, and is never re-sampled.
+ *                             thresholds, and its row is never replaced. The
+ *                             lab run may ADD rows to confirm an isolated low
+ *                             performance score (CONFIRMATION_RUNS in
+ *                             lighthouse_thresholds.mjs).
  *      INFRA_ERROR            our own browser or its debugging session failed
  *                             before any measurement existed. This is the only
  *                             outcome eligible for another attempt.

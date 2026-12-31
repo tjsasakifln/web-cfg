@@ -371,7 +371,8 @@ for (const width of widths) {
   // pelo contrato cross-site: elaborar PGR, revisar PGR, SST para obra e
   // terceirizar documentacao. Medido 62 em todas as larguras; teto igual ao
   // medido, sem folga implicita.
-  if (metrics.mainLinks > 62) errors.push(`main_links=${metrics.mainLinks}`);
+  // 2026-12-30: 64, com os dois acessos aos serviços de preço fechado (/contratar/).
+  if (metrics.mainLinks > 64) errors.push(`main_links=${metrics.mainLinks}`);
   if (metrics.longestArchetypeRun > 2) errors.push(`archetype_run=${metrics.longestArchetypeRun}`);
   // One primary leads to the progressive framing and the other submits the
   // terminal hand-raise added by #290; neither replaces a priced offer path.
