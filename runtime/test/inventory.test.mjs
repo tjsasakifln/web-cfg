@@ -43,7 +43,7 @@ test("inventory discovers every current file and every top-level handler automat
   );
   assert.equal(
     inventory.files.filter((entry) => entry.role === "support_library").length,
-    36,
+    37,
   );
   for (const name of ["market-radar-client", "market-radar-dates", "market-radar-index", "market-radar-worker"]) {
     assert.ok(inventory.files.some((entry) =>
