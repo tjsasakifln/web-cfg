@@ -6,6 +6,7 @@ const types = new Map([
   [".html", "text/html; charset=utf-8"],
   [".css", "text/css; charset=utf-8"],
   [".js", "application/javascript"],
+  [".mjs", "application/javascript"],
   [".png", "image/png"],
   [".webp", "image/webp"],
   [".svg", "image/svg+xml"],

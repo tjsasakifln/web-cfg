@@ -21,7 +21,7 @@ const adaptiveAuthorityFinal = JSON.parse(
 const chrome = process.env.CHROME_PATH || process.env.CHROME || "";
 const axe = readFileSync(resolve(root, "node_modules/axe-core/axe.min.js"), "utf8");
 const report = { site, chrome: chrome || null, checks: [], screenshots: [] };
-const mime = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const mime = { ".html": "text/html", ".js": "application/javascript", ".mjs": "application/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const globalHeaders = Object.fromEntries(readFileSync(join(site, "_headers"), "utf8").split(/\r?\n\s*\r?\n/, 1)[0].split(/\r?\n/).slice(1).map(line => line.match(/^\s{2}([^:]+):\s*(.*)$/)).filter(Boolean).filter(([, key]) => /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(key)).map(([, key, value]) => [key.toLowerCase(), value]));
 if (globalHeaders["content-security-policy"]) globalHeaders["content-security-policy"] = globalHeaders["content-security-policy"].replace(/;?\s*upgrade-insecure-requests\b/, "");
 
