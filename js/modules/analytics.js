@@ -137,7 +137,7 @@
     lead_form_submit: 1, lead_form_success: 1, lead_persisted: 1, lead_receipt_correlated: 1,
     legal_article_view: 1, method_open: 1, monitor_cta_click: 1,
     monitor_request_persisted: 1, offer_view: 1,
-    organic_landing: 1, outbound_click: 1, page_view: 1, proof_expand: 1,
+    organic_landing: 1, outbound_click: 1, page_view: 1, project_order_step: 1, proof_expand: 1,
     pseo_related_page_click: 1, pseo_source_open: 1, pseo_table_interaction: 1,
     qualification_stage_select: 1, qualification_urgency_select: 1,
     scroll_depth: 1, service_page_view: 1, session_start: 1,
@@ -160,6 +160,11 @@
     size_band: ['none', 'up-to-1-mib', 'up-to-10-mib', 'over-10-mib'],
     duration_band: ['under-2s', 'under-8s', 'under-30s', 'under-90s', '90s-or-more', '8s-or-more'],
     failure_reason: ['empty', 'too_large', 'old_version', 'new_version', 'damaged', 'compressed', 'other_format', 'unrecognized', 'read_error', 'example_unavailable', 'engine_start', 'engine_timeout', 'engine_open', 'engine_state'],
+  };
+  const PROJECT_ORDER_PROPERTIES = {
+    step: ['started', 'proposal_requested', 'summary_opened', 'order_created', 'payment_opened', 'failed'],
+    area_band: ['none', 'up-to-100', '101-250', '251-500', '501-1000', 'over-1000'],
+    failure_reason: ['unavailable', 'rejected', 'quote_changed', 'conflict', 'rate_limited', 'storage', 'network'],
   };
   // Finite commerce dimensions mirror event-registry.json. No visitor input or identifiers.
   const TOOL_COMMERCE_PROPERTIES = {
@@ -589,26 +594,147 @@
     loadGoogleAnalytics();
   };
   window.confengeSetGoogleAnalyticsConsent = setGoogleAnalyticsConsent;
-  const installGoogleAnalyticsPreference = () => {
+  // Microsoft Clarity: separate consent, never inferred from an earlier GA4 choice.
+  // Page text is masked, and account, client-file and tool routes never load it.
+  const CLARITY_PROJECT_ID = '101htbw88t5';
+  const CLARITY_CONSENT_KEY = 'confenge_clarity_consent';
+  const CLARITY_EXCLUDED = /^\/(?:cad|bim|analise-cnpj|area-do-cliente|portal-interno|intranet|ops|nurture|profissionais|avaliacao-imoveis-urbanos\/inferencia|projetos-prontos\/pedidos|ferramentas\/[^/]+)(?:\/|$)/;
+  const CLARITY_QUERY = new Set([...GA_CAMPAIGN, 'fbclid', 'igsh', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'srsltid', 'msclkid']);
+  let clarityLoaded = false;
+  const storedChoice = (key) => { try { return localStorage.getItem(key); } catch (_) { return 'denied'; } };
+  const clarityUrlSafe = (value) => {
+    const url = new URL(value, window.location.href);
+    if (!safePagePath(url.pathname) || !/^(?:#[\w-]*)?$/.test(url.hash) || looksLikePiiValue(url.hash, 'hash')) return false;
+    for (const [k, v] of url.searchParams) {
+      if (!CLARITY_QUERY.has(k) || !/^[\w .~+-]{0,300}$/.test(v)) return false;
+      if (/^utm_/.test(k) && looksLikePiiValue(v, k)) return false;
+    }
+    return true;
+  };
+  const clarityRouteAllowed = () => {
+    try {
+      if (window.top !== window || CLARITY_EXCLUDED.test(window.location.pathname)) return false;
+      if (document.querySelector('input[type="password"]')) return false;
+      const internal = document.referrer && new URL(document.referrer).origin === window.location.origin;
+      return clarityUrlSafe(window.location.href) && (!internal || clarityUrlSafe(document.referrer));
+    } catch (_) { return false; }
+  };
+  const loadClarity = () => {
+    if (clarityLoaded || analyticsDenied() || storedChoice(CLARITY_CONSENT_KEY) !== 'granted' || !clarityRouteAllowed()) return;
+    clarityLoaded = true;
+    document.documentElement.setAttribute('data-clarity-mask', 'true');
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
+    script.setAttribute('data-confenge-clarity', '1');
+    document.head.appendChild(script);
+  };
+  // Clarity leaves its visitor cookie behind when recording stops.
+  const clearClarityCookies = () => {
+    const host = window.location.hostname;
+    for (const name of ['_clck', '_clsk']) {
+      for (const domain of ['', `;domain=${host}`, `;domain=.${host.replace(/^www\./, '')}`]) {
+        document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${domain}`;
+      }
+    }
+  };
+  const setClarityConsent = (choice) => {
+    const granted = choice === 'granted' && !analyticsDenied();
+    try { localStorage.setItem(CLARITY_CONSENT_KEY, granted ? 'granted' : 'denied'); } catch (_) { /* default denied after reload */ }
+    if (granted) return loadClarity();
+    if (clarityLoaded && window.clarity) {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      window.clarity('stop');
+    }
+    clearClarityCookies();
+    setTimeout(clearClarityCookies, 1000);
+  };
+  window.confengeSetClarityConsent = setClarityConsent;
+  const setMeasurementConsent = (choice) => { setGoogleAnalyticsConsent(choice); setClarityConsent(choice); };
+  const measurementButton = (label) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = label;
+    return button;
+  };
+  const privacyLink = (label) => {
+    const link = document.createElement('a');
+    link.href = '/privacidade/'; link.textContent = label;
+    return link;
+  };
+  const installMeasurementPreference = () => {
     if (typeof document === 'undefined') return;
     if (gaConsent() === 'granted') loadGoogleAnalytics();
+    loadClarity();
+    let notice = null;
+    let render = () => {};
+    const choose = (choice) => {
+      setMeasurementConsent(choice);
+      if (notice) { notice.remove(); notice = null; }
+      render();
+    };
     const footer = document.querySelector('footer');
-    if (!footer || document.getElementById('confenge-analytics-preference')) return;
-    const preference = document.createElement('p');
-    preference.id = 'confenge-analytics-preference';
-    preference.className = 'container footer-analytics-preference';
-    preference.textContent = 'Medição opcional com Google Analytics para entender o uso agregado do site. ';
-    const accept = document.createElement('button');
-    accept.type = 'button'; accept.className = 'button button-light'; accept.textContent = 'Permitir Google Analytics';
-    const deny = document.createElement('button');
-    deny.type = 'button'; deny.className = 'button button-light'; deny.textContent = 'Não permitir';
-    const privacy = document.createElement('a');
-    privacy.href = '/privacidade/'; privacy.textContent = 'Saiba mais na privacidade';
-    const render = () => { const granted = gaConsent() === 'granted'; accept.hidden = granted; deny.textContent = granted ? 'Desativar Google Analytics' : 'Não permitir'; };
-    accept.addEventListener('click', () => { setGoogleAnalyticsConsent('granted'); render(); });
-    deny.addEventListener('click', () => { setGoogleAnalyticsConsent('denied'); render(); });
-    preference.appendChild(accept); preference.appendChild(document.createTextNode(' ')); preference.appendChild(deny); preference.appendChild(document.createTextNode(' ')); preference.appendChild(privacy);
-    footer.appendChild(preference); render();
+    if (footer && !document.getElementById('confenge-analytics-preference')) {
+      const preference = document.createElement('p');
+      preference.id = 'confenge-analytics-preference';
+      preference.className = 'container footer-analytics-preference';
+      preference.textContent = 'Medição opcional com Google Analytics e Microsoft Clarity. ';
+      const accept = measurementButton('Permitir medição');
+      const deny = measurementButton('Não permitir');
+      accept.className = deny.className = 'button button-light';
+      render = () => {
+        const both = gaConsent() === 'granted' && storedChoice(CLARITY_CONSENT_KEY) === 'granted';
+        const any = gaConsent() === 'granted' || storedChoice(CLARITY_CONSENT_KEY) === 'granted';
+        accept.hidden = both; deny.textContent = any ? 'Desativar medição' : 'Não permitir';
+      };
+      accept.addEventListener('click', () => choose('granted'));
+      deny.addEventListener('click', () => choose('denied'));
+      for (const node of [accept, deny, privacyLink('Saiba mais na privacidade')]) {
+        preference.appendChild(node); preference.appendChild(document.createTextNode(' '));
+      }
+      footer.appendChild(preference); render();
+    }
+    // Refusal is never asked again, and tools keep their working area free.
+    const undecided = () => !analyticsDenied() && storedChoice(CLARITY_CONSENT_KEY) === null && storedChoice(GA_CONSENT_KEY) !== 'denied';
+    if (!undecided() || !clarityRouteAllowed()) return;
+    let asked = false, busy = false;
+    // Whoever is filling a form is never interrupted or covered by the notice.
+    document.addEventListener('focusin', (event) => {
+      if (!event.target || !event.target.closest || !event.target.closest('form')) return;
+      busy = true;
+      if (notice) { notice.remove(); notice = null; }
+    });
+    const ask = () => {
+      if (asked || busy || !undecided()) return;
+      asked = true;
+      notice = document.createElement('section');
+      notice.id = 'confenge-measurement-notice';
+      notice.setAttribute('aria-label', 'Medição opcional');
+      // CSSOM only: the site CSP forbids style attributes.
+      notice.style.cssText = 'position:fixed;z-index:80;left:12px;bottom:12px;box-sizing:border-box;width:min(380px,100vw - 100px);padding:14px;border:1px solid #c4d0d9;border-radius:10px;background:#fff;color:#061a33;font-size:14px;line-height:1.4;box-shadow:0 8px 28px rgba(6,26,51,.22)';
+      const text = document.createElement('p');
+      text.style.cssText = 'margin:0 0 10px';
+      text.append('Podemos medir sua visita para melhorar o site? O Microsoft Clarity grava cliques e rolagem, com os textos ocultos, e o Google Analytics conta os acessos. ');
+      const more = privacyLink('Privacidade');
+      more.style.cssText = 'color:#061a33;text-decoration:underline';
+      text.append(more);
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+      for (const [label, choice] of [['Permitir', 'granted'], ['Não permitir', 'denied']]) {
+        const button = measurementButton(label);
+        button.style.cssText = 'flex:1 1 112px;min-height:44px;padding:8px 10px;border:1px solid #061a33;border-radius:8px;background:#fff;color:#061a33;font:inherit;font-weight:700;cursor:pointer';
+        button.addEventListener('click', () => choose(choice));
+        actions.append(button);
+      }
+      notice.append(text, actions);
+      document.body.append(notice);
+      window.addEventListener('beforeprint', () => { if (notice) notice.hidden = true; });
+      window.addEventListener('afterprint', () => { if (notice) notice.hidden = false; });
+    };
+    window.addEventListener('scroll', ask, { once: true, passive: true });
+    setTimeout(ask, 4000);
   };
   const track = (eventName, params = {}) => {
     try {
@@ -632,6 +758,12 @@
           .filter(([key, values]) => values.includes(params[key]))
           .map(([key]) => [key, params[key]]));
       }
+      if (resolved.canonical === 'project_order_step') {
+        if (!params || ['step', 'area_band'].some(key => !PROJECT_ORDER_PROPERTIES[key].includes(params[key]))) return;
+        params = Object.fromEntries(Object.entries(PROJECT_ORDER_PROPERTIES)
+          .filter(([key, values]) => values.includes(params[key]))
+          .map(([key]) => [key, params[key]]));
+      }
       if (resolved.canonical === 'tool_commerce_step') {
         if (!params || typeof params !== 'object' || Array.isArray(params)) return;
         if (!TOOL_COMMERCE_PROPERTIES.step.includes(params.step)
@@ -646,7 +778,7 @@
         // must never turn a finite commerce step into a private-data carrier.
         params = finite;
       }
-      if (resolved.canonical === 'lead_form_error' && params.validation_category && !/^(required|contact_format|rate_limited)$/.test(params.validation_category)) return;
+      if (resolved.canonical === 'lead_form_error' && params.validation_category && !/^(required|contact_format|rate_limited|antibot_pending)$/.test(params.validation_category)) return;
       const safe = {};
       let invalidEntityId = false;
       Object.keys(params || {}).forEach((key) => {
@@ -717,7 +849,7 @@
     window.addEventListener('pagehide', () => flushAnalytics({ pagehide: true }));
   } catch (_) { /* ignore */ }
 
-  installGoogleAnalyticsPreference();
+  installMeasurementPreference();
 
   /** Field Core Web Vitals (LCP, INP, CLS, TTFB) — anonymous aggregates only */
   const reportVital = (metric, value, rating) => {

@@ -159,7 +159,7 @@ function shell({ title, description, path, main, graph = [], article, noindex = 
 }
 export function contentPolicy(jsonld = '') {
   const hash = jsonld ? " 'sha256-" + createHash('sha256').update(jsonld).digest('base64') + "'" : '';
-  return "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self'; style-src 'self'; script-src 'self' https://www.googletagmanager.com" + hash + "; script-src-attr 'none'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; upgrade-insecure-requests";
+  return "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self'; style-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms" + hash + "; script-src-attr 'none'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.clarity.ms; upgrade-insecure-requests";
 }
 function commercial(article) {
   const id = article ? assetId(article) : 'contract-news-hub';

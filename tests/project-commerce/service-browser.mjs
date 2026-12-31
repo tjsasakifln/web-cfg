@@ -806,6 +806,12 @@ try {
     assert(!analytics.join('\n').includes(value), 'private data cannot enter analytics');
     assert(!calls.some(call => call.url.includes(value)), 'private data cannot enter an API URL');
   }
+  const orderSteps = analytics.flatMap(body => { const batch = JSON.parse(body); return batch.events || [batch]; })
+    .filter(event => event.event === 'project_order_step').map(event => event.props || event);
+  for (const step of ['started', 'proposal_requested', 'summary_opened', 'order_created', 'failed']) {
+    assert(orderSteps.some(props => props.step === step), `the simulator reports ${step}`);
+  }
+  assert(orderSteps.every(props => !Object.keys(props).some(key => /amount|price|name|order|receipt/.test(key))), 'only the step and the area band are sent');
   checks.push('private-data-absent-from-analytics-with-consent-denied-and-from-urls', 'consumer-conditions-mobile-accessible', 'no-script-errors');
   report.ok = true;
 } catch (error) {

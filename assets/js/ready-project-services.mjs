@@ -113,6 +113,29 @@ function explain(error) {
   return copy[error?.code] || 'Não foi possível concluir esta etapa. Tente novamente ou fale com a CONFENGE pelo atendimento.';
 }
 
+// Measurement of the simulator: step and area band only, never what was typed.
+export function areaBand(value) {
+  const area = Number(value);
+  if (!Number.isFinite(area) || area <= 0) return 'none';
+  return area <= 100 ? 'up-to-100' : area <= 250 ? '101-250' : area <= 500 ? '251-500' : area <= 1000 ? '501-1000' : 'over-1000';
+}
+
+const FAILURE = {
+  PURCHASES_PAUSED: 'unavailable', PAYMENT_UNAVAILABLE: 'unavailable', QUOTE_CHANGED: 'quote_changed',
+  REQUEST_CONFLICT: 'conflict', TOO_MANY_REQUESTS: 'rate_limited', STORAGE_UNAVAILABLE: 'storage', NETWORK_ERROR: 'network',
+};
+const observedSteps = new Set();
+function observeStep(step, failure) {
+  const key = failure ? `${step}:${failure}` : step;
+  if (observedSteps.has(key)) return;
+  try {
+    if (typeof window.confengeTrack !== 'function') return;
+    window.confengeTrack('project_order_step', { step, area_band: areaBand($('rp-area').value), ...(failure ? { failure_reason: failure } : {}) });
+    observedSteps.add(key);
+  } catch { /* Measurement never interferes with the purchase. */ }
+}
+const observeFailure = error => observeStep('failed', FAILURE[error?.code] || 'rejected');
+
 function readRecords() {
   try {
     const value = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
@@ -310,6 +333,7 @@ if (form) {
   }
 
   function requestProposal() {
+    observeStep('proposal_requested');
     const selection = select();
     const option = id => $(id).selectedOptions[0]?.textContent || 'Não informado';
     const context = ['Solicitação de proposta pelo simulador.',
@@ -357,7 +381,7 @@ if (form) {
     updateActions();
     try {
       if (!config?.purchasesEnabled) await loadConfig();
-      if (!config) { showReviewError('A consulta do pagamento não respondeu. Tente revisar novamente ou use o atendimento abaixo.'); return; }
+      if (!config) { observeStep('failed', 'network'); showReviewError('A consulta do pagamento não respondeu. Tente revisar novamente ou use o atendimento abaixo.'); return; }
       if (sequence !== quoteSequence || JSON.stringify(selection) !== JSON.stringify(select())) return;
       const currentIssue = eligibility(selection);
       if (currentIssue) { guideSelection(currentIssue); return; }
@@ -376,11 +400,13 @@ if (form) {
       confirmedSelection = JSON.stringify(selection);
       $('rp-accept-terms').checked = false;
       renderConfirmed(result);
+      observeStep('summary_opened');
       $('rp-purchase-details').hidden = false;
       message($('rp-checkout-message'), config.purchasesEnabled ? '' : 'Seu resumo está disponível. O pagamento online está temporariamente indisponível; fale com a CONFENGE para contratar.');
       $('rp-purchase-title').focus({ preventScroll: true });
       $('rp-purchase-details').scrollIntoView({ behavior: 'auto', block: 'start' });
     } catch (error) {
+      observeFailure(error);
       showReviewError(explain(error));
       if (error.code === 'QUOTE_CHANGED') { confirmed = null; confirmedSelection = ''; $('rp-accept-terms').checked = false; }
     }
@@ -487,7 +513,7 @@ if (form) {
     if (busy || importBusy) return;
     if (!sameSelection()) { await review(); return; }
     if (!form.reportValidity()) return;
-    if (!config?.purchasesEnabled) { message($('rp-checkout-message'), explain(requestError('PAYMENT_UNAVAILABLE'))); return; }
+    if (!config?.purchasesEnabled) { observeStep('failed', 'unavailable'); message($('rp-checkout-message'), explain(requestError('PAYMENT_UNAVAILABLE'))); return; }
     if (currentRecord && currentOrder && !['paid', 'failed', 'cancelled', 'refunded'].includes(currentOrder.status)) {
       message($('rp-checkout-message'), 'Você já iniciou um pedido nesta aba. Confira a situação abaixo antes de tentar outra compra.');
       await refreshOrder(currentRecord, true);
@@ -517,12 +543,14 @@ if (form) {
       saveRecord(checkoutAttempt.receipt);
       const result = await api('service-checkout', { method: 'POST', body: checkoutAttempt.body });
       renderOrder(result, checkoutAttempt.receipt, true);
+      observeStep('order_created');
       message($('rp-checkout-message'), result.status === 'paid' ? 'Pagamento confirmado. Consulte abaixo os próximos passos e salve seu acesso ao pedido.' : result.status === 'pending' ?
         'Pedido registrado. Você pode salvar seu acesso e seguir para o Mercado Pago no botão abaixo.' :
         result.status === 'failed' ? 'Esta tentativa não foi concluída. Use “Tentar contratar novamente” abaixo para continuar.' :
         'O pedido foi registrado e está em conferência. Consulte sua situação antes de iniciar outra compra.');
       $('rp-accept-terms').checked = false;
     } catch (error) {
+      observeFailure(error);
       const rejectedBeforeCreation = ['INVALID_REQUEST', 'INVALID_CONTENT_TYPE', 'TERMS_REQUIRED', 'OUTSIDE_SERVICE_SCOPE', 'QUOTE_CHANGED'].includes(error.code);
       if (checkoutAttempt && rejectedBeforeCreation && !checkoutAttempt.uncertain) {
         // An initial definitive validation refusal did not create an order.
@@ -616,8 +644,8 @@ if (form) {
     restore();
   }
 
-  for (const node of form.querySelectorAll('#rp-config-fields input, #rp-config-fields select, input[name="disciplines"]')) node.addEventListener('input', invalidate);
-  for (const button of form.querySelectorAll('[data-deadline]')) button.addEventListener('click', () => { $('rp-deadline').value = button.dataset.deadline; invalidate(); });
+  for (const node of form.querySelectorAll('#rp-config-fields input, #rp-config-fields select, input[name="disciplines"]')) node.addEventListener('input', () => { observeStep('started'); invalidate(); });
+  for (const button of form.querySelectorAll('[data-deadline]')) button.addEventListener('click', () => { $('rp-deadline').value = button.dataset.deadline; observeStep('started'); invalidate(); });
   for (const link of document.querySelectorAll('[data-select-discipline]')) link.addEventListener('click', () => {
     const requested = link.dataset.selectDiscipline;
     for (const input of form.querySelectorAll('input[name="disciplines"]')) input.checked = input.value === requested;
@@ -632,9 +660,11 @@ if (form) {
     if (Number.isFinite(area) && area > 0) $('rp-area').value = String(area);
     if (['1', '2'].includes(link.dataset.floors)) $('rp-floors').value = link.dataset.floors;
     $('rp-building-type').value = 'new-residential';
+    observeStep('started');
     invalidate();
   });
   $('rp-review-button').addEventListener('click', review);
+  $('rp-order-pay').addEventListener('click', () => observeStep('payment_opened'));
   $('rp-print-summary').addEventListener('click', () => printSummary('review'));
   $('rp-order-print').addEventListener('click', () => printSummary('order'));
   $('rp-order-download').addEventListener('click', downloadAccess);

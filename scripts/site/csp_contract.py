@@ -20,7 +20,13 @@ MENU_LOAD_RECOVERY_BODY = (
 )
 RESPONSIVE_BOOTSTRAPS = frozenset({NO_JS_BOOTSTRAP_BODY, MENU_LOAD_RECOVERY_BODY})
 ALLOWED_SCRIPT_HOSTS = frozenset(
-    {"'self'", "https://challenges.cloudflare.com", "https://www.googletagmanager.com"}
+    {
+        "'self'",
+        "https://challenges.cloudflare.com",
+        "https://www.googletagmanager.com",
+        "https://www.clarity.ms",
+        "https://scripts.clarity.ms",
+    }
 )
 ALLOWED_STYLE_HOSTS = frozenset({"'self'"})
 ALLOWED_CONNECT_HOSTS = frozenset(
@@ -29,6 +35,9 @@ ALLOWED_CONNECT_HOSTS = frozenset(
         "https://challenges.cloudflare.com",
         "https://www.google-analytics.com",
         "https://region1.google-analytics.com",
+        # Clarity assigns a lettered collection host. c.bing.com (advertising
+        # cookie sync) stays out on purpose.
+        "https://*.clarity.ms",
     }
 )
 ALLOWED_FRAME_HOSTS = frozenset(

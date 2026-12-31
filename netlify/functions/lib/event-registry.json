@@ -59,7 +59,7 @@
         "netlify/functions/collect.cjs",
         "netlify/functions/lib/analytics-agg.cjs"
       ],
-      "semantic": "Generic page impression. Never a lead, qualified lead, or pipeline."
+      "semantic": "Generic page impression. Never a lead, qualified lead, or pipeline. Optional entry_source, entry_medium, entry_campaign and entry_content are short slugs from the link UTM; automation and audience mark declared automation and the CONFENGE team."
     },
     "service_page_view": {
       "layer": "page_view",
@@ -570,6 +570,51 @@
       },
       "semantic": "A tool page view or the first observation of a workflow stage per attempt. Shared entry means a recognized public sharing campaign marker. Ready means the tool produced a usable result. Left means the page closed while the tool was still loading. A failure carries a finite reason, never the message or the file. Exported means delivery initiated; never a sale, qualified lead or receipt. Finite fields only."
     },
+    "project_order_step": {
+      "layer": "engagement",
+      "owner": "web-cfg",
+      "schema_version": "1.0.0",
+      "producers": [
+        "assets/js/ready-project-services.mjs"
+      ],
+      "consumers": [
+        "netlify/functions/collect.cjs",
+        "netlify/functions/lib/visit-report.cjs"
+      ],
+      "strict_property_allowlist": true,
+      "required_properties": [
+        "step",
+        "area_band"
+      ],
+      "property_allowlist": {
+        "step": [
+          "started",
+          "proposal_requested",
+          "summary_opened",
+          "order_created",
+          "payment_opened",
+          "failed"
+        ],
+        "area_band": [
+          "none",
+          "up-to-100",
+          "101-250",
+          "251-500",
+          "501-1000",
+          "over-1000"
+        ],
+        "failure_reason": [
+          "unavailable",
+          "rejected",
+          "quote_changed",
+          "conflict",
+          "rate_limited",
+          "storage",
+          "network"
+        ]
+      },
+      "semantic": "Observed step in the residential project simulator, once per step and page load. order_created follows the server response and payment_opened is the click that leaves for the provider; neither is a payment. Area band and failure category only; no price, name, contact, reference, order or receipt. Paid orders are read from the project order ledger, never from this event."
+    },
     "tool_commerce_step": {
       "layer": "engagement",
       "owner": "web-cfg",
@@ -904,12 +949,13 @@
         "netlify/functions/collect.cjs",
         "netlify/functions/lib/analytics-agg.cjs"
       ],
-      "semantic": "Form validation or rate-limit error. validation_category, when present, is one finite PII-free value: required, contact_format, or rate_limited. It never carries a field name, value, native message, contact, document, free text, or Turnstile token. Legacy events without validation_category remain readable as UNKNOWN_CATEGORY; lead_form_backend_error remains separate.",
+      "semantic": "Form validation or rate-limit error. validation_category, when present, is one finite PII-free value: required, contact_format, rate_limited, or antibot_pending (valid form held by the anti-bot check). It never carries a field name, value, native message, contact, document, free text, or Turnstile token. Legacy events without validation_category remain readable as UNKNOWN_CATEGORY; lead_form_backend_error remains separate.",
       "property_allowlist": {
         "validation_category": [
           "required",
           "contact_format",
-          "rate_limited"
+          "rate_limited",
+          "antibot_pending"
         ]
       },
       "strict_no_pii_props": true
