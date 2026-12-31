@@ -15,6 +15,7 @@ const {
   specializedQaTechnicalContextSha256,
   specializedQaWireTechnicalContextSha256,
 } = require("./inbound-handoff.cjs");
+const { teamQuoteLines, composeCustomerQuote } = require("./project-quote.cjs");
 
 const NATIVE_OPS_EMAIL = "native_ops_email_v1";
 const READY_PROJECT_OPS_TEMPLATE = "ready_project_ops_email_v1";
@@ -513,6 +514,7 @@ function buildLeadAlertEmail(record, { env = process.env, nativeOps = false } = 
       `Nome: ${record.nome}`,
       record.telefone ? `WhatsApp: ${record.telefone}` : null,
       record.email ? `E-mail: ${record.email}` : null,
+      ...teamQuoteLines(record),
       ...readyProjectInterestLines(record.project_interest),
       record.landing_page ? `Página: ${record.landing_page}` : null,
       record.utm_source ? `utm_source: ${record.utm_source}` : null,
@@ -544,6 +546,7 @@ function buildLeadAlertEmail(record, { env = process.env, nativeOps = false } = 
     record.utm_source ? `utm_source: ${record.utm_source}` : null,
     record.utm_medium ? `utm_medium: ${record.utm_medium}` : null,
     record.utm_campaign ? `utm_campaign: ${record.utm_campaign}` : null,
+    ...teamQuoteLines(record),
     record.mensagem ? `Mensagem: ${record.mensagem}` : null,
     "",
     "— Enviado pelo pipeline de leads confenge.com.br (Resend).",
@@ -551,6 +554,84 @@ function buildLeadAlertEmail(record, { env = process.env, nativeOps = false } = 
     .filter((l) => l !== null)
     .join("\n");
   return { to, reply_to, subject, text };
+}
+
+const CUSTOMER_QUOTE_WINDOW_MS = 24 * 60 * 60 * 1000;
+const CUSTOMER_QUOTE_MAX_PER_ADDRESS = 3;
+const mailbox = (value) => {
+  const [local, domain] = String(value || "").trim().toLowerCase().split("@");
+  return `${String(local).split("+")[0]}@${domain}`;
+};
+
+/** One price e-mail per request, and few per address whatever the network. */
+async function customerQuoteAllowed(store, record, { env = process.env, now = Date.now() } = {}) {
+  if (!record || !record.project_quote || !isCommercialReal(record) || !hasExplicitConsent(record)) return false;
+  if (!EMAIL_ADDRESS.test(String(record.email || "")) || !env.RESEND_API_KEY) return false;
+  try {
+    const recent = (await store.list()).filter((lead) => lead && lead.customer_quote_email === true &&
+      mailbox(lead.email) === mailbox(record.email) && now - Date.parse(lead.received_at) < CUSTOMER_QUOTE_WINDOW_MS);
+    return recent.length < CUSTOMER_QUOTE_MAX_PER_ADDRESS;
+  } catch {
+    return false;
+  }
+}
+
+/** Price to the customer. Never throws; the request is already durable. */
+async function deliverCustomerQuote(record, { env = process.env } = {}) {
+  if (!record || record.customer_quote_email !== true || !record.project_quote || !isCommercialReal(record)) {
+    return { status: "skipped", reason: "not_eligible" };
+  }
+  if (!env.RESEND_API_KEY) return { status: "skipped", reason: "not_configured" };
+  const address = String(env.LEAD_FROM_EMAIL || "leads@confenge.com.br").match(/[^\s<>]+@[^\s<>]+/)[0];
+  const idempotencyKey = `customer-quote/${record.lead_id}`.slice(0, 256);
+  try {
+    const body = JSON.stringify({ from: `CONFENGE <${address}>`, ...composeCustomerQuote(record) });
+    const deadline = monotonicNow() + deliveryTimeoutMs();
+    return await withBackoff(async () => {
+      const res = await fetchWithDeadline("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },
+        body,
+      }, deadline, { parse: "json" });
+      if (!res.ok) {
+        const err = new Error(`resend_http_${res.status}`);
+        err.status = res.status;
+        const classified = res.status === 409 ? RESEND_IDEMPOTENCY_ERRORS[res.data && res.data.name] : undefined;
+        if (classified) Object.assign(err, classified);
+        throw err;
+      }
+      const providerId = sanitizeProviderId(res.data && res.data.id);
+      return { status: "ok", http: res.status, ...(providerId ? { provider_id: providerId } : {}) };
+    });
+  } catch (err) {
+    safeLog("error", "customer_quote_failed", { lead_id: record.lead_id, reason: failureReason(err) });
+    return { status: "error", reason: failureReason(err), ...(failureHttp(err) ? { http: failureHttp(err) } : {}) };
+  }
+}
+
+/** Same bounded retry of the team's e-mail, with the provider's idempotency key. */
+async function reconcileCustomerQuotes(store, leads, { now, limit, env }) {
+  const out = { attempted: 0, delivered: 0 };
+  for (const lead of leads) {
+    if (out.attempted >= limit || !env.RESEND_API_KEY) break;
+    const due = (record) => {
+      const state = record && record.delivery && record.delivery.customer_quote;
+      const age = now.getTime() - Date.parse(record && record.received_at);
+      // Two minutes leave the request that captured it time to finish.
+      return Boolean(record && record.customer_quote_email === true && state && ["pending", "error"].includes(state.status) &&
+        state.reason !== "payload_mismatch" && (state.attempts || 0) < MAX_ATTEMPTS && age > 120000 && age < CUSTOMER_QUOTE_WINDOW_MS);
+    };
+    if (!due(lead)) continue;
+    const fresh = await store.get(lead.lead_id).catch(() => null);
+    if (!due(fresh)) continue;
+    out.attempted += 1;
+    const result = await deliverCustomerQuote(fresh, { env });
+    if (result.status === "ok") out.delivered += 1;
+    const latest = (await store.get(lead.lead_id).catch(() => null)) || fresh;
+    await store.update(lead.lead_id, { delivery: { ...(latest.delivery || {}),
+      customer_quote: { ...result, attempts: (fresh.delivery.customer_quote.attempts || 0) + 1 } } }).catch(() => {});
+  }
+  return out;
 }
 
 /**
@@ -991,6 +1072,7 @@ async function reconcileEmailDeliveries(store, { now = new Date(), limit = 20, e
       summary.retryable += 1;
     }
   }
+  summary.customer_quotes = await reconcileCustomerQuotes(store, leads || [], { now, limit: boundedLimit, env });
   return { ok: true, ...summary };
 }
 
@@ -1007,6 +1089,8 @@ module.exports = {
   deliverResendEmail,
   deliverQaEmail,
   deliverAll,
+  deliverCustomerQuote,
+  customerQuoteAllowed,
   withBackoff,
   validatePiiDestination,
   deliveryTimeoutMs,

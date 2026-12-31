@@ -200,9 +200,9 @@ async function assertPurchaseButtonRecovery() {
     .map(selector => document.querySelector(selector).selectedOptions[0].textContent.trim()));
   assert.match(await contents(guidance, '#rp-review-button'), /Solicitar proposta para meu caso/);
   assert.equal(await guidance.$eval('#rp-review-button', node => node.disabled), false);
-  assert.equal((await contents(guidance, '#rp-total')).trim(), 'Sob proposta');
-  assert.equal(await guidance.$$eval('[data-discipline-price]', nodes => nodes.length > 0 && nodes.every(node => node.textContent.trim() === 'Sob proposta')), true,
-    'out-of-scope inputs do not retain prices offered only for the standard scope');
+  assert.match(await contents(guidance, '#rp-total'), /^R\$\s[\d.]+,\d{2}$/, 'an unusual case still shows a reference');
+  assert.equal(await guidance.$eval('#rp-total', node => node.previousElementSibling.textContent), 'Referência, a confirmar');
+  assert.match(await contents(guidance, '#rp-savings'), /Não é o preço fechado/);
   assert.equal(await guidance.$eval('#rp-summary-deadline', node => node.previousElementSibling.textContent.trim()), 'Prazo desejado');
   assert.equal(await guidance.$eval('#rp-payment-availability', node => node.hidden), true,
     'a specific proposal must not imply that its payment is already available');
@@ -219,6 +219,9 @@ async function assertPurchaseButtonRecovery() {
   assert(proposalMessage.includes(privateProposalNote), 'preparing a proposal preserves the buyer\'s existing private context');
   for (const condition of selectedConditions) assert(proposalMessage.includes(condition), `proposal context retains the selected condition: ${condition}`);
   assert.equal(await guidance.$eval('#nome', node => Boolean(node.closest('#contato-projetos'))), true);
+  assert.deepEqual(await guidance.evaluate(() => Object.fromEntries([...document.querySelectorAll('#formulario-contato [name^="quote_"]')].map(n => [n.name, n.value]))),
+    { quote_area_m2: '100', quote_deadline_days: '52', quote_disciplines: 'arquitetura', quote_floors: '1', quote_building_type: 'other', quote_terrain: 'other', quote_model_id: '' },
+    'the form carries the choices the server prices, and no amount');
   assert.equal(callCount('service-quote'), initialQuotes, 'a specific proposal must not use the standard quote');
   assert.equal(callCount('service-checkout'), initialCheckouts);
   assert.deepEqual(posts.filter(url => url !== `${base}/api/web/collect`), [],
@@ -254,8 +257,15 @@ async function assertPurchaseButtonRecovery() {
     collectedEvents: [...new Set(collectedGuidance.map(entry => entry.event))],
     queuedEvents: [...new Set(queuedGuidance.map(entry => entry.event))],
     submissionRequests: 0, privateMarkersAbsent: true };
-  checks.push('out-of-scope-click-prepares-proposal-without-price-or-submission');
+  checks.push('out-of-scope-click-prepares-proposal-with-reference-and-no-submission');
   await guidance.close();
+
+  const linked = await newPage('?area=150&prazo=30&disciplinas=arquitetura,estrutura&pavimentos=2&terreno=flat-or-gentle');
+  const linkedQuote = quote({ areaM2: 150, deadlineDays: 30, disciplines: ['arquitetura', 'estrutura'], floors: 2, buildingType: 'new-residential', terrain: 'flat-or-gentle' }, offer);
+  assert.equal((await contents(linked, '#rp-total')).replace(/\D/g, ''), String(linkedQuote.amountCents),
+    'the link in the price e-mail opens the same configuration and price');
+  await linked.close();
+  checks.push('price-email-link-prefills-the-simulator');
 
   configTransportUnavailable = true;
   let retry;

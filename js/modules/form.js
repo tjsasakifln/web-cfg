@@ -147,6 +147,8 @@
       const MATERIAL_FIELDS = [
         'nome', 'telefone', 'email', 'empresa', 'mensagem', 'estagio',
         'deliverable_id', 'consentimento',
+        'quote_area_m2', 'quote_deadline_days', 'quote_disciplines', 'quote_floors',
+        'quote_building_type', 'quote_terrain', 'quote_system', 'quote_model_id', 'quote_other_service',
         ...(form.getAttribute('data-intent') === 'ready_project_interest'
           ? ['project_kind', 'product_id', 'city', 'uf', 'lot_width_m', 'lot_depth_m', 'lot_status', 'bedrooms', 'build_when'] : []),
       ];

@@ -32,6 +32,40 @@ export function estimateProject(pricing, selection) {
   return { items, amountCents: items.reduce((total, item) => total + item.amountCents, 0) };
 }
 
+/** Same formula for areas outside the table. The server computes it again. */
+export function referenceProject(pricing, selection) {
+  if (!(selection.areaM2 > 0) || selection.areaM2 > 5000) return null;
+  return estimateProject({ ...pricing, areaMin: 0, areaMax: 5000 }, { ...selection, modelId: undefined });
+}
+
+/** What the page sends with a request: choices only, never an amount. */
+export function quoteFields(selection) {
+  return {
+    quote_area_m2: selection.areaM2 > 0 ? String(selection.areaM2) : '',
+    quote_deadline_days: String(selection.deadlineDays || ''),
+    quote_disciplines: selection.disciplines.join(','),
+    quote_floors: [1, 2].includes(selection.floors) ? String(selection.floors) : 'other',
+    quote_building_type: selection.buildingType,
+    quote_terrain: selection.terrain,
+    quote_model_id: selection.modelId || '',
+  };
+}
+
+/** Selection carried by a link from the price e-mail or another page. */
+export function selectionFromUrl(search, pricing) {
+  const params = new URLSearchParams(search);
+  const area = Number(params.get('area')), days = Number(params.get('prazo'));
+  const ids = (params.get('disciplinas') || '').split(',').filter(id => pricing.disciplines.some(d => d.id === id));
+  const pick = (key, allowed) => allowed.includes(params.get(key)) ? params.get(key) : '';
+  const model = params.get('modelo') || '';
+  return {
+    area: area >= pricing.areaMin && area <= pricing.areaMax ? area : null,
+    days: Number.isInteger(days) && days >= pricing.deadlineMin && days <= pricing.deadlineMax ? days : null,
+    disciplines: ids, floors: pick('pavimentos', ['1', '2']), terrain: pick('terreno', ['flat-or-gentle']),
+    model: pricing.planModels && Object.hasOwn(pricing.planModels.models, model) ? model : '',
+  };
+}
+
 export function paymentDestination(value) {
   try {
     const url = new URL(value);
@@ -189,6 +223,21 @@ if (form) {
     // Editing area or floors turns the choice into a custom project without the model discount.
     return chosenModel && planModel(pricing, { ...selection, modelId: chosenModel }) ? { ...selection, modelId: chosenModel } : selection;
   };
+  const enquiry = $('formulario-contato');
+  function shareSelection() {
+    if (!enquiry) return;
+    const typed = enquiry.querySelector('[name="quote_area_m2"]');
+    const selection = select();
+    for (const [name, value] of Object.entries(quoteFields(selection))) {
+      if (name === 'quote_area_m2') { if (typed) typed.value = value; continue; }
+      let input = enquiry.querySelector(`[name="${name}"]`);
+      if (!input) {
+        input = Object.assign(document.createElement('input'), { type: 'hidden', name });
+        enquiry.append(input);
+      }
+      input.value = value;
+    }
+  }
   const sameSelection = () => confirmed && confirmedSelection === JSON.stringify(select());
 
   function eligibility(selection) {
@@ -228,6 +277,8 @@ if (form) {
     const needsProposal = issue?.kind === 'scope';
     const all = estimateProject(pricing, { ...selection, disciplines: pricing.disciplines.map(d => d.id) });
     const selected = estimateProject(pricing, selection);
+    const reference = needsProposal && selection.disciplines.length ? referenceProject(pricing, selection) : null;
+    const referenceAll = reference && referenceProject(pricing, { ...selection, disciplines: pricing.disciplines.map(d => d.id) });
     $('rp-deadline-output').textContent = `${selection.deadlineDays} dias`;
     $('rp-deadline').setAttribute('aria-valuetext', `${selection.deadlineDays} dias corridos`);
     $('rp-summary-area').textContent = Number.isFinite(selection.areaM2) ? `${number(selection.areaM2)} m²` : 'Informe a área';
@@ -236,14 +287,15 @@ if (form) {
     for (const button of form.querySelectorAll('[data-deadline]')) button.setAttribute('aria-pressed', String(Number(button.dataset.deadline) === selection.deadlineDays));
     for (const node of form.querySelectorAll('[data-discipline-price]')) {
       const item = all?.items.find(item => item.id === node.dataset.disciplinePrice);
-      node.textContent = needsProposal ? 'Sob proposta' : item ? money(item.amountCents) : 'Sob consulta';
+      node.textContent = needsProposal ? (reference ? money(referenceAll.items.find(item => item.id === node.dataset.disciplinePrice).amountCents) : 'Sob proposta') : item ? money(item.amountCents) : 'Sob consulta';
     }
-    if (needsProposal) {
+    if (needsProposal && !reference) {
       $('rp-summary-items').replaceChildren(...pricing.disciplines.filter(d => selection.disciplines.includes(d.id)).map(d => element('li', d.title)));
-    } else listItems($('rp-summary-items'), selected?.items || []);
-    $('rp-total').textContent = needsProposal ? 'Sob proposta' : selected && selection.disciplines.length ? money(selected.amountCents) : 'Selecione seu projeto';
+    } else listItems($('rp-summary-items'), (reference || selected)?.items || []);
+    $('rp-total').previousElementSibling.textContent = needsProposal ? 'Referência, a confirmar' : 'Total das disciplinas';
+    $('rp-total').textContent = needsProposal ? reference ? money(reference.amountCents) : 'Sob proposta' : selected && selection.disciplines.length ? money(selected.amountCents) : 'Selecione seu projeto';
     const saving = selected ? selected.amountCents - selected.items.reduce((total, item) => total + item.baseAmountCents, 0) : 0;
-    $('rp-savings').textContent = needsProposal ? 'O valor e o prazo serão definidos na proposta para o seu caso.' : saving > 0 ? `Com 90 dias, este projeto fica ${money(saving)} mais econômico.` :
+    $('rp-savings').textContent = needsProposal ? reference ? 'Valor da tabela de casa nova em terreno plano, com a sua área. Não é o preço fechado: a proposta confirma o valor e o prazo do seu caso.' : 'O valor e o prazo serão definidos na proposta para o seu caso.' : saving > 0 ? `Com 90 dias, este projeto fica ${money(saving)} mais econômico.` :
       selected?.items.length ? 'Você escolheu o menor valor desta faixa de prazo.' : 'O total é a soma das disciplinas escolhidas.';
     const modelNote = $('rp-model-note');
     if (modelNote) {
@@ -258,6 +310,8 @@ if (form) {
   }
 
   function invalidate() {
+    // Only a deliberate change is sent; the initial values are examples.
+    shareSelection();
     quoteSequence++;
     confirmed = null;
     confirmedSelection = '';
@@ -311,6 +365,7 @@ if (form) {
 
   function requestProposal() {
     const selection = select();
+    shareSelection();
     const option = id => $(id).selectedOptions[0]?.textContent || 'Não informado';
     const context = ['Solicitação de proposta pelo simulador.',
       `Área construída: ${number(selection.areaM2)} m².`, `Pavimentos: ${option('rp-floors')}.`,
@@ -667,6 +722,19 @@ if (form) {
     $('rp-support-message-hint').textContent = cancellation ? '(opcional para cancelamento)' : '(obrigatória para atendimento)';
   });
   form.addEventListener('submit', checkout);
+  if (pricing) {
+    const given = selectionFromUrl(location.search, pricing);
+    if (given.area) $('rp-area').value = given.area;
+    if (given.days) $('rp-deadline').value = given.days;
+    if (given.floors) $('rp-floors').value = given.floors;
+    if (given.terrain) $('rp-terrain').value = given.terrain;
+    if (given.disciplines.length) for (const input of form.querySelectorAll('input[name="disciplines"]')) input.checked = given.disciplines.includes(input.value);
+    if (given.model) {
+      chosenModel = given.model;
+      chosenModelLabel = document.querySelector(`[data-select-model="${given.model}"]`)?.dataset.modelLabel || 'Modelo de planta';
+    }
+    if (given.area || given.days || given.disciplines.length) shareSelection();
+  }
   $('rp-config-fields').disabled = false;
   $('rp-discipline-fields').disabled = false;
   renderEstimate();

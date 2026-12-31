@@ -62,6 +62,24 @@ export function composeBrief(values, search = '') {
   ].filter(([, value]) => value).map(([label, value]) => `${label}: ${String(value).trim()}`).join('\n').slice(0, 2000);
 }
 
+const PLAIN_AREA = value => {
+  let text = String(value || '').trim().replace(/\s*m(?:²|2)?\s*$/i, '');
+  if (/^[1-9]\.\d{3}(,\d{1,2})?$/.test(text)) text = text.replace('.', '');
+  return text.replace(',', '.');
+};
+// Topics priced as a complete house project. The others are partial works.
+const HOUSE = ['', 'laje-trelicada', 'casa-terrea', 'steel-frame', 'casa-container'];
+
+/** Choices the server needs to price the request. It never receives a price. */
+export function structuralQuoteFields({ need, topicId = '', other = false, area, days }) {
+  if (need !== 'projeto' && need !== 'existente' || other || !HOUSE.includes(topicId)) return { quote_other_service: '1' };
+  return {
+    quote_other_service: '', quote_area_m2: PLAIN_AREA(area), quote_deadline_days: days || '', quote_disciplines: 'estrutura',
+    quote_building_type: need === 'existente' ? 'other' : 'new-residential',
+    quote_system: ['steel-frame', 'casa-container'].includes(topicId) ? 'other' : 'conventional',
+  };
+}
+
 /** Same integer rounding as the checkout, which always quotes again on the server. */
 export function structuralPriceCents(pricing, areaText, days) {
   let text = String(areaText).trim();
@@ -83,18 +101,20 @@ function initCalculator(doc) {
   const days = box.querySelector('#calc-days');
   const total = box.querySelector('[data-calc-total]');
   const context = box.querySelector('[data-calc-context]');
+  const buy = box.querySelector('a[href*="#monte-seu-projeto"]');
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const update = () => {
     const cents = structuralPriceCents(pricing, area.value, Number(days.value));
     area.setAttribute('aria-invalid', String(cents === null));
     box.classList.toggle('is-invalid', cents === null);
+    if (buy) buy.href = cents === null ? '/projetos-prontos/#monte-seu-projeto' :
+      `/projetos-prontos/?area=${PLAIN_AREA(area.value)}&prazo=${days.value}&disciplinas=estrutura#monte-seu-projeto`;
     context.textContent = cents === null ? '' : `${area.value.trim()} m² em ${days.value} dias`;
     total.textContent = cents === null ? `Informe uma área de ${pricing.areaMin} a ${pricing.areaMax.toLocaleString('pt-BR')} m².` : money.format(cents / 100);
   };
   area.addEventListener('input', update);
   days.addEventListener('change', update);
-  // The page already states the first price; only a restored field needs a new one.
-  if (area.value !== area.defaultValue || !days.selectedOptions[0].defaultSelected) update();
+  update();
 }
 
 export function initStructuralResidential(doc, win) {
@@ -227,6 +247,19 @@ export function initStructuralResidential(doc, win) {
       return;
     }
     form.querySelector('[data-brief-output]').value = composeBrief(values(), search);
+    const topic = topics.find(item => item.subject === topicSelect.value);
+    const days = doc.getElementById('calc-days');
+    const fields = structuralQuoteFields({ need: needSelect.value, topicId: topic?.id || '',
+      other: !topic && topicSelect.selectedIndex > 0, area: values().area,
+      days: days && !days.selectedOptions[0].defaultSelected ? days.value : '' });
+    for (const [name, value] of Object.entries(fields)) {
+      let input = form.querySelector(`[name="${name}"]`);
+      if (!input) {
+        input = Object.assign(doc.createElement('input'), { type: 'hidden', name });
+        form.append(input);
+      }
+      input.value = value;
+    }
   }, true);
 
   // Later steps hold required fields that are hidden here; native validation

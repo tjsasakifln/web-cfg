@@ -45,10 +45,6 @@ def _strip_tags(value: str) -> str:
     return re.sub(r"<[^>]+>", " ", value)
 
 
-def _sha256(path: Path) -> str:
-    # Keep the evidence stable across Windows and Linux checkouts.
-    normalized = path.read_bytes().replace(b"\r\n", b"\n")
-    return hashlib.sha256(normalized).hexdigest()
 
 
 def test_measurement_delay_canary_389_is_single_url_and_fail_closed():
