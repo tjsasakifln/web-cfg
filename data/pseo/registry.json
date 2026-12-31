@@ -12,7 +12,7 @@
     "reject": 18
   },
   "dataset_hash": "0d8757f7cda3a6770aefaea9b8732574fa7bae5265b5f446abcfd0a6562d7b30",
-  "generated_at": "2026-10-14",
+  "generated_at": "2026-12-31",
   "human_review_policy": {
     "indexable_states": [
       "APPROVED",
@@ -495,6 +495,7 @@
         "h1": "Contratação de engenharia em Prefeitura Municipal de Caxias do Sul: o que os dados públicos mostram",
         "mandatory_fail": [
           "agency_name_ingestion_prefix",
+          "data_age_days>120",
           "max_single_day_share>0.70",
           "suppliers<3",
           "temporal_span_days<180"
@@ -540,28 +541,30 @@
       ],
       "h1": "Contratação de engenharia em Prefeitura Municipal de Caxias do Sul: o que os dados públicos mostram",
       "human_review": "NEEDS_DATA_FIX",
-      "indexability_score": 83,
-      "indexability_score_alias": 83,
+      "indexability_score": 77,
+      "indexability_score_alias": 77,
       "intent": "avaliar_orgao_comprador",
-      "last_material_change": "2026-08-29",
+      "last_material_change": "2026-12-31",
       "mandatory_fail": [
         "agency_name_ingestion_prefix",
         "suppliers<3",
         "temporal_span_days<180",
-        "max_single_day_share>0.70"
+        "max_single_day_share>0.70",
+        "data_age_days>120"
       ],
       "observation_count": 49,
       "page_id": "agency-88830609",
-      "page_material_hash": "40c3e6f82415539eab0fb530692a44f522d7ae955b701a18a1491bb50d38d87f",
+      "page_material_hash": "ba3c11c6b46dfeb47a783db0e4fcb7a98dfea8ea109b8331bd3fb7e344d3b4f1",
       "page_type": "agency",
-      "publication_decision_reason": "agency_name_ingestion_prefix; suppliers<3; temporal_span_days<180; max_single_day_share>0.70; score=83",
+      "publication_decision_reason": "agency_name_ingestion_prefix; suppliers<3; temporal_span_days<180; max_single_day_share>0.70; data_age_days>120; score=77",
       "quality_eligible": false,
       "reasons": [
         "agency_name_ingestion_prefix",
         "suppliers<3",
         "temporal_span_days<180",
         "max_single_day_share>0.70",
-        "score=83"
+        "data_age_days>120",
+        "score=77"
       ],
       "region": "RS",
       "related_urls": [],
@@ -599,7 +602,7 @@
         "comparability": 6,
         "differentiation": 8,
         "evidence": 15,
-        "freshness": 6,
+        "freshness": 0,
         "icp_adherence": 18,
         "service_cta": 4
       },
@@ -631,6 +634,7 @@
         "h1": "Valores de contratos: Manutenção predial e serviços de engenharia (Rio Grande do Sul)",
         "mandatory_fail": [
           "buyers<3",
+          "data_age_days>180",
           "max_buyer_share>0.60",
           "no_comparison_group",
           "temporal_span_days<90"
@@ -655,28 +659,30 @@
       "evidences_checked": null,
       "h1": "Valores de contratos: Manutenção predial e serviços de engenharia (Rio Grande do Sul)",
       "human_review": "PENDING",
-      "indexability_score": 73,
-      "indexability_score_alias": 73,
+      "indexability_score": 67,
+      "indexability_score_alias": 67,
       "intent": "estimar_valores_dispersao",
-      "last_material_change": "2026-09-01",
+      "last_material_change": "2026-12-31",
       "mandatory_fail": [
         "buyers<3",
         "temporal_span_days<90",
         "max_buyer_share>0.60",
-        "no_comparison_group"
+        "no_comparison_group",
+        "data_age_days>180"
       ],
       "observation_count": 19,
       "page_id": "price-manutencao-predial-engenharia-rs",
-      "page_material_hash": "9d0fe28d200d8c03a8647754707aa295745599a1dbe1844e44757b2d419b4e66",
+      "page_material_hash": "682bf1b374f17cca4dc5434d992f5d02f427a844b43ac8ae4b12d8962e4f0d16",
       "page_type": "price",
-      "publication_decision_reason": "buyers<3; temporal_span_days<90; max_buyer_share>0.60; no_comparison_group; score=73",
+      "publication_decision_reason": "buyers<3; temporal_span_days<90; max_buyer_share>0.60; no_comparison_group; data_age_days>180; score=67",
       "quality_eligible": false,
       "reasons": [
         "buyers<3",
         "temporal_span_days<90",
         "max_buyer_share>0.60",
         "no_comparison_group",
-        "score=73"
+        "data_age_days>180",
+        "score=67"
       ],
       "region": "RS",
       "related_urls": [],
@@ -717,7 +723,7 @@
         "comparability": 2,
         "differentiation": 10,
         "evidence": 8,
-        "freshness": 6,
+        "freshness": 0,
         "icp_adherence": 14,
         "service_cta": 5
       },
@@ -2122,8 +2128,8 @@
       ],
       "h1": "Inconsistência entre orçamento de referência e edital",
       "human_review": "PENDING",
-      "indexability_score": 86,
-      "indexability_score_alias": 86,
+      "indexability_score": 85,
+      "indexability_score_alias": 85,
       "intent": "proteger_margem_proposta_contrato",
       "last_material_change": "2026-08-29",
       "mandatory_fail": [],
@@ -2131,11 +2137,11 @@
       "page_id": "prob-orcamento-edital",
       "page_material_hash": "9efe8c375986abd7674012f18a3f951cf4a29b0f5ff3fd96e819adf6d7d2a272",
       "page_type": "problem_service",
-      "publication_decision_reason": "gates_ok; score=86; human_review=PENDING_blocks_index",
+      "publication_decision_reason": "gates_ok; score=85; human_review=PENDING_blocks_index",
       "quality_eligible": true,
       "reasons": [
         "gates_ok",
-        "score=86",
+        "score=85",
         "human_review=PENDING_blocks_index"
       ],
       "region": null,
@@ -2187,7 +2193,7 @@
         "comparability": 5,
         "differentiation": 10,
         "evidence": 14,
-        "freshness": 9,
+        "freshness": 8,
         "icp_adherence": 16,
         "service_cta": 5
       },
@@ -2256,8 +2262,8 @@
       ],
       "h1": "Referência SINAPI/SICRO e risco de margem na proposta",
       "human_review": "PENDING",
-      "indexability_score": 86,
-      "indexability_score_alias": 86,
+      "indexability_score": 85,
+      "indexability_score_alias": 85,
       "intent": "proteger_margem_proposta_contrato",
       "last_material_change": "2026-08-29",
       "mandatory_fail": [],
@@ -2265,11 +2271,11 @@
       "page_id": "prob-sinapi-sicro",
       "page_material_hash": "bf5e9b31a4ea9fcac34b7582b6a42be47d8ba755cdcc73857abd8ca79c25ad27",
       "page_type": "problem_service",
-      "publication_decision_reason": "gates_ok; score=86; human_review=PENDING_blocks_index",
+      "publication_decision_reason": "gates_ok; score=85; human_review=PENDING_blocks_index",
       "quality_eligible": true,
       "reasons": [
         "gates_ok",
-        "score=86",
+        "score=85",
         "human_review=PENDING_blocks_index"
       ],
       "region": null,
@@ -2321,7 +2327,7 @@
         "comparability": 5,
         "differentiation": 10,
         "evidence": 14,
-        "freshness": 9,
+        "freshness": 8,
         "icp_adherence": 16,
         "service_cta": 5
       },
@@ -2379,8 +2385,8 @@
       ],
       "h1": "Medição e glosa em contratos com execução contínua",
       "human_review": "PENDING",
-      "indexability_score": 76,
-      "indexability_score_alias": 76,
+      "indexability_score": 75,
+      "indexability_score_alias": 75,
       "intent": "proteger_margem_proposta_contrato",
       "last_material_change": "2026-08-29",
       "mandatory_fail": [],
@@ -2388,11 +2394,11 @@
       "page_id": "prob-medicao-glosa",
       "page_material_hash": "4489c5df0a17cabc38d44f81b3bdef8e033affc76686f0d75ad998556c121cf2",
       "page_type": "problem_service",
-      "publication_decision_reason": "gates_ok; score=76",
+      "publication_decision_reason": "gates_ok; score=75",
       "quality_eligible": false,
       "reasons": [
         "gates_ok",
-        "score=76"
+        "score=75"
       ],
       "region": null,
       "related_urls": [
@@ -2433,7 +2439,7 @@
         "comparability": 5,
         "differentiation": 10,
         "evidence": 7,
-        "freshness": 9,
+        "freshness": 8,
         "icp_adherence": 13,
         "service_cta": 5
       },
@@ -2496,8 +2502,8 @@
       ],
       "h1": "Aditivos, serviços extras e erosão de margem",
       "human_review": "PENDING",
-      "indexability_score": 86,
-      "indexability_score_alias": 86,
+      "indexability_score": 85,
+      "indexability_score_alias": 85,
       "intent": "proteger_margem_proposta_contrato",
       "last_material_change": "2026-08-29",
       "mandatory_fail": [],
@@ -2505,11 +2511,11 @@
       "page_id": "prob-aditivos-margem",
       "page_material_hash": "afdc58a5852676566a26060705b5ef6d7c5790a1a3c1579071d3a8c049e3636a",
       "page_type": "problem_service",
-      "publication_decision_reason": "gates_ok; score=86; human_review=PENDING_blocks_index",
+      "publication_decision_reason": "gates_ok; score=85; human_review=PENDING_blocks_index",
       "quality_eligible": true,
       "reasons": [
         "gates_ok",
-        "score=86",
+        "score=85",
         "human_review=PENDING_blocks_index"
       ],
       "region": null,
@@ -2560,7 +2566,7 @@
         "comparability": 5,
         "differentiation": 10,
         "evidence": 14,
-        "freshness": 9,
+        "freshness": 8,
         "icp_adherence": 16,
         "service_cta": 5
       },
@@ -2618,8 +2624,8 @@
       ],
       "h1": "Reequilíbrio diante de dispersão de preços e insumos",
       "human_review": "PENDING",
-      "indexability_score": 78,
-      "indexability_score_alias": 78,
+      "indexability_score": 77,
+      "indexability_score_alias": 77,
       "intent": "proteger_margem_proposta_contrato",
       "last_material_change": "2026-08-29",
       "mandatory_fail": [],
@@ -2627,11 +2633,11 @@
       "page_id": "prob-reequilibrio",
       "page_material_hash": "7750f95185388aa6e6285af6cae59f1eaf0e5fde139cbd53c3b97078f02928c9",
       "page_type": "problem_service",
-      "publication_decision_reason": "gates_ok; score=78",
+      "publication_decision_reason": "gates_ok; score=77",
       "quality_eligible": false,
       "reasons": [
         "gates_ok",
-        "score=78"
+        "score=77"
       ],
       "region": null,
       "related_urls": [
@@ -2673,7 +2679,7 @@
         "comparability": 5,
         "differentiation": 10,
         "evidence": 8,
-        "freshness": 9,
+        "freshness": 8,
         "icp_adherence": 14,
         "service_cta": 5
       },

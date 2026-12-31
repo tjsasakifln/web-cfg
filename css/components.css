@@ -100,14 +100,15 @@
 .dark-block p,.dark-block li,.dark-block dd{color:#d5dde6}
 .dark-block .eyebrow,.dark-block .tag{color:var(--lime)}
 .dark-block a:not(.button){color:#fff}
-.dark-block .button-secondary{color:#fff;border-color:rgba(255,255,255,.55)}
-.dark-block .button-secondary:hover,.dark-block .button-secondary:focus-visible{background:#fff;color:var(--ink);border-color:#fff}
+.dark-block .button-secondary,.sec--dark .contact-primary .button-secondary{color:#fff;border-color:rgba(255,255,255,.55)}
+.dark-block .button-secondary:hover,.dark-block .button-secondary:focus-visible,.sec--dark .contact-primary .button-secondary:hover,.sec--dark .contact-primary .button-secondary:focus-visible{background:#fff;color:var(--ink);border-color:#fff}
 .section--soft{background:var(--soft)}
 
 /* Tables: real data, own scroll region, tabular numerals -------------------- */
 .table-scroll{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius-sm)}
 .table-scroll:focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:var(--focus-ring)}
 .table-scroll table{margin:0;min-width:560px}
+.table-scroll .table-short{min-width:0}
 .table-scroll .data-table--wide{min-width:1100px}
 @media (max-width:700px){.data-table th,.data-table td{overflow-wrap:normal;word-break:normal}.data-table td:last-child,.data-table th:last-child{white-space:nowrap}}
 .data-table th{white-space:nowrap}

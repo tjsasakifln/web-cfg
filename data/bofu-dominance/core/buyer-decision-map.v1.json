@@ -49,7 +49,7 @@
     },
     {
       "path": "data/organic/public-family-registry.json",
-      "sha256": "59ae58a83d8f634df7e0da12eed3fd86f3b41a8949264e1f38bbd8510868a285"
+      "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
     },
     {
       "path": "data/bofu-dominance/frozen-specs/query-ownership.json",
@@ -2065,12 +2065,12 @@
         {
           "path": "data/organic/bofu-intent-matrix.json",
           "previous_sha256": "c8a8c7f0e1d73144f9b3f8f938e12e7f70122b7c87e3af01ca3ea1c57de78409",
-          "sha256": "4562b56ef175e3d96fd45ab3bf223762c876edaa6d1ba769ec84fbd3457758f2"
+          "sha256": "ac9967b053deef92e83a4ca738655d13b1428ce91d1a51814004fa53d9a7eec3"
         },
         {
           "path": "data/organic/public-family-registry.json",
           "previous_sha256": "fe2bad5aaf604a8a62786d6c4612e4e2112079789c5a31a997acea164757d5e6",
-          "sha256": "c1e611cb3236b6895bf6841f018adb0e8038e4d1c4fe1de4cf9a94ae8947a7a0"
+          "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
         }
       ]
     },
@@ -2080,8 +2080,8 @@
       "changed_sources": [
         {
           "path": "data/organic/public-family-registry.json",
-          "previous_sha256": "c1e611cb3236b6895bf6841f018adb0e8038e4d1c4fe1de4cf9a94ae8947a7a0",
-          "sha256": "bcdfaa3e68a7aaa71bed79c3627cd5e12ff55923fb3f74788afc335b602c2934"
+          "previous_sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826",
+          "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
         }
       ]
     },
@@ -2092,7 +2092,7 @@
       "changed_sources": [
         {
           "path": "data/organic/bofu-intent-matrix.json",
-          "previous_sha256": "4562b56ef175e3d96fd45ab3bf223762c876edaa6d1ba769ec84fbd3457758f2",
+          "previous_sha256": "ac9967b053deef92e83a4ca738655d13b1428ce91d1a51814004fa53d9a7eec3",
           "sha256": "ac9967b053deef92e83a4ca738655d13b1428ce91d1a51814004fa53d9a7eec3"
         }
       ]
@@ -2105,7 +2105,7 @@
         {
           "path": "data/organic/public-family-registry.json",
           "previous_sha256": "a415512e47949cfb5ad3a08d4a58a020dfd85fd3717f07c8441c8a30c3d43b23",
-          "sha256": "c7f6b2c3921436933b4215f86db541be651a09427187c37537650aaefa7ac60e"
+          "sha256": "abc74675541a626e0685524eec456e4e521a9f41b0ede76612a99843ddced826"
         }
       ]
     }

@@ -157,8 +157,9 @@ class StructuralResidentialPageTests(unittest.TestCase):
         # Without JavaScript the amount still says which house it is for.
         self.assertIn(f"{renderer.CALC_AREA} m² em {renderer.CALC_DAYS} dias</span>", calc)
 
-    def test_no_testimonial_or_registry_number_is_published(self) -> None:
-        self.assertNotRegex(self.source.lower(), r"depoimento|cliente satisfeito|crea[-/ ]?sc?\s*n?[º°]?\s*\d")
+    def test_no_testimonial_and_only_the_registered_crea_number(self) -> None:
+        self.assertNotRegex(self.source.lower(), r"depoimento|cliente satisfeito")
+        self.assertEqual({"166954-1"}, set(re.findall(r"CREA-SC (\d+-\d)", self.source)))
 
 
 if __name__ == "__main__":

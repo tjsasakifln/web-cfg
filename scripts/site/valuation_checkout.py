@@ -37,6 +37,9 @@ def load_offer(public_offer: dict) -> dict:
     return offer
 
 
+SAMPLE_PDF = "/assets/avaliacao-imobiliaria/laudo-de-avaliacao-exemplo-ficticio.pdf"
+
+
 def asset(path: Path) -> str:
     digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
     return f"/{path.relative_to(ROOT).as_posix()}?v={digest}"
@@ -71,7 +74,8 @@ def render(public_offer: dict, whatsapp: str) -> str:
     help_link = f'<a data-asset-id="{ASSET_ID}" data-offer-id="{ASSET_ID}" data-next-action-id="confirmar_agenda_whatsapp" href="{esc(whatsapp)}" target="_blank" rel="noopener">fale pelo WhatsApp</a>'
     return f'''<section class="section vc-section" id="comprar" aria-labelledby="comprar-title"><div class="container">
 <h2 id="comprar-title">Compre seu laudo de avaliação</h2>
-<p class="measure">Escolha o prazo, informe o imóvel e pague por Pix ou cartão no Mercado Pago. A lista de documentos aparece assim que o pagamento é confirmado.</p>
+<p class="measure">Escolha o prazo, informe o imóvel e pague por Pix ou cartão no Mercado Pago.</p>
+<p class="vc-sample"><a href="/conteudos/modelo-laudo-avaliacao-imovel/#laudo-completo"><img src="/assets/avaliacao-imobiliaria/laudo-exemplo-ficticio-pagina-1.jpg" alt="Primeira página do laudo de exemplo, com aviso de exemplo fictício" width="240" height="340" loading="lazy" decoding="async"/><span>Leia um laudo de exemplo completo antes de comprar</span></a> <span>Dados fictícios. Mostra vistoria, amostra, cálculo e valor. <a href="{SAMPLE_PDF}" download>Baixar em PDF</a></span></p>
 <form id="vc-form" class="vc-form" action="/api/web/project-orders?op=service-checkout" method="post" novalidate data-service-purchase data-runtime-profile="project_service_checkout_v1">
 <fieldset id="vc-fields" disabled><legend>Dados da compra</legend>
 <div class="vc-options" role="radiogroup" aria-label="Prazo de entrega">{cards}</div>
@@ -84,10 +88,16 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <div><label for="vc-phone">WhatsApp com DDD</label><input id="vc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required/></div>
 <div class="vc-wide"><label for="vc-email">E-mail</label><input id="vc-email" name="email" type="email" autocomplete="email" maxlength="180" required/></div>
 </div>
-<label class="vc-consent" for="vc-terms"><input id="vc-terms" name="acceptedTerms" type="checkbox" required/><span>Li e aceito as condições da compra e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+<label class="vc-consent" for="vc-terms"><input id="vc-terms" name="acceptedTerms" type="checkbox" required/><span>Li e aceito as <a href="#condicoes-da-compra" data-open-terms>condições da compra</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 <p class="vc-message" id="vc-message" role="alert" hidden></p>
 <button class="button button-primary button-lg" id="vc-pay" type="submit">Pagar {money(offer["options"][0]["amountCents"])}</button>
 </fieldset>
+<dl class="vc-facts">
+<div><dt>Quem assina</dt><dd>O responsável técnico da CONFENGE, <a href="/especialista/tiago-jun-sasaki/">Tiago Jun Sasaki</a>, engenheiro civil pela EESC-USP com pós-graduação em Avaliações de Imóveis Urbanos e Perícias, CREA-SC 166954-1. A ART acompanha o laudo.</dd></div>
+<div><dt>Depois de pagar</dt><dd>Esta página confirma o pagamento e você envia os documentos pelo WhatsApp. Conferimos em até um dia útil e confirmamos por escrito o início do prazo.</dd></div>
+<div><dt>Documentos</dt><dd><ul>{documents}</ul></dd></div>
+<div><dt>Se desistir</dt><dd>Você pode cancelar em até sete dias da contratação, sem explicar o motivo, e recebe tudo de volta pelo Mercado Pago.</dd></div>
+</dl>
 <p class="vc-note" id="vc-availability">A vistoria está no preço. Fora de Santa Catarina, um profissional parceiro da região visita o imóvel e o engenheiro responsável da CONFENGE elabora e assina o laudo. Se o imóvel for isolado ou não pudermos atender sua finalidade, avisamos antes de começar e você pode receber tudo de volta. Em caso de dúvida, {help_link}.</p>
 <details class="vc-terms" id="condicoes-da-compra"><summary>Condições da compra</summary><div>{terms}</div></details>
 <noscript><p>Para comprar por esta página, ative o JavaScript do navegador. Se preferir, {help_link}.</p></noscript>

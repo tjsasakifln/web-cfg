@@ -137,7 +137,7 @@
     lead_form_submit: 1, lead_form_success: 1, lead_persisted: 1, lead_receipt_correlated: 1,
     legal_article_view: 1, method_open: 1, monitor_cta_click: 1,
     monitor_request_persisted: 1, offer_view: 1,
-    organic_landing: 1, outbound_click: 1, page_view: 1, project_order_step: 1, proof_expand: 1,
+    organic_landing: 1, outbound_click: 1, page_view: 1, project_order_step: 1, proof_expand: 1, valuation_order_step: 1,
     pseo_related_page_click: 1, pseo_source_open: 1, pseo_table_interaction: 1,
     qualification_stage_select: 1, qualification_urgency_select: 1,
     scroll_depth: 1, service_page_view: 1, session_start: 1,
@@ -165,6 +165,11 @@
     step: ['started', 'proposal_requested', 'summary_opened', 'order_created', 'payment_opened', 'failed'],
     area_band: ['none', 'up-to-100', '101-250', '251-500', '501-1000', 'over-1000'],
     failure_reason: ['unavailable', 'rejected', 'quote_changed', 'conflict', 'rate_limited', 'storage', 'network'],
+  };
+  const VALUATION_ORDER_PROPERTIES = {
+    step: ['started', 'order_created', 'payment_opened', 'payment_confirmed', 'failed'],
+    delivery: ['standard', 'express', 'unknown'],
+    failure_reason: ['unavailable', 'rejected', 'quote_changed', 'rate_limited', 'storage', 'network'],
   };
   // Finite commerce dimensions mirror event-registry.json. No visitor input or identifiers.
   const TOOL_COMMERCE_PROPERTIES = {
@@ -742,6 +747,12 @@
       if (resolved.canonical === 'project_order_step') {
         if (!params || ['step', 'area_band'].some(key => !PROJECT_ORDER_PROPERTIES[key].includes(params[key]))) return;
         params = Object.fromEntries(Object.entries(PROJECT_ORDER_PROPERTIES)
+          .filter(([key, values]) => values.includes(params[key]))
+          .map(([key]) => [key, params[key]]));
+      }
+      if (resolved.canonical === 'valuation_order_step') {
+        if (!params || ['step', 'delivery'].some(key => !VALUATION_ORDER_PROPERTIES[key].includes(params[key]))) return;
+        params = Object.fromEntries(Object.entries(VALUATION_ORDER_PROPERTIES)
           .filter(([key, values]) => values.includes(params[key]))
           .map(([key]) => [key, params[key]]));
       }

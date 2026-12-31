@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import os
 import shutil
 import tempfile
@@ -412,7 +413,9 @@ def rendered_content_hash(
         from scripts.pseo.public_artifact import finalize_public_artifact
 
         finalize_public_artifact(public_root)
-        return hashlib.sha256(page.read_bytes()).hexdigest()
+        # A stylesheet edit is not a content edit: drop the shared CSS version.
+        text = re.sub(r"(/styles(?:-[a-z]+)?)\.[0-9a-f]{8,64}\.css", r"\1.css", page.read_text(encoding="utf-8"))
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def _record_checklist(

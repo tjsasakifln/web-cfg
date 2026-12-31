@@ -166,11 +166,11 @@ def test_contact_block_leads_with_the_expected_channel_and_keeps_alternatives() 
         block = re.search(r'<div class="contact-primary">[\s\S]*?</div>', document).group(0)
         primary = re.findall(r'<a\b[^>]*class="button button-primary"[^>]*>([^<]*)</a>', block)
         offer = route == "avaliacao-imoveis-urbanos"
-        assert primary == ["Tirar dúvidas pelo WhatsApp" if offer else "Preencher a solicitação"], route
+        assert primary == ["Comprar o laudo online" if offer else "Preencher a solicitação"], route
         first = re.search(r'<a\b[^>]*class="button button-primary"[^>]*>', block).group(0)
         form = re.search(r'<a\b[^>]*-contact-calm[^>]*>', block).group(0)
         assert 'href="/#contato"' in form, route
-        assert ('href="https://wa.me/' in first) if offer else first == form, route
+        assert ('href="#comprar"' in first) if offer else first == form, route
         whatsapp = re.search(r'<a\b[^>]*href="https://wa\.me/[^>]*>([^<]*)</a>', block)
         label = "Tirar dúvidas pelo WhatsApp" if offer else "Conversar pelo WhatsApp"
         assert whatsapp and whatsapp.group(1) == label, route
@@ -186,11 +186,12 @@ def test_deliverables_offer_the_hero_proposal_path_inline() -> None:
         section_id = page.get("deliverables_id", "entregas-servico")
         section = document.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
         tag = re.search(
-            rf'<a\b[^>]*data-cta-id="{re.escape(page["route"])}-deliverables-proposal"[^>]*>([^<]*)</a>',
+            rf'<a\b[^>]*data-cta-id="{re.escape(page["route"])}-deliverables-(?:proposal|buy)"[^>]*>([^<]*)</a>',
             section,
         )
         assert tag, page["route"]
-        assert tag.group(1) == page["hero"]["cta"]
-        assert f'href="#{page["contact_id"]}"' in tag.group(0)
+        buy = page["hero"].get("buy_cta")
+        assert tag.group(1) == (buy or page["hero"]["cta"])
+        assert f'href="#{"comprar" if buy else page["contact_id"]}"' in tag.group(0)
         assert f'id="{page["contact_id"]}"' in document
         assert "position:fixed" not in section and "sticky" not in section

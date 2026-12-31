@@ -578,6 +578,12 @@
       "match": {
         "prefix": "/conteudos/"
       },
+      "priced_reference_routes": [
+        {
+          "route": "/conteudos/modelo-laudo-avaliacao-imovel/",
+          "reason": "Os valores são os do laudo de exemplo fictício, não uma oferta. A compra fica em /avaliacao-imoveis-urbanos/#comprar."
+        }
+      ],
       "gate_coverage": {
         "conversion": "full",
         "copy": "full",

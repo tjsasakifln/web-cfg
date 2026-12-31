@@ -152,6 +152,8 @@ export function initStructuralResidential(doc, win) {
     rateCta.dataset.ctaId = original.ctaId;
     rateCta.dataset.tema = original.tema;
     rateTopic = topic?.ownProposal ? topic : null;
+    doc.querySelector('[data-hero-simulator]').hidden = Boolean(rateTopic);
+    doc.querySelector('[data-hero-form]').hidden = !rateTopic;
     if (!topic?.ownProposal) return;
     ratePrice.querySelector('strong').textContent = 'Preço por proposta';
     ratePrice.querySelector('span').textContent = `para ${topic.subject}`;

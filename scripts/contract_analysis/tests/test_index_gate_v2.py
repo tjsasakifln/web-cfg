@@ -6,6 +6,7 @@ Legacy tokens and one-byte drift must refuse INDEX. No hardcoded live hashes.
 
 from __future__ import annotations
 
+import re
 import json
 import shutil
 import sys
@@ -452,7 +453,8 @@ def test_rendered_hash_equals_full_assembled_artifact_with_scrub(tmp_path):
     assert report["ok"], report
     published = tmp_path / "_site" / page.relative_to(tmp_path)
     assert "—" not in published.read_text(encoding="utf-8")
-    assert hashlib.sha256(published.read_bytes()).hexdigest() == expected
+    text = re.sub(r"(/styles)\.[0-9a-f]+\.css", r"\1.css", published.read_text(encoding="utf-8"))
+    assert hashlib.sha256(text.encode("utf-8")).hexdigest() == expected
 
 
 def test_index_count_xor_and_no_other_slug(tmp_path, monkeypatch):

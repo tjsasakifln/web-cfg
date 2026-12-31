@@ -38,6 +38,11 @@ const events = [
   // simulador de projetos: calculou 300 m² e abriu o resumo
   ev("stay", "project_order_step", "2027-01-06T15:00:13Z", { step: "started", area_band: "251-500" }, { path: "/projetos-prontos/" }),
   ev("stay", "project_order_step", "2027-01-06T15:00:14Z", { step: "summary_opened", area_band: "251-500" }, { path: "/projetos-prontos/" }),
+  // laudo: abriu o exemplo, baixou o PDF, foi à compra, criou pedido e pagou
+  ev("yt", "page_view", DAY, {}, { path: "/conteudos/modelo-laudo-avaliacao-imovel/" }),
+  ev("yt", "cta_click", DAY, { destination_type: "download", destination_path: "/assets/avaliacao-imobiliaria/laudo-de-avaliacao-exemplo-ficticio.pdf/" }, { path: "/conteudos/modelo-laudo-avaliacao-imovel/" }),
+  ev("yt", "page_view", DAY, {}, { path: "/avaliacao-imoveis-urbanos/" }),
+  ...["started", "order_created", "payment_opened", "payment_confirmed"].map((step) => ev("yt", "valuation_order_step", DAY, { step, delivery: "standard" }, { path: "/avaliacao-imoveis-urbanos/" })),
   // domingo 23h30 em São Paulo ainda é a semana fechada; segunda 00h30 já não é
   ev("sunday", "page_view", "2027-01-11T02:30:00Z", { referrer_host: "www.bing.com" }),
   ev("monday", "page_view", "2027-01-11T03:30:00Z", { referrer_host: "www.bing.com" }),
@@ -72,6 +77,7 @@ assert.equal(week.form_blocked_antibot, 1);
 assert.equal(week.requests, 1, "pedido é registro no servidor");
 assert.deepEqual(week.projects, { visits: 1, started: 1, proposal_requested: 0, summary_opened: 1, order_created: 0,
   payment_opened: 0, failed: 0, areas: [{ key: "251-500", visits: 1 }] });
+assert.deepEqual(week.valuation, [{ key: "youtube", sample: 1, downloads: 1, offer: 1, started: 1, orders: 1, paid: 1 }]);
 assert.deepEqual(sales, { requests_total: 2, proposals: 1, contracts: 1, without_progress: 1 });
 assert.ok(report.findings.some((f) => /antirrobô/.test(f)));
 

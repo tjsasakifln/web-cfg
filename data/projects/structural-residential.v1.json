@@ -71,6 +71,7 @@
       "body": "Mesmo sem segundo andar, vãos de sala, caixa-d’água, telhado e solo mudam vigas e fundação. Resolver isso no desenho evita decidir no canteiro.",
       "items": ["Posição de pilares e vigas junto com a planta", "Fundação conforme os dados do solo", "Pranchas para o construtor orçar e executar"],
       "terms": "Preço por m² desta página, com contratação online para as casas que atendem aos critérios.",
+      "simulator": true,
       "whatsapp": "Quero um projeto estrutural para uma casa térrea."
     },
     {
@@ -217,7 +218,7 @@
       {"ask": "A fundação está no preço?", "answer": "Sim, calculada com os dados da sondagem. Se você ainda não fez o ensaio, indicamos qual pedir."},
       {"ask": "As armações vêm detalhadas?", "answer": "Sim. A estrutura é dimensionada e detalhada, com as especificações."},
       {"ask": "Em que formato recebo?", "answer": "Pranchas em PDF e desenhos editáveis em DWG."},
-      {"ask": "Quem assina?", "answer": "Engenheiro habilitado, com a ART de elaboração incluída."},
+      {"ask": "Quem assina?", "answer": "Tiago Jun Sasaki, engenheiro civil e responsável técnico da CONFENGE, CREA-SC 166954-1. A ART de elaboração está incluída."},
       {"ask": "Posso pedir ajustes?", "answer": "Duas rodadas antes da conclusão. Corrigir erro do projeto não gasta rodada."},
       {"ask": "Quando o prazo começa?", "answer": "Com o pagamento confirmado e os documentos completos, em até três dias úteis, com a data final por escrito."},
       {"ask": "O que não entra no preço?", "answer": "Sondagem, levantamento e visita em campo, taxas, aprovação na prefeitura e execução da obra."}

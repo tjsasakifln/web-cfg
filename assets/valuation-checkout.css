@@ -15,10 +15,18 @@
 .vc-grid label,.vc-order label{display:block;font-weight:600;margin-bottom:.3rem}
 .vc-section input:not([type=radio]):not([type=checkbox]),.vc-section select,.vc-section textarea{width:100%;min-height:48px;padding:.65rem .75rem;border:1px solid #7a8794;font:inherit;font-size:1rem;background:#fff;color:#061a33}
 .vc-section [aria-invalid=true]{border-color:#a3231b;border-width:2px}
-.vc-consent{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;margin-bottom:.75rem}
+.vc-consent a{text-decoration:underline;text-underline-offset:.2em}.vc-consent{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;margin-bottom:.75rem}
 .vc-consent input{width:1.5rem;height:1.5rem;flex:none;accent-color:#2d6f2d}
 .vc-message{color:#a3231b;font-weight:600}
 .vc-note{margin-top:1rem}
+.vc-sample{display:grid;gap:.5rem;max-width:46rem;margin-top:1.25rem}
+.vc-sample>a:first-child{display:flex;gap:1rem;align-items:center;font-weight:600;min-height:44px}
+.vc-sample img{width:84px;height:auto;border:1px solid #c5ced8;flex:none}
+.vc-sample a,.vc-facts a{text-decoration:underline;text-underline-offset:.15em}
+.vc-facts{display:grid;gap:.9rem;margin:1.5rem 0 0}
+.vc-facts dt{font-weight:600}
+.vc-facts dd{margin:0}
+.vc-facts ul{margin:.25rem 0 0;padding-left:1.2rem}
 .vc-terms summary,.vc-order summary{min-height:44px;padding:.6rem 0;font-weight:600;cursor:pointer}
 .vc-terms div p{white-space:pre-line}
 #vc-pay{width:100%}

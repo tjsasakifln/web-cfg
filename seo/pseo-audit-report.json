@@ -21,10 +21,10 @@
       }
     },
     "determinism": {
-      "first_hash": "1769c6f5ede489d00d3c3f48a5f6316cd6eb8651d7bdb156cff1640dc341dc20",
-      "second_hash": "1769c6f5ede489d00d3c3f48a5f6316cd6eb8651d7bdb156cff1640dc341dc20",
+      "first_hash": "bb2864935d308939e743223e71ad77f17e635d6f444c7b91675d59c3915bf0f5",
+      "second_hash": "bb2864935d308939e743223e71ad77f17e635d6f444c7b91675d59c3915bf0f5",
       "deterministic": true,
-      "page_count": 14
+      "page_count": 19
     },
     "tracking": {
       "events_declared_or_handled": [
@@ -41,9 +41,9 @@
       "confengeTrack_exported": true
     },
     "regression": {
-      "conteudos_pages": 128,
+      "conteudos_pages": 244,
       "missing_pillars": [],
-      "main_sitemap_urls": 107,
+      "main_sitemap_urls": 350,
       "ok": true
     },
     "data_forbidden": {
@@ -52,7 +52,7 @@
     },
     "editorial": {
       "ok": true,
-      "generated_from": "data\\pseo\\registry.json",
+      "generated_from": "data/pseo/registry.json",
       "page_count": 23,
       "publish_fail_count": 0,
       "p0_issue_count": 7,
@@ -104,7 +104,7 @@
           "editorial_decision": "REJECT_DUPLICATE_OR_WEAK",
           "indexability": "reject",
           "reviewer": "tiago-sasaki-editorial-audit",
-          "page_material_hash": "d40cd67a939d9063dca65e38c5a1956595caebc9d3c3b8dbf4c4ccc9d72766cd"
+          "page_material_hash": "b296bc3e4c798f13863deaabe0e090fb390941938c7af5b01144ac4161afb53f"
         },
         {
           "page_id": "market-pavimentacao-infraestrutura-viaria-pi",
@@ -142,7 +142,7 @@
           "editorial_decision": "REJECT_DUPLICATE_OR_WEAK",
           "indexability": "reject",
           "reviewer": null,
-          "page_material_hash": "a1b83dad4b09d2224634012cebbe0656e647e8c44f79c763efeaee363f5089c0"
+          "page_material_hash": "71d8c36d51b82f452a5bbd41dbcde402fe279fe9d6f83c90d99fe3dc81a3f574"
         },
         {
           "page_id": "market-edificacoes-publicas-mg",
@@ -180,7 +180,7 @@
           "editorial_decision": "REJECT_DUPLICATE_OR_WEAK",
           "indexability": "reject",
           "reviewer": "tiago",
-          "page_material_hash": "cb22db149447e316a40c4042cde24f717744b7deb0e383e10934f4cf129c14d1"
+          "page_material_hash": "9db33d569c58c997314f16d6f0a12fd0ed94dd78b96eb62e946fa7a75c893f95"
         },
         {
           "page_id": "market-edificacoes-publicas-rs",
@@ -218,7 +218,7 @@
           "editorial_decision": "REJECT_DUPLICATE_OR_WEAK",
           "indexability": "reject",
           "reviewer": null,
-          "page_material_hash": "e6f57fe80e18fbbde630918d1ff92310e56178ff46ef7aa0e43642b500c14045"
+          "page_material_hash": "31045f87b363e135496c5188595b677ffee452af94d14d16579ded4ece0e1016"
         },
         {
           "page_id": "agency-88830609",
@@ -543,7 +543,7 @@
           "editorial_decision": "REJECT_DUPLICATE_OR_WEAK",
           "indexability": "reject",
           "reviewer": null,
-          "page_material_hash": "a1b02e142b5d76e87b7bb0ed6ee59081bae30cb1b9334d93701ae0cedafd1596"
+          "page_material_hash": "3596a71f28534f8c535b13fdf0092e3eff991fde1c69ad4acd186c189c3fb671"
         },
         {
           "page_id": "radar-edificacoes-publicas-pr",
