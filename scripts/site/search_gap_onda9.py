@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from build_sample_valuation_report import compute, report_html
+from build_sample_valuation_report import PAGES, compute, report_html
 from search_gap_common import cta, valuation_purchase_link
 
 SERVICE = "/avaliacao-imoveis-urbanos/"
@@ -36,7 +36,7 @@ GUIDES = [
         "reason": "Ubersuggest Brasil: modelo de laudo de avaliação de imóvel (390 buscas mensais), modelo em Word (320) e laudo simples em PDF (210). A página explica e fornece um roteiro, sem competir com a contratação.",
         "title": "Modelo de laudo de avaliação de imóvel completo",
         "h1": "Modelo de laudo de avaliação de imóvel, com exemplo completo",
-        "description": "Leia um laudo de avaliação fictício do começo ao fim: vistoria, 24 dados de mercado, cálculo, graus da norma e valor. Baixe em PDF, com roteiro em Word.",
+        "description": "Laudo de avaliação fictício completo: vistoria, fotos, planta, 24 dados de mercado, gráficos, cálculo, valor e anexos. Baixe em PDF, com roteiro em Word.",
         "image": "/assets/og-confenge.jpg",
         "image_alt": "CONFENGE, guia do laudo de avaliação de imóveis urbanos",
         "search": "modelo laudo avaliação imóvel urbano word pdf exemplo documentos vistoria método art laudo técnico inventário financiamento",
@@ -45,9 +45,11 @@ GUIDES = [
 <section id="laudo-completo">
 <h2>Laudo de avaliação completo, com dados fictícios</h2>
 <p><strong>{SAMPLE["data"]["notice"]}.</strong> {SAMPLE["data"]["about"]} Sem assinatura, registro ou ART. Não use como laudo.</p>
-<p>O exemplo avalia um apartamento de 82 m² para venda. Você vê como a vistoria e os dados de mercado levam ao valor e em que ponto cada conta pode ser conferida.</p>
+<p>O exemplo avalia um apartamento de 82 m² para venda e segue as partes 1 e 2 da NBR 14653. Ele mostra a vistoria, os 24 dados de mercado, os testes do modelo e cada conta até o valor. O item 14 indica onde cada exigência da norma é atendida.</p>
+<p>O PDF tem {PAGES} páginas. Além do que está aqui, traz as fichas dos 24 dados, a planilha do modelo, as matrizes e o glossário.</p>
 <p><a href="{SAMPLE_PDF}" download>Baixar o laudo de exemplo em PDF</a> ou {cta(SERVICE + "#comprar", "comprar o laudo do seu imóvel", "guia-modelo-laudo-exemplo-compra")}.</p>
 {report_html(SAMPLE)}
+<p><a href="{SAMPLE_PDF}" download>Baixar as {PAGES} páginas em PDF</a> ou {cta(SERVICE + "#comprar", "comprar o laudo do seu imóvel", "guia-modelo-laudo-exemplo-fim-compra")}.</p>
 </section>
 <section id="modelo">
 <h2>Modelo de laudo em Word e PDF para organizar o pedido</h2>

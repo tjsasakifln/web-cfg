@@ -13,23 +13,455 @@
   "finish_high": 1,
   "distance_km": 1.4,
   "description": "Apartamento no 3º andar, com três dormitórios, uma suíte, sala, cozinha, área de serviço e uma vaga. Edifício de oito pavimentos, com elevador. Construído há 11 anos.",
-  "documents": "Matrícula, IPTU, planta e convenção do condomínio, todos fictícios. A área privativa de 82 m² é a mesma nos quatro documentos.",
+  "documents": "Os cinco documentos são fictícios. A área privativa de 82 m² é a mesma na matrícula, no IPTU, na planta e na convenção. Não foi encontrada divergência entre eles.",
   "inspection": [
-   "Padrão de acabamento alto: piso de porcelanato, bancadas de pedra e esquadrias de alumínio.",
-   "Conservação boa. Pintura recente e instalações em uso no dia da visita.",
-   "Mancha seca no teto do banheiro social, sem umidade no dia da visita. Não foi feito ensaio.",
-   "Áreas medidas por amostragem em dois ambientes, com diferença inferior a 1% em relação à planta."
+   "Acabamento de padrão alto: piso de porcelanato, bancadas de pedra e esquadrias de alumínio.",
+   "Conservação boa, com pintura recente e instalações em uso no dia da visita.",
+   "Sala e dormitório 2 medidos no local, com diferença inferior a 1% em relação à planta.",
+   "Sala e dormitórios 1 e 2 com janela para a rua. Luz natural em todos os dormitórios.",
+   "Ocupação pela pessoa proprietária, que acompanhou a visita."
+  ],
+  "bearing": 335,
+  "characteristics": [
+   [
+    "Área privativa",
+    "82,00 m²"
+   ],
+   [
+    "Área comum",
+    "27,40 m²"
+   ],
+   [
+    "Área total",
+    "109,40 m²"
+   ],
+   [
+    "Fração ideal do terreno",
+    "1,5625%"
+   ],
+   [
+    "Dormitórios",
+    "3, sendo 1 suíte"
+   ],
+   [
+    "Vagas",
+    "1, coberta"
+   ],
+   [
+    "Pavimento",
+    "3º de 8"
+   ],
+   [
+    "Unidades por andar",
+    "8"
+   ],
+   [
+    "Idade",
+    "11 anos"
+   ],
+   [
+    "Padrão",
+    "Alto"
+   ],
+   [
+    "Conservação",
+    "Boa"
+   ],
+   [
+    "Ocupação na visita",
+    "Pela pessoa proprietária"
+   ]
+  ],
+  "document_table": [
+   [
+    "Matrícula",
+    "Município Fictício, emitida em 18/11/2026",
+    "Titularidade, área e fração ideal. Sem ônus registrado"
+   ],
+   [
+    "IPTU 2026",
+    "Cadastro fictício",
+    "Área e endereço iguais aos da matrícula"
+   ],
+   [
+    "Planta do apartamento",
+    "Arquivo da construtora fictícia",
+    "Distribuição dos ambientes e medidas"
+   ],
+   [
+    "Convenção do condomínio",
+    "Registro fictício",
+    "Uso residencial e vaga vinculada à unidade"
+   ],
+   [
+    "Lei de uso do solo",
+    "Município Fictício",
+    "Zona residencial, uso atual permitido"
+   ]
+  ],
+  "region": [
+   [
+    "Localização na cidade",
+    "Bairro residencial consolidado, a 1,4 km da praça central"
+   ],
+   [
+    "Aspectos econômicos e sociais",
+    "População de renda média e média alta, com emprego concentrado em comércio e serviços"
+   ],
+   [
+    "Relevo e solo",
+    "Relevo plano, sem corte ou aterro aparente. Solo firme na observação visual"
+   ],
+   [
+    "Condições ambientais",
+    "Sem córrego, encosta ou área alagável à vista no entorno"
+   ],
+   [
+    "Uso e ocupação",
+    "Prédios residenciais de quatro a doze pavimentos, com comércio de bairro nas avenidas"
+   ],
+   [
+    "Lei de uso do solo",
+    "Zona residencial fictícia. A ocupação existente segue a lei"
+   ],
+   [
+    "Tendência",
+    "Manutenção do uso residencial. Poucos terrenos vagos na quadra"
+   ],
+   [
+    "Sistema viário",
+    "Rua asfaltada, com calçada, drenagem e iluminação pública"
+   ],
+   [
+    "Redes",
+    "Água, esgoto, energia, gás canalizado, telefone e internet por fibra"
+   ],
+   [
+    "Coleta de lixo",
+    "Três vezes por semana"
+   ],
+   [
+    "Transporte",
+    "Ponto de ônibus a 250 m"
+   ],
+   [
+    "Comércio e serviços",
+    "Supermercado a 400 m, farmácia a 300 m e agência bancária a 700 m"
+   ],
+   [
+    "Equipamentos comunitários",
+    "Escola a 600 m, posto de saúde a 900 m e praça a 500 m"
+   ]
+  ],
+  "rooms": [
+   {
+    "name": "Sala",
+    "box": [
+     0,
+     0,
+     4,
+     5
+    ],
+    "finish": [
+     "Porcelanato",
+     "Pintura",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Cozinha",
+    "box": [
+     0,
+     5,
+     2.5,
+     3
+    ],
+    "finish": [
+     "Porcelanato",
+     "Revestimento cerâmico",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Área de serviço",
+    "label": "Área de|serviço",
+    "box": [
+     2.5,
+     5,
+     1.5,
+     3
+    ],
+    "finish": [
+     "Porcelanato",
+     "Revestimento cerâmico",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Circulação",
+    "box": [
+     4,
+     3.6,
+     4.75,
+     1
+    ],
+    "finish": [
+     "Porcelanato",
+     "Pintura",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Dormitório 1, suíte",
+    "label": "Dormitório 1|suíte",
+    "box": [
+     7,
+     0,
+     3.25,
+     3.6
+    ],
+    "finish": [
+     "Porcelanato",
+     "Pintura",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Closet",
+    "box": [
+     8.75,
+     3.6,
+     1.5,
+     1.6
+    ],
+    "finish": [
+     "Porcelanato",
+     "Pintura",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Banheiro da suíte",
+    "label": "Banheiro|da suíte",
+    "box": [
+     8.75,
+     5.2,
+     1.5,
+     2.8
+    ],
+    "finish": [
+     "Porcelanato",
+     "Revestimento cerâmico",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Dormitório 2",
+    "box": [
+     4,
+     0,
+     3,
+     3.6
+    ],
+    "finish": [
+     "Porcelanato",
+     "Pintura",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Dormitório 3",
+    "box": [
+     4,
+     4.6,
+     3.25,
+     3.4
+    ],
+    "finish": [
+     "Porcelanato",
+     "Pintura",
+     "Gesso com pintura",
+     "Bom"
+    ]
+   },
+   {
+    "name": "Banheiro social",
+    "label": "Banheiro|social",
+    "box": [
+     7.25,
+     4.6,
+     1.5,
+     3.4
+    ],
+    "finish": [
+     "Porcelanato",
+     "Revestimento cerâmico",
+     "Gesso com pintura",
+     "Mancha seca no teto"
+    ]
+   }
+  ],
+  "measured": [
+   [
+    "Sala",
+    20.0,
+    19.88
+   ],
+   [
+    "Dormitório 2",
+    10.8,
+    10.74
+   ]
+  ],
+  "age": 11,
+  "land": [
+   [
+    "Situação",
+    "Meio de quadra, frente para a Rua do Exemplo"
+   ],
+   [
+    "Posição de quem observa",
+    "Na calçada, de frente para o prédio"
+   ],
+   [
+    "Limites",
+    "Frente para a Rua do Exemplo; à direita, lote 12; à esquerda, lote 14; aos fundos, lote 27"
+   ],
+   [
+    "Dimensões",
+    "40,00 m de frente por 50,00 m de fundo"
+   ],
+   [
+    "Área",
+    "2.000,00 m²"
+   ],
+   [
+    "Forma e topografia",
+    "Retangular e plano, no nível da rua"
+   ],
+   [
+    "Superfície",
+    "Seca"
+   ],
+   [
+    "Uso atual e vocação",
+    "Residencial em prédio de apartamentos, compatível com a lei"
+   ],
+   [
+    "Restrições",
+    "Nenhuma averbada na matrícula nem observada na visita"
+   ],
+   [
+    "Aproveitamento",
+    "Terreno ocupado por prédio em bom estado, sem área livre para outra construção"
+   ]
+  ],
+  "building": [
+   [
+    "Pavimentos",
+    "Oito, com oito apartamentos por andar"
+   ],
+   [
+    "Estrutura e paredes",
+    "Concreto armado e alvenaria de blocos"
+   ],
+   [
+    "Fachada",
+    "Pintura texturizada, com desgaste leve"
+   ],
+   [
+    "Cobertura",
+    "Laje com telha de fibrocimento"
+   ],
+   [
+    "Elevadores",
+    "Dois"
+   ],
+   [
+    "Áreas comuns",
+    "Portaria, salão de festas e bicicletário"
+   ],
+   [
+    "Vagas",
+    "Térreo e subsolo, uma por apartamento"
+   ],
+   [
+    "Idade e conservação",
+    "11 anos, boa"
+   ],
+   [
+    "Adequação ao bairro",
+    "Padrão e uso iguais aos dos prédios vizinhos"
+   ]
+  ],
+  "findings": [
+   [
+    "Mancha seca no teto",
+    "Banheiro social",
+    "Sem umidade no dia da visita",
+    "Reparo simples de pintura. Sem ajuste no valor"
+   ],
+   [
+    "Desgaste da pintura",
+    "Fachada",
+    "Leve e uniforme",
+    "Próprio da idade. Presente também em prédios da amostra"
+   ],
+   [
+    "Trincas e deformações",
+    "Todos os ambientes",
+    "Não observadas",
+    "Sem efeito"
+   ],
+   [
+    "Umidade nas paredes",
+    "Áreas molhadas e paredes externas",
+    "Não observada",
+    "Sem efeito"
+   ],
+   [
+    "Portas e janelas",
+    "Todos os ambientes",
+    "Abrem e fecham sem esforço",
+    "Sem efeito"
+   ]
   ]
  },
  "client": "Pessoa proprietária fictícia",
- "purpose": "Determinar o valor de mercado para orientar a venda do imóvel, livre de ônus e pago à vista.",
+ "purpose": "Orientar a venda do imóvel pela pessoa proprietária.",
  "confidence": 0.8,
  "rounding": 1000,
  "market": [
-  "No recorte fictício do Bairro Modelo, a oferta de apartamentos usados é média e a procura se concentra em unidades de dois e três dormitórios com vaga. Os negócios da amostra levaram de dois a cinco meses para fechar.",
-  "O imóvel tem liquidez normal: área, padrão e localização estão entre os mais comuns da amostra."
+  [
+   "Estrutura",
+   "Mercado de apartamentos usados com muitos vendedores e compradores. No recorte fictício, nenhuma imobiliária concentra a oferta. Predominam unidades de dois e três dormitórios com uma vaga."
+  ],
+  [
+   "Conduta",
+   "Os preços são anunciados pelo total e comparados pelo valor por m². O pagamento costuma ser à vista, com ou sem financiamento do comprador. O preço pedido fica acima do preço fechado."
+  ],
+  [
+   "Desempenho",
+   "A oferta e a procura estavam estáveis na data-base. Os oito negócios fechados da amostra levaram de {low} a {high} dias para fechar."
+  ],
+  [
+   "Aproveitamento eficiente",
+   "O uso residencial atual é o melhor uso do imóvel: é permitido, tem procura e o prédio está em bom estado."
+  ],
+  [
+   "Liquidez",
+   "Normal. Área, padrão e localização estão entre os mais comuns da amostra."
+  ]
  ],
- "homogeneity": "Todos os apartamentos da amostra têm uma vaga, conservação boa e idade entre 8 e 14 anos, como o imóvel avaliado. Por isso essas características não entram no modelo.",
+ "homogeneity": "Todos os apartamentos da amostra têm uma vaga, conservação boa e idade entre 8 e 14 anos, como o imóvel avaliado.",
  "sources": [
   [
    "1 a 8",
@@ -70,168 +502,648 @@
    "finish_high": 1,
    "distance_km": 2.0,
    "offer": 0,
-   "price": 456000
+   "price": 456000,
+   "address": "Rua das Amostras, 100",
+   "bedrooms": 3,
+   "age": 12,
+   "floor": 4,
+   "collected": "16/11/2026",
+   "bearing": 20,
+   "exposure_days": 62,
+   "terms": "Fechado em 09/2026, à vista"
   },
   {
    "area_m2": 66,
    "finish_high": 1,
    "distance_km": 1.1,
    "offer": 0,
-   "price": 393000
+   "price": 393000,
+   "address": "Rua do Modelo, 137",
+   "bedrooms": 2,
+   "age": 9,
+   "floor": 2,
+   "collected": "17/11/2026",
+   "bearing": 158,
+   "exposure_days": 95,
+   "terms": "Fechado em 08/2026, à vista"
   },
   {
    "area_m2": 69,
    "finish_high": 1,
    "distance_km": 2.7,
    "offer": 0,
-   "price": 376000
+   "price": 376000,
+   "address": "Avenida Ilustrativa, 174",
+   "bedrooms": 3,
+   "age": 14,
+   "floor": 5,
+   "collected": "18/11/2026",
+   "bearing": 295,
+   "exposure_days": 140,
+   "terms": "Fechado em 10/2026, à vista"
   },
   {
    "area_m2": 112,
    "finish_high": 1,
    "distance_km": 1.7,
    "offer": 0,
-   "price": 569000
+   "price": 569000,
+   "address": "Rua do Ensaio, 211",
+   "bedrooms": 3,
+   "age": 8,
+   "floor": 6,
+   "collected": "19/11/2026",
+   "bearing": 73,
+   "exposure_days": 120,
+   "terms": "Fechado em 07/2026, à vista"
   },
   {
    "area_m2": 71,
    "finish_high": 1,
    "distance_km": 2.1,
    "offer": 0,
-   "price": 360000
+   "price": 360000,
+   "address": "Rua das Amostras, 248",
+   "bedrooms": 3,
+   "age": 12,
+   "floor": 1,
+   "collected": "20/11/2026",
+   "bearing": 210,
+   "exposure_days": 75,
+   "terms": "Fechado em 09/2026, à vista"
   },
   {
    "area_m2": 78,
    "finish_high": 1,
    "distance_km": 0.8,
    "offer": 0,
-   "price": 468000
+   "price": 468000,
+   "address": "Rua do Modelo, 285",
+   "bedrooms": 3,
+   "age": 11,
+   "floor": 7,
+   "collected": "16/11/2026",
+   "bearing": 348,
+   "exposure_days": 88,
+   "terms": "Fechado em 10/2026, à vista"
   },
   {
    "area_m2": 71,
    "finish_high": 1,
    "distance_km": 2.8,
    "offer": 0,
-   "price": 377000
+   "price": 377000,
+   "address": "Avenida Ilustrativa, 322",
+   "bedrooms": 3,
+   "age": 11,
+   "floor": 3,
+   "collected": "17/11/2026",
+   "bearing": 125,
+   "exposure_days": 132,
+   "terms": "Fechado em 08/2026, à vista"
   },
   {
    "area_m2": 81,
    "finish_high": 0,
    "distance_km": 2.2,
    "offer": 0,
-   "price": 339000
+   "price": 339000,
+   "address": "Rua do Ensaio, 359",
+   "bedrooms": 3,
+   "age": 14,
+   "floor": 2,
+   "collected": "18/11/2026",
+   "bearing": 263,
+   "exposure_days": 105,
+   "terms": "Fechado em 10/2026, à vista"
   },
   {
    "area_m2": 71,
    "finish_high": 1,
    "distance_km": 1.2,
    "offer": 1,
-   "price": 467000
+   "price": 467000,
+   "address": "Rua das Amostras, 396",
+   "bedrooms": 3,
+   "age": 10,
+   "floor": 5,
+   "collected": "19/11/2026",
+   "bearing": 40,
+   "exposure_days": 48,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 66,
    "finish_high": 1,
    "distance_km": 1.0,
    "offer": 1,
-   "price": 476000
+   "price": 476000,
+   "address": "Rua do Modelo, 433",
+   "bedrooms": 2,
+   "age": 8,
+   "floor": 3,
+   "collected": "20/11/2026",
+   "bearing": 178,
+   "exposure_days": 71,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 61,
    "finish_high": 1,
    "distance_km": 1.4,
    "offer": 1,
-   "price": 396000
+   "price": 396000,
+   "address": "Avenida Ilustrativa, 470",
+   "bedrooms": 2,
+   "age": 11,
+   "floor": 4,
+   "collected": "16/11/2026",
+   "bearing": 315,
+   "exposure_days": 93,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 112,
    "finish_high": 0,
    "distance_km": 1.8,
    "offer": 1,
-   "price": 611000
+   "price": 611000,
+   "address": "Rua do Ensaio, 507",
+   "bedrooms": 3,
+   "age": 10,
+   "floor": 8,
+   "collected": "17/11/2026",
+   "bearing": 93,
+   "exposure_days": 126,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 112,
    "finish_high": 1,
    "distance_km": 1.2,
    "offer": 1,
-   "price": 605000
+   "price": 605000,
+   "address": "Rua das Amostras, 544",
+   "bedrooms": 3,
+   "age": 10,
+   "floor": 6,
+   "collected": "18/11/2026",
+   "bearing": 230,
+   "exposure_days": 64,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 104,
    "finish_high": 0,
    "distance_km": 2.3,
    "offer": 1,
-   "price": 491000
+   "price": 491000,
+   "address": "Rua do Modelo, 581",
+   "bedrooms": 3,
+   "age": 8,
+   "floor": 2,
+   "collected": "19/11/2026",
+   "bearing": 8,
+   "exposure_days": 138,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 78,
    "finish_high": 1,
    "distance_km": 2.2,
    "offer": 1,
-   "price": 530000
+   "price": 530000,
+   "address": "Avenida Ilustrativa, 618",
+   "bedrooms": 3,
+   "age": 12,
+   "floor": 4,
+   "collected": "20/11/2026",
+   "bearing": 145,
+   "exposure_days": 57,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 66,
    "finish_high": 1,
    "distance_km": 1.7,
    "offer": 1,
-   "price": 434000
+   "price": 434000,
+   "address": "Rua do Ensaio, 655",
+   "bedrooms": 2,
+   "age": 9,
+   "floor": 1,
+   "collected": "16/11/2026",
+   "bearing": 283,
+   "exposure_days": 110,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 56,
    "finish_high": 1,
    "distance_km": 3.4,
    "offer": 1,
-   "price": 352000
+   "price": 352000,
+   "address": "Rua das Amostras, 692",
+   "bedrooms": 2,
+   "age": 13,
+   "floor": 3,
+   "collected": "17/11/2026",
+   "bearing": 60,
+   "exposure_days": 143,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 108,
    "finish_high": 0,
    "distance_km": 2.9,
    "offer": 1,
-   "price": 529000
+   "price": 529000,
+   "address": "Rua do Modelo, 729",
+   "bedrooms": 3,
+   "age": 10,
+   "floor": 5,
+   "collected": "18/11/2026",
+   "bearing": 198,
+   "exposure_days": 99,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 71,
    "finish_high": 1,
    "distance_km": 2.6,
    "offer": 1,
-   "price": 380000
+   "price": 380000,
+   "address": "Avenida Ilustrativa, 766",
+   "bedrooms": 3,
+   "age": 13,
+   "floor": 2,
+   "collected": "19/11/2026",
+   "bearing": 335,
+   "exposure_days": 118,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 69,
    "finish_high": 0,
    "distance_km": 1.9,
    "offer": 1,
-   "price": 361000
+   "price": 361000,
+   "address": "Rua do Ensaio, 803",
+   "bedrooms": 3,
+   "age": 9,
+   "floor": 6,
+   "collected": "20/11/2026",
+   "bearing": 113,
+   "exposure_days": 82,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 84,
    "finish_high": 1,
    "distance_km": 3.6,
    "offer": 1,
-   "price": 462000
+   "price": 462000,
+   "address": "Rua das Amostras, 840",
+   "bedrooms": 3,
+   "age": 14,
+   "floor": 7,
+   "collected": "16/11/2026",
+   "bearing": 250,
+   "exposure_days": 150,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 81,
    "finish_high": 0,
    "distance_km": 1.5,
    "offer": 1,
-   "price": 472000
+   "price": 472000,
+   "address": "Rua do Modelo, 877",
+   "bedrooms": 3,
+   "age": 11,
+   "floor": 3,
+   "collected": "17/11/2026",
+   "bearing": 28,
+   "exposure_days": 67,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 81,
    "finish_high": 0,
    "distance_km": 3.6,
    "offer": 1,
-   "price": 401000
+   "price": 401000,
+   "address": "Avenida Ilustrativa, 914",
+   "bedrooms": 3,
+   "age": 13,
+   "floor": 1,
+   "collected": "18/11/2026",
+   "bearing": 165,
+   "exposure_days": 134,
+   "terms": "Pedido para venda à vista"
   },
   {
    "area_m2": 52,
    "finish_high": 1,
    "distance_km": 0.9,
    "offer": 1,
-   "price": 378000
+   "price": 378000,
+   "address": "Rua do Ensaio, 951",
+   "bedrooms": 2,
+   "age": 9,
+   "floor": 4,
+   "collected": "19/11/2026",
+   "bearing": 303,
+   "exposure_days": 53,
+   "terms": "Pedido para venda à vista"
   }
+ ],
+ "photos": [
+  [
+   "fachada",
+   "Fachada do edifício, com desgaste leve na pintura"
+  ],
+  [
+   "sala",
+   "Sala, com piso de porcelanato e pintura recente"
+  ],
+  [
+   "cozinha",
+   "Cozinha, com bancada de pedra"
+  ],
+  [
+   "suite",
+   "Dormitório 1, com acesso ao closet"
+  ],
+  [
+   "banheiro",
+   "Banheiro social, com mancha seca no teto"
+  ],
+  [
+   "vaga",
+   "Vaga coberta na garagem"
+  ]
+ ],
+ "objective": "Determinar o valor de mercado de compra e venda do apartamento, com pagamento à vista, livre de ônus e de pessoas.",
+ "engagement": [
+  [
+   "Solicitante",
+   "Pessoa proprietária fictícia"
+  ],
+  [
+   "Quem vai usar o laudo",
+   "A pessoa proprietária e quem ela autorizar"
+  ],
+  [
+   "Tipo de valor",
+   "Valor de mercado"
+  ],
+  [
+   "Grau de fundamentação pretendido",
+   "Grau II, combinado na contratação"
+  ],
+  [
+   "Forma de apresentação",
+   "Laudo completo, em PDF"
+  ],
+  [
+   "Direito avaliado",
+   "Propriedade plena da unidade, com a fração ideal do terreno e a vaga"
+  ],
+  [
+   "Data-base do valor",
+   "30/11/2026"
+  ],
+  [
+   "Data da vistoria",
+   "25/11/2026"
+  ],
+  [
+   "Data do laudo",
+   "02/12/2026"
+  ]
+ ],
+ "standards": [
+  [
+   "ABNT NBR 14653-1:2019, Avaliação de bens, Parte 1: Procedimentos gerais",
+   "Atividades, documentação, vistoria, métodos e conteúdo mínimo do laudo"
+  ],
+  [
+   "ABNT NBR 14653-2:2011, Avaliação de bens, Parte 2: Imóveis urbanos",
+   "Pesquisa, tratamento por regressão (Anexo A), graus e apresentação do laudo"
+  ],
+  [
+   "ABNT NBR 13752, Perícias de engenharia na construção civil",
+   "Nomes dados às falhas aparentes observadas na vistoria"
+  ]
+ ],
+ "assumptions": [
+  [
+   "Pressuposto",
+   "A matrícula, o IPTU, a planta e a convenção são autênticos e estão atualizados"
+  ],
+  [
+   "Pressuposto",
+   "As informações das imobiliárias e dos anunciantes são verdadeiras. Foram cruzadas com escritura ou anúncio sempre que possível"
+  ],
+  [
+   "Pressuposto",
+   "O imóvel será vendido livre de ônus, desocupado e à vista"
+  ],
+  [
+   "Ressalva",
+   "A área adotada é a da matrícula. A medição no local foi feita em dois ambientes, por amostragem"
+  ],
+  [
+   "Ressalva",
+   "A mancha no teto do banheiro social estava seca. A origem não foi investigada por ensaio"
+  ],
+  [
+   "Condição limitante",
+   "A vistoria foi visual. Estrutura, instalações embutidas e solo não foram ensaiados"
+  ],
+  [
+   "Condição limitante",
+   "Titularidade, dívidas e passivo ambiental não foram auditados"
+  ],
+  [
+   "Condição limitante",
+   "Móveis, custos da venda e impostos da transmissão não estão no valor"
+  ],
+  [
+   "Condição limitante",
+   "O valor vale para este imóvel, esta finalidade e esta data-base"
+  ]
+ ],
+ "methods": [
+  [
+   "Comparativo direto de dados de mercado",
+   "Adotado",
+   "Há 24 apartamentos comparáveis, com preço e características conhecidos. É o método que a norma manda preferir"
+  ],
+  [
+   "Involutivo",
+   "Não adotado",
+   "Serve para terrenos com potencial de novo empreendimento"
+  ],
+  [
+   "Evolutivo",
+   "Não adotado",
+   "Soma terreno e construção. Serve quando faltam imóveis comparáveis"
+  ],
+  [
+   "Capitalização da renda",
+   "Não adotado",
+   "Parte do aluguel. Há dados diretos de venda, que respondem melhor à finalidade"
+  ]
+ ],
+ "research": [
+  [
+   "População pesquisada",
+   "Apartamentos usados de 50 a 115 m², com uma vaga e até 15 anos, a até 4 km do centro"
+  ],
+  [
+   "Tipo de amostra",
+   "Reunida pelos dados disponíveis no período, e não por sorteio"
+  ],
+  [
+   "Período da coleta",
+   "16/11 a 20/11/2026, a menos de 15 dias da data-base"
+  ],
+  [
+   "Fontes",
+   "Duas imobiliárias e um portal, todos fictícios"
+  ],
+  [
+   "Conferência",
+   "Endereço, área e características comparados com escritura ou anúncio e confirmados por telefone"
+  ],
+  [
+   "Vistoria dos dados",
+   "Externa, sem entrada nas unidades. Por isso a identificação da amostra ficou no grau II"
+  ],
+  [
+   "Pagamento",
+   "Todos os preços são para pagamento à vista. Não houve conversão de parcelas"
+  ],
+  [
+   "Dados retirados",
+   "Nenhum. Os 24 coletados foram usados"
+  ]
+ ],
+ "symbols": [
+  [
+   "ln",
+   "Logaritmo natural",
+   "Sem unidade"
+  ],
+  [
+   "e",
+   "Base do logaritmo natural, 2,718282",
+   "Sem unidade"
+  ],
+  [
+   "R$/m²",
+   "Preço dividido pela área privativa",
+   "Reais por metro quadrado"
+  ],
+  [
+   "n",
+   "Quantidade de dados usados",
+   "Dados"
+  ],
+  [
+   "k",
+   "Quantidade de variáveis independentes",
+   "Variáveis"
+  ],
+  [
+   "t",
+   "Coeficiente dividido pelo erro padrão",
+   "Sem unidade"
+  ],
+  [
+   "F",
+   "Teste do modelo inteiro",
+   "Sem unidade"
+  ],
+  [
+   "R²",
+   "Parte da variação do preço explicada pelo modelo",
+   "De 0 a 1"
+  ],
+  [
+   "s",
+   "Erro padrão da regressão",
+   "Escala de ln(R$/m²)"
+  ],
+  [
+   "h",
+   "Peso da posição de um dado ou do imóvel na amostra",
+   "Sem unidade"
+  ],
+  [
+   "X",
+   "Tabela das variáveis, com uma coluna de números 1",
+   "Sem unidade"
+  ]
+ ],
+ "terms": [
+  [
+   "Valor de mercado",
+   "Quantia mais provável em uma venda voluntária e informada, na data-base e nas condições do mercado"
+  ],
+  [
+   "Dado de mercado",
+   "Imóvel vendido ou anunciado, com preço e características conhecidos"
+  ],
+  [
+   "Variável",
+   "Característica que ajuda a explicar o preço"
+  ],
+  [
+   "Estimativa central",
+   "Resultado da equação para o imóvel. Em modelo com ln no preço, corresponde à mediana dos preços"
+  ],
+  [
+   "Resíduo",
+   "Diferença entre o preço observado e o estimado pelo modelo"
+  ],
+  [
+   "Resíduo padronizado",
+   "Resíduo dividido pelo erro padrão da regressão"
+  ],
+  [
+   "Significância",
+   "Chance de encontrar um efeito deste tamanho se a característica não afetasse o preço. Quanto menor, melhor"
+  ],
+  [
+   "Intervalo de confiança",
+   "Faixa em torno do preço médio de imóveis iguais ao avaliado"
+  ],
+  [
+   "Intervalo de predição",
+   "Faixa em torno do preço de uma venda isolada"
+  ],
+  [
+   "Campo de arbítrio",
+   "Faixa de 15% para mais ou para menos em que o avaliador pode ajustar o valor, com justificativa"
+  ],
+  [
+   "Extrapolação",
+   "Uso do modelo fora dos limites da amostra"
+  ],
+  [
+   "Grau de fundamentação",
+   "Mede a profundidade do trabalho, de I a III"
+  ],
+  [
+   "Grau de precisão",
+   "Mede a largura do intervalo de confiança, de I a III"
+  ]
+ ],
+ "source_short": [
+  "Imobiliária fictícia, com escritura",
+  "Portal fictício, com ligação"
  ]
 }
