@@ -34,47 +34,67 @@ MEASUREMENT = {
     "en": ["Optional measurement with Google Analytics and Microsoft Clarity. ", "Allow measurement", "Do not allow", "Turn off measurement", "Privacy policy (in Portuguese)"],
     "es": ["Medición opcional con Google Analytics y Microsoft Clarity. ", "Permitir medición", "No permitir", "Desactivar medición", "Política de privacidad (en portugués)"],
 }
+# Each field shown in the strip (same order and images as the home) opens its service.
+AREA_SERVICE = {
+    "pontes": "infra", "fundacoes": "foundations", "concreto": "structures", "metalicas": "structures", "madeira": "structures",
+    "reforco": "structures", "instalacoes": "mep", "pavimentacao": "infra", "drenagem": "infra", "sinalizacao": "infra",
+    "aeroportos": "infra", "orcamento": "estimating", "inspecao": "inspection", "pericia": "expert", "avaliacao": "valuation",
+    "sst": "safety", "contratos-publicos": "government", "inteligencia": "market",
+}
 ALT_BEGIN, ALT_END = "<!-- idiomas:alternates -->", "<!-- /idiomas:alternates -->"
 SEL_BEGIN, SEL_END = "<!-- idiomas:seletor -->", "<!-- /idiomas:seletor -->"
 
 PAGES = {
     "en": {
         "og": "en_US",
-        "title": "Structural engineering services and outsourcing | CONFENGE",
-        "description": "Structural engineering, MEP design, drafting, BIM coordination and construction estimating for projects in Brazil or abroad, to the standards you require.",
+        "title": "Civil, structural and MEP engineering services | CONFENGE",
+        "description": "Engineering design for buildings and infrastructure, estimating, inspections, valuations and expert reports for projects in Brazil or abroad.",
         "skip": "Skip to content", "home": "CONFENGE, English home page", "nav": "Main navigation",
         "links": [("#services", "Services"), ("#brazil", "Building in Brazil"), ("#company", "Company")],
         "cta": "Request a proposal", "wa": "Message us on WhatsApp", "mail": "Send an email",
         "wa_text": "Hello, CONFENGE. I would like to discuss an engineering project or service and request a proposal.",
         "subject": "Proposal request - CONFENGE",
         "eyebrow": "Engineering company in Brazil, open to clients worldwide",
-        "h1": "Structural engineering services <span>from Brazil.</span>",
-        "lead": "CONFENGE prepares structural and MEP designs, drawings, BIM models and engineering reports for projects in Brazil and abroad. We design to Brazilian or foreign standards, agreed with you before the work starts.",
+        "h1": "Engineering design, inspections and reports <span>from Brazil.</span>",
+        "lead": "CONFENGE designs buildings and infrastructure, estimates costs, inspects and values property, writes expert reports and supports companies that sell to the Brazilian government. We design to Brazilian or foreign standards, agreed with you before the work starts.",
         "see": "See services",
         "scope_label": "Fields of work",
-        "scope": ["Structural design", "MEP design", "BIM coordination", "Estimating", "Inspections"],
-        "img_alt": "Reinforced concrete building under construction, with columns, beams and slabs",
+        "scope": ["Engineering design", "Estimating", "Inspections and reports", "Valuation and safety", "Public contracts"],
+        "img_alt": "Concrete road viaduct on tall piers across a valley",
+        "areas_label": "Choose a field of work",
+        "areas_note": "Images are illustrative.",
+        "area_lead": "Design and verification of bridges, viaducts and footbridges.",
+        "areas": {"pontes": "Bridges and viaducts", "fundacoes": "Foundations, retaining walls", "concreto": "Concrete structures",
+                  "metalicas": "Steel structures", "madeira": "Timber structures", "reforco": "Structural strengthening",
+                  "instalacoes": "Building services (MEP)", "pavimentacao": "Roads and pavement", "drenagem": "Drainage and sanitation",
+                  "sinalizacao": "Road signs and markings", "aeroportos": "Airports", "orcamento": "Construction estimating",
+                  "inspecao": "Inspections and reports", "pericia": "Court expert work", "avaliacao": "Property valuation",
+                  "sst": "Occupational safety", "contratos-publicos": "Public tenders and contracts", "inteligencia": "Market intelligence"},
         "who": ("Where you are starting from", "Tell us where the project is. We set up the work around it.",
                 "The location decides which standards apply, who signs and whether a site visit is needed. All three are settled before the work starts."),
         "cases": [
             ("Your project is in Brazil", "Design, inspections and reports on the ground.",
              "We visit sites anywhere in the country by appointment and report back to you wherever you are. An engineer registered in Brazil takes technical responsibility for the contracted work."),
             ("You want to outsource engineering", "Extra capacity for your team.",
-             "Outsource structural engineering, drafting, MEP design, clash detection or quantity takeoffs, prepared for your deadlines and deliverables. Your firm keeps the client relationship."),
+             "Outsource civil, structural and MEP design, drafting, clash detection or quantity takeoffs, prepared for your deadlines and deliverables. Your firm keeps the client relationship."),
             ("Your project is in another country", "Designs that comply with foreign standards.",
              "Tell us which codes apply and we design to them. The proposal records the standards, units, file formats and language of the documents. Where local law requires a locally licensed engineer to sign, the proposal also defines that role."),
         ],
         "services_head": ("Services", "From the first drawing to the final report.",
                           "Hire a single document or a complete, coordinated package."),
         "services": [
-            ("Structural engineering services", "Reinforced concrete, steel and timber structures, foundations, retaining walls and strengthening of existing buildings, with calculations and drawings."),
-            ("MEP engineering services", "Electrical, plumbing, drainage, fire protection and lightning protection design, also known as building services design."),
-            ("Civil and infrastructure design", "Roads, bridges, drainage, water and sewage networks, and site development."),
-            ("Structural drafting and BIM coordination", "Drawings and models, independent design review and clash detection between disciplines, with IFC files."),
-            ("Construction estimating and quantity takeoff", "Quantities linked to the drawings and cost spreadsheets you can use to compare contractors' bids."),
-            ("Property condition assessment", "Building inspection, defect diagnosis and handover surveys in Brazil, with photographs and recommended actions."),
-            ("Property valuation reports", "Supported values for urban property in Brazil, for purchase, sale, partnership or collateral."),
-            ("Structural engineering reports", "Findings and engineering evidence for repairs, claims, negotiations and court cases in Brazil."),
+            ("infra", "Civil and infrastructure design", "Roads, pavement, bridges, airports, road signs, drainage, water and sewage networks, and site development."),
+            ("structures", "Structural engineering services", "Reinforced concrete, steel and timber structures, and strengthening of existing buildings, with calculations and drawings."),
+            ("foundations", "Foundation and retaining wall design", "Footings, piles and retaining walls sized from the soil investigation of the site."),
+            ("mep", "MEP engineering services", "Electrical, plumbing, drainage, fire protection and lightning protection design, also known as building services design."),
+            ("coordination", "Design review, drafting and BIM coordination", "Independent review, structural drafting and clash detection between disciplines, with drawings, models and IFC files."),
+            ("estimating", "Construction estimating and quantity takeoff", "Quantities linked to the drawings and cost spreadsheets you can use to compare contractors' bids."),
+            ("inspection", "Property condition assessment", "Building inspection, defect diagnosis and handover surveys in Brazil, with photographs and recommended actions."),
+            ("valuation", "Property valuation reports", "Supported values for urban property in Brazil, for purchase, sale, partnership or collateral."),
+            ("expert", "Engineering reports and expert witness support", "Findings and engineering evidence for repairs, claims, negotiations and court cases in Brazil."),
+            ("safety", "Occupational health and safety", "Risk management programs, site documents and technical support for workplaces and construction in Brazil."),
+            ("government", "Selling to the Brazilian government", "For suppliers in any sector: choosing tenders, preparing bids and supporting the contract after the award."),
+            ("market", "Market research in Brazil", "Who buys, what they pay and where to grow, based on public contract data with verifiable sources."),
         ],
         "br": ("Building in Brazil", "Buying property or building in Brazil? Start here.",
                "Six points that often surprise owners and companies arriving from abroad."),
@@ -105,47 +125,59 @@ PAGES = {
         ],
         "final": ("Start the conversation", "Tell us about your project.",
                   "Write in English. Include the location, the stage of the project and your deadline, if you have them. Incomplete information is fine for a first message."),
-        "tag": "Structural engineering, MEP design, estimating and inspections.",
+        "tag": "Engineering, expert reports and market intelligence for private and public clients.",
         "privacy": "Privacy policy (in Portuguese)", "selector": "Language", "quick": "Quick contact",
-        "service_names": ["Structural engineering services", "MEP engineering services", "Structural drafting and BIM coordination", "Construction estimating and quantity takeoff", "Property condition assessment"],
     },
     "es": {
         "og": "es_ES",
-        "title": "Servicios de ingeniería y cálculo estructural | CONFENGE",
-        "description": "Cálculo y diseño estructural, instalaciones, coordinación BIM y presupuesto de obra para proyectos en Brasil o en el exterior, según las normas que usted necesite.",
+        "title": "Servicios de ingeniería, proyectos e informes | CONFENGE",
+        "description": "Proyectos de edificación e infraestructura, presupuesto de obra, inspecciones, tasaciones y peritajes para clientes en Brasil o en el exterior.",
         "skip": "Ir al contenido", "home": "CONFENGE, página de inicio en español", "nav": "Navegación principal",
         "links": [("#services", "Servicios"), ("#brazil", "Construir en Brasil"), ("#company", "Empresa")],
         "cta": "Solicitar propuesta", "wa": "Escribir por WhatsApp", "mail": "Enviar un correo",
         "wa_text": "Hola, CONFENGE. Quiero conversar sobre un proyecto o servicio de ingeniería y solicitar una propuesta.",
         "subject": "Solicitud de propuesta - CONFENGE",
         "eyebrow": "Empresa de ingeniería en Brasil, abierta a clientes de todo el mundo",
-        "h1": "Servicios de ingeniería y <span>cálculo estructural.</span>",
-        "lead": "CONFENGE elabora proyectos de estructuras e instalaciones, planos, modelos BIM e informes técnicos para obras en Brasil y en el exterior. Proyectamos según normas brasileñas o extranjeras, acordadas con usted antes de empezar.",
+        "h1": "Servicios de ingeniería: proyectos, <span>inspecciones e informes.</span>",
+        "lead": "CONFENGE proyecta edificios e infraestructura, calcula presupuestos, inspecciona y tasa inmuebles, elabora peritajes y apoya a empresas que venden al gobierno brasileño. Proyectamos según normas brasileñas o extranjeras, acordadas con usted antes de empezar.",
         "see": "Ver servicios",
         "scope_label": "Áreas de trabajo",
-        "scope": ["Cálculo estructural", "Instalaciones", "Coordinación BIM", "Presupuestos", "Inspecciones"],
-        "img_alt": "Edificio de hormigón armado en construcción, con pilares, vigas y losas",
+        "scope": ["Proyectos", "Presupuestos", "Inspección y peritaje", "Tasación y seguridad", "Contratos públicos"],
+        "img_alt": "Viaducto de hormigón sobre pilares altos en un valle",
+        "areas_label": "Elija un área de trabajo",
+        "areas_note": "Imágenes ilustrativas.",
+        "area_lead": "Proyecto, cálculo y verificación de puentes, viaductos y pasarelas.",
+        "areas": {"pontes": "Puentes y viaductos", "fundacoes": "Cimentaciones y contención", "concreto": "Estructuras de hormigón",
+                  "metalicas": "Estructuras metálicas", "madeira": "Estructuras de madera", "reforco": "Refuerzo estructural",
+                  "instalacoes": "Instalaciones de edificios", "pavimentacao": "Carreteras y pavimentos", "drenagem": "Drenaje y saneamiento",
+                  "sinalizacao": "Señalización vial", "aeroportos": "Aeropuertos", "orcamento": "Presupuesto de obra",
+                  "inspecao": "Inspecciones e informes", "pericia": "Peritaje judicial", "avaliacao": "Tasación de inmuebles",
+                  "sst": "Seguridad en el trabajo", "contratos-publicos": "Licitaciones y contratos", "inteligencia": "Inteligencia de mercado"},
         "who": ("Su punto de partida", "Díganos dónde está el proyecto. Organizamos el trabajo a partir de ahí.",
                 "La ubicación define qué normas se aplican, quién firma y si hace falta una visita. Todo queda acordado antes de empezar."),
         "cases": [
             ("Su proyecto está en Brasil", "Proyectos, inspecciones e informes en el lugar.",
              "Visitamos obras e inmuebles en todo el país con cita previa y le informamos donde usted esté. Un ingeniero registrado en Brasil asume la responsabilidad técnica del trabajo contratado."),
             ("Dirige un estudio o una ingeniería", "Más capacidad para su equipo.",
-             "Proyectos de estructuras e instalaciones, revisión, coordinación de interferencias y mediciones, según sus plazos y entregables. Su empresa mantiene la relación con el cliente."),
+             "Proyectos de infraestructura, estructuras e instalaciones, revisión, coordinación de interferencias y mediciones, según sus plazos y entregables. Su empresa mantiene la relación con el cliente."),
             ("Su proyecto está en otro país", "Proyectos conformes a normas extranjeras.",
              "Indíquenos qué normas se aplican y proyectamos según ellas. La propuesta registra las normas, las unidades, los formatos y el idioma de los documentos. Si la ley local exige la firma de un ingeniero habilitado en ese país, la propuesta también define esa función."),
         ],
         "services_head": ("Servicios", "Del primer plano al informe final.",
                           "Contrate un solo documento o un conjunto completo y coordinado."),
         "services": [
-            ("Cálculo y diseño estructural", "Estructuras de hormigón armado, acero y madera, cimentaciones, muros de contención y refuerzo de edificios, con memoria de cálculo y planos."),
-            ("Proyecto de instalaciones", "Electricidad, agua, saneamiento, protección contra incendios y protección contra rayos."),
-            ("Proyecto de infraestructura", "Vías, puentes, drenaje, redes de agua y alcantarillado, y urbanización."),
-            ("Revisión y coordinación BIM", "Planos y modelos, verificación independiente y detección de interferencias entre disciplinas, con archivos IFC."),
-            ("Presupuesto de obra y mediciones", "Cantidades vinculadas a los planos y hojas de costos para comparar ofertas de constructoras."),
-            ("Inspección de edificios y dictamen estructural", "Estado de conservación, diagnóstico de daños y recepción de obra en Brasil, con fotografías y medidas recomendadas."),
-            ("Tasación o avalúo de inmuebles", "Informes de valor de inmuebles urbanos en Brasil para compra, venta, sociedad o garantía."),
-            ("Informe pericial y peritaje estructural", "Fundamento de ingeniería para reclamaciones, negociaciones y procesos judiciales en Brasil."),
+            ("infra", "Proyecto de infraestructura vial y urbana", "Carreteras, pavimentos, puentes, aeropuertos, señalización, drenaje, redes de agua y alcantarillado, y urbanización."),
+            ("structures", "Cálculo y diseño estructural", "Estructuras de hormigón armado, acero y madera, y refuerzo de edificios, con memoria de cálculo y planos."),
+            ("foundations", "Cimentaciones y muros de contención", "Zapatas, pilotes y muros dimensionados a partir del estudio del suelo."),
+            ("mep", "Proyecto de instalaciones", "Electricidad, agua, saneamiento, protección contra incendios y protección contra rayos."),
+            ("coordination", "Revisión y coordinación BIM", "Verificación independiente y detección de interferencias entre disciplinas, con planos, modelos y archivos IFC."),
+            ("estimating", "Presupuesto de obra y mediciones", "Cantidades vinculadas a los planos y hojas de costos para comparar ofertas de constructoras."),
+            ("inspection", "Inspección de edificios y dictamen estructural", "Estado de conservación, diagnóstico de daños y recepción de obra en Brasil, con fotografías y medidas recomendadas."),
+            ("valuation", "Tasación o avalúo de inmuebles", "Informes de valor de inmuebles urbanos en Brasil para compra, venta, sociedad o garantía."),
+            ("expert", "Informe pericial y peritaje estructural", "Fundamento de ingeniería para reclamaciones, negociaciones y procesos judiciales en Brasil."),
+            ("safety", "Seguridad y salud en el trabajo", "Programas de gestión de riesgos, documentos de obra y apoyo técnico para empresas y construcciones en Brasil."),
+            ("government", "Licitaciones y contratos públicos en Brasil", "Para proveedores de cualquier sector: elección de licitaciones, preparación de ofertas y apoyo durante el contrato."),
+            ("market", "Estudio de mercado en Brasil", "Quién compra, cuánto paga y dónde crecer, a partir de contratos públicos con fuentes verificables."),
         ],
         "br": ("Construir en Brasil", "¿Comprar casa o construir en Brasil? Empiece por aquí.",
                "Seis puntos que suelen sorprender a propietarios y empresas que llegan del exterior."),
@@ -176,9 +208,8 @@ PAGES = {
         ],
         "final": ("Conversemos", "Cuéntenos su proyecto.",
                   "Escriba en español. Indique la ubicación, la etapa del proyecto y el plazo, si los tiene. Para un primer mensaje basta con la información disponible."),
-        "tag": "Cálculo estructural, instalaciones, presupuestos e inspecciones.",
+        "tag": "Ingeniería, peritajes e inteligencia de mercado para clientes privados y públicos.",
         "privacy": "Política de privacidad (en portugués)", "selector": "Idioma", "quick": "Contacto rápido",
-        "service_names": ["Cálculo y diseño estructural", "Proyecto de instalaciones", "Revisión y coordinación BIM", "Presupuesto de obra y mediciones", "Inspección de edificios y dictamen estructural"],
     },
 }
 
@@ -209,7 +240,7 @@ def _schema(code: str, page: dict) -> str:
          "logo": SITE + "/assets/logo-confenge.png", "email": EMAIL, "telephone": "+55-48-98834-4559"},
     ]
     graph += [{"@type": "Service", "name": name, "url": url, "provider": {"@id": SITE + "/#organization"}}
-              for name in page["service_names"]]
+              for _, name, _ in page["services"]]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -232,7 +263,11 @@ def render(code: str) -> str:
     nav = "".join(f'<a href="{href}">{e(label)}</a>' for href, label in p["links"])
     cases = "\n".join(f'<article>\n<p class="home-evidence__kind">{e(k)}</p>\n<h3>{e(t)}</h3>\n<p>{e(b)}</p>\n</article>'
                       for k, t, b in p["cases"])
-    services = "\n".join(f"<div><dt>{e(t)}</dt><dd>{e(b)}</dd></div>" for t, b in p["services"])
+    services = "\n".join(f'<div id="{key}"><dt>{e(t)}</dt><dd>{e(b)}</dd></div>' for key, t, b in p["services"])
+    areas = "\n".join(
+        f'<li><a href="#{AREA_SERVICE[area]}" data-event-name="cta_click" data-cta-id="{code}-area-{area}"'
+        f' data-cta-position="hero_areas"{" data-atual" if area == "pontes" else ""}>{e(name)}</a></li>'
+        for area, name in p["areas"].items())
     facts = "\n".join(f"<div><dt>{e(t)}</dt><dd>{e(b)}</dd></div>" for t, b in p["facts"])
     steps = "\n".join(f"<li><span>{i:02d}</span><div><h3>{e(t)}</h3><p>{e(b)}</p></div></li>"
                       for i, (t, b) in enumerate(p["steps"], 1))
@@ -301,7 +336,7 @@ def render(code: str) -> str:
 
 <main id="conteudo">
 <section aria-labelledby="hero-title" class="hero home-opening" data-section-archetype="hero_split">
-<div class="container">
+<div class="container" data-areas data-pronto>
 <div class="home-opening__grid">
 <div class="home-opening__copy">
 <p class="eyebrow hero-eyebrow">{e(p['eyebrow'])}</p>
@@ -313,8 +348,15 @@ def render(code: str) -> str:
 </div>
 <ul class="home-opening__scope" aria-label="{e(p['scope_label'])}">{scope}</ul>
 </div>
-<div class="idiomas-foto"><picture><source media="(max-width:640px)" srcset="/assets/areas/concreto-720.avif" type="image/avif"/><source srcset="/assets/areas/concreto-1120.avif" type="image/avif"/><img alt="{e(p['img_alt'])}" fetchpriority="high" height="840" src="/assets/areas/concreto-1120.webp" width="1120"/></picture></div>
+<div class="areas__palco">
+<picture><source media="(max-width:640px)" srcset="/assets/areas/pontes-480.avif" type="image/avif"/><source srcset="/assets/areas/pontes-1120.avif" type="image/avif"/><img alt="{e(p['img_alt'])}" fetchpriority="high" height="840" src="/assets/areas/pontes-1120.webp" width="1120"/></picture>
+<a class="areas__legenda" href="#infra" data-event-name="cta_click" data-cta-id="{code}-area-highlight" data-cta-position="hero_areas"><strong>{e(p['areas']['pontes'])}</strong><span>{e(p['area_lead'])}</span></a>
 </div>
+</div>
+<ul class="areas__regua" aria-label="{e(p['areas_label'])}">
+{areas}
+</ul>
+<p class="form-hint idiomas-nota">{e(p['areas_note'])}</p>
 </div>
 </section>
 

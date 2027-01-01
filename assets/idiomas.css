@@ -2,7 +2,7 @@
 .idiomas-nav{display:flex;gap:1.5rem}
 .idiomas-nav a{display:inline-flex;align-items:center;min-height:44px;color:#3e4e61;font-size:.875rem;font-weight:650;text-decoration:none}
 .idiomas-nav a:hover{color:#071a31;text-decoration:underline;text-underline-offset:.3em}
-.idiomas-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+body[data-content-cluster="home"] .idiomas-nota{margin:.6rem 0 1.25rem}
 .idiomas-lista{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,4.5rem);margin:0;border-top:1px solid #aebbc5}
 .idiomas-lista>div{padding:1.35rem 0;border-bottom:1px solid #dce3e8}
 .idiomas-lista dt{margin-bottom:.35rem;color:#071a31;font-size:1.125rem;font-weight:740}

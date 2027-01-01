@@ -29,6 +29,12 @@ _BODY_END_RE = re.compile(r"</body\s*>", re.IGNORECASE)
 _FOOTER_LOGO = '<img alt="CONFENGE" decoding="async" height="58" loading="lazy" src="/assets/logo-confenge-white-500-1677038e.png" width="224"/>'
 
 
+# These pages speak another language: the Portuguese columns would greet the
+# visitor abroad with a menu they cannot read. They keep their own footer.
+LANGUAGE_PAGES = frozenset({"en/index.html", "es/index.html"})
+_LANGUAGE_FOOTER_REQUIRED = ("idiomas-rodape", "52.407.089/0001-09", 'href="/privacidade/"')
+
+
 class PublicFooterError(RuntimeError):
     """Fail-closed public footer contract violation."""
 
@@ -98,6 +104,15 @@ def validate_public_footer_tree(site_root: Path) -> dict[str, int]:
         if len(matches) != 1:
             raise PublicFooterError(f"public_footer_count_invalid:{relative}")
         footer = matches[0].group(0)
+        if relative in LANGUAGE_PAGES:
+            if footer.count(_FOOTER_LOGO) != 1 or any(
+                item not in footer for item in _LANGUAGE_FOOTER_REQUIRED
+            ):
+                raise PublicFooterError(f"public_footer_language_page_drift:{relative}")
+            footer_files += 1
+            if _is_indexable(html):
+                indexable_footer_files += 1
+            continue
         if canonical_columns not in footer:
             raise PublicFooterError(f"public_footer_navigation_drift:{relative}")
         if canonical_authority not in footer:
@@ -153,6 +168,8 @@ def apply_public_footer_tree(site_root: Path) -> dict[str, int]:
             continue
         if len(matches) != 1:
             raise PublicFooterError(f"public_footer_count_invalid:{relative}")
+        if relative in LANGUAGE_PAGES:
+            continue
         old = matches[0].group(0)
         dates = _PAGE_DATES_RE.search(old)
         rendered = render_public_footer(
