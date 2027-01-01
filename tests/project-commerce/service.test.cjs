@@ -77,10 +77,10 @@ const decoded = r => JSON.parse(r.body);
 
 test('pricing is transparent, per-discipline, monotone for all supported deadlines and rounded in cents', () => {
   const offer = readOffer();
-  assert.equal(quote({ ...selection(), deadlineDays: 90 }, offer).amountCents, 416000);
-  assert.equal(quote(selection(), offer).amountCents, 447200);
-  assert.equal(quote({ ...selection(), deadlineDays: 15 }, offer).amountCents, 728000);
-  assert.equal(quote({ ...selection(), deadlineDays: 5 }, offer).amountCents, 1476800);
+  assert.equal(quote({ ...selection(), deadlineDays: 90 }, offer).amountCents, 344600);
+  assert.equal(quote(selection(), offer).amountCents, 355775);
+  assert.equal(quote({ ...selection(), deadlineDays: 15 }, offer).amountCents, 517705);
+  assert.equal(quote({ ...selection(), deadlineDays: 5 }, offer).amountCents, 1050200);
   for (const areaM2 of [50, 50.01, 100, 100.37, 250, 282, 999.99, 1000]) {
     let previous = Infinity;
     for (let deadlineDays = 5; deadlineDays <= 90; deadlineDays++) {
@@ -91,7 +91,97 @@ test('pricing is transparent, per-discipline, monotone for all supported deadlin
       previous = q.amountCents;
     }
   }
-  assert.equal(quote({ ...selection(), disciplines: ['eletrica'], deadlineDays: 90, areaM2: 50 }, offer).amountCents, 69000);
+  assert.equal(quote({ ...selection(), disciplines: ['eletrica'], deadlineDays: 90, areaM2: 50 }, offer).amountCents, 56000);
+});
+
+const COMPLEMENTARY = ['estrutura', 'eletrica', 'hidrossanitario'];
+const OFFER_TIME = Date.parse('2026-12-31T15:00:00Z');
+const projects = (areaM2, disciplines, rest = {}) => ({ ...selection(), areaM2, disciplines, deadlineDays: 28, ...rest });
+
+test('the table of 31/12/2026 gives the approved totals in the server and in the calculator', async () => {
+  const offer = readOffer();
+  const { estimateProject } = await import('../../assets/js/ready-project-services.mjs');
+  for (const [areaM2, disciplines, rest, expected] of [
+    [100, ['estrutura'], { firstContract: true }, 75240],
+    [100, ['estrutura', 'eletrica'], { firstContract: true }, 97720],
+    [100, COMPLEMENTARY, {}, 195600],
+    [100, COMPLEMENTARY, { firstContract: true }, 97800],
+    [150, COMPLEMENTARY, { firstContract: true }, 146700],
+    [200, COMPLEMENTARY, { firstContract: true }, 167150],
+    [300, COMPLEMENTARY, { firstContract: true }, 279225],
+    [100, COMPLEMENTARY, { firstContract: true, deadlineDays: 15 }, 128477],
+  ]) {
+    const chosen = projects(areaM2, disciplines, rest);
+    assert.equal(quote(chosen, offer, OFFER_TIME).amountCents, expected, JSON.stringify(chosen));
+    assert.equal(estimateProject(offer.pricing, chosen, OFFER_TIME).amountCents, expected, 'calculator');
+  }
+});
+
+test('complementary projects cost the same from 28 to 90 days and the ceilings hold only inside their band', () => {
+  const offer = readOffer();
+  for (const id of COMPLEMENTARY) {
+    for (const areaM2 of [50, 120, 200, 260, 400, 900]) {
+      const at = deadlineDays => quote(projects(areaM2, [id], { deadlineDays }), offer).amountCents;
+      for (const days of [29, 45, 60, 90]) assert.equal(at(days), at(28));
+      assert(at(27) > at(28));
+    }
+  }
+  const price = (id, areaM2) => quote(projects(areaM2, [id]), offer).amountCents;
+  assert.deepEqual([price('estrutura', 200), price('estrutura', 200.01)], [129200, 167208]);
+  assert.deepEqual([price('eletrica', 200), price('eletrica', 200.01)], [93100, 112006]);
+  assert.deepEqual([price('hidrossanitario', 200), price('hidrossanitario', 300), price('hidrossanitario', 400), price('hidrossanitario', 400.01)],
+    [112000, 139650, 186200, 224006]);
+});
+
+test('the first-contract offer leaves architecture out, never adds to the model discount and ends by itself', () => {
+  const offer = readOffer();
+  const withArchitecture = quote(projects(100, ['arquitetura', 'estrutura'], { firstContract: true }), offer, OFFER_TIME);
+  assert.equal(withArchitecture.items[0].discountPercent, undefined);
+  assert.equal(withArchitecture.items[1].discountPercent, 10, 'architecture does not count towards the percentage');
+  assert.equal(quote(projects(100, ['arquitetura'], { firstContract: true }), offer, OFFER_TIME).firstContract, undefined);
+  const model = { modelId: '10x20-medio-terrea-87', floors: 1 };
+  const three = quote(projects(87, COMPLEMENTARY, { ...model, firstContract: true }), offer, OFFER_TIME);
+  assert.deepEqual(three.items.map(i => i.discountPercent), [50, 50, 50], '50%, never 65%');
+  const one = quote(projects(87, ['arquitetura', 'estrutura'], { ...model, firstContract: true }), offer, OFFER_TIME);
+  assert.deepEqual(one.items.map(i => i.discountPercent), [15, 15], 'the larger discount wins');
+  const last = Date.parse('2027-05-31T23:59:59.999-03:00');
+  const chosen = projects(100, COMPLEMENTARY, { firstContract: true });
+  assert.equal(quote(chosen, offer, last).amountCents, 97800);
+  const after = quote(chosen, offer, last + 1);
+  assert.equal(after.amountCents, 195600);
+  assert.equal(after.firstContract, undefined);
+});
+
+test('the same amount goes from the quote to the order and to Mercado Pago, once per CPF or CNPJ', async t => {
+  const s = setup(t);
+  const choice = projects(100, COMPLEMENTARY, { firstContract: true });
+  const reviewed = decoded(await s.app.api(s.event('service-quote', choice)));
+  assert.equal(reviewed.amountCents, 97800);
+  const send = (extra = {}) => { const { disciplines, ...rest } = s.input();
+    return { ...rest, ...choice, quoteHash: reviewed.quoteHash, document: '529.982.247-25', firstContractDeclaration: true, ...extra }; };
+  const code = async payload => { const r = await s.app.api(s.event('service-checkout', payload)); s.advance(); return [r.statusCode, decoded(r).error]; };
+  assert.deepEqual(await code(send({ document: '' })), [422, 'DOCUMENT_INVALID']);
+  assert.deepEqual(await code(send({ document: '529.982.247-26' })), [422, 'DOCUMENT_INVALID']);
+  assert.deepEqual(await code(send({ firstContractDeclaration: false })), [422, 'DECLARATION_REQUIRED']);
+  assert.equal(s.counts().creates, 0);
+  const first = send();
+  const order = decoded(await s.app.api(s.event('service-checkout', first)));
+  assert.equal(order.amountCents, 97800);
+  assert(!JSON.stringify(order).includes('52998224725'), 'the receipt never repeats the document');
+  const stored = s.app.dependencies(s.config).ledger.orders.get(order.id);
+  assert.equal(stored.firstContract.status, 'to_review', 'the team confers the declaration');
+  const charged = s.facts.get(stored.providerId);
+  assert.equal(charged.amountCents, 97800, 'Mercado Pago receives the reviewed total');
+  s.change(stored.providerId, 'paid');
+  await s.app.webhook(s.webhook(stored.providerId));
+  assert.equal(decoded(await s.app.api(s.status(first))).status, 'paid');
+  assert.deepEqual(await code(send()), [409, 'FIRST_CONTRACT_USED'], 'a second contract has no offer');
+  assert.equal(s.counts().creates, 1);
+  const regular = { ...choice }; delete regular.firstContract;
+  const normal = decoded(await s.app.api(s.event('service-quote', regular)));
+  assert.equal(normal.amountCents, 195600);
+  const second = send({ quoteHash: normal.quoteHash }); for (const k of ['firstContract', 'document', 'firstContractDeclaration']) delete second[k];
+  assert.equal(decoded(await s.app.api(s.event('service-checkout', second))).amountCents, 195600);
 });
 
 test('config keeps truthful quote available without credentials and never advertises checkout', async () => {
@@ -105,7 +195,7 @@ test('config keeps truthful quote available without credentials and never advert
   const quoteResult = await app.api({ httpMethod: 'POST', queryStringParameters: { op: 'service-quote' },
     headers: { origin: 'https://confenge.com.br', 'content-type': 'application/json' }, body: JSON.stringify(selection()) });
   assert.equal(quoteResult.statusCode, 200);
-  assert.equal(decoded(quoteResult).amountCents, 447200);
+  assert.equal(decoded(quoteResult).amountCents, 355775);
 });
 
 test('production cannot reuse a test environment token and a mismatched seller closes checkout', async t => {
@@ -165,7 +255,7 @@ test('the regular checkout starts at the inclusive 1000 square metre boundary', 
   const quoteResponse = await s.app.api(s.event('service-quote', selectionAtCap));
   assert.equal(quoteResponse.statusCode, 200);
   const priced = decoded(quoteResponse);
-  assert.equal(priced.amountCents, 7_280_000);
+  assert.equal(priced.amountCents, 5177045);
   const response = await s.app.api(s.event('service-checkout', {
     ...s.input(), ...selectionAtCap, quoteHash: priced.quoteHash,
   }));

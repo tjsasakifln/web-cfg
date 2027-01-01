@@ -16,8 +16,8 @@ test('visitor sees the advertised minimum and the actual priority surcharge', as
     assert.equal(estimateProject(pricing, { ...selected, deadlineDays: days }).amountCents, expected);
   }
   assert.equal(estimateProject(pricing, { ...selected, areaM2: 50 }).amountCents, 149000, 'minimum protects a smaller project');
-  assert.equal(estimateProject(pricing, { ...selected, disciplines: ['eletrica'] }).amountCents, 69000);
-  assert.equal(estimateProject(pricing, { ...selected, disciplines: ['arquitetura', 'estrutura', 'eletrica', 'hidrossanitario'] }).amountCents, 416000);
+  assert.equal(estimateProject(pricing, { ...selected, disciplines: ['eletrica'] }).amountCents, 56000);
+  assert.equal(estimateProject(pricing, { ...selected, disciplines: ['arquitetura', 'estrutura', 'eletrica', 'hidrossanitario'] }).amountCents, 344600);
 });
 
 test('all deadlines are monotonic and the browser agrees with server cents for fractional areas', async () => {

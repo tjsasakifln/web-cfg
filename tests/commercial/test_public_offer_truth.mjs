@@ -304,7 +304,10 @@ for (const rel of unfrozenPages) {
   assert(`${rel}_no_enviar_documentos_promise`, !/enviar documentos para análise/i.test(text), rel);
   assert(`${rel}_no_upload_cta`, !/type="file"|<input[^>]*file/i.test(html) && !/enviar arquivos|upload de documentos/i.test(text), rel);
 
-  if (/50 por cento|50%|\+50%/i.test(text)) {
+  // The rule is about the surcharge for a shorter deadline. The first-contract
+  // discount has its own contract, which must authorize the same percentage.
+  const discount = `Até ${Math.max(...JSON.parse(read("data/projects-ready/service-offer.v1.json")).pricing.firstContract.percentByCount)}% de desconto na primeira contratação`;
+  if (/50 por cento|50%|\+50%/i.test(text.replaceAll(discount, ""))) {
     const hasDenom = /preço-piloto ou preço publicado daquela entrega|sobre o preço/i.test(text);
     const hasCond = /capacidade confirmada/i.test(text);
     const hasEx = /R\$ 2\.900/i.test(text) && /R\$ 4\.350|R\$ 1\.450/i.test(text);

@@ -12,6 +12,11 @@ import json
 import re
 from pathlib import Path
 
+from scripts.site.project_offer import coverage_block
+
+COVERAGE_CTA = (' data-route-family="avaliacao-imoveis-urbanos" data-asset-id="urban_property_valuation" data-offer-id="urban_property_valuation" '
+                'data-journey="avaliacao" data-next-action-id="confirmar_agenda_whatsapp"')
+
 ROOT = Path(__file__).resolve().parents[2]
 OFFER = ROOT / "data/commercial/urban-property-valuation-checkout.v1.json"
 SCRIPT = ROOT / "assets/js/valuation-checkout.mjs"
@@ -77,6 +82,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
 <h2 id="comprar-title">Compre seu laudo de avaliação</h2>
 <p class="measure">Escolha o prazo, informe o imóvel e pague por Pix ou cartão no Mercado Pago.</p>
 <p class="vc-sample"><a href="/conteudos/modelo-laudo-avaliacao-imovel/#laudo-completo"><img src="/assets/avaliacao-imobiliaria/laudo-exemplo-ficticio-pagina-1.jpg" alt="Primeira página do laudo de exemplo, com aviso de exemplo fictício" width="240" height="340" loading="lazy" decoding="async"/><span>Leia um laudo de exemplo completo antes de comprar</span></a> <span>Dados fictícios, em {SAMPLE_PAGES} páginas. Mostra vistoria, fotos, amostra, gráficos, cálculo, valor e anexos. <a href="{SAMPLE_PDF}" download>Baixar em PDF</a></span></p>
+{coverage_block(subject="laudo", form="#contato-avaliacao-imoveis-urbanos", css="vc-coverage", button="button button-secondary", link="text-link", attrs=COVERAGE_CTA)}
 <form id="vc-form" class="vc-form" action="/api/web/project-orders?op=service-checkout" method="post" novalidate data-service-purchase data-runtime-profile="project_service_checkout_v1">
 <fieldset id="vc-fields" disabled><legend>Dados da compra</legend>
 <div class="vc-options" role="radiogroup" aria-label="Prazo de entrega">{cards}</div>

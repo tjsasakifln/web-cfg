@@ -53,10 +53,18 @@ Obras públicas são uma especialidade da CONFENGE, não o limite da atuação c
   Limites: a aceitação por cartório, juízo ou banco depende das regras de cada um. Imóvel isolado pode ter custo de deslocamento, informado antes do início.
   Exemplo fictício completo, com amostra e memória de cálculo: https://confenge.com.br/conteudos/modelo-laudo-avaliacao-imovel/
 - Projeto de casa por disciplina, com responsabilidade técnica: https://confenge.com.br/projetos-prontos/
-  Preço por m² no prazo de 90 dias: arquitetônico R$ 14,90 (mínimo de R$ 1.490); estrutural R$ 12,90 (mínimo de R$ 1.290); elétrico R$ 6,90 (mínimo de R$ 690); hidrossanitário R$ 6,90 (mínimo de R$ 690).
-  Prazo: de 5 a 90 dias corridos, escolhido na compra. Prazos menores custam mais; o simulador da página mostra o total.
+  Preço por m² dos projetos complementares, igual de 28 a 90 dias: estrutural R$ 8,36 (mínimo de R$ 836); elétrico R$ 5,60 (mínimo de R$ 560); hidrossanitário R$ 5,60 (mínimo de R$ 560).
+  Preço por m² do arquitetônico R$ 14,90 (mínimo de R$ 1.490), no prazo de 90 dias. Prazos menores custam mais.
+  Exemplo, três complementares em 28 dias: casa de 100 m² por R$ 1.956,00, ou R$ 978,00 na primeira contratação; casa de 150 m² por R$ 2.934,00, ou R$ 1.467,00.
+  Oferta até 31/05/2027: na primeira contratação de complementares, 10% de desconto com um projeto, 30% com dois e 50% com três, uma vez por CPF ou CNPJ.
+  Garantia na primeira contratação de complementares: aprove a prévia ou receba 100% de volta desses projetos, com pedido em até 3 dias úteis após recebê-la. Soma-se ao direito legal de 7 dias.
+  Incluídos: ART ou RRT, compatibilização entre as disciplinas contratadas, PDF e DWG e duas rodadas de ajustes. Correção de erro de projeto não consome rodada.
+  Prazo: 28 dias corridos como padrão; você escolhe de 5 a 90 dias. Abaixo de 28 dias há acréscimo. Conta do início confirmado, com os documentos completos.
   Cobertura: casa nova de 50 a 1.000 m², com até dois pavimentos, sistema convencional e terreno plano ou pouco inclinado. Os demais casos recebem proposta.
   Projeto estrutural residencial avulso: https://confenge.com.br/projeto-estrutural-residencial/
+- Cobertura de proposta, para projetos e laudos: https://confenge.com.br/projetos-prontos/#cobertura-de-proposta
+  A CONFENGE cobre com 5% a menos uma proposta formal de outra empresa ou profissional: o cliente paga 95% do total da proposta.
+  Condições: primeira contratação; proposta escrita de até 30 dias, com nome, CNPJ ou CPF, registro no CREA ou CAU, preço total, escopo e prazo; mesmo escopo, área, prazo, entregáveis e ART ou RRT; apresentada antes da contratação e sujeita à conferência de autenticidade. Não acumula com outro desconto. Se a oferta da CONFENGE já for menor, vale a da CONFENGE. Não vale para órgãos públicos nem licitações. Resposta em até 1 dia útil.
 - Pagamento por Pix ou cartão no Mercado Pago. O consumidor pode cancelar em até sete dias da contratação, com devolução integral.
 
 ## Entregas, exemplos e preços publicados

@@ -30,6 +30,21 @@ function readOffer(filename = OFFER_PATH) {
       safeText(d.title, 1, 140) && Number.isSafeInteger(d.rateCents) && d.rateCents > 0 &&
       Number.isSafeInteger(d.minCents) && d.minCents > 0) && new Set(p.disciplines.map(d => d.id)).size === 4,
   'INVALID_SERVICE_OFFER', 503);
+  // Complementary disciplines cost the same from the reference deadline on and
+  // may have a ceiling for an area band. Architecture has neither.
+  const caps = d => d.caps === undefined || Array.isArray(d.caps) && d.caps.every((c, i) => Number.isSafeInteger(c.aboveM2) &&
+    Number.isSafeInteger(c.upToM2) && c.aboveM2 < c.upToM2 && (!i || d.caps[i - 1].upToM2 <= c.aboveM2) &&
+    Number.isSafeInteger(c.maxCents) && c.maxCents >= d.minCents);
+  check(p.disciplines.every(d => caps(d) && (d.id === 'arquitetura' ? d.deadlineReferenceDays === undefined :
+    Number.isInteger(d.deadlineReferenceDays) && d.deadlineReferenceDays >= p.deadlineMin && d.deadlineReferenceDays <= p.deadlineMax)),
+  'INVALID_SERVICE_OFFER', 503);
+  const first = p.firstContract;
+  check(first === undefined || plain(first) && Array.isArray(first.percentByCount) && first.percentByCount.length === 3 &&
+    first.percentByCount.every((n, i, all) => Number.isInteger(n) && n > 0 && n < 100 && (!i || n >= all[i - 1])) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(first.lastDay || '') && Number.isFinite(Date.parse(first.endsAt)) &&
+    Date.parse(first.endsAt) === Date.parse(`${first.lastDay}T00:00:00-03:00`) + 86_400_000 &&
+    Number.isInteger(first.previewBusinessDays) && first.previewBusinessDays > 0,
+  'INVALID_SERVICE_OFFER', 503);
   const pm = p.planModels;
   check(pm === undefined || (plain(pm) && Number.isInteger(pm.discountPercent) && pm.discountPercent > 0 &&
     pm.discountPercent < 100 && plain(pm.models) && Object.entries(pm.models).every(([id, m]) =>
@@ -53,6 +68,11 @@ function publicPricing(offer) {
   return { version: offer.version, currency: offer.currency, ...offer.pricing };
 }
 
+// The server clock decides. The offer covers the whole last day in São Paulo.
+const firstContractActive = (offer, now = Date.now()) => Boolean(offer.pricing.firstContract) &&
+  now < Date.parse(offer.pricing.firstContract.endsAt);
+const isComplementary = id => ['estrutura', 'eletrica', 'hidrossanitario'].includes(id);
+
 function validateSelection(input, offer) {
   const p = offer.pricing;
   check(plain(input), 'INVALID_REQUEST', 422);
@@ -63,11 +83,12 @@ function validateSelection(input, offer) {
     input.disciplines.every(id => p.disciplines.some(d => d.id === id)), 'INVALID_REQUEST', 422);
   check(input.areaM2 >= p.areaMin && input.areaM2 <= p.areaMax &&
     input.deadlineDays >= p.deadlineMin && input.deadlineDays <= p.deadlineMax &&
-    [1, 2].includes(input.floors) && input.buildingType === 'new-residential' && input.terrain === 'flat-or-gentle',
+    [1, 2].includes(input.floors) && [undefined, true, false].includes(input.firstContract) && input.buildingType === 'new-residential' && input.terrain === 'flat-or-gentle',
   'OUTSIDE_SERVICE_SCOPE', 422);
   const selection = { areaM2: input.areaM2, deadlineDays: input.deadlineDays, floors: input.floors,
     buildingType: input.buildingType, terrain: input.terrain,
-    disciplines: p.disciplines.filter(d => input.disciplines.includes(d.id)).map(d => d.id) };
+    disciplines: p.disciplines.filter(d => input.disciplines.includes(d.id)).map(d => d.id),
+    ...(input.firstContract === true ? { firstContract: true } : {}) };
   if (input.modelId === undefined) return selection;
   // A published plan model is discounted only with the model's own area and
   // floors; any other combination is an ordinary custom project.
@@ -77,29 +98,71 @@ function validateSelection(input, offer) {
   return { ...selection, modelId: input.modelId };
 }
 
-function quote(input, offer) {
-  const s = validateSelection(input, offer);
+/** Price of one discipline for an area and a deadline, before any discount. */
+function disciplinePrice(d, areaHundredths, days) {
+  const band = (d.caps || []).find(c => areaHundredths > c.aboveM2 * 100 && areaHundredths <= c.upToM2 * 100);
+  const metered = Math.max(d.minCents, roundRatio(areaHundredths * d.rateCents, 100));
+  const baseAmountCents = band ? Math.min(metered, band.maxCents) : metered;
+  const ref = d.deadlineReferenceDays;
+  const listAmountCents = ref === undefined ? roundRatio(baseAmountCents * (85 * days + 1350), 100 * days) :
+    days >= ref ? baseAmountCents : roundRatio(baseAmountCents * (85 * days + 1350) * ref, days * (85 * ref + 1350));
+  return { baseAmountCents, listAmountCents };
+}
+
+function quote(input, offer, now = Date.now()) {
+  const { firstContract: claimed, ...s } = validateSelection(input, offer);
+  const count = s.disciplines.filter(isComplementary).length;
+  const firstContract = Boolean(claimed) && count > 0 && firstContractActive(offer, now);
+  const firstPercent = firstContract ? offer.pricing.firstContract.percentByCount[count - 1] : 0;
+  const modelPercent = s.modelId ? offer.pricing.planModels.discountPercent : 0;
   const terms = termsFor(offer);
   const areaHundredths = Math.round(s.areaM2 * 100);
   const items = offer.pricing.disciplines.filter(d => s.disciplines.includes(d.id)).map(d => {
-    const baseAmountCents = Math.max(d.minCents, roundRatio(areaHundredths * d.rateCents, 100));
-    const listAmountCents = roundRatio(baseAmountCents * (85 * s.deadlineDays + 1350), 100 * s.deadlineDays);
-    if (!s.modelId) return { id: d.id, title: d.title, baseAmountCents, amountCents: listAmountCents };
-    const off = 100 - offer.pricing.planModels.discountPercent;
-    return { id: d.id, title: d.title, baseAmountCents, listAmountCents, amountCents: roundRatio(listAmountCents * off, 100) };
+    const { baseAmountCents, listAmountCents } = disciplinePrice(d, areaHundredths, s.deadlineDays);
+    // Discounts never add up: each discipline gets only the larger one.
+    const offered = isComplementary(d.id) ? firstPercent : 0;
+    const discountPercent = Math.max(offered, modelPercent);
+    if (!discountPercent) return { id: d.id, title: d.title, baseAmountCents, amountCents: listAmountCents };
+    return { id: d.id, title: d.title, baseAmountCents, listAmountCents, discountPercent,
+      discountReason: offered >= modelPercent ? 'first-contract' : 'plan-model',
+      amountCents: listAmountCents - roundRatio(listAmountCents * discountPercent, 100) };
   });
-  const result = { ...s, items, amountCents: items.reduce((total, item) => total + item.amountCents, 0), currency: 'BRL',
+  const result = { ...s, ...(firstContract ? { firstContract } : {}), items, amountCents: items.reduce((total, item) => total + item.amountCents, 0), currency: 'BRL',
     pricingVersion: offer.version, termsVersion: terms.version, termsHash: terms.sha256 };
   // Bind the exact reviewed amount and scope, even if an operator accidentally
   // edits a price without incrementing its human-readable catalogue version.
   return { ...result, quoteHash: sha(canonicalJson(result)) };
 }
 
-const SELECTION_KEYS = ['areaM2', 'deadlineDays', 'disciplines', 'floors', 'buildingType', 'terrain', 'modelId'];
+const SELECTION_KEYS = ['areaM2', 'deadlineDays', 'disciplines', 'floors', 'buildingType', 'terrain', 'modelId', 'firstContract'];
 const BUYER_KEYS = ['requestId', 'receiptToken', 'name', 'email', 'phone', 'city', 'state',
   'reference', 'acceptedTerms', 'consent', 'pricingVersion', 'termsVersion', 'termsHash', 'quoteHash'];
-const CHECKOUT_KEYS = [...SELECTION_KEYS, ...BUYER_KEYS];
-const normalizeCheckout = input => normalizeBuyer(input, CHECKOUT_KEYS);
+const CHECKOUT_KEYS = [...SELECTION_KEYS, ...BUYER_KEYS, 'document', 'firstContractDeclaration'];
+
+/** CPF or CNPJ with valid check digits, without punctuation, or null. The CNPJ may have letters. */
+function taxDocument(value) {
+  const text = typeof value === 'string' && value.length <= 24 ? value.toUpperCase().replace(/[\s./-]/g, '') : '';
+  const digit = (body, top) => {
+    let weight = 2, sum = 0;
+    for (const char of [...body].reverse()) { sum += (char.charCodeAt(0) - 48) * weight; weight = weight === top ? 2 : weight + 1; }
+    return sum % 11 < 2 ? 0 : 11 - sum % 11;
+  };
+  const size = /^\d{11}$/.test(text) ? 11 : /^[A-Z0-9]{12}\d{2}$/.test(text) ? 14 : 0;
+  if (!size || /^(.)\1+$/.test(text)) return null;
+  const top = size === 11 ? 11 : 9, body = text.slice(0, -2);
+  const first = digit(body, top);
+  return text === `${body}${first}${digit(`${body}${first}`, top)}` ? text : null;
+}
+
+function normalizeCheckout(input) {
+  check(plain(input), 'INVALID_REQUEST', 422);
+  const { document, ...rest } = input;
+  check([undefined, true, false].includes(rest.firstContractDeclaration), 'INVALID_REQUEST', 422);
+  const given = document !== undefined && document !== '';
+  const normalized = given ? taxDocument(document) : undefined;
+  check(!given || normalized, 'DOCUMENT_INVALID', 422);
+  return normalizeBuyer(given ? { ...rest, document: normalized } : rest, CHECKOUT_KEYS);
+}
 function normalizeBuyer(input, keys) {
   check(plain(input) && Object.keys(input).every(k => keys.includes(k)) && REQUEST_ID.test(input.requestId || '') &&
     TOKEN.test(input.receiptToken || '') && safeText(input.name, 2, 150) && safeText(input.email, 5, 254) &&
@@ -146,4 +209,5 @@ function loadServiceConfig(env = process.env) {
 }
 
 module.exports = { CommerceError, check, UUID, TOKEN, OFFER_PATH, SELECTION_KEYS, CHECKOUT_KEYS, BUYER_KEYS, normalizeBuyer,
-  sha, sameSecret, safeText, readOffer, termsFor, publicPricing, validateSelection, quote, normalizeCheckout, loadServiceConfig };
+  sha, sameSecret, safeText, readOffer, termsFor, publicPricing, validateSelection, quote, disciplinePrice,
+  firstContractActive, isComplementary, taxDocument, normalizeCheckout, loadServiceConfig };

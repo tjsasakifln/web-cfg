@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.site.project_offer import HOUSE_PAGES, house_line, with_expiry  # noqa: E402
+
 CATALOG = ROOT / "data/commercial/button-offers.v1.json"
 SCRIPT = ROOT / "assets/js/offer-checkout.mjs"
 DECISION_SCRIPT = ROOT / "assets/js/offer-decision.mjs"
@@ -315,8 +317,9 @@ def band(page: str, catalog: dict | None = None, contact: bool = False) -> str:
     offers = [o for o in (catalog or load())["offers"] if page in o["pages"]]
     if not offers or page in OWN_LINK:
         return ""
+    other = "Outro serviço, para prédio, comércio, indústria ou reforma · " if page in HOUSE_PAGES else ""
     rows = "".join(
-        f'<li><div><strong>{esc(o["name"])}</strong><span>{price_label(o)} · {deadline_label(o)}</span></div>'
+        f'<li><div><strong>{esc(o["name"])}</strong><span>{other}{price_label(o)} · {deadline_label(o)}</span></div>'
         f'<a class="button button-primary" href="{route(o)}" aria-label="{"Pedir" if o["mode"] == "request" else "Contratar"}: {esc(o["name"])}">{"Pedir" if o["mode"] == "request" else "Contratar"}</a></li>' for o in offers)
     help_line = "" if contact else (
         f'<p class="ct-band-help">Prefere conversar antes? <a data-cta-id="oferta-direta-whatsapp" href="{esc(whatsapp_page(page, offers))}" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>')
@@ -337,6 +340,12 @@ def fast_line(page: str, catalog: dict | None = None, button: bool = False) -> s
     verb = "Pedir" if offer["mode"] == "request" else "Contratar"
     label = price_label(offer)
     label = label[0].lower() + label[1:] if label.startswith("A partir") else label
+    # Discipline pages open with the price per m² of a new house. The initial
+    # study is another service, for other kinds of work, and says so.
+    house = house_line(page, button)
+    if house:
+        return (f'<!-- oferta-direta-linha:inicio -->{house}<p class="ct-other">Prédio, comércio, indústria, reforma ou outro caso: '
+                f'<a href="{route(offer)}">{esc(offer["name"][0].lower() + offer["name"][1:])}</a>, {label}, em {deadline_label(offer)}.</p><!-- oferta-direta-linha:fim -->')
     style = ' class="button button-primary"' if button else ""
     return (f'<!-- oferta-direta-linha:inicio --><p class="offer-substance ct-fast"><span><strong>{esc(offer["name"])}:</strong> {label}, em {deadline_label(offer)}.</span> '
             f'<a{style} href="{route(offer)}">{verb} agora</a></p><!-- oferta-direta-linha:fim -->')
@@ -379,7 +388,7 @@ def apply_band(document: str, page: str, catalog: dict | None = None) -> str:
     elif line and service:
         at = service.end() if own_substance else service.start()
         text = text[:at] + line + text[at:]
-    return text.replace("</head>", f'<link href="/assets/contratar.css" rel="stylesheet"/>\n</head>', 1)
+    return with_expiry(text.replace("</head>", f'<link href="/assets/contratar.css" rel="stylesheet"/>\n</head>', 1))
 
 
 def render() -> dict[Path, str]:

@@ -56,7 +56,7 @@ try{
   const graph = await page.$$eval('script[type="application/ld+json"]',nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)['@graph']||[]));
   const service = graph.find(node=>node['@type']==='Service');
   assert.equal(service.hasOfferCatalog.itemListElement.length,4);
-  assert.deepEqual(service.hasOfferCatalog.itemListElement.map(o=>o.priceSpecification.minPrice),[1490,1290,690,690]);
+  assert.deepEqual(service.hasOfferCatalog.itemListElement.map(o=>o.priceSpecification.minPrice),[1490,836,560,560]);
   assert.doesNotMatch(JSON.stringify(graph),/InStock|aggregateRating|"@type":"Product"/);
   for(const[label,width,height]of[['desktop',1440,1000],['mobile',390,844]]){
     await page.setViewport({width,height});

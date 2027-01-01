@@ -154,18 +154,18 @@ GUIDES = [
 </section>
 <section id="projeto">
 <h2>Quanto custa o projeto da casa</h2>
-<p>Na tabela, a linha de projetos usa um valor ilustrativo de mercado que inclui aprovações. Para a mesma casa térrea de 120 m², os quatro projetos da CONFENGE custam R$ 4.992,00 em 90 dias, com ART de cada disciplina:</p>
+<p>Na tabela, a linha de projetos usa um valor ilustrativo de mercado que inclui aprovações. Para a mesma casa térrea de 120 m², os três projetos complementares da CONFENGE custam R$ 2.347,20 em 28 dias e R$ 1.173,60 na primeira contratação, até 31/05/2027. Com o arquitetônico em 90 dias, os quatro somam R$ 4.135,20, com ART ou RRT de cada disciplina:</p>
 <div class="table-scroll"><table>
 <caption>Projeto da casa de 120 m² em 90 dias, valores em reais</caption>
 <thead><tr><th scope="col">Disciplina</th><th scope="col">Preço por m²</th><th scope="col">Valor</th></tr></thead>
 <tbody>
 <tr><th scope="row">Arquitetônico</th><td>14,90</td><td>1.788,00</td></tr>
-<tr><th scope="row">Estrutural e fundações</th><td>12,90</td><td>1.548,00</td></tr>
-<tr><th scope="row">Elétrico</th><td>6,90</td><td>828,00</td></tr>
-<tr><th scope="row">Hidrossanitário</th><td>6,90</td><td>828,00</td></tr>
-<tr><th scope="row">Total</th><td>41,60</td><td>4.992,00</td></tr>
+<tr><th scope="row">Estrutural e fundações</th><td>8,36</td><td>1.003,20</td></tr>
+<tr><th scope="row">Elétrico</th><td>5,60</td><td>672,00</td></tr>
+<tr><th scope="row">Hidrossanitário</th><td>5,60</td><td>672,00</td></tr>
+<tr><th scope="row">Total</th><td>34,46</td><td>4.135,20</td></tr>
 </tbody></table></div>
-<p>As taxas e os prazos da prefeitura ficam à parte. Prazo menor aumenta o valor: em 30 dias, a mesma casa fica em R$ 6.489,60. Você pode contratar uma disciplina só e ver o valor para a sua área no <a href="/projetos-prontos/#monte-seu-projeto">simulador de projeto de casa</a>.</p>
+<p>As taxas e os prazos da prefeitura ficam à parte. Os complementares custam o mesmo de 28 a 90 dias. No arquitetônico, o prazo menor aumenta o valor: em 28 dias, os quatro projetos ficam em R$ 4.729,07. Você pode contratar uma disciplina só e ver o valor para a sua área no <a href="/projetos-prontos/#monte-seu-projeto">simulador de projeto de casa</a>.</p>
 </section>
 <section id="variacao">
 <h2>O que mais muda o custo</h2>

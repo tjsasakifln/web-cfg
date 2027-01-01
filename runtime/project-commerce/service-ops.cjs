@@ -35,13 +35,15 @@ async function report({ orderId, limit = 100 } = {}, app = projectServiceHttp) {
     if (!order) throw Error('ORDER_NOT_FOUND');
     return { readiness, available: true, order: { ...publicServiceOrder(order), customer: order.customer,
       providerId: order.providerId, nextAction: order.nextAction, events: order.events,
-      kind: order.kind, mode: order.mode }, containsPersonalData: true };
+      kind: order.kind, mode: order.mode, ...(order.firstContract ? { firstContractReview: order.firstContract } : {}) }, containsPersonalData: true };
   }
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw Error('INVALID_LIMIT');
   const orders = dep.ledger.orders.list().map(row => row.value).sort((a, b) => b.createdAt - a.createdAt);
   return { readiness, available: true, orders: orders.slice(0, limit).map(order => ({ id: order.id,
     createdAt: order.createdAt, status: order.status, amountCents: order.quote.amountCents,
     disciplines: order.quote.items.map(item => item.id), deadlineDays: order.quote.deadlineDays,
+    ...(order.firstContract ? { firstContract: order.firstContract.status,
+      repeatedDocument: Boolean(order.firstContract.sameDocumentOrders?.length) } : {}),
     openRequests: order.requests.filter(r => r.status === 'received').length })), limited: orders.length > limit,
     metrics: { createdOrders: orders.length, confirmedPayments: orders.filter(o => o.paidAt).length,
       keptPaidOrders: orders.filter(o => o.status === 'paid' && !o.hold).length,
