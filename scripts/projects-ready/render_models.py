@@ -108,8 +108,8 @@ def section(doc: dict) -> str:
             f'<h2 id="rp-models-title">Comece por uma planta que cabe no seu lote.</h2></div>'
             f'<p class="rp-section-lead">Escolha a medida do terreno e compare casas térreas e sobrados nos padrões '
             f'popular, médio e luxo. Contrate agora o projeto arquitetônico, os complementares ou o conjunto completo '
-            f'a partir de um modelo, com <strong>{discount}% de desconto</strong> em cada disciplina. O modelo é '
-            f'adaptado ao seu terreno e às regras do seu município.</p></div>'
+            f'a partir de um modelo, com <strong>{discount}% de desconto</strong> em cada disciplina. Na primeira contratação '
+            f'de complementares, vale o maior desconto em cada uma. O modelo é adaptado ao seu terreno e às regras do seu município.</p></div>'
             + "".join(groups)
             + f'<p class="rp-small">Plantas ilustrativas, desenhadas pela CONFENGE com recuo frontal de {a["frontSetbackM"]} m '
             f'e taxa de ocupação de até {round(a["maxOccupancy"] * 100)}%, e acabamento visual meramente ilustrativo, sem valor de projeto executivo. '

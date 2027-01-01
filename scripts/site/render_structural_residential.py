@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.site import project_offer  # noqa: E402
 from scripts.site.render_project_pages import (  # noqa: E402
     DATA as PROJECT_DATA,
     SITE,
@@ -46,8 +47,8 @@ WHATSAPP = "https://wa.me/5548988344559"
 FORM_ID = "formulario-contato"
 TABLE_AREAS = (70, 100, 120, 150, 200, 250, 300)
 CALC_AREA = 150
-CALC_DAYS = 60
-TABLE_DAYS = (90, 60, 30, 15, 5)
+CALC_DAYS = 28
+TABLE_DAYS = (28, 21, 15, 10, 5)
 # The next-state contract (render_cta_form_next_state.mjs) owns the form hints and
 # this mark; the strings below repeat its canonical output so both --check agree.
 OPTIONAL = ' <span class="optional-mark">opcional</span>'
@@ -55,10 +56,13 @@ UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC S
 
 
 def structural_price_cents(area_m2: int, days: int, offer: dict[str, Any]) -> int:
-    """Same integer rounding as the checkout: half a cent goes up."""
-    discipline = next(d for d in offer["pricing"]["disciplines"] if d["id"] == "estrutura")
-    base = max(discipline["minCents"], area_m2 * discipline["rateCents"])
-    return (base * (85 * days + 1350) + 50 * days) // (100 * days)
+    """Regular price, before any discount, as the checkout computes it."""
+    return project_offer.regular_cents(offer, "estrutura", area_m2, days)
+
+
+def same_price_days(offer: dict[str, Any]) -> str:
+    reference = project_offer.discipline(offer, "estrutura")["deadlineReferenceDays"]
+    return f"{reference} a {offer['pricing']['deadlineMax']} dias"
 
 
 def brl(cents: int) -> str:
@@ -67,7 +71,7 @@ def brl(cents: int) -> str:
 
 
 def entry_prices(offer: dict[str, Any]) -> dict[str, str]:
-    """Public entry price: the rate at the longest deadline and its minimum."""
+    """Public rate and its minimum, without the extra charge of short deadlines."""
     pricing = offer["pricing"]
     rate = next(d for d in pricing["disciplines"] if d["id"] == "estrutura")["rateCents"]
     return {"rate": brl(rate), "min": brl(structural_price_cents(pricing["areaMin"], pricing["deadlineMax"], offer))}
@@ -131,6 +135,7 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
         f'<li><a href="#{esc(t["id"])}" data-topic-link="{esc(t["id"])}">{esc(t["chip"])}</a></li>' for t in data["topics"]
     )
     default = data["default_match"]
+    one = pricing["firstContract"]["percentByCount"][0]
     return f'''<section class="pp-hero sl-hero" aria-labelledby="page-title"><div class="pp-container">
 <div class="sl-hero__top"><div>
 <p class="pp-eyebrow eyebrow">{esc(page['eyebrow'])}</p><h1 id="page-title">{esc(page['h1'])}</h1>
@@ -141,8 +146,8 @@ def _hero(data: dict[str, Any], offer: dict[str, Any]) -> str:
 <p class="pp-response">{esc(page['response_note'])}</p></div></div>
 <div class="sl-offers">
 <article class="sl-offer" aria-labelledby="oferta-projeto"><h2 id="oferta-projeto">Projeto completo com ART</h2>
-<p class="sl-price" data-rate-price><strong>A partir de {brl(discipline['rateCents'])}/m²</strong> <span>em {pricing['deadlineMax']} dias, com mínimo de {brl(minimum)}</span></p>
-<p class="offer-substance" data-rate-scope>Casa nova em sistema convencional, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos. Em menos tempo, até {pricing['deadlineMin']} dias, o preço sobe.</p>
+<p class="sl-price" data-rate-price><strong>{brl(discipline['rateCents'])}/m²</strong> <span>de {same_price_days(offer)}, com mínimo de {brl(minimum)}</span></p>
+<p class="offer-substance" data-rate-scope>Casa nova em sistema convencional, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos. <span data-first-contract="{project_offer.ends_at(offer)}"><strong>{one}% a menos na 1ª contratação</strong>, até {project_offer.last_day(offer)}.</span></p>
 <p class="sl-offer__links"><a class="pp-button pp-button--outline" data-rate-cta href="/projetos-prontos/#monte-seu-projeto" data-event-name="project_cta_click" {_attrs(page, cta="offer-project-simulator", position="hero-offer")}>Calcular o preço</a><a class="sl-link" href="#preco-e-prazo">Ver condições</a></p></article>
 <article class="sl-offer" aria-labelledby="oferta-revisao"><h2 id="oferta-revisao">Segunda opinião estrutural</h2>
 <p class="sl-price"><strong>Preço por proposta</strong> <span>com prazo combinado, conforme as pranchas e a fase da obra</span></p>
@@ -172,6 +177,8 @@ def _calculator(page: dict[str, Any], offer: dict[str, Any]) -> str:
     data = {
         "rate-cents": discipline["rateCents"], "min-cents": discipline["minCents"],
         "area-min": pricing["areaMin"], "area-max": pricing["areaMax"],
+        "reference-days": discipline["deadlineReferenceDays"],
+        "caps": esc(json.dumps(discipline["caps"], separators=(",", ":"))),
     }
     attrs = " ".join(f'data-{key}="{value}"' for key, value in data.items())
     options = "".join(f'<option value="{d}"{" selected" if d == CALC_DAYS else ""}>{d} dias</option>' for d in TABLE_DAYS)
@@ -188,19 +195,20 @@ def _price_section(data: dict[str, Any], offer: dict[str, Any]) -> str:
     page = data["page"]
     pricing = offer["pricing"]
     entry = entry_prices(offer)
+    discipline = project_offer.discipline(offer, "estrutura")
 
     def price(area: int, days: int) -> str:
         return brl(structural_price_cents(area, days, offer))
 
     table = _table(
         "Tabela de preço do projeto estrutural de casa nova, com ART",
-        ["Área", *(f"{days} dias" for days in TABLE_DAYS)],
+        ["Área", same_price_days(offer), *(f"{days} dias" for days in TABLE_DAYS[1:])],
         [[f"{area} m²", *(price(area, days) for days in TABLE_DAYS)] for area in TABLE_AREAS],
     )
     return f'''<section class="pp-section pp-section--soft" id="preco-e-prazo" aria-labelledby="price-title"><div class="pp-container">
-<header class="sl-head"><h2 id="price-title">Quanto custa um projeto estrutural residencial</h2><p>O valor do projeto estrutural parte de {entry['rate']} por m² em {pricing['deadlineMax']} dias, com mínimo de {entry['min']}. Uma casa de 150 m² sai por {price(150, 90)} em 90 dias ou {price(150, 30)} em 30 dias, com ART.</p></header>
+<header class="sl-head"><h2 id="price-title">Quanto custa um projeto estrutural residencial</h2><p>O valor do projeto estrutural é de {entry['rate']} por m², com mínimo de {entry['min']}, e é o mesmo de {same_price_days(offer)}. Uma casa de 150 m² sai por {price(150, 28)} em 28 dias ou {price(150, 15)} em 15 dias, com ART.</p><p data-first-contract="{project_offer.ends_at(offer)}"><strong>Na primeira contratação, aprove a prévia ou receba 100% de volta.</strong> O desconto é de {pricing["firstContract"]["percentByCount"][0]}% só com o estrutural e de {pricing["firstContract"]["percentByCount"][2]}% com o elétrico e o hidrossanitário juntos, até {project_offer.last_day(offer)}, uma vez por CPF ou CNPJ. <a class="sl-link" href="/projetos-prontos/#primeira-contratacao">Ver a oferta</a></p></header>
 <div class="sl-price-grid"><div>{table}
-<p class="sl-small">Até 100 m² vale o valor mínimo de cada prazo, por isso as primeiras linhas são iguais. A contratação online vai até {pricing['areaMax']:,} m². Prazos em dias corridos, com início e data final confirmados por escrito depois do pagamento e dos documentos completos. Leia as <a href="/projetos-prontos/condicoes/">condições da contratação</a>.</p></div>
+<p class="sl-small">Até 100 m² vale o valor mínimo de cada prazo. Acima de 100 e até 200 m², o preço tem teto de {brl(discipline['caps'][0]['maxCents'])} a partir de 28 dias. A contratação online vai até {pricing['areaMax']:,} m². Prazos em dias corridos, com início e data final confirmados por escrito depois do pagamento e dos documentos completos. Leia as <a href="/projetos-prontos/condicoes/">condições da contratação</a>.</p></div>
 {_calculator(page, offer)}</div>
 <div class="sl-criteria"><div><h3>Para qual casa vale este preço</h3><ul><li>Casa nova para uma família, de {pricing['areaMin']} a {pricing['areaMax']:,} m² e até dois pavimentos</li><li>Sistema construtivo convencional, como concreto armado e alvenaria</li><li>Terreno plano ou com declive suave</li></ul></div>
 <div><h3>O que pede proposta própria</h3><p>Steel frame, container, contenção, subsolo, piscina, terreno inclinado e reforma. O valor depende do sistema, do solo e do que já existe no local.</p><p>{_form_cta(page, "Pedir proposta para minha obra", cta="price-form", position="price", css="sl-link", need="")}</p></div>
@@ -408,7 +416,7 @@ def _structured_data(page: dict[str, Any], crumbs: list[dict[str, str]], offer: 
     service["offers"] = {
         "@type": "Offer",
         "name": "Projeto estrutural de casa nova em sistema convencional",
-        "description": f"A partir de {entry['rate']}/m² em {pricing['deadlineMax']} dias, com mínimo de {entry['min']}, para casa nova de até dois pavimentos.",
+        "description": f"{entry['rate']}/m² de {same_price_days(offer)}, com mínimo de {entry['min']}, para casa nova de até dois pavimentos.",
         "url": f"{SITE}/projetos-prontos/#monte-seu-projeto",
         "priceSpecification": {
             "@type": "UnitPriceSpecification",
@@ -489,7 +497,7 @@ def render(data: dict[str, Any], offer: dict[str, Any], by_route: dict[str, dict
 
     from scripts.site.search_metadata import normalize_metadata_html
 
-    return normalize_metadata_html(rendered, route)
+    return project_offer.with_expiry(normalize_metadata_html(rendered, route))
 
 
 def build() -> tuple[Path, str]:

@@ -95,7 +95,7 @@ test('tampered amounts and fields never reach the price', async () => {
     quote_disciplines: 'arquitetura,<b>x</b>', quote_deadline_days: '-3', quote_model_id: '10x20-popular-terrea-50' }));
   assert.equal(res.statusCode, 201, res.body);
   assert.equal((await post(body({ amount_cents: 1 }))).statusCode, 422);
-  const expected = quote({ areaM2: 150, deadlineDays: 60, disciplines: ['arquitetura'], floors: 2,
+  const expected = quote({ areaM2: 150, deadlineDays: 28, disciplines: ['arquitetura'], floors: 2,
     buildingType: 'new-residential', terrain: 'flat-or-gentle' }, readOffer()).amountCents;
   assert.match(customer()[0].subject, money(expected));
   assert.doesNotMatch(JSON.stringify(customer()[0]), /<b>/);
@@ -136,7 +136,7 @@ test('the structural page prices only a house project', async () => {
     jornada: 'projeto', project_kind: undefined, city: undefined, uf: undefined, ...Object.fromEntries(Object.keys(selection).map(k => [k, undefined])) };
   await post(body({ ...base, quote_area_m2: '150', quote_disciplines: 'estrutura', quote_building_type: 'new-residential', quote_system: 'conventional' }));
   assert.match(customer()[0].subject, /^Referência de preço do seu projeto ·/);
-  assert.match(customer()[0].text, /R\$ 2\.080,13/);
+  assert.match(customer()[0].text, /R\$ 1\.254,00/);
   assert.match(customer()[0].text, /quantos pavimentos/);
   assert.match(customer()[0].text, /Este valor não inclui: Projeto arquitetônico/);
   assert.match(customer()[0].text, /projetos-prontos\/\?area=150/);

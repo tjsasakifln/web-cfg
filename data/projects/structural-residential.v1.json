@@ -9,7 +9,7 @@
     "parent": "/projetos/estruturas/",
     "breadcrumb": "Projeto estrutural residencial",
     "title": "Projeto estrutural residencial: valor por m²",
-    "description": "Projeto estrutural residencial de casa nova térrea ou sobrado: a partir de {rate}/m² em 90 dias, mínimo de {min}, com ART. Veja a tabela por área.",
+    "description": "Projeto estrutural residencial de casa nova térrea ou sobrado: {rate}/m² em 28 dias, mínimo de {min}, com ART. Até 50% na 1ª contratação, até 31/05/2027.",
     "service_type": "Projeto estrutural residencial",
     "whatsapp_context": "projeto estrutural residencial",
     "published_at": "2026-12-19",
@@ -171,7 +171,7 @@
     {"asset": "laje-trelicada", "height": 400, "alt": "Corte de laje treliçada com vigotas, blocos de isopor, armadura e capa de concreto", "title": "Laje treliçada em corte", "caption": "Vigotas, enchimento de isopor e capa de concreto."}
   ],
   "faq": [
-    {"q": "O valor é o mesmo para casa térrea e sobrado?", "a": "Sim, para a mesma área total. No sobrado, some os dois pavimentos: 75 m² embaixo e 75 m² em cima são 150 m². O preço online muda só com a área e o prazo."},
+    {"q": "O valor é o mesmo para casa térrea e sobrado?", "a": "Sim, para a mesma área total. No sobrado, some os dois pavimentos: 75 m² embaixo e 75 m² em cima são 150 m². O preço depende da área, tem acréscimo abaixo de 28 dias e tem desconto na primeira contratação, até 31/05/2027."},
     {"q": "O preço inclui a ART?", "a": "Sim. A ART é o registro, no CREA, de quem responde pelo cálculo. O projeto contratado online inclui a ART de elaboração, as pranchas em PDF e DWG e duas rodadas de ajustes antes da conclusão."},
     {"q": "Preciso ter o projeto de arquitetura?", "a": "O cálculo parte de uma arquitetura definida. Se você ainda não tem, pode contratar a arquitetura junto, no mesmo simulador e com um prazo só."},
     {"q": "Preciso de sondagem?", "a": "A fundação é calculada com os dados do solo. O preço do projeto não inclui esse ensaio. Se você ainda não tem a sondagem, fale com a equipe: indicamos qual pedir e quando ela entra no projeto."},

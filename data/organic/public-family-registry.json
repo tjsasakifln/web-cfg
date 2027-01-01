@@ -2459,6 +2459,12 @@
         "declared_at": "2026-11-12",
         "owner_issue": 61
       },
+      "priced_reference_routes": [
+        {
+          "route": "/projetos-prontos/condicoes/",
+          "reason": "A tabela de valores, mínimos e tetos aparece como referência contratual da cláusula de preço, não como oferta separada. O cálculo, a oferta e a compra ficam em /projetos-prontos/, que tem formulário e contato."
+        }
+      ],
       "exemption_reason": "Documento de condições da oferta residencial, sem formulário de contratação ou preço independente; a seleção e a compra acontecem na página da oferta."
     },
     {

@@ -15,19 +15,45 @@ documentos, produção, faturamento, cumprimento e resultado comercial.
 ## Preço e escopo
 
 Para residência unifamiliar nova de 50 a 1.000 m², até dois pavimentos, sistema
-convencional e terreno plano ou suave, as taxas de referência para 90 dias são:
+convencional e terreno plano ou suave, as taxas são as da tabela. A do
+arquitetônico vale para 90 dias; as dos complementares, de 28 a 90 dias:
 
-| Disciplina | Valor por m² | Mínimo |
-| --- | ---: | ---: |
-| Arquitetônico | R$ 14,90 | R$ 1.490,00 |
-| Estrutural | R$ 12,90 | R$ 1.290,00 |
-| Elétrico | R$ 6,90 | R$ 690,00 |
-| Hidrossanitário | R$ 6,90 | R$ 690,00 |
+| Disciplina | Valor por m² | Mínimo | Teto da base por faixa |
+| --- | ---: | ---: | --- |
+| Arquitetônico | R$ 14,90 | R$ 1.490,00 | Não se aplica |
+| Estrutural | R$ 8,36 | R$ 836,00 | Acima de 100 até 200 m²: R$ 1.292,00 |
+| Elétrico | R$ 5,60 | R$ 560,00 | Acima de 100 até 200 m²: R$ 931,00 |
+| Hidrossanitário | R$ 5,60 | R$ 560,00 | Acima de 200 até 300 m²: R$ 1.396,50; acima de 300 até 400 m²: R$ 1.862,00 |
 
-O fator de prioridade é `0,85 + 13,5 / prazo`, de 5 a 90 dias corridos.
+O fator de prazo do arquitetônico é `0,85 + 13,5 / prazo`, de 5 a 90 dias
+corridos. Nos complementares é `max(1, (0,85 + 13,5 / prazo) / (0,85 + 13,5 / 28))`.
 `service-policy.cjs` calcula com razões inteiras, arredonda a base ao centavo e
 depois o valor de cada disciplina ao centavo; a soma forma o total. O cliente
 não envia preço, moeda, desconto ou status. O servidor recusa esses campos.
+
+### Oferta de primeira contratação
+
+Vale até 31/05/2027, no fuso America/Sao_Paulo, só para os complementares: 10%
+com uma disciplina, 30% com duas e 50% com três, depois do fator de prazo. Em
+cada disciplina vale o maior entre esse desconto e os 15% dos modelos, nunca a
+soma. O servidor decide pela própria hora; depois do fim, a mesma seleção volta
+ao preço normal.
+
+O checkout com a oferta exige CPF ou CNPJ válido e a declaração do comprador. Um
+pedido pago anterior de complementares com o mesmo documento, mesmo devolvido,
+recusa a oferta (`FIRST_CONTRACT_USED`). Os pedidos anteriores a esta versão não
+têm documento, por isso todo pedido com a oferta entra com
+`firstContract.status=to_review`: a equipe confere antes de começar o trabalho.
+O aviso por e-mail e `service-ops.cjs order` mostram pedidos com o mesmo contato
+ou documento. O documento não aparece no recibo, na URL nem em analytics.
+
+Esses pedidos têm a garantia da prévia: o cliente tem 3 dias úteis após receber
+a prévia do lançamento para pedir a devolução integral dos complementares. A
+equipe registra a data de envio da prévia no atendimento.
+
+A cobertura de proposta (95% do total de uma proposta formal) é manual: a
+equipe confere as condições publicadas e a autenticidade e responde em até 1 dia
+útil. Os arquivos recebidos são privados e não entram no site.
 
 O atendimento envia a lista específica de insumos em até dois dias úteis após
 o pagamento. Em até três dias úteis de cada envio, confirma o início e a data

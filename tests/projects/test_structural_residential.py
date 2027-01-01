@@ -41,7 +41,7 @@ class StructuralResidentialPageTests(unittest.TestCase):
 
     def test_each_table_cell_matches_its_area_and_deadline(self) -> None:
         table = self.source.split('<table class="sl-table">', 1)[1].split("</table>", 1)[0]
-        days = [int(d) for d in re.findall(r'<th scope="col">(\d+) dias</th>', table)]
+        days = [int(d) for d in re.findall(r'<th scope="col">(\d+)(?: a \d+)? dias</th>', table)]
         self.assertEqual(list(renderer.TABLE_DAYS), days)
         self.assertIn(self.offer["pricing"]["deadlineMin"], days)
         rows = re.findall(r'<th scope="row">(\d+) m²</th>(.*?)</tr>', table)
@@ -60,11 +60,11 @@ class StructuralResidentialPageTests(unittest.TestCase):
             self.assertEqual(own, "na proposta" in topic["terms"], topic["id"])
 
     def test_price_rule_matches_the_offer_formula(self) -> None:
-        self.assertEqual(129000, renderer.structural_price_cents(100, 90, self.offer))
-        self.assertEqual(129000, renderer.structural_price_cents(50, 90, self.offer))
-        self.assertEqual(277350, renderer.structural_price_cents(200, 60, self.offer))
-        self.assertEqual(167700, renderer.structural_price_cents(70, 30, self.offer))
-        self.assertEqual(451500, renderer.structural_price_cents(200, 15, self.offer))
+        self.assertEqual(83600, renderer.structural_price_cents(100, 90, self.offer))
+        self.assertEqual(83600, renderer.structural_price_cents(50, 90, self.offer))
+        self.assertEqual(129200, renderer.structural_price_cents(200, 60, self.offer))
+        self.assertEqual(93686, renderer.structural_price_cents(70, 21, self.offer))
+        self.assertEqual(169727, renderer.structural_price_cents(200, 15, self.offer))
 
     def test_unauthorized_offer_cannot_be_rendered(self) -> None:
         original = renderer.OFFER

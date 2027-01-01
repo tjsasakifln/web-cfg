@@ -169,6 +169,10 @@ async function fillBuyer(page, name = 'Comprador de ensaio') {
   await page.select('#rp-condominium', 'Não');
   await setInput(page, '#rp-lot-measures', '10 x 25 m');
   await setInput(page, '#rp-reference', 'Rascunho próprio de ensaio para a casa.');
+  if (await page.$eval('#rp-first-contract-fields', node => !node.hidden)) {
+    await setInput(page, '#rp-customer-document', '529.982.247-25');
+    if (!await page.$eval('#rp-first-contract-declaration', node => node.checked)) await page.click('#rp-first-contract-declaration');
+  }
 }
 async function accept(page) {
   for (const selector of ['#rp-accept-terms', '#rp-accept-privacy']) {
@@ -263,7 +267,7 @@ async function assertPurchaseButtonRecovery() {
   await guidance.close();
 
   const linked = await newPage('?area=150&prazo=30&disciplinas=arquitetura,estrutura&pavimentos=2&terreno=flat-or-gentle');
-  const linkedQuote = quote({ areaM2: 150, deadlineDays: 30, disciplines: ['arquitetura', 'estrutura'], floors: 2, buildingType: 'new-residential', terrain: 'flat-or-gentle' }, offer);
+  const linkedQuote = quote({ areaM2: 150, deadlineDays: 30, disciplines: ['arquitetura', 'estrutura'], floors: 2, buildingType: 'new-residential', terrain: 'flat-or-gentle', firstContract: true }, offer);
   assert.equal((await contents(linked, '#rp-total')).replace(/\D/g, ''), String(linkedQuote.amountCents),
     'the link in the price e-mail opens the same configuration and price');
   await linked.close();
@@ -313,7 +317,7 @@ async function assertPurchaseButtonRecovery() {
   await accept(changed);
   const quotesBeforeEdit = callCount('service-quote');
   await setInput(changed, '#rp-area', 120);
-  await changed.click('[data-deadline="30"]');
+  await changed.click('[data-deadline="28"]');
   assert.equal(await changed.$eval('#rp-pay-button', node => node.disabled), false,
     'editing a reviewed selection keeps an actionable path to a fresh summary');
   assert.match(await contents(changed, '#rp-pay-button'), /Atualizar resumo/);
@@ -339,9 +343,9 @@ async function assertPurchaseButtonRecovery() {
   await waitText(changed, '#rp-pay-button', 'Criar pedido para pagar');
   await changed.waitForFunction(() => !document.querySelector('#rp-pay-button').disabled);
   const updatedQuote = calls.filter(call => call.op === 'service-quote').at(-1);
-  assert.equal(updatedQuote.response.amountCents, quote({ areaM2: 120, deadlineDays: 30, disciplines: ['arquitetura'],
+  assert.equal(updatedQuote.response.amountCents, quote({ areaM2: 120, deadlineDays: 28, disciplines: ['arquitetura'],
     floors: 1, buildingType: 'new-residential', terrain: 'flat-or-gentle' }, offer).amountCents);
-  assert.match(await contents(changed, '#rp-confirmed-summary'), /2\.324,40/);
+  assert.match(await contents(changed, '#rp-confirmed-summary'), /2\.381,87/);
   assert.equal(callCount('service-quote'), quotesBeforeEdit + 2, 'a failed update can be retried from the final action');
   assert.equal(callCount('service-checkout'), initialCheckouts, 'updating a summary never falls through to checkout');
   assert.equal((await contents(changed, '#rp-checkout-message')).trim(), '', 'a successful update clears the checkout error');
@@ -434,7 +438,7 @@ async function screenshot(page, label, selector = null) {
   screenshots.push(file);
 }
 async function assertDeadlineTouchTargets(page) {
-  const expected = ['#rp-deadline', ...[5, 15, 30, 45, 60, 90].map(days => `[data-deadline="${days}"]`)];
+  const expected = ['#rp-deadline', ...[5, 15, 28, 45, 60, 90].map(days => `[data-deadline="${days}"]`)];
   for (const width of [360, 390]) {
     await page.setViewport({ width, height: 844 });
     const measurement = await page.evaluate(() => ({
@@ -632,15 +636,20 @@ try {
   await page.setViewport({ width: 1440, height: 1000 });
   checks.push('desktop-mobile-usable-and-accessible', 'deadline-controls-44px-at-360-and-390');
 
-  await configureAndReview(page, { area: 120, deadline: 30, structure: true });
+  await configureAndReview(page, { area: 120, deadline: 28, structure: true });
   await assertReviewLayout(page);
   checks.push('review-and-consent-clear-of-estimate-at-each-scroll-position');
   const reviewed = calls.filter(call => call.op === 'service-quote').at(-1).response;
-  assert.equal(reviewed.amountCents, 433680);
-  assert.equal(reviewed.amountCents, quote({ areaM2: 120, deadlineDays: 30, disciplines: ['arquitetura', 'estrutura'],
-    floors: 1, buildingType: 'new-residential', terrain: 'flat-or-gentle' }, offer).amountCents);
-  assert.match(await contents(page, '#rp-total'), /4\.336,80/);
-  assert.match(await contents(page, '#rp-confirmed-summary'), /4\.336,80/);
+  assert.equal(reviewed.items.reduce((sum, item) => sum + (item.listAmountCents || item.amountCents), 0), 338507);
+  assert.equal(reviewed.amountCents, quote({ areaM2: 120, deadlineDays: 28, disciplines: ['arquitetura', 'estrutura'],
+    floors: 1, buildingType: 'new-residential', terrain: 'flat-or-gentle', firstContract: true }, offer).amountCents);
+  const shown = (reviewed.amountCents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+  assert((await contents(page, '#rp-total')).includes(shown), 'the calculator shows the amount the server quoted');
+  assert((await contents(page, '#rp-confirmed-summary')).includes(shown));
+  if (reviewed.firstContract) {
+    assert.match(await contents(page, '#rp-breakdown'), /Preço normal.*3\.385,07.*Desconto da primeira contratação.*100,32/s);
+    assert.match(await contents(page, '#rp-confirmed-summary'), /Aprove a prévia ou receba 100% de volta/);
+  }
   await fillBuyer(page, ' a ');
   assert.equal(await page.$eval('#rp-accept-terms', node => node.checked), false);
   assert.equal(await page.$eval('#rp-accept-privacy', node => node.checked), false);

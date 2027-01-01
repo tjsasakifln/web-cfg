@@ -1,11 +1,11 @@
 {
   "schema": "confenge.project-service-offer/1",
-  "version": "2026-12-29-v1",
+  "version": "2026-12-31-v1",
   "currency": "BRL",
   "authorization": {
     "state": "EXECUTE_NOW",
-    "date": "2026-12-29",
-    "reference": "Decisão do fundador de 29/12/2026: oferecer prazo a partir de 5 dias, com o valor crescendo conforme o prazo encurta, pela mesma fórmula. Área até 1.000 m² pela decisão de 13/12/2026 (PR #1013). Tarifas e mínimos por disciplina são os da oferta autorizada em 12/11/2026.",
+    "date": "2026-12-31",
+    "reference": "Decisão do fundador de 31/12/2026: nova tabela dos projetos complementares, com tetos por faixa de área, preço igual de 28 a 90 dias e acréscimo abaixo de 28; oferta de primeira contratação até 31/05/2027; cobertura de proposta formal com 5% a menos. O projeto arquitetônico mantém a tarifa de 12/11/2026 e o fator de prazo de 29/12/2026. Área até 1.000 m² pela decisão de 13/12/2026 (PR #1013).",
     "publicPrices": true,
     "checkout": true,
     "marginValidated": false
@@ -16,9 +16,9 @@
     "deadlineMin": 5,
     "deadlineMax": 90,
     "defaultAreaM2": 100,
-    "defaultDeadlineDays": 60,
-    "formula": "max(areaM2 * rateCents, minCents) * (0.85 + 13.5 / deadlineDays)",
-    "rounding": "Área com até duas casas decimais. Base e preço final de cada disciplina arredondados ao centavo mais próximo, com meio centavo para cima. Total é a soma das disciplinas.",
+    "defaultDeadlineDays": 28,
+    "formula": "base = min(max(areaM2 * rateCents, minCents), cap of the area band, if any). Architecture: base * (0.85 + 13.5 / deadlineDays). Disciplines with deadlineReferenceDays: base * max(1, (0.85 + 13.5 / deadlineDays) / (0.85 + 13.5 / deadlineReferenceDays)).",
+    "rounding": "Área com até duas casas decimais. Base, preço no prazo escolhido e desconto de cada disciplina são arredondados ao centavo mais próximo, com meio centavo para cima. Total é a soma das disciplinas.",
     "disciplines": [
       {
         "id": "arquitetura",
@@ -29,22 +29,63 @@
       {
         "id": "estrutura",
         "title": "Projeto estrutural",
-        "rateCents": 1290,
-        "minCents": 129000
+        "rateCents": 836,
+        "minCents": 83600,
+        "deadlineReferenceDays": 28,
+        "caps": [
+          {
+            "aboveM2": 100,
+            "upToM2": 200,
+            "maxCents": 129200
+          }
+        ]
       },
       {
         "id": "eletrica",
         "title": "Projeto elétrico",
-        "rateCents": 690,
-        "minCents": 69000
+        "rateCents": 560,
+        "minCents": 56000,
+        "deadlineReferenceDays": 28,
+        "caps": [
+          {
+            "aboveM2": 100,
+            "upToM2": 200,
+            "maxCents": 93100
+          }
+        ]
       },
       {
         "id": "hidrossanitario",
         "title": "Projeto hidrossanitário",
-        "rateCents": 690,
-        "minCents": 69000
+        "rateCents": 560,
+        "minCents": 56000,
+        "deadlineReferenceDays": 28,
+        "caps": [
+          {
+            "aboveM2": 200,
+            "upToM2": 300,
+            "maxCents": 139650
+          },
+          {
+            "aboveM2": 300,
+            "upToM2": 400,
+            "maxCents": 186200
+          }
+        ]
       }
     ],
+    "firstContract": {
+      "percentByCount": [
+        10,
+        30,
+        50
+      ],
+      "lastDay": "2027-05-31",
+      "endsAt": "2027-06-01T00:00:00-03:00",
+      "timeZone": "America/Sao_Paulo",
+      "previewBusinessDays": 3,
+      "rule": "Uma vez por CPF ou CNPJ, só nos projetos complementares, depois do fator de prazo. Em cada disciplina vale o maior desconto entre esta oferta e o do modelo de planta."
+    },
     "planModels": {
       "discountPercent": 15,
       "catalog": "/data/ready-projects/plan-models.v1.json",
@@ -261,8 +302,8 @@
     "serviceLocation": "Atendimento online ou no local do cliente, mediante agendamento."
   },
   "terms": {
-    "version": "2026-12-29-v1",
+    "version": "2026-12-31-v1",
     "url": "/projetos-prontos/condicoes/",
-    "text": "CONDIÇÕES DA CONTRATAÇÃO DE PROJETOS RESIDENCIAIS\n\n1. Objeto. O pedido corresponde à elaboração sob encomenda das disciplinas selecionadas, para uma residência unifamiliar nova de 50 a 1.000 m², até dois pavimentos, sistema convencional, terreno plano ou de declividade suave, sem contenções especiais, subsolo ou piscina. Não é a compra de um arquivo pronto com entrega imediata. A área informada é a soma das áreas construídas de todos os pavimentos.\n\n2. Entregas. A disciplina arquitetônica inclui implantação, plantas, cortes, fachadas, cobertura e documentação gráfica para análise de aprovação. A estrutural inclui fundações e estrutura convencional, dimensionamento, detalhamento e especificações, conforme os dados de solo e a arquitetura validados. A elétrica inclui pontos, circuitos, quadros, diagramas, dimensionamento e especificações. A hidrossanitária inclui água fria, esgoto sanitário e águas pluviais, dimensionamento e especificações. As pranchas são entregues em PDF e os desenhos em DWG. Incluem-se compatibilização entre as disciplinas contratadas, ART ou RRT de elaboração por profissional habilitado e duas rodadas de ajustes consolidados antes da conclusão, dentro do programa, área e solução contratados. Correção de erro do projeto não consome essas rodadas.\n\n3. Referências e terreno. O cliente pode enviar links de sites, imagens de revista, fotos ou esboços próprios como referência de necessidades e preferências. A solução é desenvolvida para o terreno e as regras aplicáveis. O modelo de planta escolhido é o ponto de partida da arquitetura e é adaptado ao terreno, às regras aplicáveis e aos ajustes previstos no pedido. Nos modelos com piscina, o projeto da piscina não está incluído e requer proposta própria. A reprodução ou alteração de projeto protegido de terceiros depende da autorização do titular. A compra não transfere direitos sobre projetos de terceiros. Documentos e arquivos são recebidos pelo atendimento após o pedido, em canal informado pela CONFENGE.\n\n4. Verificação inicial. Em até dois dias úteis após a confirmação do pagamento, a CONFENGE envia a lista específica de insumos necessários para o pedido. A conferência considera área, município, documentos do terreno, restrições urbanísticas, normas do condomínio quando houver, atribuições e formalidades profissionais. Em até três dias úteis após cada envio de documentos pelo cliente, a equipe confirma por escrito o início e a data final do pedido ou informa as pendências específicas que ainda impedem o início. Recebida a documentação completa, o início e a data final são confirmados nesse mesmo prazo de até três dias úteis. Nos prazos de 5 a 14 dias, cada uma dessas etapas ocorre em até um dia útil: o envio da lista de insumos após o pagamento e a conferência após cada envio de documentos. Se a demanda não se enquadrar nas condições contratadas ou não puder ser atendida, o cliente escolhe entre uma nova proposta, sem obrigação de aceitá-la, ou cancelamento com devolução integral. Nenhum serviço adicional é cobrado sem orçamento e aceite prévios.\n\n5. Prazo. O prazo escolhido, de 5 a 90 dias corridos, cobre a entrega de todas as disciplinas incluídas no mesmo pedido. Com o pagamento confirmado e os documentos completos, o prazo de elaboração começa até o terceiro dia útil após o recebimento completo, ou até o primeiro dia útil nos prazos de 5 a 14 dias; a comunicação por escrito registra esse início e a data final. Os documentos completos abrangem os documentos do terreno, o programa e os dados necessários ao pedido. Pendências reais devem ser informadas de forma específica em até três dias úteis de cada envio, ou em até um dia útil nos prazos de 5 a 14 dias, sem adiamento genérico do início. Quando arquitetura e complementares forem contratados juntos, a elaboração e a consolidação da arquitetura pela CONFENGE integram o prazo escolhido; não são condição prévia para iniciar a contagem nem geram prazo adicional para as demais disciplinas. A arquitetura consolidada fornecida pelo cliente é necessária somente quando houver contratação de complementares sem o projeto arquitetônico. Para o projeto de fundações, são necessários dados geotécnicos suficientes. A contagem pode ser suspensa somente enquanto a CONFENGE aguarda documentos ou decisões que dependam do cliente, com comunicação por escrito identificando a pendência e seus efeitos na data final. Atrasos internos da CONFENGE não suspendem o prazo. Mudança de escopo somente altera preço ou prazo mediante orçamento e aceite prévios. Prazos de análise de prefeitura, condomínio e outros terceiros não integram o prazo de elaboração. A contratação não garante aprovação administrativa.\n\n6. Preço e pagamento. Cada disciplina tem preço próprio, calculado a partir da área, do valor mínimo e do prazo. O total exibido antes do pagamento é a soma das disciplinas selecionadas. Quando o pedido parte de um modelo de planta publicado em /projetos-prontos/, com a área e o número de pavimentos do modelo, cada disciplina recebe 15% de desconto sobre o preço calculado; o desconto aparece no resumo antes do pagamento. O pagamento é realizado no ambiente seguro do Mercado Pago, conforme os meios e condições que ele disponibilizar. O eventual parcelamento e seus custos devem ser conferidos no Mercado Pago antes de confirmar. O retorno ao site não é comprovante de aprovação: o pedido é confirmado após consulta do servidor ao provedor.\n\n7. Itens não incluídos. Levantamento topográfico, sondagem, visita ou levantamento em campo, taxas públicas, licenças, protocolo e acompanhamento de aprovação em órgãos ou condomínio, execução e responsabilidade técnica de execução e gerenciamento da obra. Reformas, regularizações, uso multifamiliar, estruturas especiais, contenções, subsolos e piscinas requerem proposta própria. A CONFENGE informa as providências necessárias para a continuidade do projeto.\n\n8. Cancelamento e atendimento. Nas contratações pela internet, o consumidor pode exercer o direito legal de arrependimento no prazo de sete dias da contratação, nos termos do Código de Defesa do Consumidor. O pedido pode ser apresentado pelo canal de atendimento ou pela função de solicitação do pedido, sem motivo obrigatório. A solicitação gera um protocolo, e a CONFENGE pede ao provedor de pagamento a devolução integral; o estorno é confirmado quando processado por ele. Permanecem preservados os demais direitos legais.\n\n9. Uso e responsabilidade. A entrega é destinada ao imóvel identificado no pedido e à finalidade contratada. Mudanças de terreno, área, programa ou solução após a validação podem exigir novo orçamento. A execução deve observar o projeto concluído, as aprovações e o responsável técnico de execução. Os dados do pedido são tratados conforme a Política de Privacidade da CONFENGE para execução contratual, atendimento e obrigações legais."
+    "text": "CONDIÇÕES DA CONTRATAÇÃO DE PROJETOS RESIDENCIAIS\n\n1. Objeto. O pedido corresponde à elaboração sob encomenda das disciplinas selecionadas, para uma residência unifamiliar nova de 50 a 1.000 m², até dois pavimentos, sistema convencional, terreno plano ou de declividade suave, sem contenções especiais, subsolo ou piscina. Não é a compra de um arquivo pronto com entrega imediata. A área informada é a soma das áreas construídas de todos os pavimentos.\n\n2. Entregas. A disciplina arquitetônica inclui implantação, plantas, cortes, fachadas, cobertura e documentação gráfica para análise de aprovação. A estrutural inclui fundações e estrutura convencional, dimensionamento, detalhamento e especificações, conforme os dados de solo e a arquitetura validados. A elétrica inclui pontos, circuitos, quadros, diagramas, dimensionamento e especificações. A hidrossanitária inclui água fria, esgoto sanitário e águas pluviais, dimensionamento e especificações. As pranchas são entregues em PDF e os desenhos em DWG. Incluem-se compatibilização entre as disciplinas contratadas, ART ou RRT de elaboração por profissional habilitado e duas rodadas de ajustes consolidados antes da conclusão, dentro do programa, área e solução contratados. Correção de erro do projeto não consome essas rodadas.\n\n3. Referências e terreno. O cliente pode enviar links de sites, imagens de revista, fotos ou esboços próprios como referência de necessidades e preferências. A solução é desenvolvida para o terreno e as regras aplicáveis. O modelo de planta escolhido é o ponto de partida da arquitetura e é adaptado ao terreno, às regras aplicáveis e aos ajustes previstos no pedido. Nos modelos com piscina, o projeto da piscina não está incluído e requer proposta própria. A reprodução ou alteração de projeto protegido de terceiros depende da autorização do titular. A compra não transfere direitos sobre projetos de terceiros. Documentos e arquivos são recebidos pelo atendimento após o pedido, em canal informado pela CONFENGE.\n\n4. Verificação inicial. Em até dois dias úteis após a confirmação do pagamento, a CONFENGE envia a lista específica de insumos necessários para o pedido. A conferência considera área, município, documentos do terreno, restrições urbanísticas, normas do condomínio quando houver, atribuições e formalidades profissionais. Em até três dias úteis após cada envio de documentos pelo cliente, a equipe confirma por escrito o início e a data final do pedido ou informa as pendências específicas que ainda impedem o início. Recebida a documentação completa, o início e a data final são confirmados nesse mesmo prazo de até três dias úteis. Nos prazos de 5 a 14 dias, cada uma dessas etapas ocorre em até um dia útil: o envio da lista de insumos após o pagamento e a conferência após cada envio de documentos. Se a demanda não se enquadrar nas condições contratadas ou não puder ser atendida, o cliente escolhe entre uma nova proposta, sem obrigação de aceitá-la, ou cancelamento com devolução integral. Nenhum serviço adicional é cobrado sem orçamento e aceite prévios.\n\n5. Prazo. O prazo escolhido, de 5 a 90 dias corridos, cobre a entrega de todas as disciplinas incluídas no mesmo pedido. Com o pagamento confirmado e os documentos completos, o prazo de elaboração começa até o terceiro dia útil após o recebimento completo, ou até o primeiro dia útil nos prazos de 5 a 14 dias; a comunicação por escrito registra esse início e a data final. Os documentos completos abrangem os documentos do terreno, o programa e os dados necessários ao pedido. Pendências reais devem ser informadas de forma específica em até três dias úteis de cada envio, ou em até um dia útil nos prazos de 5 a 14 dias, sem adiamento genérico do início. Quando arquitetura e complementares forem contratados juntos, a elaboração e a consolidação da arquitetura pela CONFENGE integram o prazo escolhido; não são condição prévia para iniciar a contagem nem geram prazo adicional para as demais disciplinas. A arquitetura consolidada fornecida pelo cliente é necessária somente quando houver contratação de complementares sem o projeto arquitetônico. Para o projeto de fundações, são necessários dados geotécnicos suficientes. A contagem pode ser suspensa somente enquanto a CONFENGE aguarda documentos ou decisões que dependam do cliente, com comunicação por escrito identificando a pendência e seus efeitos na data final. Atrasos internos da CONFENGE não suspendem o prazo. Mudança de escopo somente altera preço ou prazo mediante orçamento e aceite prévios. Prazos de análise de prefeitura, condomínio e outros terceiros não integram o prazo de elaboração. A contratação não garante aprovação administrativa.\n\n6. Preço e pagamento. Cada disciplina tem preço próprio, calculado a partir da área, do valor mínimo, do teto da faixa de área, quando houver, e do prazo. No projeto arquitetônico, o prazo maior reduz o preço. Nos projetos complementares (estrutural, elétrico e hidrossanitário), o preço é o mesmo de 28 a 90 dias e tem acréscimo abaixo de 28 dias. O total exibido antes do pagamento é a soma das disciplinas selecionadas. Quando o pedido parte de um modelo de planta publicado em /projetos-prontos/, com a área e o número de pavimentos do modelo, cada disciplina recebe 15% de desconto sobre o preço calculado. Esse desconto não se soma ao da primeira contratação, descrito na cláusula 10: em cada disciplina vale apenas o maior. Os descontos aparecem no resumo antes do pagamento. O pagamento é realizado no ambiente seguro do Mercado Pago, conforme os meios e condições que ele disponibilizar. O eventual parcelamento e seus custos devem ser conferidos no Mercado Pago antes de confirmar. O retorno ao site não é comprovante de aprovação: o pedido é confirmado após consulta do servidor ao provedor.\n\n7. Itens não incluídos. Levantamento topográfico, sondagem, visita ou levantamento em campo, taxas públicas, licenças, protocolo e acompanhamento de aprovação em órgãos ou condomínio, execução e responsabilidade técnica de execução e gerenciamento da obra. Reformas, regularizações, uso multifamiliar, estruturas especiais, contenções, subsolos e piscinas requerem proposta própria. A CONFENGE informa as providências necessárias para a continuidade do projeto.\n\n8. Cancelamento e atendimento. Nas contratações pela internet, o consumidor pode exercer o direito legal de arrependimento no prazo de sete dias da contratação, nos termos do Código de Defesa do Consumidor. O pedido pode ser apresentado pelo canal de atendimento ou pela função de solicitação do pedido, sem motivo obrigatório. A solicitação gera um protocolo, e a CONFENGE pede ao provedor de pagamento a devolução integral; o estorno é confirmado quando processado por ele. Na primeira contratação de projetos complementares, a garantia da prévia, descrita na cláusula 10, soma-se a esse direito. Permanecem preservados os demais direitos legais.\n\n9. Uso e responsabilidade. A entrega é destinada ao imóvel identificado no pedido e à finalidade contratada. Mudanças de terreno, área, programa ou solução após a validação podem exigir novo orçamento. A execução deve observar o projeto concluído, as aprovações e o responsável técnico de execução. Os dados do pedido são tratados conforme a Política de Privacidade da CONFENGE para execução contratual, atendimento e obrigações legais.\n\n10. Primeira contratação de projetos complementares. Até 31/05/2027, no horário de Brasília, a primeira contratação de projetos complementares recebe desconto de 10% com uma disciplina, 30% com duas e 50% com três. O desconto vale uma vez por CPF ou CNPJ e é aplicado sobre o preço dos projetos estrutural, elétrico e hidrossanitário já calculado para o prazo escolhido. O projeto arquitetônico não entra na contagem das disciplinas nem recebe esse desconto. O cliente informa o CPF ou CNPJ e declara que é a sua primeira contratação de projetos complementares com a CONFENGE; o sistema confere os pedidos pagos no site e a equipe confere os anteriores. Nesse pedido vale também a garantia da prévia: a prévia do lançamento dos projetos complementares é enviada antes do detalhamento, e o cliente tem três dias úteis após recebê-la para aprovar ou pedir a devolução integral do valor pago por esses projetos. Essa garantia se soma ao direito legal de arrependimento de sete dias.\n\n11. Cobertura de proposta. Antes da primeira contratação com a CONFENGE, quem tem em mãos uma proposta formal de projeto ou laudo pode pedir a cobertura com 5% a menos. A proposta deve ser escrita, ter até 30 dias e identificar a empresa ou o profissional, o CNPJ ou CPF, o registro no CREA ou CAU, o preço total, o escopo e o prazo. A comparação considera o mesmo escopo, área, prazo, entregáveis e responsabilidade técnica, com ART ou RRT. A proposta é apresentada antes da contratação e está sujeita à conferência de autenticidade. O preço coberto é 95% do total da proposta e não se acumula com outro desconto; se a oferta da CONFENGE já for menor, vale a da CONFENGE. A cobertura não vale para licitações, cotações ou contratações de órgãos públicos. A resposta é enviada em até um dia útil. O arquivo é enviado de forma privada e não é publicado; o cliente deve ocultar os dados pessoais de terceiros."
   }
 }
