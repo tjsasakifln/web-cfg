@@ -56,6 +56,12 @@ def test_unknown_query_is_flagged_but_not_destructively_rewritten():
     assert parameterized_internal_hrefs(html) == ["/ferramentas/?estado=aberto"]
 
 
+def test_content_version_is_accepted_on_files_only():
+    assert parameterized_internal_hrefs('<a href="/assets/a/laudo.pdf?v=8e526785">PDF</a>') == []
+    for href in ("/servicos/?v=8e526785", "/assets/a/laudo.pdf?utm=8e526785"):
+        assert parameterized_internal_hrefs(f'<a href="{href}">x</a>') == [href]
+
+
 def test_external_wa_and_mailto_are_untouched():
     wa = "https://wa.me/5548988344559?text=Ola"
     clean, attrs = canonicalize_href(wa)
