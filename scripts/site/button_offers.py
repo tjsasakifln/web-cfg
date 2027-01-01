@@ -224,8 +224,8 @@ def _main(offer: dict, catalog: dict) -> str:
 <p class="content-lead">{esc(offer["lead"])}</p>
 <dl class="ct-facts"><div><dt>Preço</dt><dd>{price_label(offer)}</dd></div><div><dt>Prazo</dt><dd>{deadline_label(offer)}</dd></div><div><dt>Pagamento</dt><dd>{pay}</dd></div></dl>
 <p class="ct-actions"><a class="button button-primary button-lg" href="#contratar">{button}</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{esc(whatsapp(offer))}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></p>
-{_commitments(catalog)}
 <p class="offer-substance"><strong>Você recebe:</strong> {esc(offer["deliverable"])}.</p>
+{_commitments(catalog)}
 <p class="ct-help">Responsável técnico: engenheiro civil <a href="/especialista/tiago-jun-sasaki/">Tiago Jun Sasaki</a>, CREA-SC 166954-1.</p>{note}
 </div></section>
 <section class="section" aria-labelledby="escopo-title"><div class="container"><h2 id="escopo-title">O que você contrata</h2>
