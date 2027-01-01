@@ -145,9 +145,12 @@ def verify(artifact: Path) -> None:
     # Standalone tools can be listed in the catalogue without a generated
     # page metadata entry; their indexed URL must still be registered.
     catalogue_urls = {HOST + entry["href"] for entry in data["entries"]}
+    # A panel with its own section on the tools page is discoverable too.
+    hub_html = (artifact / HUB.lstrip("/") / "index.html").read_text(encoding="utf-8")
+    catalogue_urls |= {HOST + href for href in re.findall(r'href="(/ferramentas/[^"#?]*)"', hub_html)}
     assert {loc for loc in sitemap_urls if loc.startswith(HOST + HUB)} <= (
         meta_urls | catalogue_urls
-    ), "Tool sitemap entry missing from catalogue"
+    ), "Tool sitemap entry missing from catalogue and tools page"
     titles, descriptions, images = set(), set(), set()
     for route, key, indexable, expected_updated in routes:
         html = (artifact / route.lstrip("/") / "index.html").read_text(encoding="utf-8")
