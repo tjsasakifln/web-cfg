@@ -855,7 +855,9 @@ if (form) {
       ...Object.fromEntries(pricing.disciplines.map(d => [`rp-${d.id}`, [d.id]])) }[location.hash.slice(1)];
     if (anchored) {
       given.disciplines = anchored;
-      $('monte-seu-projeto').scrollIntoView();
+      // The browser repeats its own jump to the anchor after the page loads, which
+      // would hide the area field: make the top of the calculator its destination.
+      location.replace('#monte-seu-projeto');
     }
     if (given.area) $('rp-area').value = given.area;
     if (given.days) $('rp-deadline').value = given.days;
