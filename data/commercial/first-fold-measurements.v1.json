@@ -1,16 +1,16 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2026-12-31T14:43:55.412Z",
-  "measured_on": "2026-12-31",
-  "commit_sha": "3b703cc8dcec476191b1a711c0b7eb37134fe07d",
+  "measured_at": "2027-01-01T01:29:38.885Z",
+  "measured_on": "2027-01-01",
+  "commit_sha": "1517e39901c149eb2e9fa723cf1079e1e62b5a17",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
     "@control/scripts/site/first_fold_rules.mjs": "7b2806da9ebc371a787281a66b87a0b60e258a32bb8a5091616291eb960debc9",
     "@control/scripts/site/measure_first_fold.mjs": "640885fc9f7a7ddfde0fc691e6689c951625ee35cba7d46f2c0360ace9d4a696",
     "acompanhamento-contratos-obras/index.html": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
-    "aditivos-obras-publicas/index.html": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996",
+    "aditivos-obras-publicas/index.html": "a065d29a12ef292994d2b17dbaa8dbd4252c2ce6461a02e5183b18f8f87331bb",
     "assets/archivo-var-latin-b19be0f7.woff2": "b19be0f7c6fcf0139b8f1fa3061dcb28ff62ee420523127810f9a0a6796a6b0f",
     "assets/areas/regua-celular.avif": "fa8012fd10065983fff18b50a7af03700b33eb6e9547282670040df286aba8df",
     "assets/areas/regua-celular.webp": "298978855b699b6db1e7bcbd0e68cef060ddbfba6e7e2d49bad077164d0c8648",
@@ -19,32 +19,32 @@
     "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
-    "assets/contratar.css": "d60a5484805b66b3e8806c0ee585475622f80ad67f34e739075fbe38165d9b6f",
-    "assets/editorial-article.css": "badd0b4ca1867e237a115fafe452e2f86fdeaab79c21381cb85162690aa623f4",
-    "assets/editorial.css": "726f0b01bc81848fe274d04851ee9f61a26bbbe80d8ff48726f8c49ad973fa09",
+    "assets/contratar.css": "a7fc721d0b9bae2e24b1a6ae470cc05299262f379fda2414f87531d8b8a2d277",
+    "assets/editorial-article.css": "99d4140cd178cb0feeb83e52e37e99e2ca1049cb85ed6cc6fb1eee157bad0b4d",
+    "assets/editorial.css": "f48e77aea65d1c07e3747bf92e2d6e4b3d3ccaa7cb6d1289ea4cc1b5a13644b4",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
     "assets/engineering-software.css": "bd4575ab0ea981854a4b0cca9f7fae44e9f78b81acd807dfdf03e770d219eab6",
     "assets/home-10x.css": "2286b3a53eb7c4d353272ab4a136cf9dcbd49dccc8c300f8165d32a49440bd11",
-    "assets/home-areas.js": "dae500f13e6eb6b6221e798c1ed629e881ab2110aa33146577cf22ca35b77b2a",
     "assets/home-base.css": "0bc48a896380e3f2d46ad31c39268af19c83d665ba47c0d46a70f37f07b6b508",
+    "assets/js/oferta-primeira-contratacao.js": "dadcb8769e30fdfe1bb07e010eaec0e8b74c48b75c24b553685283e32e35188d",
     "assets/js/offer-checkout.mjs": "303d456832482f2885ef4bd5ad6262c402033e8d6e4701025fc221bd9d235e4f",
     "assets/js/offer-exposure.mjs": "66a575388337c246fd16f18a2820f6fb254bbffc95e9ce909190eb4ca23a696d",
-    "assets/js/ready-project-services.mjs": "75dadb303c92779bc3cfd1d02a19458160edef34bc7a3c07f268c9aa217c9c34",
-    "assets/js/structural-residential.mjs": "3122af2c91bf551ed1004bf1d01f4a855b8868f5d09ae9e483f914c1ef6af85a",
-    "assets/js/valuation-checkout.mjs": "4238f39c1b75daebf6ac62d6d9b2ef65506bd96f35e10dbf590c3113ce68963f",
+    "assets/js/ready-project-services.mjs": "946badaa8b66e84d2dd87d9baa376a031fa6781a568af21b86fe0f1fe4c32ea8",
+    "assets/js/structural-residential.mjs": "edab454ec6a786250a39e15a63822460165ad6f649a3856f9f949586321a10fc",
+    "assets/js/valuation-checkout.mjs": "4ee98707eca56360e52afd0038320b6f288105d697d945acbcaf0b8208f19efc",
     "assets/project-practices.css": "b30fa84e9f77d8890abec2f361e02abbb3248739fe92d06eeca84217f53e125a",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-mobile.svg": "dd313aa6bdf1870b5b6a6bbd7d5cba788dccb680a7867af91571441e00760aea",
     "assets/quantitativos-orcamento-obras/banco-disciplinas-wide.svg": "c500e4c6b5fdfb13f8748b1d0d65e925d0277d115034f2c60d2bf5b6b63ac361",
-    "assets/ready-projects.css": "13536729c8ddbf7713a1ed99da3e95687092ac4254dc70a4dafe6117ac4d6741",
+    "assets/ready-projects.css": "7df4fa22014a8d9936326e7cf139a0f4204fe31cb4c7b6c0fa37c24a3b5c770d",
     "assets/report-capture.css": "669b93f113f417ba6a8175d9d0ab0dd846a19e991245ad9f2f1ebea48d8c0552",
     "assets/report-model-a11y-v293.css": "148fb54ad084edad56eff48e6b635e2df177e8679a724d50e2e92a88421fddce",
     "assets/report-model.css": "b4b5e638341d7531e4f6059618c202890e269a695cb28dddb545d9a520726839",
-    "assets/structural-residential.css": "220f08602db105dfa1b03d70cfed96c3c9b6a76f4fca16d5d0c5dbd09e96e1e1",
-    "assets/valuation-checkout.css": "9cfdaf2aa1f0698782a6efb01464ac40a956b57d9471dbe1f87dc69fb6ceed73",
-    "assistencia-tecnica-pericial-engenharia/index.html": "58d00b36f45230f490949297a18a451ac53b3d2783a8a6bc7616ceaec8decc38",
+    "assets/structural-residential.css": "6fff7b277816476f4e9372d81e3ebda3b24c67b00539036cb0f17a4cdb16c8ae",
+    "assets/valuation-checkout.css": "4e6e56d35937a57eb3f2d6b8741a68697e0f0129521d34b0043afde3a3285b03",
+    "assistencia-tecnica-pericial-engenharia/index.html": "1ff7d85b9aa4e7bad9c5effdb7e2faa619088ff09775785d4763b8176b27e292",
     "atrasos-prorrogacao-obras-publicas/index.html": "3a8d1415f715a919bd9aa36ec5015116fdc0d80428d533ea6868a02b1b695d1f",
-    "auditoria-orcamento-licitacao/index.html": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-    "avaliacao-imoveis-urbanos/index.html": "1dca07909e5088de815c264ff2f37ef2c883999da5df444b23d040cc25bb51f6",
+    "auditoria-orcamento-licitacao/index.html": "779a00667d61f7eb953dd9b997d607823a6216e463b4f2e5af62141b8c8f11a1",
+    "avaliacao-imoveis-urbanos/index.html": "35bcb877bff46695699d8ef299d4a97243c76fedd237264917f07d7585e7026e",
     "bid-room-licitacoes-obras/index.html": "1291fbd44a4e9a625e44c0607ecaf690327a326cc71b127b25ad76a26e0dff05",
     "casos/modelo-apresentacao-executiva-resultados/index.html": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
     "casos/modelo-apresentacao-executiva-resultados/styles.css": "8ace8a9960dbc19f71c9f69e4908f39ac223991715a13707587d1d06f483048d",
@@ -73,7 +73,7 @@
     "contratar/dossie-de-reequilibrio/index.html": "91bf425c6cee23eb1c7c3b170264be9206baf389591616b2fe750f42a77e416e",
     "contratar/estudo-inicial-de-projeto/index.html": "f6c17552f7a5e7ee5b7a2874680e9a46b34303fca84e0f78988ba0fe26d4a952",
     "contratar/exigencia-dos-bombeiros/index.html": "86f2194ae18e4b1abe46d059a8a5a9c05d2c0a8585bf7f26f968c4c390202d2a",
-    "contratar/index.html": "0937ac7af6c8f3a180333a1b7ee7ab3a6fc53d1e051e3524814850230cce9f9a",
+    "contratar/index.html": "3d0395ed7d00a96bd12ff1cd074c0f53aeb6756c3208f8276f7cba9328b8e935",
     "contratar/laudo-tecnico-edificacao/index.html": "a8f371f9ec3e15af5908b3922842c1e62ebda2b8162b7cafb5204a72fae19cdc",
     "contratar/parecer-sobre-laudo/index.html": "5f8a7d069accfa529d1c76ec3d0f663506ab10f03f38275e39d5bacd9213ada0",
     "contratar/plano-de-reforma/index.html": "183e7eb13e5e882fc836c26ca96e0414c848e561716c1b9e9dac2009b008949f",
@@ -87,44 +87,44 @@
     "contratar/visita-tecnica-condominio/index.html": "1842f1f43552c35f6c01726a86014021df2630338a12525c328c689d6268af59",
     "defesa-margem-contratos-publicos/index.html": "97169e1c262e4cbb0abe05b5f573f4e26e5dc82206f2316a3a740ec0a6e2b203",
     "defesa-tecnica-contratos-publicos/index.html": "5302fc4b1b4e55f1d61041c97496b744a099a4db5c74ec5c5a6201ceb535f4ff",
-    "diagnostico-b2g-360/index.html": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-    "diagnostico-b2g-expansao/index.html": "867d829ddf9568bbdb25416f03fc6df0ed10a89eaac0cc57510179d2ddf8ce3e",
-    "diagnostico-pre-licitacao/index.html": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
+    "diagnostico-b2g-360/index.html": "379cff73bf444f596fc5ce40160e386db5abe9d6fbcc7f96c390b9e6f21bda1c",
+    "diagnostico-b2g-expansao/index.html": "e7155c7bb5e752b3778a1e26828bda8c85f24d709c8dc17eff844b2f305cc692",
+    "diagnostico-pre-licitacao/index.html": "8154a3b00e5391b0af233d0056ef6dac206673e58b4b3de32e0ed1c59303ad56",
     "diretoria-b2g/index.html": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
     "engenharia-condominios/index.html": "7be5dce184bf5d4f67989022e8c56a7f2dbf87bd1ef973f33684985c1f537fde",
     "entregas/index.html": "aa66d224eb32fc139d52c6d8062b610632ff4ee5592650f23f0a56ec71c215c7",
     "entregas/styles.css": "4df6c06befb99bf6ce09db19d81e7353cdda80a7a802868600b88033ca78aa1c",
-    "index.html": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
-    "inspecao-diagnostico-edificacoes/index.html": "179ad298d3271a3a17b4d33bbca0140d333e1e6b8827c02bcc5edc290b3b98f9",
-    "laudo-estrutural/index.html": "664afad05316eb91e40996e92196cd5c941bb715a17153eafc4ee3796195b9a2",
-    "medicoes-glosas-obras-publicas/index.html": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
+    "index.html": "33f24db8c92540f6a53ecc338d93d06a5fec5350340a181b42b81df53eac5bd1",
+    "inspecao-diagnostico-edificacoes/index.html": "f4b54e07f4b3aa1014e693553d8e5b5af533bfb875c57079e5476032e28aaf35",
+    "laudo-estrutural/index.html": "4da3153307f3d2fdc35bb343d6d92dc4feaa2cdde08ac21de6ff0c35e7ad45f7",
+    "medicoes-glosas-obras-publicas/index.html": "5d3411daa920a3a8dbecbe31c834f2df1169fa42a183a1ed8bd946435c9d4a96",
     "pgr-documentacao-sst-obras/index.html": "6ada4fd4502a3eb8dba6019114fb14092a969986448c7113d804a7f6023273f5",
-    "problemas-que-resolvemos/index.html": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
-    "projeto-de-fundacoes/index.html": "8ff732f1e8a0d754d66253b729a8beb3d72ee89b72ec356e4fb435f50715ee98",
-    "projeto-eletrico/index.html": "156755cdce1ebe3fd90ffc23c1cc0983ea89fd548143709ce7ce692c21020006",
-    "projeto-estrutural-concreto-armado/index.html": "95543e6f79f8e11942ff29790a82ec3dc39a0c5b66d1b70c9be32d08f365e1ac",
-    "projeto-estrutural-residencial/index.html": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
-    "projeto-hidrossanitario/index.html": "0edfbcad62b764e8774094732ac47c21755609c6fc0153dea373855a2a815029",
-    "projeto-prevencao-incendio/index.html": "8baaebab19542ba04f722e704299b8d424455a131a8ae538fcc601213f0fda9c",
-    "projeto-spda/index.html": "e8e0b8b80a25bd612700c9a106ec6bfac7df72783b90bd7d2312c65d83db2e0e",
-    "projetos-complementares-engenharia/index.html": "b6e04b2c6fedcb94b573686d05228b02657687d5d959fb3b6e4b301fc0e5ef51",
-    "projetos-prontos/index.html": "e626655a4565113e2e00413b65d19b8a8b2476c1169409cd45ad7df1db411cfc",
-    "projetos/estruturas/index.html": "5842040d694296b458b100ff193366abcb1233b766bc04b8a7096237aaffdf77",
-    "projetos/infraestrutura/index.html": "7c6265aaa2d0d9a9af8331925ebf31bf9e363ac510fe70450320e974bd54a41b",
-    "projetos/instalacoes/index.html": "e987294cd0e76a31bfa3821dbb6f9ba0797767a7bcf30d1eaf9044c7d42c65ca",
+    "problemas-que-resolvemos/index.html": "4afaf7f57f7625b0155c81146ea610b185684fdc697085a6916a722bee42f495",
+    "projeto-de-fundacoes/index.html": "e84eb03297c54109342c27fd2f0a74960639b6771cc91b8795d2a3732c58e037",
+    "projeto-eletrico/index.html": "3ba9ab774fa631fc7c3f8296a710747330d46f8ed449f9a094c7c9992f79e04c",
+    "projeto-estrutural-concreto-armado/index.html": "a0c46db3c24bf1e26e4a695daba398bd4d08b351fbf1784687d8184b44951e3a",
+    "projeto-estrutural-residencial/index.html": "4e7b5f757249a4b82683fa2745a76d6e3115b79564ab0a4ef78da4dcfd4cd0e9",
+    "projeto-hidrossanitario/index.html": "c4547ddb0c87d10673a74127d6777ea2fb206d400a7825bed96ab4db13068d8c",
+    "projeto-prevencao-incendio/index.html": "fbdcac8ad52212d7551d14da78b0d66d7e1e86a96c4b3e5793ae04e205c0ccae",
+    "projeto-spda/index.html": "e331a2ba9abb1e1dde5806cf628a484d2cc2ff3d2d30e631c7047bae99ccf20e",
+    "projetos-complementares-engenharia/index.html": "deb574d84cedc19d304cb48dd53cf790cc42bf504273cab20f4244df34917af5",
+    "projetos-prontos/index.html": "9029835ce575daf72d0e0bc835722309236c27dc022d05ca68c4f225adc0f8d5",
+    "projetos/estruturas/index.html": "70a925b3f0490f17b3c4d4c5120a5987db329923c5a9e1fdc10fb94caf89924d",
+    "projetos/infraestrutura/index.html": "27618e8ce4cb8c845a64579ebe3927d831b4b7878295e0a257f087c66f141874",
+    "projetos/instalacoes/index.html": "a220468b6f3d5806aac0780c4971e163259440941119c0dafd67f2aee79a3ea4",
     "quantitativos-orcamento-obras/index.html": "8cc9dda0500e93dae823a0ef7c1915c51ff055bf4255b680b97719b7f1310339",
-    "reequilibrio-obras-publicas/index.html": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8",
-    "reforco-estrutural/index.html": "b1f03d46f0e7dd1cbabec4879f3820661ebd4a1ef1b580f5b8f1ec7735c1c323",
+    "reequilibrio-obras-publicas/index.html": "298b4577d09420608ea6fd19a73ba50c1f38264d9740839f19546e6286d77d9d",
+    "reforco-estrutural/index.html": "df79aaa0cc5fbdc526bb8a5fda7bbab703503e7c740c3d228ac0cd4c24091d04",
     "revisao-atualizacao-pgr/index.html": "e907ed17cffe765817de9baa22dc740a4c4291b638f7f21c6d55804d47ee3891",
-    "revisao-tecnica-projetos-engenharia/index.html": "8ad14a9514512538e2c74350a205657f4c195affdbc4ee7b6bff0119a39ab4dd",
-    "script.js": "9de43de27055f44271b06cd13968f80539cb5a681cba4cb2b81fa725c37b0ccf",
+    "revisao-tecnica-projetos-engenharia/index.html": "03ed1b9b866d22bec684f72ec484c531a647428399de85ed6c051802fce55860",
+    "script.js": "124693dfbec0009b49e3563830ebb0e646ad92a2649bada77375f08c9579237b",
     "servicos-obras-publicas/index.html": "808220921066440bcd3db85c45779596fc2e8ac8ec245abf87754aa459d25eb9",
     "servicos/software-sob-medida-engenharia/index.html": "2be4efad93881b49b281857bb7f7f7b6a228c0984100e0741abcefdb20ccf3ff",
     "styles-hubs.css": "04d161f9d370fb5d535552e2373be6bfee86083aba1e672c3cc4deb3782b085e",
     "styles-offers.css": "e23f1ae9e064f7c3dbbb04c734d97d49f52d88cd5507e1dd8272cdff0cec127e",
     "styles-tokens.css": "ad2801a01362061b5e769eb2ca215477071d1bd58620bb83d3c5cf412ef85df9",
     "styles-tools.css": "d27993b3cc686fbc80d904047e9e977886bc0ef1e7be14dad2b6c2ae928645cd",
-    "styles.css": "9bcea8c595debdcfc48a58296f534a9c971630137a5e172c1a1b57b9f6b7c591"
+    "styles.css": "294ce5bb7f5895e15824884169a9fca674d7881118936b26614ce0059ebd1681"
   },
   "surface": "source",
   "artifact_identity": null,
@@ -179,8 +179,8 @@
   "routes": [
     {
       "route": "/",
-      "html_sha256": "724c53f592b3c62333644e6ea74c8685cb14ec5106ab592cac90063f078a5e32",
-      "measured_on": "2026-12-31",
+      "html_sha256": "33f24db8c92540f6a53ecc338d93d06a5fec5350340a181b42b81df53eac5bd1",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -386,8 +386,8 @@
     },
     {
       "route": "/avaliacao-imoveis-urbanos/",
-      "html_sha256": "1dca07909e5088de815c264ff2f37ef2c883999da5df444b23d040cc25bb51f6",
-      "measured_on": "2026-12-31",
+      "html_sha256": "35bcb877bff46695699d8ef299d4a97243c76fedd237264917f07d7585e7026e",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -575,7 +575,7 @@
     {
       "route": "/conteudos/laudo-de-reforma/",
       "html_sha256": "262a8ae4ff147001845a934999e95752a7bfb1df296fce5189e713d267704957",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -762,8 +762,8 @@
     },
     {
       "route": "/projeto-estrutural-residencial/",
-      "html_sha256": "6bbc0d6441d9de61127ec9acc89f70637c9cca71e7881b98e26d3d72944adeaa",
-      "measured_on": "2026-12-31",
+      "html_sha256": "4e7b5f757249a4b82683fa2745a76d6e3115b79564ab0a4ef78da4dcfd4cd0e9",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -814,28 +814,28 @@
                 "width": 544,
                 "height": 56
               },
-              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 5 dias, o preço sobe."
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. 10% a menos na 1ª contratação, até 31/05/2027."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 344,
-                "bottom": 394,
+                "top": 330,
+                "bottom": 380,
                 "left": 979,
                 "right": 1293,
                 "width": 314,
                 "height": 50
               },
-              "text": "Falar no WhatsApp"
+              "text": "Calcular o preço e contratar"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Falar no WhatsApp",
-              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+              "text": "Calcular o preço e contratar",
+              "href": "/projetos-prontos/#monte-seu-projeto",
               "box": {
-                "top": 344,
-                "bottom": 394,
+                "top": 330,
+                "bottom": 380,
                 "left": 979,
                 "right": 1293,
                 "width": 314,
@@ -888,39 +888,39 @@
             "substance": {
               "selector": ".offer-substance",
               "box": {
-                "top": 528,
-                "bottom": 592,
+                "top": 526,
+                "bottom": 590,
                 "left": 29,
                 "right": 361,
                 "width": 331,
                 "height": 64
               },
-              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. Em menos tempo, até 5 dias, o preço sobe."
+              "text": "Casa nova em sistema convencional, de 50 a 1.000 m² e até dois pavimentos. 10% a menos na 1ª contratação, até 31/05/2027."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
                 "top": 328,
-                "bottom": 378,
+                "bottom": 374,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 50
+                "height": 46
               },
-              "text": "Falar no WhatsApp"
+              "text": "Calcular o preço e contratar"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Falar no WhatsApp",
-              "href": "https://wa.me/5548988344559?text=Ol%C3%A1%2C%20CONFENGE.%20Quero%20falar%20sobre%20o%20projeto%20estrutural%20da%20minha%20casa.",
+              "text": "Calcular o preço e contratar",
+              "href": "/projetos-prontos/#monte-seu-projeto",
               "box": {
                 "top": 328,
-                "bottom": 378,
+                "bottom": 374,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 50
+                "height": 46
               }
             }
           ],
@@ -948,8 +948,8 @@
     },
     {
       "route": "/projetos-prontos/",
-      "html_sha256": "e626655a4565113e2e00413b65d19b8a8b2476c1169409cd45ad7df1db411cfc",
-      "measured_on": "2026-12-31",
+      "html_sha256": "9029835ce575daf72d0e0bc835722309236c27dc022d05ca68c4f225adc0f8d5",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -957,8 +957,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 202,
-                "bottom": 222,
+                "top": 199,
+                "bottom": 219,
                 "left": 73,
                 "right": 661,
                 "width": 588,
@@ -969,8 +969,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 236,
-                "bottom": 425,
+                "top": 233,
+                "bottom": 422,
                 "left": 73,
                 "right": 661,
                 "width": 588,
@@ -981,8 +981,8 @@
             "lead": {
               "selector": ".lead",
               "box": {
-                "top": 449,
-                "bottom": 545,
+                "top": 446,
+                "bottom": 542,
                 "left": 73,
                 "right": 635,
                 "width": 562,
@@ -993,20 +993,20 @@
             "substance": {
               "selector": ".hero-substance",
               "box": {
-                "top": 559,
-                "bottom": 638,
+                "top": 556,
+                "bottom": 635,
                 "left": 73,
                 "right": 577,
                 "width": 504,
                 "height": 79
               },
-              "text": "Escolha as disciplinas e um prazo de 5 a 90 dias. Quanto maior o prazo, menor o investimento. Veja cada valor antes de pagar pelo Mercado Pago."
+              "text": "Projetos estrutural, elétrico e hidrossanitário em 28 dias corridos, com ART, compatibilização, PDF e DWG. O preço é o mesmo de 28 a 90 dias, e você vê o total antes de pagar."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 665,
-                "bottom": 723,
+                "top": 662,
+                "bottom": 720,
                 "left": 73,
                 "right": 392,
                 "width": 319,
@@ -1020,8 +1020,8 @@
               "text": "Calcular por área e disciplina ↗",
               "href": "#monte-seu-projeto",
               "box": {
-                "top": 665,
-                "bottom": 723,
+                "top": 662,
+                "bottom": 720,
                 "left": 73,
                 "right": 392,
                 "width": 319,
@@ -1075,19 +1075,19 @@
               "selector": ".hero-substance",
               "box": {
                 "top": 508,
-                "bottom": 579,
+                "bottom": 603,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 71
+                "height": 95
               },
-              "text": "Escolha as disciplinas e um prazo de 5 a 90 dias. Quanto maior o prazo, menor o investimento. Veja cada valor antes de pagar pelo Mercado Pago."
+              "text": "Projetos estrutural, elétrico e hidrossanitário em 28 dias corridos, com ART, compatibilização, PDF e DWG. O preço é o mesmo de 28 a 90 dias, e você vê o total antes de pagar."
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 598,
-                "bottom": 651,
+                "top": 622,
+                "bottom": 674,
                 "left": 14,
                 "right": 286,
                 "width": 272,
@@ -1101,8 +1101,8 @@
               "text": "Calcular por área e disciplina ↗",
               "href": "#monte-seu-projeto",
               "box": {
-                "top": 598,
-                "bottom": 651,
+                "top": 622,
+                "bottom": 674,
                 "left": 14,
                 "right": 286,
                 "width": 272,
@@ -1138,7 +1138,7 @@
     {
       "route": "/servicos/software-sob-medida-engenharia/",
       "html_sha256": "2be4efad93881b49b281857bb7f7f7b6a228c0984100e0741abcefdb20ccf3ff",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1337,7 +1337,7 @@
     {
       "route": "/entregas/",
       "html_sha256": "aa66d224eb32fc139d52c6d8062b610632ff4ee5592650f23f0a56ec71c215c7",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1535,7 +1535,7 @@
     {
       "route": "/servicos-obras-publicas/",
       "html_sha256": "808220921066440bcd3db85c45779596fc2e8ac8ec245abf87754aa459d25eb9",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1727,8 +1727,8 @@
     },
     {
       "route": "/problemas-que-resolvemos/",
-      "html_sha256": "18773d6655f591315d9e5dbcf974bda44bd8430d4068e13b58a905aeeb188321",
-      "measured_on": "2026-12-31",
+      "html_sha256": "4afaf7f57f7625b0155c81146ea610b185684fdc697085a6916a722bee42f495",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -1917,8 +1917,8 @@
     },
     {
       "route": "/diagnostico-b2g-expansao/",
-      "html_sha256": "867d829ddf9568bbdb25416f03fc6df0ed10a89eaac0cc57510179d2ddf8ce3e",
-      "measured_on": "2026-12-31",
+      "html_sha256": "e7155c7bb5e752b3778a1e26828bda8c85f24d709c8dc17eff844b2f305cc692",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2119,8 +2119,8 @@
     },
     {
       "route": "/diagnostico-pre-licitacao/",
-      "html_sha256": "8550a5af065d3c7cf025c1ed0761d3e6df4661069357df2dd74ed99a253cb6aa",
-      "measured_on": "2026-12-31",
+      "html_sha256": "8154a3b00e5391b0af233d0056ef6dac206673e58b4b3de32e0ed1c59303ad56",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2128,8 +2128,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 150,
-                "bottom": 169,
+                "top": 195,
+                "bottom": 214,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -2140,8 +2140,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 181,
-                "bottom": 231,
+                "top": 226,
+                "bottom": 276,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -2152,8 +2152,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 245,
-                "bottom": 331,
+                "top": 290,
+                "bottom": 376,
                 "left": 83,
                 "right": 655,
                 "width": 572,
@@ -2164,8 +2164,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 351,
-                "bottom": 486,
+                "top": 396,
+                "bottom": 531,
                 "left": 83,
                 "right": 621,
                 "width": 538,
@@ -2176,8 +2176,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 510,
-                "bottom": 554,
+                "top": 555,
+                "bottom": 599,
                 "left": 83,
                 "right": 311,
                 "width": 228,
@@ -2191,8 +2191,8 @@
               "text": "Descrever a licitação",
               "href": "#captura-pilar",
               "box": {
-                "top": 510,
-                "bottom": 554,
+                "top": 555,
+                "bottom": 599,
                 "left": 83,
                 "right": 311,
                 "width": 228,
@@ -2214,8 +2214,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 228,
+                "bottom": 248,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2226,8 +2226,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 260,
+                "bottom": 360,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2238,8 +2238,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 414,
+                "top": 373,
+                "bottom": 503,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2250,8 +2250,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 434,
-                "bottom": 602,
+                "top": 523,
+                "bottom": 691,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2262,8 +2262,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 626,
-                "bottom": 670,
+                "top": 715,
+                "bottom": 759,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2277,8 +2277,8 @@
               "text": "Descrever a licitação",
               "href": "#captura-pilar",
               "box": {
-                "top": 626,
-                "bottom": 670,
+                "top": 715,
+                "bottom": 759,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2286,12 +2286,7 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [
-            {
-              "text": "Ver os 9 guias",
-              "href": "#guias"
-            }
-          ],
+          "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
@@ -2327,8 +2322,8 @@
     },
     {
       "route": "/auditoria-orcamento-licitacao/",
-      "html_sha256": "ea5af30737460d39a5443ca7b99f77d5b9109930936daa1d7eec3cfc34ab22b1",
-      "measured_on": "2026-12-31",
+      "html_sha256": "779a00667d61f7eb953dd9b997d607823a6216e463b4f2e5af62141b8c8f11a1",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2336,8 +2331,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 150,
-                "bottom": 169,
+                "top": 195,
+                "bottom": 214,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -2348,8 +2343,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 181,
-                "bottom": 231,
+                "top": 226,
+                "bottom": 276,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -2360,8 +2355,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 245,
-                "bottom": 331,
+                "top": 290,
+                "bottom": 376,
                 "left": 83,
                 "right": 655,
                 "width": 572,
@@ -2372,8 +2367,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 351,
-                "bottom": 486,
+                "top": 396,
+                "bottom": 531,
                 "left": 83,
                 "right": 621,
                 "width": 538,
@@ -2384,8 +2379,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 510,
-                "bottom": 554,
+                "top": 555,
+                "bottom": 599,
                 "left": 83,
                 "right": 328,
                 "width": 245,
@@ -2399,8 +2394,8 @@
               "text": "Descrever o orçamento",
               "href": "#captura-pilar",
               "box": {
-                "top": 510,
-                "bottom": 554,
+                "top": 555,
+                "bottom": 599,
                 "left": 83,
                 "right": 328,
                 "width": 245,
@@ -2422,8 +2417,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 228,
+                "bottom": 248,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2434,8 +2429,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 237,
+                "top": 260,
+                "bottom": 326,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2446,8 +2441,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 251,
-                "bottom": 381,
+                "top": 340,
+                "bottom": 470,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2458,8 +2453,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 401,
-                "bottom": 569,
+                "top": 490,
+                "bottom": 658,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2470,8 +2465,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 593,
-                "bottom": 637,
+                "top": 682,
+                "bottom": 726,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2485,8 +2480,8 @@
               "text": "Descrever o orçamento",
               "href": "#captura-pilar",
               "box": {
-                "top": 593,
-                "bottom": 637,
+                "top": 682,
+                "bottom": 726,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -2537,7 +2532,7 @@
     {
       "route": "/bid-room-licitacoes-obras/",
       "html_sha256": "1291fbd44a4e9a625e44c0607ecaf690327a326cc71b127b25ad76a26e0dff05",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2737,7 +2732,7 @@
     {
       "route": "/defesa-margem-contratos-publicos/",
       "html_sha256": "97169e1c262e4cbb0abe05b5f573f4e26e5dc82206f2316a3a740ec0a6e2b203",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2937,8 +2932,8 @@
     },
     {
       "route": "/medicoes-glosas-obras-publicas/",
-      "html_sha256": "1f52c0128026ca8be81901c814187e95b28c241337befc80beb79f34320389a1",
-      "measured_on": "2026-12-31",
+      "html_sha256": "5d3411daa920a3a8dbecbe31c834f2df1169fa42a183a1ed8bd946435c9d4a96",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -2946,8 +2941,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 150,
-                "bottom": 169,
+                "top": 195,
+                "bottom": 214,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -2958,8 +2953,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 181,
-                "bottom": 231,
+                "top": 226,
+                "bottom": 276,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -2970,8 +2965,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 245,
-                "bottom": 331,
+                "top": 290,
+                "bottom": 376,
                 "left": 83,
                 "right": 655,
                 "width": 572,
@@ -2982,8 +2977,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 351,
-                "bottom": 459,
+                "top": 396,
+                "bottom": 504,
                 "left": 83,
                 "right": 621,
                 "width": 538,
@@ -2994,8 +2989,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 483,
-                "bottom": 527,
+                "top": 528,
+                "bottom": 572,
                 "left": 83,
                 "right": 311,
                 "width": 228,
@@ -3009,8 +3004,8 @@
               "text": "Descrever a medição",
               "href": "#captura-pilar",
               "box": {
-                "top": 483,
-                "bottom": 527,
+                "top": 528,
+                "bottom": 572,
                 "left": 83,
                 "right": 311,
                 "width": 228,
@@ -3032,8 +3027,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 228,
+                "bottom": 248,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3044,8 +3039,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 260,
+                "bottom": 360,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3056,8 +3051,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 388,
+                "top": 373,
+                "bottom": 477,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3068,8 +3063,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 408,
-                "bottom": 528,
+                "top": 497,
+                "bottom": 617,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3080,8 +3075,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 552,
-                "bottom": 596,
+                "top": 641,
+                "bottom": 685,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3095,8 +3090,8 @@
               "text": "Descrever a medição",
               "href": "#captura-pilar",
               "box": {
-                "top": 552,
-                "bottom": 596,
+                "top": 641,
+                "bottom": 685,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3141,8 +3136,8 @@
     },
     {
       "route": "/aditivos-obras-publicas/",
-      "html_sha256": "394852219d1d3c2eb9e046000bec278ae67c6e99092c166bcbf4f96ffe50b996",
-      "measured_on": "2026-12-31",
+      "html_sha256": "a065d29a12ef292994d2b17dbaa8dbd4252c2ce6461a02e5183b18f8f87331bb",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3150,8 +3145,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 150,
-                "bottom": 169,
+                "top": 195,
+                "bottom": 214,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -3162,8 +3157,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 181,
-                "bottom": 281,
+                "top": 226,
+                "bottom": 326,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -3174,8 +3169,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 295,
-                "bottom": 388,
+                "top": 340,
+                "bottom": 433,
                 "left": 83,
                 "right": 655,
                 "width": 572,
@@ -3186,8 +3181,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 408,
-                "bottom": 543,
+                "top": 453,
+                "bottom": 588,
                 "left": 83,
                 "right": 621,
                 "width": 538,
@@ -3198,8 +3193,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 567,
-                "bottom": 611,
+                "top": 612,
+                "bottom": 656,
                 "left": 83,
                 "right": 298,
                 "width": 215,
@@ -3213,8 +3208,8 @@
               "text": "Descrever o aditivo",
               "href": "#captura-pilar",
               "box": {
-                "top": 567,
-                "bottom": 611,
+                "top": 612,
+                "bottom": 656,
                 "left": 83,
                 "right": 298,
                 "width": 215,
@@ -3236,8 +3231,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 178,
+                "top": 228,
+                "bottom": 267,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3248,8 +3243,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 190,
-                "bottom": 324,
+                "top": 279,
+                "bottom": 413,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3260,8 +3255,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 337,
-                "bottom": 467,
+                "top": 426,
+                "bottom": 556,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3272,8 +3267,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 487,
-                "bottom": 655,
+                "top": 576,
+                "bottom": 744,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3284,8 +3279,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 679,
-                "bottom": 723,
+                "top": 768,
+                "bottom": 812,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3299,8 +3294,8 @@
               "text": "Descrever o aditivo",
               "href": "#captura-pilar",
               "box": {
-                "top": 679,
-                "bottom": 723,
+                "top": 768,
+                "bottom": 812,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3308,12 +3303,7 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [
-            {
-              "text": "Ver os 3 guias",
-              "href": "#guias"
-            }
-          ],
+          "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
@@ -3348,7 +3338,7 @@
     {
       "route": "/atrasos-prorrogacao-obras-publicas/",
       "html_sha256": "3a8d1415f715a919bd9aa36ec5015116fdc0d80428d533ea6868a02b1b695d1f",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3551,8 +3541,8 @@
     },
     {
       "route": "/reequilibrio-obras-publicas/",
-      "html_sha256": "4e4f054dd83f5d5d6e3d2d6e038d15820c548d5ac61308a72a378b7b9a1f9ce8",
-      "measured_on": "2026-12-31",
+      "html_sha256": "298b4577d09420608ea6fd19a73ba50c1f38264d9740839f19546e6286d77d9d",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3560,8 +3550,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 150,
-                "bottom": 169,
+                "top": 195,
+                "bottom": 214,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -3572,8 +3562,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 181,
-                "bottom": 231,
+                "top": 226,
+                "bottom": 276,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -3584,8 +3574,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 245,
-                "bottom": 360,
+                "top": 290,
+                "bottom": 405,
                 "left": 83,
                 "right": 655,
                 "width": 572,
@@ -3596,8 +3586,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 380,
-                "bottom": 488,
+                "top": 425,
+                "bottom": 533,
                 "left": 83,
                 "right": 621,
                 "width": 538,
@@ -3608,8 +3598,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 512,
-                "bottom": 556,
+                "top": 557,
+                "bottom": 601,
                 "left": 83,
                 "right": 290,
                 "width": 207,
@@ -3623,8 +3613,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 512,
-                "bottom": 556,
+                "top": 557,
+                "bottom": 601,
                 "left": 83,
                 "right": 290,
                 "width": 207,
@@ -3646,8 +3636,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 178,
+                "top": 228,
+                "bottom": 267,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3658,8 +3648,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 190,
-                "bottom": 290,
+                "top": 279,
+                "bottom": 379,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3670,8 +3660,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 304,
-                "bottom": 460,
+                "top": 393,
+                "bottom": 549,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3682,8 +3672,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 480,
-                "bottom": 624,
+                "top": 569,
+                "bottom": 713,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3694,8 +3684,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 648,
-                "bottom": 692,
+                "top": 737,
+                "bottom": 781,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3709,8 +3699,8 @@
               "text": "Descrever o pleito",
               "href": "#captura-pilar",
               "box": {
-                "top": 648,
-                "bottom": 692,
+                "top": 737,
+                "bottom": 781,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -3718,12 +3708,7 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [
-            {
-              "text": "Ler a resposta direta",
-              "href": "#resposta"
-            }
-          ],
+          "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
@@ -3759,7 +3744,7 @@
     {
       "route": "/defesa-tecnica-contratos-publicos/",
       "html_sha256": "5302fc4b1b4e55f1d61041c97496b744a099a4db5c74ec5c5a6201ceb535f4ff",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3959,8 +3944,8 @@
     },
     {
       "route": "/diagnostico-b2g-360/",
-      "html_sha256": "7979dda3cb251ed846c1408dc5e8666b56d4692d2136ea9146d58ef18b084494",
-      "measured_on": "2026-12-31",
+      "html_sha256": "379cff73bf444f596fc5ce40160e386db5abe9d6fbcc7f96c390b9e6f21bda1c",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -3968,8 +3953,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 150,
-                "bottom": 169,
+                "top": 195,
+                "bottom": 214,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -3980,8 +3965,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 181,
-                "bottom": 231,
+                "top": 226,
+                "bottom": 276,
                 "left": 83,
                 "right": 1283,
                 "width": 1200,
@@ -3992,8 +3977,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 245,
-                "bottom": 360,
+                "top": 290,
+                "bottom": 405,
                 "left": 83,
                 "right": 655,
                 "width": 572,
@@ -4004,8 +3989,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 380,
-                "bottom": 515,
+                "top": 425,
+                "bottom": 560,
                 "left": 83,
                 "right": 621,
                 "width": 538,
@@ -4016,8 +4001,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 539,
-                "bottom": 583,
+                "top": 584,
+                "bottom": 628,
                 "left": 83,
                 "right": 402,
                 "width": 319,
@@ -4031,8 +4016,8 @@
               "text": "Solicitar diagnóstico da operação",
               "href": "#captura-pilar",
               "box": {
-                "top": 539,
-                "bottom": 583,
+                "top": 584,
+                "bottom": 628,
                 "left": 83,
                 "right": 402,
                 "width": 319,
@@ -4054,8 +4039,8 @@
             "eyebrow": {
               "selector": ".eyebrow",
               "box": {
-                "top": 139,
-                "bottom": 159,
+                "top": 228,
+                "bottom": 248,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4066,8 +4051,8 @@
             "h1": {
               "selector": "h1",
               "box": {
-                "top": 171,
-                "bottom": 271,
+                "top": 260,
+                "bottom": 360,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4078,8 +4063,8 @@
             "lead": {
               "selector": ".content-lead",
               "box": {
-                "top": 284,
-                "bottom": 446,
+                "top": 373,
+                "bottom": 535,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4090,8 +4075,8 @@
             "substance": {
               "selector": ".hero-deliverable",
               "box": {
-                "top": 458,
-                "bottom": 626,
+                "top": 547,
+                "bottom": 715,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4102,8 +4087,8 @@
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 650,
-                "bottom": 694,
+                "top": 739,
+                "bottom": 783,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4117,8 +4102,8 @@
               "text": "Solicitar diagnóstico da operação",
               "href": "#captura-pilar",
               "box": {
-                "top": 650,
-                "bottom": 694,
+                "top": 739,
+                "bottom": 783,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -4126,12 +4111,7 @@
               }
             }
           ],
-          "secondary_actions_in_fold": [
-            {
-              "text": "Conhecer o escopo do diagnóstico",
-              "href": "#fit"
-            }
-          ],
+          "secondary_actions_in_fold": [],
           "horizontal_overflow": false
         }
       },
@@ -4173,7 +4153,7 @@
     {
       "route": "/acompanhamento-contratos-obras/",
       "html_sha256": "04af95ab4f856aa980493bb99a45c4b01e16c75b12b47d669fd282871e8e346c",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4376,7 +4356,7 @@
     {
       "route": "/diretoria-b2g/",
       "html_sha256": "3cf588adefd701b76d1e19620f19ec1982ec90ec46c3e3774e55d5d1131e234e",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4569,7 +4549,7 @@
     {
       "route": "/casos/modelo-relatorio-inteligencia-licitacoes/",
       "html_sha256": "e172945064ab8cb01ad2e9afeaea7544e1de56c9b45cb0a994b1bb22b89e3f00",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4771,7 +4751,7 @@
     {
       "route": "/casos/modelo-base-quantitativa-canonica/",
       "html_sha256": "cc21c09170cb2bcb2d8b51b02f5d17618e1ae82fbea50778af427a84aa4c25ba",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -4973,7 +4953,7 @@
     {
       "route": "/casos/modelo-apresentacao-executiva-resultados/",
       "html_sha256": "3e6f343a7505df4d5990d580b181c4e982d5a59bee1311f8296b7e1a7006e154",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5177,7 +5157,7 @@
     {
       "route": "/casos/modelo-mapa-compradores-publicos/",
       "html_sha256": "34325c7009453882ac21f487c13025b9b2f4e1ef61e2f2f2f61e348d094895d2",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5381,7 +5361,7 @@
     {
       "route": "/casos/modelo-contratos-vincendos-relicitacao/",
       "html_sha256": "34aa8184a1e9209447d228052d96a56bd94b8cf268aff3fc77c6264549819839",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5586,7 +5566,7 @@
     {
       "route": "/casos/modelo-mapeamento-concorrentes-publicos/",
       "html_sha256": "be439e7212f1737bc0f414fbd9f33de079d2c3b3fe34734c1317690f080348a5",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5786,7 +5766,7 @@
     {
       "route": "/casos/modelo-painel-precos-obras-publicas/",
       "html_sha256": "ac8b72406b8e9e721e3b2ab6e91f90ede15f080003d08e08cc655995b8cecd85",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -5992,7 +5972,7 @@
     {
       "route": "/casos/modelo-relatorio-executivo-consolidado/",
       "html_sha256": "86ed93cff6d95ab0d90efebe8549e6b91fd355ca0c0f17d9c14920e697447d28",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6195,8 +6175,8 @@
     },
     {
       "route": "/assistencia-tecnica-pericial-engenharia/",
-      "html_sha256": "58d00b36f45230f490949297a18a451ac53b3d2783a8a6bc7616ceaec8decc38",
-      "measured_on": "2026-12-31",
+      "html_sha256": "1ff7d85b9aa4e7bad9c5effdb7e2faa619088ff09775785d4763b8176b27e292",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6392,7 +6372,7 @@
     {
       "route": "/compatibilizacao-projetos-engenharia/",
       "html_sha256": "ad40539bf33ea270c19795024710bdcfbb9b01e91f3aa286f63d0a28295c0aac",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6583,8 +6563,8 @@
     },
     {
       "route": "/contratar/",
-      "html_sha256": "0937ac7af6c8f3a180333a1b7ee7ab3a6fc53d1e051e3524814850230cce9f9a",
-      "measured_on": "2026-12-31",
+      "html_sha256": "3d0395ed7d00a96bd12ff1cd074c0f53aeb6756c3208f8276f7cba9328b8e935",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6779,7 +6759,7 @@
     {
       "route": "/contratar/calculo-de-reajuste/",
       "html_sha256": "b250184b485415d2a4b146f71b0734875aa5111fb02c1da49f2e54218a56a78e",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -6967,7 +6947,7 @@
     {
       "route": "/contratar/compatibilizacao-de-pavimento/",
       "html_sha256": "fb4280c6b5581149fde4df3a2b84e8167b19da89fead4978fecacd04d913741f",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7157,7 +7137,7 @@
     {
       "route": "/contratar/diagnostico-de-contrato-publico/",
       "html_sha256": "1aea45c8737eff2ff1be0a7c7e992d19d309d605ef57d1bc451405414e21d087",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7346,7 +7326,7 @@
     {
       "route": "/contratar/dossie-de-aditivo/",
       "html_sha256": "0436997e71067a30754e6bda0e7fc93cbe3ac9d87cbdc207adcabde5ec051659",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7534,7 +7514,7 @@
     {
       "route": "/contratar/dossie-de-medicao/",
       "html_sha256": "d64300907879baa249a405947dc9426d3e80c95f373dedc7c7b1b40db93f3cea",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7722,7 +7702,7 @@
     {
       "route": "/contratar/dossie-de-prazo/",
       "html_sha256": "048e527abaade2228bef59ab69393b1049f283c0ea7953a675e4fffa09d898bc",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -7908,7 +7888,7 @@
     {
       "route": "/contratar/dossie-de-reequilibrio/",
       "html_sha256": "91bf425c6cee23eb1c7c3b170264be9206baf389591616b2fe750f42a77e416e",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8097,7 +8077,7 @@
     {
       "route": "/contratar/estudo-inicial-de-projeto/",
       "html_sha256": "f6c17552f7a5e7ee5b7a2874680e9a46b34303fca84e0f78988ba0fe26d4a952",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8285,7 +8265,7 @@
     {
       "route": "/contratar/exigencia-dos-bombeiros/",
       "html_sha256": "86f2194ae18e4b1abe46d059a8a5a9c05d2c0a8585bf7f26f968c4c390202d2a",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8472,7 +8452,7 @@
     {
       "route": "/contratar/laudo-tecnico-edificacao/",
       "html_sha256": "a8f371f9ec3e15af5908b3922842c1e62ebda2b8162b7cafb5204a72fae19cdc",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8659,7 +8639,7 @@
     {
       "route": "/contratar/parecer-sobre-laudo/",
       "html_sha256": "5f8a7d069accfa529d1c76ec3d0f663506ab10f03f38275e39d5bacd9213ada0",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -8845,7 +8825,7 @@
     {
       "route": "/contratar/plano-de-reforma/",
       "html_sha256": "183e7eb13e5e882fc836c26ca96e0414c848e561716c1b9e9dac2009b008949f",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9033,7 +9013,7 @@
     {
       "route": "/contratar/projeto-de-infraestrutura/",
       "html_sha256": "a9340dec04f6759e5755b6707bbb6ce2021cc99ec4db8abdb4997225912e7563",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9222,7 +9202,7 @@
     {
       "route": "/contratar/quantitativos-de-um-grupo/",
       "html_sha256": "e46660bc382a4f91aaca2e8b90a0f39d429dd144bd3b59f9e2bfdf6fe11cf251",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9408,7 +9388,7 @@
     {
       "route": "/contratar/quesitos-para-pericia/",
       "html_sha256": "d2e7d44ea464a08c6644468f4a69bd76cb12df99eeedae2cc0620fb70faa517e",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9595,7 +9575,7 @@
     {
       "route": "/contratar/relatorios-de-licitacoes/",
       "html_sha256": "07e1da1966060d9f9a7bc5d530ba0f184de739b1cf1b16aea9615f77ef97c682",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9784,7 +9764,7 @@
     {
       "route": "/contratar/resposta-a-notificacao/",
       "html_sha256": "40819c755100195762adbb8ae28b57af81a0f8637f1376bd5261d789711d4e6a",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -9972,7 +9952,7 @@
     {
       "route": "/contratar/revisao-de-uma-disciplina/",
       "html_sha256": "9218862cab88aa813567ab94cec831aefaf3b6898b4ab30deacbf552614aaeae",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10159,7 +10139,7 @@
     {
       "route": "/contratar/revisao-do-pgr-da-obra/",
       "html_sha256": "565bcdac344209c1fe586102f732ad9535be488c0ca622260956b682bd0607d1",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10349,7 +10329,7 @@
     {
       "route": "/contratar/visita-tecnica-condominio/",
       "html_sha256": "1842f1f43552c35f6c01726a86014021df2630338a12525c328c689d6268af59",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10539,7 +10519,7 @@
     {
       "route": "/engenharia-condominios/",
       "html_sha256": "7be5dce184bf5d4f67989022e8c56a7f2dbf87bd1ef973f33684985c1f537fde",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10733,8 +10713,8 @@
     },
     {
       "route": "/inspecao-diagnostico-edificacoes/",
-      "html_sha256": "179ad298d3271a3a17b4d33bbca0140d333e1e6b8827c02bcc5edc290b3b98f9",
-      "measured_on": "2026-12-31",
+      "html_sha256": "f4b54e07f4b3aa1014e693553d8e5b5af533bfb875c57079e5476032e28aaf35",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -10929,8 +10909,8 @@
     },
     {
       "route": "/laudo-estrutural/",
-      "html_sha256": "664afad05316eb91e40996e92196cd5c941bb715a17153eafc4ee3796195b9a2",
-      "measured_on": "2026-12-31",
+      "html_sha256": "4da3153307f3d2fdc35bb343d6d92dc4feaa2cdde08ac21de6ff0c35e7ad45f7",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11125,7 +11105,7 @@
     {
       "route": "/pgr-documentacao-sst-obras/",
       "html_sha256": "6ada4fd4502a3eb8dba6019114fb14092a969986448c7113d804a7f6023273f5",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11315,8 +11295,8 @@
     },
     {
       "route": "/projeto-de-fundacoes/",
-      "html_sha256": "8ff732f1e8a0d754d66253b729a8beb3d72ee89b72ec356e4fb435f50715ee98",
-      "measured_on": "2026-12-31",
+      "html_sha256": "e84eb03297c54109342c27fd2f0a74960639b6771cc91b8795d2a3732c58e037",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11348,8 +11328,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 561,
-                "bottom": 659,
+                "top": 584,
+                "bottom": 682,
                 "left": 73,
                 "right": 678,
                 "width": 605,
@@ -11361,37 +11341,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 442,
-                "bottom": 549,
+                "bottom": 572,
                 "left": 73,
                 "right": 678,
                 "width": 605,
-                "height": 107
+                "height": 130
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto estrutural de casa nova, com fundações: R$ 8,36/m², mínimo de R$ 836, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-estrutura",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               }
             }
@@ -11429,8 +11409,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 540,
-                "bottom": 711,
+                "top": 607,
+                "bottom": 779,
                 "left": 14,
                 "right": 376,
                 "width": 362,
@@ -11442,37 +11422,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 421,
-                "bottom": 528,
+                "bottom": 595,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 107
+                "height": 174
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto estrutural de casa nova, com fundações: R$ 8,36/m², mínimo de R$ 836, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-estrutura",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               }
             }
@@ -11513,8 +11493,8 @@
     },
     {
       "route": "/projeto-eletrico/",
-      "html_sha256": "156755cdce1ebe3fd90ffc23c1cc0983ea89fd548143709ce7ce692c21020006",
-      "measured_on": "2026-12-31",
+      "html_sha256": "3ba9ab774fa631fc7c3f8296a710747330d46f8ed449f9a094c7c9992f79e04c",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11546,8 +11526,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 561,
-                "bottom": 659,
+                "top": 584,
+                "bottom": 682,
                 "left": 73,
                 "right": 678,
                 "width": 605,
@@ -11559,37 +11539,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 442,
-                "bottom": 549,
+                "bottom": 572,
                 "left": 73,
                 "right": 678,
                 "width": 605,
-                "height": 107
+                "height": 130
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto elétrico de casa nova: R$ 5,60/m², mínimo de R$ 560, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-eletrica",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               }
             }
@@ -11627,8 +11607,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 540,
-                "bottom": 711,
+                "top": 607,
+                "bottom": 779,
                 "left": 14,
                 "right": 376,
                 "width": 362,
@@ -11640,37 +11620,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 421,
-                "bottom": 528,
+                "bottom": 595,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 107
+                "height": 174
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto elétrico de casa nova: R$ 5,60/m², mínimo de R$ 560, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-eletrica",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               }
             }
@@ -11710,8 +11690,8 @@
     },
     {
       "route": "/projeto-estrutural-concreto-armado/",
-      "html_sha256": "95543e6f79f8e11942ff29790a82ec3dc39a0c5b66d1b70c9be32d08f365e1ac",
-      "measured_on": "2026-12-31",
+      "html_sha256": "a0c46db3c24bf1e26e4a695daba398bd4d08b351fbf1784687d8184b44951e3a",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11743,8 +11723,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 561,
-                "bottom": 635,
+                "top": 584,
+                "bottom": 657,
                 "left": 73,
                 "right": 678,
                 "width": 605,
@@ -11756,37 +11736,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 442,
-                "bottom": 549,
+                "bottom": 572,
                 "left": 73,
                 "right": 678,
                 "width": 605,
-                "height": 107
+                "height": 130
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto estrutural de casa nova: R$ 8,36/m², mínimo de R$ 836, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-estrutura",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               }
             }
@@ -11824,8 +11804,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 575,
-                "bottom": 722,
+                "top": 642,
+                "bottom": 789,
                 "left": 14,
                 "right": 376,
                 "width": 362,
@@ -11837,37 +11817,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 456,
-                "bottom": 563,
+                "bottom": 630,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 107
+                "height": 174
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto estrutural de casa nova: R$ 8,36/m², mínimo de R$ 836, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 512,
-                "bottom": 556,
+                "top": 579,
+                "bottom": 623,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-estrutura",
               "box": {
-                "top": 512,
-                "bottom": 556,
+                "top": 579,
+                "bottom": 623,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               }
             }
@@ -11905,8 +11885,8 @@
     },
     {
       "route": "/projeto-hidrossanitario/",
-      "html_sha256": "0edfbcad62b764e8774094732ac47c21755609c6fc0153dea373855a2a815029",
-      "measured_on": "2026-12-31",
+      "html_sha256": "c4547ddb0c87d10673a74127d6777ea2fb206d400a7825bed96ab4db13068d8c",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -11938,8 +11918,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 561,
-                "bottom": 659,
+                "top": 584,
+                "bottom": 682,
                 "left": 73,
                 "right": 678,
                 "width": 605,
@@ -11951,37 +11931,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 442,
-                "bottom": 549,
+                "bottom": 572,
                 "left": 73,
                 "right": 678,
                 "width": 605,
-                "height": 107
+                "height": 130
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto hidrossanitário de casa nova: R$ 5,60/m², mínimo de R$ 560, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-hidrossanitario",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               }
             }
@@ -12019,8 +11999,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 540,
-                "bottom": 662,
+                "top": 607,
+                "bottom": 730,
                 "left": 14,
                 "right": 376,
                 "width": 362,
@@ -12032,37 +12012,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 421,
-                "bottom": 528,
+                "bottom": 595,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 107
+                "height": 174
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto hidrossanitário de casa nova: R$ 5,60/m², mínimo de R$ 560, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-hidrossanitario",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               }
             }
@@ -12100,8 +12080,8 @@
     },
     {
       "route": "/projeto-prevencao-incendio/",
-      "html_sha256": "8baaebab19542ba04f722e704299b8d424455a131a8ae538fcc601213f0fda9c",
-      "measured_on": "2026-12-31",
+      "html_sha256": "fbdcac8ad52212d7551d14da78b0d66d7e1e86a96c4b3e5793ae04e205c0ccae",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12294,8 +12274,8 @@
     },
     {
       "route": "/projeto-spda/",
-      "html_sha256": "e8e0b8b80a25bd612700c9a106ec6bfac7df72783b90bd7d2312c65d83db2e0e",
-      "measured_on": "2026-12-31",
+      "html_sha256": "e331a2ba9abb1e1dde5806cf628a484d2cc2ff3d2d30e631c7047bae99ccf20e",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12488,8 +12468,8 @@
     },
     {
       "route": "/projetos-complementares-engenharia/",
-      "html_sha256": "b6e04b2c6fedcb94b573686d05228b02657687d5d959fb3b6e4b301fc0e5ef51",
-      "measured_on": "2026-12-31",
+      "html_sha256": "deb574d84cedc19d304cb48dd53cf790cc42bf504273cab20f4244df34917af5",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12534,19 +12514,19 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 511,
-                "bottom": 596,
+                "bottom": 619,
                 "left": 83,
                 "right": 688,
                 "width": 605,
-                "height": 86
+                "height": 108
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projetos complementares de casa nova: estrutural a R$ 8,36/m²; elétrico e hidrossanitário a R$ 5,60/m² cada, em 28 dias, com ART. Até 31/05/2027, 50% de desconto na primeira contratação dos três. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 608,
-                "bottom": 652,
+                "top": 631,
+                "bottom": 675,
                 "left": 83,
                 "right": 501,
                 "width": 418,
@@ -12560,8 +12540,8 @@
               "text": "Solicitar proposta de projetos complementares",
               "href": "#escopo-projeto",
               "box": {
-                "top": 608,
-                "bottom": 652,
+                "top": 631,
+                "bottom": 675,
                 "left": 83,
                 "right": 501,
                 "width": 418,
@@ -12615,19 +12595,19 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 611,
-                "bottom": 697,
+                "bottom": 764,
                 "left": 18,
                 "right": 372,
                 "width": 353,
-                "height": 86
+                "height": 153
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projetos complementares de casa nova: estrutural a R$ 8,36/m²; elétrico e hidrossanitário a R$ 5,60/m² cada, em 28 dias, com ART. Até 31/05/2027, 50% de desconto na primeira contratação dos três. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 709,
-                "bottom": 769,
+                "top": 776,
+                "bottom": 836,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -12641,8 +12621,8 @@
               "text": "Solicitar proposta de projetos complementares",
               "href": "#escopo-projeto",
               "box": {
-                "top": 709,
-                "bottom": 769,
+                "top": 776,
+                "bottom": 836,
                 "left": 18,
                 "right": 372,
                 "width": 353,
@@ -12681,8 +12661,8 @@
     },
     {
       "route": "/projetos/estruturas/",
-      "html_sha256": "5842040d694296b458b100ff193366abcb1233b766bc04b8a7096237aaffdf77",
-      "measured_on": "2026-12-31",
+      "html_sha256": "70a925b3f0490f17b3c4d4c5120a5987db329923c5a9e1fdc10fb94caf89924d",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -12714,8 +12694,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 507,
-                "bottom": 580,
+                "top": 529,
+                "bottom": 603,
                 "left": 73,
                 "right": 678,
                 "width": 605,
@@ -12727,37 +12707,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 388,
-                "bottom": 495,
+                "bottom": 517,
                 "left": 73,
                 "right": 678,
                 "width": 605,
-                "height": 107
+                "height": 130
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto estrutural de casa nova: R$ 8,36/m², mínimo de R$ 836, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 444,
-                "bottom": 488,
+                "top": 466,
+                "bottom": 510,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-estrutura",
               "box": {
-                "top": 444,
-                "bottom": 488,
+                "top": 466,
+                "bottom": 510,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               }
             }
@@ -12795,8 +12775,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 540,
-                "bottom": 638,
+                "top": 607,
+                "bottom": 705,
                 "left": 14,
                 "right": 376,
                 "width": 362,
@@ -12808,37 +12788,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 421,
-                "bottom": 528,
+                "bottom": 595,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 107
+                "height": 174
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto estrutural de casa nova: R$ 8,36/m², mínimo de R$ 836, em 28 dias, com ART. Até 31/05/2027, 10% de desconto na primeira contratação, 50% com os três complementares. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-estrutura",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               }
             }
@@ -12874,8 +12854,8 @@
     },
     {
       "route": "/projetos/infraestrutura/",
-      "html_sha256": "7c6265aaa2d0d9a9af8331925ebf31bf9e363ac510fe70450320e974bd54a41b",
-      "measured_on": "2026-12-31",
+      "html_sha256": "27618e8ce4cb8c845a64579ebe3927d831b4b7878295e0a257f087c66f141874",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13073,8 +13053,8 @@
     },
     {
       "route": "/projetos/instalacoes/",
-      "html_sha256": "e987294cd0e76a31bfa3821dbb6f9ba0797767a7bcf30d1eaf9044c7d42c65ca",
-      "measured_on": "2026-12-31",
+      "html_sha256": "a220468b6f3d5806aac0780c4971e163259440941119c0dafd67f2aee79a3ea4",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13106,8 +13086,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 561,
-                "bottom": 659,
+                "top": 584,
+                "bottom": 682,
                 "left": 73,
                 "right": 678,
                 "width": 605,
@@ -13119,37 +13099,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 442,
-                "bottom": 549,
+                "bottom": 572,
                 "left": 73,
                 "right": 678,
                 "width": 605,
-                "height": 107
+                "height": 130
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto elétrico ou hidrossanitário de casa nova: R$ 5,60/m² cada, mínimo de R$ 560, em 28 dias, com ART. Até 31/05/2027, 30% de desconto na primeira contratação de dois, 50% na de três. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-instalacoes",
               "box": {
-                "top": 498,
-                "bottom": 542,
+                "top": 520,
+                "bottom": 564,
                 "left": 89,
-                "right": 247,
-                "width": 158,
+                "right": 250,
+                "width": 161,
                 "height": 44
               }
             }
@@ -13187,8 +13167,8 @@
             "lead": {
               "selector": ".pp-lead",
               "box": {
-                "top": 540,
-                "bottom": 711,
+                "top": 607,
+                "bottom": 779,
                 "left": 14,
                 "right": 376,
                 "width": 362,
@@ -13200,37 +13180,37 @@
               "selector": ".offer-substance",
               "box": {
                 "top": 421,
-                "bottom": 528,
+                "bottom": 595,
                 "left": 14,
                 "right": 376,
                 "width": 362,
-                "height": 107
+                "height": 174
               },
-              "text": "Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Contratar agora"
+              "text": "Projeto elétrico ou hidrossanitário de casa nova: R$ 5,60/m² cada, mínimo de R$ 560, em 28 dias, com ART. Até 31/05/2027, 30% de desconto na primeira contratação de dois, 50% na de três. Calcular o preço"
             },
             "primary_action": {
               "selector": "a.button-primary",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               },
-              "text": "Contratar agora"
+              "text": "Calcular o preço"
             }
           },
           "primary_actions_in_fold": [
             {
-              "text": "Contratar agora",
-              "href": "/contratar/estudo-inicial-de-projeto/",
+              "text": "Calcular o preço",
+              "href": "/projetos-prontos/#rp-instalacoes",
               "box": {
-                "top": 477,
-                "bottom": 521,
+                "top": 544,
+                "bottom": 588,
                 "left": 30,
-                "right": 188,
-                "width": 158,
+                "right": 191,
+                "width": 161,
                 "height": 44
               }
             }
@@ -13268,7 +13248,7 @@
     {
       "route": "/quantitativos-orcamento-obras/",
       "html_sha256": "8cc9dda0500e93dae823a0ef7c1915c51ff055bf4255b680b97719b7f1310339",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13463,8 +13443,8 @@
     },
     {
       "route": "/reforco-estrutural/",
-      "html_sha256": "b1f03d46f0e7dd1cbabec4879f3820661ebd4a1ef1b580f5b8f1ec7735c1c323",
-      "measured_on": "2026-12-31",
+      "html_sha256": "df79aaa0cc5fbdc526bb8a5fda7bbab703503e7c740c3d228ac0cd4c24091d04",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13660,7 +13640,7 @@
     {
       "route": "/revisao-atualizacao-pgr/",
       "html_sha256": "e907ed17cffe765817de9baa22dc740a4c4291b638f7f21c6d55804d47ee3891",
-      "measured_on": "2026-12-31",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",
@@ -13848,8 +13828,8 @@
     },
     {
       "route": "/revisao-tecnica-projetos-engenharia/",
-      "html_sha256": "8ad14a9514512538e2c74350a205657f4c195affdbc4ee7b6bff0119a39ab4dd",
-      "measured_on": "2026-12-31",
+      "html_sha256": "03ed1b9b866d22bec684f72ec484c531a647428399de85ed6c051802fce55860",
+      "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
           "viewport": "1366x768",

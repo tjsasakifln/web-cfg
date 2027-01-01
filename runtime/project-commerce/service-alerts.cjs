@@ -88,6 +88,21 @@ const isTest = order => /^teste\b/i.test(order.customer.name);
 const buyerName = order => /^[\p{L}][\p{L}\s'.-]{1,59}$/u.test(order.customer.name) ? `Olá, ${order.customer.name}.` : 'Olá.';
 const kilobytes = size => size >= 1_048_576 ? `${(size / 1_048_576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(size / 1024))} KB`;
 
+const DISCOUNT = { 'first-contract': 'primeira contratação', 'plan-model': 'modelo de planta' };
+const projectItems = order => order.quote.items.map(i => `• ${i.title}: ${money(i.amountCents)}${i.discountPercent ?
+  ` (tabela ${money(i.listAmountCents)}, ${i.discountPercent}% de desconto, ${DISCOUNT[i.discountReason]})` : ''}`);
+function firstContractReview(order) {
+  const f = order.firstContract;
+  if (!f) return [];
+  return ['', 'CONFERIR: oferta de primeira contratação de projetos complementares.',
+    `CPF ou CNPJ declarado: ${order.customer.document}`,
+    f.sameDocumentOrders?.length ? `ATENÇÃO: este documento já tem pedido pago com projetos complementares: ${f.sameDocumentOrders.join(', ')}` :
+      'Nenhum pedido pago no site com este documento.',
+    ...(f.sameContactOrders?.length ? [`Mesmo e-mail ou telefone em pedido pago anterior: ${f.sameContactOrders.join(', ')}`] : []),
+    'Pedidos antigos não guardam CPF ou CNPJ: confira também os contratos feitos fora do site.',
+    'Envie a prévia do lançamento antes do detalhamento. O cliente tem 3 dias úteis para aprovar ou pedir a devolução integral desses projetos.'];
+}
+
 function compose(order, kind, links) {
   const { name, urgent } = describe(order);
   const amount = money(order.quote.amountCents);
@@ -106,6 +121,7 @@ function compose(order, kind, links) {
   const c = order.customer;
   const q = order.quote, offer = order.product === 'offers';
   const text = [title, '', `Serviço: ${name}`, `Valor: ${amount}`,
+    ...(order.product ? [] : projectItems(order)),
     ...(offer && q.totalCents !== q.amountCents ? [`Preço total: ${money(q.totalCents)}, metade agora e metade na entrega`] : []),
     ...(offer ? [`Prazo publicado: ${q.deadlineLabel} ${q.startsAfter}`, ...(q.answerLabel ? [`${q.questionLabel} ${q.answerLabel}`] : [])] : []),
     `Situação: ${{ requested: 'aguarda sua resposta, nada foi cobrado', creating: 'abrindo o pagamento', pending: 'aguardando pagamento',
@@ -113,6 +129,7 @@ function compose(order, kind, links) {
     `Pedido: ${order.id}`, '',
     `Cliente: ${c.name}`, `Telefone: ${c.phone}`, `E-mail: ${c.email}`, `Local: ${c.city}/${c.state}`,
     ...(order.quote.propertyLabel ? [`Imóvel: ${order.quote.propertyLabel}`, `Finalidade: ${order.quote.purposeLabel}`] : []),
+    ...firstContractReview(order),
     ...(c.reference ? ['', `${order.service?.detailsLabel || 'Informações do cliente'}:`, c.reference] : []),
     ...(order.files?.length ? ['', 'Arquivos do cliente (abra só se reconhecer o pedido):',
       ...order.files.map(f => `${f.name}, ${kilobytes(f.size)}\n${links ? links.fileUrl(order.id, f.id) : ''}`)] : []),
@@ -159,8 +176,9 @@ function composeProjectBuyer(order) {
   const { name } = describe(order), s = order.supplier;
   return { subject: `${isTest(order) ? '[TESTE] ' : ''}Pagamento confirmado: projetos residenciais · pedido ${order.id.slice(0, 8)}`,
     text: [buyerName(order), '', `Seu pagamento de ${money(order.quote.amountCents)} foi confirmado.`, `Serviço: ${name}`,
-      ...order.quote.items.map(i => `• ${i.title}: ${money(i.amountCents)}`), `Pedido: ${order.id}`, '',
+      ...projectItems(order), `Pedido: ${order.id}`, '',
       'O que acontece agora: em até dois dias úteis você recebe a lista de documentos do seu projeto. O prazo contratado começa quando eles estiverem completos.', '',
+      ...(order.firstContract ? ['Aprove a prévia ou receba 100% de volta: enviamos a prévia do lançamento dos projetos complementares antes do detalhamento. Você tem 3 dias úteis após recebê-la para pedir a devolução integral do valor desses projetos. Isso se soma ao direito legal de 7 dias.', ''] : []),
       'Dúvidas? Responda a este e-mail ou chame no WhatsApp (48) 98834-4559, informando o número do pedido.', '',
       'Condições aceitas na compra:', '', order.terms.text, '', s.legalName, `CNPJ ${s.registration}`].join('\n') };
 }

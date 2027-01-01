@@ -89,14 +89,20 @@ export function structuralPriceCents(pricing, areaText, days) {
   if (!/^\d{1,4}(\.\d{1,2})?$/.test(text)) return null;
   const area = Math.round(Number(text) * 100);
   if (area < pricing.areaMin * 100 || area > pricing.areaMax * 100) return null;
-  const base = Math.max(pricing.minCents, Math.floor((area * pricing.rateCents + 50) / 100));
-  return Math.floor((base * (85 * days + 1350) + 50 * days) / (100 * days));
+  const metered = Math.max(pricing.minCents, Math.floor((area * pricing.rateCents + 50) / 100));
+  const band = (pricing.caps || []).find(c => area > c.aboveM2 * 100 && area <= c.upToM2 * 100);
+  const base = band ? Math.min(metered, band.maxCents) : metered;
+  const ref = pricing.referenceDays;
+  if (days >= ref) return base;
+  const down = days * (85 * ref + 1350);
+  return Math.floor((2 * base * (85 * days + 1350) * ref + down) / (2 * down));
 }
 
 function initCalculator(doc) {
   const box = doc.querySelector('[data-price-calc]');
   if (!box) return;
-  const pricing = Object.fromEntries(['rateCents', 'minCents', 'areaMin', 'areaMax'].map(key => [key, Number(box.dataset[key])]));
+  const pricing = Object.fromEntries(['rateCents', 'minCents', 'areaMin', 'areaMax', 'referenceDays'].map(key => [key, Number(box.dataset[key])]));
+  pricing.caps = JSON.parse(box.dataset.caps);
   const area = box.querySelector('#calc-area');
   const days = box.querySelector('#calc-days');
   const total = box.querySelector('[data-calc-total]');

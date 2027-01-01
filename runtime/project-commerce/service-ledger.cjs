@@ -2,7 +2,7 @@
 
 const { HostFileBackend, canonicalJson } = require('../../netlify/functions/lib/host-file-store.cjs');
 const { randomUUID } = require('node:crypto');
-const { check, sha, sameSecret, termsFor } = require('./service-policy.cjs');
+const { check, sha, sameSecret, termsFor, isComplementary } = require('./service-policy.cjs');
 const { PRODUCTS } = require('./service-products.cjs');
 
 const providerIdValid = id => typeof id === 'string' && /^ORD[A-Z0-9]{8,70}$/.test(id);
@@ -23,7 +23,7 @@ function publicServiceOrder(order) {
   return { id: order.id, status: order.status, items: order.quote.items, amountCents: order.quote.amountCents,
     currency: 'BRL', ...(order.product === 'offers' ? publicOffer(order) : order.product === 'valuation' ? { product: order.product, delivery: order.quote.delivery,
       deliveryLabel: order.quote.deliveryLabel, propertyLabel: order.quote.propertyLabel, purposeLabel: order.quote.purposeLabel } :
-      { areaM2: order.quote.areaM2, deadlineDays: order.quote.deadlineDays }),
+      { areaM2: order.quote.areaM2, deadlineDays: order.quote.deadlineDays, ...(order.firstContract ? { firstContract: true } : {}) }),
     createdAt: order.createdAt, paidAt: order.paidAt || null, refundedAt: order.refundedAt || null,
     pricingVersion: order.quote.pricingVersion, termsVersion: order.terms.version, termsHash: order.terms.sha256,
     quoteHash: order.quote.quoteHash,
@@ -59,6 +59,11 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
     check(existing.requestHash === requestHash, 'REQUEST_CONFLICT', 409);
     return existing;
   }
+  // Paid orders of complementary projects. A refund does not give the offer
+  // back: it is valid once per document.
+  const paidComplementary = exceptId => orders.list().map(row => row.value).filter(o => o.id !== exceptId && o.paidAt &&
+    !o.product && o.quote.items.some(item => isComplementary(item.id)));
+  const phoneKey = value => String(value || '').replace(/\D/g, '').slice(-8);
   function start({ input, receiptHash, requestHash, quote, offer, ip, product = 'projects' }) {
     return backend.withExclusiveLock(() => {
       const old = previous({ input, receiptHash, requestHash });
@@ -70,13 +75,23 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
         { key: `origin-${sha(ip || 'unknown')}-${day}`, limit: 30 }
       ];
       for (const b of buckets) check((rate.get(b.key)?.count || 0) < b.limit, 'TOO_MANY_REQUESTS', 429);
+      let firstContract = null;
+      if (quote.firstContract) {
+        const paid = paidComplementary();
+        check(!paid.some(o => o.customer.document === input.document), 'FIRST_CONTRACT_USED', 409);
+        // Older orders carry no document, so the team checks every claim. The
+        // same contact in a paid order is a hint, never an automatic refusal.
+        firstContract = { status: 'to_review', declaredAt: now, sameContactOrders: paid.filter(o =>
+          o.customer.email === input.email || phoneKey(o.customer.phone) === phoneKey(input.phone)).map(o => o.id) };
+      }
       const order = { schema: 'confenge.project-service-order/1', id: input.requestId, receiptHash, requestHash,
         source: 'CONFENGE_WEB', kind: PRODUCTS[product].kind, mode, createdAt: now, updatedAt: now,
         ...(product === 'projects' ? {} : { product }), attribution: clone(offer.attribution || PRODUCTS[product].attribution),
         ...(offer.service ? { service: clone(offer.service), route: offer.route } : {}), announce: true,
         ...(offer.documents ? { documents: clone(offer.documents) } : {}),
         customer: { name: input.name, email: input.email, phone: input.phone, city: input.city, state: input.state,
-          reference: input.reference }, quote: clone(quote), terms: termsFor(offer), supplier: clone(offer.supplier),
+          reference: input.reference, ...(firstContract ? { document: input.document } : {}) },
+        ...(firstContract ? { firstContract } : {}), quote: clone(quote), terms: termsFor(offer), supplier: clone(offer.supplier),
         acceptedTermsAt: now, privacyConsentAt: now, status: quote.mode === 'request' ? 'requested' : 'creating', provider: 'mercado_pago', providerId: null,
         nextPollAt: now + 60_000, requests: [], events: [{ type: quote.mode === 'request' ? 'request_received' : 'checkout_started', at: now }],
         nextAction: offer.nextAction || PRODUCTS[product].nextAction };
@@ -175,6 +190,10 @@ function createServiceLedger({ storageRoot, mode, clock = Date.now, backend: inj
         ...(fact.providerUpdatedAt ? { providerUpdatedAt: Math.max(old.providerUpdatedAt || 0, fact.providerUpdatedAt) } : {}),
         ...(status === 'paid' && !old.paidAt ? { paidAt: now } : {}),
         ...(status === 'refunded' && !old.refundedAt ? { refundedAt: now } : {}),
+        // Two unpaid attempts may be open with the same document: the second one
+        // to be paid is marked, because the payment itself cannot be refused.
+        ...(status === 'paid' && !old.paidAt && old.firstContract ? { firstContract: { ...old.firstContract,
+          sameDocumentOrders: paidComplementary(old.id).filter(o => o.customer.document === old.customer.document).map(o => o.id) } } : {}),
         events: changed ? [...old.events, { type: `payment_${status}`, at: now, providerId: fact.providerId,
           refundUnresolved, refundedAmountCents: Math.max(old.refundedAmountCents || 0, observedRefund) }].slice(-200) : old.events };
       orders._putUnlocked(old.id, next);

@@ -78,7 +78,7 @@ try {
 
   // A conventional topic brings the published rate and its simulator back.
   await page.evaluate(() => { location.hash = '#casa-terrea'; });
-  await page.waitForFunction(() => /A partir de R\$/.test(document.querySelector('.sl-offer').textContent));
+  await page.waitForFunction(() => /R\$\s8,36\/m²/.test(document.querySelector('.sl-offer').textContent));
   assert.match(await page.$eval('[data-rate-cta]', a => a.getAttribute('href')), /^\/projetos-prontos\//);
   assert.equal(await shown('[data-hero-simulator]'), true);
   assert.equal(await shown('[data-hero-form]'), false);
@@ -123,11 +123,11 @@ try {
   // The calculator answers as the visitor types, and says what is out of range.
   page = await open('');
   const total = () => page.$eval('[data-calc-total]', node => node.textContent.replace(/\s/g, ' '));
-  assert.equal(await total(), 'R$ 2.080,13');
+  assert.equal(await total(), 'R$ 1.254,00');
   await page.$eval('#calc-area', node => { node.value = ''; });
   await page.type('#calc-area', '200');
   await page.select('#calc-days', '15');
-  assert.equal(await total(), 'R$ 4.515,00');
+  assert.equal(await total(), 'R$ 1.697,27');
   await page.type('#calc-area', '0');
   assert.equal(await total(), 'Informe uma área de 50 a 1.000 m².');
   assert.equal(await page.$eval('#calc-area', node => node.getAttribute('aria-invalid')), 'true');

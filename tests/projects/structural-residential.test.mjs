@@ -71,15 +71,15 @@ test('the brief skips empty answers and stays within the server limit', () => {
 
 test('the calculator repeats the checkout price for every area and deadline', () => {
   const { pricing } = JSON.parse(fs.readFileSync('data/projects-ready/service-offer.v1.json', 'utf8'));
-  const { rateCents, minCents } = pricing.disciplines.find(d => d.id === 'estrutura');
-  const own = { rateCents, minCents, areaMin: pricing.areaMin, areaMax: pricing.areaMax };
-  for (const areaM2 of [50, 99.99, 100, 100.01, 137.35, 150, 333.33, 1000]) {
+  const { rateCents, minCents, caps, deadlineReferenceDays: referenceDays } = pricing.disciplines.find(d => d.id === 'estrutura');
+  const own = { rateCents, minCents, caps, referenceDays, areaMin: pricing.areaMin, areaMax: pricing.areaMax };
+  for (const areaM2 of [50, 99.99, 100, 100.01, 137.35, 150, 180, 200, 200.01, 333.33, 1000]) {
     for (let days = pricing.deadlineMin; days <= pricing.deadlineMax; days += 1) {
       const checkout = estimateProject(pricing, { areaM2, deadlineDays: days, disciplines: ['estrutura'] }).amountCents;
       assert.equal(structuralPriceCents(own, String(areaM2).replace('.', ','), days), checkout, `${areaM2} m² ${days}`);
     }
   }
   assert.equal(structuralPriceCents(own, '1.000', 90), structuralPriceCents(own, '1000,00', 90));
-  assert.equal(structuralPriceCents(own, '1.000,00', 90), 1290000);
+  assert.equal(structuralPriceCents(own, '1.000,00', 90), 836000);
   for (const area of ['', '49,99', '1000,01', '1.500', '1.00', '0.500', 'abc', '150 m²', '-80']) assert.equal(structuralPriceCents(own, area, 90), null, area);
 });

@@ -36,3 +36,8 @@
 .vc-order dd{margin:0;overflow-wrap:anywhere}
 .vc-text{min-height:44px;padding:.5rem;border:0;background:none;font:inherit;color:#061a33;text-decoration:underline;cursor:pointer}
 @media (min-width:40rem){.vc-options,.vc-grid{grid-template-columns:1fr 1fr}.vc-wide{grid-column:1/-1}#vc-pay{width:auto}}
+.vc-coverage{max-width:46rem;margin-top:1.5rem;padding:1rem 1.1rem;border:1px solid #c5ced8;border-left:4px solid #2d6f2d;background:#fff;scroll-margin-top:5rem}
+.vc-coverage h3{margin:0 0 .5rem;font-size:1.25rem}
+.vc-coverage ul{margin:.5rem 0;padding-left:1.1rem}
+.vc-coverage li{margin:.3rem 0}
+.vc-coverage p:last-child{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-bottom:0}

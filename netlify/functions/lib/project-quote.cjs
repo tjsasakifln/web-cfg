@@ -4,7 +4,7 @@
 // The visitor sends only the selection (area, floors, disciplines, deadline).
 // Every amount is computed here from data/projects-ready/service-offer.v1.json;
 // a price, total or label sent by a browser is never read.
-const { readOffer, quote } = require('../../../runtime/project-commerce/service-policy.cjs');
+const { readOffer, quote, firstContractActive } = require('../../../runtime/project-commerce/service-policy.cjs');
 
 const FAMILIES = new Set(['ready_projects', 'structural-residential']);
 const DISCIPLINES = ['arquitetura', 'estrutura', 'eletrica', 'hidrossanitario'];
@@ -76,7 +76,7 @@ function normalizeProjectSelection(data) {
 }
 
 /** Pure: same selection and offer, same result. */
-function buildProjectQuote(selection, offer = readOffer()) {
+function buildProjectQuote(selection, offer = readOffer(), now = Date.now()) {
   if (!selection || selection.not_a_house_project) return null;
   const p = offer.pricing;
   const reasons = [];
@@ -109,9 +109,11 @@ function buildProjectQuote(selection, offer = readOffer()) {
     floors: selection.floors === '2' ? 2 : 1, buildingType: 'new-residential', terrain: 'flat-or-gentle' };
   if (!reasons.length) {
     let result = null;
-    if (selection.model_id) { try { result = quote({ ...input, modelId: selection.model_id }, offer); } catch { /* ordinary custom project */ } }
-    result ||= quote(input, offer);
-    return { ...base, kind: 'table', reasons: ['prefers_contact'], model_id: result.modelId || null, ...priced(result) };
+    if (selection.model_id) { try { result = quote({ ...input, modelId: selection.model_id }, offer, now); } catch { /* ordinary custom project */ } }
+    result ||= quote(input, offer, now);
+    const first = quote({ ...input, ...(result.modelId ? { modelId: result.modelId } : {}), firstContract: true }, offer, now);
+    return { ...base, kind: 'table', reasons: ['prefers_contact'], model_id: result.modelId || null, ...priced(result),
+      first_contract_cents: first.firstContract && first.amountCents < result.amountCents ? first.amountCents : null };
   }
   // Reference: the same formula for a new conventional house on easy terrain
   // with the informed area. The minimum of each discipline already covers
@@ -119,6 +121,7 @@ function buildProjectQuote(selection, offer = readOffer()) {
   return { ...base, kind: 'reference', reasons, ...priced(quote(input, wide)) };
 }
 
+const lastDay = pricing => pricing.firstContract.lastDay.split('-').reverse().join('/');
 const titles = (q, offer) => offer.pricing.disciplines.filter(d => q.disciplines.includes(d.id)).map(d => d.title);
 
 function checkoutUrl(q) {
@@ -137,6 +140,7 @@ function teamQuoteLines(record, offer = readOffer()) {
   const reply = `Olá! Aqui é da CONFENGE, sobre o seu pedido ${record.lead_id}.${price} Posso tirar suas dúvidas por aqui?`;
   return [
     `${head}: ${q.amount_cents === null ? 'sem total, faltam dados' : money(q.amount_cents)}`,
+    ...(q.first_contract_cents ? [`Com a oferta de primeira contratação: ${money(q.first_contract_cents)}`] : []),
     `Área construída: ${q.area_m2 === null ? 'não informada' : `${number(q.area_m2)} m²`}`,
     `Disciplinas: ${q.amount_cents === null && q.items.length ? 'a definir. Valores para a área: ' : ''}${q.items.length ? q.items.map(i => `${i.title} ${money(i.amount_cents)}`).join('; ') : titles(q, offer).join('; ') || 'a definir'}`,
     `Prazo: ${q.deadline_days} dias${q.deadline_assumed ? ' (não informado; usado o prazo padrão)' : ''}`,
@@ -176,7 +180,8 @@ function composeCustomerQuote(record, offer = readOffer()) {
   const byKind = {
     table: {
       subject: `Preço do seu projeto: ${money(q.amount_cents ?? 0)}`,
-      open: [`O seu projeto custa ${money(q.amount_cents ?? 0)}.`, '', ...selection, ...parts],
+      open: [`O seu projeto custa ${money(q.amount_cents ?? 0)}.`, '', ...selection, ...parts,
+        ...(q.first_contract_cents ? ['', `Na sua primeira contratação de projetos complementares, o total fica em ${money(q.first_contract_cents)}. A oferta vale até ${lastDay(p)}, uma vez por CPF ou CNPJ.`] : [])],
       next: ['Para contratar com esses dados já preenchidos:', checkoutUrl(q), '', `Prefere conversar antes? Chame no WhatsApp: ${whatsapp}`],
     },
     reference: {
@@ -193,8 +198,9 @@ function composeCustomerQuote(record, offer = readOffer()) {
       open: ['Recebemos o seu pedido. Para calcular o total, falta confirmar:', ...missing,
         ...(q.area_m2 > REFERENCE_AREA_MAX ? ['• o porte da obra, que pede proposta própria'] : []), '',
         ...(q.items.length ? [`Referência da tabela para ${number(q.area_m2)} m², no prazo de ${q.deadline_days} dias:`,
-          ...q.items.map(i => `• ${i.title}: ${money(i.amount_cents)}`)] : [`Valores da tabela, no prazo de ${p.deadlineMax} dias:`,
-        ...p.disciplines.map(d => `• ${d.title}: ${money(d.rateCents)} por m², mínimo de ${money(d.minCents)}`)])],
+          ...q.items.map(i => `• ${i.title}: ${money(i.amount_cents)}`)] : ['Valores da tabela:',
+        ...p.disciplines.map(d => `• ${d.title}: ${money(d.rateCents)} por m², mínimo de ${money(d.minCents)}, ${d.deadlineReferenceDays ? `de ${d.deadlineReferenceDays} a` : 'em'} ${p.deadlineMax} dias`),
+        ...(firstContractActive(offer) ? ['', `Na primeira contratação de projetos complementares, o desconto é de 10% com uma disciplina, 30% com duas e 50% com três, até ${lastDay(p)}.`] : [])])],
       next: [`Calcule o total na hora: ${simulator}`, '', `Ou envie os dados pelo WhatsApp: ${whatsapp}`],
     },
   };

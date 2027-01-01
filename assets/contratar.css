@@ -57,6 +57,8 @@
 .svc-open__copy:has(.ct-fast) .measure{font-size:1rem;line-height:1.45;margin-block:.5rem}
 .ct-fast a:not(.button){color:#061a33;font-weight:700;text-decoration:underline}
 .ct-hero .offer-substance{margin:.75rem 0 0}
+.ct-other{margin:.3rem 0 .75rem;font-size:.95rem;line-height:1.45;color:#3a4a5c}
+.ct-other a{color:#061a33;text-decoration:underline}
 .ct-band{background:#f3f9f1;border-block:1px solid #c9dcc4;padding:1.25rem 0}
 .ct-band h2{font-size:1.25rem;margin:0 0 .75rem}
 .ct-band ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}

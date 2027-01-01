@@ -15,27 +15,45 @@ export function planModel(pricing, selection) {
   return model && model.areaM2 === selection.areaM2 && model.floors === selection.floors ? model : null;
 }
 
-export function estimateProject(pricing, selection) {
+const COMPLEMENTARY = ['estrutura', 'eletrica', 'hidrossanitario'];
+
+/** The offer covers the whole last day in São Paulo. The server clock decides the charge. */
+export const firstContractActive = (pricing, now = Date.now()) => Boolean(pricing?.firstContract) && now < Date.parse(pricing.firstContract.endsAt);
+
+/** Discount rounded to the nearest cent, half a cent in favour of the customer. */
+const discountOf = (cents, percent) => Math.floor((cents * percent + 50) / 100);
+
+export function estimateProject(pricing, selection, now = Date.now()) {
   const area = Math.round(selection.areaM2 * 100);
   const days = selection.deadlineDays;
   if (!Number.isSafeInteger(area) || Math.abs(selection.areaM2 * 100 - area) > 0.000001 || area < pricing.areaMin * 100 || area > pricing.areaMax * 100 ||
       !Number.isInteger(days) || days < pricing.deadlineMin || days > pricing.deadlineMax) return null;
   const model = planModel(pricing, selection);
   if (selection.modelId && !model) return null;
+  const count = selection.disciplines.filter(id => COMPLEMENTARY.includes(id)).length;
+  const firstContract = selection.firstContract === true && count > 0 && firstContractActive(pricing, now);
+  const firstPercent = firstContract ? pricing.firstContract.percentByCount[count - 1] : 0;
+  const modelPercent = model ? pricing.planModels.discountPercent : 0;
   const items = pricing.disciplines.filter(d => selection.disciplines.includes(d.id)).map(d => {
-    const baseAmountCents = Math.max(d.minCents, Math.floor((area * d.rateCents + 50) / 100));
-    const listAmountCents = Math.floor((baseAmountCents * (85 * days + 1350) + 50 * days) / (100 * days));
-    if (!model) return { id: d.id, title: d.title, baseAmountCents, amountCents: listAmountCents };
-    const off = 100 - pricing.planModels.discountPercent;
-    return { id: d.id, title: d.title, baseAmountCents, listAmountCents, amountCents: Math.floor((listAmountCents * off + 50) / 100) };
+    const band = (d.caps || []).find(c => area > c.aboveM2 * 100 && area <= c.upToM2 * 100);
+    const metered = Math.max(d.minCents, Math.floor((area * d.rateCents + 50) / 100));
+    const baseAmountCents = band ? Math.min(metered, band.maxCents) : metered;
+    const ref = d.deadlineReferenceDays;
+    const [up, down] = ref ? days >= ref ? [1, 1] : [(85 * days + 1350) * ref, days * (85 * ref + 1350)] : [85 * days + 1350, 100 * days];
+    const listAmountCents = Math.floor((2 * baseAmountCents * up + down) / (2 * down));
+    const offered = COMPLEMENTARY.includes(d.id) ? firstPercent : 0;
+    const discountPercent = Math.max(offered, modelPercent);
+    if (!discountPercent) return { id: d.id, title: d.title, baseAmountCents, amountCents: listAmountCents };
+    return { id: d.id, title: d.title, baseAmountCents, listAmountCents, discountPercent,
+      discountReason: offered >= modelPercent ? 'first-contract' : 'plan-model', amountCents: listAmountCents - discountOf(listAmountCents, discountPercent) };
   });
-  return { items, amountCents: items.reduce((total, item) => total + item.amountCents, 0) };
+  return { items, firstContract, amountCents: items.reduce((total, item) => total + item.amountCents, 0) };
 }
 
 /** Same formula for areas outside the table. The server computes it again. */
 export function referenceProject(pricing, selection) {
   if (!(selection.areaM2 > 0) || selection.areaM2 > 2000) return null;
-  return estimateProject({ ...pricing, areaMin: 0, areaMax: 2000 }, { ...selection, modelId: undefined });
+  return estimateProject({ ...pricing, areaMin: 0, areaMax: 2000 }, { ...selection, modelId: undefined, firstContract: false });
 }
 
 /** What the page sends with a request: choices only, never an amount. */
@@ -137,6 +155,10 @@ function explain(error) {
   const copy = {
     OUTSIDE_SERVICE_SCOPE: 'Este caso precisa de uma proposta específica. Fale com a CONFENGE pelo formulário abaixo; nenhum pagamento foi iniciado.',
     INVALID_REQUEST: 'Confira os dados preenchidos, a área, as disciplinas e o prazo antes de continuar.',
+    DOCUMENT_INVALID: 'Confira o CPF ou CNPJ. Ele é necessário para usar a oferta de primeira contratação.',
+    DECLARATION_REQUIRED: 'Marque a declaração de primeira contratação para usar o desconto.',
+    FIRST_CONTRACT_USED: 'A oferta de primeira contratação já foi usada com este CPF ou CNPJ. O desconto foi retirado. Clique em “Atualizar resumo” para conferir o preço normal.',
+    FIRST_CONTRACT_ENDED: 'A oferta de primeira contratação terminou. O total foi atualizado para o preço normal. Revise novamente a contratação.',
     TERMS_REQUIRED: 'Leia as condições e marque os aceites antes de seguir para o pagamento.',
     QUOTE_CHANGED: 'As condições da oferta foram atualizadas. Revise novamente a contratação antes de pagar.',
     REQUEST_CONFLICT: 'Já existe uma tentativa de pedido com estes dados de acesso. Atualize sua situação ou procure o atendimento antes de iniciar outra compra.',
@@ -238,6 +260,7 @@ if (form) {
   let supportBusy = false;
   let orderSequence = 0;
 
+  let firstContractEnded = false;
   let chosenModel = '';
   let chosenModelLabel = '';
   const select = () => {
@@ -246,6 +269,7 @@ if (form) {
       disciplines: [...form.querySelectorAll('input[name="disciplines"]:checked')].map(input => input.value),
       floors: Number($('rp-floors').value), buildingType: $('rp-building-type').value, terrain: $('rp-terrain').value,
     };
+    if ($('rp-first-contract').checked && !firstContractEnded && firstContractActive(pricing) && selection.disciplines.some(id => COMPLEMENTARY.includes(id))) selection.firstContract = true;
     // Editing area or floors turns the choice into a custom project without the model discount.
     return chosenModel && planModel(pricing, { ...selection, modelId: chosenModel }) ? { ...selection, modelId: chosenModel } : selection;
   };
@@ -306,12 +330,49 @@ if (form) {
     }
   }
 
+  // Regular price, discount and total, always in this order.
+  function breakdown(items) {
+    const regular = items.reduce((total, item) => total + (item.listAmountCents || item.amountCents), 0);
+    const discount = regular - items.reduce((total, item) => total + item.amountCents, 0);
+    const first = items.filter(item => item.discountReason === 'first-contract');
+    const label = first.length && first.length === items.filter(item => item.discountPercent).length ?
+      `Desconto da primeira contratação (${first[0].discountPercent}%)` : 'Descontos';
+    return { regular, discount, label };
+  }
+
+  function renderOffer(selection, estimate) {
+    const count = selection.disciplines.filter(id => COMPLEMENTARY.includes(id)).length;
+    const active = !firstContractEnded && firstContractActive(pricing);
+    for (const node of document.querySelectorAll('[data-first-contract]')) node.hidden = !active;
+    const { regular, discount, label } = breakdown(estimate?.items || []);
+    $('rp-breakdown').hidden = !discount;
+    $('rp-regular-total').textContent = money(regular);
+    $('rp-discount-label').textContent = label;
+    $('rp-discount-total').textContent = `− ${money(discount)}`;
+    if (!active) return;
+    const percent = pricing.firstContract.percentByCount;
+    $('rp-first-contract-note').textContent = !count ? 'Inclua o projeto estrutural, elétrico ou hidrossanitário para usar a oferta.' :
+      count === percent.length ? `${percent[count - 1]}% de desconto nos três projetos complementares.` :
+        `${percent[count - 1]}% de desconto com ${count === 1 ? 'um projeto complementar' : 'dois projetos complementares'}. Com ${count === 1 ? 'dois' : 'três'}, o desconto é de ${percent[count]}%.`;
+  }
+
+  function deadlineNote(selection, estimate) {
+    if (!estimate?.items.length) return 'O total é a soma das disciplinas escolhidas.';
+    const reference = Math.max(...pricing.disciplines.map(d => d.deadlineReferenceDays || 0));
+    const architecture = selection.disciplines.includes('arquitetura');
+    const longest = architecture ? pricing.deadlineMax : reference;
+    const saving = selection.deadlineDays < longest ? estimate.amountCents - estimateProject(pricing, { ...selection, deadlineDays: longest }).amountCents : 0;
+    if (saving > 0) return `Com ${longest} dias, este projeto fica ${money(saving)} mais econômico.`;
+    return architecture ? 'Você escolheu o menor valor desta faixa de prazo.' : `De ${reference} a ${pricing.deadlineMax} dias, o preço é o mesmo.`;
+  }
+
   function renderEstimate() {
     if (!pricing) { updateActions(); return; }
     const selection = select();
     const issue = eligibility(selection);
     const needsProposal = issue?.kind === 'scope';
-    const all = estimateProject(pricing, { ...selection, disciplines: pricing.disciplines.map(d => d.id) });
+    // Each card shows the regular price: the offer depends on how many are chosen.
+    const all = estimateProject(pricing, { ...selection, firstContract: false, disciplines: pricing.disciplines.map(d => d.id) });
     const selected = estimateProject(pricing, selection);
     const reference = needsProposal && selection.disciplines.length ? referenceProject(pricing, selection) : null;
     const referenceAll = reference && referenceProject(pricing, { ...selection, disciplines: pricing.disciplines.map(d => d.id) });
@@ -330,14 +391,15 @@ if (form) {
     } else listItems($('rp-summary-items'), (reference || selected)?.items || []);
     $('rp-total').previousElementSibling.textContent = needsProposal ? 'Referência, a confirmar' : 'Total das disciplinas';
     $('rp-total').textContent = needsProposal ? reference ? money(reference.amountCents) : 'Sob proposta' : selected && selection.disciplines.length ? money(selected.amountCents) : 'Selecione seu projeto';
-    const saving = selected ? selected.amountCents - selected.items.reduce((total, item) => total + item.baseAmountCents, 0) : 0;
-    $('rp-savings').textContent = needsProposal ? reference ? 'Valor da tabela de casa nova em terreno plano, com a sua área. Não é o preço fechado: a proposta confirma o valor e o prazo do seu caso.' : 'O valor e o prazo serão definidos na proposta para o seu caso.' : saving > 0 ? `Com 90 dias, este projeto fica ${money(saving)} mais econômico.` :
-      selected?.items.length ? 'Você escolheu o menor valor desta faixa de prazo.' : 'O total é a soma das disciplinas escolhidas.';
+    renderOffer(selection, needsProposal ? null : selected);
+    $('rp-savings').textContent = needsProposal ? reference ? 'Valor da tabela de casa nova em terreno plano, com a sua área. Não é o preço fechado: a proposta confirma o valor e o prazo do seu caso.' : 'O valor e o prazo serão definidos na proposta para o seu caso.' : deadlineNote(selection, selected);
     const modelNote = $('rp-model-note');
     if (modelNote) {
       const discount = pricing.planModels?.discountPercent;
       modelNote.hidden = !selection.modelId || needsProposal;
-      modelNote.textContent = selection.modelId ? `${chosenModelLabel}: ${discount}% de desconto em cada disciplina.` : '';
+      modelNote.textContent = !selection.modelId ? '' : selected?.items.some(item => item.discountReason === 'first-contract') ?
+        `${chosenModelLabel}: em cada disciplina vale o maior desconto, o do modelo (${discount}%) ou o da primeira contratação.` :
+        `${chosenModelLabel}: ${discount}% de desconto em cada disciplina.`;
     }
     $('rp-included-note').hidden = needsProposal;
     $('rp-payment-availability').hidden = needsProposal;
@@ -369,8 +431,16 @@ if (form) {
     listItems(items, quote.items);
     const total = element('p', 'Total ', 'rp-confirmed-total');
     total.append(element('strong', money(quote.amountCents)));
+    const split = breakdown(quote.items);
+    if (split.discount) {
+      fact(facts, 'Preço normal', money(split.regular));
+      fact(facts, split.label, `− ${money(split.discount)}`);
+    }
+    $('rp-first-contract-fields').hidden = !quote.firstContract;
+    for (const id of ['rp-customer-document', 'rp-first-contract-declaration']) $(id).required = Boolean(quote.firstContract);
+    const guarantee = element('p', 'Aprove a prévia ou receba 100% de volta. Enviamos a prévia do lançamento dos projetos complementares antes do detalhamento, e você tem 3 dias úteis após recebê-la para pedir a devolução integral desses projetos.', 'rp-small');
     const note = element('p', 'Elaboração sob encomenda. Um prazo único para todas as disciplinas. Lista de insumos em até 2 dias úteis após pagamento. Com pagamento confirmado e documentos completos, o prazo começa até o terceiro dia útil; o aviso por escrito registra o início e a data final. Nos prazos de 5 a 14 dias, cada etapa leva até 1 dia útil. Inclui ART ou RRT de projeto e duas rodadas de ajustes. Sem taxas, levantamentos em campo ou aprovação administrativa.', 'rp-small');
-    container.replaceChildren(facts, items, total, note);
+    container.replaceChildren(facts, items, total, ...(quote.firstContract ? [guarantee] : []), note);
     $('rp-terms-text').textContent = config.terms.text;
     const supplier = config.supplier;
     if (supplier?.legalName && supplier?.registration) {
@@ -455,6 +525,11 @@ if (form) {
       if (currentIssue) { guideSelection(currentIssue); return; }
       const result = await api('service-quote', { method: 'POST', body: selection });
       if (sequence !== quoteSequence || JSON.stringify(selection) !== JSON.stringify(select())) return;
+      if (selection.firstContract && !result.firstContract) {
+        firstContractEnded = true;
+        renderEstimate();
+        throw requestError('FIRST_CONTRACT_ENDED');
+      }
       if (!Array.isArray(result.items) || !Number.isSafeInteger(result.amountCents) || result.amountCents <= 0 || result.currency !== 'BRL' ||
           result.items.length !== selection.disciplines.length || new Set(result.items.map(item => item.id)).size !== result.items.length ||
           result.items.some(item => !selection.disciplines.includes(item.id) || !Number.isSafeInteger(item.amountCents) || item.amountCents <= 0) ||
@@ -530,6 +605,7 @@ if (form) {
     if (order.createdAt && !Number.isNaN(new Date(order.createdAt).valueOf())) {
       fact(facts, 'Pedido registrado em', new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(order.createdAt)));
     }
+    if (order.firstContract) fact(facts, 'Garantia da prévia', 'Aprovação ou devolução integral dos projetos complementares em até 3 dias úteis após receber a prévia');
     fact(facts, 'Condições aceitas', order.termsVersion || 'Conforme pedido');
     listItems($('rp-order-items'), order.items);
     $('rp-order-next').textContent = order.status === 'paid' ?
@@ -596,7 +672,8 @@ if (form) {
         phone: $('rp-customer-phone').value.trim(), city: $('rp-customer-city').value.trim(), state: $('rp-customer-state').value,
         reference: selectedReference(), acceptedTerms: $('rp-accept-terms').checked, consent: $('rp-accept-privacy').checked,
         pricingVersion: confirmed.pricingVersion, termsVersion: confirmed.termsVersion, termsHash: confirmed.termsHash,
-        quoteHash: confirmed.quoteHash };
+        quoteHash: confirmed.quoteHash,
+        ...(confirmed.firstContract ? { document: $('rp-customer-document').value.trim(), firstContractDeclaration: $('rp-first-contract-declaration').checked } : {}) };
       if (!checkoutAttempt || checkoutAttempt.fingerprint !== JSON.stringify(base)) {
         if (checkoutAttempt && currentOrder) throw requestError('REQUEST_CONFLICT');
         // After an interrupted response, retry the same opaque request id.
@@ -619,7 +696,8 @@ if (form) {
       $('rp-accept-terms').checked = false;
     } catch (error) {
       observeFailure(error);
-      const rejectedBeforeCreation = ['INVALID_REQUEST', 'INVALID_CONTENT_TYPE', 'TERMS_REQUIRED', 'OUTSIDE_SERVICE_SCOPE', 'QUOTE_CHANGED'].includes(error.code);
+      const rejectedBeforeCreation = ['INVALID_REQUEST', 'INVALID_CONTENT_TYPE', 'TERMS_REQUIRED', 'OUTSIDE_SERVICE_SCOPE', 'QUOTE_CHANGED',
+        'DOCUMENT_INVALID', 'DECLARATION_REQUIRED', 'FIRST_CONTRACT_USED'].includes(error.code);
       if (checkoutAttempt && rejectedBeforeCreation && !checkoutAttempt.uncertain) {
         // An initial definitive validation refusal did not create an order.
         // Keep the credential after any earlier uncertain response, however.
@@ -637,6 +715,8 @@ if (form) {
         $('rp-order-download').disabled = false;
       }
       if (error.code === 'QUOTE_CHANGED') { invalidate(); await loadConfig(); }
+      if (error.code === 'FIRST_CONTRACT_USED') { $('rp-first-contract').checked = false; invalidate(); }
+      if (error.code === 'DOCUMENT_INVALID') $('rp-customer-document').focus();
       message($('rp-checkout-message'), explain(error));
     } finally { busy = false; $('rp-pay-button').textContent = 'Criar pedido para pagar'; updateActions(); }
   }
@@ -733,6 +813,7 @@ if (form) {
     observeStep('started');
     invalidate();
   });
+  $('rp-first-contract').addEventListener('change', () => { observeStep('started'); invalidate(); });
   $('rp-review-button').addEventListener('click', review);
   $('rp-order-pay').addEventListener('click', () => observeStep('payment_opened'));
   $('rp-print-summary').addEventListener('click', () => printSummary('review'));
@@ -769,6 +850,13 @@ if (form) {
   form.addEventListener('submit', checkout);
   if (pricing) {
     const given = selectionFromUrl(location.search, pricing);
+    // Service pages link to an anchor of the calculator, never to a parameterized URL.
+    const anchored = { 'rp-complementares': COMPLEMENTARY, 'rp-instalacoes': ['eletrica', 'hidrossanitario'],
+      ...Object.fromEntries(pricing.disciplines.map(d => [`rp-${d.id}`, [d.id]])) }[location.hash.slice(1)];
+    if (anchored) {
+      given.disciplines = anchored;
+      $('monte-seu-projeto').scrollIntoView();
+    }
     if (given.area) $('rp-area').value = given.area;
     if (given.days) $('rp-deadline').value = given.days;
     if (given.floors) $('rp-floors').value = given.floors;

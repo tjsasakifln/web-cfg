@@ -162,7 +162,7 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
       if (q.op === 'service-quote') {
         throttle(event, 'quote');
         check(Object.keys(input).every(k => policy.SELECTION_KEYS.includes(k)), 'INVALID_REQUEST', 400);
-        return reply(200, policy.quote(input, offer));
+        return reply(200, policy.quote(input, offer, clock()));
       }
       const dep = dependencies(cfg);
       const ip = throttle(event, 'checkout');
@@ -173,11 +173,17 @@ function createServiceHttp({ env = process.env, config: injected, offerLoader = 
         if (existing) return reply(existing.status === 'creating' ? 202 : 200, publicServiceOrder(existing));
         check(cfg.purchasesEnabled, 'PURCHASES_PAUSED', 503);
         check(safeText(offer.supplier.address, 20, 500), 'PAYMENT_UNAVAILABLE', 503);
-        const selection = policy.quote(normalized.input, offer);
+        const selection = policy.quote(normalized.input, offer, clock());
         check(normalized.input.pricingVersion === selection.pricingVersion &&
           normalized.input.termsVersion === selection.termsVersion && normalized.input.termsHash === selection.termsHash &&
           normalized.input.quoteHash === selection.quoteHash,
         'QUOTE_CHANGED', 409);
+        // The first-contract price needs the document that is used only once and
+        // the buyer's own statement; neither is asked for at the regular price.
+        if (selection.firstContract) {
+          check(normalized.input.document, 'DOCUMENT_INVALID', 422);
+          check(normalized.input.firstContractDeclaration === true, 'DECLARATION_REQUIRED', 422);
+        }
         if (selection.mode !== 'request') await dep.provider.verifySellerEnvironment();
         const sold = policy.snapshot ? policy.snapshot(selection, offer) : offer;
         const { created, order } = dep.ledger.start({ ...normalized, quote: selection, offer: sold, ip, product: productName });
