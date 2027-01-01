@@ -237,9 +237,14 @@ def identity_findings(
     return findings
 
 
+OPAQUE_TOKEN_RE = re.compile(r"<span data-opaque-token[^>]*>([^<]*)</span>", re.I)
+
+
 def normalize_text(value: str) -> str:
     parser = _VisibleTextParser()
-    parser.feed(value or "")
+    # The build wraps long codes for line breaking. The wrapper is not a word
+    # boundary: "1753/2026-Plenário," stays one piece of text.
+    parser.feed(OPAQUE_TOKEN_RE.sub(r"\1", value or ""))
     parser.close()
     return re.sub(r"\s+", " ", html_lib.unescape(" ".join(parser.parts))).strip()
 

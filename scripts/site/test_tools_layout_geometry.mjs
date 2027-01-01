@@ -119,7 +119,6 @@ const expectedRoutePaths = ROUTES.map(({ path }) => path).sort();
 // runtime entry points stay audited in Chrome and in the artifact manifest, but
 // must not enter the XML sitemap before an explicit SEO release.
 const intentionallyNoindexRoutes = [
-  { path: "/ferramentas/analises-de-obra/", canonical: "/ferramentas/analises-de-obra/" },
   { path: "/ferramentas/diagrama-fluxo-de-obra/runtime/", canonical: "/ferramentas/diagrama-fluxo-de-obra/" },
   { path: "/ferramentas/geoportal/runtime/", canonical: "/ferramentas/geoportal/" },
   { path: "/ferramentas/geoportal/runtime/views/both/", canonical: "/ferramentas/geoportal/" },

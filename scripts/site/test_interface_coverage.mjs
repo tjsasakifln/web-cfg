@@ -143,12 +143,16 @@ const workbenchRoute = "/ferramentas/analises-de-obra/";
 const workbenchFamily = coverage.lighthouse.families.find((entry) => entry.id === "analises-de-obra-workbench");
 assert.equal(workbenchFamily?.lighthouse_representative, workbenchRoute);
 assert.equal(workbenchFamily?.seo_exempt, false, "noindex must not disable the entire SEO score");
-assert.equal(workbenchFamily?.seo_only_exempt, true, "only local crawlability is inapplicable to the execution workspace");
-assert(isNoindex(readFileSync(routeToFile(ROOT, workbenchRoute), "utf8")));
+assert.equal(workbenchFamily?.seo_only_exempt, false, "an indexable workspace keeps every SEO check");
+assert(!isNoindex(readFileSync(routeToFile(ROOT, workbenchRoute), "utf8")));
 assert(coverage.lighthouse.pages.includes(workbenchRoute), "the new analysis workspace must be measured in Lighthouse");
-// 2026-12-30: the hiring pages are noindex by design. They stay measured, and
-// only crawlability is left out of their score.
-const hiringRoutes = ["/contratar/visita-tecnica-condominio/", "/contratar/decisao/"];
+// 2026-12-31: the hiring pages are open to search. Only the internal reply page
+// stays noindex; it is measured, with crawlability left out of its score.
+const offerRoute = "/contratar/visita-tecnica-condominio/";
+assert(!isNoindex(readFileSync(routeToFile(ROOT, offerRoute), "utf8")));
+assert.equal(coverage.lighthouse.families.find((entry) => entry.lighthouse_representative === offerRoute)?.seo_only_exempt, false);
+assert(coverage.lighthouse.pages.includes(offerRoute));
+const hiringRoutes = ["/contratar/decisao/"];
 for (const route of hiringRoutes) {
   const family = coverage.lighthouse.families.find((entry) => entry.lighthouse_representative === route);
   assert.equal(family?.seo_exempt, false, `noindex must not disable the entire SEO score: ${route}`);
@@ -163,9 +167,9 @@ assert.equal(runtimeWorkbenchFamily?.seo_exempt, false, "the noindex runtime mus
 assert.equal(runtimeWorkbenchFamily?.seo_only_exempt, true, "only crawlability is inapplicable to the local runtime");
 assert(isNoindex(readFileSync(routeToFile(ROOT, runtimeWorkbenchRoute), "utf8")));
 assert(coverage.lighthouse.pages.includes(runtimeWorkbenchRoute), "the runtime wrapper must be measured in Lighthouse");
-assert.deepEqual(new Set(coverage.lighthouse.seo_only_exempt_pages), new Set([newsRoute, workbenchRoute, runtimeWorkbenchRoute, ...hiringRoutes]));
+assert.deepEqual(new Set(coverage.lighthouse.seo_only_exempt_pages), new Set([newsRoute, runtimeWorkbenchRoute, ...hiringRoutes]));
 const localSeoOnly = localArtifactSeoOnlyExemptPages(coverage);
-assert.deepEqual(new Set(localSeoOnly), new Set([newsRoute, workbenchRoute, runtimeWorkbenchRoute, ...hiringRoutes]));
+assert.deepEqual(new Set(localSeoOnly), new Set([newsRoute, runtimeWorkbenchRoute, ...hiringRoutes]));
 for (const origin of ["https://confenge.com.br", "http://127.0.0.1:8766"]) {
   assert.deepEqual([...localArtifactSeoOnlyExemptPages(coverage, origin)], [], "an explicit origin needs its own state evidence");
 }

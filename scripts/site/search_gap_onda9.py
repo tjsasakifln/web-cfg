@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
+from pathlib import Path
 
 from build_sample_valuation_report import CHECKOUT, PAGES, brl, compute, report_html
 from search_gap_common import cta, valuation_purchase_link
@@ -14,6 +17,19 @@ SPU = "https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao/avaliacao-de
 ART = "https://www.confea.org.br/servicos-prestados/anotacao-de-responsabilidade-tecnica-art"
 SAMPLE_PDF = "/assets/avaliacao-imobiliaria/laudo-de-avaliacao-exemplo-ficticio.pdf"
 SAMPLE = compute()
+SITE = Path(__file__).resolve().parents[2]
+
+
+def versioned(markup: str) -> str:
+    """The CDN keeps a file for hours, a missing one included. The address of the
+    example PDF and photos changes with their bytes, so a new one shows at once."""
+    return re.sub(
+        r'"(/assets/avaliacao-imobiliaria/laudo-(?:de-avaliacao-exemplo-ficticio\.pdf|exemplo-foto-[a-z]+\.jpg))"',
+        lambda m: f'"{m[1]}?v={hashlib.sha256((SITE / m[1][1:]).read_bytes()).hexdigest()[:8]}"',
+        markup,
+    )
+
+
 STANDARD = json.loads(CHECKOUT.read_text(encoding="utf-8"))["options"][0]
 
 
@@ -60,7 +76,7 @@ GUIDES = [
         "image_alt": "CONFENGE, guia do laudo de avaliação de imóveis urbanos",
         "search": "modelo laudo avaliação imóvel urbano word pdf exemplo documentos vistoria método art laudo técnico inventário financiamento",
         "toc": [("laudo-completo", "Laudo completo"), ("modelo", "Roteiro para o seu caso"), ("conclusao", "Como ler a conclusão"), ("documentos", "Documentos"), ("art", "Como conferir a ART"), ("finalidade", "Inventário e financiamento")],
-        "body": f"""
+        "body": versioned(f"""
 <section id="laudo-completo">
 <h2>Laudo de avaliação completo, com dados fictícios</h2>
 <p><strong>{SAMPLE["data"]["notice"]}.</strong> {SAMPLE["data"]["about"]} Sem assinatura, registro ou ART. Não use como laudo.</p>
@@ -117,7 +133,7 @@ GUIDES = [
 <p><strong>Financiamento e garantia.</strong> Pergunte ao banco se ele recebe laudo particular ou faz a própria avaliação. Na CAIXA, por exemplo, a avaliação do imóvel integra o processo de financiamento habitacional. <a href="https://www.caixa.gov.br/Downloads/habitacao-documentos-gerais/passos_indexadores_amortizacao.pdf">Etapas do financiamento da CAIXA</a>.</p>
 <p>Se a dúvida é qual documento pedir, veja a diferença entre <a href="/conteudos/ptam-ou-laudo-de-avaliacao/">PTAM e laudo de avaliação</a>.</p>
 </section>
-""",
+"""),
         "tools": "",
         "decision": decision("modelo-laudo", MODEL),
         "aside": [(SALE, "Como avaliar um imóvel para venda"), (SERVICE, "Avaliação de imóveis urbanos com laudo e ART")],
