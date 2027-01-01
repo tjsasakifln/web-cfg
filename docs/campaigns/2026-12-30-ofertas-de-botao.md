@@ -47,3 +47,14 @@ Reversão: voltar o valor padrão de `robots` em `_document` (`scripts/site/butt
 ## Reversão
 
 Reverter o commit. Pedidos já registrados continuam consultáveis, porque cada um guarda condições, preço e escopo próprios. Para parar só a venda, o interruptor de compras do Mercado Pago já existente mostra o contato no lugar do pagamento.
+
+## Atraso e correção de erro (01/01/2027)
+
+Decisão EXECUTE_NOW do fundador em 01/01/2027, para os 20 serviços de
+`/contratar/`: devolução de 10% do preço do serviço quando a entrega atrasa por
+causa da CONFENGE e correção de erro sem custo, sem limite de rodadas. Fonte
+única: `commitments` em `data/commercial/button-offers.v1.json`. O laudo de
+avaliação de imóvel e os projetos residenciais por m² não entram. Custo só
+existe quando há atraso ou erro; a margem por serviço não foi medida. Para
+reverter, retirar o bloco e publicar nova versão do catálogo: os pedidos já
+feitos mantêm a condição aceita.

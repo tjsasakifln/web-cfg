@@ -1,6 +1,6 @@
 {
   "schema": "confenge.button-offers/1",
-  "version": "2026-12-30-v1",
+  "version": "2027-01-01-v1",
   "currency": "BRL",
   "authorization": {
     "state": "EXECUTE_NOW",
@@ -11,6 +11,14 @@
     "marginValidated": false
   },
   "responseBusinessDays": 1,
+  "commitments": {
+    "authorization": "Decisão do fundador de 01/01/2027: devolução de 10% por atraso da CONFENGE e correção de erro sem custo, nos serviços de /contratar/.",
+    "lateRefundPercent": 10,
+    "lateTitle": "Atraso nosso: 10% de volta.",
+    "lateText": "Se a entrega passar do prazo por nossa causa, devolvemos 10% do preço do serviço.",
+    "errorTitle": "Erro nosso: correção sem custo.",
+    "errorText": "Corrigimos quantas vezes for preciso."
+  },
   "supplier": {
     "legalName": "Confenge Serviços de Desenhos Técnicos Ltda",
     "registration": "52.407.089/0001-09",

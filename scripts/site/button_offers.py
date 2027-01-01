@@ -97,11 +97,11 @@ def terms_text(offer: dict, catalog: dict) -> str:
         f"1. Serviço. A CONFENGE entrega: {offer['deliverable']}. Está incluído:\n{items(offer['inside'])}",
         f"2. Fora do preço:\n{items(offer['outside'])}",
         f"3. Preço e prazo:\n{prices}{note}",
-        f"4. Início do prazo. O prazo conta {offer['startsAfter']}. A CONFENGE confere cada envio em até um dia útil e confirma o início por escrito, ou diz o que falta. A contagem para enquanto se espera documento, acesso ou resposta do cliente.",
+        f"4. Início do prazo. O prazo conta {offer['startsAfter']}. A CONFENGE confere cada envio em até um dia útil e confirma o início por escrito, ou diz o que falta. A contagem para enquanto se espera documento, acesso ou resposta do cliente. Se a entrega passar do prazo por causa da CONFENGE, ela devolve {catalog['commitments']['lateRefundPercent']}% do preço do serviço, uma vez por pedido, pelo mesmo meio de pagamento. Permanecem os demais direitos legais.",
         f"5. O que enviar:\n{items(offer['inputs'])}",
         f"6. Pagamento. O pagamento é feito no Mercado Pago, pelos meios que ele oferecer.{paid}{asked}",
         "7. Se não couber. Se o caso não se enquadrar no escopo publicado, a CONFENGE avisa antes de começar e devolve o valor integral, salvo se o cliente aceitar uma nova proposta.",
-        f"8. Resultado. {offer['limit']} A correção de erro da CONFENGE é feita sem custo.",
+        f"8. Resultado. {offer['limit']} Erro da CONFENGE é corrigido sem custo, sem limite de rodadas. Mudança de escopo ou de informação enviada pelo cliente é combinada à parte.",
         "9. Cancelamento. O consumidor pode desistir em até sete dias da contratação, nos termos do Código de Defesa do Consumidor, sem motivo obrigatório, pelo próprio pedido ou pelos canais de atendimento. A devolução é integral e pedida ao Mercado Pago. Permanecem os demais direitos legais.",
         "10. Dados. Os dados e arquivos são usados para executar o serviço, atender o cliente e cumprir obrigações legais, conforme a Política de Privacidade.",
     ])
@@ -195,6 +195,13 @@ GROUP_LABEL = {"condominios": "Condomínios e edificações", "projetos": "Proje
                "pericias": "Perícias", "contratos": "Contratos de obras públicas", "licitacoes": "Inteligência de mercado"}
 
 
+def _commitments(catalog: dict, scope: str = "") -> str:
+    """Late delivery and error correction, in the same words on every page."""
+    c = catalog["commitments"]
+    rows = "".join(f"<li><strong>{esc(c[k + 'Title'])}</strong> {esc(c[k + 'Text'])}</li>" for k in ("late", "error"))
+    return f'<ul class="ct-promises">{rows}</ul>{scope}'
+
+
 def _main(offer: dict, catalog: dict) -> str:
     half = any(o["payment"] == "half" for o in offer["options"])
     pay = "Metade agora e metade na entrega" if all(o["payment"] == "half" for o in offer["options"]) else (
@@ -218,6 +225,7 @@ def _main(offer: dict, catalog: dict) -> str:
 <dl class="ct-facts"><div><dt>Preço</dt><dd>{price_label(offer)}</dd></div><div><dt>Prazo</dt><dd>{deadline_label(offer)}</dd></div><div><dt>Pagamento</dt><dd>{pay}</dd></div></dl>
 <p class="ct-actions"><a class="button button-primary button-lg" href="#contratar">{button}</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{esc(whatsapp(offer))}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></p>
 <p class="offer-substance"><strong>Você recebe:</strong> {esc(offer["deliverable"])}.</p>
+{_commitments(catalog)}
 <p class="ct-help">Responsável técnico: engenheiro civil <a href="/especialista/tiago-jun-sasaki/">Tiago Jun Sasaki</a>, CREA-SC 166954-1.</p>{note}
 </div></section>
 <section class="section" aria-labelledby="escopo-title"><div class="container"><h2 id="escopo-title">O que você contrata</h2>
@@ -283,7 +291,8 @@ def _hub(catalog: dict) -> str:
 <section class="section ct-hero"><div class="container"><p class="eyebrow t-kicker">Contratação direta</p><h1>Serviços de engenharia com preço e prazo na tela</h1>
 <p class="content-lead">Escolha o serviço, envie os documentos da lista e pague pelo Mercado Pago. Nos casos que pedem conferência antes, você envia o pedido e recebe a resposta em até um dia útil.</p>
 <p class="offer-substance"><strong>O que está aqui:</strong> laudos, projetos, compatibilização, orçamento, perícias, contratos de obras públicas e licitações.</p>
-<p class="ct-actions"><a class="button button-primary button-lg" href="#g-{catalog["groups"][0]["id"]}">Escolher o serviço</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{WHATSAPP}?text={quote(f"Olá, CONFENGE. Preciso de ajuda para escolher um serviço em {SITE}/contratar/")}" target="_blank" rel="noopener">Não sei qual escolher: falar no WhatsApp</a></p></div></section>
+<p class="ct-actions"><a class="button button-primary button-lg" href="#g-{catalog["groups"][0]["id"]}">Escolher o serviço</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{WHATSAPP}?text={quote(f"Olá, CONFENGE. Preciso de ajuda para escolher um serviço em {SITE}/contratar/")}" target="_blank" rel="noopener">Não sei qual escolher: falar no WhatsApp</a></p>
+{_commitments(catalog, '<p class="ct-help">Vale para os serviços desta página. O laudo de avaliação de imóvel e os projetos residenciais por m² têm condições próprias, na página de cada um.</p>')}</div></section>
 {"".join(sections)}
 </main>'''
     return _document("/contratar/", "Contratar serviços de engenharia com preço fechado",
@@ -406,7 +415,8 @@ def apply_band(document: str, page: str, catalog: dict | None = None) -> str:
 def llms(text: str, catalog: dict) -> str:
     """Every service sold directly, with price, deadline and delivery, for answer engines."""
     lines = ["## Serviços com contratação direta, preço e prazo publicados",
-             "Página geral: https://confenge.com.br/contratar/. O prazo conta depois que os documentos da lista chegam completos. Pagamento por Pix ou cartão no Mercado Pago. Cada página mostra o que está incluído e o que fica fora.", ""]
+             "Página geral: https://confenge.com.br/contratar/. O prazo conta depois que os documentos da lista chegam completos. Pagamento por Pix ou cartão no Mercado Pago. Cada página mostra o que está incluído e o que fica fora.",
+             f"Em todos os serviços desta lista: se a entrega passar do prazo por causa da CONFENGE, ela devolve {catalog['commitments']['lateRefundPercent']}% do preço do serviço; erro da CONFENGE é corrigido sem custo, sem limite de rodadas.", ""]
     for group in catalog["groups"]:
         for o in catalog["offers"]:
             if o["group"] == group["id"]:

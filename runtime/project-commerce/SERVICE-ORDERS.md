@@ -216,6 +216,13 @@ para suspender a conciliação. A equipe comercial confere pedidos recebidos,
 decide enquadramento, comunica documentação e início de prazo e realiza
 cancelamentos e estornos cabíveis no provedor, acompanhando sua conciliação.
 
+Nos serviços de `/contratar/`, desde 01/01/2027, atraso causado pela CONFENGE
+gera devolução de 10% do preço do serviço, uma vez por pedido. O prazo conta
+conforme a cláusula 4, com as pausas por espera do cliente. A equipe compara a
+data do início confirmado por escrito com a da entrega e faz a devolução parcial
+no Mercado Pago. O site não calcula nem dispara essa devolução. Pedidos
+anteriores mantêm as condições aceitas na contratação.
+
 ## Verificação
 
 ```sh

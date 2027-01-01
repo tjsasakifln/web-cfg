@@ -192,6 +192,21 @@ test('the page shows the terms, prices, documents and mode that the server uses'
   }
 });
 
+test('late delivery and error correction are the same on the page, in the terms and for answer engines', () => {
+  const root = path.resolve(__dirname, '../..');
+  const c = catalog.commitments;
+  assert.equal(c.lateRefundPercent, 10);
+  assert(c.lateTitle.includes('10%') && c.lateText.includes('10%'));
+  const list = `<ul class="ct-promises"><li><strong>${c.lateTitle}</strong> ${c.lateText}</li><li><strong>${c.errorTitle}</strong> ${c.errorText}</li></ul>`;
+  for (const file of ['contratar', ...catalog.offers.map(o => `contratar/${o.id}`)]) assert(fs.readFileSync(path.join(root, file, 'index.html'), 'utf8').includes(list), file);
+  for (const o of catalog.offers) {
+    const terms = policy.termsText(o, catalog);
+    assert.match(terms, /passar do prazo por causa da CONFENGE, ela devolve 10% do preço do serviço, uma vez por pedido/);
+    assert.match(terms, /Erro da CONFENGE é corrigido sem custo, sem limite de rodadas/);
+  }
+  assert.match(fs.readFileSync(path.join(root, 'llms.txt'), 'utf8'), /por causa da CONFENGE, ela devolve 10% do preço do serviço; erro da CONFENGE é corrigido sem custo/);
+});
+
 test('the built site publishes the folder of the offer pages', () => {
   const source = fs.readFileSync(path.resolve('scripts/pseo/public_artifact.py'), 'utf8');
   const dirs = source.slice(source.indexOf('PUBLIC_TOP_DIRS = frozenset('));
