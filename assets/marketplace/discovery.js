@@ -1,5 +1,7 @@
 const marketplace = '/profissionais/';
 const registration = `${marketplace}#cadastro-profissional`;
+// Os convites são em português: ficam fora das páginas /en/ e /es/.
+const translatedPage = /^(en|es)\b/i.test(document.documentElement.lang || '');
 
 function link(text, href, position, identifier) {
   const anchor = document.createElement('a');
@@ -36,7 +38,7 @@ for (const panel of document.querySelectorAll('details[data-nav-group="servicos"
 }
 
 const footer = document.querySelector('.site-footer .footer-brand, .pp-footer .footer-brand');
-if (footer) {
+if (footer && !translatedPage) {
   const callout = document.createElement('p');
   const emphasis = document.createElement('strong');
   emphasis.append(link('Cadastro para engenheiros e arquitetos', registration, 'footer', 'marketplace-provider-signup-footer'));
@@ -50,6 +52,7 @@ if (footer) {
 // inert backdrop (which includes <main>) already covers it. The destination
 // page drops its own invitation.
 (() => {
+  if (translatedPage) return;
   const path = window.location.pathname;
   // /entregas/ is a budgeted commercial hub (link count and page height).
   if (/^\/(obrigado|termos-de-uso|privacidade|comercial|piloto|entregas)/.test(path)) return;

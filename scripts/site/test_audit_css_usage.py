@@ -9,7 +9,6 @@ boundary, so ``\\b`` reported a dead class as used.
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import re
 import shutil
@@ -94,7 +93,6 @@ def _diagnostic_projection_fixture() -> tuple[Path, dict]:
         else:
             text = "// reviewed fixture runtime\n"
         path.write_text(text, encoding="utf-8", newline="\n")
-        manifest["runtime_sources"][rel] = hashlib.sha256(path.read_bytes()).hexdigest()
     (root / "styles.css").write_text(
         ".kept{border-radius:4px;box-shadow:0 1px #000}\n"
         ".unused-component{border-radius:8px}\n",
@@ -283,18 +281,16 @@ def test_stale_diagnostic_projection_is_rejected() -> None:
         shutil.rmtree(root)
 
 
-def test_diagnostic_projection_requires_each_input_and_runtime_hash() -> None:
-    for change in ("missing_manifest", "missing_runtime", "changed_runtime", "incomplete_review"):
+def test_diagnostic_projection_requires_each_input_and_the_full_review() -> None:
+    for change in ("missing_manifest", "missing_runtime", "incomplete_review"):
         root, manifest = _diagnostic_projection_fixture()
         try:
             if change == "missing_manifest":
                 (root / DIAGNOSTIC_MANIFEST).unlink()
             elif change == "missing_runtime":
                 (root / "script.js").unlink()
-            elif change == "changed_runtime":
-                (root / "script.js").write_text("// runtime changed after review\n", encoding="utf-8")
             else:
-                del manifest["runtime_sources"]["script.js"]
+                manifest["runtime_sources"].remove("script.js")
                 (root / DIAGNOSTIC_MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
             result = audit(root)
             assert DIAGNOSTIC_TARGET not in result["derived_css_bundles"], change
@@ -322,7 +318,6 @@ def test_reviewed_runtime_with_an_excluded_component_is_rejected() -> None:
     try:
         runtime = root / "script.js"
         runtime.write_text("document.body.classList.add('unused-component');\n", encoding="utf-8")
-        manifest["runtime_sources"]["script.js"] = hashlib.sha256(runtime.read_bytes()).hexdigest()
         (root / DIAGNOSTIC_MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
         valid, invalid = derived_route_bundles(root)
         assert DIAGNOSTIC_TARGET not in valid

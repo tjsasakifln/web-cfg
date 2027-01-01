@@ -62,6 +62,11 @@
         "reason": "single-route canonical family"
       },
       {
+        "family_id": "language-entry",
+        "route": "/en/",
+        "reason": "entry page for clients abroad; /es/ shares the same template"
+      },
+      {
         "family_id": "marketplace-engenharia",
         "route": "/profissionais/",
         "reason": "Rota única de busca, cadastro e acompanhamento de serviços de engenharia, com disponibilidade declarada pelo serviço."

@@ -6,6 +6,10 @@
  * works vertical and the capture block. No @font-face, no second palette.
  * Contrast measured with _contrast_ratio (scripts/site/test_design_gates.py):
  *   #d5dde6 on --navy-900  13,4:1 · --lime on --navy-900 11,05:1
+ *
+ * O bloco data-home-deliverables-critical do index.html (primeira dobra em
+ * linha) vem ANTES das folhas: assim esta folha vence onde os dois declaram a
+ * mesma regra. Depois dos <link>, o bloco venceria em silêncio.
  */
 body[data-content-cluster="home"]{
   --dark:var(--navy-900);
@@ -420,3 +424,10 @@ body[data-content-cluster="home"] .contact-section{padding-bottom:2.5rem}
 body[data-content-cluster="home"] .site-invite .site-invite__item a{color:#fff}
 body[data-content-cluster="home"] .site-invite .site-invite__close{color:#dbe4ec}
 body[data-content-cluster="home"] .site-invite .site-invite__close:hover,body[data-content-cluster="home"] .site-invite .site-invite__close:focus-visible{background:#1d3c5b;color:#fff}
+
+/* Seletor PT/ES/EN (render_language_pages.py). */
+.idiomas{display:flex;flex:none;align-items:center;font-size:.75rem;font-weight:650;letter-spacing:.04em}
+.idiomas a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:44px;color:#526275;text-decoration:none}
+.idiomas a:hover{color:#071a31;text-decoration:underline;text-underline-offset:.3em}
+.idiomas a[aria-current]{color:#071a31;text-decoration:underline;text-underline-offset:.35em}
+@media (max-width:374px){.site-header .header-inner:has(.menu-toggle){gap:6px}.header-inner:has(.menu-toggle) .brand{flex:0 1 160px;min-width:0}.header-inner:has(.menu-toggle) .idiomas a{min-width:24px}}
