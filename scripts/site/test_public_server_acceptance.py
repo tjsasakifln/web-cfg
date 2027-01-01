@@ -795,22 +795,27 @@ def test_non_html_http_bytes_cannot_be_normalized_or_served_from_old_cache(tmp_p
     assert report["non_html_assets"]["passed"] == 0
 
 
-@pytest.mark.parametrize("named,origin_new,cache,accepted", [
-    (False, True, "HIT", True),
-    (True, True, "HIT", False),
-    (False, False, "HIT", False),
-    (False, True, "MISS", False),
+@pytest.mark.parametrize("named,hashed,origin_new,cache,accepted", [
+    (False, True, True, "HIT", True),
+    (True, True, True, "HIT", False),
+    (False, False, True, "HIT", False),
+    (False, True, False, "HIT", False),
+    (False, True, True, "MISS", False),
 ])
-def test_old_edge_copy_passes_only_for_a_stylesheet_no_page_loads(tmp_path, named, origin_new, cache, accepted):
+def test_old_edge_copy_passes_only_for_a_stylesheet_no_page_loads(tmp_path, named, hashed, origin_new, cache, accepted):
     fixture = _fixture(tmp_path)
     css = b".novo{color:#000}"
     (fixture["site"] / "assets").mkdir(exist_ok=True)
     (fixture["site"] / "assets/fonte.css").write_bytes(css)
     (fixture["site"] / "assets/nota.css").write_text("/* origem: (assets/fonte.css) */", encoding="utf-8")
+    copy = "assets/css/assets/fonte.0123456789ab.css"
+    if hashed:
+        (fixture["site"] / copy).parent.mkdir(parents=True, exist_ok=True)
+        (fixture["site"] / copy).write_bytes(css)
     if named:
         (fixture["site"] / "assets/usa.js").write_text('load("/assets/fonte.css")', encoding="utf-8")
     inventory = json.loads(fixture["inventory"].read_text(encoding="utf-8"))
-    for rel in ("assets/fonte.css", "assets/nota.css", *(["assets/usa.js"] if named else [])):
+    for rel in ("assets/fonte.css", "assets/nota.css", *(["assets/usa.js"] if named else []), *([copy] if hashed else [])):
         inventory["non_html_sha256"][rel] = hashlib.sha256((fixture["site"] / rel).read_bytes()).hexdigest()
     fixture["inventory"].write_text(json.dumps(inventory), encoding="utf-8")
     delegate = _asset_fetcher(fixture)

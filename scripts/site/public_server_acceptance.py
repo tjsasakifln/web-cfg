@@ -1066,6 +1066,16 @@ def asset_named_by_site(site: Path, rel: str) -> bool:
     return False
 
 
+def has_fingerprinted_copy(site: Path, rel: str) -> bool:
+    """True when the build published this stylesheet under a content-hashed name,
+    the one pages load. An application that builds the name at run time has none."""
+    source = Path(rel)
+    return any(
+        re.fullmatch(re.escape(source.stem) + r"\.[0-9a-f]{12}\.css", path.name)
+        for path in (site / "assets/css" / source.parent).glob("*.css")
+    )
+
+
 def verify_non_html_assets(
     *, site: Path, inventory: dict[str, Any], overlay: dict[str, Any],
     base: str, fetcher: Callable | None, concurrency: int, timeout: float,
@@ -1224,7 +1234,8 @@ def verify_non_html_assets(
     # 2026-12-31: a release was rolled back because the CDN still held the old
     # copy of a stylesheet source that no page loads (pages load the
     # fingerprinted copy). An old edge copy is accepted only when no served
-    # document names the file AND the origin already answers the exact bytes.
+    # document names the file, the build published its fingerprinted copy AND the origin
+    # already answers the exact bytes.
     release = str(inventory.get("release_sha") or "")
     for index, (item, row) in enumerate(zip(requests, rows)):
         request_path, rel = item
@@ -1233,6 +1244,7 @@ def verify_non_html_assets(
             or "?" in request_path or row["status"] != 200 or row["error"] is not None
             or row["location"] is not None or not row["content_type_ok"]
             or str((row["headers"] or {}).get("cf-cache-status") or "").upper() != "HIT"
+            or not has_fingerprinted_copy(site, rel)
             or asset_named_by_site(site, rel)
         ):
             continue
