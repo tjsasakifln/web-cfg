@@ -201,10 +201,10 @@ test('late delivery and error correction are the same on the page, in the terms 
   for (const file of ['contratar', ...catalog.offers.map(o => `contratar/${o.id}`)]) assert(fs.readFileSync(path.join(root, file, 'index.html'), 'utf8').includes(list), file);
   for (const o of catalog.offers) {
     const terms = policy.termsText(o, catalog);
-    assert.match(terms, /passar do prazo por causa da CONFENGE, o cliente recebe de volta 10% do preço do serviço, uma vez por pedido/);
+    assert.match(terms, /passar do prazo por causa da CONFENGE, ela devolve 10% do preço do serviço, uma vez por pedido/);
     assert.match(terms, /Erro da CONFENGE é corrigido sem custo, sem limite de rodadas/);
   }
-  assert.match(fs.readFileSync(path.join(root, 'llms.txt'), 'utf8'), /por causa da CONFENGE, o cliente recebe de volta 10% do preço do serviço; erro da CONFENGE é corrigido sem custo/);
+  assert.match(fs.readFileSync(path.join(root, 'llms.txt'), 'utf8'), /por causa da CONFENGE, ela devolve 10% do preço do serviço; erro da CONFENGE é corrigido sem custo/);
 });
 
 test('the built site publishes the folder of the offer pages', () => {

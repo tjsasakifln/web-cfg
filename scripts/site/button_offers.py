@@ -97,7 +97,7 @@ def terms_text(offer: dict, catalog: dict) -> str:
         f"1. Serviço. A CONFENGE entrega: {offer['deliverable']}. Está incluído:\n{items(offer['inside'])}",
         f"2. Fora do preço:\n{items(offer['outside'])}",
         f"3. Preço e prazo:\n{prices}{note}",
-        f"4. Início do prazo. O prazo conta {offer['startsAfter']}. A CONFENGE confere cada envio em até um dia útil e confirma o início por escrito, ou diz o que falta. A contagem para enquanto se espera documento, acesso ou resposta do cliente. Se a entrega passar do prazo por causa da CONFENGE, o cliente recebe de volta {catalog['commitments']['lateRefundPercent']}% do preço do serviço, uma vez por pedido, pelo mesmo meio de pagamento. Permanecem os demais direitos legais.",
+        f"4. Início do prazo. O prazo conta {offer['startsAfter']}. A CONFENGE confere cada envio em até um dia útil e confirma o início por escrito, ou diz o que falta. A contagem para enquanto se espera documento, acesso ou resposta do cliente. Se a entrega passar do prazo por causa da CONFENGE, ela devolve {catalog['commitments']['lateRefundPercent']}% do preço do serviço, uma vez por pedido, pelo mesmo meio de pagamento. Permanecem os demais direitos legais.",
         f"5. O que enviar:\n{items(offer['inputs'])}",
         f"6. Pagamento. O pagamento é feito no Mercado Pago, pelos meios que ele oferecer.{paid}{asked}",
         "7. Se não couber. Se o caso não se enquadrar no escopo publicado, a CONFENGE avisa antes de começar e devolve o valor integral, salvo se o cliente aceitar uma nova proposta.",
@@ -416,7 +416,7 @@ def llms(text: str, catalog: dict) -> str:
     """Every service sold directly, with price, deadline and delivery, for answer engines."""
     lines = ["## Serviços com contratação direta, preço e prazo publicados",
              "Página geral: https://confenge.com.br/contratar/. O prazo conta depois que os documentos da lista chegam completos. Pagamento por Pix ou cartão no Mercado Pago. Cada página mostra o que está incluído e o que fica fora.",
-             f"Em todos os serviços desta lista: se a entrega passar do prazo por causa da CONFENGE, o cliente recebe de volta {catalog['commitments']['lateRefundPercent']}% do preço do serviço; erro da CONFENGE é corrigido sem custo, sem limite de rodadas.", ""]
+             f"Em todos os serviços desta lista: se a entrega passar do prazo por causa da CONFENGE, ela devolve {catalog['commitments']['lateRefundPercent']}% do preço do serviço; erro da CONFENGE é corrigido sem custo, sem limite de rodadas.", ""]
     for group in catalog["groups"]:
         for o in catalog["offers"]:
             if o["group"] == group["id"]:
