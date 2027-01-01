@@ -84,6 +84,15 @@ try{
   assert.equal(new URL(page.url()).pathname,'/projetos-prontos/');
   await page.screenshot({path:path.join(reports,'confirmed.png'),fullPage:true});
   assert.doesNotMatch(analytics.join('\n'),/residential-browser@|Pessoa de validação|Florianópolis|lot_width_m/);
+  // Discipline pages link to an anchor: the calculator opens from its top, with
+  // the disciplines chosen and the area field on screen, on phone and desktop.
+  for (const [width,height] of [[375,812],[1366,768]]) for (const [anchor,ids] of [['rp-eletrica','eletrica'],['rp-complementares','estrutura,eletrica,hidrossanitario']]) {
+    await page.setViewport({width,height}); await page.goto(base+'/projetos-prontos/condicoes/',{waitUntil:'load'}); await page.goto(base+'/projetos-prontos/#'+anchor,{waitUntil:'networkidle0'});
+    await new Promise(done=>setTimeout(done,400));
+    const seen=await page.evaluate(()=>({top:document.getElementById('monte-seu-projeto').getBoundingClientRect().top,area:document.getElementById('rp-area').getBoundingClientRect().bottom,
+      ids:[...document.querySelectorAll('input[name="disciplines"]:checked')].map(i=>i.value).join(',')}));
+    if (seen.ids!==ids||Math.abs(seen.top)>200||seen.area<0||seen.area>height) throw new Error('anchor '+anchor+' '+width+' '+JSON.stringify(seen));
+  }
   await page.goto(base+'/projetos-prontos/condicoes/',{waitUntil:'networkidle0'});
   assert.equal(await page.$$eval('h1',nodes=>nodes.length),1);
   assert.match(await page.$eval('main',node=>node.textContent),/não implica renúncia automática/);
