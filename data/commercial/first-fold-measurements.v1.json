@@ -1,9 +1,9 @@
 {
   "schema": "confenge.first-fold-measurements/1.0",
   "issue": "#327",
-  "measured_at": "2027-01-01T06:27:42.087Z",
+  "measured_at": "2027-01-01T06:56:31.817Z",
   "measured_on": "2027-01-01",
-  "commit_sha": "81bb98199de469a51175b5d93261ee80c90bb8d2",
+  "commit_sha": "1c438cce4f5bec878f999b77a83e77c51fe8ac22",
   "tree_dirty": false,
   "input_hashes": {
     "@control/scripts/site/first_fold_identity.mjs": "135b7e4d3ebe597be850661da04d7ed655442db37b07529ee843894e9b04f0b4",
@@ -19,7 +19,7 @@
     "assets/article-tools.css": "186d05a579ec3479472f05a3846c6bbea4eadd47585a2b0e4a2db3eeab8e7dab",
     "assets/conteudos/como-contratar-projetos-complementares-mobile.svg": "78faf44bfd07b7505bde169bccdaecfc358a101cf30aba5025fb6312165adec6",
     "assets/conteudos/como-contratar-projetos-complementares-wide.svg": "4e8f5b38dc279607607284007fc496a9d8df8c1bb1970367d03419dd50eef780",
-    "assets/contratar.css": "516a86ac79b49278d91abff26e6207891b80969c520d49d65404d3ae7c03af94",
+    "assets/contratar.css": "c0a77eb68f4bcff3063ecfddbbe9cde6eb0c38b223cfe7971db976d4d88623d8",
     "assets/editorial-article.css": "fb9a7db2a78cb374e18978409f9ccb983a00bf78ae415aaed77cfae5ea0e7e52",
     "assets/editorial.css": "31d3f0da49754a531e186de24791390b8539c5ff35e118fe86491c780378ac1c",
     "assets/eight-offer-contract.css": "d2aead054169392b26c739ab4d95c8b2f651a66c9d6ac27aa7fd98bdafc4f79d",
@@ -64,27 +64,27 @@
     "casos/modelo-relatorio-inteligencia-licitacoes/styles.css": "54a412e66160736aa7d8c757bd6bd9752eb1d41fac2996864c9575aeaa27c260",
     "compatibilizacao-projetos-engenharia/index.html": "ad40539bf33ea270c19795024710bdcfbb9b01e91f3aa286f63d0a28295c0aac",
     "conteudos/laudo-de-reforma/index.html": "262a8ae4ff147001845a934999e95752a7bfb1df296fce5189e713d267704957",
-    "contratar/calculo-de-reajuste/index.html": "ed05a9cb1332d948fb757e332b221ce55b79156c418c47248e22260a1b93c69f",
-    "contratar/compatibilizacao-de-pavimento/index.html": "a1636794ffdd4cf5c0398d7914d292e1cfebd820437199ac470d986f93e7f814",
-    "contratar/diagnostico-de-contrato-publico/index.html": "0e9287ee31279140285975a0292fc42b1c5a5b69e06e64fbbfd963a5eade464e",
-    "contratar/dossie-de-aditivo/index.html": "9963bb9ee6393efaddd0e664d7d6b4db01f059cabfda474a28accd3af9092d5a",
-    "contratar/dossie-de-medicao/index.html": "8dda0b2b005b0422e4c499d37baded27089ff6bc285a6bb48a2dc48e69427cb1",
-    "contratar/dossie-de-prazo/index.html": "8a08eb6d2b1b30660e7aaacc4197732d858c0503912d514a6151357774c04833",
-    "contratar/dossie-de-reequilibrio/index.html": "131ab97e16d383d9217fb08708d426d2a6e0f6ca7be487575702427f9b2213d3",
-    "contratar/estudo-inicial-de-projeto/index.html": "958d7927b873f6ef3b74e4ad6193f407ba63d1b865fc55a8d3487f86cc17569b",
-    "contratar/exigencia-dos-bombeiros/index.html": "0797171d55eb2d1ae4ee27378ab56e15938b2356e73f551f432ba2ae2b4ad056",
+    "contratar/calculo-de-reajuste/index.html": "1d566a6a510b0d19860da4e9e10ce4fdd1b24ad54d66dc8ef852e553e5ad17f6",
+    "contratar/compatibilizacao-de-pavimento/index.html": "f0f965a16a67fb6853783c7034850f48584ac174e37e0f60868b71768e53eb7f",
+    "contratar/diagnostico-de-contrato-publico/index.html": "2fc2ac02c7cce6304978955a02023f4e99c0494e7a9f9b3a442c9d500fe82463",
+    "contratar/dossie-de-aditivo/index.html": "e1f0260aad47c3e51a56155ca0a29f43108a4754b57d7a5883873f5169674aca",
+    "contratar/dossie-de-medicao/index.html": "a06b7b67a8cabe0bae2643f4ed5322dddd4be831f0832246b68c6964f4a802f8",
+    "contratar/dossie-de-prazo/index.html": "80344df1fcf7a1d33242fc30ac0fac450fc5811962d5b8df24a635e67d955be2",
+    "contratar/dossie-de-reequilibrio/index.html": "bb8be7d32526958ad1064df990117e8496616167e632ba89abebfece4dceee78",
+    "contratar/estudo-inicial-de-projeto/index.html": "a5dd6807086e13edcce71371effc2afc75e486de7cb65ec2b643facc7af2acbe",
+    "contratar/exigencia-dos-bombeiros/index.html": "84a956943f37aea8ea6299fdb450fd0d593bb96dc916b1830b5f83b7a5b149c2",
     "contratar/index.html": "cb5abcbcaeb4bb3da23a736d01870d0584c1ad439b4345a434c3623dac2a20b7",
-    "contratar/laudo-tecnico-edificacao/index.html": "76c5c4e1a1c43fab2b65524f5945bc9387489275bdf497975164c28a984d6da6",
-    "contratar/parecer-sobre-laudo/index.html": "1fa354a909635faa8b08fd05d8791292e443f208bbd3290a190c1ca320281feb",
-    "contratar/plano-de-reforma/index.html": "6719b4db7818fa0d456894adeb6cf1275c407d797d77d6146cf556af7dcb5954",
-    "contratar/projeto-de-infraestrutura/index.html": "f02cf392b46146ae62fe1c78aab00c73465b12e4b5209a1376cc6b7369c31d48",
-    "contratar/quantitativos-de-um-grupo/index.html": "8d718e9580d43b6d161323ee70dddb35289bf65bf57e902038d78b9f660bd3d9",
-    "contratar/quesitos-para-pericia/index.html": "d4a068c3cf2baa7035ac9e5284c86ca9a90eec3cdfb0a2ac8dd0060c90954ddf",
-    "contratar/relatorios-de-licitacoes/index.html": "db485836a3dd8c5b40d93b4124522d4ebfc0ef7b7193f92723a3ebf06a4a6c41",
-    "contratar/resposta-a-notificacao/index.html": "b38ad42ef2613f7f1ccc95e7f5ed31f4c43dd541afdeab007318deeb09d557a1",
-    "contratar/revisao-de-uma-disciplina/index.html": "720b9f8ad4f50078e4652ba2169d29f4be4bc2e8813eb65cf22cb101e92ffb2d",
-    "contratar/revisao-do-pgr-da-obra/index.html": "04f8917884f7be353787a38a2d12936aa94b004db39782b37eafb5bfa5edec40",
-    "contratar/visita-tecnica-condominio/index.html": "3286bae2e7ea7655c3a75436b1189f57c9f64881d1c25daef21803e94771e63c",
+    "contratar/laudo-tecnico-edificacao/index.html": "b9f873d96e27b0fe33a732fe8526b1ae34f8022df34beeb9cd3e23a97ebbdd96",
+    "contratar/parecer-sobre-laudo/index.html": "3f35b25b14f7397b05223160b177893458eccd4ed65595f5b06840f6306bdf4b",
+    "contratar/plano-de-reforma/index.html": "da82d99aa21795e4b8857edaed639ad52bc18f033a1b62d83c8d28492c15f8fb",
+    "contratar/projeto-de-infraestrutura/index.html": "b521d99bc8c3a0214b785047f37f58495336529ee5067f2c88a0aecc20ef4876",
+    "contratar/quantitativos-de-um-grupo/index.html": "2c3fd8c146db6724b76c0fe8ec01b2b49ab8ae3e7114397b373b28169ebb6ac8",
+    "contratar/quesitos-para-pericia/index.html": "f62c2698223dfef4a1b2600daedaf4a2995043ead6118143aaf2ad3ad53ebb3c",
+    "contratar/relatorios-de-licitacoes/index.html": "8183c1ba9443a5a4f79afbcb25ba93524e5aebadcf6a377851cf5122d6bacc62",
+    "contratar/resposta-a-notificacao/index.html": "1952ff735b59ea6dece33d0911e288c975e73c8c15f9a0f18897385e19ec0b1b",
+    "contratar/revisao-de-uma-disciplina/index.html": "452bab0e336ea15602420b7227d36d25a549be21dbbab66ccb630541f7dbb577",
+    "contratar/revisao-do-pgr-da-obra/index.html": "e068c2b13dc91956c4492cf789b916fe28c8be644983a642d02cc155f2ceafb5",
+    "contratar/visita-tecnica-condominio/index.html": "a2968cfb38537db6ff6e37e7e296d5e61071a1f6004808db8d5c6157b69638c3",
     "defesa-margem-contratos-publicos/index.html": "97169e1c262e4cbb0abe05b5f573f4e26e5dc82206f2316a3a740ec0a6e2b203",
     "defesa-tecnica-contratos-publicos/index.html": "5302fc4b1b4e55f1d61041c97496b744a099a4db5c74ec5c5a6201ceb535f4ff",
     "diagnostico-b2g-360/index.html": "379cff73bf444f596fc5ce40160e386db5abe9d6fbcc7f96c390b9e6f21bda1c",
@@ -6758,7 +6758,7 @@
     },
     {
       "route": "/contratar/calculo-de-reajuste/",
-      "html_sha256": "ed05a9cb1332d948fb757e332b221ce55b79156c418c47248e22260a1b93c69f",
+      "html_sha256": "1d566a6a510b0d19860da4e9e10ce4fdd1b24ad54d66dc8ef852e553e5ad17f6",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -6946,7 +6946,7 @@
     },
     {
       "route": "/contratar/compatibilizacao-de-pavimento/",
-      "html_sha256": "a1636794ffdd4cf5c0398d7914d292e1cfebd820437199ac470d986f93e7f814",
+      "html_sha256": "f0f965a16a67fb6853783c7034850f48584ac174e37e0f60868b71768e53eb7f",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -7136,7 +7136,7 @@
     },
     {
       "route": "/contratar/diagnostico-de-contrato-publico/",
-      "html_sha256": "0e9287ee31279140285975a0292fc42b1c5a5b69e06e64fbbfd963a5eade464e",
+      "html_sha256": "2fc2ac02c7cce6304978955a02023f4e99c0494e7a9f9b3a442c9d500fe82463",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -7325,7 +7325,7 @@
     },
     {
       "route": "/contratar/dossie-de-aditivo/",
-      "html_sha256": "9963bb9ee6393efaddd0e664d7d6b4db01f059cabfda474a28accd3af9092d5a",
+      "html_sha256": "e1f0260aad47c3e51a56155ca0a29f43108a4754b57d7a5883873f5169674aca",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -7513,7 +7513,7 @@
     },
     {
       "route": "/contratar/dossie-de-medicao/",
-      "html_sha256": "8dda0b2b005b0422e4c499d37baded27089ff6bc285a6bb48a2dc48e69427cb1",
+      "html_sha256": "a06b7b67a8cabe0bae2643f4ed5322dddd4be831f0832246b68c6964f4a802f8",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -7701,7 +7701,7 @@
     },
     {
       "route": "/contratar/dossie-de-prazo/",
-      "html_sha256": "8a08eb6d2b1b30660e7aaacc4197732d858c0503912d514a6151357774c04833",
+      "html_sha256": "80344df1fcf7a1d33242fc30ac0fac450fc5811962d5b8df24a635e67d955be2",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -7887,7 +7887,7 @@
     },
     {
       "route": "/contratar/dossie-de-reequilibrio/",
-      "html_sha256": "131ab97e16d383d9217fb08708d426d2a6e0f6ca7be487575702427f9b2213d3",
+      "html_sha256": "bb8be7d32526958ad1064df990117e8496616167e632ba89abebfece4dceee78",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -8076,7 +8076,7 @@
     },
     {
       "route": "/contratar/estudo-inicial-de-projeto/",
-      "html_sha256": "958d7927b873f6ef3b74e4ad6193f407ba63d1b865fc55a8d3487f86cc17569b",
+      "html_sha256": "a5dd6807086e13edcce71371effc2afc75e486de7cb65ec2b643facc7af2acbe",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -8264,7 +8264,7 @@
     },
     {
       "route": "/contratar/exigencia-dos-bombeiros/",
-      "html_sha256": "0797171d55eb2d1ae4ee27378ab56e15938b2356e73f551f432ba2ae2b4ad056",
+      "html_sha256": "84a956943f37aea8ea6299fdb450fd0d593bb96dc916b1830b5f83b7a5b149c2",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -8451,7 +8451,7 @@
     },
     {
       "route": "/contratar/laudo-tecnico-edificacao/",
-      "html_sha256": "76c5c4e1a1c43fab2b65524f5945bc9387489275bdf497975164c28a984d6da6",
+      "html_sha256": "b9f873d96e27b0fe33a732fe8526b1ae34f8022df34beeb9cd3e23a97ebbdd96",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -8638,7 +8638,7 @@
     },
     {
       "route": "/contratar/parecer-sobre-laudo/",
-      "html_sha256": "1fa354a909635faa8b08fd05d8791292e443f208bbd3290a190c1ca320281feb",
+      "html_sha256": "3f35b25b14f7397b05223160b177893458eccd4ed65595f5b06840f6306bdf4b",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -8824,7 +8824,7 @@
     },
     {
       "route": "/contratar/plano-de-reforma/",
-      "html_sha256": "6719b4db7818fa0d456894adeb6cf1275c407d797d77d6146cf556af7dcb5954",
+      "html_sha256": "da82d99aa21795e4b8857edaed639ad52bc18f033a1b62d83c8d28492c15f8fb",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -9012,7 +9012,7 @@
     },
     {
       "route": "/contratar/projeto-de-infraestrutura/",
-      "html_sha256": "f02cf392b46146ae62fe1c78aab00c73465b12e4b5209a1376cc6b7369c31d48",
+      "html_sha256": "b521d99bc8c3a0214b785047f37f58495336529ee5067f2c88a0aecc20ef4876",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -9201,7 +9201,7 @@
     },
     {
       "route": "/contratar/quantitativos-de-um-grupo/",
-      "html_sha256": "8d718e9580d43b6d161323ee70dddb35289bf65bf57e902038d78b9f660bd3d9",
+      "html_sha256": "2c3fd8c146db6724b76c0fe8ec01b2b49ab8ae3e7114397b373b28169ebb6ac8",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -9387,7 +9387,7 @@
     },
     {
       "route": "/contratar/quesitos-para-pericia/",
-      "html_sha256": "d4a068c3cf2baa7035ac9e5284c86ca9a90eec3cdfb0a2ac8dd0060c90954ddf",
+      "html_sha256": "f62c2698223dfef4a1b2600daedaf4a2995043ead6118143aaf2ad3ad53ebb3c",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -9574,7 +9574,7 @@
     },
     {
       "route": "/contratar/relatorios-de-licitacoes/",
-      "html_sha256": "db485836a3dd8c5b40d93b4124522d4ebfc0ef7b7193f92723a3ebf06a4a6c41",
+      "html_sha256": "8183c1ba9443a5a4f79afbcb25ba93524e5aebadcf6a377851cf5122d6bacc62",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -9763,7 +9763,7 @@
     },
     {
       "route": "/contratar/resposta-a-notificacao/",
-      "html_sha256": "b38ad42ef2613f7f1ccc95e7f5ed31f4c43dd541afdeab007318deeb09d557a1",
+      "html_sha256": "1952ff735b59ea6dece33d0911e288c975e73c8c15f9a0f18897385e19ec0b1b",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -9951,7 +9951,7 @@
     },
     {
       "route": "/contratar/revisao-de-uma-disciplina/",
-      "html_sha256": "720b9f8ad4f50078e4652ba2169d29f4be4bc2e8813eb65cf22cb101e92ffb2d",
+      "html_sha256": "452bab0e336ea15602420b7227d36d25a549be21dbbab66ccb630541f7dbb577",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -10138,7 +10138,7 @@
     },
     {
       "route": "/contratar/revisao-do-pgr-da-obra/",
-      "html_sha256": "04f8917884f7be353787a38a2d12936aa94b004db39782b37eafb5bfa5edec40",
+      "html_sha256": "e068c2b13dc91956c4492cf789b916fe28c8be644983a642d02cc155f2ceafb5",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
@@ -10328,7 +10328,7 @@
     },
     {
       "route": "/contratar/visita-tecnica-condominio/",
-      "html_sha256": "3286bae2e7ea7655c3a75436b1189f57c9f64881d1c25daef21803e94771e63c",
+      "html_sha256": "a2968cfb38537db6ff6e37e7e296d5e61071a1f6004808db8d5c6157b69638c3",
       "measured_on": "2027-01-01",
       "viewports": {
         "1366x768": {
