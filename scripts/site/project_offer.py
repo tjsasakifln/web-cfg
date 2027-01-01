@@ -173,7 +173,9 @@ def house_line(page: str, button: bool) -> str:
         return ""
     offer = load()
     percent = offer["pricing"]["firstContract"]["percentByCount"]
-    deal = f"{percent[0]}% de desconto na primeira contratação, {percent[2]}% com os três complementares" if len(keys) == 1 else f"{percent[1]}% de desconto na primeira contratação com dois projetos, {percent[2]}% com três"
+    deal = f"{percent[0]}% de desconto na primeira contratação, {percent[2]}% com os três complementares" if len(keys) == 1 else f"{percent[1]}% de desconto na primeira contratação de dois, {percent[2]}% na de três"
+    if len(keys) == 3:
+        deal = f"{percent[2]}% de desconto na primeira contratação dos três"
     css = ' class="button button-primary"' if button else ""
     return (f'<p class="offer-substance ct-fast"><span><strong>{house_name(keys, page)}:</strong> {house_price(offer, keys)}, em 28 dias, com ART.'
             f'<span data-first-contract="{ends_at(offer)}"> Até {last_day(offer)}, {deal}.</span></span> '

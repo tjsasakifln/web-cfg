@@ -344,7 +344,8 @@ def fast_line(page: str, catalog: dict | None = None, button: bool = False) -> s
     # study is another service, for other kinds of work, and says so.
     house = house_line(page, button)
     if house:
-        return (f'<!-- oferta-direta-linha:inicio -->{house}<p class="ct-other">Prédio, comércio, indústria, reforma ou outro caso: '
+        return (f'<!-- oferta-direta-linha:inicio -->{house}<!-- oferta-direta-linha:fim -->'
+                f'<!-- oferta-direta-linha:inicio --><p class="ct-other">Prédio, comércio, indústria, reforma ou outro caso: '
                 f'<a href="{route(offer)}">{esc(offer["name"][0].lower() + offer["name"][1:])}</a>, {label}, em {deadline_label(offer)}.</p><!-- oferta-direta-linha:fim -->')
     style = ' class="button button-primary"' if button else ""
     return (f'<!-- oferta-direta-linha:inicio --><p class="offer-substance ct-fast"><span><strong>{esc(offer["name"])}:</strong> {label}, em {deadline_label(offer)}.</span> '
@@ -383,10 +384,20 @@ def apply_band(document: str, page: str, catalog: dict | None = None) -> str:
     service = re.search(r'<div class="svc-open__actions">.*?</div>|<div class="svc-open__actions">', text, re.S)
     own_substance = 'class="hero-deliverable"' in text
     line = fast_line(page, catalog, button=bool(project))
+    # On discipline pages the other service comes after the opening paragraph,
+    # which stays in the first screen right below the price.
+    line, mark, other = line.partition('<!-- oferta-direta-linha:fim --><!--')
+    line, other = (line + "<!-- oferta-direta-linha:fim -->", "<!--" + other) if mark else (line, "")
     if line and project:
+        if other:
+            after = text.index("</p>", text.index('<p class="pp-lead">', project.end())) + len("</p>")
+            text = text[:after] + other + text[after:]
         text = text[:project.end()] + line + text[project.end():]
     elif line and service:
         at = service.end() if own_substance else service.start()
+        if other:
+            after = text.index("</div>", service.start()) + len("</div>")
+            text = text[:after] + other + text[after:]
         text = text[:at] + line + text[at:]
     return with_expiry(text.replace("</head>", f'<link href="/assets/contratar.css" rel="stylesheet"/>\n</head>', 1))
 
