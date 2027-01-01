@@ -46,6 +46,11 @@ def asset(path: Path) -> str:
     return f"/{path.relative_to(ROOT).as_posix()}?v={digest}"
 
 
+def versioned(url: str) -> str:
+    """The CDN keeps a file for hours: the address changes with its bytes."""
+    return f"{url}?v={hashlib.sha256((ROOT / url[1:]).read_bytes()).hexdigest()[:8]}"
+
+
 def terms_text(offer: dict) -> str:
     """Same text the server hashes and stores with the order."""
     s = offer["supplier"]
@@ -76,7 +81,7 @@ def render(public_offer: dict, whatsapp: str) -> str:
     return f'''<section class="section vc-section" id="comprar" aria-labelledby="comprar-title"><div class="container">
 <h2 id="comprar-title">Compre seu laudo de avaliação</h2>
 <p class="measure">Escolha o prazo, informe o imóvel e pague por Pix ou cartão no Mercado Pago.</p>
-<p class="vc-sample"><a href="/conteudos/modelo-laudo-avaliacao-imovel/#laudo-completo"><img src="/assets/avaliacao-imobiliaria/laudo-exemplo-ficticio-pagina-1.jpg" alt="Primeira página do laudo de exemplo, com aviso de exemplo fictício" width="240" height="340" loading="lazy" decoding="async"/><span>Leia um laudo de exemplo completo antes de comprar</span></a> <span>Dados fictícios, em {SAMPLE_PAGES} páginas. Mostra vistoria, fotos, amostra, gráficos, cálculo, valor e anexos. <a href="{SAMPLE_PDF}" download>Baixar em PDF</a></span></p>
+<p class="vc-sample"><a href="/conteudos/modelo-laudo-avaliacao-imovel/#laudo-completo"><img src="{versioned("/assets/avaliacao-imobiliaria/laudo-exemplo-ficticio-pagina-1.jpg")}" alt="Primeira página do laudo de exemplo, com aviso de exemplo fictício" width="240" height="340" loading="lazy" decoding="async"/><span>Leia um laudo de exemplo completo antes de comprar</span></a> <span>Dados fictícios, em {SAMPLE_PAGES} páginas. Mostra vistoria, fotos, amostra, gráficos, cálculo, valor e anexos. <a href="{versioned(SAMPLE_PDF)}" download>Baixar em PDF</a></span></p>
 <form id="vc-form" class="vc-form" action="/api/web/project-orders?op=service-checkout" method="post" novalidate data-service-purchase data-runtime-profile="project_service_checkout_v1">
 <fieldset id="vc-fields" disabled><legend>Dados da compra</legend>
 <div class="vc-options" role="radiogroup" aria-label="Prazo de entrega">{cards}</div>
