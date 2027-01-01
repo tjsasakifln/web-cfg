@@ -392,6 +392,7 @@ assert.deepEqual(
   measuredPages.filter((path) => !historicalMeasuredPages.includes(path)),
   [
     "/profissionais/",
+    "/en/",
     ...engineeringSoftwareMeasuredPages,
     "/conteudos/comparar-propostas-execucao-obra/",
     "/sequencias-tecnicas/",

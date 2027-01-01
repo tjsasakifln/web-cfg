@@ -117,7 +117,7 @@
     }
   };
   const candidates = context => [...document.querySelectorAll(
-    'main, footer, .whatsapp-float, .skip-link, .nav-discovery-region, .desktop-nav, .pp-nav, header .brand, header .button'
+    'main, footer, .whatsapp-float, .skip-link, .nav-discovery-region, .desktop-nav, .idiomas, .pp-nav, header .brand, header .button'
   )].filter(element => element !== context.trigger && !element.contains(context.panel) && !context.panel.contains(element));
   const ensureControls = () => {
     if (toolbar) return;

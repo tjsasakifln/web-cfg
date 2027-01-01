@@ -284,7 +284,11 @@ def check_page_with_census(path: Path) -> tuple[list[str], int]:
     errors = []
     label_problems, named_controls = label_in_name_findings(html)
     errors.extend(label_problems)
-    if 'lang="pt-BR"' not in html and "lang='pt-BR'" not in html:
+    # /en/ and /es/ are written in their own language and must say so.
+    expected = {"en/index.html": "en", "es/index.html": "es"}.get(
+        path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else "", "pt-BR"
+    )
+    if not re.search(rf"""<html\b[^>]*\blang=["']{expected}["']""", html):
         errors.append("missing lang")
     if 'href="#conteudo"' not in html and "skip-link" not in html:
         errors.append("missing skip link")

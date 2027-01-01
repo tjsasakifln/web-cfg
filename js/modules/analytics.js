@@ -669,8 +669,11 @@
     link.href = '/privacidade/'; link.textContent = label;
     return link;
   };
+  const MEASUREMENT_TEXT = 'Medição opcional com Google Analytics e Microsoft Clarity. |Permitir medição|Não permitir|Desativar medição|Saiba mais na privacidade';
   const installMeasurementPreference = () => {
     if (typeof document === 'undefined') return;
+    // /en/ e /es/ trazem a mesma escolha no idioma da página.
+    const words = (((document.body || {}).dataset || {}).measurementText || MEASUREMENT_TEXT).split('|');
     if (gaConsent() === 'granted') loadGoogleAnalytics();
     loadClarity();
     let notice = null;
@@ -685,18 +688,18 @@
       const preference = document.createElement('p');
       preference.id = 'confenge-analytics-preference';
       preference.className = 'container footer-analytics-preference';
-      preference.textContent = 'Medição opcional com Google Analytics e Microsoft Clarity. ';
-      const accept = measurementButton('Permitir medição');
-      const deny = measurementButton('Não permitir');
+      preference.textContent = words[0];
+      const accept = measurementButton(words[1]);
+      const deny = measurementButton(words[2]);
       accept.className = deny.className = 'button button-light';
       render = () => {
         const both = gaConsent() === 'granted' && storedChoice(CLARITY_CONSENT_KEY) === 'granted';
         const any = gaConsent() === 'granted' || storedChoice(CLARITY_CONSENT_KEY) === 'granted';
-        accept.hidden = both; deny.textContent = any ? 'Desativar medição' : 'Não permitir';
+        accept.hidden = both; deny.textContent = any ? words[3] : words[2];
       };
       accept.addEventListener('click', () => choose('granted'));
       deny.addEventListener('click', () => choose('denied'));
-      for (const node of [accept, deny, privacyLink('Saiba mais na privacidade')]) {
+      for (const node of [accept, deny, privacyLink(words[4])]) {
         preference.appendChild(node); preference.appendChild(document.createTextNode(' '));
       }
       footer.appendChild(preference); render();
@@ -715,7 +718,7 @@
       if (asked || busy || !undecided()) return;
       asked = true;
       // The drawing is fetched only now; the visitor may start a form meanwhile.
-      import('/assets/js/measurement-notice.mjs?v=20261231').then(({ showMeasurementNotice }) => {
+      import('/assets/js/measurement-notice.mjs?v=20270101').then(({ showMeasurementNotice }) => {
         if (!busy && undecided()) notice = showMeasurementNotice(choose);
       }).catch(() => { /* sem aviso, a preferência continua no rodapé */ });
     };

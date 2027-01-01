@@ -1,6 +1,6 @@
 {
   "schema_version": "public-family-registry-v1",
-  "as_of": "2026-12-30",
+  "as_of": "2027-01-01",
   "owner_issue": 300,
   "fail_closed": true,
   "purpose": "Declaração versionada das famílias públicas indexáveis de confenge.com.br. O gate de conversão é fail-closed: toda rota indexável varrida por _conversion_files() precisa pertencer a uma família declarada aqui, e a ação terminal declarada é conferida contra o HTML renderizado. Rota indexável sem família reprova o CI.",
@@ -176,6 +176,42 @@
           "data/corporate/taxonomy.v1.json"
         ],
         "declared_at": "2026-11-11",
+        "owner_issue": 577
+      }
+    },
+    {
+      "id": "language-entry",
+      "visitor_job": "Pessoa ou empresa fora do Brasil: entender, em inglês ou espanhol, quais serviços de engenharia a CONFENGE presta, como se contrata engenharia no Brasil e como pedir uma proposta.",
+      "profile": "commercial_content",
+      "terminal_action": "whatsapp",
+      "match": {
+        "routes": [
+          "/en/",
+          "/es/"
+        ]
+      },
+      "gate_coverage": {
+        "conversion": "full",
+        "copy": "full",
+        "accessibility": "full"
+      },
+      "declared_at": "2027-01-01",
+      "owner_issue": 300,
+      "debt": [],
+      "index_evidence": {
+        "substrate": "first_party_publication",
+        "not_applicable": [
+          "official_live",
+          "citable_source"
+        ],
+        "reason": "Apresentação institucional da própria CONFENGE em inglês e espanhol, para clientes do exterior. Não representa registro adquirido de terceiros.",
+        "authority": [
+          "docs/architecture/ADR-STRAT-002-confenge-canonical-public-surface.md",
+          "docs/architecture/ADR-STRAT-004-commercial-constitution-and-finite-portfolio.md",
+          "data/corporate/commercial-constitution.v1.json",
+          "data/corporate/taxonomy.v1.json"
+        ],
+        "declared_at": "2027-01-01",
         "owner_issue": 577
       }
     },

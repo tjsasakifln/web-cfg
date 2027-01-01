@@ -53,6 +53,9 @@ PUBLIC_TOP_DIRS = frozenset(
         "projetos-prontos",
         # Fixed-price services bought or requested online. Noindex.
         "contratar",
+        # Entry pages for clients abroad (render_language_pages.py).
+        "en",
+        "es",
         # Founder-authorized engineering marketplace. Noindex and disabled until
         # the independent private application passes operational activation.
         "profissionais",

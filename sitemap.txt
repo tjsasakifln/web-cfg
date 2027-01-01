@@ -280,8 +280,10 @@ https://confenge.com.br/diretoria-b2g/
 https://confenge.com.br/edificacoes/
 https://confenge.com.br/elaboracao-pgr/
 https://confenge.com.br/empresa/
+https://confenge.com.br/en/
 https://confenge.com.br/engenharia-condominios/
 https://confenge.com.br/entregas/
+https://confenge.com.br/es/
 https://confenge.com.br/especialista/tiago-jun-sasaki/
 https://confenge.com.br/ferramentas/
 https://confenge.com.br/ferramentas/analise-de-viga-continua/

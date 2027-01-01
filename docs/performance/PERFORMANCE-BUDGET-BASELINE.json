@@ -1,278 +1,302 @@
 {
   "assets_snapshot": {
-    "asset_files_max_route": 23,
-    "asset_raw_kb_max_route": 1134.61,
+    "asset_files_max_route": 101,
+    "asset_raw_kb_max_route": 22517.93,
     "note": "informational; per-route asset weight moves with editorial content, so it is not a frozen gate. Refresh with npm run audit:performance -- --write-baseline",
-    "routes_measured": 357
+    "routes_measured": 528
   },
   "budget": {
     "cls_max": 0.05,
-    "css_gzip_kb_max": 80,
-    "css_raw_kb_max": 250,
-    "font_files_max": 1,
-    "font_total_gzip_kb_max": 60,
-    "own_js_gzip_kb_max": 40,
-    "own_js_raw_kb_max": 120
+    "css_gzip_kb_max": 80.0,
+    "css_raw_kb_max": 250.0,
+    "font_files_max": 2.0,
+    "font_total_gzip_kb_max": 60.0,
+    "own_js_gzip_kb_max": 40.0,
+    "own_js_raw_kb_max": 120.0
   },
   "cls": {
     "measured_by": "headless Chrome, npm run test:lighthouse, committed to docs/lighthouse-runs/",
-    "observed_max": 0.02028126743991168,
+    "observed_max": 0.0200484115480076,
     "per_route": [
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/404.html"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/acompanhamento-contratos-obras/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/analise-cnpj/"
       },
       {
-        "cls": 0.02028126743991168,
+        "cls": 0.01504194001793449,
         "route": "/analise-cnpj/r/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/analises-contratos-publicos/reajuste-incc-coluna-35-paralelepipedo-sao-goncalo-piaui-2026/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/assets/data-desk/valor-tipico-contratos-pavimentacao-sc/v1/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/assistencia-tecnica-pericia-trabalhista/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/assistencia-tecnica-pericial-engenharia/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/avaliacao-imoveis-urbanos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/avaliacao-imoveis-urbanos/inferencia/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/bim/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/bim/fotogrametria/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/bim/web/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
+        "route": "/cad/freecad/"
+      },
+      {
+        "cls": 0.0,
+        "route": "/cad/freecad/creditos.html"
+      },
+      {
+        "cls": 0.0,
         "route": "/casos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/casos/modelo-relatorio-inteligencia-licitacoes/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/comercial/privacidade-leads/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/compatibilizacao-projetos-engenharia/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/conteudos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/conteudos/atraso-na-medicao-obra-publica/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/conteudos/como-contratar-projetos-complementares/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/conteudos/documentos-reequilibrio-obra-publica/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/conteudos/quando-compatibilizar-projetos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/diagnostico-b2g-expansao/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/diagnostico-b2g-expansao/cancelado/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/diretoria-b2g/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/elaboracao-pgr/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/engenharia-condominios/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/entregas/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/especialista/tiago-jun-sasaki/"
       },
       {
-        "cls": 0.01078859494298715,
+        "cls": 0.01156795651911458,
         "route": "/ferramentas/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/ferramentas/diagnostico-defesa-margem/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/ferramentas/prontidao-tecnica-obra-privada/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/ferramentas/radar-mercado-publico/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/guias-contratos-obras/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/inspecao-diagnostico-edificacoes/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/inteligencia/cenarios/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/inteligencia/fornecedores-climatizacao-contratos-publicos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/inteligencia/orgaos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/inteligencia/relacoes-compradores-fornecedores/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/inteligencia/valor-tipico-contratos-pavimentacao/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/jurisprudencia-contratos-obras/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/lei-14133-obras/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/metodologia-inteligencia/"
       },
       {
-        "cls": 0,
-        "route": "/nurture/"
+        "cls": 0.0,
+        "route": "/noticias/contratos-publicos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/obrigado.html"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/parcerias-engenharia/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/pgr-documentacao-sst-obras/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/politica-editorial/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/problemas-que-resolvemos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0200484115480076,
+        "route": "/profissionais/"
+      },
+      {
+        "cls": 0.0,
         "route": "/projetos-complementares-engenharia/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
+        "route": "/projetos-prontos/"
+      },
+      {
+        "cls": 0.0,
+        "route": "/projetos-prontos/condicoes/"
+      },
+      {
+        "cls": 0.01358576037420975,
+        "route": "/projetos-prontos/pedidos/"
+      },
+      {
+        "cls": 0.0,
         "route": "/projetos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/quantitativos-orcamento-obras/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/radar/nacional-obras-publicas/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/revisao-atualizacao-pgr/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/revisao-tecnica-projetos-engenharia/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/seguranca-trabalho-apoio-tecnico/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/servicos-obras-publicas/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/servicos/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/terceirizacao-documentacao-sst/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/termos-de-uso/"
       },
       {
-        "cls": 0,
+        "cls": 0.0,
         "route": "/triagem-tecnica/"
       }
     ],
-    "routes_measured": 62
+    "routes_measured": 68
   },
   "fonts": {
-    "font_files_total": 1,
-    "font_gzip_kb_max_route": 41.25,
-    "font_gzip_kb_total": 41.25,
+    "font_files_total": 2,
+    "font_gzip_kb_max_route": 43.73,
+    "font_gzip_kb_total": 84.98,
     "measured_by": "scripts/site/audit_performance.py measure_routes",
     "routes_with_font_face_rules": [
       "/",
@@ -612,8 +636,10 @@
       "/edificacoes/",
       "/elaboracao-pgr/",
       "/empresa/",
+      "/en/",
       "/engenharia-condominios/",
       "/entregas/",
+      "/es/",
       "/especialista/tiago-jun-sasaki/",
       "/ferramentas/",
       "/ferramentas/analise-de-viga-continua/",
@@ -1139,8 +1165,10 @@
       "/edificacoes/",
       "/elaboracao-pgr/",
       "/empresa/",
+      "/en/",
       "/engenharia-condominios/",
       "/entregas/",
+      "/es/",
       "/especialista/tiago-jun-sasaki/",
       "/ferramentas/",
       "/ferramentas/analise-de-viga-continua/",

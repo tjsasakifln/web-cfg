@@ -52,7 +52,7 @@ for (const file of html) {
   // Both bounded projections retain the institutional styles from styles.css.
   // Require their actual content-addressed files, including the diagnostic's
   // complementary sheet; all other routes still require the complete canon.
-  const requiredSources = file === 'index.html'
+  const requiredSources = ['index.html', 'en/index.html', 'es/index.html'].includes(portable)
     ? ['assets/home-base.css', 'assets/home-10x.css']
     : file === 'ferramentas/diagnostico-defesa-margem/index.html'
       ? ['assets/tool-bundles/diagnostico-base.css', 'assets/tool-bundles/diagnostico-defesa-margem.css']
