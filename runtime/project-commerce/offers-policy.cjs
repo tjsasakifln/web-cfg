@@ -20,6 +20,7 @@ function readOffer(filename = CATALOG_PATH) {
   check(c?.schema === 'confenge.button-offers/1' && /^\d{4}-\d{2}-\d{2}-v\d+$/.test(c.version || '') && c.currency === 'BRL' &&
     c.authorization?.publicPrices === true && c.authorization?.checkout === true &&
     Number.isSafeInteger(c.responseBusinessDays) && c.responseBusinessDays > 0 &&
+    Number.isSafeInteger(c.commitments?.lateRefundPercent) && c.commitments.lateRefundPercent > 0 && c.commitments.lateRefundPercent <= 100 &&
     safeText(c.supplier?.legalName, 1, 250) && c.supplier.registration === '52.407.089/0001-09' &&
     safeText(c.supplier.email, 5, 254) && safeText(c.supplier.phone, 8, 30) &&
     Array.isArray(c.offers) && c.offers.length > 0 && new Set(c.offers.map(o => o.id)).size === c.offers.length &&
@@ -50,11 +51,11 @@ function termsText(o, c) {
     `1. Serviço. A CONFENGE entrega: ${o.deliverable}. Está incluído:\n${list(o.inside)}`,
     `2. Fora do preço:\n${list(o.outside)}`,
     `3. Preço e prazo:\n${prices}${o.priceNote ? `\n${o.priceNote}` : ''}`,
-    `4. Início do prazo. O prazo conta ${o.startsAfter}. A CONFENGE confere cada envio em até um dia útil e confirma o início por escrito, ou diz o que falta. A contagem para enquanto se espera documento, acesso ou resposta do cliente.`,
+    `4. Início do prazo. O prazo conta ${o.startsAfter}. A CONFENGE confere cada envio em até um dia útil e confirma o início por escrito, ou diz o que falta. A contagem para enquanto se espera documento, acesso ou resposta do cliente. Se a entrega passar do prazo por causa da CONFENGE, o cliente recebe de volta ${c.commitments.lateRefundPercent}% do preço do serviço, uma vez por pedido, pelo mesmo meio de pagamento. Permanecem os demais direitos legais.`,
     `5. O que enviar:\n${list(o.inputs)}`,
     `6. Pagamento. O pagamento é feito no Mercado Pago, pelos meios que ele oferecer.${half ? ' Nas opções a partir de R$ 4.900, metade é paga na contratação e metade na entrega.' : ' O valor é pago na contratação.'}${request ? ` Quando houver conferência prévia, nada é cobrado no envio. A CONFENGE responde em até ${c.responseBusinessDays} dia útil e, se aceitar o pedido, manda o link de pagamento.` : ''}`,
     '7. Se não couber. Se o caso não se enquadrar no escopo publicado, a CONFENGE avisa antes de começar e devolve o valor integral, salvo se o cliente aceitar uma nova proposta.',
-    `8. Resultado. ${o.limit} A correção de erro da CONFENGE é feita sem custo.`,
+    `8. Resultado. ${o.limit} Erro da CONFENGE é corrigido sem custo, sem limite de rodadas. Mudança de escopo ou de informação enviada pelo cliente é combinada à parte.`,
     '9. Cancelamento. O consumidor pode desistir em até sete dias da contratação, nos termos do Código de Defesa do Consumidor, sem motivo obrigatório, pelo próprio pedido ou pelos canais de atendimento. A devolução é integral e pedida ao Mercado Pago. Permanecem os demais direitos legais.',
     '10. Dados. Os dados e arquivos são usados para executar o serviço, atender o cliente e cumprir obrigações legais, conforme a Política de Privacidade.'].join('\n\n');
 }
