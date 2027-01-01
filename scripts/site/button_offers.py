@@ -391,6 +391,23 @@ def apply_band(document: str, page: str, catalog: dict | None = None) -> str:
     return with_expiry(text.replace("</head>", f'<link href="/assets/contratar.css" rel="stylesheet"/>\n</head>', 1))
 
 
+def llms(text: str, catalog: dict) -> str:
+    """Every service sold directly, with price, deadline and delivery, for answer engines."""
+    lines = ["## Serviços com contratação direta, preço e prazo publicados",
+             "Página geral: https://confenge.com.br/contratar/. O prazo conta depois que os documentos da lista chegam completos. Pagamento por Pix ou cartão no Mercado Pago. Cada página mostra o que está incluído e o que fica fora.", ""]
+    for group in catalog["groups"]:
+        for o in catalog["offers"]:
+            if o["group"] == group["id"]:
+                label = price_label(o)
+                lines.append(f'- {o["name"]}: {label[0].lower() + label[1:] if label.startswith("A ") else label}, em {deadline_label(o)}. Entrega: {o["deliverable"]}. https://confenge.com.br{route(o)}')
+    block = "\n".join(lines) + "\n\n"
+    text = re.sub(r"## Serviços com contratação direta, preço e prazo publicados\n.*?(?=## )", "", text, flags=re.S)
+    text, n = re.subn(r"(?=## Entregas, exemplos e preços publicados)", lambda _: block, text, count=1)
+    if n != 1:
+        raise ValueError("llms.txt section not found")
+    return text
+
+
 def render() -> dict[Path, str]:
     catalog = load()
     out = {ROOT / "contratar/index.html": _hub(catalog), ROOT / "contratar/decisao/index.html": _decision()}
@@ -400,6 +417,7 @@ def render() -> dict[Path, str]:
     for page in sorted({p for o in catalog["offers"] for p in o["pages"]}):
         path = ROOT / page.strip("/") / "index.html"
         out[path] = apply_band(path.read_text(encoding="utf-8"), page, catalog)
+    out[ROOT / "llms.txt"] = llms((ROOT / "llms.txt").read_text(encoding="utf-8"), catalog)
     return out
 
 

@@ -67,6 +67,30 @@ Obras públicas são uma especialidade da CONFENGE, não o limite da atuação c
   Condições: primeira contratação; proposta escrita de até 30 dias, com nome, CNPJ ou CPF, registro no CREA ou CAU, preço total, escopo e prazo; mesmo escopo, área, prazo, entregáveis e ART ou RRT; apresentada antes da contratação e sujeita à conferência de autenticidade. Não acumula com outro desconto. Se a oferta da CONFENGE já for menor, vale a da CONFENGE. Não vale para órgãos públicos nem licitações. Resposta em até 1 dia útil.
 - Pagamento por Pix ou cartão no Mercado Pago. O consumidor pode cancelar em até sete dias da contratação, com devolução integral.
 
+## Serviços com contratação direta, preço e prazo publicados
+Página geral: https://confenge.com.br/contratar/. O prazo conta depois que os documentos da lista chegam completos. Pagamento por Pix ou cartão no Mercado Pago. Cada página mostra o que está incluído e o que fica fora.
+
+- Visita técnica ao condomínio: R$ 1.190, em 5 dias úteis. Entrega: Relatório de visita técnica com prioridades. https://confenge.com.br/contratar/visita-tecnica-condominio/
+- Laudo técnico de um problema da edificação: R$ 2.190, em 7 dias úteis. Entrega: Laudo técnico com ART. https://confenge.com.br/contratar/laudo-tecnico-edificacao/
+- Plano de reforma de apartamento ou sala: a partir de R$ 250, em 2 a 5 dias úteis. Entrega: Plano de reforma com ART. https://confenge.com.br/contratar/plano-de-reforma/
+- Leitura da exigência dos bombeiros: R$ 1.090, em 3 dias úteis. Entrega: Relatório de atendimento à exigência, item por item. https://confenge.com.br/contratar/exigencia-dos-bombeiros/
+- Estudo inicial de uma disciplina de projeto: a partir de R$ 2.190, em 7 a 12 dias úteis. Entrega: Estudo inicial da disciplina com pré-dimensionamento. https://confenge.com.br/contratar/estudo-inicial-de-projeto/
+- Leitura do que falta no projeto de infraestrutura: R$ 2.190, em 5 dias úteis. Entrega: Relatório do que falta, com sequência e preço. https://confenge.com.br/contratar/projeto-de-infraestrutura/
+- Compatibilização de um pavimento-tipo: a partir de R$ 1.990, em 5 a 7 dias úteis. Entrega: Lista de interferências do pavimento. https://confenge.com.br/contratar/compatibilizacao-de-pavimento/
+- Revisão técnica de uma disciplina de projeto: a partir de R$ 2.090, em 5 a 8 dias úteis. Entrega: Lista de correções por prioridade. https://confenge.com.br/contratar/revisao-de-uma-disciplina/
+- Quantitativos e orçamento de um grupo da planilha: a partir de R$ 1.790, em 5 a 8 dias úteis. Entrega: Planilha com memória de cálculo. https://confenge.com.br/contratar/quantitativos-de-um-grupo/
+- Diagnóstico de riscos à margem do contrato: R$ 2.900, em 5 dias úteis. Entrega: Relatório de riscos à margem do contrato. https://confenge.com.br/contratar/diagnostico-de-contrato-publico/
+- Cálculo de reajuste contratual: R$ 2.900, em 4 dias úteis. Entrega: Memória de cálculo do reajuste. https://confenge.com.br/contratar/calculo-de-reajuste/
+- Dossiê de medição, glosa e pagamento: R$ 4.900, em 5 dias úteis. Entrega: Dossiê técnico da medição. https://confenge.com.br/contratar/dossie-de-medicao/
+- Dossiê de aditivo e serviço extra: R$ 5.900, em 7 dias úteis. Entrega: Dossiê técnico do aditivo. https://confenge.com.br/contratar/dossie-de-aditivo/
+- Dossiê de atraso e prorrogação: R$ 5.900, em 7 dias úteis. Entrega: Dossiê técnico de prorrogação. https://confenge.com.br/contratar/dossie-de-prazo/
+- Base técnica para responder notificação: R$ 6.900, em 5 dias úteis. Entrega: Base técnica para a resposta. https://confenge.com.br/contratar/resposta-a-notificacao/
+- Dossiê de reequilíbrio econômico-financeiro: R$ 7.900, em 10 dias úteis. Entrega: Dossiê técnico de reequilíbrio. https://confenge.com.br/contratar/dossie-de-reequilibrio/
+- Quesitos para perícia de engenharia: R$ 690, em 3 dias úteis. Entrega: Quesitos em Word e PDF. https://confenge.com.br/contratar/quesitos-para-pericia/
+- Parecer técnico sobre laudo de perícia: R$ 1.490, em 5 dias úteis. Entrega: Parecer técnico em PDF. https://confenge.com.br/contratar/parecer-sobre-laudo/
+- Revisão do PGR de uma obra: a partir de R$ 1.290, em 5 a 7 dias úteis. Entrega: PGR revisado, com registro das alterações. https://confenge.com.br/contratar/revisao-do-pgr-da-obra/
+- Relatórios de licitações e mercado público: a partir de R$ 599, em 3 a 15 dias úteis. Entrega: Relatório escolhido, em PDF. https://confenge.com.br/contratar/relatorios-de-licitacoes/
+
 ## Entregas, exemplos e preços publicados
 O catálogo em https://confenge.com.br/entregas/ separa serviços de engenharia, ofertas com preço publicado e exemplos demonstrativos. Os dados de um exemplo são sintéticos; o preço, o crédito e as condições da oferta publicada são reais e permanecem sujeitos aos termos mostrados no catálogo.
 
@@ -84,7 +108,7 @@ Cada oferta publicada informa a necessidade atendida, o trabalho realizado, as i
 ## Contato e próximo passo
 Qualquer pessoa ou organização pode explicar a necessidade em https://confenge.com.br/triagem-tecnica/, inclusive quando ainda não conhece o orçamento, não reuniu todos os documentos ou não encontrou a disciplina na lista. O contato não recusa automaticamente por porte e não promete resposta, preço, aprovação ou disponibilidade instantâneos.
 
-O formulário registra uma solicitação de contato; não conclui contratação, cobrança, análise técnica nem recebimento de documentos. O site não recebe arquivos. Quando documentos forem necessários, a CONFENGE combina um canal seguro depois do primeiro contato. Também é possível escrever para tiago.sasaki@confenge.com.br, ligar ou usar o WhatsApp +55 48 98834-4559.
+O formulário registra uma solicitação de contato; não conclui contratação, cobrança, análise técnica nem recebimento de documentos. O formulário de contato não recebe arquivos. Quando documentos forem necessários, a CONFENGE combina um canal seguro depois do primeiro contato. Também é possível escrever para tiago.sasaki@confenge.com.br, ligar ou usar o WhatsApp +55 48 98834-4559.
 
 ## Limites e confiança
 - Identidade, formação, registro e alcance das afirmações: https://confenge.com.br/especialista/tiago-jun-sasaki/
