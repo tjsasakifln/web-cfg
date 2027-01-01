@@ -207,7 +207,7 @@ def _main(offer: dict, catalog: dict) -> str:
         pay = "Só depois da nossa resposta, que sai em até um dia útil"
     button = "Pedir agora" if offer["mode"] == "request" else "Contratar agora"
     pages = [p for p in offer["pages"]]
-    more = f'<p><a href="{esc(pages[0])}">Conheça o serviço completo</a></p>' if pages else ""
+    more = f'<p class="ct-more"><a href="{esc(pages[0])}">Conheça o serviço completo</a></p>' if pages else ""
     note = f'<p class="ct-help">{esc(offer["priceNote"])}</p>' if offer.get("priceNote") else ""
     return f'''<main id="conteudo">
 <nav aria-label="Navegação estrutural" class="breadcrumbs container"><ol><li><a href="/">Início</a></li><li><a href="/contratar/">Contratar</a></li><li aria-current="page">{esc(offer["name"])}</li></ol></nav>
@@ -217,7 +217,8 @@ def _main(offer: dict, catalog: dict) -> str:
 <p class="content-lead">{esc(offer["lead"])}</p>
 <dl class="ct-facts"><div><dt>Preço</dt><dd>{price_label(offer)}</dd></div><div><dt>Prazo</dt><dd>{deadline_label(offer)}</dd></div><div><dt>Pagamento</dt><dd>{pay}</dd></div></dl>
 <p class="ct-actions"><a class="button button-primary button-lg" href="#contratar">{button}</a> <a class="button button-secondary" data-cta-id="contratar-whatsapp" href="{esc(whatsapp(offer))}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></p>
-<p class="offer-substance"><strong>Você recebe:</strong> {esc(offer["deliverable"])}.</p>{note}
+<p class="offer-substance"><strong>Você recebe:</strong> {esc(offer["deliverable"])}.</p>
+<p class="ct-help">Responsável técnico: engenheiro civil <a href="/especialista/tiago-jun-sasaki/">Tiago Jun Sasaki</a>, CREA-SC 166954-1.</p>{note}
 </div></section>
 <section class="section" aria-labelledby="escopo-title"><div class="container"><h2 id="escopo-title">O que você contrata</h2>
 <p class="measure">{esc(offer["when"])} Para {esc(offer["forWho"][:1].lower() + offer["forWho"][1:])}.</p>
@@ -229,7 +230,7 @@ def _main(offer: dict, catalog: dict) -> str:
 </main>'''
 
 
-def _document(path: str, title: str, description: str, main: str, script: Path | None, robots: str = "noindex,follow") -> str:
+def _document(path: str, title: str, description: str, main: str, script: Path | None, robots: str = "index,follow,max-image-preview:large") -> str:
     from scripts.site.shell_nav import load_brand, sync_text
 
     shell = SHELL.read_text(encoding="utf-8")

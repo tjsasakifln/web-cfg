@@ -87,7 +87,7 @@ test("a saída não reivindica revisão profissional nem expõe dados em analyti
   const app=readFileSync(resolve(root,"ferramentas/analises-de-obra/aplicativo.mjs"),"utf8");
   const html=readFileSync(resolve(root,"ferramentas/analises-de-obra/index.html"),"utf8");
   assert.match(html,/CONFENGE/);
-  assert.match(html,/noindex,follow/);
+  assert.match(html,/content="index,follow/);
   assert.match(html,/logo-confenge-500-f8a83f6d/);
   assert.match(html,/id="formulario" method="post"/);
   assert.match(app,/credits\.deliverLocal\(preparedExport\)/);

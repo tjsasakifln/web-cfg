@@ -64,21 +64,19 @@ def _delegated_row(tmp_path: Path) -> dict:
     return row
 
 
-def test_committed_decisions_release_only_the_two_approved_pages():
+def test_committed_decisions_release_only_the_approved_pages():
     data = load_decisions()
-    assert data["canary_cap"] == 2
+    assert data["canary_cap"] == 3
     report = evaluate_striking_distance(data=data)
     assert report["ok"], report["fails"]
     released = [
         "/conteudos/chuva-prorrogacao-prazo-obra-publica/",
+        "/conteudos/aditivo-qualitativo-quantitativo/",
         "/conteudos/prazo-vigencia-prazo-execucao-contrato-obra/",
     ]
     assert report["indexed_live"] == released
     for target in released:
         assert report["decisions"][target] == "REWRITE_THEN_INDEX"
-    assert report["decisions"]["/conteudos/aditivo-qualitativo-quantitativo/"] == (
-        "KEEP_NOINDEX"
-    )
     rows = {row["path"]: row for row in data["urls"]}
     for target in released:
         target_html = (ROOT / rows[target]["html"]).read_text(encoding="utf-8")
@@ -88,9 +86,6 @@ def test_committed_decisions_release_only_the_two_approved_pages():
         approval = rows[target]["approval"]
         assert approval["material_author"] != approval["reviewer_executor"]
         assert approval["manual_human_review"] is False
-    held = rows["/conteudos/aditivo-qualitativo-quantitativo/"]
-    assert is_noindex((ROOT / held["html"]).read_text(encoding="utf-8"))
-    assert may_flip_index(held) is False
 
 
 def test_owner_route_release_does_not_extend_to_another_page(tmp_path: Path):
@@ -112,10 +107,9 @@ def test_indexed_canary_without_approve_cli_fails_closed():
     assert any("unauthorized_index" in f or "canary_indexed" in f for f in report["fails"])
 
 
-def test_third_canary_exceeds_cap():
+def test_canary_above_cap_is_refused():
     data = copy.deepcopy(load_decisions())
-    for row in data["urls"]:
-        row["canary"] = True
+    data["urls"].append(copy.deepcopy(data["urls"][0]))
     report = evaluate_striking_distance(data=data)
     assert report["ok"] is False
     assert "canary_cap_exceeded" in report["fails"]

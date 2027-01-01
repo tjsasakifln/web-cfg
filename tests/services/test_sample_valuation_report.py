@@ -1,6 +1,7 @@
 """The fictitious report: one source for page and PDF, honest and reachable from the purchase."""
 import json
 import math
+import hashlib
 import re
 from pathlib import Path
 import sys
@@ -46,7 +47,8 @@ def test_page_shows_the_generated_report_first_and_names_it_fictitious():
     flat = TEXT(section)
     for value in re.findall(r"R\$\u00a0[\d.,]*\d", report_html()):
         assert value.replace("\u00a0", " ") in flat, value
-    assert f'href="{PDF_HREF}" download' in section and "#comprar" in section
+    version = hashlib.sha256((ROOT / PDF_HREF[1:]).read_bytes()).hexdigest()[:8]
+    assert f'href="{PDF_HREF}?v={version}" download' in section and "#comprar" in section
     assert PDF.read_bytes().startswith(b"%PDF-") and PREVIEW.is_file()
 
 

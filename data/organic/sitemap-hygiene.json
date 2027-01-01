@@ -1,8 +1,8 @@
 {
   "ok": true,
   "issues": [],
-  "url_count": 412,
-  "static_url_count": 412,
+  "url_count": 435,
+  "static_url_count": 435,
   "dynamic_sitemaps": [
     {
       "loc": "https://confenge.com.br/noticias/contratos-publicos/sitemap.xml",
@@ -19,7 +19,7 @@
       "url_count": null
     }
   ],
-  "unique_paths": 412,
+  "unique_paths": 435,
   "locs": [
     "https://confenge.com.br/",
     "https://confenge.com.br/acompanhamento-contratos-obras/",
@@ -60,6 +60,7 @@
     "https://confenge.com.br/conflitos/",
     "https://confenge.com.br/conteudos/",
     "https://confenge.com.br/conteudos/aditivo-empreitada-por-preco-global/",
+    "https://confenge.com.br/conteudos/aditivo-qualitativo-quantitativo/",
     "https://confenge.com.br/conteudos/administracao-local-orcamento-obra-publica/",
     "https://confenge.com.br/conteudos/administracao-local-prolongada-obra-publica/",
     "https://confenge.com.br/conteudos/alvara-de-construcao-como-tirar/",
@@ -270,6 +271,27 @@
     "https://confenge.com.br/conteudos/visita-tecnica-licitacao-obra-publica/",
     "https://confenge.com.br/conteudos/vistoria-entrega-chaves-checklist/",
     "https://confenge.com.br/conteudos/volume-de-concreto-calculo/",
+    "https://confenge.com.br/contratar/",
+    "https://confenge.com.br/contratar/calculo-de-reajuste/",
+    "https://confenge.com.br/contratar/compatibilizacao-de-pavimento/",
+    "https://confenge.com.br/contratar/diagnostico-de-contrato-publico/",
+    "https://confenge.com.br/contratar/dossie-de-aditivo/",
+    "https://confenge.com.br/contratar/dossie-de-medicao/",
+    "https://confenge.com.br/contratar/dossie-de-prazo/",
+    "https://confenge.com.br/contratar/dossie-de-reequilibrio/",
+    "https://confenge.com.br/contratar/estudo-inicial-de-projeto/",
+    "https://confenge.com.br/contratar/exigencia-dos-bombeiros/",
+    "https://confenge.com.br/contratar/laudo-tecnico-edificacao/",
+    "https://confenge.com.br/contratar/parecer-sobre-laudo/",
+    "https://confenge.com.br/contratar/plano-de-reforma/",
+    "https://confenge.com.br/contratar/projeto-de-infraestrutura/",
+    "https://confenge.com.br/contratar/quantitativos-de-um-grupo/",
+    "https://confenge.com.br/contratar/quesitos-para-pericia/",
+    "https://confenge.com.br/contratar/relatorios-de-licitacoes/",
+    "https://confenge.com.br/contratar/resposta-a-notificacao/",
+    "https://confenge.com.br/contratar/revisao-de-uma-disciplina/",
+    "https://confenge.com.br/contratar/revisao-do-pgr-da-obra/",
+    "https://confenge.com.br/contratar/visita-tecnica-condominio/",
     "https://confenge.com.br/defesa-margem-contratos-publicos/",
     "https://confenge.com.br/defesa-tecnica-contratos-publicos/",
     "https://confenge.com.br/diagnostico-b2g-360/",
@@ -284,6 +306,7 @@
     "https://confenge.com.br/especialista/tiago-jun-sasaki/",
     "https://confenge.com.br/ferramentas/",
     "https://confenge.com.br/ferramentas/analise-de-viga-continua/",
+    "https://confenge.com.br/ferramentas/analises-de-obra/",
     "https://confenge.com.br/ferramentas/calculadora-bdi/",
     "https://confenge.com.br/ferramentas/calculadora-de-beiral/",
     "https://confenge.com.br/ferramentas/calculadora-psicrometrica/",
@@ -435,7 +458,7 @@
     "https://confenge.com.br/ferramentas/planilhas/viga-carga-pontual/"
   ],
   "families": {
-    "core": 350,
+    "core": 373,
     "editorial": 4,
     "inteligencia": 10,
     "contract_analysis": 2,

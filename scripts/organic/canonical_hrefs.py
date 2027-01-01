@@ -226,12 +226,16 @@ def rewrite_html(html: str) -> str:
     return _A_OPEN.sub(lambda m: rewrite_open_anchor(m.group(0)), html)
 
 
+# A file under /assets/ with its content version is not a second page.
+_VERSIONED_ASSET = re.compile(r"/assets/[^?#]+\.[a-z0-9]+\?v=[0-9a-f]{8,}")
+
+
 def parameterized_internal_hrefs(html: str) -> list[str]:
-    """Internal href values that still carry a query string."""
+    """Internal page hrefs that still carry a query string."""
     found: list[str] = []
     for match in _HREF.finditer(html or ""):
         href = unescape(match.group(2).strip())
-        if not href or is_external_href(href):
+        if not href or is_external_href(href) or _VERSIONED_ASSET.fullmatch(href):
             continue
         path_part = href.split("#")[0]
         frag = href.split("#", 1)[1] if "#" in href else ""

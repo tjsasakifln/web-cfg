@@ -333,3 +333,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def test_line_break_wrapper_does_not_split_the_visible_text():
+    from scripts.site.html_integrity import normalize_text
+
+    assert normalize_text("Acórdão <span data-opaque-token>1753/2026-Plenário</span>, firmou") == "Acórdão 1753/2026-Plenário, firmou"

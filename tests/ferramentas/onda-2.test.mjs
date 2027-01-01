@@ -177,7 +177,7 @@ test("a segunda onda compartilha carteira de créditos e não adiciona dependên
   const first=readFileSync(resolve(root,"ferramentas/analises-de-obra/vendor/LICENSE-PAPAPARSE.txt"),"utf8");
   assert.match(app,/credits\.deliverLocal/);
   assert.match(page,/48 ferramentas/);
-  assert.match(page,/noindex,follow/);
+  assert.match(page,/content="index,follow/);
   assert.match(first,/MIT License/);
   assert.doesNotMatch(app,/innerHTML\s*=/);
   assert.equal(TOOLS.filter(x=>x.category==="Segurança e qualidade").length,5);

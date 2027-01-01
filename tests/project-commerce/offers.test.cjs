@@ -183,7 +183,7 @@ test('the page shows the terms, prices, documents and mode that the server uses'
   const { termsFor } = require('../../runtime/project-commerce/service-policy.cjs');
   for (const o of catalog.offers) {
     const html = fs.readFileSync(path.join(root, 'contratar', o.id, 'index.html'), 'utf8');
-    assert.match(html, /<meta name="robots" content="noindex,follow"\/>/);
+    assert.match(html, /<meta name="robots" content="index,follow,max-image-preview:large"\/>/);
     const shown = plain(/id="condicoes">[\s\S]*?<div>([\s\S]*?)<\/div>/.exec(html)[1]).split('\n').filter(Boolean).join('\n');
     const sold = termsFor({ supplier: catalog.supplier, terms: { version: catalog.version, url: '/', text: policy.termsText(o, catalog) } }).text;
     assert.equal(shown, sold.split('\n').filter(Boolean).join('\n'), o.id);

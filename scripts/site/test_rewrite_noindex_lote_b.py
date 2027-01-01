@@ -209,7 +209,6 @@ NAO_LIBERADOS = (
     "conteudos/divergencia-diario-obra-fiscalizacao",
     "conteudos/registro-contemporaneo-pleito-obra",
     "conteudos/cronologia-contrato-obra-publica",
-    "conteudos/aditivo-qualitativo-quantitativo",
     "conteudos/glosa-de-medicao-obra-publica",
     "conteudos/medicao-de-obra-publica-rejeitada",
     "lei-14133-obras/art-124-alteracao-contratual-obra",

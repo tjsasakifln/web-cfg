@@ -371,10 +371,8 @@ const historicalSeoOnlyExempt = new Set(committedSummary.coverage.seo_only_exemp
 assert.deepEqual(historicalSeoOnlyExempt, new Set(["/noticias/contratos-publicos/"]),
   "the immutable November 19 Lighthouse snapshot must preserve its original noindex allowance");
 assert.deepEqual(new Set([...seoOnlyExempt].filter((route) => !historicalSeoOnlyExempt.has(route))),
-  // 2026-12-30: /contratar/ is noindex by design (the service page owns the
-  // search intent). Only is-crawlable is excluded; both are measured in CI.
-  new Set(["/contratar/decisao/", "/contratar/visita-tecnica-condominio/",
-    "/ferramentas/analises-de-obra/", "/ferramentas/medir-planta-pdf/workbench/"]),
+  // Only is-crawlable is excluded; both are measured in CI.
+  new Set(["/contratar/decisao/", "/ferramentas/medir-planta-pdf/workbench/"]),
   "new noindex workspaces must receive live Lighthouse measurement");
 const measuredPages = interfaceCoverage.lighthouse.pages.filter((path) => !seoExempt.has(path));
 // The committed November 19 matrix is immutable. The current CI Lighthouse
