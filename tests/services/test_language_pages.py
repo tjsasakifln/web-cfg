@@ -1,5 +1,7 @@
 """The PT/ES/EN selector opens real pages that declare each other as alternates."""
+import json
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import pytest
@@ -64,3 +66,34 @@ def test_page_shows_every_field_of_the_home(code):
     opening = re.search(r"<title>(.*?)</title>.*?<h1[^>]*>(.*?)</h1>", html, re.S)
     assert not re.match(r"(?i)structural|cálculo estructural", opening.group(1))
     assert not re.search(r"(?i)structural|estructural", opening.group(2))
+
+
+@pytest.mark.parametrize("code", ["es", "en"])
+def test_page_gives_the_reason_to_hire_with_the_published_numbers(code):
+    """Founder, 2027-01-01: price, guarantees and the local engineer come before the list of services."""
+    from scripts.site.render_language_pages import RATE, example_prices
+
+    html = (ROOT / PAGES[code][0]).read_text(encoding="utf-8")
+    order = [html.index(f'id="{ident}"') for ident in ("price", "guarantees", "how", "services", "contact")]
+    assert order == sorted(order)
+
+    offer = json.loads((ROOT / "data/projects-ready/service-offer.v1.json").read_text(encoding="utf-8"))["pricing"]
+    late = json.loads((ROOT / "data/commercial/button-offers.v1.json").read_text(encoding="utf-8"))["commitments"]
+    total = Decimal(sum(example_prices())) / 100
+    dollars = (total / RATE["usd"]).quantize(Decimal(1), ROUND_HALF_UP)
+    assert f"US$ {dollars}</td>" in html and f"US$ {dollars}</a>" in html
+    assert RATE["date"][code] in html
+
+    guarantees = html[html.index('id="guarantees"'):html.index('id="how"')]
+    assert f"{late['lateRefundPercent']}%" in guarantees and "100%" in guarantees and "5%" in guarantees
+    assert offer["firstContract"]["lastDay"] == "2027-05-31"
+    assert {"en": "May 31, 2027", "es": "31 de mayo de 2027"}[code] in guarantees
+    assert offer["firstContract"]["previewBusinessDays"] == 3
+    assert {"en": "three business days", "es": "tres días hábiles"}[code] in guarantees
+
+
+@pytest.mark.parametrize("code", ["es", "en"])
+def test_page_never_claims_a_foreign_licence_or_sealing_after_the_fact(code):
+    html = (ROOT / PAGES[code][0]).read_text(encoding="utf-8")
+    assert {"en": "Your engineer directs and signs.", "es": "Su ingeniero dirige y firma."}[code] in html
+    assert not re.search(r"(?i)licensed in (the )?(u\.?s|all)|guaranteed? approval|aprobación garantizada|eurocode|eurocódigo|\bACI\b|\bAISC\b", html)
