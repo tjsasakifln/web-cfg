@@ -710,6 +710,35 @@ try {
   );
 }
 
+const oversizedInput = path.join(tmp, "insights_oversized.json");
+fs.writeFileSync(
+  oversizedInput,
+  JSON.stringify({ ...insights, analyses: { rows: Array.from({ length: 20000 }, () => ({ status: "join_absent", impressions: 1 })) } }),
+  "utf8",
+);
+let oversizedFetches = 0;
+let oversizedError = "";
+try {
+  await publish({
+    input: oversizedInput,
+    syncStatePath: statePath,
+    historyStatePath: historyPath,
+    baseUrl: "https://confenge.com.br",
+    token: "test-token-at-least-16-chars",
+    fetchImpl: async () => {
+      oversizedFetches += 1;
+      throw new Error("unexpected_fetch");
+    },
+  });
+} catch (error) {
+  oversizedError = error.message;
+}
+check(
+  "oversized_payload_named_before_sending",
+  /^gsc_insights_payload_over_limit:\d+:524288$/.test(oversizedError) && oversizedFetches === 0,
+  oversizedError,
+);
+
 const restoredPath = path.join(tmp, "restored-history.json");
 const restored = await restoreHistory({
   output: restoredPath,

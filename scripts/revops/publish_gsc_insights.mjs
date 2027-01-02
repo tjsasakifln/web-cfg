@@ -13,6 +13,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const DEFAULT_INPUT = path.join(root, "data/revops/gsc/insights_latest.json");
 const DEFAULT_SYNC_STATE = path.join(root, "data/revops/gsc/last_sync.json");
 const DEFAULT_HISTORY_STATE = path.join(root, "data/revops/gsc/history.json");
+// Same ceiling as ops.cjs and the runtime adapter. Checked before sending so the
+// log names the size instead of a bare 413 from the transport.
+const MAX_INGEST_BYTES = 512 * 1024;
 const SAFE_GSC_QUERY_KEYS = new Set([
   "query_class",
   "query_count",
@@ -265,12 +268,17 @@ export async function publish({
     produced_at: history.last_attempt?.attempted_at,
     source: "search_analytics_api",
   };
+  const payload = JSON.stringify({ producer, history, ...(insights ? { insights } : {}) });
+  const payloadBytes = Buffer.byteLength(payload, "utf8");
+  if (payloadBytes > MAX_INGEST_BYTES) {
+    throw new Error(`gsc_insights_payload_over_limit:${payloadBytes}:${MAX_INGEST_BYTES}`);
+  }
   const endpoint = `${baseUrl.replace(/\/$/, "")}/.netlify/functions/ops`;
   const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
   const post = await fetchImpl(`${endpoint}?action=gsc_insights_ingest`, {
     method: "POST",
     headers,
-    body: JSON.stringify({ producer, history, ...(insights ? { insights } : {}) }),
+    body: payload,
   });
   const posted = await responseJson(post);
   if (

@@ -122,6 +122,27 @@ def main() -> int:
                 "avcb" in (q.get("query") or "").lower()
                 for q in insights["analyses"]["legacy_entity_demand_still_ranking"]
             ), str(insights["analyses"]["legacy_entity_demand_still_ranking"]))
+            # 2026-12-18: an open-ended list outgrew the 512 KiB ingest limit.
+            # Far more demand than today must still fit, strongest rows first.
+            heavy = {
+                **payload,
+                "queries": [
+                    {"query": f"projeto de engenharia {i}", "impressions": i + 1, "clicks": 0, "ctr": 0.0,
+                     "position": 8.0, "intent": "commercial", "cluster": "other", "branded": False}
+                    for i in range(20000)
+                ],
+                "pages": [
+                    {"page": f"https://confenge.com.br/servico-{i}/", "impressions": i + 1, "clicks": 0,
+                     "ctr": 0.0, "position": 8.0, "cluster": "other", "intent": "commercial", "branded": False}
+                    for i in range(5000)
+                ],
+            }
+            large = sdo.redact_live_query_fields(sdo.analyze(heavy))
+            size = len(json.dumps(large, ensure_ascii=False).encode("utf-8"))
+            ok("insights_size_bounded", size < 300 * 1024, str(size))
+            capped = large["analyses"]["detection_classes"]["impressions_without_adequate_answer"]
+            ok("insights_cap_states_total", capped.get("items_truncated") is True and capped["items_total"] > len(capped["items"]) == sdo.MAX_PUBLISHED_ITEMS)
+            ok("insights_cap_keeps_strongest", capped["items"][0]["impressions"] == 20000)
             ok("attribution_warning", "aggregate" in insights["attribution_warning"].lower())
             # No fake lead↔query join field
             blob = json.dumps(insights)
