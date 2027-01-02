@@ -31,3 +31,36 @@ def test_visitor_abroad_reaches_contact_in_the_page_language(code):
     assert "https://wa.me/5548988344559?text=" in main and "mailto:" in main
     assert "+55 48" in main
     assert not re.search(r"Solicitar proposta|Falar pelo|Você|engenharia", main)
+
+
+@pytest.mark.parametrize("code", ["es", "en"])
+def test_build_keeps_header_and_footer_in_the_page_language(code, tmp_path):
+    """The artifact steps used to add the Portuguese bar and footer."""
+    from scripts.site.public_footer import PublicFooterError, apply_public_footer_tree
+    from scripts.site.public_navigation import promote_public_navigation
+
+    rel = PAGES[code][0]
+    source = (ROOT / rel).read_text(encoding="utf-8")
+    assert promote_public_navigation(source, relative_path=rel, include_portals=True) == source
+    page = tmp_path / rel
+    page.parent.mkdir()
+    page.write_text(source, encoding="utf-8")
+    assert apply_public_footer_tree(tmp_path)["changed_files"] == 0
+    assert page.read_text(encoding="utf-8") == source
+    page.write_text(source.replace("52.407.089/0001-09", "00.000.000/0000-00"), encoding="utf-8")
+    with pytest.raises(PublicFooterError, match="language_page_drift"):
+        apply_public_footer_tree(tmp_path)
+
+
+@pytest.mark.parametrize("code", ["es", "en"])
+def test_page_shows_every_field_of_the_home(code):
+    """Founder, 2027-01-01: the pages abroad are not limited to structural design."""
+    html = (ROOT / PAGES[code][0]).read_text(encoding="utf-8")
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    fields = re.findall(r'href="#([a-z]+)"[^>]*data-cta-id="%s-area-([a-z-]+)" data-cta-position="hero_areas"(?: data-atual)?>[^<]' % code, html)
+    assert [area for _, area in fields] == re.findall(r'data-area="([^"]+)"', home)
+    services = re.findall(r'<div id="([a-z]+)"><dt>', html)
+    assert {target for target, _ in fields} | {"coordination"} == set(services)
+    opening = re.search(r"<title>(.*?)</title>.*?<h1[^>]*>(.*?)</h1>", html, re.S)
+    assert not re.match(r"(?i)structural|cálculo estructural", opening.group(1))
+    assert not re.search(r"(?i)structural|estructural", opening.group(2))

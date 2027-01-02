@@ -16,6 +16,7 @@ from pathlib import Path
 from scripts.bofu_dominance.frozen_specs.constants import PILLARS
 from scripts.site.public_ia import active_header_href
 from scripts.site.navigation_discovery import render_navigation, sync_discovery_bar
+from scripts.site.public_footer import LANGUAGE_PAGES
 from scripts.site.shell_nav import FROZEN_SHELL_FILES, declared_value_first_cta
 
 
@@ -448,6 +449,9 @@ def promote_public_navigation(
             f"openings={len(nav_openings)}, parsed={len(blocks)}"
         )
     if not blocks:
+        # The shortcut bar is Portuguese; /en/ and /es/ carry their own header.
+        if normalized_path in LANGUAGE_PAGES:
+            return html
         return sync_discovery_bar(html, include_portals=include_portals)
     nav_kinds = [_nav_kind(block.group(1)) for block in blocks]
     if len(blocks) > 2 or len(set(nav_kinds)) != len(nav_kinds):
