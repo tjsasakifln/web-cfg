@@ -730,6 +730,33 @@ DETECTION_CLASSES = (
     "clicks_weak_cta",
 )
 
+# The published insights carry the strongest rows of each open-ended list. Without
+# a ceiling the payload grew with search demand and, from 2026-12-18, passed the
+# 512 KiB request limit of the ops endpoint. Daily snapshots keep every row.
+MAX_PUBLISHED_ITEMS = 200
+
+
+def strongest_items(items: list[dict[str, Any]], limit: int = MAX_PUBLISHED_ITEMS) -> list[dict[str, Any]]:
+    """Top rows by impressions; ties keep their original order."""
+    return sorted(items, key=lambda row: -float(row.get("impressions") or 0))[:limit]
+
+
+def cap_detection_items(detections: dict[str, Any], limit: int = MAX_PUBLISHED_ITEMS) -> dict[str, Any]:
+    """Cap every detection list and state how many rows existed before the cut."""
+    capped: dict[str, Any] = {}
+    for name, value in detections.items():
+        items = value.get("items") if isinstance(value, dict) else None
+        if isinstance(items, list) and len(items) > limit:
+            value = {
+                **value,
+                "items": strongest_items(items, limit),
+                "items_total": len(items),
+                "items_truncated": True,
+            }
+        capped[name] = value
+    return capped
+
+
 # Operational intended landings for known non-brand questions. Not a demand claim.
 DEFAULT_INTENDED_LANDINGS = {
     "sinapi desonerado": "/conteudos/sinapi-desonerado-nao-desonerado/",
@@ -1798,10 +1825,12 @@ def analyze(data: dict[str, Any] | None = None) -> dict[str, Any]:
             },
             "11_emerging_terms": sorted(queries, key=lambda x: -float(x.get("impressions") or 0))[:15],
             "12_competitor_content_gaps": competitor_gaps,
-            "legacy_entity_demand_still_ranking": legacy_entity,
-            "detection_classes": detect_all(
-                list(queries) + list(pages),
-                indexable_urls=sorted(DEFAULT_ADEQUATE_PATHS),
+            "legacy_entity_demand_still_ranking": strongest_items(legacy_entity),
+            "detection_classes": cap_detection_items(
+                detect_all(
+                    list(queries) + list(pages),
+                    indexable_urls=sorted(DEFAULT_ADEQUATE_PATHS),
+                )
             ),
         },
         "priority_actions": [],
