@@ -24,6 +24,12 @@
     },
     {
       "rule": "plain_language",
+      "match": "\\bcalculation\\b",
+      "path": "en/index.html",
+      "reason": "Pagina escrita em ingles para o publico do exterior. 'Calculation report' e o nome corrente da memoria de calculo nesse idioma, nao jargao em ingles dentro de texto em portugues."
+    },
+    {
+      "rule": "plain_language",
       "match": "\\binference\\b",
       "path": "politica-editorial/historico/index.html",
       "reason": "Arquivo historico congelado da politica anterior. O texto e preservado byte a byte porque e o registro do que a politica realmente dizia; reescreve-lo seria falsificar o historico. A obrigacao de conservar o registro e distinta da decisao de publica-lo, e a versao vigente (1.2.0) nao usa este vocabulario. Retirada da web permanece possivel sem tocar no registro."
